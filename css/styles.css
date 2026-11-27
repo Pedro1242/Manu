@@ -1,0 +1,355 @@
+:root {
+  --bg-deep: #04060e;
+  --gojo-cyan: #38bdf8;
+  --gojo-blue: #2563eb;
+  --hollow-purple: #a855f7;
+  --reversal-red: #f43f5e;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.16) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #0a0f24 0%, var(--bg-deep) 100%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 36px 20px 60px;
+}
+
+canvas#cursedCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ================= CAPA AMBIENTAL DE ICONOS ================= */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.bg-mandala {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(88vw, 760px);
+  height: min(88vw, 760px);
+  transform: translate(-50%, -50%);
+  color: rgba(56, 189, 248, 0.12);
+}
+
+.floating-icon {
+  position: absolute;
+  color: rgba(56, 189, 248, 0.35);
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+  user-select: none;
+}
+
+.icon-1 { top: 12%; left: 10%; font-size: 2rem; animation: driftSlow 14s ease-in-out infinite; }
+.icon-2 { top: 20%; right: 14%; font-size: 1.4rem; color: rgba(168, 85, 247, 0.45); animation: driftSlow 11s ease-in-out infinite reverse; }
+.icon-3 { bottom: 18%; left: 14%; font-size: 1.6rem; animation: driftSlow 16s ease-in-out infinite 2s; }
+.icon-4 { bottom: 14%; right: 10%; font-size: 2.2rem; color: rgba(168, 85, 247, 0.4); animation: driftSlow 13s ease-in-out infinite 1s; }
+
+.orb-pair {
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  width: 60px;
+  height: 60px;
+  animation: spinSlow 18s linear infinite;
+  opacity: 0.55;
+}
+
+.orb-blue, .orb-red {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.orb-blue {
+  top: 0;
+  left: 25px;
+  background: var(--gojo-cyan);
+  box-shadow: 0 0 16px 4px var(--gojo-cyan);
+}
+
+.orb-red {
+  bottom: 0;
+  left: 25px;
+  background: var(--reversal-red);
+  box-shadow: 0 0 16px 4px var(--reversal-red);
+}
+
+/* ================= CONTROL FLOTANTE DE AUDIO ================= */
+.sound-orb {
+  position: fixed;
+  top: 22px;
+  left: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(12, 18, 38, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+  cursor: pointer;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.sound-orb:hover {
+  transform: scale(1.08);
+  border-color: var(--hollow-purple);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.5);
+}
+
+.sound-waves {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+}
+
+.sound-waves span {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--gojo-cyan);
+  transition: height 0.3s ease, background 0.3s ease;
+}
+
+.sound-orb.playing .sound-waves span {
+  background: linear-gradient(180deg, var(--gojo-cyan), var(--hollow-purple));
+  animation: wavePulse 1.1s ease-in-out infinite;
+}
+
+.sound-orb.playing .sound-waves span:nth-child(2) { animation-delay: 0.2s; }
+.sound-orb.playing .sound-waves span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes wavePulse {
+  0%, 100% { height: 5px; }
+  50% { height: 16px; }
+}
+
+/* ================= ETAPA 2: CALENDARIO DE ADVIENTO ================= */
+.calendar-stage {
+  display: none;
+  width: 100%;
+  max-width: 1040px;
+  z-index: 10;
+}
+
+.calendar-stage.active {
+  display: block;
+  animation: domainReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.calendar-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.header-cameo {
+  width: 132px;
+  height: 76px;
+  margin: 0 auto 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid rgba(244, 114, 182, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.28);
+}
+
+.header-cameo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.calendar-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--gojo-cyan);
+  margin-bottom: 10px;
+}
+
+.calendar-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  background: linear-gradient(120deg, #ffffff 25%, #bae6fd 65%, #d8b4fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.calendar-subtitle {
+  margin-top: 10px;
+  font-size: 0.98rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+}
+
+/* Cuadrícula fluida de portales diarios */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 24px 20px;
+  justify-items: center;
+}
+
+@media (max-width: 520px) {
+  .calendar-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 12px;
+  }
+}
+
+/* Cada día es un arco místico (no una caja cuadrada) */
+.day-portal {
+  position: relative;
+  width: 100%;
+  max-width: 148px;
+  aspect-ratio: 4 / 5;
+  border-radius: 80px 80px 24px 24px;
+  background: linear-gradient(165deg, rgba(16, 24, 52, 0.78), rgba(7, 10, 22, 0.92));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    inset 0 0 18px rgba(56, 189, 248, 0.1);
+  text-decoration: none;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.5s ease;
+}
+
+.day-portal:nth-child(even) {
+  border-color: rgba(168, 85, 247, 0.38);
+}
+
+/* Sello giratorio sutil dentro de cada día */
+.day-portal::before {
+  content: '';
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.25);
+  animation: spinSlow 24s linear infinite;
+  pointer-events: none;
+}
+
+.day-portal:nth-child(even)::before {
+  border-color: rgba(168, 85, 247, 0.28);
+  animation-direction: reverse;
+}
+
+.day-portal:hover {
+  transform: translateY(-7px) scale(1.03);
+  border-color: var(--gojo-cyan);
+  box-shadow:
+    0 20px 38px rgba(0, 0, 0, 0.7),
+    0 0 26px rgba(56, 189, 248, 0.4),
+    0 0 42px rgba(168, 85, 247, 0.25);
+}
+
+.day-symbol {
+  font-size: 0.95rem;
+  color: var(--gojo-cyan);
+  text-shadow: 0 0 10px var(--gojo-cyan);
+}
+
+.day-portal:nth-child(even) .day-symbol {
+  color: #d8b4fe;
+  text-shadow: 0 0 10px var(--hollow-purple);
+}
+
+.day-number {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.day-label {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Destaque para el día especial de cumpleaños */
+.day-portal.birthday-special {
+  border-color: rgba(244, 63, 94, 0.75);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(244, 63, 94, 0.35),
+    0 0 45px rgba(168, 85, 247, 0.3);
+}
+
+.day-portal.birthday-special .day-symbol {
+  color: var(--reversal-red);
+  text-shadow: 0 0 12px var(--reversal-red);
+}
+
+/* ================= FILA PROTAGONISTA: 27 Y 28 DE NOVIEMBRE ================= */
+.featured-days-row {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 34px;
+  flex-wrap: wrap;
+}
+
+.featured-days-row .day-portal {
+  width: 162px;
+  max-width: 162px;
+}
+
+.day-portal.featured-nov {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(56, 189, 248, 0.32);
+}
+
+@media (max-width: 520px) {
+  .featured-days-row {
+    gap: 16px;
+  }
+  .featured-days-row .day-portal {
+    width: 136px;
+    max-width: 136px;
+  }
+}

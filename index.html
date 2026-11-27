@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario para Manu ∞</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/envelope.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- Audio de fondo (Intros Jujutsu Kaisen) -->
+  <audio id="bgMusic" src="assets/audio/intro-jjk.mp3" preload="auto"></audio>
+
+  <!-- Control flotante minimalista de sonido -->
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <!-- Lienzo de partículas lentas de Energía Maldita -->
+  <canvas id="cursedCanvas"></canvas>
+
+  <!-- Capa ambiental de iconos SVG en movimiento constante -->
+  <div class="ambient-layer" aria-hidden="true">
+    <svg class="bg-mandala spin-ultra-slow" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="185" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="6 6"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-width="0.6"/>
+      <polygon points="200,20 355,290 45,290" fill="none" stroke="currentColor" stroke-width="0.7"/>
+      <polygon points="200,380 355,110 45,110" fill="none" stroke="currentColor" stroke-width="0.7"/>
+      <circle cx="200" cy="200" r="75" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 8"/>
+    </svg>
+
+    <div class="floating-icon icon-1">∞</div>
+    <div class="floating-icon icon-2">✦</div>
+    <div class="floating-icon icon-3">✦</div>
+    <div class="floating-icon icon-4">∞</div>
+    <div class="orb-pair">
+      <span class="orb-blue"></span>
+      <span class="orb-red"></span>
+    </div>
+  </div>
+
+  <!-- ETAPA 1: INTRO CON SATORU GIF + SOBRE FLOTANTE -->
+  <main class="envelope-stage" id="envelopeStage">
+    <p class="whisper-text">Un fragmento del Infinito para ti</p>
+
+    <div class="intro-showcase">
+      <div class="satoru-intro-aura float-gentle">
+        <img src="assets/img/satoru.gif" alt="Satoru Gojo" />
+      </div>
+
+      <div class="envelope-float">
+        <div class="envelope-card" id="envelope" role="button" tabindex="0" aria-label="Abrir carta">
+          <div class="envelope-glow"></div>
+
+          <div class="inner-invitation">
+            <span class="mini-tag">Edición Especial</span>
+            <h2>Para Manu</h2>
+            <p>Calendario ∞</p>
+          </div>
+
+          <svg class="envelope-svg-body" viewBox="0 0 340 220" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="envGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#131b36" />
+                <stop offset="100%" stop-color="#090d1c" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="340" height="220" rx="22" fill="url(#envGrad)" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.5"/>
+            <path d="M 0,200 Q 170,115 340,200 L 340,220 L 0,220 Z" fill="rgba(15, 23, 48, 0.9)" />
+            <path d="M 0,15 L 155,118 Q 170,128 185,118 L 340,15" fill="none" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.2"/>
+          </svg>
+
+          <div class="envelope-flap"></div>
+
+          <div class="infinity-seal">
+            <div class="seal-ring"></div>
+            <span>∞</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="tap-hint">Toca el sello para expandir</span>
+  </main>
+
+  <!-- ETAPA 2: CALENDARIO DE ADVIENTO COMPLETO -->
+  <section class="calendar-stage" id="calendarStage">
+    <header class="calendar-header">
+      <div class="header-cameo float-gentle">
+        <img src="assets/img/mini satoru.gif" alt="Mini Satoru" />
+      </div>
+      <span class="calendar-eyebrow">Expansión de Dominio • Diciembre</span>
+      <h1 class="calendar-title">Calendario para Manu</h1>
+      <p class="calendar-subtitle">Cada sello abre un día distinto. Toca una fecha para entrar.</p>
+    </header>
+
+    <!-- Aquí js/calendar.js dibuja todos los días automáticamente -->
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </section>
+
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/calendar.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
