@@ -1,44 +1,184 @@
 const calendarGrid = document.getElementById('calendarGrid');
 
-// Días de noviembre (27 al 30) en la fila superior + 1 al 24 de diciembre abajo
+// Cambia a true (o abre index.html?calendario=1&preview=1) si quieres probar días futuros en tu PC
+const TEST_UNLOCK_ALL = false;
+const isPreviewMode = () =>
+  TEST_UNLOCK_ALL || new URLSearchParams(window.location.search).get('preview') === '1';
+
 const NOVEMBER_DAYS = [
   {
     day: 27,
     month: '¡Cumpleaños!',
+    fullDateLabel: '27 de Noviembre',
     symbol: '∞ ✦ ∞',
     file: 'dias/nov-27.html',
-    specialClass: 'birthday-special'
+    specialClass: 'birthday-special',
+    unlockDate: new Date('2026-11-27T00:00:00-05:00')
   },
   {
     day: 28,
     month: 'Noviembre',
+    fullDateLabel: '28 de Noviembre',
     symbol: '✦ ∞ ✦',
     file: 'dias/nov-28.html',
-    specialClass: 'featured-nov'
+    specialClass: 'featured-nov',
+    unlockDate: new Date('2026-11-28T00:00:00-05:00')
   },
   {
     day: 29,
     month: 'Noviembre',
+    fullDateLabel: '29 de Noviembre',
     symbol: '∞',
     file: 'dias/nov-29.html',
-    specialClass: 'featured-nov'
+    specialClass: 'featured-nov',
+    unlockDate: new Date('2026-11-29T00:00:00-05:00')
   },
   {
     day: 30,
     month: 'Noviembre',
+    fullDateLabel: '30 de Noviembre',
     symbol: '✦',
     file: 'dias/nov-30.html',
-    specialClass: 'featured-nov'
+    specialClass: 'featured-nov',
+    unlockDate: new Date('2026-11-30T00:00:00-05:00')
   }
 ];
 
 const DECEMBER_DAYS = 24;
 
-function attachWaveEffect(portal) {
+let lockModalTimer = null;
+
+function ensureLockModal() {
+  let modal = document.getElementById('adventLockModal');
+  if (modal) return modal;
+
+  modal = document.createElement('div');
+  modal.id = 'adventLockModal';
+  modal.className = 'advent-lock-modal';
+  modal.setAttribute('aria-hidden', 'true');
+  modal.innerHTML = `
+    <div class="advent-lock-card" role="dialog" aria-modal="true" aria-labelledby="lockModalTitle">
+      <span class="lock-modal-eyebrow">Sello del Infinito • Sobre Cerrado</span>
+      <h2 class="lock-modal-title" id="lockModalTitle">28 de Noviembre</h2>
+      <p class="lock-modal-text">
+        Este capítulo de tu Calendario de Adviento aún está sellado. Vuelve cuando el tiempo se cumpla para abrirlo:
+      </p>
+      <div class="lock-modal-timer">
+        <div class="lock-unit">
+          <strong id="lkDays">00</strong>
+          <span>Días</span>
+        </div>
+        <div class="lock-unit">
+          <strong id="lkHours">00</strong>
+          <span>Horas</span>
+        </div>
+        <div class="lock-unit">
+          <strong id="lkMinutes">00</strong>
+          <span>Min</span>
+        </div>
+        <div class="lock-unit">
+          <strong id="lkSeconds">00</strong>
+          <span>Seg</span>
+        </div>
+      </div>
+      <button type="button" class="lock-modal-close" id="lockModalClose">Seguir esperando ∞</button>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const closeModal = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (lockModalTimer) {
+      clearInterval(lockModalTimer);
+      lockModalTimer = null;
+    }
+  };
+
+  modal.querySelector('#lockModalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  return modal;
+}
+
+function openLockModal(item) {
+  const modal = ensureLockModal();
+  const titleEl = modal.querySelector('#lockModalTitle');
+  const daysEl = modal.querySelector('#lkDays');
+  const hoursEl = modal.querySelector('#lkHours');
+  const minsEl = modal.querySelector('#lkMinutes');
+  const secsEl = modal.querySelector('#lkSeconds');
+
+  titleEl.textContent = `Sobre del ${item.fullDateLabel}`;
+
+  if (lockModalTimer) clearInterval(lockModalTimer);
+
+  const updateCountdown = () => {
+    const now = new Date();
+    const diff = item.unlockDate - now;
+
+    if (diff <= 0) {
+      clearInterval(lockModalTimer);
+      lockModalTimer = null;
+      modal.classList.remove('open');
+      buildAdventCalendar();
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    daysEl.textContent = String(days).padStart(2, '0');
+    hoursEl.textContent = String(hours).padStart(2, '0');
+    minsEl.textContent = String(minutes).padStart(2, '0');
+    secsEl.textContent = String(seconds).padStart(2, '0');
+  };
+
+  updateCountdown();
+  lockModalTimer = setInterval(updateCountdown, 1000);
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function isDayLocked(unlockDate) {
+  if (isPreviewMode()) return false;
+  return new Date() < unlockDate;
+}
+
+function configurePortal(portal, item) {
+  const locked = isDayLocked(item.unlockDate);
+  portal.classList.toggle('is-locked', locked);
+
+  portal.innerHTML = `
+    <span class="day-symbol">${locked ? '🔒' : item.symbol}</span>
+    <span class="day-number">${item.day}</span>
+    <span class="day-label">${locked ? 'Sellado' : item.month}</span>
+  `;
+
   portal.addEventListener('mouseenter', () => {
     if (window.emitCursedWave) {
       const rect = portal.getBoundingClientRect();
       window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+    }
+  });
+
+  portal.addEventListener('click', (e) => {
+    if (isDayLocked(item.unlockDate)) {
+      e.preventDefault();
+      if (window.emitCursedWave) {
+        const rect = portal.getBoundingClientRect();
+        window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+      }
+      openLockModal(item);
     }
   });
 }
@@ -47,7 +187,6 @@ function buildAdventCalendar() {
   if (!calendarGrid) return;
   calendarGrid.innerHTML = '';
 
-  // Evita duplicar la fila superior si se vuelve a ejecutar
   const existingRow = document.querySelector('.featured-days-row');
   if (existingRow) existingRow.remove();
 
@@ -61,13 +200,7 @@ function buildAdventCalendar() {
     portal.className = `day-portal ${item.specialClass}`;
     portal.style.animationDelay = `${idx * 0.2}s`;
 
-    portal.innerHTML = `
-      <span class="day-symbol">${item.symbol}</span>
-      <span class="day-number">${item.day}</span>
-      <span class="day-label">${item.month}</span>
-    `;
-
-    attachWaveEffect(portal);
+    configurePortal(portal, item);
     featuredRow.appendChild(portal);
   });
 
@@ -75,22 +208,35 @@ function buildAdventCalendar() {
 
   // 2. Cuadrícula del 1 al 24 de diciembre
   for (let day = 1; day <= DECEMBER_DAYS; day++) {
+    const paddedDay = String(day).padStart(2, '0');
+    const item = {
+      day,
+      month: 'Diciembre',
+      fullDateLabel: `${day} de Diciembre`,
+      symbol: day % 2 === 0 ? '∞' : '✦',
+      file: `dias/dia-${day}.html`,
+      unlockDate: new Date(`2026-12-${paddedDay}T00:00:00-05:00`)
+    };
+
     const portal = document.createElement('a');
-    portal.href = `dias/dia-${day}.html`;
+    portal.href = item.file;
     portal.className = 'day-portal';
     portal.style.animationDelay = `${(day % 6) * 0.25}s`;
 
-    const symbol = day % 2 === 0 ? '∞' : '✦';
-
-    portal.innerHTML = `
-      <span class="day-symbol">${symbol}</span>
-      <span class="day-number">${day}</span>
-      <span class="day-label">Diciembre</span>
-    `;
-
-    attachWaveEffect(portal);
+    configurePortal(portal, item);
     calendarGrid.appendChild(portal);
   }
 }
 
 buildAdventCalendar();
+
+// Revisa cada 30 segundos por si llega la medianoche mientras está abierto
+setInterval(() => {
+  const anyNewlyUnlocked = document.querySelectorAll('.day-portal.is-locked').length;
+  if (anyNewlyUnlocked > 0) {
+    const shouldRefresh = NOVEMBER_DAYS.some(
+      (d) => !isDayLocked(d.unlockDate) && document.querySelector(`a[href="${d.file}"].is-locked`)
+    );
+    if (shouldRefresh) buildAdventCalendar();
+  }
+}, 30000);
