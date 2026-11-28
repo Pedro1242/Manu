@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>29 de Noviembre • Para Manu ∞</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+</head>
+<body>
+
+  <!-- Música de fondo del Día 29 (Warmness on the Soul / Hipnotízame) -->
+  <audio id="dayBgMusic" src="../assets/audio/hipnotizame.mp3" loop preload="auto"></audio>
+
+  <!-- Control flotante minimalista de sonido -->
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música del día">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">∞</div>
+    <div class="floating-icon icon-2">✦</div>
+    <div class="floating-icon icon-3">✦</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <!-- ENCABEZADO -->
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img src="../assets/img/mini satoru.gif" alt="Satoru Gojo" />
+      </div>
+      <span class="day-eyebrow">29 de Noviembre • Capítulo 02</span>
+      <h1 class="day-title">El color de tu aura</h1>
+      <p class="day-intro-lead">
+        Primer día oficial de tus 20 años. Ayer celebramos tu cumpleaños; hoy empezamos a reunir las piezas de tu propia historia.
+      </p>
+    </header>
+
+    <!-- RECUERDO VISUAL: CUANDO LA ACOMPAÑABAS A ESTUDIAR -->
+    <section class="single-memory-card">
+      <div class="landscape-frame float-gentle">
+        <img src="../assets/img/nov-29.jpg" alt="Acompañándote a estudiar a la distancia" />
+      </div>
+      <p class="single-memory-note">Esas largas noches en las que me dejabas acompañarte a la distancia ✦</p>
+    </section>
+
+    <!-- CARTA DEL DÍA -->
+    <section class="daily-letter-card" aria-label="Carta del 29 de noviembre">
+      <span class="step-tag">01 • El color de estar juntos</span>
+      <h2 class="step-heading">Más allá del Azul y el Púrpura</h2>
+      <div class="energy-divider"></div>
+
+      <p>
+        En el mundo de Gojo todo se define por colores: la calma infinita del <span class="daily-letter-highlight">Azul</span>, la fuerza del <span class="daily-letter-highlight">Rojo</span> y el choque imposible del <span class="daily-letter-highlight">Púrpura</span>.
+      </p>
+      <p>
+        Pero en la vida real, cada persona tiene su propio tono. El tuyo es de esos que se sienten apenas llegas a un lugar y cambian el ambiente por completo sin hacer ruido. Para mí, tú tienes esa capacidad de iluminar hasta las noches de estudio más pesadas con solo aparecer al otro lado de la pantalla.
+      </p>
+      <p>
+        Me encantaba pasar esas horas contigo, viéndote concentrada mientras estudiabas, sintiéndome tan cerca a pesar de la distancia. Es de las cosas más bonitas que tengo guardadas de nosotros. 
+      </p>
+      <p>
+        Por eso, para este día de nuestro calendario, quiero que guardemos en nuestro libro ese color que sientes verdaderamente tuyo.
+      </p>
+
+      <div class="daily-letter-sign">Con cariño, Pedro ∞</div>
+    </section>
+
+    <!-- PISTA 02 PARA EL CUENTO FINAL -->
+    <div id="dailyQuestionBox" data-day-id="nov-29"></div>
+  </main>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script>
+    const dayBgMusic = document.getElementById('dayBgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+
+    let isBgPlaying = false;
+    let userPausedBg = false;
+    const TARGET_VOLUME = 0.75;
+
+    function updateAudioUI(playing) {
+      isBgPlaying = playing;
+      audioToggle.classList.toggle('playing', playing);
+    }
+
+    function fadeInBgMusic() {
+      dayBgMusic.volume = 0.35;
+      const fadeInterval = setInterval(() => {
+        if (dayBgMusic.paused) {
+          clearInterval(fadeInterval);
+          return;
+        }
+        if (dayBgMusic.volume < TARGET_VOLUME - 0.05) {
+          dayBgMusic.volume = Math.min(TARGET_VOLUME, dayBgMusic.volume + 0.05);
+        } else {
+          dayBgMusic.volume = TARGET_VOLUME;
+          clearInterval(fadeInterval);
+        }
+      }, 100);
+    }
+
+    function startDayMusic(e) {
+      if (e && audioToggle.contains(e.target)) return;
+      if (isBgPlaying || userPausedBg) return;
+
+      dayBgMusic.play()
+        .then(() => {
+          fadeInBgMusic();
+          updateAudioUI(true);
+          removeUnlockListeners();
+        })
+        .catch(() => updateAudioUI(false));
+    }
+
+    function removeUnlockListeners() {
+      document.removeEventListener('click', startDayMusic);
+      document.removeEventListener('keydown', startDayMusic);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => startDayMusic());
+    document.addEventListener('click', startDayMusic);
+    document.addEventListener('keydown', startDayMusic);
+
+    audioToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isBgPlaying) {
+        dayBgMusic.pause();
+        userPausedBg = true;
+        updateAudioUI(false);
+      } else {
+        userPausedBg = false;
+        dayBgMusic.play()
+          .then(() => {
+            dayBgMusic.volume = TARGET_VOLUME;
+            updateAudioUI(true);
+            removeUnlockListeners();
+          })
+          .catch(() => updateAudioUI(false));
+      }
+    });
+  </script>
+</body>
+</html>
