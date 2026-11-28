@@ -94,7 +94,7 @@ function renderLoop() {
 }
 renderLoop();
 
-// ================= EASTER EGG: SATORU CHIBI AL TOCAR +5 VECES =================
+// ================= EASTER EGG: SATORU CHIBI AL TOCAR +5 VECES (50 FRASES) =================
 (function initGojoEasterEgg() {
   const GOJO_LINES = [
     '¿Tocas tanto la pantalla porque me buscabas? Tranquila, Manu, ya llegó el más fuerte a desearte feliz cumple ∞',
@@ -106,7 +106,47 @@ renderLoop();
     '¿Sabías que Pedro programó todo esto solo para verte sonreír? Qué cursi... pero le quedó nivel Dios, ¿no?',
     'En el cielo y en la tierra, hoy la cumpleañera más top es Manu. Y lo dice Satoru Gojo, así que es ley.',
     '¡Alto ahí! Detecté exceso de curiosidad. Sigue abriendo los sobres, que lo mejor apenas empieza ✦',
-    'Si alguien intenta arruinarte el día, le aplico un Púrpura. Hoy solo se vale celebrar tus 20, Manu.'
+    'Si alguien intenta arruinarte el día, le aplico un Púrpura. Hoy solo se vale celebrar tus 20, Manu.',
+    'Mis Seis Ojos analizaron el calendario entero y el veredicto es claro: hoy todo gira alrededor de ti, Manu.',
+    '¿Otro toque más? A este paso vas a desbloquear mi Expansión de Dominio versión fiesta de cumpleaños.',
+    'Dicen que soy intocable, pero cada vez que abrazas a Pedro se cae todo el sistema de defensa.',
+    'Veinte años no se cumplen todos los días, así que hoy tienes permiso oficial del hechicero más fuerte para pedir lo que quieras.',
+    'Ojo con esa sonrisa, Manu; tiene más energía maldita positiva que toda la preparatoria de Jujutsu junta.',
+    'Pedro intentó hacerse el misterioso con esta página, pero a mí no me engaña: cada detalle tiene tu nombre.',
+    'Si el universo fuera un aula de clases, tú serías la única materia que Pedro nunca reprobaría. ¡Y eso ya es decir mucho!',
+    '¿Sabes qué es más raro que un hechicero de Grado Especial? Encontrar a alguien que te entienda y te decodifique como tú lo haces.',
+    'Alerta de mis Seis Ojos: niveles máximos de ternura detectados cada vez que lees una pista de este calendario.',
+    'Yo controlo el espacio entre dos puntos, pero tú lograste acortar cualquier distancia con un solo abrazo.',
+    'Tranquila, puedes tocar la pantalla cien veces si quieres; tengo energía infinita para seguir saludándote.',
+    'Confesión rápida de Satoru: Pedro revisó esta página mil veces solo para asegurarse de que te sacara una sonrisa.',
+    'En mis cálculos, tus 20 años vienen cargados de metas cumplidas, buena música y abrazos largos.',
+    '¿Por qué tanto suspenso con los sobres cerrados? Porque las mejores historias se descubren día a día, Manu.',
+    'Ni con el Infinito activado se puede ocultar lo mucho que significas en este pequeño universo.',
+    '¡Pausa dramática! Solo pasaba a recordarte que eres la protagonista absoluta de esta historia.',
+    'Si este calendario fuera una misión de Grado Especial, tú ya la pasaste con calificación perfecta desde el día uno.',
+    'A veces me pregunto quién tiene más suerte: yo por ser el más fuerte, o Pedro por coincidir contigo.',
+    'Tus abrazos deberían estar clasificados como técnica prohibida: desarman hasta al más serio en medio segundo.',
+    '¿Ya guardaste la pista de hoy para el cuento? No me hagas usar mis Seis Ojos para revisar si hiciste la tarea.',
+    'Dato curioso certificado por Gojo: el mundo se ve mucho mejor desde que empezaste a dar estas 20 vueltas al sol.',
+    'Pedro dice que va pasito a pasito, pero con este regalo se lanzó una técnica máxima.',
+    'Si hoy te sientes imparable, es porque llevas el aura de cumpleañera nivel Especial activada.',
+    'Entre tú y yo: cuando hablas, hasta el viento se queda quieto para escucharte un ratico más.',
+    '¡Sorpresa! Pensaste que solo había partículas flotando, pero aquí estoy vigilando que tengas un día increíble.',
+    'Ni Azul ni Rojo: el color que mejor le queda a esta historia es el brillo de tus ojos cuando te ríes.',
+    'Aviso importante del más fuerte: está terminantemente prohibido pasar un cumpleaños aburrido.',
+    'Llevas más de ochocientos días iluminando este universo y apenas estás empezando tus veinte.',
+    'Si me tocas otra vez te cuento un secreto... bueno, ya qué: eres la persona favorita de quien programó esto.',
+    'A veces el infinito parece frío, hasta que aparece alguien como tú y lo llena por completo.',
+    '¿Buscando secretos ocultos en el código? ¡Me atrapaste! Aunque el verdadero tesoro aquí eres tú, Manu.',
+    'Técnica Maldita Inversa: convertir cualquier día pesado en uno bueno con solo ver un mensaje tuyo.',
+    'No es por presumir, pero elegí muy bien el calendario en el que decidí aparecer.',
+    'Que tus 20 tengan la misma fuerza con la que desactivas cualquier barrera con tu forma de querer.',
+    'Mis Seis Ojos ven el futuro y dicen que este año te va a sorprender con cosas muy bonitas.',
+    '¿Otra vez yo? Es que en esta esquina se ve mejor cómo sonríes cuando lees las tarjetas.',
+    'Si la vida es un viaje largo, qué buen acierto haber coincidido contigo en el camino.',
+    'Hoy no hay límites, ni barreras, ni relojes que valgan: ¡a celebrar tus 20 como se debe!',
+    'Pedro me prohibió ponerme demasiado cursi, así que solo diré: gracias por existir, Manu ∞',
+    'Has desbloqueado mi frase número 50. Premio: un abrazo infinito acumulable para cuando nos veamos ✦'
   ];
 
   const basePath = window.location.pathname.includes('/dias/') ? '../' : '';
@@ -129,21 +169,22 @@ renderLoop();
 
   const bubbleEl = wrapper.querySelector('.gojo-comic-bubble');
   const textEl = wrapper.querySelector('#gojoBubbleText');
-  const imgEl = wrapper.querySelector('.gojo-chibi-runner');
 
   let tapCount = 0;
   let tapResetTimer = null;
   let hideTimer = null;
   let lastLineIndex = -1;
   let spawnCount = 0;
+  let remainingIndices = [];
 
-  function pickRandomLine() {
-    let idx;
-    do {
-      idx = Math.floor(Math.random() * GOJO_LINES.length);
-    } while (idx === lastLineIndex && GOJO_LINES.length > 1);
-    lastLineIndex = idx;
-    return GOJO_LINES[idx];
+  function pickNextLine() {
+    if (remainingIndices.length === 0) {
+      remainingIndices = GOJO_LINES.map((_, i) => i).filter((i) => i !== lastLineIndex);
+    }
+    const randPos = Math.floor(Math.random() * remainingIndices.length);
+    const chosenIndex = remainingIndices.splice(randPos, 1)[0];
+    lastLineIndex = chosenIndex;
+    return GOJO_LINES[chosenIndex];
   }
 
   function showGojo(changeSide = true) {
@@ -152,9 +193,8 @@ renderLoop();
       wrapper.classList.toggle('from-left', spawnCount % 2 === 0);
     }
 
-    textEl.textContent = pickRandomLine();
+    textEl.textContent = pickNextLine();
 
-    // Reinicia la animación de la viñeta
     bubbleEl.style.animation = 'none';
     void bubbleEl.offsetWidth;
     bubbleEl.style.animation = '';
@@ -172,13 +212,11 @@ renderLoop();
     }, 6500);
   }
 
-  // Si toca a Satoru o su viñeta mientras está visible, dice otra frase al instante
   wrapper.addEventListener('click', (e) => {
     e.stopPropagation();
     showGojo(false);
   });
 
-  // Cuenta toques en cualquier parte de la pantalla
   document.addEventListener('pointerdown', (e) => {
     if (wrapper.contains(e.target)) return;
 
