@@ -1,0 +1,281 @@
+const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
+
+const STORY_QUESTIONS = {
+  'nov-28': {
+    tag: 'Pista 01 • El inicio dulce',
+    question: 'Para empezar a escribir tu cuento: ¿cuál es tu sabor de helado favorito?',
+    placeholder: 'Ej. Ron con pasas, chocolate, frutos rojos...'
+  },
+  'nov-29': {
+    tag: 'Pista 02 • Tu aura',
+    question: '¿Cuál es tu color favorito o el que sientes que más te representa?',
+    placeholder: 'Escribe tu color favorito...'
+  },
+  'nov-30': {
+    tag: 'Pista 03 • Compañero de viaje',
+    question: 'Si pudieras tener un animal compañero en una aventura, ¿cuál elegirías?',
+    placeholder: 'Ej. Un gato negro, un lobo, un zorro...'
+  },
+  'dia-1': {
+    tag: 'Pista 04 • El escenario',
+    question: '¿Cuál es tu lugar favorito en el mundo para desconectarte?',
+    placeholder: 'Ej. La playa de noche, un bosque con neblina...'
+  },
+  'dia-2': {
+    tag: 'Pista 05 • Banda sonora',
+    question: '¿Qué canción nunca te cansas de escuchar?',
+    placeholder: 'Nombre de la canción...'
+  },
+  'dia-3': {
+    tag: 'Pista 06 • El banquete',
+    question: '¿Cuál es tu comida favorita en todo el mundo?',
+    placeholder: 'Tu plato favorito...'
+  },
+  'dia-4': {
+    tag: 'Pista 07 • Poción de energía',
+    question: '¿Cuál es tu bebida favorita?',
+    placeholder: 'Ej. Café frío, malteada, limonada de coco...'
+  },
+  'dia-5': {
+    tag: 'Pista 08 • Naturaleza',
+    question: '¿Cuál es tu flor o planta favorita?',
+    placeholder: 'Ej. Girasoles, tulipanes, rosas...'
+  },
+  'dia-6': {
+    tag: 'Pista 09 • La hora mágica',
+    question: '¿Cuál es tu momento favorito del día?',
+    placeholder: 'Ej. El atardecer, la madrugada, una tarde de lluvia...'
+  },
+  'dia-7': {
+    tag: 'Pista 10 • Pantalla favorita',
+    question: '¿Qué película o serie volverías a ver mil veces sin aburrirte?',
+    placeholder: 'Tu peli o serie favorita...'
+  },
+  'dia-8': {
+    tag: 'Pista 11 • Antojo',
+    question: '¿Qué postre o dulce te arregla cualquier día pesado?',
+    placeholder: 'Tu postre infalible...'
+  },
+  'dia-9': {
+    tag: 'Pista 12 • Técnica especial',
+    question: 'Si pudieras tener un superpoder o habilidad mágica, ¿cuál elegirías?',
+    placeholder: 'Ej. Teletransportarme, detener el tiempo...'
+  },
+  'dia-10': {
+    tag: 'Pista 13 • El clima',
+    question: '¿Cuál es tu clima favorito?',
+    placeholder: 'Ej. Frío con lluvia suave, noche estrellada...'
+  },
+  'dia-11': {
+    tag: 'Pista 14 • Destino soñado',
+    question: '¿Qué país o ciudad sueñas conocer algún día?',
+    placeholder: 'Un lugar en el mapa...'
+  },
+  'dia-12': {
+    tag: 'Pista 15 • Aromas',
+    question: '¿Cuál es tu olor favorito?',
+    placeholder: 'Ej. Tierra mojada, vainilla, café recién hecho...'
+  },
+  'dia-13': {
+    tag: 'Pista 16 • Tu ritmo',
+    question: '¿Cuál es tu plan tranquilo favorito?',
+    placeholder: 'Tu plan ideal sin afán...'
+  },
+  'dia-14': {
+    tag: 'Pista 17 • Fruto del bosque',
+    question: '¿Cuál es tu fruta favorita?',
+    placeholder: 'Tu fruta favorita...'
+  },
+  'dia-15': {
+    tag: 'Pista 18 • Sello personal',
+    question: '¿Qué palabra o frase sientes que dices muchísimo?',
+    placeholder: 'Esa frase muy tuya...'
+  },
+  'dia-16': {
+    tag: 'Pista 19 • Talento',
+    question: '¿Qué actividad o hobby disfrutas más cuando tienes tiempo libre?',
+    placeholder: 'Algo que amas hacer...'
+  },
+  'dia-17': {
+    tag: 'Pista 20 • Amuleto',
+    question: '¿Qué objeto siempre llevas contigo o sientes que te da suerte?',
+    placeholder: 'Un accesorio, un libro, tus audífonos...'
+  },
+  'dia-18': {
+    tag: 'Pista 21 • Ritmo',
+    question: '¿Cuál es tu artista o género musical favorito?',
+    placeholder: 'Tu artista o género...'
+  },
+  'dia-19': {
+    tag: 'Pista 22 • Refugio',
+    question: '¿Qué paisaje te transmite más paz?',
+    placeholder: 'Describe ese paisaje...'
+  },
+  'dia-20': {
+    tag: 'Pista 23 • Mañana perfecta',
+    question: '¿Cuál sería tu desayuno ideal?',
+    placeholder: 'Tu desayuno favorito...'
+  },
+  'dia-21': {
+    tag: 'Pista 24 • Tu fuerza',
+    question: '¿De qué cualidad tuya te sientes más orgullosa?',
+    placeholder: 'Algo bonito de ti...'
+  },
+  'dia-22': {
+    tag: 'Pista 25 • Estrella guía',
+    question: '¿Qué deseo grande quieres cumplir en tus 20 años?',
+    placeholder: 'Un sueño o meta...'
+  },
+  'dia-23': {
+    tag: 'Pista 26 • Último detalle',
+    question: '¿Qué cosa pequeña siempre logra sacarte una sonrisa?',
+    placeholder: 'Un detalle sencillo...'
+  }
+};
+
+const STORAGE_KEY = 'manu_advent_story_2026';
+
+function hasCloudConfigured() {
+  return CLOUD_API_URL && CLOUD_API_URL.startsWith('https://script.google.com/');
+}
+
+function getLocalAnswers() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function setLocalAnswers(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+async function fetchAllAnswers() {
+  const localData = getLocalAnswers();
+  if (!hasCloudConfigured()) return localData;
+
+  try {
+    const res = await fetch(CLOUD_API_URL);
+    const cloudData = await res.json();
+    const merged = { ...localData, ...cloudData };
+    setLocalAnswers(merged);
+    return merged;
+  } catch {
+    return localData;
+  }
+}
+
+async function saveDayAnswer(dayId, questionText, answerText) {
+  const cleanAnswer = answerText.trim();
+  const data = getLocalAnswers();
+  data[dayId] = {
+    question: questionText,
+    answer: cleanAnswer,
+    updatedAt: new Date().toISOString()
+  };
+  setLocalAnswers(data);
+
+  if (!hasCloudConfigured()) return true;
+
+  try {
+    const res = await fetch(CLOUD_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        dayId,
+        question: questionText,
+        answer: cleanAnswer
+      })
+    });
+    const result = await res.json();
+    return Boolean(result.ok);
+  } catch {
+    return false;
+  }
+}
+
+function initDailyQuestionBox() {
+  const container = document.getElementById('dailyQuestionBox');
+  if (!container) return;
+
+  const dayId = container.dataset.dayId;
+  const config = STORY_QUESTIONS[dayId];
+  if (!config) return;
+
+  const localSaved = getLocalAnswers();
+  const currentAnswer = localSaved[dayId]?.answer || '';
+  const totalSaved = Object.keys(localSaved).length;
+
+  container.innerHTML = `
+    <div class="story-prompt-card">
+      <span class="story-prompt-tag">${config.tag} • Cuento del 24 de Dic</span>
+      <h3 class="story-prompt-title">${config.question}</h3>
+      <p class="story-prompt-sub">
+        Guarda tu respuesta aquí. El <strong>24 de diciembre</strong> todas tus pistas se unirán para crear tu propio cuento ∞
+      </p>
+      <div class="story-input-group">
+        <input
+          type="text"
+          id="storyAnswerInput"
+          class="story-answer-input"
+          placeholder="${config.placeholder}"
+          value="${currentAnswer.replace(/"/g, '&quot;')}"
+          maxlength="160"
+        />
+        <button type="button" id="storySaveBtn" class="story-save-btn">
+          ${currentAnswer ? 'Actualizar pista ✦' : 'Guardar pista ✦'}
+        </button>
+      </div>
+      <div class="story-status-row">
+        <span class="story-feedback" id="storyFeedback">
+          ${currentAnswer ? '✓ Pista guardada en tu cuento' : `Pistas reunidas hasta hoy: ${totalSaved} / 26`}
+        </span>
+      </div>
+    </div>
+  `;
+
+  const input = document.getElementById('storyAnswerInput');
+  const saveBtn = document.getElementById('storySaveBtn');
+  const feedback = document.getElementById('storyFeedback');
+
+  // Sincroniza silenciosamente con Google Sheets por si abrió desde otro dispositivo
+  fetchAllAnswers().then((cloudSaved) => {
+    const cloudAnswer = cloudSaved[dayId]?.answer;
+    const count = Object.keys(cloudSaved).length;
+    if (cloudAnswer && !input.value) {
+      input.value = cloudAnswer;
+      saveBtn.textContent = 'Actualizar pista ✦';
+      feedback.textContent = '✓ Pista guardada en tu cuento';
+    } else if (!input.value) {
+      feedback.textContent = `Pistas reunidas hasta hoy: ${count} / 26`;
+    }
+  });
+
+  const handleSave = async () => {
+    const val = input.value.trim();
+    if (!val) {
+      feedback.textContent = 'Escribe una respuesta corta antes de guardar ✦';
+      feedback.style.color = '#f43f5e';
+      return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Guardando...';
+
+    await saveDayAnswer(dayId, config.question, val);
+    const updatedCount = Object.keys(getLocalAnswers()).length;
+
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Actualizar pista ✦';
+    feedback.style.color = '#38bdf8';
+    feedback.textContent = `✓ ¡Pista guardada! Llevas ${updatedCount} de 26 pistas listas para el 24 de diciembre.`;
+  };
+
+  saveBtn.addEventListener('click', handleSave);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleSave();
+  });
+}
+
+initDailyQuestionBox();

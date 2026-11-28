@@ -411,3 +411,111 @@
   text-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
   font-variant-numeric: tabular-nums;
 }
+
+/* ================= TARJETA DE PREGUNTA PARA EL CUENTO ================= */
+.story-prompt-card {
+  max-width: 680px;
+  margin: 68px auto 0;
+  padding: 30px 26px;
+  border-radius: 30px;
+  background: linear-gradient(150deg, rgba(16, 24, 52, 0.8), rgba(24, 14, 44, 0.85));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(168, 85, 247, 0.45);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.16);
+  text-align: center;
+}
+
+.story-prompt-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--gojo-cyan);
+  margin-bottom: 10px;
+}
+
+.story-prompt-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.story-prompt-sub {
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.story-input-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.story-answer-input {
+  flex: 1;
+  min-width: 230px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(5, 9, 20, 0.85);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.story-answer-input:focus {
+  border-color: var(--hollow-purple);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
+}
+
+.story-save-btn {
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.35));
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.story-save-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.55);
+}
+
+.story-save-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.story-status-row {
+  margin-top: 14px;
+}
+
+.story-feedback {
+  font-size: 0.84rem;
+  color: #d8b4fe;
+}
+
+@media (max-width: 560px) {
+  .story-prompt-card {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  .story-answer-input,
+  .story-save-btn {
+    width: 100%;
+  }
+}
