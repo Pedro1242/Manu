@@ -7,28 +7,19 @@ const isPreviewMode = () =>
 
 const NOVEMBER_DAYS = [
   {
-    day: 27,
-    month: '¡Cumpleaños!',
-    fullDateLabel: '27 de Noviembre',
-    symbol: '∞ ✦ ∞',
-    file: 'dias/nov-27.html',
-    specialClass: 'birthday-special',
-    unlockDate: new Date('2026-11-27T00:00:00-05:00')
-  },
-  {
     day: 28,
-    month: 'Noviembre',
+    month: '¡Cumpleaños!',
     fullDateLabel: '28 de Noviembre',
-    symbol: '✦ ∞ ✦',
+    symbol: '∞ ✦ ∞',
     file: 'dias/nov-28.html',
-    specialClass: 'featured-nov',
+    specialClass: 'birthday-special',
     unlockDate: new Date('2026-11-28T00:00:00-05:00')
   },
   {
     day: 29,
     month: 'Noviembre',
     fullDateLabel: '29 de Noviembre',
-    symbol: '∞',
+    symbol: '✦ ∞ ✦',
     file: 'dias/nov-29.html',
     specialClass: 'featured-nov',
     unlockDate: new Date('2026-11-29T00:00:00-05:00')
@@ -59,7 +50,7 @@ function ensureLockModal() {
   modal.innerHTML = `
     <div class="advent-lock-card" role="dialog" aria-modal="true" aria-labelledby="lockModalTitle">
       <span class="lock-modal-eyebrow">Sello del Infinito • Sobre Cerrado</span>
-      <h2 class="lock-modal-title" id="lockModalTitle">28 de Noviembre</h2>
+      <h2 class="lock-modal-title" id="lockModalTitle">29 de Noviembre</h2>
       <p class="lock-modal-text">
         Este capítulo de tu Calendario de Adviento aún está sellado. Vuelve cuando el tiempo se cumpla para abrirlo:
       </p>
@@ -190,7 +181,7 @@ function buildAdventCalendar() {
   const existingRow = document.querySelector('.featured-days-row');
   if (existingRow) existingRow.remove();
 
-  // 1. Fila superior: 27, 28, 29 y 30 de noviembre
+  // 1. Fila superior: 28, 29 y 30 de noviembre
   const featuredRow = document.createElement('div');
   featuredRow.className = 'featured-days-row';
 
