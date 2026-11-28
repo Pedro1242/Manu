@@ -93,3 +93,104 @@ function renderLoop() {
   requestAnimationFrame(renderLoop);
 }
 renderLoop();
+
+// ================= EASTER EGG: SATORU CHIBI AL TOCAR +5 VECES =================
+(function initGojoEasterEgg() {
+  const GOJO_LINES = [
+    '¿Tocas tanto la pantalla porque me buscabas? Tranquila, Manu, ya llegó el más fuerte a desearte feliz cumple ∞',
+    'Con mis Seis Ojos puedo ver muchas cosas... y confirmo que la sonrisa de Manu es más poderosa que mi Vacío Inconmensurable.',
+    'Pedro me pidió que vigilara este calendario, pero entre tú y yo: él se la pasa pensando en ti 24/7.',
+    'Normalmente nadie atraviesa mi Infinito... excepto los abrazos de Manu. Esos tienen nivel Especial.',
+    '¡Oye, Manu! Menos toques a la pantalla y más pedir deseos por tus 20 años. ¡Yo invito los dulces!',
+    'Técnica Maldita: ¡Cumpleaños Épico! Efecto secundario: que Manu tenga el mejor día de todos.',
+    '¿Sabías que Pedro programó todo esto solo para verte sonreír? Qué cursi... pero le quedó nivel Dios, ¿no?',
+    'En el cielo y en la tierra, hoy la cumpleañera más top es Manu. Y lo dice Satoru Gojo, así que es ley.',
+    '¡Alto ahí! Detecté exceso de curiosidad. Sigue abriendo los sobres, que lo mejor apenas empieza ✦',
+    'Si alguien intenta arruinarte el día, le aplico un Púrpura. Hoy solo se vale celebrar tus 20, Manu.'
+  ];
+
+  const basePath = window.location.pathname.includes('/dias/') ? '../' : '';
+  const wrapper = document.createElement('div');
+  wrapper.className = 'gojo-easter-egg';
+  wrapper.setAttribute('aria-live', 'polite');
+  wrapper.innerHTML = `
+    <div class="gojo-comic-bubble" title="Toca para otra frase">
+      <span class="gojo-bubble-speaker">Satoru Gojo ∞</span>
+      <p class="gojo-bubble-text" id="gojoBubbleText"></p>
+    </div>
+    <img
+      src="${basePath}assets/img/gojo-chibi.webp"
+      alt="Satoru Gojo chibi"
+      class="gojo-chibi-runner"
+    />
+  `;
+
+  document.body.appendChild(wrapper);
+
+  const bubbleEl = wrapper.querySelector('.gojo-comic-bubble');
+  const textEl = wrapper.querySelector('#gojoBubbleText');
+  const imgEl = wrapper.querySelector('.gojo-chibi-runner');
+
+  let tapCount = 0;
+  let tapResetTimer = null;
+  let hideTimer = null;
+  let lastLineIndex = -1;
+  let spawnCount = 0;
+
+  function pickRandomLine() {
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * GOJO_LINES.length);
+    } while (idx === lastLineIndex && GOJO_LINES.length > 1);
+    lastLineIndex = idx;
+    return GOJO_LINES[idx];
+  }
+
+  function showGojo(changeSide = true) {
+    if (changeSide) {
+      spawnCount++;
+      wrapper.classList.toggle('from-left', spawnCount % 2 === 0);
+    }
+
+    textEl.textContent = pickRandomLine();
+
+    // Reinicia la animación de la viñeta
+    bubbleEl.style.animation = 'none';
+    void bubbleEl.offsetWidth;
+    bubbleEl.style.animation = '';
+
+    wrapper.classList.add('active');
+
+    if (window.emitCursedWave) {
+      const x = wrapper.classList.contains('from-left') ? 80 : window.innerWidth - 80;
+      window.emitCursedWave(x, window.innerHeight - 90, 26);
+    }
+
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      wrapper.classList.remove('active');
+    }, 6500);
+  }
+
+  // Si toca a Satoru o su viñeta mientras está visible, dice otra frase al instante
+  wrapper.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showGojo(false);
+  });
+
+  // Cuenta toques en cualquier parte de la pantalla
+  document.addEventListener('pointerdown', (e) => {
+    if (wrapper.contains(e.target)) return;
+
+    tapCount++;
+    clearTimeout(tapResetTimer);
+    tapResetTimer = setTimeout(() => {
+      tapCount = 0;
+    }, 3500);
+
+    if (tapCount > 5) {
+      tapCount = 0;
+      showGojo(true);
+    }
+  });
+})();

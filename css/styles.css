@@ -478,3 +478,129 @@ canvas#cursedCanvas {
   transform: translateY(-2px);
   box-shadow: 0 0 24px rgba(168, 85, 247, 0.55);
 }
+
+/* ================= EASTER EGG: CHIBI SATORU + VIÑETA ================= */
+.gojo-easter-egg {
+  position: fixed;
+  bottom: 0;
+  right: 18px;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(120%);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.gojo-easter-egg.from-left {
+  right: auto;
+  left: 18px;
+  align-items: flex-start;
+}
+
+.gojo-easter-egg.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.gojo-comic-bubble {
+  position: relative;
+  width: min(295px, calc(100vw - 36px));
+  margin-bottom: 12px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(12, 18, 40, 0.94), rgba(24, 14, 46, 0.96));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(56, 189, 248, 0.65);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.72),
+    0 0 24px rgba(168, 85, 247, 0.35);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  animation: bubblePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Pico de la viñeta apuntando hacia Satoru */
+.gojo-comic-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  right: 46px;
+  width: 16px;
+  height: 16px;
+  background: rgba(20, 15, 44, 0.96);
+  border-right: 1.5px solid rgba(56, 189, 248, 0.65);
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.65);
+  transform: rotate(45deg);
+}
+
+.gojo-easter-egg.from-left .gojo-comic-bubble::after {
+  right: auto;
+  left: 46px;
+}
+
+.gojo-bubble-speaker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gojo-cyan);
+  margin-bottom: 5px;
+}
+
+.gojo-bubble-text {
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #f1f5f9;
+}
+
+.gojo-chibi-runner {
+  width: 112px;
+  height: auto;
+  display: block;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.35));
+  transform-origin: bottom center;
+}
+
+.gojo-easter-egg.active .gojo-chibi-runner {
+  animation: chibiRunBounce 0.65s ease-in-out infinite alternate;
+}
+
+.gojo-easter-egg.from-left .gojo-chibi-runner {
+  transform: scaleX(-1);
+}
+
+.gojo-easter-egg.from-left.active .gojo-chibi-runner {
+  animation: chibiRunBounceFlip 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes bubblePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes chibiRunBounce {
+  0% { transform: translateY(0) rotate(-2deg); }
+  100% { transform: translateY(-7px) rotate(2deg); }
+}
+
+@keyframes chibiRunBounceFlip {
+  0% { transform: scaleX(-1) translateY(0) rotate(-2deg); }
+  100% { transform: scaleX(-1) translateY(-7px) rotate(2deg); }
+}
