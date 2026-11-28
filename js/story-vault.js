@@ -1,3 +1,84 @@
+// ================= GUARDIA DE DÍA EN CONSTRUCCIÓN / SELLADO =================
+(function initDayConstructionGuard() {
+  const isPreview = new URLSearchParams(window.location.search).get('preview') === '1';
+  if (isPreview) return;
+
+  const match = window.location.pathname.match(/\/(nov-(\d+)|dia-(\d+))\.html$/i);
+  if (!match) return;
+
+  let unlockDate = null;
+  if (match[2]) {
+    const dayNum = String(match[2]).padStart(2, '0');
+    unlockDate = new Date(`2026-11-${dayNum}T00:00:00-05:00`);
+  } else if (match[3]) {
+    const dayNum = String(match[3]).padStart(2, '0');
+    unlockDate = new Date(`2026-12-${dayNum}T00:00:00-05:00`);
+  }
+
+  const forcedConstruction = document.body?.dataset?.construction === 'true';
+  const isLockedByDate = unlockDate && new Date() < unlockDate;
+
+  if (!forcedConstruction && !isLockedByDate) return;
+
+  document.body.classList.add('is-under-construction');
+
+  // Evita que suene la música del día mientras está en construcción
+  const bgMusic = document.getElementById('dayBgMusic');
+  if (bgMusic) {
+    bgMusic.pause();
+    bgMusic.removeAttribute('src');
+  }
+
+  const gate = document.createElement('div');
+  gate.className = 'construction-gate';
+  gate.setAttribute('role', 'dialog');
+  gate.setAttribute('aria-modal', 'true');
+  gate.innerHTML = `
+    <div class="construction-stage">
+      <img
+        src="../assets/img/satoru-man1.png"
+        alt="Satoru Gojo avisando que la página está en construcción"
+        class="satoru-full-figure"
+      />
+      <div class="construction-bubble">
+        <span class="construction-badge">Satoru Gojo • Zona en Construcción</span>
+        <h1 class="construction-title">¡Alto ahí, Manu! Esta página aún está en construcción 🚧</h1>
+        <p class="construction-text">
+          Pedro me dejó cuidando esta entrada con mi banderín de Tokio porque todavía está preparando los últimos detalles de este capítulo. ¡Vuelve cuando llegue su día!
+        </p>
+        <div class="construction-countdown" id="constructionTimer" style="display:none;"></div>
+        <br />
+        <a href="../index.html?calendario=1" class="construction-back-btn">← Volver al calendario</a>
+      </div>
+    </div>
+  `;
+
+  gate.addEventListener('click', (e) => e.stopPropagation());
+  document.body.appendChild(gate);
+
+  if (isLockedByDate) {
+    const timerEl = gate.querySelector('#constructionTimer');
+    timerEl.style.display = 'inline-block';
+
+    const updateTimer = () => {
+      const diff = unlockDate - new Date();
+      if (diff <= 0) {
+        window.location.reload();
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      timerEl.textContent = `Se abre en ${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s ∞`;
+    };
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  }
+})();
+
+// ================= BÓVEDA DE PISTAS PARA EL CUENTO DEL 24 DE DICIEMBRE =================
 const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
 
 const STORY_QUESTIONS = {
@@ -196,6 +277,8 @@ async function saveDayAnswer(dayId, questionText, answerText) {
 }
 
 function initDailyQuestionBox() {
+  if (document.body.classList.contains('is-under-construction')) return;
+
   const container = document.getElementById('dailyQuestionBox');
   if (!container) return;
 
@@ -239,7 +322,6 @@ function initDailyQuestionBox() {
   const saveBtn = document.getElementById('storySaveBtn');
   const feedback = document.getElementById('storyFeedback');
 
-  // Sincroniza silenciosamente con Google Sheets por si abrió desde otro dispositivo
   fetchAllAnswers().then((cloudSaved) => {
     const cloudAnswer = cloudSaved[dayId]?.answer;
     const count = Object.keys(cloudSaved).length;

@@ -587,3 +587,171 @@
     border-radius: 26px;
   }
 }
+
+/* ================= PANTALLA EN CONSTRUCCIÓN CON SATORU ================= */
+body.is-under-construction {
+  overflow: hidden;
+}
+
+body.is-under-construction .day-wrapper,
+body.is-under-construction .sound-orb {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.construction-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px 20px 0;
+  background: radial-gradient(circle at 50% 35%, rgba(16, 26, 58, 0.88), rgba(4, 7, 18, 0.96));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: domainReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.construction-stage {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.satoru-full-figure {
+  width: auto;
+  height: min(76vh, 560px);
+  object-fit: contain;
+  flex-shrink: 0;
+  filter:
+    drop-shadow(0 18px 34px rgba(0, 0, 0, 0.78))
+    drop-shadow(0 0 22px rgba(56, 189, 248, 0.25));
+  animation: satoruIdleFloat 3.4s ease-in-out infinite alternate;
+}
+
+.construction-bubble {
+  position: relative;
+  max-width: 440px;
+  margin-bottom: 48px;
+  padding: 28px 26px;
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(14, 22, 48, 0.94), rgba(26, 14, 48, 0.96));
+  border: 1.5px solid rgba(56, 189, 248, 0.65);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.75),
+    0 0 32px rgba(168, 85, 247, 0.32);
+  text-align: left;
+}
+
+/* Pico de la viñeta apuntando hacia Satoru */
+.construction-bubble::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 42%;
+  width: 18px;
+  height: 18px;
+  background: rgba(18, 19, 48, 0.96);
+  border-left: 1.5px solid rgba(56, 189, 248, 0.65);
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.65);
+  transform: rotate(45deg);
+}
+
+.construction-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+  text-transform: uppercase;
+  color: var(--gojo-cyan);
+  margin-bottom: 10px;
+}
+
+.construction-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.construction-text {
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.construction-countdown {
+  display: inline-block;
+  padding: 7px 14px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: rgba(5, 9, 20, 0.75);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  font-size: 0.82rem;
+  color: #e9d5ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.construction-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.38));
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.construction-back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 26px rgba(168, 85, 247, 0.55);
+}
+
+@keyframes satoruIdleFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+@media (max-width: 720px) {
+  .construction-gate {
+    align-items: center;
+    padding-top: 16px;
+  }
+
+  .construction-stage {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .construction-bubble {
+    margin-bottom: 0;
+    padding: 20px 18px;
+    text-align: center;
+  }
+
+  .construction-bubble::before {
+    left: 50%;
+    top: auto;
+    bottom: -10px;
+    margin-left: -9px;
+    border-left: none;
+    border-right: 1.5px solid rgba(56, 189, 248, 0.65);
+    border-bottom: 1.5px solid rgba(56, 189, 248, 0.65);
+  }
+
+  .satoru-full-figure {
+    height: min(44vh, 330px);
+  }
+}
