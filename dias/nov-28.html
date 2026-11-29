@@ -74,7 +74,7 @@
       </div>
     </section>
 
-    <!-- MINI PODCAST DE 1 MINUTO (BLOQUEADO HASTA LAS 2:00 PM DEL 28 DE NOV) -->
+    <!-- MINI PODCAST DE 1 MINUTO (BLOQUEADO HASTA LAS 8:00 PM DEL 28 DE NOV) -->
     <section class="podcast-capsule locked" id="podcastCapsule" aria-label="Mini podcast para Manu">
       <div class="podcast-lock-overlay" id="podcastLockOverlay">
         <span class="lock-status-text">🔒 Se desbloquea en</span>
@@ -88,13 +88,21 @@
           <span class="podcast-timer" id="podcastTimer">0:00 / 1:00</span>
         </div>
         <input type="range" class="podcast-seek" id="podcastSeek" value="0" min="0" max="100" step="0.1" />
+        <div class="podcast-bg-controls">
+          <button type="button" class="podcast-bg-toggle active" id="podcastBgToggle" aria-pressed="true">
+            🎵 Música de fondo: Activada
+          </button>
+        </div>
       </div>
 
-      <!-- Soporta .mp3 o .m4a (nota de voz de celular) -->
+      <!-- Tu voz (soporta .mp3 o .m4a) -->
       <audio id="podcastAudio" preload="metadata">
         <source src="../assets/audio/podcast-1.mp3" type="audio/mpeg" />
         <source src="../assets/audio/podcast-1.m4a" type="audio/mp4" />
       </audio>
+
+      <!-- Música opcional exclusiva para el podcast (si no existe, usa hipnotizame.mp3 bajita) -->
+      <audio id="podcastBgMusic" src="../assets/audio/podcast-bg.mp3" loop preload="auto"></audio>
     </section>
 
     <!-- RECORRIDO VISUAL POR FOTOS -->
@@ -217,6 +225,8 @@
     const podcastCapsule = document.getElementById('podcastCapsule');
     const podcastUnlockTimer = document.getElementById('podcastUnlockTimer');
     const podcastAudio = document.getElementById('podcastAudio');
+    const podcastBgMusic = document.getElementById('podcastBgMusic');
+    const podcastBgToggle = document.getElementById('podcastBgToggle');
     const podcastPlayBtn = document.getElementById('podcastPlayBtn');
     const podcastSeek = document.getElementById('podcastSeek');
     const podcastTimer = document.getElementById('podcastTimer');
@@ -225,24 +235,31 @@
     let isBgPlaying = false;
     let userPausedBg = false;
     let resumeBgAfterMedia = false;
+    let podcastBgEnabled = true;
+    let hasCustomPodcastBg = true;
     const TARGET_VOLUME = 0.75;
+    const PODCAST_BG_VOLUME = 0.15;
+
+    podcastBgMusic.addEventListener('error', () => {
+      hasCustomPodcastBg = false;
+    });
 
     function updateAudioUI(playing) {
       isBgPlaying = playing;
       audioToggle.classList.toggle('playing', playing);
     }
 
-    function fadeInBgMusic() {
-      dayBgMusic.volume = 0.35;
+    function fadeInBgMusic(targetVol = TARGET_VOLUME) {
+      dayBgMusic.volume = Math.min(0.35, targetVol);
       const fadeInterval = setInterval(() => {
         if (dayBgMusic.paused) {
           clearInterval(fadeInterval);
           return;
         }
-        if (dayBgMusic.volume < TARGET_VOLUME - 0.05) {
-          dayBgMusic.volume = Math.min(TARGET_VOLUME, dayBgMusic.volume + 0.05);
+        if (dayBgMusic.volume < targetVol - 0.05) {
+          dayBgMusic.volume = Math.min(targetVol, dayBgMusic.volume + 0.05);
         } else {
-          dayBgMusic.volume = TARGET_VOLUME;
+          dayBgMusic.volume = targetVol;
           clearInterval(fadeInterval);
         }
       }, 100);
@@ -261,7 +278,7 @@
 
       dayBgMusic.play()
         .then(() => {
-          fadeInBgMusic();
+          fadeInBgMusic(TARGET_VOLUME);
           updateAudioUI(true);
           removeUnlockListeners();
         })
@@ -282,14 +299,47 @@
     }
 
     function tryResumeBgAfterMedia() {
+      dayBgMusic.volume = TARGET_VOLUME;
       if (resumeBgAfterMedia && !userPausedBg && !isOtherMediaPlaying()) {
         resumeBgAfterMedia = false;
         dayBgMusic.play()
           .then(() => {
-            fadeInBgMusic();
+            fadeInBgMusic(TARGET_VOLUME);
             updateAudioUI(true);
           })
           .catch(() => updateAudioUI(false));
+      }
+    }
+
+    function syncPodcastBackground() {
+      if (podcastAudio.paused) {
+        podcastBgMusic.pause();
+        dayBgMusic.volume = TARGET_VOLUME;
+        return;
+      }
+
+      if (!podcastBgEnabled) {
+        podcastBgMusic.pause();
+        pauseBgForMedia();
+        return;
+      }
+
+      if (hasCustomPodcastBg) {
+        pauseBgForMedia();
+        podcastBgMusic.volume = PODCAST_BG_VOLUME;
+        podcastBgMusic.play().catch(() => {
+          hasCustomPodcastBg = false;
+          syncPodcastBackground();
+        });
+      } else {
+        podcastBgMusic.pause();
+        dayBgMusic.volume = PODCAST_BG_VOLUME;
+        if (dayBgMusic.paused) {
+          resumeBgAfterMedia = true;
+          dayBgMusic.play()
+            .then(() => updateAudioUI(true))
+            .catch(() => {});
+        }
       }
     }
 
@@ -306,6 +356,7 @@
       e.stopPropagation();
       if (isBgPlaying) {
         dayBgMusic.pause();
+        podcastBgMusic.pause();
         userPausedBg = true;
         resumeBgAfterMedia = false;
         updateAudioUI(false);
@@ -325,7 +376,7 @@
       }
     });
 
-   // ================= 3. BLOQUEO Y REPRODUCTOR MINI PODCAST =================
+    // ================= 3. BLOQUEO Y REPRODUCTOR MINI PODCAST =================
     const PODCAST_UNLOCK_DATE = new Date('2026-11-28T20:00:00-05:00');
     let isPodcastLocked = true;
 
@@ -365,12 +416,27 @@
       podcastTimer.textContent = `0:00 / ${formatTime(podcastAudio.duration)}`;
     });
 
+    podcastBgToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isPodcastLocked) return;
+
+      podcastBgEnabled = !podcastBgEnabled;
+      podcastBgToggle.classList.toggle('active', podcastBgEnabled);
+      podcastBgToggle.setAttribute('aria-pressed', String(podcastBgEnabled));
+      podcastBgToggle.textContent = podcastBgEnabled
+        ? '🎵 Música de fondo: Activada'
+        : '🔇 Música de fondo: Solo voz';
+
+      if (!podcastAudio.paused) {
+        syncPodcastBackground();
+      }
+    });
+
     podcastPlayBtn.addEventListener('click', () => {
       if (isPodcastLocked) return;
 
       if (podcastAudio.paused) {
         if (!dayVideo.paused) dayVideo.pause();
-        pauseBgForMedia();
         podcastAudio.play()
           .then(() => { podcastPlayBtn.textContent = '❚❚'; })
           .catch(() => { podcastTimer.textContent = 'Falta podcast-1.mp3'; });
@@ -381,13 +447,15 @@
     });
 
     podcastAudio.addEventListener('play', () => {
-      pauseBgForMedia();
       if (!dayVideo.paused) dayVideo.pause();
       podcastPlayBtn.textContent = '❚❚';
+      syncPodcastBackground();
     });
 
     podcastAudio.addEventListener('pause', () => {
       podcastPlayBtn.textContent = '▶';
+      podcastBgMusic.pause();
+      dayBgMusic.volume = TARGET_VOLUME;
     });
 
     podcastAudio.addEventListener('timeupdate', () => {
@@ -407,12 +475,15 @@
     podcastAudio.addEventListener('ended', () => {
       podcastPlayBtn.textContent = '▶';
       podcastSeek.value = 0;
+      podcastBgMusic.pause();
+      podcastBgMusic.currentTime = 0;
       tryResumeBgAfterMedia();
     });
 
     // ================= 4. COORDINACIÓN CON EL VIDEO =================
     dayVideo.addEventListener('play', () => {
       pauseBgForMedia();
+      podcastBgMusic.pause();
       if (!podcastAudio.paused) podcastAudio.pause();
     });
 
