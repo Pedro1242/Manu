@@ -3,21 +3,441 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>29 de Noviembre • Para Manu ∞</title>
+  <title>29 de Noviembre • Señal de Vida ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/animations.css" />
   <link rel="stylesheet" href="../css/day-page.css" />
+
+  <style>
+    /* ================= ESTILOS EXCLUSIVOS DEL DÍA 29 ================= */
+    :root {
+      --aura-accent: #38bdf8;
+      --aura-glow: rgba(56, 189, 248, 0.35);
+    }
+
+    .nov29-photo-card {
+      max-width: 680px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .nov29-photo-caption {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      opacity: 0.9;
+    }
+
+    /* Tarjeta de carta principal */
+    .nov29-letter-card {
+      max-width: 740px;
+      margin: 0 auto 48px;
+      padding: 36px 34px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(11, 18, 40, 0.88), rgba(19, 13, 42, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(168, 85, 247, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nov29-letter-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--gojo-cyan);
+      margin-bottom: 10px;
+    }
+
+    .nov29-letter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+      color: #ffffff;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .nov29-letter-line {
+      width: 74px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gojo-cyan), var(--hollow-purple));
+      margin-bottom: 22px;
+    }
+
+    .nov29-letter-body p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.82;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .nov29-letter-body strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nov29-letter-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      text-align: right;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #d8b4fe;
+    }
+
+    /* ================= MINI-JUEGO: MANDANDO UNA SEÑAL ================= */
+    .signal-game-section {
+      max-width: 780px;
+      margin: 0 auto 48px;
+      padding: 30px 24px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, rgba(9, 15, 34, 0.92), rgba(22, 12, 46, 0.94));
+      border: 1.5px solid var(--aura-accent);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 34px var(--aura-glow);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .game-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .game-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gojo-cyan);
+      margin-bottom: 10px;
+    }
+
+    .game-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .game-subtitle {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* HUD del juego */
+    .game-hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hud-pill {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(5, 9, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      text-align: center;
+    }
+
+    .hud-pill span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .hud-pill strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .signal-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(5, 9, 22, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .signal-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f43f5e);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+      transition: width 0.25s ease;
+    }
+
+    /* Arena Canvas */
+    .game-arena-wrapper {
+      position: relative;
+      width: 100%;
+      height: 370px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #111c3d 0%, #060a18 75%, #030610 100%);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #signalGameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .game-overlay-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: rgba(5, 9, 22, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .game-overlay-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .overlay-icon {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.6));
+    }
+
+    .overlay-heading {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .overlay-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 390px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.76rem;
+    }
+
+    .legend-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+    }
+
+    .game-action-btn {
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.75);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(168, 85, 247, 0.45));
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-action-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.6);
+    }
+
+    .game-live-whisper {
+      margin-top: 12px;
+      min-height: 24px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: #bae6fd;
+      font-style: italic;
+    }
+
+    /* ================= RECOMPENSA DESBLOQUEADA + LABORATORIO DE AURA ================= */
+    .unlocked-reward-box {
+      display: none;
+      margin-top: 26px;
+      padding: 26px 22px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(16, 26, 56, 0.92), rgba(34, 15, 58, 0.95));
+      border: 1px solid rgba(216, 180, 254, 0.55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6), 0 0 28px rgba(168, 85, 247, 0.28);
+      animation: domainReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .unlocked-reward-box.visible {
+      display: block;
+    }
+
+    .reward-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f0abfc;
+      margin-bottom: 8px;
+    }
+
+    .reward-secret-note {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #f8fafc;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .aura-studio {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .aura-orb-preview {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 10px 0 14px;
+      background: radial-gradient(circle at 32% 30%, #ffffff, var(--aura-accent) 45%, #090d1f 92%);
+      box-shadow: 0 0 32px var(--aura-accent), 0 0 64px var(--aura-glow);
+      transition: all 0.35s ease;
+      animation: satoruIdleFloat 3s ease-in-out infinite alternate;
+    }
+
+    .aura-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .aura-swatch-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(6, 10, 24, 0.8);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .aura-swatch-btn:hover,
+    .aura-swatch-btn.active {
+      transform: translateY(-2px);
+      border-color: #ffffff;
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .aura-meaning-text {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .apply-aura-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .apply-aura-btn:hover {
+      background: rgba(56, 189, 248, 0.32);
+    }
+
+    @media (max-width: 600px) {
+      .nov29-letter-card {
+        padding: 26px 20px;
+      }
+
+      .signal-game-section {
+        padding: 22px 16px;
+      }
+
+      .game-arena-wrapper {
+        height: 330px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Música de fondo del Día 29 (Warmness on the Soul / Hipnotízame) -->
-  <audio id="dayBgMusic" src="../assets/audio/hipnotizame.mp3" loop preload="auto"></audio>
+  <!-- Música de fondo del Día 29: Señal de Vida - Ñejo & Dálmata -->
+  <audio id="dayBgMusic" src="../assets/audio/senal.mp3" loop preload="auto"></audio>
 
   <!-- Control flotante minimalista de sonido -->
-  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música del día">
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Señal de Vida • Ñejo & Dálmata">
     <div class="sound-waves">
       <span></span>
       <span></span>
@@ -30,7 +450,7 @@
   <div class="ambient-layer" aria-hidden="true">
     <div class="floating-icon icon-1">∞</div>
     <div class="floating-icon icon-2">✦</div>
-    <div class="floating-icon icon-3">✦</div>
+    <div class="floating-icon icon-3">📡</div>
     <div class="floating-icon icon-4">∞</div>
   </div>
 
@@ -42,58 +462,134 @@
     <!-- ENCABEZADO -->
     <header class="day-hero-header">
       <div class="gojo-cameo-arch float-gentle">
-        <img src="../assets/img/mini satoru.gif" alt="Satoru Gojo" />
+        <img src="../assets/img/mini satoru2.gif" alt="Satoru Gojo" />
       </div>
       <span class="day-eyebrow">29 de Noviembre • Capítulo 02</span>
-      <h1 class="day-title">El color de tu aura</h1>
+      <h1 class="day-title">Señal en la Noche</h1>
       <p class="day-intro-lead">
-        Primer día oficial de tus 20 años. Ayer celebramos tu cumpleaños; hoy empezamos a reunir las piezas de tu propia historia.
+        A veces basta una pequeña señal para sentir que estamos cerca, sin importar los kilómetros. Sube el volumen, lee este pedacito y juega un rato aquí abajo.
       </p>
     </header>
 
-    <!-- RECUERDO VISUAL: CUANDO LA ACOMPAÑABAS A ESTUDIAR -->
-    <section class="single-memory-card">
+    <!-- FOTO DE RECUERDO -->
+    <section class="nov29-photo-card">
       <div class="landscape-frame float-gentle">
-        <img src="../assets/img/nov-29.jpeg" alt="Acompañándote a estudiar a la distancia" />
+        <img
+          src="../assets/img/nov-29.jpeg"
+          onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='../assets/img/nov-29.jpg';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='../assets/img/nov-29.png';}"
+          alt="Acompañándote a estudiar a la distancia"
+        />
       </div>
-      <p class="single-memory-note">Esas largas noches en las que me dejabas acompañarte a la distancia ✦</p>
+      <p class="nov29-photo-caption">Esas largas noches en las que me dejabas acompañarte a la distancia ✦</p>
     </section>
 
-    <!-- CARTA DEL DÍA -->
-    <section class="daily-letter-card" aria-label="Carta del 29 de noviembre">
-      <span class="step-tag">01 • El color de estar juntos</span>
-      <h2 class="step-heading">Más allá del Azul y el Púrpura</h2>
-      <div class="energy-divider"></div>
+    <!-- CARTA DEL DÍA 29 -->
+    <article class="nov29-letter-card">
+      <span class="nov29-letter-eyebrow">01 • El color de estar juntos</span>
+      <h2 class="nov29-letter-title">Más allá del Azul y el Púrpura</h2>
+      <div class="nov29-letter-line"></div>
+      <div class="nov29-letter-body">
+        <p>
+          En el mundo de Gojo todo se define por colores: la calma infinita del <strong>Azul</strong>, la fuerza del <strong>Rojo</strong> y el choque imposible del <strong>Púrpura</strong>.
+        </p>
+        <p>
+          Pero en la vida real, cada persona tiene su propio tono. El tuyo es de esos que se sienten apenas llegas a un lugar y cambian el ambiente por completo sin hacer ruido. Para mí, tú tienes esa capacidad de iluminar hasta las noches de estudio más pesadas con solo aparecer al otro lado de la pantalla.
+        </p>
+        <p>
+          Me encantaba pasar esas horas contigo, viéndote concentrada mientras estudiabas, sintiéndome tan cerca a pesar de la distancia. Es de las cosas más bonitas que tengo guardadas de nosotros.
+        </p>
+        <p>
+          Por eso, para este día de nuestro calendario, quiero que guardemos en nuestro libro ese color que sientes verdaderamente tuyo.
+        </p>
+      </div>
+      <div class="nov29-letter-footer">Con cariño, Pedro ∞</div>
+    </article>
 
-      <p>
-        En el mundo de Gojo todo se define por colores: la calma infinita del <span class="daily-letter-highlight">Azul</span>, la fuerza del <span class="daily-letter-highlight">Rojo</span> y el choque imposible del <span class="daily-letter-highlight">Púrpura</span>.
-      </p>
-      <p>
-        Pero en la vida real, cada persona tiene su propio tono. El tuyo es de esos que se sienten apenas llegas a un lugar y cambian el ambiente por completo sin hacer ruido. Para mí, tú tienes esa capacidad de iluminar hasta las noches de estudio más pesadas con solo aparecer al otro lado de la pantalla.
-      </p>
-      <p>
-        Me encantaba pasar esas horas contigo, viéndote concentrada mientras estudiabas, sintiéndome tan cerca a pesar de la distancia. Es de las cosas más bonitas que tengo guardadas de nosotros. 
-      </p>
-      <p>
-        Por eso, para este día de nuestro calendario, quiero que guardemos en nuestro libro ese color que sientes verdaderamente tuyo.
-      </p>
+    <!-- MINI-JUEGO INTERACTIVO -->
+    <section class="signal-game-section" id="signalGameSection" aria-label="Mini-juego Mandando una Señal">
+      <div class="game-header">
+        <span class="game-badge">🎮 Mini-Juego • Conexión a la Distancia</span>
+        <h2 class="game-title">Atrapa las 15 Señales de Vida</h2>
+        <p class="game-subtitle">
+          Desliza tu dedo (o toca directamente) para atrapar los destellos en el cielo nocturno y esquiva las nubes de sueño <strong>💤</strong> para desbloquear tu recompensa.
+        </p>
+      </div>
 
-      <div class="daily-letter-sign">Con cariño, Pedro ∞</div>
+      <div class="game-hud">
+        <div class="hud-pill">
+          <span>Señales</span>
+          <strong id="hudSignals">0 / 15</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Puntos • Racha</span>
+          <strong id="hudScore">0 • x1</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Tu Récord</span>
+          <strong id="hudBest">0</strong>
+        </div>
+      </div>
+
+      <div class="signal-progress-track">
+        <div class="signal-progress-fill" id="signalProgressFill"></div>
+      </div>
+
+      <div class="game-arena-wrapper">
+        <canvas id="signalGameCanvas"></canvas>
+
+        <!-- Pantalla inicial / reinicio -->
+        <div class="game-overlay-screen" id="gameOverlay">
+          <div class="overlay-icon" id="overlayIcon">📡✨</div>
+          <h3 class="overlay-heading" id="overlayHeading">¿Lista para conectar la señal?</h3>
+          <p class="overlay-desc" id="overlayDesc">
+            Mueve tu orbe de energía por la pantalla o toca cada destello antes de que desaparezca. Cuando llegues a 15 señales se abrirá tu sorpresa del día.
+          </p>
+          <div class="legend-pills">
+            <span class="legend-pill">🔵 Calma +10</span>
+            <span class="legend-pill">🔴 Chispa +15</span>
+            <span class="legend-pill">🟣 Señal ∞ +30</span>
+            <span class="legend-pill">💤 Sueño (esquívalo)</span>
+          </div>
+          <button type="button" class="game-action-btn" id="startGameBtn">Iniciar misión ✨</button>
+        </div>
+      </div>
+
+      <p class="game-live-whisper" id="gameWhisper">Tip: cada señal atrapada mantiene tu racha activa ∞</p>
+
+      <!-- RECOMPENSA SECRETA + LABORATORIO DE AURA -->
+      <div class="unlocked-reward-box" id="unlockedRewardBox">
+        <span class="reward-tag">✦ Señal 100% Conectada • Sorpresa Desbloqueada</span>
+        <p class="reward-secret-note">
+          «No importa qué tan lejos estemos ni lo ocupado que esté el día: siempre voy a encontrar la forma de mandarte una señal y estar ahí para ti. Gracias por dejarme ser parte de tus días y tus noches, Manu. ∞»
+        </p>
+
+        <div class="aura-studio">
+          <span class="nov29-letter-eyebrow">🎨 Elige y prueba tu Aura</span>
+          <div class="aura-orb-preview" id="auraOrbPreview"></div>
+          <div class="aura-swatches" id="auraSwatches"></div>
+          <p class="aura-meaning-text" id="auraMeaningText">
+            Toca un color para ver cómo transforma la energía de tu orbe.
+          </p>
+          <button type="button" class="apply-aura-btn" id="applyAuraToStoryBtn">
+            Usar este color en mi Pista 02 ↓
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- PISTA 02 PARA EL CUENTO FINAL -->
+    <!-- PREGUNTA DEL DÍA PARA EL CUENTO FINAL -->
     <div id="dailyQuestionBox" data-day-id="nov-29"></div>
   </main>
 
   <script defer src="../js/particles.js"></script>
   <script defer src="../js/story-vault.js"></script>
   <script>
+    // ================= 1. MÚSICA DE FONDO (SEÑAL DE VIDA - ÑEJO & DÁLMATA) =================
     const dayBgMusic = document.getElementById('dayBgMusic');
     const audioToggle = document.getElementById('audioToggle');
-
     let isBgPlaying = false;
     let userPausedBg = false;
-    const TARGET_VOLUME = 0.75;
+    const TARGET_VOLUME = 0.72;
 
     function updateAudioUI(playing) {
       isBgPlaying = playing;
@@ -101,7 +597,7 @@
     }
 
     function fadeInBgMusic() {
-      dayBgMusic.volume = 0.35;
+      dayBgMusic.volume = 0.3;
       const fadeInterval = setInterval(() => {
         if (dayBgMusic.paused) {
           clearInterval(fadeInterval);
@@ -131,11 +627,18 @@
 
     function removeUnlockListeners() {
       document.removeEventListener('click', startDayMusic);
+      document.removeEventListener('touchstart', startDayMusic);
       document.removeEventListener('keydown', startDayMusic);
     }
 
+    dayBgMusic.addEventListener('error', () => {
+      audioToggle.style.borderColor = '#f43f5e';
+      audioToggle.title = 'No se encontró assets/audio/senal.mp3';
+    });
+
     window.addEventListener('DOMContentLoaded', () => startDayMusic());
     document.addEventListener('click', startDayMusic);
+    document.addEventListener('touchstart', startDayMusic, { passive: true });
     document.addEventListener('keydown', startDayMusic);
 
     audioToggle.addEventListener('click', (e) => {
@@ -153,6 +656,434 @@
             removeUnlockListeners();
           })
           .catch(() => updateAudioUI(false));
+      }
+    });
+
+    // ================= 2. MINI-JUEGO: ATRAPA LAS 15 SEÑALES DE VIDA =================
+    const canvas = document.getElementById('signalGameCanvas');
+    const ctx = canvas.getContext('2d');
+    const gameOverlay = document.getElementById('gameOverlay');
+    const startGameBtn = document.getElementById('startGameBtn');
+    const overlayIcon = document.getElementById('overlayIcon');
+    const overlayHeading = document.getElementById('overlayHeading');
+    const overlayDesc = document.getElementById('overlayDesc');
+    const hudSignals = document.getElementById('hudSignals');
+    const hudScore = document.getElementById('hudScore');
+    const hudBest = document.getElementById('hudBest');
+    const signalProgressFill = document.getElementById('signalProgressFill');
+    const gameWhisper = document.getElementById('gameWhisper');
+    const unlockedRewardBox = document.getElementById('unlockedRewardBox');
+
+    const BEST_SCORE_KEY = 'manu_nov29_best_score';
+    const TARGET_SIGNALS = 15;
+
+    const WHISPERS = [
+      '✨ ¡Primera señal recibida! La conexión empieza a brillar...',
+      '💫 Esa calma tuya que ilumina hasta las noches más largas...',
+      '📡 Señal detectada: a pesar de la distancia, siempre cerca.',
+      '🔮 ¡Energía púrpura! Casi completamos la constelación...',
+      '∞ ¡Conexión completa! Desbloqueaste tu sorpresa de hoy.'
+    ];
+
+    let bestScore = Number(localStorage.getItem(BEST_SCORE_KEY) || 0);
+    hudBest.textContent = bestScore;
+
+    let gameRunning = false;
+    let signalsCaught = 0;
+    let score = 0;
+    let combo = 1;
+    let rewardUnlocked = false;
+    let items = [];
+    let bursts = [];
+    let spawnTimer = 0;
+    let lastTime = 0;
+
+    const collector = {
+      x: 0,
+      y: 0,
+      targetX: 0,
+      targetY: 0,
+      radius: 26,
+      active: false
+    };
+
+    function resizeGameCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!collector.active) {
+        collector.x = rect.width / 2;
+        collector.y = rect.height * 0.72;
+        collector.targetX = collector.x;
+        collector.targetY = collector.y;
+      }
+    }
+
+    window.addEventListener('resize', resizeGameCanvas);
+    resizeGameCanvas();
+
+    function spawnItem() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const roll = Math.random();
+      let type = 'blue';
+
+      if (roll < 0.22) type = 'sleep';
+      else if (roll < 0.42) type = 'purple';
+      else if (roll < 0.70) type = 'red';
+
+      const configs = {
+        blue: { color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.75)', points: 10, radius: 17, symbol: '✦' },
+        red: { color: '#fb7185', glow: 'rgba(244, 63, 94, 0.75)', points: 15, radius: 17, symbol: '✦' },
+        purple: { color: '#c084fc', glow: 'rgba(168, 85, 247, 0.85)', points: 30, radius: 20, symbol: '∞' },
+        sleep: { color: '#94a3b8', glow: 'rgba(100, 116, 139, 0.4)', points: 0, radius: 19, symbol: '💤' }
+      };
+
+      const cfg = configs[type];
+      items.push({
+        type,
+        ...cfg,
+        x: 28 + Math.random() * Math.max(40, rect.width - 56),
+        y: -24,
+        vy: 95 + Math.random() * 85 + signalsCaught * 4,
+        vx: (Math.random() - 0.5) * 45,
+        wobble: Math.random() * Math.PI * 2
+      });
+    }
+
+    function createBurst(x, y, color, text) {
+      for (let i = 0; i < 14; i++) {
+        const angle = (Math.PI * 2 * i) / 14;
+        const speed = 45 + Math.random() * 95;
+        bursts.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color,
+          size: 3 + Math.random() * 3
+        });
+      }
+      if (text) {
+        bursts.push({
+          x,
+          y: y - 10,
+          vx: 0,
+          vy: -38,
+          alpha: 1,
+          color: '#ffffff',
+          label: text
+        });
+      }
+    }
+
+    function updateGameHUD() {
+      hudSignals.textContent = `${Math.min(signalsCaught, TARGET_SIGNALS)} / ${TARGET_SIGNALS}`;
+      hudScore.textContent = `${score} • x${combo}`;
+      const pct = Math.min(100, (signalsCaught / TARGET_SIGNALS) * 100);
+      signalProgressFill.style.width = `${pct}%`;
+
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem(BEST_SCORE_KEY, String(bestScore));
+        hudBest.textContent = bestScore;
+      }
+    }
+
+    function handleCatch(item) {
+      if (item.type === 'sleep') {
+        combo = 1;
+        createBurst(item.x, item.y, '#94a3b8', '💤 Racha reiniciada');
+        gameWhisper.textContent = '💤 ¡Cuidado con el sueño! Tu racha volvió a x1.';
+        updateGameHUD();
+        return;
+      }
+
+      const gained = item.points * combo;
+      score += gained;
+      signalsCaught += 1;
+      combo = Math.min(5, combo + 1);
+
+      createBurst(item.x, item.y, item.color, `+${gained}`);
+
+      if (signalsCaught === 1) gameWhisper.textContent = WHISPERS[0];
+      else if (signalsCaught === 5) gameWhisper.textContent = WHISPERS[1];
+      else if (signalsCaught === 9) gameWhisper.textContent = WHISPERS[2];
+      else if (signalsCaught === 12) gameWhisper.textContent = WHISPERS[3];
+
+      updateGameHUD();
+
+      if (signalsCaught >= TARGET_SIGNALS) {
+        completeMission();
+      }
+    }
+
+    function completeMission() {
+      gameRunning = false;
+      rewardUnlocked = true;
+      gameWhisper.textContent = WHISPERS[4];
+      unlockedRewardBox.classList.add('visible');
+
+      overlayIcon.textContent = '📡∞✨';
+      overlayHeading.textContent = `¡Señal Conectada! (${score} pts)`;
+      overlayDesc.textContent =
+        'Desbloqueaste tu mensaje secreto y tu Laboratorio de Aura aquí abajo. Si quieres superar tu récord, puedes volver a jugar cuando quieras.';
+      startGameBtn.textContent = 'Jugar de nuevo ↻';
+      gameOverlay.classList.remove('hidden');
+
+      setTimeout(() => {
+        unlockedRewardBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 350);
+    }
+
+    function startMission() {
+      startDayMusic();
+      resizeGameCanvas();
+      signalsCaught = 0;
+      score = 0;
+      combo = 1;
+      items = [];
+      bursts = [];
+      spawnTimer = 0;
+      gameRunning = true;
+      collector.active = true;
+      gameOverlay.classList.add('hidden');
+      gameWhisper.textContent = 'Atrapa los destellos luminosos y esquiva las nubes 💤';
+      updateGameHUD();
+      lastTime = performance.now();
+      requestAnimationFrame(gameLoop);
+    }
+
+    startGameBtn.addEventListener('click', startMission);
+
+    function moveCollectorFromPointer(clientX, clientY, allowDirectTap) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+
+      collector.targetX = Math.max(24, Math.min(rect.width - 24, px));
+      collector.targetY = Math.max(24, Math.min(rect.height - 24, py));
+      collector.active = true;
+
+      // Permite también tocar directamente un orbe en pantalla
+      if (allowDirectTap && gameRunning) {
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          const dist = Math.hypot(it.x - px, it.y - py);
+          if (dist <= it.radius + 26) {
+            items.splice(i, 1);
+            handleCatch(it);
+            break;
+          }
+        }
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      moveCollectorFromPointer(e.clientX, e.clientY, true);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' || e.buttons > 0 || e.pressure > 0) {
+        moveCollectorFromPointer(e.clientX, e.clientY, false);
+      }
+    });
+
+    function gameLoop(now) {
+      if (!gameRunning) return;
+
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      // Suavizado del orbe recolector
+      collector.x += (collector.targetX - collector.x) * Math.min(1, dt * 16);
+      collector.y += (collector.targetY - collector.y) * Math.min(1, dt * 16);
+
+      // Generación de señales
+      spawnTimer += dt;
+      const spawnInterval = Math.max(0.45, 0.85 - signalsCaught * 0.02);
+      if (spawnTimer >= spawnInterval) {
+        spawnTimer = 0;
+        spawnItem();
+      }
+
+      // Actualizar y dibujar ítems
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.wobble += dt * 3;
+        it.y += it.vy * dt;
+        it.x += (it.vx + Math.sin(it.wobble) * 24) * dt;
+
+        // Rebote suave en bordes laterales
+        if (it.x < 22) { it.x = 22; it.vx = Math.abs(it.vx); }
+        if (it.x > rect.width - 22) { it.x = rect.width - 22; it.vx = -Math.abs(it.vx); }
+
+        // Colisión con el recolector
+        const dist = Math.hypot(it.x - collector.x, it.y - collector.y);
+        if (dist <= it.radius + collector.radius) {
+          items.splice(i, 1);
+          handleCatch(it);
+          continue;
+        }
+
+        if (it.y > rect.height + 30) {
+          items.splice(i, 1);
+          continue;
+        }
+
+        // Dibujo del destello
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(it.x, it.y, it.radius, 0, Math.PI * 2);
+        ctx.fillStyle = it.type === 'sleep' ? 'rgba(30, 41, 59, 0.9)' : it.color;
+        ctx.shadowColor = it.glow;
+        ctx.shadowBlur = 18;
+        ctx.fill();
+
+        ctx.font = it.type === 'sleep' ? '16px sans-serif' : 'bold 15px Plus Jakarta Sans, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(it.symbol, it.x, it.y + 1);
+        ctx.restore();
+      }
+
+      // Dibujo del orbe recolector de Manu
+      ctx.save();
+      const grad = ctx.createRadialGradient(
+        collector.x - 6, collector.y - 6, 3,
+        collector.x, collector.y, collector.radius
+      );
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.45, '#38bdf8');
+      grad.addColorStop(1, 'rgba(168, 85, 247, 0.15)');
+
+      ctx.beginPath();
+      ctx.arc(collector.x, collector.y, collector.radius, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 24;
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.font = 'bold 14px Plus Jakarta Sans, sans-serif';
+      ctx.fillStyle = '#050914';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('∞', collector.x, collector.y);
+      ctx.restore();
+
+      // Partículas de explosión y textos flotantes
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.alpha -= dt * 1.45;
+
+        if (b.alpha <= 0) {
+          bursts.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, b.alpha);
+        if (b.label) {
+          ctx.font = 'bold 14px Plus Jakarta Sans, sans-serif';
+          ctx.fillStyle = b.color;
+          ctx.textAlign = 'center';
+          ctx.fillText(b.label, b.x, b.y);
+        } else {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+          ctx.fillStyle = b.color;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (gameRunning) {
+        requestAnimationFrame(gameLoop);
+      }
+    }
+
+    // ================= 3. LABORATORIO DE AURA INTERACTIVO =================
+    const AURA_OPTIONS = [
+      {
+        name: 'Azul Infinito',
+        hex: '#38bdf8',
+        glow: 'rgba(56, 189, 248, 0.4)',
+        meaning: 'Calma profunda y serenidad: esa paz que transmites incluso en medio del caos.'
+      },
+      {
+        name: 'Púrpura Cósmico',
+        hex: '#c084fc',
+        glow: 'rgba(192, 132, 252, 0.42)',
+        meaning: 'Magia propia: la mezcla perfecta entre dulzura, fuerza y una vibra inolvidable.'
+      },
+      {
+        name: 'Rosa Estelar',
+        hex: '#f472b6',
+        glow: 'rgba(244, 114, 182, 0.42)',
+        meaning: 'Ternura luminosa: calidez genuina que hace sentir en casa a quien está contigo.'
+      },
+      {
+        name: 'Rojo Carmesí',
+        hex: '#fb7185',
+        glow: 'rgba(251, 113, 133, 0.42)',
+        meaning: 'Pasión y determinación: esa energía con la que persigues cada meta que te propones.'
+      },
+      {
+        name: 'Verde Esmeralda',
+        hex: '#34d399',
+        glow: 'rgba(52, 211, 153, 0.4)',
+        meaning: 'Vida y frescura: un respiro bonito que renueva cualquier día pesado.'
+      },
+      {
+        name: 'Dorado Solar',
+        hex: '#fbbf24',
+        glow: 'rgba(251, 191, 36, 0.4)',
+        meaning: 'Luz propia: imposible pasar desapercibida cuando iluminas todo a tu alrededor.'
+      }
+    ];
+
+    const auraSwatches = document.getElementById('auraSwatches');
+    const auraMeaningText = document.getElementById('auraMeaningText');
+    const applyAuraToStoryBtn = document.getElementById('applyAuraToStoryBtn');
+    let selectedAura = AURA_OPTIONS[0];
+
+    AURA_OPTIONS.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `aura-swatch-btn ${idx === 0 ? 'active' : ''}`;
+      btn.innerHTML = `<span class="swatch-dot" style="background:${opt.hex}; box-shadow:0 0 8px ${opt.hex};"></span>${opt.name}`;
+
+      btn.addEventListener('click', () => {
+        selectedAura = opt;
+        document.querySelectorAll('.aura-swatch-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.style.setProperty('--aura-accent', opt.hex);
+        document.documentElement.style.setProperty('--aura-glow', opt.glow);
+        auraMeaningText.textContent = `${opt.name}: ${opt.meaning}`;
+      });
+
+      auraSwatches.appendChild(btn);
+    });
+
+    applyAuraToStoryBtn.addEventListener('click', () => {
+      const storyInput = document.getElementById('storyAnswerInput');
+      if (storyInput) {
+        storyInput.value = selectedAura.name;
+        storyInput.focus();
+        storyInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     });
   </script>
