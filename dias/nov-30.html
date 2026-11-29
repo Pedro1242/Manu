@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>30 de Noviembre • Invocación del Infinito ∞</title>
+  <title>30 de Noviembre • Compañeros de Aventura ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -18,8 +18,180 @@
       --spirit-glow: rgba(56, 189, 248, 0.38);
     }
 
+    /* 1. POSTAL DUAL DE VIAJE (2 FOTOS) */
+    .travel-duo-section {
+      max-width: 780px;
+      margin: 0 auto 38px;
+      padding: 26px 22px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(11, 18, 40, 0.9), rgba(21, 13, 44, 0.93));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.68), 0 0 28px rgba(168, 85, 247, 0.14);
+    }
+
+    .travel-duo-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .travel-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gojo-cyan);
+      margin-bottom: 6px;
+    }
+
+    .travel-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .travel-lead {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .travel-photos-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .travel-photo-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 270px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      background: #070b1a;
+    }
+
+    .travel-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .travel-photo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-pin-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(5, 9, 22, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    /* BOLETO INTERACTIVO CON 3 SELLOS */
+    .adventure-ticket {
+      padding: 18px 18px 16px;
+      border-radius: 20px;
+      background: rgba(5, 9, 22, 0.78);
+      border: 1px dashed rgba(168, 85, 247, 0.48);
+    }
+
+    .ticket-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: #d8b4fe;
+    }
+
+    .stamps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stamp-btn {
+      padding: 12px 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(26, 16, 52, 0.85));
+      color: #e2e8f0;
+      font-family: var(--font-body);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .stamp-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .stamp-btn.stamped {
+      border-color: #38bdf8;
+      background: linear-gradient(145deg, rgba(14, 42, 71, 0.9), rgba(38, 18, 68, 0.92));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .stamp-icon {
+      font-size: 1.45rem;
+    }
+
+    .stamp-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stamp-status {
+      font-size: 0.7rem;
+      color: var(--gojo-cyan);
+    }
+
+    .ticket-reveal-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.9rem;
+      color: #f1f5f9;
+      line-height: 1.6;
+      text-align: center;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 2. ARENA DEL GUARDIÁN ESPIRITUAL (MASCOTA) */
     .summon-arena {
-      max-width: 750px;
+      max-width: 780px;
       margin: 0 auto 46px;
       padding: 32px 24px;
       border-radius: 28px;
@@ -30,26 +202,29 @@
       text-align: center;
     }
 
-    /* FASE 1: SELLO DE CARGA TÁCTIL */
+    .summon-section-head {
+      margin-bottom: 20px;
+    }
+
     .seal-charge-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 10px 10px 4px;
+      padding: 6px 10px 4px;
     }
 
     .seal-instruction {
-      font-size: 0.98rem;
-      color: #e2e8f0;
-      margin-bottom: 24px;
-      max-width: 440px;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      max-width: 450px;
       line-height: 1.6;
     }
 
     .seal-core-btn {
       position: relative;
-      width: 180px;
-      height: 180px;
+      width: 172px;
+      height: 172px;
       border-radius: 50%;
       border: 2px solid rgba(56, 189, 248, 0.55);
       background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.16) 55%, rgba(5, 9, 22, 0.95));
@@ -99,7 +274,7 @@
     }
 
     .seal-symbol {
-      font-size: 2.6rem;
+      font-size: 2.5rem;
       line-height: 1;
       text-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
     }
@@ -112,8 +287,8 @@
     }
 
     .seal-hint {
-      margin-top: 20px;
-      font-size: 0.78rem;
+      margin-top: 18px;
+      font-size: 0.76rem;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--text-secondary);
@@ -134,7 +309,7 @@
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .ritual-dot {
@@ -167,11 +342,11 @@
 
     .ritual-q-title {
       font-family: var(--font-display);
-      font-size: clamp(1.16rem, 2.4vw, 1.46rem);
+      font-size: clamp(1.14rem, 2.4vw, 1.44rem);
       color: #ffffff;
       text-align: center;
       line-height: 1.38;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .ritual-options-grid {
@@ -181,13 +356,13 @@
     }
 
     .ritual-option-btn {
-      padding: 16px 16px;
+      padding: 15px 16px;
       border-radius: 18px;
       border: 1px solid rgba(148, 163, 184, 0.24);
       background: linear-gradient(150deg, rgba(15, 23, 42, 0.88), rgba(26, 16, 52, 0.88));
       color: #f8fafc;
       font-family: var(--font-body);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       line-height: 1.48;
       text-align: left;
       cursor: pointer;
@@ -204,17 +379,17 @@
     }
 
     .option-glyph {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       flex-shrink: 0;
     }
 
-    /* FASE INTERMEDIA: SELLO GIRANDO */
+    /* SELLO GIRANDO */
     .summoning-seal-stage {
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 36px 20px;
+      padding: 34px 20px;
       text-align: center;
     }
 
@@ -223,15 +398,15 @@
     }
 
     .cursed-seal-ring {
-      width: 132px;
-      height: 132px;
+      width: 128px;
+      height: 128px;
       border-radius: 50%;
       border: 2px dashed #38bdf8;
       box-shadow: 0 0 32px rgba(56, 189, 248, 0.55), inset 0 0 28px rgba(168, 85, 247, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.3rem;
+      font-size: 2.2rem;
       color: #ffffff;
       margin-bottom: 16px;
       animation: spinSeal 1.8s linear infinite;
@@ -255,8 +430,8 @@
 
     .spirit-avatar-box {
       position: relative;
-      width: 124px;
-      height: 124px;
+      width: 120px;
+      height: 120px;
       margin: 0 auto 14px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.25), var(--spirit-glow) 62%, rgba(6, 10, 24, 0.96));
@@ -265,7 +440,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.6rem;
+      font-size: 3.5rem;
       cursor: pointer;
       user-select: none;
       transition: transform 0.2s ease;
@@ -298,14 +473,14 @@
 
     .spirit-title {
       font-family: var(--font-display);
-      font-size: clamp(1.48rem, 3vw, 2.05rem);
+      font-size: clamp(1.45rem, 3vw, 2rem);
       color: #ffffff;
       margin-bottom: 10px;
     }
 
     .spirit-lore {
-      font-size: 0.97rem;
-      line-height: 1.78;
+      font-size: 0.96rem;
+      line-height: 1.76;
       color: #e2e8f0;
       max-width: 560px;
       margin: 0 auto 18px;
@@ -316,7 +491,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       max-width: 490px;
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
     }
 
     .stat-chip {
@@ -336,7 +511,7 @@
     }
 
     .stat-chip strong {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #ffffff;
     }
 
@@ -348,7 +523,6 @@
       margin-bottom: 14px;
     }
 
-    /* Barra de Afinidad */
     .affinity-box {
       max-width: 430px;
       margin: 0 auto 16px;
@@ -381,7 +555,6 @@
       transition: width 0.35s ease;
     }
 
-    /* Botones de interacción con el compañero */
     .care-actions-row {
       display: flex;
       flex-wrap: wrap;
@@ -409,11 +582,10 @@
       box-shadow: 0 6px 18px var(--spirit-glow);
     }
 
-    /* Dedicatoria de buenos días desbloqueada al 100% */
     .morning-dedication-card {
       display: none;
-      margin: 20px auto 22px;
-      padding: 22px 22px;
+      margin: 18px auto 22px;
+      padding: 20px 22px;
       max-width: 560px;
       border-radius: 20px;
       background: linear-gradient(155deg, rgba(16, 26, 56, 0.9), rgba(34, 15, 58, 0.92));
@@ -438,8 +610,8 @@
     }
 
     .morning-text {
-      font-size: 0.97rem;
-      line-height: 1.78;
+      font-size: 0.96rem;
+      line-height: 1.76;
       color: #f8fafc;
     }
 
@@ -490,13 +662,23 @@
       cursor: pointer;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
+      .travel-photos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .travel-photo-card {
+        height: 240px;
+      }
+
+      .stamps-row,
       .ritual-options-grid {
         grid-template-columns: 1fr;
       }
 
+      .travel-duo-section,
       .summon-arena {
-        padding: 24px 16px;
+        padding: 22px 16px;
       }
     }
   </style>
@@ -528,20 +710,85 @@
       <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
     </div>
 
-    <!-- ENCABEZADO CORTO Y DIRECTO AL RITUAL -->
+    <!-- ENCABEZADO CORTO -->
     <header class="day-hero-header">
       <div class="gojo-cameo-arch float-gentle">
         <img src="../assets/img/mini satoru2.gif" alt="Satoru Gojo" />
       </div>
       <span class="day-eyebrow">30 de Noviembre • Antesala de Diciembre</span>
-      <h1 class="day-title">Tu Compañero de Aventura</h1>
+      <h1 class="day-title">Compañeros de Aventura</h1>
       <p class="day-intro-lead">
-        Hoy no hay cartas largas al inicio: rompe el sello y descubre qué espíritu eligió caminar contigo en diciembre ∞
+        Mañana empiezan los 24 sobres de diciembre. Hoy celebramos el camino compartido y despertamos a tu guardián para este mes ∞
       </p>
     </header>
 
-    <!-- ARENA INTERACTIVA -->
+    <!-- BLOQUE 1: RECUERDO REAL EN RUTA + BOLETO DE SELLOS INTERACTIVOS -->
+    <section class="travel-duo-section" aria-label="Recuerdo de viaje juntos">
+      <div class="travel-duo-header">
+        <span class="travel-eyebrow">01 • En la vida real</span>
+        <h2 class="travel-heading">Mi compañera favorita de ruta</h2>
+        <p class="travel-lead">
+          Antes de invocar cualquier espíritu de ficción, la verdad es que cualquier trayecto contigo —hasta un simple viaje en bus— se vuelve mi plan favorito.
+        </p>
+      </div>
+
+      <div class="travel-photos-grid">
+        <figure class="travel-photo-card">
+          <img
+            src="../assets/img/nov-30-1.jpeg"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='../assets/img/nov-30-1.jpg';}"
+            alt="Viajando juntos"
+          />
+          <figcaption class="photo-pin-tag">🚌 En ruta juntos ∞</figcaption>
+        </figure>
+
+        <figure class="travel-photo-card">
+          <img
+            src="../assets/img/nov-30-2.jpeg"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='../assets/img/nov-30-2.jpg';}"
+            alt="Aventura en el camino"
+          />
+          <figcaption class="photo-pin-tag">✌️ Tu vibra siempre</figcaption>
+        </figure>
+      </div>
+
+      <!-- BOLETO INTERACTIVO CON 3 SELLOS -->
+      <div class="adventure-ticket">
+        <div class="ticket-top-row">
+          <span>🎫 Boleto del Infinito • Pasajero: Manu</span>
+          <span id="stampsCounterText">Sellos activados: 0 / 3</span>
+        </div>
+
+        <div class="stamps-row">
+          <button type="button" class="stamp-btn" data-stamp="0">
+            <span class="stamp-icon">🚌</span>
+            <span class="stamp-title">El trayecto</span>
+            <span class="stamp-status">Toca para sellar</span>
+          </button>
+          <button type="button" class="stamp-btn" data-stamp="1">
+            <span class="stamp-icon">✌️</span>
+            <span class="stamp-title">Tu compañía</span>
+            <span class="stamp-status">Toca para sellar</span>
+          </button>
+          <button type="button" class="stamp-btn" data-stamp="2">
+            <span class="stamp-icon">🗺️</span>
+            <span class="stamp-title">Lo que viene</span>
+            <span class="stamp-status">Toca para sellar</span>
+          </button>
+        </div>
+
+        <div class="ticket-reveal-msg" id="ticketRevealMsg">
+          Toca los 3 sellos de tu boleto para desbloquear cada nota de viaje ✦
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: RITUAL DEL GUARDIÁN ESPIRITUAL -->
     <section class="summon-arena" id="summonArena" aria-label="Invocación interactiva">
+      <div class="summon-section-head">
+        <span class="travel-eyebrow">02 • Ritual del Infinito</span>
+        <h2 class="travel-heading">Invoca a tu Guardián para Diciembre</h2>
+      </div>
 
       <!-- FASE 1: MANTÉN PRESIONADO EL SELLO -->
       <div class="seal-charge-stage" id="sealChargeStage">
@@ -576,11 +823,11 @@
           <span class="ritual-dot"></span>
         </div>
         <span class="ritual-step-label" id="ritualStepLabel">Paso 1 de 4</span>
-        <h2 class="ritual-q-title" id="ritualQTitle"></h2>
+        <h3 class="ritual-q-title" id="ritualQTitle"></h3>
         <div class="ritual-options-grid" id="ritualOptionsGrid"></div>
       </div>
 
-      <!-- PANTALLA INTERMEDIA: SELLO GIRANDO -->
+      <!-- SELLO GIRANDO -->
       <div class="summoning-seal-stage" id="summoningSealStage">
         <div class="cursed-seal-ring">∞</div>
         <h3 class="ritual-q-title">Canalizando tu energía...</h3>
@@ -591,7 +838,7 @@
       <div class="companion-stage" id="companionStage">
         <div class="spirit-avatar-box" id="spiritAvatar" title="Tócame para acariciarme">🦊</div>
         <span class="spirit-rank-pill" id="spiritRank">Espíritu Astral • Rango Especial</span>
-        <h2 class="spirit-title" id="spiritTitle">Zorro Ártico de Nieve</h2>
+        <h3 class="spirit-title" id="spiritTitle">Zorro Ártico de Nieve</h3>
         <p class="spirit-lore" id="spiritLore"></p>
 
         <div class="companion-stats">
@@ -733,7 +980,37 @@
       }
     });
 
-    // ================= 2. FASE 1: CARGA TÁCTIL DEL SELLO =================
+    // ================= 2. BOLETO DE AVENTURA (3 SELLOS INTERACTIVOS) =================
+    const STAMP_NOTES = [
+      '🚌 «No importa qué tan largo sea el camino ni el tráfico: contigo cualquier trayecto se pasa volando.»',
+      '✌️ «Me encanta esa forma tuya de volver divertido hasta el momento más simple con solo una mirada o una risa.»',
+      '🗺️ «Este boleto sigue abierto para todos los lugares que nos faltan por conocer en tus 20 años. ∞»'
+    ];
+
+    const stampBtns = Array.from(document.querySelectorAll('.stamp-btn'));
+    const stampsCounterText = document.getElementById('stampsCounterText');
+    const ticketRevealMsg = document.getElementById('ticketRevealMsg');
+    const stampedSet = new Set();
+
+    stampBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        startDayMusic();
+        const idx = Number(btn.dataset.stamp);
+        stampedSet.add(idx);
+        btn.classList.add('stamped');
+        btn.querySelector('.stamp-status').textContent = '✓ Sellado';
+
+        stampsCounterText.textContent = `Sellos activados: ${stampedSet.size} / 3`;
+        ticketRevealMsg.textContent = STAMP_NOTES[idx];
+
+        if (window.emitCursedWave) {
+          const rect = btn.getBoundingClientRect();
+          window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+        }
+      });
+    });
+
+    // ================= 3. FASE 1: CARGA TÁCTIL DEL SELLO =================
     const sealChargeStage = document.getElementById('sealChargeStage');
     const sealCoreBtn = document.getElementById('sealCoreBtn');
     const sealRingProgress = document.getElementById('sealRingProgress');
@@ -805,7 +1082,7 @@
       });
     });
 
-    // ================= 3. FASE 2: 4 PREGUNTAS CON ALMA =================
+    // ================= 4. FASE 2: 4 PREGUNTAS CON ALMA =================
     const RITUAL_QUESTIONS = [
       {
         step: 'Paso 1 de 4 • El escenario',
