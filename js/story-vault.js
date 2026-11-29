@@ -9,10 +9,10 @@
   let unlockDate = null;
   if (match[2]) {
     const dayNum = String(match[2]).padStart(2, '0');
-    unlockDate = new Date(`2026-11-${dayNum}T00:00:00-05:00`);
+    unlockDate = new Date(`2026-11-${dayNum}T10:00:00-05:00`);
   } else if (match[3]) {
     const dayNum = String(match[3]).padStart(2, '0');
-    unlockDate = new Date(`2026-12-${dayNum}T00:00:00-05:00`);
+    unlockDate = new Date(`2026-12-${dayNum}T10:00:00-05:00`);
   }
 
   const forcedConstruction = document.body?.dataset?.construction === 'true';
