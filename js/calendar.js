@@ -13,7 +13,7 @@ const NOVEMBER_DAYS = [
     symbol: '∞ ✦ ∞',
     file: 'dias/nov-28.html',
     specialClass: 'birthday-special',
-    unlockDate: new Date('2026-11-28T00:00:00-05:00')
+    unlockDate: new Date('2026-11-28T10:00:00-05:00')
   },
   {
     day: 29,
@@ -22,7 +22,7 @@ const NOVEMBER_DAYS = [
     symbol: '✦ ∞ ✦',
     file: 'dias/nov-29.html',
     specialClass: 'featured-nov',
-    unlockDate: new Date('2026-11-29T00:00:00-05:00')
+    unlockDate: new Date('2026-11-29T10:00:00-05:00')
   },
   {
     day: 30,
@@ -31,7 +31,7 @@ const NOVEMBER_DAYS = [
     symbol: '✦',
     file: 'dias/nov-30.html',
     specialClass: 'featured-nov',
-    unlockDate: new Date('2026-11-30T00:00:00-05:00')
+    unlockDate: new Date('2026-11-30T10:00:00-05:00')
   }
 ];
 
@@ -148,6 +148,7 @@ function isDayLocked(unlockDate) {
 function configurePortal(portal, item) {
   const locked = isDayLocked(item.unlockDate);
   portal.classList.toggle('is-locked', locked);
+  portal.dataset.unlockTs = String(item.unlockDate.getTime());
 
   portal.innerHTML = `
     <span class="day-symbol">${locked ? '🔒' : item.symbol}</span>
@@ -206,7 +207,7 @@ function buildAdventCalendar() {
       fullDateLabel: `${day} de Diciembre`,
       symbol: day % 2 === 0 ? '∞' : '✦',
       file: `dias/dia-${day}.html`,
-      unlockDate: new Date(`2026-12-${paddedDay}T00:00:00-05:00`)
+      unlockDate: new Date(`2026-12-${paddedDay}T10:00:00-05:00`)
     };
 
     const portal = document.createElement('a');
@@ -221,12 +222,12 @@ function buildAdventCalendar() {
 
 buildAdventCalendar();
 
-// Revisa cada 30 segundos por si llega la medianoche mientras está abierto
+// Revisa cada 30 segundos por si llegan las 10:00 a. m. mientras está abierto
 setInterval(() => {
-  const anyNewlyUnlocked = document.querySelectorAll('.day-portal.is-locked').length;
-  if (anyNewlyUnlocked > 0) {
-    const shouldRefresh = NOVEMBER_DAYS.some(
-      (d) => !isDayLocked(d.unlockDate) && document.querySelector(`a[href="${d.file}"].is-locked`)
+  const lockedPortals = Array.from(document.querySelectorAll('.day-portal.is-locked'));
+  if (lockedPortals.length > 0) {
+    const shouldRefresh = lockedPortals.some(
+      (portal) => !isDayLocked(new Date(Number(portal.dataset.unlockTs)))
     );
     if (shouldRefresh) buildAdventCalendar();
   }
