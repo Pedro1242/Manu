@@ -19,11 +19,11 @@
     }
 
     .summon-arena {
-      max-width: 720px;
-      margin: 0 auto 44px;
-      padding: 30px 22px;
+      max-width: 750px;
+      margin: 0 auto 46px;
+      padding: 32px 24px;
       border-radius: 28px;
-      background: linear-gradient(165deg, rgba(8, 14, 32, 0.92), rgba(22, 12, 46, 0.95));
+      background: linear-gradient(165deg, rgba(8, 14, 32, 0.93), rgba(22, 12, 46, 0.95));
       border: 1.5px solid var(--spirit-color);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 34px var(--spirit-glow);
       transition: border-color 0.45s ease, box-shadow 0.45s ease;
@@ -35,20 +35,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 10px 6px;
+      padding: 10px 10px 4px;
     }
 
     .seal-instruction {
-      font-size: 0.95rem;
-      color: #cbd5e1;
+      font-size: 0.98rem;
+      color: #e2e8f0;
       margin-bottom: 24px;
-      max-width: 420px;
+      max-width: 440px;
+      line-height: 1.6;
     }
 
     .seal-core-btn {
       position: relative;
-      width: 176px;
-      height: 176px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
       border: 2px solid rgba(56, 189, 248, 0.55);
       background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.16) 55%, rgba(5, 9, 22, 0.95));
@@ -69,7 +70,7 @@
     .seal-core-btn:active,
     .seal-core-btn.charging {
       transform: scale(0.95);
-      box-shadow: 0 0 52px rgba(56, 189, 248, 0.72), inset 0 0 36px rgba(168, 85, 247, 0.7);
+      box-shadow: 0 0 54px rgba(56, 189, 248, 0.75), inset 0 0 36px rgba(168, 85, 247, 0.72);
     }
 
     .seal-ring-svg {
@@ -98,9 +99,9 @@
     }
 
     .seal-symbol {
-      font-size: 2.5rem;
+      font-size: 2.6rem;
       line-height: 1;
-      text-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
     }
 
     .seal-pct {
@@ -118,26 +119,27 @@
       color: var(--text-secondary);
     }
 
-    /* FASE 2: 3 ELECCIONES VISUALES RÁPIDAS */
-    .quick-choices-stage {
+    /* FASE 2: 4 PREGUNTAS DEL RITUAL */
+    .ritual-quiz-stage {
       display: none;
+      text-align: left;
       animation: domainReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .quick-choices-stage.active {
+    .ritual-quiz-stage.active {
       display: block;
     }
 
     .ritual-dots {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
     .ritual-dot {
-      width: 36px;
-      height: 5px;
+      width: 38px;
+      height: 6px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.22);
       transition: all 0.3s ease;
@@ -152,50 +154,96 @@
       background: linear-gradient(90deg, #38bdf8, #a855f7);
     }
 
-    .quick-q-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.2rem, 2.6vw, 1.55rem);
-      color: #ffffff;
-      margin-bottom: 18px;
+    .ritual-step-label {
+      display: block;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gojo-cyan);
+      margin-bottom: 8px;
     }
 
-    .quick-grid {
+    .ritual-q-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.16rem, 2.4vw, 1.46rem);
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.38;
+      margin-bottom: 20px;
+    }
+
+    .ritual-options-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
-    .quick-card-btn {
-      padding: 18px 14px;
+    .ritual-option-btn {
+      padding: 16px 16px;
       border-radius: 18px;
       border: 1px solid rgba(148, 163, 184, 0.24);
       background: linear-gradient(150deg, rgba(15, 23, 42, 0.88), rgba(26, 16, 52, 0.88));
       color: #f8fafc;
       font-family: var(--font-body);
+      font-size: 0.93rem;
+      line-height: 1.48;
+      text-align: left;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 13px;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .quick-card-btn:hover {
-      transform: translateY(-3px);
+    .ritual-option-btn:hover {
+      transform: translateY(-2px);
       border-color: rgba(56, 189, 248, 0.78);
       box-shadow: 0 12px 26px rgba(56, 189, 248, 0.2);
     }
 
-    .quick-card-emoji {
-      font-size: 2rem;
+    .option-glyph {
+      font-size: 1.55rem;
+      flex-shrink: 0;
     }
 
-    .quick-card-label {
-      font-size: 0.92rem;
-      font-weight: 600;
+    /* FASE INTERMEDIA: SELLO GIRANDO */
+    .summoning-seal-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+      text-align: center;
     }
 
-    /* FASE 3: COMPAÑERO VIVO E INTERACTIVO */
+    .summoning-seal-stage.active {
+      display: flex;
+    }
+
+    .cursed-seal-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 2px dashed #38bdf8;
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.55), inset 0 0 28px rgba(168, 85, 247, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      color: #ffffff;
+      margin-bottom: 16px;
+      animation: spinSeal 1.8s linear infinite;
+    }
+
+    @keyframes spinSeal {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+
+    /* FASE 3: COMPAÑERO INVOCADO + INTERACCIÓN + NOTA BONITA */
     .companion-stage {
       display: none;
       animation: domainReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -250,9 +298,46 @@
 
     .spirit-title {
       font-family: var(--font-display);
-      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-size: clamp(1.48rem, 3vw, 2.05rem);
       color: #ffffff;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .spirit-lore {
+      font-size: 0.97rem;
+      line-height: 1.78;
+      color: #e2e8f0;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    .companion-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 490px;
+      margin: 0 auto 20px;
+    }
+
+    .stat-chip {
+      padding: 10px 8px;
+      border-radius: 14px;
+      background: rgba(5, 9, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .stat-chip span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .stat-chip strong {
+      font-size: 0.9rem;
+      color: #ffffff;
     }
 
     .spirit-reaction-bubble {
@@ -260,12 +345,12 @@
       font-size: 0.92rem;
       color: #bae6fd;
       font-style: italic;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     /* Barra de Afinidad */
     .affinity-box {
-      max-width: 420px;
+      max-width: 430px;
       margin: 0 auto 16px;
     }
 
@@ -324,31 +409,48 @@
       box-shadow: 0 6px 18px var(--spirit-glow);
     }
 
-    /* Nota corta desbloqueada al 100% */
-    .unlocked-short-note {
+    /* Dedicatoria de buenos días desbloqueada al 100% */
+    .morning-dedication-card {
       display: none;
-      margin: 18px auto 20px;
-      padding: 18px 20px;
-      max-width: 540px;
-      border-radius: 18px;
-      background: rgba(5, 9, 22, 0.78);
-      border: 1px solid rgba(216, 180, 254, 0.45);
-      font-size: 0.95rem;
-      line-height: 1.7;
+      margin: 20px auto 22px;
+      padding: 22px 22px;
+      max-width: 560px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(16, 26, 56, 0.9), rgba(34, 15, 58, 0.92));
+      border: 1px solid rgba(216, 180, 254, 0.5);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      text-align: left;
+      animation: domainReveal 0.55s ease forwards;
+    }
+
+    .morning-dedication-card.visible {
+      display: block;
+    }
+
+    .morning-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #f0abfc;
+      margin-bottom: 8px;
+    }
+
+    .morning-text {
+      font-size: 0.97rem;
+      line-height: 1.78;
       color: #f8fafc;
-      animation: domainReveal 0.5s ease forwards;
     }
 
-    .unlocked-short-note.visible {
+    .morning-sign {
       display: block;
-    }
-
-    .unlocked-short-note small {
-      display: block;
-      margin-top: 8px;
+      margin-top: 12px;
+      text-align: right;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 1.5px;
       color: #d8b4fe;
-      font-weight: 600;
-      letter-spacing: 1px;
     }
 
     .companion-footer-btns {
@@ -388,9 +490,13 @@
       cursor: pointer;
     }
 
-    @media (max-width: 540px) {
-      .quick-grid {
+    @media (max-width: 600px) {
+      .ritual-options-grid {
         grid-template-columns: 1fr;
+      }
+
+      .summon-arena {
+        padding: 24px 16px;
       }
     }
   </style>
@@ -422,25 +528,25 @@
       <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
     </div>
 
-    <!-- ENCABEZADO CORTO Y DIRECTO -->
+    <!-- ENCABEZADO CORTO Y DIRECTO AL RITUAL -->
     <header class="day-hero-header">
       <div class="gojo-cameo-arch float-gentle">
         <img src="../assets/img/mini satoru2.gif" alt="Satoru Gojo" />
       </div>
-      <span class="day-eyebrow">30 de Noviembre • Pista 03</span>
-      <h1 class="day-title">Tu Guardián para Diciembre</h1>
+      <span class="day-eyebrow">30 de Noviembre • Antesala de Diciembre</span>
+      <h1 class="day-title">Tu Compañero de Aventura</h1>
       <p class="day-intro-lead">
-        Mañana empiezan los 24 sobres de diciembre. Antes, invoca al espíritu compañero que va a caminar contigo este mes.
+        Hoy no hay cartas largas al inicio: rompe el sello y descubre qué espíritu eligió caminar contigo en diciembre ∞
       </p>
     </header>
 
-    <!-- ARENA INTERACTIVA DIRECTA -->
+    <!-- ARENA INTERACTIVA -->
     <section class="summon-arena" id="summonArena" aria-label="Invocación interactiva">
 
       <!-- FASE 1: MANTÉN PRESIONADO EL SELLO -->
       <div class="seal-charge-stage" id="sealChargeStage">
         <p class="seal-instruction">
-          Mantén presionado el sello (o tócalo varias veces) para despertar tu energía ∞
+          Mantén presionado el sello (o tócalo varias veces) para despertar tu energía y abrir el ritual ✨
         </p>
 
         <button type="button" class="seal-core-btn" id="sealCoreBtn" aria-label="Cargar sello de invocación">
@@ -461,24 +567,50 @@
         <span class="seal-hint" id="sealHintText">Canaliza hasta el 100%</span>
       </div>
 
-      <!-- FASE 2: 3 ELECCIONES VISUALES RÁPIDAS -->
-      <div class="quick-choices-stage" id="quickChoicesStage">
+      <!-- FASE 2: 4 PREGUNTAS CON ALMA -->
+      <div class="ritual-quiz-stage" id="ritualQuizStage">
         <div class="ritual-dots" id="ritualDots">
           <span class="ritual-dot active"></span>
           <span class="ritual-dot"></span>
           <span class="ritual-dot"></span>
+          <span class="ritual-dot"></span>
         </div>
-        <h2 class="quick-q-title" id="quickQTitle">¿Dónde aparece tu compañero?</h2>
-        <div class="quick-grid" id="quickGrid"></div>
+        <span class="ritual-step-label" id="ritualStepLabel">Paso 1 de 4</span>
+        <h2 class="ritual-q-title" id="ritualQTitle"></h2>
+        <div class="ritual-options-grid" id="ritualOptionsGrid"></div>
       </div>
 
-      <!-- FASE 3: COMPAÑERO INVOCADO + INTERACCIÓN -->
+      <!-- PANTALLA INTERMEDIA: SELLO GIRANDO -->
+      <div class="summoning-seal-stage" id="summoningSealStage">
+        <div class="cursed-seal-ring">∞</div>
+        <h3 class="ritual-q-title">Canalizando tu energía...</h3>
+        <p class="seal-instruction">Tu espíritu compañero está cruzando el umbral ✦</p>
+      </div>
+
+      <!-- FASE 3: COMPAÑERO INVOCADO + INTERACCIÓN + DEDICATORIA -->
       <div class="companion-stage" id="companionStage">
-        <div class="spirit-avatar-box" id="spiritAvatar" title="Tócame">🦊</div>
+        <div class="spirit-avatar-box" id="spiritAvatar" title="Tócame para acariciarme">🦊</div>
         <span class="spirit-rank-pill" id="spiritRank">Espíritu Astral • Rango Especial</span>
         <h2 class="spirit-title" id="spiritTitle">Zorro Ártico de Nieve</h2>
+        <p class="spirit-lore" id="spiritLore"></p>
+
+        <div class="companion-stats">
+          <div class="stat-chip">
+            <span>Vínculo</span>
+            <strong id="statBond">Telepático ∞</strong>
+          </div>
+          <div class="stat-chip">
+            <span>Don Especial</span>
+            <strong id="statGift">Intuición Pura</strong>
+          </div>
+          <div class="stat-chip">
+            <span>Energía</span>
+            <strong id="statEnergy">Calma Estelar</strong>
+          </div>
+        </div>
+
         <p class="spirit-reaction-bubble" id="spiritReaction">
-          ¡Apareció! Interactúa con él para subir vuestro vínculo al 100% ✦
+          ¡Apareció! Consiéntelo aquí abajo para subir vuestro vínculo al 100% y abrir tu nota de hoy ✦
         </p>
 
         <div class="affinity-box">
@@ -497,14 +629,15 @@
           <button type="button" class="care-btn" data-action="energy">🔮 Dar energía ∞</button>
         </div>
 
-        <div class="unlocked-short-note" id="unlockedShortNote">
-          <span id="shortNoteBody"></span>
-          <small>— Pedro ∞</small>
+        <div class="morning-dedication-card" id="morningDedicationCard">
+          <span class="morning-tag">☀️ Buenos días, Manu • 30 de Noviembre</span>
+          <p class="morning-text" id="morningText"></p>
+          <span class="morning-sign">Con mucho cariño, Pedro ∞</span>
         </div>
 
         <div class="companion-footer-btns">
           <button type="button" class="save-spirit-btn" id="saveSpiritBtn">
-            Guardar en mi Pista 03 ✦
+            Guardar este compañero en mi Pista 03 ✦
           </button>
           <button type="button" class="reset-spirit-btn" id="resetSpiritBtn">
             Invocar otro ↻
@@ -632,7 +765,7 @@
 
         setTimeout(() => {
           sealChargeStage.style.display = 'none';
-          startQuickChoices();
+          startRitualQuiz();
         }, 420);
       }
     }
@@ -641,7 +774,7 @@
       if (!isHoldingSeal || sealCompleted) return;
       const dt = Math.min(0.05, (now - lastChargeFrame) / 1000);
       lastChargeFrame = now;
-      chargeValue += dt * 72; // ~1.4s manteniendo presionado
+      chargeValue += dt * 74;
       updateSealUI();
       if (!sealCompleted) requestAnimationFrame(chargeLoop);
     }
@@ -653,7 +786,6 @@
 
       isHoldingSeal = true;
       sealCoreBtn.classList.add('charging');
-      // Cada toque también suma +26% por si prefiere tocar rápido en vez de mantener
       chargeValue += 26;
       updateSealUI();
 
@@ -673,33 +805,46 @@
       });
     });
 
-    // ================= 3. FASE 2: 3 ELECCIONES VISUALES RÁPIDAS =================
-    const QUICK_STEPS = [
+    // ================= 3. FASE 2: 4 PREGUNTAS CON ALMA =================
+    const RITUAL_QUESTIONS = [
       {
-        title: '1/3 • ¿Dónde aparece tu compañero?',
+        step: 'Paso 1 de 4 • El escenario',
+        title: 'Si pudiéramos pausar el reloj hoy a las 10:00 a. m. y escaparnos sin mirar el celular, ¿qué plan elegirías?',
         options: [
-          { emoji: '🌌', label: 'Bajo las estrellas', trait: 'mystic' },
-          { emoji: '🌲', label: 'Bosque con neblina', trait: 'loyal' },
-          { emoji: '🌊', label: 'Frente al mar', trait: 'playful' },
-          { emoji: '🌧️', label: 'Tarde de lluvia', trait: 'wise' }
+          { glyph: '🌌', text: 'Un mirador tranquilo viendo cómo caen las estrellas', trait: 'mystic' },
+          { glyph: '🌲', text: 'Caminar por un bosque frío con neblina y silencio', trait: 'loyal' },
+          { glyph: '🌊', text: 'Sentarnos frente al mar escuchando las olas romper', trait: 'playful' },
+          { glyph: '☕', text: 'Un café escondido mientras afuera cae un aguacero', trait: 'wise' }
         ]
       },
       {
-        title: '2/3 • ¿Qué objeto lo atrae?',
+        step: 'Paso 2 de 4 • Tu refugio',
+        title: 'En esas noches largas de estudio o días pesados, ¿qué es lo que más te recarga el alma?',
         options: [
-          { emoji: '🧭', label: 'Una brújula', trait: 'loyal' },
-          { emoji: '🎧', label: 'Unos audífonos', trait: 'playful' },
-          { emoji: '🔮', label: 'Un cristal azul', trait: 'mystic' },
-          { emoji: '🕯️', label: 'Una linterna cálida', trait: 'wise' }
+          { glyph: '🎧', text: 'Ponerme audífonos y perderme en mi canción favorita', trait: 'dreamy' },
+          { glyph: '🛡️', text: 'Saber que hay alguien ahí, firme, sin importar la distancia', trait: 'loyal' },
+          { glyph: '✨', text: 'Una charla espontánea que me saque una risa de la nada', trait: 'playful' },
+          { glyph: '🕯️', text: 'Quedarme en calma, ordenando mis ideas a mi propio ritmo', trait: 'wise' }
         ]
       },
       {
-        title: '3/3 • ¿Qué energía comparten?',
+        step: 'Paso 3 de 4 • Tu esencia',
+        title: 'Si tu energía tuviera forma propia apenas entras a un lugar, ¿cómo se sentiría?',
         options: [
-          { emoji: '❄️', label: 'Calma misteriosa', trait: 'mystic' },
-          { emoji: '⚡', label: 'Fuerza imparable', trait: 'loyal' },
-          { emoji: '🌙', label: 'Sabiduría nocturna', trait: 'wise' },
-          { emoji: '✨', label: 'Chispa juguetona', trait: 'playful' }
+          { glyph: '🔮', text: 'Serena y magnética: de las que calman todo sin hacer ruido', trait: 'mystic' },
+          { glyph: '🔥', text: 'Decidida y valiente: lista para comerse el mundo a los 20', trait: 'loyal' },
+          { glyph: '🌙', text: 'Dulce y protectora: como un abrazo seguro en la madrugada', trait: 'dreamy' },
+          { glyph: '☀️', text: 'Luminosa y chispeante: capaz de prender hasta el día más gris', trait: 'playful' }
+        ]
+      },
+      {
+        step: 'Paso 4 de 4 • Diciembre por delante',
+        title: 'Cuando miremos atrás este diciembre que empieza mañana, ¿qué te gustaría que nunca faltara?',
+        options: [
+          { glyph: '❄️', text: 'Seguir siendo fiel a mi esencia y a lo que me hace única', trait: 'mystic' },
+          { glyph: '🧭', text: 'Cumplir metas grandes sabiendo que nunca camino sola', trait: 'wise' },
+          { glyph: '🌈', text: 'Aventuras nuevas, anécdotas bonitas y mil risas', trait: 'playful' },
+          { glyph: '💫', text: 'Esa conexión bonita que vuelve inolvidables los días simples', trait: 'dreamy' }
         ]
       }
     ];
@@ -712,12 +857,16 @@
         rank: 'Espíritu Astral • Rango Especial',
         color: '#38bdf8',
         glow: 'rgba(56, 189, 248, 0.42)',
+        bond: 'Telepático ∞',
+        gift: 'Intuición Pura',
+        energy: 'Calma Estelar',
+        lore: 'Silencioso, elegante y con una intuición de otro mundo. Este zorro blanco aparece solo ante personas con luz propia; sabe acompañar sin hacer ruido y convertir cualquier noche fría en un lugar seguro.',
         reactions: {
-          pet: '🦊 *Se acurruca tranquilo y mueve la cola dejando chispas azules*',
+          pet: '🦊 *Se acurruca tranquilo junto a ti y mueve la cola dejando chispas azules*',
           snack: '🍓 *Se come la fresa de un bocado y te mira con ojitos brillantes*',
-          energy: '∞ *Su pelaje brilla con la calma del Infinito*'
+          energy: '∞ *Su pelaje se ilumina con la calma infinita de Gojo*'
         },
-        note: 'De todos los espíritus, tenía que salirte el más tranquilo y auténtico. Ojalá este compañero te recuerde en diciembre que tu calma vale oro y que nunca estás sola en tus noches largas.'
+        morning: 'Que tengas un día precioso hoy, Manu. De todos los espíritus, tenía que salirte el más tranquilo y auténtico. Ojalá este compañero te recuerde en diciembre que tu calma vale oro y que siempre vas a tener a alguien cuidándote desde cerca.'
       },
       loyal: {
         emoji: '🐺',
@@ -726,12 +875,16 @@
         rank: 'Guardián Leal • Rango Especial',
         color: '#c084fc',
         glow: 'rgba(192, 132, 252, 0.44)',
+        bond: 'Inquebrantable ∞',
+        gift: 'Protección Total',
+        energy: 'Fuerza Serena',
+        lore: 'Noble, valiente y protector. Nunca suelta a los suyos sin importar qué tan largo sea el camino; camina a tu lado para recordarte la fuerza tan gigante que tienes empezando tus 20 años.',
         reactions: {
-          pet: '🐺 *Apoya su cabeza en tu mano y suelta un gruñido feliz*',
+          pet: '🐺 *Apoya su cabeza en tu mano y suelta un suspiro feliz*',
           snack: '🍓 *Acepta el snack y se sienta firme a cuidarte la espalda*',
           energy: '∞ *Despliega un aura púrpura protectora alrededor de ti*'
         },
-        note: 'Leal, fuerte y sin miedo a lo que viene: justo así te veo empezando tus 20 años. Que este guardián te acompañe en cada meta que te propongas en diciembre.'
+        morning: '¡Buenos días, Manu! Que hoy sea un cierre de mes bonito y tranquilo. Me encanta que te haya salido este guardián, porque así de fuerte, noble y especial te veo empezando esta nueva etapa de tus 20.'
       },
       wise: {
         emoji: '🦉',
@@ -740,12 +893,16 @@
         rank: 'Vigía Nocturno • Rango Especial',
         color: '#fbbf24',
         glow: 'rgba(251, 191, 36, 0.38)',
+        bond: 'Sabiduría ∞',
+        gift: 'Claridad Mental',
+        energy: 'Luz de Luna',
+        lore: 'El compañero oficial de las madrugadas de estudio y las mentes brillantes. Observa cada detalle con serenidad y siempre encuentra una salida luminosa incluso en los días más nublados.',
         reactions: {
-          pet: '🦉 *Esponja sus plumas y parpadea despacio muy contento*',
+          pet: '🦉 *Esponja sus plumas suavemente y parpadea despacio muy contento*',
           snack: '🍓 *Da un saltito sobre su rama agradeciendo el detalle*',
           energy: '∞ *Sus ojos reflejan todo un cielo estrellado*'
         },
-        note: 'El compañero oficial de las madrugadas de estudio y las mentes brillantes. Que te acompañe cada vez que te quedes concentrada persiguiendo tus sueños.'
+        morning: 'Buenos días, mi sol. Este búho es prácticamente tu reflejo en esas noches en las que te quedas concentrada estudiando y luchando por tus metas. Que hoy te sonría el día desde temprano y mañana abrimos juntos diciembre.'
       },
       playful: {
         emoji: '🦦',
@@ -754,78 +911,105 @@
         rank: 'Chispa Vital • Rango Especial',
         color: '#f472b6',
         glow: 'rgba(244, 114, 182, 0.42)',
+        bond: 'Inseparable ∞',
+        gift: 'Alegría Infinita',
+        energy: 'Sol Radiante',
+        lore: 'Tierna, espontánea y llena de vida. Tiene el don de convertir un instante cualquiera en el mejor recuerdo y nunca suelta la mano de quien quiere mientras flotan juntos bajo las estrellas.',
         reactions: {
-          pet: '🦦 *Se da una vuelta en el aire y te toma de la mano*',
-          snack: '🍓 *Sostiene la fresa con sus dos patitas súper feliz*',
-          energy: '∞ *Flota alrededor tuyo dejando un rastro de estrellas*'
+          pet: '🦦 *Se da una vuelta en el aire y te toma de la mano súper feliz*',
+          snack: '🍓 *Sostiene la fresa con sus dos patitas y mueve los bigotes*',
+          energy: '∞ *Flota alrededor tuyo dejando un rastro de estrellas rosadas*'
         },
-        note: 'Porque incluso en los días más ocupados siempre tienes esa chispa capaz de sacar una sonrisa. Que diciembre venga lleno de momentos así de bonitos para ti.'
+        morning: '¡Muy buenos días, Manu! Tenía que salirte el compañero más tierno y lleno de chispa, porque así mismo iluminas tú cualquier día apenas apareces. Disfruta este último día de noviembre que mañana empieza lo bueno.'
+      },
+      dreamy: {
+        emoji: '🐈‍⬛',
+        answerText: 'Un gato negro de las estrellas',
+        title: 'Gato Negro de las Estrellas',
+        rank: 'Sombra Serena • Rango Especial',
+        color: '#818cf8',
+        glow: 'rgba(129, 140, 248, 0.42)',
+        bond: 'Selectivo ∞',
+        gift: 'Refugio Seguro',
+        energy: 'Magia Nocturna',
+        lore: 'Dulce a su manera y dueño de una calma magnética. No le entrega su confianza a cualquiera, pero cuando elige a alguien, se convierte en el refugio más leal y bonito del universo.',
+        reactions: {
+          pet: '🐈‍⬛ *Ronronea bajito y se enrosca cerca de ti con total confianza*',
+          snack: '🍓 *Se acerca despacio, acepta el mimo y se queda a tu lado*',
+          energy: '∞ *Sus ojos brillan como dos lunas en medio de la noche*'
+        },
+        morning: 'Buenos días, Manu. Que hoy tengas una mañana bonita, sin afanes y llena de buena energía. Qué suerte la mía de haberme ganado la confianza de alguien tan única como tú.'
       }
     };
 
-    const quickChoicesStage = document.getElementById('quickChoicesStage');
-    const quickQTitle = document.getElementById('quickQTitle');
-    const quickGrid = document.getElementById('quickGrid');
+    const ritualQuizStage = document.getElementById('ritualQuizStage');
+    const ritualStepLabel = document.getElementById('ritualStepLabel');
+    const ritualQTitle = document.getElementById('ritualQTitle');
+    const ritualOptionsGrid = document.getElementById('ritualOptionsGrid');
     const ritualDots = Array.from(document.querySelectorAll('.ritual-dot'));
 
+    const summoningSealStage = document.getElementById('summoningSealStage');
     const companionStage = document.getElementById('companionStage');
     const spiritAvatar = document.getElementById('spiritAvatar');
     const spiritRank = document.getElementById('spiritRank');
     const spiritTitle = document.getElementById('spiritTitle');
+    const spiritLore = document.getElementById('spiritLore');
     const spiritReaction = document.getElementById('spiritReaction');
     const affinityPct = document.getElementById('affinityPct');
     const affinityFill = document.getElementById('affinityFill');
-    const unlockedShortNote = document.getElementById('unlockedShortNote');
-    const shortNoteBody = document.getElementById('shortNoteBody');
+    const morningDedicationCard = document.getElementById('morningDedicationCard');
+    const morningText = document.getElementById('morningText');
     const saveSpiritBtn = document.getElementById('saveSpiritBtn');
     const resetSpiritBtn = document.getElementById('resetSpiritBtn');
 
     let stepIdx = 0;
-    let scores = { mystic: 0, loyal: 0, wise: 0, playful: 0 };
+    let scores = { mystic: 0, loyal: 0, wise: 0, playful: 0, dreamy: 0 };
     let activeCompanion = COMPANIONS.mystic;
     let affinity = 25;
 
-    function startQuickChoices() {
-      quickChoicesStage.classList.add('active');
-      renderQuickStep();
+    function startRitualQuiz() {
+      ritualQuizStage.classList.add('active');
+      renderRitualStep();
     }
 
-    function renderQuickStep() {
+    function renderRitualStep() {
       ritualDots.forEach((d, i) => {
         d.classList.remove('active', 'done');
         if (i < stepIdx) d.classList.add('done');
         else if (i === stepIdx) d.classList.add('active');
       });
 
-      const current = QUICK_STEPS[stepIdx];
-      quickQTitle.textContent = current.title;
-      quickGrid.innerHTML = current.options.map((opt) => `
-        <button type="button" class="quick-card-btn" data-trait="${opt.trait}">
-          <span class="quick-card-emoji">${opt.emoji}</span>
-          <span class="quick-card-label">${opt.label}</span>
+      const current = RITUAL_QUESTIONS[stepIdx];
+      ritualStepLabel.textContent = current.step;
+      ritualQTitle.textContent = current.title;
+      ritualOptionsGrid.innerHTML = current.options.map((opt) => `
+        <button type="button" class="ritual-option-btn" data-trait="${opt.trait}">
+          <span class="option-glyph">${opt.glyph}</span>
+          <span>${opt.text}</span>
         </button>
       `).join('');
 
-      quickGrid.querySelectorAll('.quick-card-btn').forEach((btn) => {
+      ritualOptionsGrid.querySelectorAll('.ritual-option-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          scores[btn.dataset.trait] += 1;
+          scores[btn.dataset.trait] = (scores[btn.dataset.trait] || 0) + 1;
           if (window.emitCursedWave) {
             const rect = btn.getBoundingClientRect();
             window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
           }
 
           stepIdx += 1;
-          if (stepIdx < QUICK_STEPS.length) {
-            renderQuickStep();
+          if (stepIdx < RITUAL_QUESTIONS.length) {
+            renderRitualStep();
           } else {
-            revealCompanion();
+            finishRitual();
           }
         });
       });
     }
 
-    function revealCompanion() {
-      quickChoicesStage.classList.remove('active');
+    function finishRitual() {
+      ritualQuizStage.classList.remove('active');
+      summoningSealStage.classList.add('active');
 
       let winner = 'mystic';
       let best = -1;
@@ -836,28 +1020,37 @@
         }
       });
 
-      activeCompanion = COMPANIONS[winner];
+      activeCompanion = COMPANIONS[winner] || COMPANIONS.mystic;
       affinity = 25;
 
-      document.documentElement.style.setProperty('--spirit-color', activeCompanion.color);
-      document.documentElement.style.setProperty('--spirit-glow', activeCompanion.glow);
+      setTimeout(() => {
+        summoningSealStage.classList.remove('active');
 
-      spiritAvatar.textContent = activeCompanion.emoji;
-      spiritRank.textContent = activeCompanion.rank;
-      spiritTitle.textContent = activeCompanion.title;
-      spiritReaction.textContent = '¡Apareció! Acarícialo o dale energía para subir vuestro vínculo al 100% ✦';
-      shortNoteBody.textContent = activeCompanion.note;
+        document.documentElement.style.setProperty('--spirit-color', activeCompanion.color);
+        document.documentElement.style.setProperty('--spirit-glow', activeCompanion.glow);
 
-      affinityPct.textContent = '25%';
-      affinityFill.style.width = '25%';
-      unlockedShortNote.classList.remove('visible');
+        spiritAvatar.textContent = activeCompanion.emoji;
+        spiritRank.textContent = activeCompanion.rank;
+        spiritTitle.textContent = activeCompanion.title;
+        spiritLore.textContent = activeCompanion.lore;
+        document.getElementById('statBond').textContent = activeCompanion.bond;
+        document.getElementById('statGift').textContent = activeCompanion.gift;
+        document.getElementById('statEnergy').textContent = activeCompanion.energy;
 
-      companionStage.classList.add('active');
+        spiritReaction.textContent = '¡Apareció! Consiéntelo aquí abajo para subir vuestro vínculo al 100% y abrir tu nota de hoy ✦';
+        morningText.textContent = activeCompanion.morning;
 
-      if (window.emitCursedWave) {
-        const rect = spiritAvatar.getBoundingClientRect();
-        window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 30);
-      }
+        affinityPct.textContent = '25%';
+        affinityFill.style.width = '25%';
+        morningDedicationCard.classList.remove('visible');
+
+        companionStage.classList.add('active');
+
+        if (window.emitCursedWave) {
+          const rect = spiritAvatar.getBoundingClientRect();
+          window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
+        }
+      }, 1150);
     }
 
     function triggerCareAction(actionKey) {
@@ -877,7 +1070,7 @@
       }
 
       if (affinity >= 100) {
-        unlockedShortNote.classList.add('visible');
+        morningDedicationCard.classList.add('visible');
       }
     }
 
@@ -899,9 +1092,9 @@
 
     resetSpiritBtn.addEventListener('click', () => {
       stepIdx = 0;
-      scores = { mystic: 0, loyal: 0, wise: 0, playful: 0 };
+      scores = { mystic: 0, loyal: 0, wise: 0, playful: 0, dreamy: 0 };
       companionStage.classList.remove('active');
-      startQuickChoices();
+      startRitualQuiz();
     });
   </script>
 </body>
