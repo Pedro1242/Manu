@@ -1,0 +1,476 @@
+/* ================= PANEL MODULAR: CUPONERA DEL INFINITO ================= */
+.coupons-panel-section {
+  max-width: 780px;
+  margin: 0 auto 46px;
+  padding: 28px 22px;
+  border-radius: 28px;
+  background: linear-gradient(165deg, rgba(8, 14, 34, 0.94), rgba(24, 12, 48, 0.96));
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 32px rgba(56, 189, 248, 0.18);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.coupons-panel-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.coupons-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+.coupons-title {
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: clamp(1.38rem, 3vw, 1.9rem);
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.coupons-subtitle {
+  font-size: 0.94rem;
+  color: #cbd5e1;
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Barra de estado diario (2/día y temporizador 6h) */
+.coupons-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(5, 9, 22, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  margin-bottom: 20px;
+}
+
+.status-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #e2e8f0;
+}
+
+.status-badge-count {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.status-timer-box {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #d8b4fe;
+}
+
+/* Zona principal de desbloqueo / Raspa y Gana */
+.coupon-unlock-arena {
+  margin-bottom: 26px;
+}
+
+.scratch-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 220px;
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1.5px solid rgba(192, 132, 252, 0.55);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 85, 247, 0.25);
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.96) 65%);
+}
+
+.scratch-under-card {
+  padding: 24px 20px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.scratch-under-emoji {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+.scratch-under-cat {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+.scratch-under-title {
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.scratch-under-desc {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.scratch-foil-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.45s ease;
+}
+
+.scratch-foil-canvas.cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-helper-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.quick-reveal-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(15, 23, 42, 0.85);
+  color: #bae6fd;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-reveal-btn:hover {
+  transform: translateY(-1px);
+  border-color: #38bdf8;
+}
+
+/* Tarjeta de espera (Cooldown 6h o Límite 2/día alcanzado) */
+.cooldown-lock-card {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  border-radius: 22px;
+  background: rgba(5, 9, 22, 0.82);
+  border: 1px dashed rgba(168, 85, 247, 0.45);
+  text-align: center;
+}
+
+.cooldown-lock-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.cooldown-lock-title {
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.cooldown-big-clock {
+  display: inline-block;
+  margin: 8px 0 10px;
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  color: #7dd3fc;
+}
+
+.cooldown-lock-sub {
+  font-size: 0.86rem;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Billetera de Cupones Desbloqueados */
+.wallet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.wallet-title {
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1.05rem;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.wallet-counter {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.coupon-ticket-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(14, 22, 46, 0.94), rgba(28, 15, 54, 0.94));
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+.coupon-ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.coupon-ticket-emoji {
+  font-size: 1.65rem;
+}
+
+.coupon-ticket-num {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.18);
+  color: #e9d5ff;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.coupon-ticket-name {
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1rem;
+  color: #ffffff;
+  margin: 0 0 6px;
+  line-height: 1.35;
+}
+
+.coupon-ticket-desc {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.coupon-ticket-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.25);
+}
+
+.coupon-unlocked-date {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.download-coupon-btn {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.38));
+  color: #ffffff;
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.download-coupon-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+}
+
+.wallet-empty-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 18px;
+  font-size: 0.88rem;
+  color: #94a3b8;
+  background: rgba(5, 9, 22, 0.55);
+  border-radius: 14px;
+}
+
+/* Modal de Vista Previa y Descarga en Celular */
+.coupon-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(3, 6, 16, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.coupon-modal-backdrop.open {
+  display: flex;
+}
+
+.coupon-modal-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 20px 18px;
+  border-radius: 24px;
+  background: #0b1124;
+  border: 1.5px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.coupon-modal-preview-img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.coupon-modal-hint {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.coupon-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.modal-primary-btn {
+  flex: 1 1 180px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid #38bdf8;
+  background: linear-gradient(135deg, #0284c7, #7e22ce);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.modal-close-btn {
+  flex: 0 1 110px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Barra aislada de pruebas (solo visible con ?preview=1) */
+.coupon-dev-bar {
+  margin-top: 22px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px dashed rgba(251, 191, 36, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #fde68a;
+}
+
+.coupon-dev-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coupon-dev-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(15, 23, 42, 0.9);
+  color: #fef3c7;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .coupons-panel-section {
+    padding: 22px 15px;
+    border-radius: 22px;
+  }
+
+  .coupons-status-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wallet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scratch-wrapper,
+  .scratch-under-card {
+    min-height: 205px;
+  }
+}

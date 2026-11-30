@@ -10,12 +10,18 @@
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/animations.css" />
   <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
 
   <style>
     /* ================= ESTILOS EXCLUSIVOS DEL DÍA 30 ================= */
     :root {
       --spirit-color: #38bdf8;
       --spirit-glow: rgba(56, 189, 248, 0.38);
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     /* 1. POSTAL DUAL DE VIAJE (2 FOTOS) */
@@ -27,6 +33,7 @@
       background: linear-gradient(160deg, rgba(11, 18, 40, 0.9), rgba(21, 13, 44, 0.93));
       border: 1px solid rgba(56, 189, 248, 0.28);
       box-shadow: 0 22px 52px rgba(0, 0, 0, 0.68), 0 0 28px rgba(168, 85, 247, 0.14);
+      box-sizing: border-box;
     }
 
     .travel-duo-header {
@@ -74,6 +81,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
       background: #070b1a;
+      margin: 0;
     }
 
     .travel-photo-card img {
@@ -192,7 +200,7 @@
     /* 2. ARENA DEL GUARDIÁN ESPIRITUAL (MASCOTA) */
     .summon-arena {
       max-width: 780px;
-      margin: 0 auto 46px;
+      margin: 0 auto 38px;
       padding: 32px 24px;
       border-radius: 28px;
       background: linear-gradient(165deg, rgba(8, 14, 32, 0.93), rgba(22, 12, 46, 0.95));
@@ -200,6 +208,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 34px var(--spirit-glow);
       transition: border-color 0.45s ease, box-shadow 0.45s ease;
       text-align: center;
+      box-sizing: border-box;
     }
 
     .summon-section-head {
@@ -672,13 +681,15 @@
       }
 
       .stamps-row,
-      .ritual-options-grid {
+      .ritual-options-grid,
+      .companion-stats {
         grid-template-columns: 1fr;
       }
 
       .travel-duo-section,
       .summon-arena {
-        padding: 22px 16px;
+        padding: 22px 15px;
+        border-radius: 22px;
       }
     }
   </style>
@@ -891,8 +902,10 @@
           </button>
         </div>
       </div>
-
     </section>
+
+    <!-- BLOQUE 3: PANEL MODULAR DE CUPONES DEL INFINITO -->
+    <div id="infinityCouponsPanel"></div>
 
     <!-- PREGUNTA DEL DÍA PARA EL CUENTO FINAL -->
     <div id="dailyQuestionBox" data-day-id="nov-30"></div>
@@ -900,6 +913,7 @@
 
   <script defer src="../js/particles.js"></script>
   <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
   <script>
     // ================= 1. MÚSICA DE FONDO CON RESPALDO AUTOMÁTICO =================
     const dayBgMusic = document.getElementById('dayBgMusic');

@@ -1,0 +1,705 @@
+/* ================= MOTOR MODULAR: CUPONERA DEL INFINITO ================= */
+(function () {
+  const container = document.getElementById('infinityCouponsPanel');
+  if (!container) return;
+
+  const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
+  const STORAGE_KEY = isPreviewMode ? 'manu_coupons_test_sandbox_v1' : 'manu_coupons_wallet_v1';
+  const COOKIE_KEY = isPreviewMode ? 'manu_cpn_test_v1' : 'manu_cpn_prod_v1';
+  const COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 horas exactas
+  const MAX_PER_DAY = 2;
+
+  // Catálogo de 50 cupones variados (sinceridad, bullying, canto, sueños, deseos y planes)
+  const COUPONS_DECK = [
+    { id: 1, cat: 'Sinceridad Total', emoji: '🔮', title: 'Pregunta con 100% Sinceridad', desc: 'Válido para hacerme cualquier pregunta y recibir una respuesta totalmente honesta, sin filtros ni rodeos.' },
+    { id: 2, cat: 'Humor & Confianza', emoji: '😈', title: 'Bullying Libre Todo el Día', desc: 'Válido para molestarme, hacerme bromas o burlarte de mí hoy sin que tenga derecho a enojarme.' },
+    { id: 3, cat: 'Talento Vocal', emoji: '🎤', title: 'Cantar en Audio tu Canción', desc: 'Elige la canción que quieras y te mando una nota de voz cantándola especialmente para ti.' },
+    { id: 4, cat: 'Deseos del Infinito', emoji: '🌠', title: 'Confesar un Deseo', desc: 'Válido para pedirme o contarme un deseo que tengas este mes y buscar cómo hacerlo realidad.' },
+    { id: 5, cat: 'Carta Blanca', emoji: '🃏', title: 'Pregunta Libre Sin Escapatoria', desc: 'Pregunta absolutamente lo que quieras; tengo prohibido decir "paso" o cambiar de tema.' },
+    { id: 6, cat: 'Metas & Futuro', emoji: '🌙', title: 'Contar tu Mayor Sueño', desc: 'Un espacio dedicado a escuchar tu mayor sueño y hablar de cómo voy a estar ahí apoyándote.' },
+    { id: 7, cat: 'Modo Freestyle', emoji: '🎙️', title: 'Improvisación en Vivo', desc: 'Válido para pedirme que improvise un rap, poema o historia loca en audio en menos de 2 minutos.' },
+    { id: 8, cat: 'Soundtrack', emoji: '🎧', title: 'Pedir tu Canción Favorita', desc: 'Me pides tu canción favorita del momento, la escucho completa y te mando mi reacción.' },
+    { id: 9, cat: 'Antojo Real', emoji: '🍓', title: 'Vale por tu Antojo Favorito', desc: 'Canjeable por un café, postre o snack que se te antoje la próxima vez que nos veamos.' },
+    { id: 10, cat: 'Expansión ∞', emoji: '∞', title: 'Te Doy la Razón Automáticamente', desc: 'Úsalo en cualquier debate o conversación de hoy y automáticamente ganas la discusión.' },
+    { id: 11, cat: 'Sinceridad Total', emoji: '💌', title: 'Tres Cosas que Admiro de Ti', desc: 'Te digo con total sinceridad tres cosas de tu forma de ser que me encantan.' },
+    { id: 12, cat: 'Humor & Confianza', emoji: '📸', title: 'Foto Random al Instante', desc: 'Apenas lo canjees, tengo que enviarte una foto de lo que estoy haciendo en ese preciso segundo.' },
+    { id: 13, cat: 'Talento Vocal', emoji: '🎶', title: 'Dedicatoria Musical Sorpresa', desc: 'Te envío una canción que me recuerde a ti explicándote exactamente por qué la elegí.' },
+    { id: 14, cat: 'Planes Juntos', emoji: '🚌', title: 'Copiloto Oficial de Ruta', desc: 'Yo me encargo de la música, la charla y los snacks en nuestro próximo trayecto juntos.' },
+    { id: 15, cat: 'Humor & Confianza', emoji: '🏷️', title: 'Apodo Oficial por 24 Horas', desc: 'Tú eliges el apodo con el que tengo que llamarte (o llamarme) durante todo un día.' },
+    { id: 16, cat: 'Sinceridad Total', emoji: '🕯️', title: 'Confesión Nocturna', desc: 'Te cuento algo personal o una anécdota que casi nadie sabe de mí.' },
+    { id: 17, cat: 'Modo Freestyle', emoji: '✍️', title: 'Poema Express para Manu', desc: 'Me das 3 palabras al azar y te escribo un poema corto improvisado con ellas.' },
+    { id: 18, cat: 'Deseos del Infinito', emoji: '🎬', title: 'Noche de Película o Serie', desc: 'Tú eliges qué vemos (en cine o por videollamada) sin que yo pueda quejarme.' },
+    { id: 19, cat: 'Apoyo Total', emoji: '📚', title: 'Rescate en Noche de Estudio', desc: 'Válido para acompañarte por Meet, ayudarte a buscar info o hacerte barra mientras estudias.' },
+    { id: 20, cat: 'Humor & Confianza', emoji: '😂', title: 'Anécdota Vergonzosa Mía', desc: 'Te cuento con lujo de detalles un momento en el que pasé mucha pena.' },
+    { id: 21, cat: 'Talento Vocal', emoji: '🗣️', title: 'Imitación en Nota de Voz', desc: 'Elige un personaje, acento o frase famosa y te mando un audio imitándolo.' },
+    { id: 22, cat: 'Sinceridad Total', emoji: '✨', title: 'Primera Impresión Honesta', desc: 'Te cuento qué fue lo primero que pensé de ti cuando empezamos a hablar.' },
+    { id: 23, cat: 'Planes Juntos', emoji: '☕', title: 'Tarde de Café y Chisme', desc: 'Cupón oficial para sentarnos a ponernos al día de todo sin mirar el reloj.' },
+    { id: 24, cat: 'Humor & Confianza', emoji: '🎭', title: '15 Minutos Solo Emojis', desc: 'Durante 15 minutos solo puedo responderte usando emojis mientras tú me preguntas cosas.' },
+    { id: 25, cat: 'Soundtrack', emoji: '🎵', title: 'Mini Playlist Personalizada', desc: 'Te armo una lista de 5 canciones elegidas especialmente para tu vibra de hoy.' },
+    { id: 26, cat: 'Carta Blanca', emoji: '🎲', title: 'Verdad o Reto por Chat', desc: 'Tú decides si me toca responder una verdad incómoda o cumplir un reto rápido.' },
+    { id: 27, cat: 'Deseos del Infinito', emoji: '🧭', title: 'Tú Eliges el Próximo Plan', desc: 'Cero excusas: tú propones a dónde vamos o qué hacemos y yo me apunto.' },
+    { id: 28, cat: 'Modo Gojo', emoji: '🔵', title: 'Audio Motivacional Estilo Gojo', desc: 'Te mando una nota de voz recordándote por qué eres imparable a tus 20 años.' },
+    { id: 29, cat: 'Humor & Confianza', emoji: '🛡️', title: 'Defensa Incondicional', desc: 'Hoy te doy la razón y te defiendo en cualquier chisme o situación del día.' },
+    { id: 30, cat: 'Metas & Futuro', emoji: '🚀', title: 'Plan de Conquista 2027', desc: 'Hablamos de tus próximos proyectos y anotamos metas para celebrarlas cuando las cumplas.' },
+    { id: 31, cat: 'Talento Vocal', emoji: '🎸', title: 'Coro a Todo Pulmón', desc: 'Me pides el coro de una canción intensa y te lo mando cantado con sentimiento.' },
+    { id: 32, cat: 'Planes Juntos', emoji: '📷', title: 'Selfie Obligatoria Juntos', desc: 'Válido para tomarnos una foto nueva la próxima vez que coincidamos.' },
+    { id: 33, cat: 'Sinceridad Total', emoji: '🌌', title: 'Lo Mejor de Esta Semana Contigo', desc: 'Te digo cuál fue mi momento o conversación favorita contigo de los últimos días.' },
+    { id: 34, cat: 'Humor & Confianza', emoji: '🧩', title: 'Sticker Personalizado', desc: 'Te creo o consigo un sticker épico basado en alguna frase o cara tuya.' },
+    { id: 35, cat: 'Apoyo Total', emoji: '🫂', title: 'Modo Escucha Sin Juzgar', desc: 'Para cuando necesites desahogarte de cualquier tema con total confianza.' },
+    { id: 36, cat: 'Modo Freestyle', emoji: '📖', title: 'Cuento Corto Contigo de Heroína', desc: 'Invento una mini historia de 1 minuto donde tú eres la protagonista principal.' },
+    { id: 37, cat: 'Antojo Real', emoji: '🍦', title: 'Helado o Postre Pendiente', desc: 'Canjeable por un helado o algo dulce cuando salgamos a caminar.' },
+    { id: 38, cat: 'Carta Blanca', emoji: '❓', title: 'Doble Pregunta Rápida', desc: 'Tienes derecho a hacerme dos preguntas seguidas y debo responder en menos de 1 minuto.' },
+    { id: 39, cat: 'Humor & Confianza', emoji: '⚖️', title: 'Prohibido Decir "No Sé"', desc: 'Hoy me toca elegir comida, música o plan sin poder responder "lo que tú quieras".' },
+    { id: 40, cat: 'Expansión ∞', emoji: '💎', title: 'Comodín Repetir Cupón', desc: 'Válido para volver a usar cualquiera de los cupones que ya hayas desbloqueado antes.' }
+  ];
+
+  let simulatedOffsetMs = 0;
+
+  function getNow() {
+    return Date.now() + simulatedOffsetMs;
+  }
+
+  function getLocalDateKey(ts) {
+    const d = new Date(ts);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatShortDate(ts) {
+    const d = new Date(ts);
+    return d.toLocaleDateString('es-CO', { day: '2-digit', month: 'short' }) +
+      ' • ' +
+      d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function formatDuration(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    return `${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+  }
+
+  function readCookie(name) {
+    const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return match ? decodeURIComponent(match[1]) : null;
+  }
+
+  function writeCookie(name, value) {
+    document.cookie = `${name}=${encodeURIComponent(value)}; max-age=31536000; path=/; SameSite=Lax`;
+  }
+
+  function loadState() {
+    const defaultState = { u: [], d: '', c: 0, n: 0, t: {} };
+    try {
+      const rawLocal = localStorage.getItem(STORAGE_KEY);
+      const rawCookie = readCookie(COOKIE_KEY);
+      const chosen = rawLocal || rawCookie;
+      if (!chosen) return defaultState;
+      const parsed = JSON.parse(chosen);
+      return {
+        u: Array.isArray(parsed.u) ? parsed.u : [],
+        d: typeof parsed.d === 'string' ? parsed.d : '',
+        c: Number(parsed.c) || 0,
+        n: Number(parsed.n) || 0,
+        t: parsed.t && typeof parsed.t === 'object' ? parsed.t : {}
+      };
+    } catch (e) {
+      return defaultState;
+    }
+  }
+
+  function saveState(state) {
+    const compact = JSON.stringify(state);
+    try {
+      localStorage.setItem(STORAGE_KEY, compact);
+    } catch (e) {}
+    writeCookie(COOKIE_KEY, compact);
+  }
+
+  let state = loadState();
+
+  function syncDailyRollover() {
+    const today = getLocalDateKey(getNow());
+    if (state.d !== today) {
+      state.d = today;
+      state.c = 0;
+      state.n = 0;
+      saveState(state);
+    }
+  }
+
+  function getNextCouponCandidate() {
+    const unlockedSet = new Set(state.u);
+    const remaining = COUPONS_DECK.filter((item) => !unlockedSet.has(item.id));
+    if (remaining.length > 0) return remaining[0];
+    // Si ya desbloqueó los 40, vuelve a rotar desde el primero
+    return COUPONS_DECK[state.u.length % COUPONS_DECK.length];
+  }
+
+  // Construcción del HTML base del panel
+  container.innerHTML = `
+    <section class="coupons-panel-section" aria-label="Cuponera del Infinito">
+      <div class="coupons-panel-header">
+        <span class="coupons-eyebrow">03 • Recompensas del Infinito ∞</span>
+        <h2 class="coupons-title">Tu Cuponera Oficial</h2>
+        <p class="coupons-subtitle">
+          Tienes acceso a <strong>2 cupones por día</strong> (se habilita uno nuevo cada 6 horas). Ráspalo para descubrirlo y descárgalo como imagen cuando quieras cobrarlo ✨
+        </p>
+      </div>
+
+      <div class="coupons-status-bar">
+        <div class="status-pill-group">
+          <span>Cupos de hoy:</span>
+          <span class="status-badge-count" id="cpnDailyBadge">0 / 2 usados</span>
+        </div>
+        <div class="status-timer-box" id="cpnStatusTimer">Listo para raspar ✦</div>
+      </div>
+
+      <div class="coupon-unlock-arena" id="cpnUnlockArena"></div>
+
+      <div class="wallet-header">
+        <h3 class="wallet-title">🎟️ Mi Billetera de Cupones</h3>
+        <span class="wallet-counter" id="cpnWalletCount">0 desbloqueados</span>
+      </div>
+      <div class="wallet-grid" id="cpnWalletGrid"></div>
+
+      ${isPreviewMode ? `
+        <div class="coupon-dev-bar">
+          <span>🛠️ <strong>Modo Prueba Aislado:</strong> No afecta los cupones reales de Manu.</span>
+          <div class="coupon-dev-btns">
+            <button type="button" class="coupon-dev-btn" id="devPlus6hBtn">⏩ Simular +6 horas</button>
+            <button type="button" class="coupon-dev-btn" id="devNextDayBtn">📅 Simular mañana</button>
+            <button type="button" class="coupon-dev-btn" id="devResetBtn">🔄 Reiniciar pruebas</button>
+          </div>
+        </div>
+      ` : ''}
+    </section>
+
+    <!-- Modal para ver, descargar o compartir por WhatsApp en móvil -->
+    <div class="coupon-modal-backdrop" id="cpnImageModal" role="dialog" aria-modal="true">
+      <div class="coupon-modal-card">
+        <img id="cpnModalImg" class="coupon-modal-preview-img" alt="Cupón oficial para descargar" />
+        <p class="coupon-modal-hint">
+          Si estás en celular o dentro de WhatsApp, también puedes mantener presionada la imagen para guardarla o enviarla directo.
+        </p>
+        <div class="coupon-modal-actions">
+          <button type="button" class="modal-primary-btn" id="cpnModalDownloadBtn">⬇️ Guardar / Compartir PNG</button>
+          <button type="button" class="modal-close-btn" id="cpnModalCloseBtn">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const dailyBadge = document.getElementById('cpnDailyBadge');
+  const statusTimer = document.getElementById('cpnStatusTimer');
+  const unlockArena = document.getElementById('cpnUnlockArena');
+  const walletCount = document.getElementById('cpnWalletCount');
+  const walletGrid = document.getElementById('cpnWalletGrid');
+
+  const imageModal = document.getElementById('cpnImageModal');
+  const modalImg = document.getElementById('cpnModalImg');
+  const modalDownloadBtn = document.getElementById('cpnModalDownloadBtn');
+  const modalCloseBtn = document.getElementById('cpnModalCloseBtn');
+
+  let currentModalBlob = null;
+  let currentModalDataUrl = '';
+  let currentModalFilename = 'cupon-infinito.png';
+  let activeScratchCouponId = null;
+
+  modalCloseBtn.addEventListener('click', () => imageModal.classList.remove('open'));
+  imageModal.addEventListener('click', (e) => {
+    if (e.target === imageModal) imageModal.classList.remove('open');
+  });
+
+  modalDownloadBtn.addEventListener('click', async () => {
+    // Intenta Web Share API en móviles (permite mandar directo a WhatsApp o Guardar)
+    if (currentModalBlob && navigator.canShare && navigator.share) {
+      try {
+        const file = new File([currentModalBlob], currentModalFilename, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Cupón Oficial del Infinito ∞',
+            text: '¡Vengo a cobrar este cupón! ∞'
+          });
+          return;
+        }
+      } catch (err) {
+        // Si el usuario cancela o no soporta, cae a descarga normal
+      }
+    }
+
+    if (currentModalDataUrl) {
+      const a = document.createElement('a');
+      a.href = currentModalDataUrl;
+      a.download = currentModalFilename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  });
+
+  // Generador de imagen PNG de alta calidad para cada cupón
+  function generateCouponImage(coupon, indexNumber, unlockedLabel) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 900;
+    canvas.height = 520;
+    const ctx = canvas.getContext('2d');
+
+    // Fondo degradado cósmico
+    const bg = ctx.createLinearGradient(0, 0, 900, 520);
+    bg.addColorStop(0, '#050918');
+    bg.addColorStop(0.5, '#101938');
+    bg.addColorStop(1, '#221042');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 900, 520);
+
+    // Resplandores suaves
+    const glow1 = ctx.createRadialGradient(140, 100, 10, 140, 100, 260);
+    glow1.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+    glow1.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, 900, 520);
+
+    const glow2 = ctx.createRadialGradient(780, 420, 10, 780, 420, 280);
+    glow2.addColorStop(0, 'rgba(192, 132, 252, 0.25)');
+    glow2.addColorStop(1, 'rgba(192, 132, 252, 0)');
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, 900, 520);
+
+    // Marco exterior e interior tipo boleto
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 4;
+    roundRect(ctx, 24, 24, 852, 472, 28);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(216, 180, 254, 0.45)';
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, 38, 38, 824, 444, 20);
+    ctx.stroke();
+
+    // Encabezado del ticket
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`CUPÓN OFICIAL DEL INFINITO ∞  •  N° ${String(indexNumber).padStart(2, '0')}`, 68, 84);
+
+    ctx.fillStyle = '#d8b4fe';
+    ctx.textAlign = 'right';
+    ctx.fillText(coupon.cat.toUpperCase(), 832, 84);
+
+    // Círculo del emoji
+    ctx.beginPath();
+    ctx.arc(145, 225, 64, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#38bdf8';
+    ctx.stroke();
+
+    ctx.font = '64px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(coupon.emoji, 145, 228);
+
+    // Título del cupón
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 34px "Cinzel", Georgia, serif';
+    wrapCanvasText(ctx, coupon.title, 240, 195, 590, 40);
+
+    // Descripción del cupón
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '400 22px "Plus Jakarta Sans", sans-serif';
+    wrapCanvasText(ctx, coupon.desc, 240, 265, 590, 31);
+
+    // Línea punteada divisoria
+    ctx.save();
+    ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(68, 395);
+    ctx.lineTo(832, 395);
+    ctx.stroke();
+    ctx.restore();
+
+    // Pie de página del boleto
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('VÁLIDO PARA: MANU', 68, 442);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`DESBLOQUEADO: ${unlockedLabel.toUpperCase()}`, 450, 442);
+
+    ctx.fillStyle = '#e9d5ff';
+    ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('EMISOR: PEDRO ∞', 832, 442);
+
+    currentModalDataUrl = canvas.toDataURL('image/png');
+    currentModalFilename = `cupon-infinito-${String(indexNumber).padStart(2, '0')}.png`;
+    modalImg.src = currentModalDataUrl;
+
+    canvas.toBlob((blob) => {
+      currentModalBlob = blob;
+    }, 'image/png');
+
+    // Dispara descarga automática + abre vista previa limpia
+    const link = document.createElement('a');
+    link.href = currentModalDataUrl;
+    link.download = currentModalFilename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    imageModal.classList.add('open');
+  }
+
+  function roundRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let line = '';
+    let currentY = y;
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + ' ';
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && n > 0) {
+        ctx.fillText(line.trim(), x, currentY);
+        line = words[n] + ' ';
+        currentY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, currentY);
+  }
+
+  // Completa el desbloqueo del cupón raspado
+  function finalizeCouponUnlock(coupon) {
+    if (!coupon) return;
+    syncDailyRollover();
+    const now = getNow();
+
+    if (state.c >= MAX_PER_DAY) return;
+    if (state.c === 1 && now < state.n) return;
+
+    if (!state.u.includes(coupon.id)) {
+      state.u.push(coupon.id);
+    }
+    state.t[coupon.id] = formatShortDate(now);
+    state.c += 1;
+
+    if (state.c === 1) {
+      state.n = now + COOLDOWN_MS;
+    }
+
+    activeScratchCouponId = null;
+    saveState(state);
+
+    if (window.emitCursedWave) {
+      const rect = unlockArena.getBoundingClientRect();
+      window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+    }
+
+    renderAll();
+  }
+
+  // Configura el canvas táctil de Raspa y Gana
+  function setupScratchCanvas(canvas, coupon) {
+    const wrapper = canvas.parentElement;
+    const rect = wrapper.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(280, rect.width) * dpr;
+    canvas.height = Math.max(200, rect.height) * dpr;
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const w = rect.width || 340;
+    const h = rect.height || 220;
+
+    // Capa metálica azul/púrpura del Infinito
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#0ea5e9');
+    grad.addColorStop(0.5, '#6366f1');
+    grad.addColorStop(1, '#a855f7');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Patrón decorativo
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.font = '700 22px serif';
+    ctx.textAlign = 'center';
+    for (let gx = 40; gx < w; gx += 85) {
+      for (let gy = 35; gy < h; gy += 65) {
+        ctx.fillText('∞', gx, gy);
+      }
+    }
+
+    // Texto guía encima del raspado
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('✨ RASPA AQUÍ CON TU DEDO ✨', w / 2, h / 2 - 6);
+    ctx.font = '500 13px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = '#e0f2fe';
+    ctx.fillText(`Cupón ${state.c + 1} de ${MAX_PER_DAY} disponible hoy`, w / 2, h / 2 + 20);
+
+    let isDrawing = false;
+    let strokeCount = 0;
+    let revealed = false;
+
+    function scratchAt(clientX, clientY) {
+      if (revealed) return;
+      const bounds = canvas.getBoundingClientRect();
+      const x = clientX - bounds.left;
+      const y = clientY - bounds.top;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      strokeCount += 1;
+      if (strokeCount % 8 === 0) {
+        checkClearedPercentage();
+      }
+    }
+
+    function checkClearedPercentage() {
+      if (revealed) return;
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparentPixels = 0;
+      const step = 32; // muestreo rápido
+      let totalSampled = 0;
+      for (let i = 3; i < imgData.length; i += 4 * step) {
+        totalSampled++;
+        if (imgData[i] < 128) transparentPixels++;
+      }
+      if (totalSampled > 0 && transparentPixels / totalSampled > 0.42) {
+        revealed = true;
+        canvas.classList.add('cleared');
+        setTimeout(() => finalizeCouponUnlock(coupon), 380);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      isDrawing = true;
+      scratchAt(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      scratchAt(e.clientX, e.clientY);
+    });
+
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((evt) => {
+      canvas.addEventListener(evt, () => {
+        if (isDrawing) {
+          isDrawing = false;
+          checkClearedPercentage();
+        }
+      });
+    });
+  }
+
+  function renderUnlockArena() {
+    syncDailyRollover();
+    const now = getNow();
+    dailyBadge.textContent = `${state.c} / ${MAX_PER_DAY} usados hoy`;
+
+    // Caso 1: Ya alcanzó el máximo de 2 cupones hoy
+    if (state.c >= MAX_PER_DAY) {
+      activeScratchCouponId = null;
+      const tomorrow = new Date(now);
+      tomorrow.setHours(24, 0, 0, 0);
+      const remainingToTomorrow = tomorrow.getTime() - now;
+
+      statusTimer.textContent = 'Cupos de hoy completados ✓';
+      unlockArena.innerHTML = `
+        <div class="cooldown-lock-card">
+          <span class="cooldown-lock-icon">🌙</span>
+          <h3 class="cooldown-lock-title">¡Ya reclamaste tus 2 cupones de hoy!</h3>
+          <div class="cooldown-big-clock" id="cpnLiveClock">${formatDuration(remainingToTomorrow)}</div>
+          <p class="cooldown-lock-sub">
+            Mañana se habilitan 2 nuevos cupones. Mientras tanto, puedes descargar los que ya tienes abajo en tu billetera y cobrármelos hoy mismo ∞
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    // Caso 2: Ya abrió 1 hoy y está en espera de 6 horas para el 2do
+    if (state.c === 1 && now < state.n) {
+      activeScratchCouponId = null;
+      const waitMs = state.n - now;
+      statusTimer.textContent = `Siguiente cupón en ${formatDuration(waitMs)}`;
+      unlockArena.innerHTML = `
+        <div class="cooldown-lock-card">
+          <span class="cooldown-lock-icon">⏳</span>
+          <h3 class="cooldown-lock-title">Recargando energía para tu 2.º cupón de hoy</h3>
+          <div class="cooldown-big-clock" id="cpnLiveClock">${formatDuration(waitMs)}</div>
+          <p class="cooldown-lock-sub">
+            Cada cupón tarda 6 horas en recargarse (máximo 2 al día). Ya tienes el primero listo en tu billetera para descargarlo y usarlo ✨
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    // Caso 3: Tiene un cupón listo para raspar y desbloquear ahora mismo
+    const candidate = getNextCouponCandidate();
+    if (activeScratchCouponId === candidate.id && document.getElementById('cpnScratchCanvas')) {
+      return; // Evita reiniciar el canvas si ya está dibujado
+    }
+    activeScratchCouponId = candidate.id;
+
+    statusTimer.textContent = `¡Cupón ${state.c + 1} de ${MAX_PER_DAY} disponible! ✦`;
+    unlockArena.innerHTML = `
+      <div class="scratch-wrapper">
+        <div class="scratch-under-card">
+          <span class="scratch-under-emoji">${candidate.emoji}</span>
+          <span class="scratch-under-cat">${candidate.cat}</span>
+          <h3 class="scratch-under-title">${candidate.title}</h3>
+          <p class="scratch-under-desc">${candidate.desc}</p>
+        </div>
+        <canvas class="scratch-foil-canvas" id="cpnScratchCanvas"></canvas>
+      </div>
+      <div class="scratch-helper-row">
+        <button type="button" class="quick-reveal-btn" id="cpnQuickRevealBtn">
+          ✨ Descubrir cupón ahora
+        </button>
+      </div>
+    `;
+
+    const scratchCanvas = document.getElementById('cpnScratchCanvas');
+    const quickRevealBtn = document.getElementById('cpnQuickRevealBtn');
+
+    requestAnimationFrame(() => setupScratchCanvas(scratchCanvas, candidate));
+
+    quickRevealBtn.addEventListener('click', () => {
+      scratchCanvas.classList.add('cleared');
+      setTimeout(() => finalizeCouponUnlock(candidate), 300);
+    });
+  }
+
+  function renderWallet() {
+    walletCount.textContent = `${state.u.length} ${state.u.length === 1 ? 'desbloqueado' : 'desbloqueados'}`;
+
+    if (state.u.length === 0) {
+      walletGrid.innerHTML = `
+        <div class="wallet-empty-msg">
+          Aún no has raspado tu primer cupón de hoy. Desliza tu dedo arriba para desbloquearlo ✦
+        </div>
+      `;
+      return;
+    }
+
+    // Mostrar los más recientes primero
+    const reversedIds = [...state.u].reverse();
+    walletGrid.innerHTML = reversedIds.map((id, idx) => {
+      const cpn = COUPONS_DECK.find((item) => item.id === id) || COUPONS_DECK[0];
+      const ticketNum = state.u.indexOf(id) + 1;
+      const unlockedLabel = state.t[id] || 'Hoy';
+
+      return `
+        <article class="coupon-ticket-item">
+          <div>
+            <div class="coupon-ticket-top">
+              <span class="coupon-ticket-emoji">${cpn.emoji}</span>
+              <span class="coupon-ticket-num">Cupón #${String(ticketNum).padStart(2, '0')}</span>
+            </div>
+            <h4 class="coupon-ticket-name">${cpn.title}</h4>
+            <p class="coupon-ticket-desc">${cpn.desc}</p>
+          </div>
+          <div class="coupon-ticket-footer">
+            <span class="coupon-unlocked-date">Desbloqueado: ${unlockedLabel}</span>
+            <button type="button" class="download-coupon-btn" data-dl-id="${cpn.id}" data-dl-num="${ticketNum}">
+              ⬇️ Descargar imagen PNG
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    walletGrid.querySelectorAll('.download-coupon-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.dlId);
+        const num = Number(btn.dataset.dlNum);
+        const cpn = COUPONS_DECK.find((item) => item.id === id) || COUPONS_DECK[0];
+        const label = state.t[id] || formatShortDate(getNow());
+        generateCouponImage(cpn, num, label);
+      });
+    });
+  }
+
+  function renderAll() {
+    renderUnlockArena();
+    renderWallet();
+  }
+
+  // Actualización del reloj en vivo cada segundo
+  setInterval(() => {
+    syncDailyRollover();
+    const now = getNow();
+    const liveClock = document.getElementById('cpnLiveClock');
+
+    if (state.c >= MAX_PER_DAY) {
+      const tomorrow = new Date(now);
+      tomorrow.setHours(24, 0, 0, 0);
+      const rem = tomorrow.getTime() - now;
+      if (liveClock) liveClock.textContent = formatDuration(rem);
+    } else if (state.c === 1 && now < state.n) {
+      const waitMs = state.n - now;
+      if (liveClock) liveClock.textContent = formatDuration(waitMs);
+      statusTimer.textContent = `Siguiente cupón en ${formatDuration(waitMs)}`;
+    } else if (state.c === 1 && now >= state.n && !activeScratchCouponId) {
+      renderAll();
+    }
+  }, 1000);
+
+  // Controles aislados de prueba (?preview=1)
+  if (isPreviewMode) {
+    document.getElementById('devPlus6hBtn').addEventListener('click', () => {
+      simulatedOffsetMs += COOLDOWN_MS + 2000;
+      renderAll();
+    });
+
+    document.getElementById('devNextDayBtn').addEventListener('click', () => {
+      simulatedOffsetMs += 24 * 60 * 60 * 1000;
+      renderAll();
+    });
+
+    document.getElementById('devResetBtn').addEventListener('click', () => {
+      simulatedOffsetMs = 0;
+      activeScratchCouponId = null;
+      state = { u: [], d: '', c: 0, n: 0, t: {} };
+      saveState(state);
+      renderAll();
+    });
+  }
+
+  renderAll();
+})();
