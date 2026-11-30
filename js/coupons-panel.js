@@ -4,12 +4,12 @@
   if (!container) return;
 
   const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
-  const STORAGE_KEY = isPreviewMode ? 'manu_coupons_test_sandbox_v1' : 'manu_coupons_wallet_v1';
-  const COOKIE_KEY = isPreviewMode ? 'manu_cpn_test_v1' : 'manu_cpn_prod_v1';
+  const STORAGE_KEY = isPreviewMode ? 'manu_coupons_test_sandbox_v2' : 'manu_coupons_wallet_v2';
+  const COOKIE_KEY = isPreviewMode ? 'manu_cpn_test_v2' : 'manu_cpn_prod_v2';
   const COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 horas exactas
   const MAX_PER_DAY = 2;
 
-  // Catálogo de 50 cupones variados (sinceridad, bullying, canto, sueños, deseos y planes)
+  // Catálogo de 50 cupones variados (25 días x 2 cupones/día = 0 repeticiones hasta el 24 de dic)
   const COUPONS_DECK = [
     { id: 1, cat: 'Sinceridad Total', emoji: '🔮', title: 'Pregunta con 100% Sinceridad', desc: 'Válido para hacerme cualquier pregunta y recibir una respuesta totalmente honesta, sin filtros ni rodeos.' },
     { id: 2, cat: 'Humor & Confianza', emoji: '😈', title: 'Bullying Libre Todo el Día', desc: 'Válido para molestarme, hacerme bromas o burlarte de mí hoy sin que tenga derecho a enojarme.' },
@@ -50,7 +50,17 @@
     { id: 37, cat: 'Antojo Real', emoji: '🍦', title: 'Helado o Postre Pendiente', desc: 'Canjeable por un helado o algo dulce cuando salgamos a caminar.' },
     { id: 38, cat: 'Carta Blanca', emoji: '❓', title: 'Doble Pregunta Rápida', desc: 'Tienes derecho a hacerme dos preguntas seguidas y debo responder en menos de 1 minuto.' },
     { id: 39, cat: 'Humor & Confianza', emoji: '⚖️', title: 'Prohibido Decir "No Sé"', desc: 'Hoy me toca elegir comida, música o plan sin poder responder "lo que tú quieras".' },
-    { id: 40, cat: 'Expansión ∞', emoji: '💎', title: 'Comodín Repetir Cupón', desc: 'Válido para volver a usar cualquiera de los cupones que ya hayas desbloqueado antes.' }
+    { id: 40, cat: 'Expansión ∞', emoji: '💎', title: 'Comodín Repetir Cupón', desc: 'Válido para volver a usar cualquiera de los cupones que ya hayas desbloqueado antes.' },
+    { id: 41, cat: 'Talento Vocal', emoji: '🎼', title: 'Tararear Adivina la Canción', desc: 'Te mando un audio tarareando una canción y si la adivinas te debo un dulce.' },
+    { id: 42, cat: 'Sinceridad Total', emoji: '🌟', title: 'Un Recuerdo Tuyo Favorito', desc: 'Te cuento cuál es uno de los recuerdos más bonitos que guardo contigo.' },
+    { id: 43, cat: 'Humor & Confianza', emoji: '👑', title: 'Reina del Día', desc: 'Hoy se hace todo exactamente en el orden y horario que tú digas.' },
+    { id: 44, cat: 'Modo Freestyle', emoji: '🎤', title: 'Payada o Rima Improvisada', desc: 'Te mando un audio rimando sobre cómo estuvo tu día hoy.' },
+    { id: 45, cat: 'Deseos del Infinito', emoji: '🎁', title: 'Mini Detalle Sorpresa', desc: 'Válido para recibir un detalle pequeño pensado especialmente en ti la próxima vez que nos veamos.' },
+    { id: 46, cat: 'Carta Blanca', emoji: '🔎', title: 'Curiosidad Sin Límite', desc: 'Puedes revisarme mi playlist o galería reciente para responder una duda tuya.' },
+    { id: 47, cat: 'Apoyo Total', emoji: '⚡', title: 'Recarga de Energía Express', desc: 'Me avisas si estás cansada o estresada y me encargo de subirte el ánimo como sea.' },
+    { id: 48, cat: 'Planes Juntos', emoji: '🌅', title: 'Caminata sin Prisa', desc: 'Salir a caminar, hablar de la vida y despejar la mente sin mirar el reloj.' },
+    { id: 49, cat: 'Humor & Confianza', emoji: '🎯', title: 'Reto a Elección de Manu', desc: 'Me pones un reto sano y divertido por chat y tengo que cumplirlo hoy mismo.' },
+    { id: 50, cat: 'Expansión ∞', emoji: '♾️', title: 'Pase Dorado del Infinito', desc: 'El cupón supremo: combina dos cupones cualquiera o úsalo para un plan especial.' }
   ];
 
   let simulatedOffsetMs = 0;
@@ -92,7 +102,7 @@
   }
 
   function loadState() {
-    const defaultState = { u: [], d: '', c: 0, n: 0, t: {} };
+    const defaultState = { u: [], d: '', c: 0, n: 0, t: {}, p: null };
     try {
       const rawLocal = localStorage.getItem(STORAGE_KEY);
       const rawCookie = readCookie(COOKIE_KEY);
@@ -104,15 +114,16 @@
         d: typeof parsed.d === 'string' ? parsed.d : '',
         c: Number(parsed.c) || 0,
         n: Number(parsed.n) || 0,
-        t: parsed.t && typeof parsed.t === 'object' ? parsed.t : {}
+        t: parsed.t && typeof parsed.t === 'object' ? parsed.t : {},
+        p: typeof parsed.p === 'number' ? parsed.p : null
       };
     } catch (e) {
       return defaultState;
     }
   }
 
-  function saveState(state) {
-    const compact = JSON.stringify(state);
+  function saveState(currentState) {
+    const compact = JSON.stringify(currentState);
     try {
       localStorage.setItem(STORAGE_KEY, compact);
     } catch (e) {}
@@ -133,20 +144,29 @@
 
   function getNextCouponCandidate() {
     const unlockedSet = new Set(state.u);
+
+    // Si ya había un cupón pendiente asignado para raspar y aún no está desbloqueado, lo mantiene
+    if (state.p !== null && !unlockedSet.has(state.p)) {
+      const existing = COUPONS_DECK.find((item) => item.id === state.p);
+      if (existing) return existing;
+    }
+
     const remaining = COUPONS_DECK.filter((item) => !unlockedSet.has(item.id));
-    if (remaining.length > 0) return remaining[0];
-    // Si ya desbloqueó los 40, vuelve a rotar desde el primero
-    return COUPONS_DECK[state.u.length % COUPONS_DECK.length];
+    const pool = remaining.length > 0 ? remaining : COUPONS_DECK;
+    const randomPick = pool[Math.floor(Math.random() * pool.length)];
+
+    state.p = randomPick.id;
+    saveState(state);
+    return randomPick;
   }
 
-  // Construcción del HTML base del panel
   container.innerHTML = `
     <section class="coupons-panel-section" aria-label="Cuponera del Infinito">
       <div class="coupons-panel-header">
         <span class="coupons-eyebrow">03 • Recompensas del Infinito ∞</span>
         <h2 class="coupons-title">Tu Cuponera Oficial</h2>
         <p class="coupons-subtitle">
-          Tienes acceso a <strong>2 cupones por día</strong> (se habilita uno nuevo cada 6 horas). Ráspalo para descubrirlo y descárgalo como imagen cuando quieras cobrarlo ✨
+          Tienes acceso a <strong>2 cupones sorpresa por día</strong> (se habilita uno nuevo cada 6 horas). Ráspalo para descubrirlo y descárgalo como imagen cuando quieras cobrarlo ✨
         </p>
       </div>
 
@@ -178,7 +198,6 @@
       ` : ''}
     </section>
 
-    <!-- Modal para ver, descargar o compartir por WhatsApp en móvil -->
     <div class="coupon-modal-backdrop" id="cpnImageModal" role="dialog" aria-modal="true">
       <div class="coupon-modal-card">
         <img id="cpnModalImg" class="coupon-modal-preview-img" alt="Cupón oficial para descargar" />
@@ -215,7 +234,6 @@
   });
 
   modalDownloadBtn.addEventListener('click', async () => {
-    // Intenta Web Share API en móviles (permite mandar directo a WhatsApp o Guardar)
     if (currentModalBlob && navigator.canShare && navigator.share) {
       try {
         const file = new File([currentModalBlob], currentModalFilename, { type: 'image/png' });
@@ -227,9 +245,7 @@
           });
           return;
         }
-      } catch (err) {
-        // Si el usuario cancela o no soporta, cae a descarga normal
-      }
+      } catch (err) {}
     }
 
     if (currentModalDataUrl) {
@@ -242,14 +258,12 @@
     }
   });
 
-  // Generador de imagen PNG de alta calidad para cada cupón
   function generateCouponImage(coupon, indexNumber, unlockedLabel) {
     const canvas = document.createElement('canvas');
     canvas.width = 900;
     canvas.height = 520;
     const ctx = canvas.getContext('2d');
 
-    // Fondo degradado cósmico
     const bg = ctx.createLinearGradient(0, 0, 900, 520);
     bg.addColorStop(0, '#050918');
     bg.addColorStop(0.5, '#101938');
@@ -257,7 +271,6 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 900, 520);
 
-    // Resplandores suaves
     const glow1 = ctx.createRadialGradient(140, 100, 10, 140, 100, 260);
     glow1.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
     glow1.addColorStop(1, 'rgba(56, 189, 248, 0)');
@@ -270,7 +283,6 @@
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, 900, 520);
 
-    // Marco exterior e interior tipo boleto
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 4;
     roundRect(ctx, 24, 24, 852, 472, 28);
@@ -281,7 +293,6 @@
     roundRect(ctx, 38, 38, 824, 444, 20);
     ctx.stroke();
 
-    // Encabezado del ticket
     ctx.fillStyle = '#38bdf8';
     ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'left';
@@ -291,7 +302,6 @@
     ctx.textAlign = 'right';
     ctx.fillText(coupon.cat.toUpperCase(), 832, 84);
 
-    // Círculo del emoji
     ctx.beginPath();
     ctx.arc(145, 225, 64, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
@@ -305,19 +315,16 @@
     ctx.textBaseline = 'middle';
     ctx.fillText(coupon.emoji, 145, 228);
 
-    // Título del cupón
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 34px "Cinzel", Georgia, serif';
     wrapCanvasText(ctx, coupon.title, 240, 195, 590, 40);
 
-    // Descripción del cupón
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '400 22px "Plus Jakarta Sans", sans-serif';
     wrapCanvasText(ctx, coupon.desc, 240, 265, 590, 31);
 
-    // Línea punteada divisoria
     ctx.save();
     ctx.setLineDash([10, 8]);
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
@@ -328,7 +335,6 @@
     ctx.stroke();
     ctx.restore();
 
-    // Pie de página del boleto
     ctx.fillStyle = '#7dd3fc';
     ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'left';
@@ -352,7 +358,6 @@
       currentModalBlob = blob;
     }, 'image/png');
 
-    // Dispara descarga automática + abre vista previa limpia
     const link = document.createElement('a');
     link.href = currentModalDataUrl;
     link.download = currentModalFilename;
@@ -395,7 +400,6 @@
     ctx.fillText(line.trim(), x, currentY);
   }
 
-  // Completa el desbloqueo del cupón raspado
   function finalizeCouponUnlock(coupon) {
     if (!coupon) return;
     syncDailyRollover();
@@ -409,6 +413,7 @@
     }
     state.t[coupon.id] = formatShortDate(now);
     state.c += 1;
+    state.p = null; // Libera el slot pendiente para que el siguiente sea un nuevo sorteo aleatorio
 
     if (state.c === 1) {
       state.n = now + COOLDOWN_MS;
@@ -425,7 +430,6 @@
     renderAll();
   }
 
-  // Configura el canvas táctil de Raspa y Gana
   function setupScratchCanvas(canvas, coupon) {
     const wrapper = canvas.parentElement;
     const rect = wrapper.getBoundingClientRect();
@@ -439,7 +443,6 @@
     const w = rect.width || 340;
     const h = rect.height || 220;
 
-    // Capa metálica azul/púrpura del Infinito
     const grad = ctx.createLinearGradient(0, 0, w, h);
     grad.addColorStop(0, '#0ea5e9');
     grad.addColorStop(0.5, '#6366f1');
@@ -447,7 +450,6 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Patrón decorativo
     ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
     ctx.font = '700 22px serif';
     ctx.textAlign = 'center';
@@ -457,13 +459,12 @@
       }
     }
 
-    // Texto guía encima del raspado
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
     ctx.fillText('✨ RASPA AQUÍ CON TU DEDO ✨', w / 2, h / 2 - 6);
     ctx.font = '500 13px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = '#e0f2fe';
-    ctx.fillText(`Cupón ${state.c + 1} de ${MAX_PER_DAY} disponible hoy`, w / 2, h / 2 + 20);
+    ctx.fillText(`Cupón sorpresa ${state.c + 1} de ${MAX_PER_DAY} hoy`, w / 2, h / 2 + 20);
 
     let isDrawing = false;
     let strokeCount = 0;
@@ -490,7 +491,7 @@
       if (revealed) return;
       const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       let transparentPixels = 0;
-      const step = 32; // muestreo rápido
+      const step = 32;
       let totalSampled = 0;
       for (let i = 3; i < imgData.length; i += 4 * step) {
         totalSampled++;
@@ -530,7 +531,6 @@
     const now = getNow();
     dailyBadge.textContent = `${state.c} / ${MAX_PER_DAY} usados hoy`;
 
-    // Caso 1: Ya alcanzó el máximo de 2 cupones hoy
     if (state.c >= MAX_PER_DAY) {
       activeScratchCouponId = null;
       const tomorrow = new Date(now);
@@ -551,7 +551,6 @@
       return;
     }
 
-    // Caso 2: Ya abrió 1 hoy y está en espera de 6 horas para el 2do
     if (state.c === 1 && now < state.n) {
       activeScratchCouponId = null;
       const waitMs = state.n - now;
@@ -569,10 +568,9 @@
       return;
     }
 
-    // Caso 3: Tiene un cupón listo para raspar y desbloquear ahora mismo
     const candidate = getNextCouponCandidate();
     if (activeScratchCouponId === candidate.id && document.getElementById('cpnScratchCanvas')) {
-      return; // Evita reiniciar el canvas si ya está dibujado
+      return;
     }
     activeScratchCouponId = candidate.id;
 
@@ -617,9 +615,8 @@
       return;
     }
 
-    // Mostrar los más recientes primero
     const reversedIds = [...state.u].reverse();
-    walletGrid.innerHTML = reversedIds.map((id, idx) => {
+    walletGrid.innerHTML = reversedIds.map((id) => {
       const cpn = COUPONS_DECK.find((item) => item.id === id) || COUPONS_DECK[0];
       const ticketNum = state.u.indexOf(id) + 1;
       const unlockedLabel = state.t[id] || 'Hoy';
@@ -660,7 +657,6 @@
     renderWallet();
   }
 
-  // Actualización del reloj en vivo cada segundo
   setInterval(() => {
     syncDailyRollover();
     const now = getNow();
@@ -680,7 +676,6 @@
     }
   }, 1000);
 
-  // Controles aislados de prueba (?preview=1)
   if (isPreviewMode) {
     document.getElementById('devPlus6hBtn').addEventListener('click', () => {
       simulatedOffsetMs += COOLDOWN_MS + 2000;
@@ -695,7 +690,7 @@
     document.getElementById('devResetBtn').addEventListener('click', () => {
       simulatedOffsetMs = 0;
       activeScratchCouponId = null;
-      state = { u: [], d: '', c: 0, n: 0, t: {} };
+      state = { u: [], d: '', c: 0, n: 0, t: {}, p: null };
       saveState(state);
       renderAll();
     });
