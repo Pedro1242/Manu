@@ -1,0 +1,194 @@
+/* ================= WIDGET FLOTANTE DE ITADORI (SUGERENCIAS DIARIAS) ================= */
+.itadori-fab-btn {
+  position: fixed;
+  bottom: 22px;
+  left: 20px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px 9px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(45, 16, 36, 0.95));
+  border: 1.5px solid rgba(251, 113, 133, 0.65);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(244, 63, 94, 0.32);
+  color: #fff1f2;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.itadori-fab-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.75), 0 0 26px rgba(251, 113, 133, 0.55);
+}
+
+.itadori-fab-btn.done-today {
+  border-color: rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  color: #cbd5e1;
+}
+
+.itadori-avatar-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.35), rgba(15, 23, 42, 0.95));
+  border: 1.5px solid #fb7185;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 1.15rem;
+}
+
+.itadori-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.itadori-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fb7185;
+  box-shadow: 0 0 10px #fb7185;
+  animation: itadoriPing 1.6s infinite;
+}
+
+.itadori-fab-btn.done-today .itadori-pulse-dot {
+  display: none;
+}
+
+@keyframes itadoriPing {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.45; }
+}
+
+/* MODAL DE BUZÓN DE ITADORI */
+.itadori-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(3, 7, 18, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.itadori-modal-backdrop.open {
+  display: flex;
+}
+
+.itadori-modal-box {
+  width: 100%;
+  max-width: 440px;
+  padding: 26px 22px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(13, 19, 40, 0.97), rgba(38, 14, 34, 0.97));
+  border: 1.5px solid rgba(251, 113, 133, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(244, 63, 94, 0.25);
+  text-align: center;
+  color: #f8fafc;
+}
+
+.itadori-hero-badge {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 2px solid #fb7185;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.28), rgba(9, 13, 28, 0.95));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 2rem;
+}
+
+.itadori-hero-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.itadori-modal-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.itadori-modal-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.itadori-textarea {
+  width: 100%;
+  min-height: 98px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  background: rgba(5, 9, 22, 0.85);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  resize: vertical;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+}
+
+.itadori-textarea:focus {
+  outline: none;
+  border-color: #fb7185;
+  box-shadow: 0 0 16px rgba(251, 113, 133, 0.3);
+}
+
+.itadori-modal-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.itadori-send-btn {
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid #fb7185;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.45), rgba(168, 85, 247, 0.45));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.itadori-close-btn {
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.itadori-locked-note {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(251, 113, 133, 0.1);
+  border: 1px solid rgba(251, 113, 133, 0.3);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #ffe4e6;
+  margin-bottom: 14px;
+}
