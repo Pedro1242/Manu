@@ -139,19 +139,25 @@
       state.c = 0;
       state.n = 0;
       saveState(state);
+      return true;
     }
+    return false;
+  }
+
+  function getRemainingDeck() {
+    const unlockedSet = new Set(state.u);
+    return COUPONS_DECK.filter((item) => !unlockedSet.has(item.id));
   }
 
   function getNextCouponCandidate() {
     const unlockedSet = new Set(state.u);
 
-    // Si ya había un cupón pendiente asignado para raspar y aún no está desbloqueado, lo mantiene
     if (state.p !== null && !unlockedSet.has(state.p)) {
       const existing = COUPONS_DECK.find((item) => item.id === state.p);
       if (existing) return existing;
     }
 
-    const remaining = COUPONS_DECK.filter((item) => !unlockedSet.has(item.id));
+    const remaining = getRemainingDeck();
     const pool = remaining.length > 0 ? remaining : COUPONS_DECK;
     const randomPick = pool[Math.floor(Math.random() * pool.length)];
 
@@ -166,7 +172,7 @@
         <span class="coupons-eyebrow">03 • Recompensas del Infinito ∞</span>
         <h2 class="coupons-title">Tu Cuponera Oficial</h2>
         <p class="coupons-subtitle">
-          Tienes acceso a <strong>2 cupones sorpresa por día</strong> (se habilita uno nuevo cada 6 horas). Ráspalo para descubrirlo y descárgalo como imagen cuando quieras cobrarlo ✨
+          Tienes acceso a <strong>2 cupones sorpresa por día</strong> (se habilita uno nuevo cada 6 horas). Los que ya reclamaste quedan guardados en tu billetera y mañana seguirás descubriendo entre los restantes ✨
         </p>
       </div>
 
@@ -182,7 +188,7 @@
 
       <div class="wallet-header">
         <h3 class="wallet-title">🎟️ Mi Billetera de Cupones</h3>
-        <span class="wallet-counter" id="cpnWalletCount">0 desbloqueados</span>
+        <span class="wallet-counter" id="cpnWalletCount">0 usados • 50 restantes</span>
       </div>
       <div class="wallet-grid" id="cpnWalletGrid"></div>
 
@@ -413,7 +419,7 @@
     }
     state.t[coupon.id] = formatShortDate(now);
     state.c += 1;
-    state.p = null; // Libera el slot pendiente para que el siguiente sea un nuevo sorteo aleatorio
+    state.p = null;
 
     if (state.c === 1) {
       state.n = now + COOLDOWN_MS;
@@ -529,7 +535,7 @@
   function renderUnlockArena() {
     syncDailyRollover();
     const now = getNow();
-    dailyBadge.textContent = `${state.c} / ${MAX_PER_DAY} usados hoy`;
+    const remainingCount = getRemainingDeck().length;
 
     if (state.c >= MAX_PER_DAY) {
       activeScratchCouponId = null;
@@ -537,19 +543,22 @@
       tomorrow.setHours(24, 0, 0, 0);
       const remainingToTomorrow = tomorrow.getTime() - now;
 
-      statusTimer.textContent = 'Cupos de hoy completados ✓';
+      dailyBadge.textContent = `${state.c} / ${MAX_PER_DAY} usados • Deshabilitada por hoy`;
+      statusTimer.textContent = 'Se reactiva mañana ✦';
       unlockArena.innerHTML = `
         <div class="cooldown-lock-card">
-          <span class="cooldown-lock-icon">🌙</span>
-          <h3 class="cooldown-lock-title">¡Ya reclamaste tus 2 cupones de hoy!</h3>
+          <span class="cooldown-lock-icon">🔒</span>
+          <h3 class="cooldown-lock-title">Cuponera deshabilitada por hoy (2 / 2 reclamados)</h3>
           <div class="cooldown-big-clock" id="cpnLiveClock">${formatDuration(remainingToTomorrow)}</div>
           <p class="cooldown-lock-sub">
-            Mañana se habilitan 2 nuevos cupones. Mientras tanto, puedes descargar los que ya tienes abajo en tu billetera y cobrármelos hoy mismo ∞
+            Tus cupones reclamados siguen guardados en tu billetera de abajo para descargarlos. Mañana se habilita de nuevo al azar entre los <strong>${remainingCount} cupones restantes</strong> ∞
           </p>
         </div>
       `;
       return;
     }
+
+    dailyBadge.textContent = `${state.c} / ${MAX_PER_DAY} usados hoy`;
 
     if (state.c === 1 && now < state.n) {
       activeScratchCouponId = null;
@@ -561,7 +570,7 @@
           <h3 class="cooldown-lock-title">Recargando energía para tu 2.º cupón de hoy</h3>
           <div class="cooldown-big-clock" id="cpnLiveClock">${formatDuration(waitMs)}</div>
           <p class="cooldown-lock-sub">
-            Cada cupón tarda 6 horas en recargarse (máximo 2 al día). Ya tienes el primero listo en tu billetera para descargarlo y usarlo ✨
+            Cada cupón tarda 6 horas en recargarse (máximo 2 al día). Ya tienes el primero listo en tu billetera y quedan <strong>${remainingCount}</strong> por descubrir ✨
           </p>
         </div>
       `;
@@ -604,7 +613,8 @@
   }
 
   function renderWallet() {
-    walletCount.textContent = `${state.u.length} ${state.u.length === 1 ? 'desbloqueado' : 'desbloqueados'}`;
+    const remainingCount = getRemainingDeck().length;
+    walletCount.textContent = `${state.u.length} ${state.u.length === 1 ? 'usado' : 'usados'} • ${remainingCount} restantes`;
 
     if (state.u.length === 0) {
       walletGrid.innerHTML = `
@@ -658,7 +668,12 @@
   }
 
   setInterval(() => {
-    syncDailyRollover();
+    const rolledOver = syncDailyRollover();
+    if (rolledOver) {
+      renderAll();
+      return;
+    }
+
     const now = getNow();
     const liveClock = document.getElementById('cpnLiveClock');
 
