@@ -3,6 +3,9 @@
   const container = document.getElementById('infinityCouponsPanel');
   if (!container) return;
 
+  // 1. Pega aquí la misma URL de Apps Script que tienes en js/story-vault.js
+  const SHEETS_WEBHOOK_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+
   const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
   const STORAGE_KEY = isPreviewMode ? 'manu_coupons_test_sandbox_v2' : 'manu_coupons_wallet_v2';
   const COOKIE_KEY = isPreviewMode ? 'manu_cpn_test_v2' : 'manu_cpn_prod_v2';
@@ -64,6 +67,30 @@
   ];
 
   let simulatedOffsetMs = 0;
+
+  // 2. Envía el evento a la pestaña "Cupones" de Google Sheets en segundo plano
+  function notifyCouponSheet(evento, coupon, ticketNumber) {
+    if (!SHEETS_WEBHOOK_URL || SHEETS_WEBHOOK_URL.includes('PEGA_AQUI')) return;
+    if (isPreviewMode) return; // En ?preview=1 no registra datos de prueba en tu hoja real
+
+    const payload = {
+      tipo: 'cupon',
+      evento: evento,
+      numero: `#${String(ticketNumber).padStart(2, '0')}`,
+      categoria: coupon.cat,
+      titulo: coupon.title
+    };
+
+    try {
+      fetch(SHEETS_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {}
+  }
 
   function getNow() {
     return Date.now() + simulatedOffsetMs;
@@ -265,6 +292,9 @@
   });
 
   function generateCouponImage(coupon, indexNumber, unlockedLabel) {
+    // 3. Registra en Google Sheets cuando descarga el cupón para cobrártelo
+    notifyCouponSheet('Descargado para Canje', coupon, indexNumber);
+
     const canvas = document.createElement('canvas');
     canvas.width = 900;
     canvas.height = 520;
@@ -427,6 +457,10 @@
 
     activeScratchCouponId = null;
     saveState(state);
+
+    // 4. Registra en Google Sheets apenas termina de raspar el cupón
+    const ticketNum = state.u.indexOf(coupon.id) + 1;
+    notifyCouponSheet('Desbloqueado (Raspado)', coupon, ticketNum);
 
     if (window.emitCursedWave) {
       const rect = unlockArena.getBoundingClientRect();
@@ -607,6 +641,7 @@
     requestAnimationFrame(() => setupScratchCanvas(scratchCanvas, candidate));
 
     quickRevealBtn.addEventListener('click', () => {
+      quickRevealBtn.disabled = true;
       scratchCanvas.classList.add('cleared');
       setTimeout(() => finalizeCouponUnlock(candidate), 300);
     });
