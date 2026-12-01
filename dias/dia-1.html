@@ -3,21 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Día 1 • Para Manu ∞</title>
+  <title>1 de Diciembre • Inicio del Infinito ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/animations.css" />
   <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    .dic01-card {
+      max-width: 780px;
+      margin: 0 auto 38px;
+      padding: 28px 22px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(10, 17, 38, 0.92), rgba(22, 12, 46, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.7), 0 0 30px rgba(168, 85, 247, 0.16);
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .travel-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gojo-cyan);
+      margin-bottom: 6px;
+    }
+
+    .travel-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .travel-lead {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 560px;
+      margin: 0 auto 20px;
+      line-height: 1.65;
+    }
+
+    /* 1. SELLO DE CRISTAL (MANIFIESTO DE DICIEMBRE) */
+    .crystal-orb-btn {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      margin: 6px auto 14px;
+      border-radius: 50%;
+      border: 2px solid #38bdf8;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35), rgba(56, 189, 248, 0.28) 45%, rgba(168, 85, 247, 0.35) 75%, rgba(5, 9, 22, 0.95));
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.45), inset 0 0 28px rgba(192, 132, 252, 0.5);
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, box-shadow 0.25s ease;
+    }
+
+    .crystal-orb-btn:active {
+      transform: scale(0.92);
+    }
+
+    .crystal-cracks-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .manifesto-reveal-box {
+      display: none;
+      margin-top: 14px;
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: rgba(5, 9, 22, 0.82);
+      border: 1px solid rgba(216, 180, 254, 0.45);
+      text-align: left;
+      line-height: 1.78;
+      color: #f1f5f9;
+      font-size: 0.96rem;
+      animation: domainReveal 0.55s ease forwards;
+    }
+
+    .manifesto-reveal-box.open {
+      display: block;
+    }
+
+    /* 2. CONSTELACIÓN DEL INFINITO (4 FOTOS) */
+    .constellation-sky {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 0.8), rgba(4, 7, 19, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .constellation-lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .star-node-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      color: #94a3b8;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .star-node-btn.lit {
+      border-color: #38bdf8;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(168, 85, 247, 0.4));
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.8);
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .constellation-memory-viewer {
+      display: none;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(5, 9, 22, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      text-align: left;
+      animation: domainReveal 0.45s ease forwards;
+    }
+
+    .constellation-memory-viewer.active {
+      display: grid;
+    }
+
+    .constellation-memory-viewer img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      object-position: center 25%;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* 3. RULETA DEL INFINITO (6 SORPRESAS SIN COMPROMISOS) */
+    .wheel-stage {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto 18px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-size: 1.7rem;
+      color: #fbbf24;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
+    }
+
+    #infinityWheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 34px rgba(56, 189, 248, 0.35);
+      transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.2, 1);
+    }
+
+    .spin-wheel-btn {
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.45));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .spin-wheel-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .wheel-prize-card {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(5, 9, 22, 0.88);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      text-align: center;
+      animation: domainReveal 0.45s ease forwards;
+    }
+
+    .wheel-prize-card.active {
+      display: block;
+    }
+
+    /* 4. ESTILOS DEL LABERINTO JJK */
+    .jjk-maze-card {
+      max-width: 780px;
+      margin: 0 auto 38px;
+      padding: 28px 20px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(9, 14, 34, 0.94), rgba(24, 12, 48, 0.95));
+      border: 1.5px solid rgba(168, 85, 247, 0.45);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .maze-hud {
+      display: flex;
+      justify-content: space-between;
+      max-width: 352px;
+      margin: 0 auto 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+
+    .maze-board-wrap {
+      position: relative;
+      width: 352px;
+      height: 352px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.3);
+    }
+
+    .mini-gojo-sprite {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      transition: transform 0.14s ease-out;
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+    }
+
+    .maze-dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 54px);
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .dpad-btn {
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .dpad-btn:active {
+      background: rgba(56, 189, 248, 0.35);
+    }
+
+    .maze-trivia-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      background: rgba(3, 7, 18, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .maze-trivia-modal.open {
+      display: flex;
+    }
+
+    .maze-trivia-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 24px 20px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, #0d1633, #231042);
+      border: 1.5px solid #c084fc;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .maze-gojo-quote {
+      display: block;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .maze-trivia-q {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .maze-trivia-opts {
+      display: grid;
+      gap: 10px;
+    }
+
+    .maze-opt-btn {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .maze-opt-btn:hover {
+      border-color: #38bdf8;
+    }
+
+    .maze-trivia-feedback {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #fda4af;
+      min-height: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .constellation-memory-viewer {
+        grid-template-columns: 1fr;
+      }
+
+      .maze-board-wrap {
+        transform: scale(0.88);
+        transform-origin: top center;
+        margin-bottom: -24px;
+      }
+    }
+  </style>
 </head>
 <body>
+
+  <audio id="dayBgMusic" src="../assets/audio/dic-01.mp3" loop preload="auto"></audio>
+
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música del día">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
 
   <canvas id="cursedCanvas"></canvas>
 
   <div class="ambient-layer" aria-hidden="true">
     <div class="floating-icon icon-1">∞</div>
     <div class="floating-icon icon-2">✦</div>
+    <div class="floating-icon icon-3">❄️</div>
     <div class="floating-icon icon-4">∞</div>
   </div>
 
@@ -26,34 +407,397 @@
       <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
     </div>
 
-    <section class="day-showcase">
-      <div class="visual-column">
-        <svg class="photo-seal spin-slow" viewBox="0 0 300 300">
-          <circle cx="150" cy="150" r="142" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" stroke-dasharray="8 6"/>
-          <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(168, 85, 247, 0.3)" stroke-width="0.8"/>
-          <polygon points="150,12 270,218 30,218" fill="none" stroke="rgba(56, 189, 248, 0.2)" stroke-width="0.8"/>
-        </svg>
-
-        <div class="arch-frame float-gentle">
-          <img src="../assets/img/1.jpg" alt="Día 1" />
-        </div>
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img src="../assets/img/mini satoru2.gif" alt="Satoru Gojo" />
       </div>
+      <span class="day-eyebrow">01 de Diciembre • Sobre 01 de 24</span>
+      <h1 class="day-title">El Comienzo de Diciembre</h1>
+      <p class="day-intro-lead">
+        Hoy se abre el primer sobre oficial del mes. Todo lo que hay aquí está pensado únicamente para sacarte una sonrisa en tus 20 años ∞
+      </p>
+    </header>
 
-      <div class="narrative-column">
-        <div class="gojo-cameo-arch float-gentle">
-          <img src="../assets/img/mini satoru2.gif" alt="Satoru Gojo" />
-        </div>
+    <!-- ACTO 1: EL SELLO DE CRISTAL (MANIFIESTO SIN COMPROMISOS) -->
+    <section class="dic01-card" aria-label="Sello de cristal de diciembre">
+      <span class="travel-eyebrow">01 • El Manifiesto del Infinito</span>
+      <h2 class="travel-heading">Rompe el Sello de Apertura</h2>
+      <p class="travel-lead" id="crystalPromptText">
+        Toca la esfera de energía 5 veces para agrietarla y leer por qué existen estos 24 días ✨
+      </p>
 
-        <span class="day-eyebrow">Día 01 • Diciembre</span>
-        <h1 class="day-title">El comienzo del conteo</h1>
-        <div class="energy-divider"></div>
-        <p class="day-text">
-          Aquí pondremos el texto del Día 1 junto a esta foto. Cuando me pases las fotos por aquí y lo que quieres escribir en cada día, lo vamos armando uno por uno.
+      <button type="button" class="crystal-orb-btn" id="crystalOrbBtn" aria-label="Romper sello de cristal">
+        <svg class="crystal-cracks-svg" viewBox="0 0 160 160" id="crystalCracksSvg"></svg>
+        <span style="font-size: 2.3rem;">∞</span>
+        <span id="crystalPctLabel" style="font-size: 0.82rem; font-weight: 700; color: #bae6fd;">0 / 5</span>
+      </button>
+
+      <div class="manifesto-reveal-box" id="manifestoRevealBox">
+        <p>
+          <strong>Feliz 1 de diciembre, Manu ✨</strong><br><br>
+          Quería empezar este mes dejándote algo claro desde el primer día: armé estos 24 sobres sin esperar absolutamente nada a cambio y sin querer comprometerte a ningún plan ni obligación. Lo hice porque acabas de llegar a tus 20 años y me nace que tengas un diciembre distinto, con detalles hechos a tu medida cada vez que entres aquí. Disfrútalo a tu ritmo, que este espacio es 100% tuyo ∞
         </p>
       </div>
     </section>
+
+    <!-- ACTO 2: CONSTELACIÓN DEL INFINITO (4 ESTRELLAS = 4 FOTOS) -->
+    <section class="dic01-card" aria-label="Constelación de recuerdos">
+      <span class="travel-eyebrow">02 • Constelación del Infinito</span>
+      <h2 class="travel-heading">Enciende las 4 Estrellas</h2>
+      <p class="travel-lead" id="constellationLead">
+        Toca cada estrella apagada para trazar el infinito y desbloquear 4 momentos que me encantan de ti ✦
+      </p>
+
+      <div class="constellation-sky" id="constellationSky">
+        <svg class="constellation-lines-svg" viewBox="0 0 100 100" preserveAspectRatio="none" id="constellationSvg"></svg>
+        <button type="button" class="star-node-btn" data-star="0" style="left: 20%; top: 32%;">✦</button>
+        <button type="button" class="star-node-btn" data-star="1" style="left: 42%; top: 68%;">✦</button>
+        <button type="button" class="star-node-btn" data-star="2" style="left: 62%; top: 30%;">✦</button>
+        <button type="button" class="star-node-btn" data-star="3" style="left: 82%; top: 66%;">✦</button>
+      </div>
+
+      <div class="constellation-memory-viewer" id="constellationViewer">
+        <img id="constellationImg" src="" alt="Recuerdo iluminado" />
+        <div>
+          <span class="travel-eyebrow" id="constellationTag">Estrella 1 de 4</span>
+          <h3 class="travel-heading" id="constellationTitle" style="font-size: 1.25rem;"></h3>
+          <p id="constellationText" style="font-size: 0.93rem; line-height: 1.68; color: #e2e8f0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTO 3: RULETA DEL INFINITO (6 SORPRESAS DIGITALES PARA ELLA) -->
+    <section class="dic01-card" aria-label="Ruleta de sorpresas para Manu">
+      <span class="travel-eyebrow">03 • Edición 20 Años de Manu</span>
+      <h2 class="travel-heading">La Ruleta del Infinito</h2>
+      <p class="travel-lead">
+        Gírala para recibir sorpresas hechas solo para ti aquí mismo (audios, dedicatorias y mensajes ocultos). Puedes girarla hasta descubrir las 6 ✨
+      </p>
+
+      <div class="wheel-stage">
+        <div class="wheel-pointer">▼</div>
+        <canvas id="infinityWheelCanvas" width="320" height="320"></canvas>
+      </div>
+
+      <button type="button" class="spin-wheel-btn" id="spinWheelBtn">✨ Girar Ruleta del Infinito</button>
+
+      <div class="wheel-prize-card" id="wheelPrizeCard">
+        <span class="travel-eyebrow" id="prizeCategory">Sorpresa Desbloqueada</span>
+        <h3 class="travel-heading" id="prizeTitle" style="font-size: 1.3rem;"></h3>
+        <p id="prizeBody" style="font-size: 0.94rem; line-height: 1.68; color: #f1f5f9; margin-bottom: 10px;"></p>
+        <div id="prizeAudioSlot"></div>
+      </div>
+    </section>
+
+    <!-- ACTO 4: MINIJUEGO LABERINTO JJK -->
+    <div id="jjkMazeArena"></div>
+
+    <!-- ACTO 5: CUPONERA OFICIAL (CONSERVA LOS 48 RESTANTES) -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA DEL DÍA PARA EL CUENTO FINAL -->
+    <div id="dailyQuestionBox" data-day-id="dic-01"></div>
   </main>
 
   <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+  <script defer src="../js/jjk-maze.js"></script>
+  <script>
+    // ================= MÚSICA DE FONDO =================
+    const dayBgMusic = document.getElementById('dayBgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    let isBgPlaying = false;
+    let userPausedBg = false;
+    let usedFallback = false;
+
+    dayBgMusic.addEventListener('error', () => {
+      if (!usedFallback) {
+        usedFallback = true;
+        dayBgMusic.src = '../assets/audio/hipnotizame.mp3';
+        dayBgMusic.load();
+      }
+    });
+
+    function startDayMusic(e) {
+      if (e && audioToggle.contains(e.target)) return;
+      if (isBgPlaying || userPausedBg) return;
+      dayBgMusic.volume = 0.68;
+      dayBgMusic.play().then(() => {
+        isBgPlaying = true;
+        audioToggle.classList.add('playing');
+      }).catch(() => {});
+    }
+
+    document.addEventListener('click', startDayMusic);
+    document.addEventListener('touchstart', startDayMusic, { passive: true });
+
+    audioToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isBgPlaying) {
+        dayBgMusic.pause();
+        userPausedBg = true;
+        isBgPlaying = false;
+        audioToggle.classList.remove('playing');
+      } else {
+        userPausedBg = false;
+        startDayMusic();
+      }
+    });
+
+    // ================= ACTO 1: SELLO DE CRISTAL =================
+    const crystalOrbBtn = document.getElementById('crystalOrbBtn');
+    const crystalCracksSvg = document.getElementById('crystalCracksSvg');
+    const crystalPctLabel = document.getElementById('crystalPctLabel');
+    const manifestoRevealBox = document.getElementById('manifestoRevealBox');
+    let crystalHits = 0;
+
+    const CRACK_PATHS = [
+      'M80,10 L72,48 L92,75',
+      'M20,65 L58,72 L78,95',
+      'M140,55 L105,78 L118,120',
+      'M45,135 L78,105 L65,80',
+      'M80,10 L80,150 M15,80 L145,80'
+    ];
+
+    crystalOrbBtn.addEventListener('click', () => {
+      startDayMusic();
+      if (crystalHits >= 5) return;
+      crystalHits++;
+      crystalPctLabel.textContent = `${crystalHits} / 5`;
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', CRACK_PATHS[crystalHits - 1]);
+      path.setAttribute('stroke', '#e0f2fe');
+      path.setAttribute('stroke-width', '2.5');
+      path.setAttribute('fill', 'none');
+      crystalCracksSvg.appendChild(path);
+
+      if (window.emitCursedWave) {
+        const rect = crystalOrbBtn.getBoundingClientRect();
+        window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+      }
+
+      if (crystalHits >= 5) {
+        crystalOrbBtn.style.display = 'none';
+        document.getElementById('crystalPromptText').textContent = '¡Sello abierto! ✦';
+        manifestoRevealBox.classList.add('open');
+      }
+    });
+
+    // ================= ACTO 2: CONSTELACIÓN DEL INFINITO =================
+    const MEMORIES = [
+      {
+        img: '../assets/img/dic-01-1.jpeg',
+        tag: 'Estrella 01 • Espontaneidad',
+        title: 'Tu mejor vibra frente a la cámara',
+        text: 'Me encanta lo auténtica que eres en cada foto: cero poses forzadas, pura risa y esa energía tuya que alegra cualquier noche.'
+      },
+      {
+        img: '../assets/img/dic-01-2.jpeg',
+        tag: 'Estrella 02 • Momentos Simples',
+        title: 'Hasta una salchipapa en el parque es épica',
+        text: 'No hace falta ningún lugar elegante cuando la compañía es buena; una banca azul, algo rico y buena charla valen oro.'
+      },
+      {
+        img: '../assets/img/dic-01-3.jpeg',
+        tag: 'Estrella 03 • Detalles que Guardas',
+        title: 'Los recuerdos en tu estuche',
+        text: 'Ver que llevas recuerdos bonitos contigo habla de lo noble y especial que eres con la gente que quieres.'
+      },
+      {
+        img: '../assets/img/dic-01-4.jpeg',
+        tag: 'Estrella 04 • Tu Estilo Único',
+        title: 'Siempre brillando a tu manera',
+        text: 'Con tu abanico azul y esa sonrisa tuya que ilumina cualquier mesa. Que este diciembre te regale mil motivos para seguir sonriendo así.'
+      }
+    ];
+
+    const starBtns = Array.from(document.querySelectorAll('.star-node-btn'));
+    const constellationSvg = document.getElementById('constellationSvg');
+    const constellationViewer = document.getElementById('constellationViewer');
+    const litStars = [];
+
+    starBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        startDayMusic();
+        const idx = Number(btn.dataset.star);
+        btn.classList.add('lit');
+
+        if (!litStars.includes(idx)) {
+          litStars.push(idx);
+          if (litStars.length > 1) {
+            const prev = starBtns[litStars[litStars.length - 2]];
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', prev.style.left);
+            line.setAttribute('y1', prev.style.top);
+            line.setAttribute('x2', btn.style.left);
+            line.setAttribute('y2', btn.style.top);
+            line.setAttribute('stroke', '#38bdf8');
+            line.setAttribute('stroke-width', '0.9');
+            constellationSvg.appendChild(line);
+          }
+        }
+
+        const item = MEMORIES[idx];
+        document.getElementById('constellationImg').src = item.img;
+        document.getElementById('constellationTag').textContent = item.tag;
+        document.getElementById('constellationTitle').textContent = item.title;
+        document.getElementById('constellationText').textContent = item.text;
+        constellationViewer.classList.add('active');
+
+        if (window.emitCursedWave) {
+          const rect = btn.getBoundingClientRect();
+          window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+        }
+      });
+    });
+
+    // ================= ACTO 3: RULETA DEL INFINITO =================
+    const WHEEL_PRIZES = [
+      {
+        label: '🎙️ Audio #1',
+        color: '#0284c7',
+        cat: 'Nota de Voz Especial',
+        title: 'Mensaje grabado para tu inicio de mes',
+        body: 'Dale play a este audio que dejé guardado especialmente para el 1 de diciembre:',
+        audio: '../assets/audio/pedro-ruleta-1.mp3'
+      },
+      {
+        label: '🔮 Profecía 20',
+        color: '#7c3aed',
+        cat: 'Predicción del Infinito',
+        title: 'Tu profecía para los 20 años',
+        body: 'Este diciembre te va a traer la claridad y la tranquilidad que tanto mereces. Todo lo que estás construyendo con tanto esfuerzo va a empezar a dar frutos gigantes.'
+      },
+      {
+        label: '💌 Admiración',
+        color: '#db2777',
+        cat: 'Sinceridad Total',
+        title: 'Lo que más admiro de ti',
+        body: 'Admiro tu forma de ser tan genuina, cómo te esfuerzas por tus metas sin perder tu dulzura y esa capacidad tuya de hacer sentir bien a quienes te rodean.'
+      },
+      {
+        label: '🎙️ Audio #2',
+        color: '#2563eb',
+        cat: 'Nota de Voz Secreta',
+        title: 'Segundo audio desbloqueado',
+        body: 'Aquí tienes otra nota de voz exclusiva de esta ruleta:',
+        audio: '../assets/audio/pedro-ruleta-2.mp3'
+      },
+      {
+        label: '🌙 Deseo ∞',
+        color: '#9333ea',
+        cat: 'Energía Positiva',
+        title: 'Un deseo para tus próximos 24 días',
+        body: 'Que nunca te falten motivos para reírte como en nuestras mejores fotos, ni personas que te recuerden lo valiosa que eres.'
+      },
+      {
+        label: '✨ Sello Oro',
+        color: '#0d9488',
+        cat: 'Insignia de Rango Especial',
+        title: 'Pase de Protagonista de Diciembre',
+        body: 'Confirmado: este calendario entero gira alrededor de celebrar tu esencia. ¡Sigue girando si aún te faltan premios por destapar!'
+      }
+    ];
+
+    const wheelCanvas = document.getElementById('infinityWheelCanvas');
+    const wCtx = wheelCanvas.getContext('2d');
+    const spinBtn = document.getElementById('spinWheelBtn');
+    let currentRotation = 0;
+    let isSpinning = false;
+    const wonIndices = new Set();
+
+    function drawWheel() {
+      const cx = 160, cy = 160, r = 152;
+      const slice = (Math.PI * 2) / WHEEL_PRIZES.length;
+
+      WHEEL_PRIZES.forEach((p, i) => {
+        const start = i * slice - Math.PI / 2;
+        const end = start + slice;
+
+        wCtx.beginPath();
+        wCtx.moveTo(cx, cy);
+        wCtx.arc(cx, cy, r, start, end);
+        wCtx.closePath();
+        wCtx.fillStyle = p.color;
+        wCtx.fill();
+        wCtx.lineWidth = 2;
+        wCtx.strokeStyle = '#0f172a';
+        wCtx.stroke();
+
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(start + slice / 2);
+        wCtx.textAlign = 'right';
+        wCtx.fillStyle = '#ffffff';
+        wCtx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+        wCtx.fillText(p.label, r - 18, 5);
+        wCtx.restore();
+      });
+
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, 24, 0, Math.PI * 2);
+      wCtx.fillStyle = '#090d1e';
+      wCtx.fill();
+      wCtx.strokeStyle = '#38bdf8';
+      wCtx.lineWidth = 2.5;
+      wCtx.stroke();
+      wCtx.fillStyle = '#ffffff';
+      wCtx.font = '700 18px serif';
+      wCtx.textAlign = 'center';
+      wCtx.textBaseline = 'middle';
+      wCtx.fillText('∞', cx, cy + 1);
+    }
+
+    drawWheel();
+
+    spinBtn.addEventListener('click', () => {
+      startDayMusic();
+      if (isSpinning) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+
+      // Prioriza premios que aún no hayan salido
+      const remaining = WHEEL_PRIZES.map((_, i) => i).filter((i) => !wonIndices.has(i));
+      const pool = remaining.length > 0 ? remaining : WHEEL_PRIZES.map((_, i) => i);
+      const targetIdx = pool[Math.floor(Math.random() * pool.length)];
+      wonIndices.add(targetIdx);
+
+      const sliceDeg = 360 / WHEEL_PRIZES.length;
+      const targetAngle = 360 - (targetIdx * sliceDeg + sliceDeg / 2);
+      const extraSpins = 360 * 5;
+      currentRotation += extraSpins + ((targetAngle - (currentRotation % 360) + 360) % 360);
+
+      wheelCanvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        isSpinning = false;
+        spinBtn.disabled = false;
+
+        const prize = WHEEL_PRIZES[targetIdx];
+        document.getElementById('prizeCategory').textContent = prize.cat;
+        document.getElementById('prizeTitle').textContent = prize.title;
+        document.getElementById('prizeBody').textContent = prize.body;
+
+        const audioSlot = document.getElementById('prizeAudioSlot');
+        if (prize.audio) {
+          dayBgMusic.pause();
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
+          audioSlot.innerHTML = `<audio controls src="${prize.audio}" style="width: 100%; max-width: 320px; margin-top: 6px;"></audio>`;
+        } else {
+          audioSlot.innerHTML = '';
+        }
+
+        document.getElementById('wheelPrizeCard').classList.add('active');
+        if (window.emitCursedWave) {
+          const rect = wheelCanvas.getBoundingClientRect();
+          window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+        }
+      }, 4250);
+    });
+  </script>
 </body>
 </html>
