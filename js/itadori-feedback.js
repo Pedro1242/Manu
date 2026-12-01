@@ -1,7 +1,7 @@
 /* ================= BUZÓN DIARIO DE SUGERENCIAS CON ITADORI ================= */
 (function () {
-  // Pega aquí tu misma URL de Apps Script
-  const SHEETS_WEBHOOK_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+  // URL oficial de Google Apps Script
+  const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
 
   const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
   const STORAGE_KEY = isPreviewMode ? 'manu_itadori_fb_test_v1' : 'manu_itadori_fb_prod_v1';

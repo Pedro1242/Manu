@@ -3,8 +3,8 @@
   const container = document.getElementById('infinityCouponsPanel');
   if (!container) return;
 
-  // 1. Pega aquí la misma URL de Apps Script que tienes en js/story-vault.js
-  const SHEETS_WEBHOOK_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+  // URL oficial de Google Apps Script
+  const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
 
   const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
   const STORAGE_KEY = isPreviewMode ? 'manu_coupons_test_sandbox_v2' : 'manu_coupons_wallet_v2';
