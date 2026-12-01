@@ -334,7 +334,19 @@
       color: #64748b;
     }
 
-    /* 3. RULETA DEL INFINITO (6 SORPRESAS SIN COMPROMISOS) */
+    /* 3. RULETA DEL INFINITO */
+    .wheel-progress-pill {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+
     .wheel-stage {
       position: relative;
       width: 280px;
@@ -371,6 +383,11 @@
       font-size: 0.95rem;
       cursor: pointer;
       box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .spin-wheel-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
     }
 
     .spin-wheel-btn:disabled {
@@ -381,8 +398,8 @@
     .wheel-prize-card {
       display: none;
       margin-top: 18px;
-      padding: 18px 20px;
-      border-radius: 20px;
+      padding: 20px 20px;
+      border-radius: 22px;
       background: rgba(5, 9, 22, 0.88);
       border: 1px solid rgba(192, 132, 252, 0.55);
       text-align: center;
@@ -391,6 +408,34 @@
 
     .wheel-prize-card.active {
       display: block;
+    }
+
+    .vip-pass-card {
+      margin: 14px auto 4px;
+      max-width: 320px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(180, 83, 9, 0.38));
+      border: 1.5px solid #fbbf24;
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.32);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .vip-pass-card:active {
+      transform: scale(0.96);
+    }
+
+    .prize-action-btn {
+      margin-top: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid #c084fc;
+      background: rgba(168, 85, 247, 0.25);
+      color: #f3e8ff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* 4. ESTILOS DEL LABERINTO JJK */
@@ -581,7 +626,7 @@
       </p>
     </header>
 
-    <!-- ACTO 1: EL SELLO DE CRISTAL (MANIFIESTO SIN COMPROMISOS) -->
+    <!-- ACTO 1: EL SELLO DE CRISTAL (MANIFIESTO DE DICIEMBRE) -->
     <section class="dic01-card" aria-label="Sello de cristal de diciembre">
       <span class="travel-eyebrow">01 • El Manifiesto del Infinito</span>
       <h2 class="travel-heading">Rompe el Sello de Apertura</h2>
@@ -597,8 +642,8 @@
 
       <div class="manifesto-reveal-box" id="manifestoRevealBox">
         <p>
-          <strong>Feliz 1 de diciembre, Manu ✨</strong><br><br>
-          Quería empezar este mes dejándote algo claro desde el primer día: armé estos 24 sobres sin esperar absolutamente nada a cambio y sin querer comprometerte a ningún plan ni obligación. Lo hice porque acabas de llegar a tus 20 años y me nace que tengas un diciembre distinto, con detalles hechos a tu medida cada vez que entres aquí. Disfrútalo a tu ritmo, que este espacio es 100% tuyo ∞
+          <strong>¡Feliz 1 de diciembre, Manu! ✨</strong><br><br>
+          Arranca oficialmente este mes y quería que tuvieras un rincón solo para ti. Armé estos 24 sobres simplemente porque acabas de llegar a tus 20 y me nació que tengas un diciembre distinto, con detallitos pensados a tu medida cada vez que entres aquí. No hay afanes ni reglas: entra cuando quieras, disfrútalo a tu ritmo y pásala brutal cada día. Este espacio es 100% tuyo ∞
         </p>
       </div>
     </section>
@@ -660,8 +705,10 @@
       <span class="travel-eyebrow">03 • Edición 20 Años de Manu</span>
       <h2 class="travel-heading">La Ruleta del Infinito</h2>
       <p class="travel-lead">
-        Gírala para recibir sorpresas hechas solo para ti aquí mismo (audios, dedicatorias y mensajes ocultos). Puedes girarla hasta descubrir las 6 ✨
+        Gírala para destapar notas de voz, dedicatorias y sellos escondidos. Cada giro te asegura una sorpresa distinta hasta completar las 6 ✨
       </p>
+
+      <div class="wheel-progress-pill" id="wheelProgressPill">Sorpresas descubiertas: 0 / 6</div>
 
       <div class="wheel-stage">
         <div class="wheel-pointer">▼</div>
@@ -674,7 +721,7 @@
         <span class="travel-eyebrow" id="prizeCategory">Sorpresa Desbloqueada</span>
         <h3 class="travel-heading" id="prizeTitle" style="font-size: 1.3rem;"></h3>
         <p id="prizeBody" style="font-size: 0.94rem; line-height: 1.68; color: #f1f5f9; margin-bottom: 10px;"></p>
-        <div id="prizeAudioSlot"></div>
+        <div id="prizeExtraSlot"></div>
       </div>
     </section>
 
@@ -898,52 +945,55 @@
       {
         label: '🎙️ Audio #1',
         color: '#0284c7',
-        cat: 'Nota de Voz Especial',
-        title: 'Mensaje grabado para tu inicio de mes',
-        body: 'Dale play a este audio que dejé guardado especialmente para el 1 de diciembre:',
+        cat: 'Nota de Voz • Inicio de Mes',
+        title: 'Un saludo rápido para arrancar diciembre',
+        body: 'Dale play a este audio que grabé pensando en tu 1 de diciembre:',
         audio: '../assets/audio/pedro-ruleta-1.mp3'
       },
       {
         label: '🔮 Profecía 20',
         color: '#7c3aed',
         cat: 'Predicción del Infinito',
-        title: 'Tu profecía para los 20 años',
-        body: 'Este diciembre te va a traer la claridad y la tranquilidad que tanto mereces. Todo lo que estás construyendo con tanto esfuerzo va a empezar a dar frutos gigantes.'
+        title: 'Lo que traen tus 20 años',
+        body: 'Se viene un cierre de año tranquilo y lleno de buenas noticias. Todo eso por lo que le has metido tantas ganas va a empezar a acomodarse a tu favor.',
+        energyAction: true
       },
       {
-        label: '💌 Admiración',
+        label: '💌 Esencia',
         color: '#db2777',
-        cat: 'Sinceridad Total',
-        title: 'Lo que más admiro de ti',
-        body: 'Admiro tu forma de ser tan genuina, cómo te esfuerzas por tus metas sin perder tu dulzura y esa capacidad tuya de hacer sentir bien a quienes te rodean.'
+        cat: 'Nota Sincera',
+        title: 'Lo bacano de tu forma de ser',
+        body: 'Me gusta mucho lo auténtica que eres: no necesitas aparentar nada para caer bien, tienes una vibra súper tranquila y haces que cualquier charla se pase volando.'
       },
       {
         label: '🎙️ Audio #2',
         color: '#2563eb',
         cat: 'Nota de Voz Secreta',
         title: 'Segundo audio desbloqueado',
-        body: 'Aquí tienes otra nota de voz exclusiva de esta ruleta:',
+        body: 'Aquí tienes la otra nota de voz guardada en la ruleta:',
         audio: '../assets/audio/pedro-ruleta-2.mp3'
       },
       {
         label: '🌙 Deseo ∞',
         color: '#9333ea',
-        cat: 'Energía Positiva',
-        title: 'Un deseo para tus próximos 24 días',
-        body: 'Que nunca te falten motivos para reírte como en nuestras mejores fotos, ni personas que te recuerden lo valiosa que eres.'
+        cat: 'Buena Vibra',
+        title: 'Para tus próximos 24 días',
+        body: 'Que no te falten risas espontáneas, buenos momentos con la gente que quieres y razones para sentirte orgullosa de todo lo que eres.'
       },
       {
-        label: '✨ Sello Oro',
-        color: '#0d9488',
+        label: '👑 Pase VIP',
+        color: '#b45309',
         cat: 'Insignia de Rango Especial',
-        title: 'Pase de Protagonista de Diciembre',
-        body: 'Confirmado: este calendario entero gira alrededor de celebrar tu esencia. ¡Sigue girando si aún te faltan premios por destapar!'
+        title: 'Credencial de Protagonista',
+        body: 'Desbloqueaste el pase dorado del calendario. Tócalo para activar su brillo:',
+        vipBadge: true
       }
     ];
 
     const wheelCanvas = document.getElementById('infinityWheelCanvas');
     const wCtx = wheelCanvas.getContext('2d');
     const spinBtn = document.getElementById('spinWheelBtn');
+    const progressPill = document.getElementById('wheelProgressPill');
     let currentRotation = 0;
     let isSpinning = false;
     const wonIndices = new Set();
@@ -1014,24 +1064,46 @@
         isSpinning = false;
         spinBtn.disabled = false;
 
+        const count = wonIndices.size;
+        progressPill.textContent = count === WHEEL_PRIZES.length
+          ? '¡Completaste las 6 sorpresas! ✦'
+          : `Sorpresas descubiertas: ${count} / ${WHEEL_PRIZES.length}`;
+
+        if (count === WHEEL_PRIZES.length) {
+          spinBtn.textContent = '✨ Girar de nuevo por diversión';
+        }
+
         const prize = WHEEL_PRIZES[targetIdx];
         document.getElementById('prizeCategory').textContent = prize.cat;
         document.getElementById('prizeTitle').textContent = prize.title;
         document.getElementById('prizeBody').textContent = prize.body;
 
-        const audioSlot = document.getElementById('prizeAudioSlot');
+        const extraSlot = document.getElementById('prizeExtraSlot');
+        extraSlot.innerHTML = '';
+
         if (prize.audio) {
           dayBgMusic.pause();
           isBgPlaying = false;
           audioToggle.classList.remove('playing');
           const m4aFallback = prize.audio.replace('.mp3', '.m4a');
-          audioSlot.innerHTML = `
+          extraSlot.innerHTML = `
             <audio controls style="width: 100%; max-width: 320px; margin-top: 6px;">
               <source src="${prize.audio}" type="audio/mpeg" />
               <source src="${m4aFallback}" type="audio/mp4" />
             </audio>`;
-        } else {
-          audioSlot.innerHTML = '';
+        } else if (prize.vipBadge) {
+          extraSlot.innerHTML = `
+            <div class="vip-pass-card" onclick="window.emitCursedWave && window.emitCursedWave(event.clientX, event.clientY, 32)">
+              <div style="font-size: 0.68rem; letter-spacing: 2px; color: #fde68a; font-weight: 700;">CREDENCIAL OFICIAL • 20 AÑOS</div>
+              <div style="font-family: var(--font-display); font-size: 1.08rem; color: #ffffff; margin: 5px 0;">MANU • RANGO ESPECIAL ∞</div>
+              <div style="font-size: 0.76rem; color: #fef3c7;">Válido todo diciembre (Toca para activar brillo ✨)</div>
+            </div>`;
+        } else if (prize.energyAction) {
+          extraSlot.innerHTML = `
+            <button type="button" class="prize-action-btn"
+              onclick="this.textContent='✓ Energía de los 20 activada ∞'; window.emitCursedWave && window.emitCursedWave(event.clientX, event.clientY, 26);">
+              ✦ Activar buena energía para este mes
+            </button>`;
         }
 
         document.getElementById('wheelPrizeCard').classList.add('active');
