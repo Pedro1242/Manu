@@ -410,6 +410,13 @@
       display: block;
     }
 
+    .wheel-prize-card.energy-boosted {
+      border-color: #38bdf8;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.22) 55%, rgba(5, 9, 22, 0.94));
+      box-shadow: 0 0 34px rgba(56, 189, 248, 0.42), inset 0 0 20px rgba(192, 132, 252, 0.28);
+      transition: all 0.4s ease;
+    }
+
     .vip-pass-card {
       position: relative;
       overflow: hidden;
@@ -467,17 +474,25 @@
       cursor: pointer;
     }
 
-    /* 4. ESTILOS DEL LABERINTO JJK */
+    .prize-action-btn.activated {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.38), rgba(168, 85, 247, 0.48));
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+    }
+
+    /* 4. ESTILOS DEL LABERINTO JJK Y MODAL CENTRADO EN PANTALLA */
     .jjk-maze-card {
       max-width: 780px;
       margin: 0 auto 38px;
-      padding: 28px 20px;
+      padding: 28px 16px;
       border-radius: 28px;
       background: linear-gradient(160deg, rgba(9, 14, 34, 0.94), rgba(24, 12, 48, 0.95));
       border: 1.5px solid rgba(168, 85, 247, 0.45);
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
       text-align: center;
       box-sizing: border-box;
+      overflow: hidden;
     }
 
     .maze-hud {
@@ -533,30 +548,41 @@
     }
 
     .maze-trivia-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 1250;
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      z-index: 9999 !important;
       background: rgba(3, 7, 18, 0.86);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
+      box-sizing: border-box;
+      overflow-y: auto;
     }
 
     .maze-trivia-modal.open {
-      display: flex;
+      display: flex !important;
     }
 
     .maze-trivia-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      margin: auto;
       padding: 24px 20px;
       border-radius: 24px;
       background: linear-gradient(160deg, #0d1633, #231042);
       border: 1.5px solid #c084fc;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(168, 85, 247, 0.35);
       text-align: center;
       color: #ffffff;
+      box-sizing: border-box;
     }
 
     .maze-gojo-quote {
@@ -569,7 +595,7 @@
 
     .maze-trivia-q {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       margin-bottom: 16px;
       line-height: 1.4;
     }
@@ -611,9 +637,11 @@
       }
 
       .maze-board-wrap {
-        transform: scale(0.88);
+        left: 50%;
+        margin-left: 0;
+        transform: translateX(-50%) scale(0.84);
         transform-origin: top center;
-        margin-bottom: -24px;
+        margin-bottom: -40px;
       }
     }
   </style>
@@ -1103,6 +1131,9 @@
         }
 
         const prize = WHEEL_PRIZES[targetIdx];
+        const prizeCard = document.getElementById('wheelPrizeCard');
+        prizeCard.classList.remove('energy-boosted');
+
         document.getElementById('prizeCategory').textContent = prize.cat;
         document.getElementById('prizeTitle').textContent = prize.title;
         document.getElementById('prizeBody').textContent = prize.body;
@@ -1135,19 +1166,67 @@
             </div>`;
         } else if (prize.energyAction) {
           extraSlot.innerHTML = `
-            <button type="button" class="prize-action-btn"
-              onclick="this.textContent='✓ Energía de los 20 activada ∞'; window.emitCursedWave && window.emitCursedWave(event.clientX, event.clientY, 26);">
+            <button type="button" class="prize-action-btn" onclick="activateTwentyEnergy(this, event)">
               ✦ Activar buena energía para este mes
             </button>`;
         }
 
-        document.getElementById('wheelPrizeCard').classList.add('active');
+        prizeCard.classList.add('active');
         if (window.emitCursedWave) {
           const rect = wheelCanvas.getBoundingClientRect();
           window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
         }
       }, 4250);
     });
+
+    function activateTwentyEnergy(btn, e) {
+      const card = document.getElementById('wheelPrizeCard');
+      card.classList.add('energy-boosted');
+      btn.classList.add('activated');
+      btn.textContent = '✓ Energía de los 20 al 100% ∞';
+
+      if (window.emitCursedWave) {
+        window.emitCursedWave(e.clientX, e.clientY, 32);
+      }
+
+      const symbols = ['∞', '✦', '✨', '⚡', '💜'];
+      for (let i = 0; i < 14; i++) {
+        const spark = document.createElement('span');
+        spark.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / 14;
+        const dist = 55 + Math.random() * 65;
+        spark.style.cssText = `
+          position: fixed;
+          left: ${e.clientX}px;
+          top: ${e.clientY}px;
+          font-size: ${15 + Math.random() * 9}px;
+          color: ${i % 2 === 0 ? '#38bdf8' : '#e879f9'};
+          pointer-events: none;
+          z-index: 9999;
+          transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+        `;
+        document.body.appendChild(spark);
+        requestAnimationFrame(() => {
+          spark.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist - 20}px) scale(1.3)`;
+          spark.style.opacity = '0';
+        });
+        setTimeout(() => spark.remove(), 900);
+      }
+    }
+
+    // ================= ANCLAR MODAL DEL LABERINTO AL CENTRO DE LA PANTALLA =================
+    function teleportMazeTriviaModal() {
+      const modal = document.querySelector('.maze-trivia-modal');
+      if (modal && modal.parentElement !== document.body) {
+        document.body.appendChild(modal);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', teleportMazeTriviaModal);
+    const mazeArena = document.getElementById('jjkMazeArena');
+    if (mazeArena) {
+      new MutationObserver(teleportMazeTriviaModal).observe(mazeArena, { childList: true, subtree: true });
+    }
   </script>
 </body>
 </html>
