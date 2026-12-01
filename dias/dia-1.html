@@ -6,7 +6,7 @@
   <title>1 de Diciembre • Inicio del Infinito ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/animations.css" />
   <link rel="stylesheet" href="../css/day-page.css" />
@@ -105,15 +105,15 @@
       display: block;
     }
 
-    /* 2. CONSTELACIÓN DEL INFINITO (4 FOTOS) */
+    /* 2. CONSTELACIÓN DEL INFINITO + ROLLO 35MM + POLAROID */
     .constellation-sky {
       position: relative;
       width: 100%;
-      height: 230px;
+      height: 220px;
       border-radius: 22px;
-      background: radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 0.8), rgba(4, 7, 19, 0.96));
+      background: radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 0.85), rgba(4, 7, 19, 0.98));
       border: 1px solid rgba(56, 189, 248, 0.28);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       overflow: hidden;
     }
 
@@ -132,7 +132,7 @@
       height: 44px;
       border-radius: 50%;
       border: 1.5px solid rgba(148, 163, 184, 0.45);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: #94a3b8;
       font-size: 1.15rem;
       cursor: pointer;
@@ -144,36 +144,194 @@
 
     .star-node-btn.lit {
       border-color: #38bdf8;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(168, 85, 247, 0.4));
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.48), rgba(168, 85, 247, 0.42));
       color: #ffffff;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
       transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .film-roll-strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 20px 14px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      background: #0b0b0f;
+      border-top: 2px solid #27272a;
+      border-bottom: 2px solid #27272a;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9), 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .film-roll-strip::before,
+    .film-roll-strip::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 7px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(245, 158, 11, 0.45) 0px,
+        rgba(245, 158, 11, 0.45) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .film-roll-strip::before { top: 6px; }
+    .film-roll-strip::after { bottom: 6px; }
+
+    .film-frame-slot {
+      position: relative;
+      height: 62px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(245, 158, 11, 0.3);
+      background: #141419;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, border-color 0.25s ease;
+    }
+
+    .film-frame-slot.unlocked {
+      border-color: #f59e0b;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .film-frame-slot.active-frame {
+      transform: scale(1.05);
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
+    }
+
+    .film-frame-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.35) contrast(1.08);
+      display: none;
+    }
+
+    .film-frame-slot.unlocked img {
+      display: block;
+    }
+
+    .film-frame-code {
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f59e0b;
+      opacity: 0.85;
+    }
+
+    .film-frame-slot.unlocked .film-frame-code {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      font-size: 0.62rem;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 1px 4px;
+      border-radius: 3px;
     }
 
     .constellation-memory-viewer {
       display: none;
       grid-template-columns: 0.95fr 1.05fr;
-      gap: 16px;
+      gap: 22px;
       align-items: center;
-      padding: 16px;
-      border-radius: 20px;
-      background: rgba(5, 9, 22, 0.82);
+      padding: 22px 18px;
+      border-radius: 22px;
+      background: rgba(5, 9, 22, 0.84);
       border: 1px solid rgba(56, 189, 248, 0.35);
       text-align: left;
-      animation: domainReveal 0.45s ease forwards;
     }
 
     .constellation-memory-viewer.active {
       display: grid;
     }
 
-    .constellation-memory-viewer img {
+    .polaroid-frame {
+      position: relative;
+      background: linear-gradient(180deg, #fcfaf5 0%, #f1ede2 100%);
+      padding: 13px 13px 16px 13px;
+      border-radius: 4px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.6);
+      transform: rotate(-2.2deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .polaroid-photo-well {
+      position: relative;
       width: 100%;
-      height: 230px;
+      height: 235px;
+      background: #141218;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .polaroid-photo-well::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, transparent 58%, rgba(20, 14, 10, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    .polaroid-photo-well img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: center 25%;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      object-position: center 24%;
+      display: block;
+    }
+
+    .polaroid-photo-well img.developing {
+      animation: polaroidReveal 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes polaroidReveal {
+      0% {
+        filter: brightness(0.14) contrast(1.45) sepia(0.9) blur(5px);
+      }
+      45% {
+        filter: brightness(0.62) contrast(1.2) sepia(0.45) blur(1.5px);
+      }
+      100% {
+        filter: brightness(1) contrast(1.04) sepia(0.08) blur(0px);
+      }
+    }
+
+    .polaroid-hand-note {
+      margin-top: 11px;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.15;
+    }
+
+    .polaroid-stamp-date {
+      display: block;
+      margin-top: 3px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      color: #64748b;
     }
 
     /* 3. RULETA DEL INFINITO (6 SORPRESAS SIN COMPROMISOS) */
@@ -373,6 +531,11 @@
         grid-template-columns: 1fr;
       }
 
+      .polaroid-frame {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
       .maze-board-wrap {
         transform: scale(0.88);
         transform-origin: top center;
@@ -440,26 +603,52 @@
       </div>
     </section>
 
-    <!-- ACTO 2: CONSTELACIÓN DEL INFINITO (4 ESTRELLAS = 4 FOTOS) -->
+    <!-- ACTO 2: CONSTELACIÓN DEL INFINITO (ROLLO 35MM + POLAROID) -->
     <section class="dic01-card" aria-label="Constelación de recuerdos">
-      <span class="travel-eyebrow">02 • Constelación del Infinito</span>
-      <h2 class="travel-heading">Enciende las 4 Estrellas</h2>
+      <span class="travel-eyebrow">02 • Carrete del Infinito</span>
+      <h2 class="travel-heading">Revela las 4 Polaroids</h2>
       <p class="travel-lead" id="constellationLead">
-        Toca cada estrella apagada para trazar el infinito y desbloquear 4 momentos que me encantan de ti ✦
+        Enciende cada estrella para revelar un fotograma del rollo antiguo y formar el infinito ✦
       </p>
 
       <div class="constellation-sky" id="constellationSky">
         <svg class="constellation-lines-svg" viewBox="0 0 100 100" preserveAspectRatio="none" id="constellationSvg"></svg>
-        <button type="button" class="star-node-btn" data-star="0" style="left: 20%; top: 32%;">✦</button>
-        <button type="button" class="star-node-btn" data-star="1" style="left: 42%; top: 68%;">✦</button>
-        <button type="button" class="star-node-btn" data-star="2" style="left: 62%; top: 30%;">✦</button>
-        <button type="button" class="star-node-btn" data-star="3" style="left: 82%; top: 66%;">✦</button>
+        <button type="button" class="star-node-btn" data-star="0" style="left: 16%; top: 30%;">✦</button>
+        <button type="button" class="star-node-btn" data-star="1" style="left: 36%; top: 72%;">✦</button>
+        <button type="button" class="star-node-btn" data-star="2" style="left: 64%; top: 28%;">✦</button>
+        <button type="button" class="star-node-btn" data-star="3" style="left: 84%; top: 70%;">✦</button>
+      </div>
+
+      <div class="film-roll-strip" id="filmRollStrip" aria-label="Tira de película 35mm">
+        <button type="button" class="film-frame-slot" data-frame="0" title="Fotograma 01A">
+          <img src="../assets/img/dic-01-1.jpeg" alt="Fotograma 01A" />
+          <span class="film-frame-code">01A</span>
+        </button>
+        <button type="button" class="film-frame-slot" data-frame="1" title="Fotograma 02A">
+          <img src="../assets/img/dic-01-2.jpeg" alt="Fotograma 02A" />
+          <span class="film-frame-code">02A</span>
+        </button>
+        <button type="button" class="film-frame-slot" data-frame="2" title="Fotograma 03A">
+          <img src="../assets/img/dic-01-3.jpeg" alt="Fotograma 03A" />
+          <span class="film-frame-code">03A</span>
+        </button>
+        <button type="button" class="film-frame-slot" data-frame="3" title="Fotograma 04A">
+          <img src="../assets/img/dic-01-4.jpeg" alt="Fotograma 04A" />
+          <span class="film-frame-code">04A</span>
+        </button>
       </div>
 
       <div class="constellation-memory-viewer" id="constellationViewer">
-        <img id="constellationImg" src="" alt="Recuerdo iluminado" />
+        <div class="polaroid-frame" id="polaroidCard" title="Toca para volver a revelar">
+          <div class="polaroid-photo-well">
+            <img id="constellationImg" src="" alt="Recuerdo Polaroid" />
+          </div>
+          <div class="polaroid-hand-note" id="polaroidHandCaption"></div>
+          <span class="polaroid-stamp-date" id="polaroidDateCode">KODAK 400 • 01 DIC</span>
+        </div>
+
         <div>
-          <span class="travel-eyebrow" id="constellationTag">Estrella 1 de 4</span>
+          <span class="travel-eyebrow" id="constellationTag">Fotograma 01A • Espontaneidad</span>
           <h3 class="travel-heading" id="constellationTitle" style="font-size: 1.25rem;"></h3>
           <p id="constellationText" style="font-size: 0.93rem; line-height: 1.68; color: #e2e8f0;"></p>
         </div>
@@ -586,72 +775,122 @@
       }
     });
 
-    // ================= ACTO 2: CONSTELACIÓN DEL INFINITO =================
+    // ================= ACTO 2: CONSTELACIÓN + ROLLO 35MM + POLAROID =================
     const MEMORIES = [
       {
         img: '../assets/img/dic-01-1.jpeg',
-        tag: 'Estrella 01 • Espontaneidad',
+        handCaption: 'Pura vibra bonita sin filtros ✌️',
+        code: 'KODAK 400 • FRAME 01A',
+        tag: 'Fotograma 01A • Espontaneidad',
         title: 'Tu mejor vibra frente a la cámara',
         text: 'Me encanta lo auténtica que eres en cada foto: cero poses forzadas, pura risa y esa energía tuya que alegra cualquier noche.'
       },
       {
         img: '../assets/img/dic-01-2.jpeg',
-        tag: 'Estrella 02 • Momentos Simples',
+        handCaption: 'Salchipapa + banca azul = planazo 🍟',
+        code: 'KODAK 400 • FRAME 02A',
+        tag: 'Fotograma 02A • Momentos Simples',
         title: 'Hasta una salchipapa en el parque es épica',
         text: 'No hace falta ningún lugar elegante cuando la compañía es buena; una banca azul, algo rico y buena charla valen oro.'
       },
       {
         img: '../assets/img/dic-01-3.jpeg',
-        tag: 'Estrella 03 • Detalles que Guardas',
+        handCaption: 'Nuestros recuerdos en tu estuche ✨',
+        code: 'KODAK 400 • FRAME 03A',
+        tag: 'Fotograma 03A • Detalles que Guardas',
         title: 'Los recuerdos en tu estuche',
         text: 'Ver que llevas recuerdos bonitos contigo habla de lo noble y especial que eres con la gente que quieres.'
       },
       {
         img: '../assets/img/dic-01-4.jpeg',
-        tag: 'Estrella 04 • Tu Estilo Único',
+        handCaption: 'Esa sonrisa tuya de 20 años ∞',
+        code: 'KODAK 400 • FRAME 04A',
+        tag: 'Fotograma 04A • Tu Estilo Único',
         title: 'Siempre brillando a tu manera',
         text: 'Con tu abanico azul y esa sonrisa tuya que ilumina cualquier mesa. Que este diciembre te regale mil motivos para seguir sonriendo así.'
       }
     ];
 
     const starBtns = Array.from(document.querySelectorAll('.star-node-btn'));
+    const filmSlots = Array.from(document.querySelectorAll('.film-frame-slot'));
     const constellationSvg = document.getElementById('constellationSvg');
     const constellationViewer = document.getElementById('constellationViewer');
-    const litStars = [];
+    const polaroidImg = document.getElementById('constellationImg');
+    const polaroidCard = document.getElementById('polaroidCard');
+    const unlockedStars = new Set();
+    const litOrder = [];
+
+    function revealPolaroidMemory(idx) {
+      const item = MEMORIES[idx];
+      polaroidImg.classList.remove('developing');
+      void polaroidImg.offsetWidth;
+      polaroidImg.src = item.img;
+      polaroidImg.classList.add('developing');
+
+      document.getElementById('polaroidHandCaption').textContent = item.handCaption;
+      document.getElementById('polaroidDateCode').textContent = item.code;
+      document.getElementById('constellationTag').textContent = item.tag;
+      document.getElementById('constellationTitle').textContent = item.title;
+      document.getElementById('constellationText').textContent = item.text;
+
+      filmSlots.forEach((slot, i) => slot.classList.toggle('active-frame', i === idx));
+      constellationViewer.classList.add('active');
+    }
+
+    function activateStar(idx, originEl) {
+      startDayMusic();
+      starBtns[idx].classList.add('lit');
+      filmSlots[idx].classList.add('unlocked');
+
+      if (!unlockedStars.has(idx)) {
+        unlockedStars.add(idx);
+        litOrder.push(idx);
+        if (litOrder.length > 1) {
+          const prev = starBtns[litOrder[litOrder.length - 2]];
+          const curr = starBtns[idx];
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', prev.style.left);
+          line.setAttribute('y1', prev.style.top);
+          line.setAttribute('x2', curr.style.left);
+          line.setAttribute('y2', curr.style.top);
+          line.setAttribute('stroke', '#38bdf8');
+          line.setAttribute('stroke-width', '0.9');
+          constellationSvg.appendChild(line);
+        }
+        if (litOrder.length === 4) {
+          const first = starBtns[litOrder[0]];
+          const last = starBtns[litOrder[3]];
+          const closeLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          closeLine.setAttribute('x1', last.style.left);
+          closeLine.setAttribute('y1', last.style.top);
+          closeLine.setAttribute('x2', first.style.left);
+          closeLine.setAttribute('y2', first.style.top);
+          closeLine.setAttribute('stroke', '#c084fc');
+          closeLine.setAttribute('stroke-width', '0.9');
+          constellationSvg.appendChild(closeLine);
+        }
+      }
+
+      revealPolaroidMemory(idx);
+
+      if (window.emitCursedWave && originEl) {
+        const rect = originEl.getBoundingClientRect();
+        window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+      }
+    }
 
     starBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        startDayMusic();
-        const idx = Number(btn.dataset.star);
-        btn.classList.add('lit');
+      btn.addEventListener('click', () => activateStar(Number(btn.dataset.star), btn));
+    });
 
-        if (!litStars.includes(idx)) {
-          litStars.push(idx);
-          if (litStars.length > 1) {
-            const prev = starBtns[litStars[litStars.length - 2]];
-            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-            line.setAttribute('x1', prev.style.left);
-            line.setAttribute('y1', prev.style.top);
-            line.setAttribute('x2', btn.style.left);
-            line.setAttribute('y2', btn.style.top);
-            line.setAttribute('stroke', '#38bdf8');
-            line.setAttribute('stroke-width', '0.9');
-            constellationSvg.appendChild(line);
-          }
-        }
+    filmSlots.forEach((slot) => {
+      slot.addEventListener('click', () => activateStar(Number(slot.dataset.frame), slot));
+    });
 
-        const item = MEMORIES[idx];
-        document.getElementById('constellationImg').src = item.img;
-        document.getElementById('constellationTag').textContent = item.tag;
-        document.getElementById('constellationTitle').textContent = item.title;
-        document.getElementById('constellationText').textContent = item.text;
-        constellationViewer.classList.add('active');
-
-        if (window.emitCursedWave) {
-          const rect = btn.getBoundingClientRect();
-          window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
-        }
-      });
+    polaroidCard.addEventListener('click', () => {
+      polaroidImg.classList.remove('developing');
+      void polaroidImg.offsetWidth;
+      polaroidImg.classList.add('developing');
     });
 
     // ================= ACTO 3: RULETA DEL INFINITO =================
@@ -759,7 +998,6 @@
       isSpinning = true;
       spinBtn.disabled = true;
 
-      // Prioriza premios que aún no hayan salido
       const remaining = WHEEL_PRIZES.map((_, i) => i).filter((i) => !wonIndices.has(i));
       const pool = remaining.length > 0 ? remaining : WHEEL_PRIZES.map((_, i) => i);
       const targetIdx = pool[Math.floor(Math.random() * pool.length)];
@@ -786,7 +1024,12 @@
           dayBgMusic.pause();
           isBgPlaying = false;
           audioToggle.classList.remove('playing');
-          audioSlot.innerHTML = `<audio controls src="${prize.audio}" style="width: 100%; max-width: 320px; margin-top: 6px;"></audio>`;
+          const m4aFallback = prize.audio.replace('.mp3', '.m4a');
+          audioSlot.innerHTML = `
+            <audio controls style="width: 100%; max-width: 320px; margin-top: 6px;">
+              <source src="${prize.audio}" type="audio/mpeg" />
+              <source src="${m4aFallback}" type="audio/mp4" />
+            </audio>`;
         } else {
           audioSlot.innerHTML = '';
         }
