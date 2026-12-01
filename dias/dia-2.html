@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2 de Diciembre • Frecuencia del Infinito ∞</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    .dic02-card {
+      max-width: 780px;
+      margin: 0 auto 38px;
+      padding: 28px 22px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(10, 17, 38, 0.92), rgba(26, 12, 52, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.7), 0 0 30px rgba(168, 85, 247, 0.16);
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .travel-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gojo-cyan);
+      margin-bottom: 6px;
+    }
+
+    .travel-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .travel-lead {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 560px;
+      margin: 0 auto 22px;
+      line-height: 1.65;
+    }
+
+    /* ================= ACTO 1: VINILO NEÓN Y CARÁTULAS ================= */
+    .vinyl-stage {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 18px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 25% 50%, rgba(56, 189, 248, 0.14), rgba(5, 9, 22, 0.9));
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .vinyl-disc-wrap {
+      position: relative;
+      width: 215px;
+      height: 215px;
+      margin: 0 auto;
+    }
+
+    .vinyl-disc {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 34%, rgba(255, 255, 255, 0.05) 35%, transparent 36%),
+        radial-gradient(circle, transparent 46%, rgba(56, 189, 248, 0.09) 47%, transparent 48%),
+        radial-gradient(circle, transparent 58%, rgba(255, 255, 255, 0.05) 59%, transparent 60%),
+        radial-gradient(circle, transparent 70%, rgba(168, 85, 247, 0.12) 71%, transparent 72%),
+        conic-gradient(from 45deg, #090d1a, #1e1b4b, #090d1a, #172554, #090d1a);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 34px rgba(56, 189, 248, 0.35), inset 0 0 24px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinVinylSlow 14s linear infinite;
+    }
+
+    .vinyl-disc.boost-spin {
+      animation: spinVinylBoost 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes spinVinylSlow {
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinVinylBoost {
+      0% { transform: rotate(0deg) scale(0.95); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .vinyl-center-art {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid #e879f9;
+      box-shadow: 0 0 18px rgba(232, 121, 249, 0.55);
+    }
+
+    .vinyl-center-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .vinyl-spindle-hole {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #050918;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+    }
+
+    .vinyl-sleeve-preview {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #070b19;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .vinyl-sleeve-preview img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      object-position: center 26%;
+      display: block;
+      transition: transform 0.45s ease, filter 0.45s ease;
+    }
+
+    .vinyl-sleeve-preview:hover img {
+      transform: scale(1.03);
+    }
+
+    .vinyl-sleeve-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 9, 24, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      letter-spacing: 1px;
+    }
+
+    .vinyl-track-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .vinyl-track-lyric {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+
+    .tracklist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .track-pill-btn {
+      padding: 11px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.22s ease;
+    }
+
+    .track-pill-btn span.track-num {
+      font-family: monospace;
+      font-size: 0.7rem;
+      color: #38bdf8;
+    }
+
+    .track-pill-btn.active {
+      border-color: #c084fc;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.35));
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .track-pill-btn.visited:not(.active) {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    /* ================= ACTO 2: SINTONIZADOR DE VIBRA ================= */
+    .vibe-quiz-list {
+      display: grid;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .vibe-q-block {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(5, 9, 22, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .vibe-q-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .vibe-opts-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .vibe-opt-chip {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .vibe-opt-chip.selected {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(168, 85, 247, 0.36));
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.32);
+    }
+
+    .vibe-result-card {
+      display: none;
+      margin-top: 18px;
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.22) 60%, rgba(5, 9, 22, 0.95));
+      border: 1.5px solid #38bdf8;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.28);
+      text-align: center;
+      animation: domainReveal 0.45s ease forwards;
+    }
+
+    .vibe-result-card.open {
+      display: block;
+    }
+
+    .vibe-seal-btn {
+      margin-top: 12px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid #c084fc;
+      background: rgba(168, 85, 247, 0.28);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* ================= ACTO 3: ARCADE ATRAPA EL INFINITO ================= */
+    .arcade-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 360px;
+      margin: 0 auto 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(5, 9, 22, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+
+    .arcade-canvas-box {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      height: 360px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #38bdf8;
+      background: radial-gradient(circle at 50% 20%, #172047, #050918 85%);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.3);
+      touch-action: none;
+    }
+
+    #infinityCatchCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .arcade-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 7, 19, 0.84);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .arcade-overlay.hidden {
+      display: none;
+    }
+
+    .arcade-start-btn {
+      margin-top: 12px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.38), rgba(168, 85, 247, 0.48));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.4);
+    }
+
+    .arcade-controls-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .arcade-move-btn {
+      flex: 1;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .arcade-move-btn:active {
+      background: rgba(56, 189, 248, 0.35);
+    }
+
+    .arcade-secret-note {
+      display: none;
+      margin-top: 16px;
+      padding: 18px 18px;
+      border-radius: 20px;
+      background: rgba(5, 9, 22, 0.88);
+      border: 1px solid rgba(216, 180, 254, 0.55);
+      color: #f3e8ff;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      animation: domainReveal 0.45s ease forwards;
+    }
+
+    .arcade-secret-note.unlocked {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .vinyl-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .vinyl-disc-wrap {
+        width: 180px;
+        height: 180px;
+      }
+
+      .vinyl-center-art {
+        width: 94px;
+        height: 94px;
+      }
+
+      .tracklist-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .vibe-opts-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="dayBgMusic" src="../assets/audio/hipnotizame.mp3" loop preload="auto"></audio>
+
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música del día">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">∞</div>
+    <div class="floating-icon icon-2">🎵</div>
+    <div class="floating-icon icon-3">✦</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Satoru Gojo"
+        />
+      </div>
+      <span class="day-eyebrow">02 de Diciembre • Sobre 02 de 24</span>
+      <h1 class="day-title">Frecuencia del Infinito</h1>
+      <p class="day-intro-lead">
+        Segundo día de diciembre: luces neón, buena música y recuerdos de una noche donde el tiempo pasó volando ∞
+      </p>
+    </header>
+
+    <!-- ACTO 1: VINILO NEÓN (ÁLBUM DE 6 RECUERDOS) -->
+    <section class="dic02-card" aria-label="Vinilo Neón de Recuerdos">
+      <span class="travel-eyebrow">01 • Sesión Nocturna en Neón</span>
+      <h2 class="travel-heading">El Vinilo de Nuestras Fotos</h2>
+      <p class="travel-lead">
+        Cada pista gira un recuerdo distinto de esa noche bajo luces azules y moradas. Toca las 6 pistas para cambiar la carátula 💿
+      </p>
+
+      <div class="vinyl-stage">
+        <div class="vinyl-disc-wrap">
+          <div class="vinyl-disc" id="neonVinylDisc">
+            <div class="vinyl-center-art">
+              <img id="vinylCenterImg" src="" alt="Carátula en vinilo" />
+            </div>
+            <div class="vinyl-spindle-hole"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="vinyl-sleeve-preview" id="vinylSleeveBox" title="Toca para girar el vinilo">
+            <span class="vinyl-sleeve-badge" id="vinylTrackCode">TRACK 01 / 06</span>
+            <img id="vinylCoverImg" src="" alt="Foto de la noche neón" />
+          </div>
+          <h3 class="vinyl-track-title" id="vinylTrackTitle"></h3>
+          <p class="vinyl-track-lyric" id="vinylTrackLyric"></p>
+        </div>
+      </div>
+
+      <div class="tracklist-grid" id="tracklistGrid"></div>
+    </section>
+
+    <!-- ACTO 2: SINTONIZADOR DE VIBRA -->
+    <section class="dic02-card" aria-label="Sintonizador de vibra de Manu">
+      <span class="travel-eyebrow">02 • Escáner de Energía</span>
+      <h2 class="travel-heading">Sintoniza tu Vibra de Hoy</h2>
+      <p class="travel-lead">
+        Elige cómo te sientes en este 2 de diciembre y Gojo calcula tu frecuencia exacta de hoy ✨
+      </p>
+
+      <div class="vibe-quiz-list" id="vibeQuizList">
+        <div class="vibe-q-block" data-q="0">
+          <span class="vibe-q-label">1. ¿Qué ritmo lleva tu mente hoy?</span>
+          <div class="vibe-opts-row">
+            <button type="button" class="vibe-opt-chip" data-val="chill">🌙 Tranquila y en paz</button>
+            <button type="button" class="vibe-opt-chip" data-val="hype">⚡ Con toda la actitud</button>
+            <button type="button" class="vibe-opt-chip" data-val="dream">✨ Pensando en mil planes</button>
+          </div>
+        </div>
+
+        <div class="vibe-q-block" data-q="1">
+          <span class="vibe-q-label">2. Si pudieras teletransportarte ahora mismo, ¿a dónde vas?</span>
+          <div class="vibe-opts-row">
+            <button type="button" class="vibe-opt-chip" data-val="night">🌃 Salida nocturna y música</button>
+            <button type="button" class="vibe-opt-chip" data-val="food">🍟 Algo rico y buena charla</button>
+            <button type="button" class="vibe-opt-chip" data-val="bed">🎧 Audífonos y cero afán</button>
+          </div>
+        </div>
+
+        <div class="vibe-q-block" data-q="2">
+          <span class="vibe-q-label">3. ¿Qué necesitas que te recuerde este sobre?</span>
+          <div class="vibe-opts-row">
+            <button type="button" class="vibe-opt-chip" data-val="power">🔵 Que eres imparable</button>
+            <button type="button" class="vibe-opt-chip" data-val="smile">💜 Que tu sonrisa vale oro</button>
+            <button type="button" class="vibe-opt-chip" data-val="calm">∞ Que todo va a salir bien</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vibe-result-card" id="vibeResultCard">
+        <span class="travel-eyebrow" id="vibeFreqCode">FRECUENCIA 20.12 HZ</span>
+        <h3 class="travel-heading" id="vibeResultTitle" style="font-size: 1.28rem;"></h3>
+        <p id="vibeResultText" style="font-size: 0.94rem; line-height: 1.68; color: #f1f5f9;"></p>
+        <button type="button" class="vibe-seal-btn" id="vibeSealBtn">✦ Sellar esta energía en el Infinito</button>
+      </div>
+    </section>
+
+    <!-- ACTO 3: MINIJUEGO ARCADE ATRAPA EL INFINITO -->
+    <section class="dic02-card" aria-label="Minijuego Atrapa el Infinito">
+      <span class="travel-eyebrow">03 • Desafío del Día 2</span>
+      <h2 class="travel-heading">Atrapa el Infinito ∞</h2>
+      <p class="travel-lead">
+        Mueve a Gojo de lado a lado durante 25 segundos para atrapar <strong>15 esferas de energía (∞ / ✦)</strong> y esquivar las interferencias 💢
+      </p>
+
+      <div class="arcade-hud">
+        <span id="arcadeScoreLabel">Puntos: 0 / 15</span>
+        <span id="arcadeTimeLabel">Tiempo: 25s</span>
+      </div>
+
+      <div class="arcade-canvas-box" id="arcadeCanvasBox">
+        <canvas id="infinityCatchCanvas" width="360" height="360"></canvas>
+        <div class="arcade-overlay" id="arcadeOverlay">
+          <span style="font-size: 2.1rem; margin-bottom: 6px;">🔵✨🟣</span>
+          <strong id="arcadeOverlayTitle" style="font-family: var(--font-display); font-size: 1.15rem;">¿Lista para sintonizar?</strong>
+          <p id="arcadeOverlayDesc" style="font-size: 0.85rem; color: #cbd5e1; margin-top: 6px;">
+            Desliza tu dedo sobre el cuadro o usa los botones de abajo.
+          </p>
+          <button type="button" class="arcade-start-btn" id="arcadeStartBtn">▶ Empezar ronda (25s)</button>
+        </div>
+      </div>
+
+      <div class="arcade-controls-row">
+        <button type="button" class="arcade-move-btn" id="moveLeftBtn" aria-label="Mover izquierda">◀ Izquierda</button>
+        <button type="button" class="arcade-move-btn" id="moveRightBtn" aria-label="Mover derecha">Derecha ▶</button>
+      </div>
+
+      <div class="arcade-secret-note" id="arcadeSecretNote">
+        <strong>¡Frecuencia desbloqueada al 100%! ∞</strong><br><br>
+        Ni el Vacío Infinito puede contra tus reflejos, Manu. Gracias por ser parte de los mejores momentos de este año; que este 2 de diciembre te trate tan bonito como tú tratas a los demás ✨
+      </div>
+    </section>
+
+    <!-- ACTO 4: CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PISTA 05 PARA EL CUENTO DEL 24 DE DICIEMBRE -->
+    <div id="dailyQuestionBox" data-day-id="dia-2"></div>
+  </main>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+  <script>
+    // ================= MÚSICA DE FONDO =================
+    const dayBgMusic = document.getElementById('dayBgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    let isBgPlaying = false;
+    let userPausedBg = false;
+    let usedFallback = false;
+
+    dayBgMusic.addEventListener('error', () => {
+      if (!usedFallback) {
+        usedFallback = true;
+        dayBgMusic.src = '../assets/audio/senal.mp3';
+        dayBgMusic.load();
+      }
+    });
+
+    function startDayMusic(e) {
+      if (e && audioToggle.contains(e.target)) return;
+      if (isBgPlaying || userPausedBg) return;
+      dayBgMusic.volume = 0.68;
+      dayBgMusic.play().then(() => {
+        isBgPlaying = true;
+        audioToggle.classList.add('playing');
+      }).catch(() => {});
+    }
+
+    document.addEventListener('click', startDayMusic);
+    document.addEventListener('touchstart', startDayMusic, { passive: true });
+
+    audioToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isBgPlaying) {
+        dayBgMusic.pause();
+        userPausedBg = true;
+        isBgPlaying = false;
+        audioToggle.classList.remove('playing');
+      } else {
+        userPausedBg = false;
+        startDayMusic();
+      }
+    });
+
+    // ================= ACTO 1: VINILO NEÓN (6 PISTAS) =================
+    const NEON_TRACKS = [
+      {
+        short: 'Noche Neón',
+        code: 'TRACK 01 / 06 • AMBIENTE AZUL',
+        img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.37 (1).jpeg',
+        title: 'Luces moradas y buena compañía',
+        lyric: 'Esa atmósfera azul y neón donde no hace falta mirar el reloj porque la charla y las risas fluyen solas.'
+      },
+      {
+        short: 'Actitud 10/10',
+        code: 'TRACK 02 / 06 • FLOW DE MANU',
+        img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.37.jpeg',
+        title: 'Tu sello en cada selfie',
+        lyric: 'Siempre poniéndole tu toque auténtico a cada foto: cero poses aburridas y toda la actitud del mundo.'
+      },
+      {
+        short: 'Modo Sukuna',
+        code: 'TRACK 03 / 06 • DUO JJK',
+        img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.38 (1).jpeg',
+        title: 'Hasta Sukuna se coló en la foto',
+        lyric: 'Entre luces de neón, mi camiseta de Sukuna y tu energía, esta toma parece portada oficial de capítulo.'
+      },
+      {
+        short: 'Sonrisa ∞',
+        code: 'TRACK 04 / 06 • FAVORITA DE LA NOCHE',
+        img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.38 (2).jpeg',
+        title: 'La mejor toma de los dos',
+        lyric: 'Esta es de mis fotos favoritas contigo: esa sonrisa tuya ilumina más que todas las luces del lugar juntas.'
+      },
+      {
+        short: 'En Llamada',
+        code: 'TRACK 05 / 06 • ESPONTÁNEA',
+        img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.38.jpeg',
+        title: 'Con bombón y en modo VIP',
+        lyric: 'Capturada totalmente desprevenida, resolviendo llamadas con un dulce y sin perder ni un segundo el estilo.'
+      },
+      {
+        short: 'Cierre Épico',
+        code: 'TRACK 06 / 06 • SIN FILTROS',
+        img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.39 (2).jpeg',
+        title: 'Haciendo muecas para cerrar',
+        lyric: 'Porque las mejores noches siempre terminan con fotos chistosas que dan risa cada vez que las vuelves a ver.'
+      }
+    ];
+
+    const tracklistGrid = document.getElementById('tracklistGrid');
+    const neonVinylDisc = document.getElementById('neonVinylDisc');
+    const vinylCenterImg = document.getElementById('vinylCenterImg');
+    const vinylCoverImg = document.getElementById('vinylCoverImg');
+    const visitedTracks = new Set([0]);
+    let currentTrackIdx = 0;
+
+    function selectVinylTrack(idx, triggerWave) {
+      currentTrackIdx = idx;
+      visitedTracks.add(idx);
+      const t = NEON_TRACKS[idx];
+      const safeSrc = encodeURI(t.img);
+
+      vinylCenterImg.src = safeSrc;
+      vinylCoverImg.src = safeSrc;
+      document.getElementById('vinylTrackCode').textContent = t.code;
+      document.getElementById('vinylTrackTitle').textContent = t.title;
+      document.getElementById('vinylTrackLyric').textContent = t.lyric;
+
+      neonVinylDisc.classList.remove('boost-spin');
+      void neonVinylDisc.offsetWidth;
+      neonVinylDisc.classList.add('boost-spin');
+
+      document.querySelectorAll('.track-pill-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+        btn.classList.toggle('visited', visitedTracks.has(i));
+      });
+
+      if (triggerWave && window.emitCursedWave) {
+        const rect = neonVinylDisc.getBoundingClientRect();
+        window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
+      }
+    }
+
+    NEON_TRACKS.forEach((t, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'track-pill-btn' + (i === 0 ? ' active visited' : '');
+      btn.innerHTML = `<span class="track-num">PISTA 0${i + 1}</span><span>${t.short}</span>`;
+      btn.addEventListener('click', () => {
+        startDayMusic();
+        selectVinylTrack(i, true);
+      });
+      tracklistGrid.appendChild(btn);
+    });
+
+    document.getElementById('vinylSleeveBox').addEventListener('click', () => {
+      startDayMusic();
+      selectVinylTrack((currentTrackIdx + 1) % NEON_TRACKS.length, true);
+    });
+
+    selectVinylTrack(0, false);
+
+    // ================= ACTO 2: SINTONIZADOR DE VIBRA =================
+    const vibeAnswers = {};
+    const VIBE_PROFILES = {
+      chill: {
+        freq: 'FRECUENCIA 432 HZ • MODO CALMA ∞',
+        title: 'Aura Azul Lapislázuli: Paz Total',
+        text: 'Hoy tu energía pide cero estrés, buena música de fondo y disfrutar las cosas simples a tu propio ritmo. Nadie te apura: tienes todo bajo control.'
+      },
+      hype: {
+        freq: 'FRECUENCIA 888 HZ • MODO IMPARABLE ⚡',
+        title: 'Aura Púrpura Vacío: Energía al Máximo',
+        text: 'Andas con la vibra arriba y lista para comerte el día. Aprovecha ese impulso porque cuando te propones algo con esa actitud no hay quien te frene.'
+      },
+      dream: {
+        freq: 'FRECUENCIA 528 HZ • MODO SOÑADORA ✦',
+        title: 'Aura Estelar: Mente Creativa',
+        text: 'Tienes la cabeza llena de ideas y metas bonitas para tus 20 años. Confía en tu intuición porque cada paso que estás dando te acerca a lo que quieres.'
+      }
+    };
+
+    document.querySelectorAll('.vibe-q-block').forEach((block) => {
+      const qIdx = block.dataset.q;
+      block.querySelectorAll('.vibe-opt-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          startDayMusic();
+          block.querySelectorAll('.vibe-opt-chip').forEach((c) => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          vibeAnswers[qIdx] = chip.dataset.val;
+
+          if (Object.keys(vibeAnswers).length === 3) {
+            const moodKey = vibeAnswers['0'] || 'chill';
+            const profile = VIBE_PROFILES[moodKey] || VIBE_PROFILES.chill;
+            document.getElementById('vibeFreqCode').textContent = profile.freq;
+            document.getElementById('vibeResultTitle').textContent = profile.title;
+            document.getElementById('vibeResultText').textContent = profile.text;
+            document.getElementById('vibeResultCard').classList.add('open');
+          }
+        });
+      });
+    });
+
+    document.getElementById('vibeSealBtn').addEventListener('click', function (e) {
+      this.textContent = '✓ Frecuencia sellada para Manu ∞';
+      if (window.emitCursedWave) {
+        window.emitCursedWave(e.clientX, e.clientY, 28);
+      }
+    });
+
+    // ================= ACTO 3: ARCADE ATRAPA EL INFINITO =================
+    const catchCanvas = document.getElementById('infinityCatchCanvas');
+    const cCtx = catchCanvas.getContext('2d');
+    const arcadeOverlay = document.getElementById('arcadeOverlay');
+    const arcadeStartBtn = document.getElementById('arcadeStartBtn');
+    const scoreLabel = document.getElementById('arcadeScoreLabel');
+    const timeLabel = document.getElementById('arcadeTimeLabel');
+    const secretNote = document.getElementById('arcadeSecretNote');
+
+    const gojoAvatar = new Image();
+    gojoAvatar.src = '../assets/img/mini satoru2.gif';
+
+    let gameActive = false;
+    let score = 0;
+    let timeLeft = 25;
+    let playerX = 180;
+    let moveDir = 0;
+    let fallingOrbs = [];
+    let spawnCounter = 0;
+    let timerInterval = null;
+    let animFrameId = null;
+
+    function resetAndStartGame() {
+      startDayMusic();
+      gameActive = true;
+      score = 0;
+      timeLeft = 25;
+      playerX = 180;
+      fallingOrbs = [];
+      spawnCounter = 0;
+
+      scoreLabel.textContent = 'Puntos: 0 / 15';
+      timeLabel.textContent = 'Tiempo: 25s';
+      arcadeOverlay.classList.add('hidden');
+
+      clearInterval(timerInterval);
+      cancelAnimationFrame(animFrameId);
+
+      timerInterval = setInterval(() => {
+        if (!gameActive) return;
+        timeLeft--;
+        timeLabel.textContent = `Tiempo: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          finishArcadeRound();
+        }
+      }, 1000);
+
+      loopArcade();
+    }
+
+    function finishArcadeRound() {
+      gameActive = false;
+      clearInterval(timerInterval);
+      cancelAnimationFrame(animFrameId);
+
+      const won = score >= 15;
+      document.getElementById('arcadeOverlayTitle').textContent = won
+        ? `¡Lo lograste con ${score} puntos! ∞`
+        : `Hiciste ${score} / 15 puntos`;
+      document.getElementById('arcadeOverlayDesc').textContent = won
+        ? 'Desbloqueaste la nota secreta de abajo ✨'
+        : '¡Casi! Te faltó poquito para los 15 puntos. Inténtalo de nuevo.';
+      arcadeStartBtn.textContent = won ? '↻ Jugar otra ronda' : '↻ Intentar de nuevo';
+      arcadeOverlay.classList.remove('hidden');
+
+      if (won) {
+        secretNote.classList.add('unlocked');
+        if (window.emitCursedWave) {
+          const rect = catchCanvas.getBoundingClientRect();
+          window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
+        }
+      }
+    }
+
+    function loopArcade() {
+      if (!gameActive) return;
+
+      playerX += moveDir * 6.5;
+      playerX = Math.max(28, Math.min(332, playerX));
+
+      spawnCounter++;
+      if (spawnCounter % 26 === 0) {
+        const isHazard = Math.random() < 0.24;
+        fallingOrbs.push({
+          x: 24 + Math.random() * 312,
+          y: -18,
+          speed: 2.7 + Math.random() * 1.9,
+          hazard: isHazard,
+          symbol: isHazard ? '💢' : (Math.random() < 0.5 ? '∞' : '✦')
+        });
+      }
+
+      cCtx.clearRect(0, 0, 360, 360);
+
+      // Aura del jugador
+      const aura = cCtx.createRadialGradient(playerX, 316, 4, playerX, 316, 34);
+      aura.addColorStop(0, 'rgba(56, 189, 248, 0.55)');
+      aura.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      cCtx.fillStyle = aura;
+      cCtx.beginPath();
+      cCtx.arc(playerX, 316, 34, 0, Math.PI * 2);
+      cCtx.fill();
+
+      if (gojoAvatar.complete && gojoAvatar.naturalWidth > 0) {
+        cCtx.drawImage(gojoAvatar, playerX - 24, 290, 48, 48);
+      } else {
+        cCtx.fillStyle = '#38bdf8';
+        cCtx.beginPath();
+        cCtx.arc(playerX, 316, 20, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+
+      for (let i = fallingOrbs.length - 1; i >= 0; i--) {
+        const orb = fallingOrbs[i];
+        orb.y += orb.speed;
+
+        cCtx.font = '700 22px sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.textBaseline = 'middle';
+        cCtx.fillStyle = orb.hazard ? '#fb7185' : '#7dd3fc';
+        cCtx.fillText(orb.symbol, orb.x, orb.y);
+
+        const dx = orb.x - playerX;
+        const dy = orb.y - 314;
+        if (Math.hypot(dx, dy) < 30) {
+          if (orb.hazard) {
+            score = Math.max(0, score - 2);
+          } else {
+            score += 1;
+          }
+          scoreLabel.textContent = `Puntos: ${score} / 15`;
+          fallingOrbs.splice(i, 1);
+
+          if (score >= 15) {
+            finishArcadeRound();
+            return;
+          }
+          continue;
+        }
+
+        if (orb.y > 380) {
+          fallingOrbs.splice(i, 1);
+        }
+      }
+
+      animFrameId = requestAnimationFrame(loopArcade);
+    }
+
+    arcadeStartBtn.addEventListener('click', resetAndStartGame);
+
+    // Controles táctiles / ratón en canvas
+    function updatePointerX(clientX) {
+      const rect = catchCanvas.getBoundingClientRect();
+      const relX = ((clientX - rect.left) / rect.width) * 360;
+      playerX = Math.max(28, Math.min(332, relX));
+    }
+
+    catchCanvas.addEventListener('pointermove', (e) => {
+      if (gameActive) updatePointerX(e.clientX);
+    });
+    catchCanvas.addEventListener('pointerdown', (e) => {
+      if (gameActive) updatePointerX(e.clientX);
+    });
+
+    // Botones inferiores y teclado
+    const leftBtn = document.getElementById('moveLeftBtn');
+    const rightBtn = document.getElementById('moveRightBtn');
+
+    leftBtn.addEventListener('pointerdown', () => { moveDir = -1; });
+    leftBtn.addEventListener('pointerup', () => { if (moveDir === -1) moveDir = 0; });
+    leftBtn.addEventListener('pointerleave', () => { if (moveDir === -1) moveDir = 0; });
+
+    rightBtn.addEventListener('pointerdown', () => { moveDir = 1; });
+    rightBtn.addEventListener('pointerup', () => { if (moveDir === 1) moveDir = 0; });
+    rightBtn.addEventListener('pointerleave', () => { if (moveDir === 1) moveDir = 0; });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a') moveDir = -1;
+      if (e.key === 'ArrowRight' || e.key === 'd') moveDir = 1;
+    });
+    document.addEventListener('keyup', (e) => {
+      if ((e.key === 'ArrowLeft' || e.key === 'a') && moveDir === -1) moveDir = 0;
+      if ((e.key === 'ArrowRight' || e.key === 'd') && moveDir === 1) moveDir = 0;
+    });
+  </script>
+</body>
+</html>
