@@ -56,21 +56,21 @@
       line-height: 1.6;
     }
 
-    /* ================= 1. VISOR INTERACTIVO DE RECUERDOS ================= */
+    /* ================= 1. VISOR INTERACTIVO DE RECUERDOS (3 FOTOS) ================= */
     .story-tabs-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
       margin-bottom: 18px;
     }
 
     .story-tab-btn {
-      padding: 10px 8px;
+      padding: 11px 8px;
       border-radius: 14px;
       border: 1px solid rgba(148, 163, 184, 0.26);
       background: rgba(15, 23, 42, 0.88);
       color: #cbd5e1;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.22s ease;
@@ -86,7 +86,7 @@
 
     .story-showcase-box {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
+      grid-template-columns: 1fr 1fr;
       gap: 20px;
       align-items: center;
       padding: 18px;
@@ -106,11 +106,11 @@
 
     .story-photo-frame img {
       width: 100%;
-      height: 290px;
+      height: 270px;
       object-fit: cover;
-      object-position: center 24%;
+      object-position: center 22%;
       display: block;
-      transition: opacity 0.3s ease, transform 0.4s ease;
+      transition: transform 0.4s ease;
     }
 
     .story-photo-frame:hover img {
@@ -266,7 +266,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 24%;
+      object-position: center 22%;
       opacity: 0;
       transition: opacity 0.22s ease;
     }
@@ -320,17 +320,19 @@
     }
 
     @media (max-width: 640px) {
-      .story-tabs-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       .story-showcase-box,
       .backstage-layout {
         grid-template-columns: 1fr;
       }
 
       .story-photo-frame img {
-        height: 270px;
+        height: 255px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .story-tabs-row {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -372,7 +374,7 @@
       <span class="day-eyebrow">03 de Diciembre • Día 03</span>
       <h1 class="day-title">Historias de Noche y Ruta</h1>
       <p class="day-intro-lead">
-        Un par de recuerdos reales, un clip detrás de cámaras y unas palabras que se van destapando poco a poco ✨
+        Un par de recuerdos nuestros, un clip detrás de cámaras y unas palabras que se van destapando poco a poco ✨
       </p>
     </header>
 
@@ -381,7 +383,7 @@
       <span class="sec-eyebrow">01 • Archivo de Salidas</span>
       <h2 class="sec-heading">Cada Foto Tiene Su Historia</h2>
       <p class="sec-lead">
-        Cambia entre los 4 momentos y abre la posdata escondida en cada uno.
+        Cambia entre los 3 momentos y abre la posdata escondida en cada uno.
       </p>
 
       <div class="story-tabs-row" id="storyTabsRow"></div>
@@ -392,7 +394,7 @@
         </div>
 
         <div>
-          <span class="story-note-counter" id="showcaseCounter">RECUERDO 01 DE 04</span>
+          <span class="story-note-counter" id="showcaseCounter">RECUERDO 01 DE 03</span>
           <h3 class="story-note-title" id="showcaseTitle"></h3>
           <p class="story-note-body" id="showcaseBody"></p>
           <button type="button" class="pd-toggle-btn" id="pdToggleBtn">💌 Leer posdata secreta</button>
@@ -524,7 +526,7 @@
     const STORIES_03 = [
       {
         tab: '01 • Luz Azul',
-        counter: 'RECUERDO 01 DE 04 • NOCHE TRANQUILA',
+        counter: 'RECUERDO 01 DE 03 • NOCHE TRANQUILA',
         img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.40 (1).jpeg',
         title: 'De esas charlas donde no miras el reloj',
         body: 'Hay salidas en las que el tiempo pasa volando sin darse cuenta. Entre las luces azules del lugar y la buena conversación, esta foto quedó justo en uno de esos momentos relajados donde todo fluye natural.',
@@ -532,7 +534,7 @@
       },
       {
         tab: '02 • La Selfie',
-        counter: 'RECUERDO 02 DE 04 • ACTITUD 10/10',
+        counter: 'RECUERDO 02 DE 03 • ACTITUD 10/10',
         img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.40 (2).jpeg',
         title: 'Tú poniendo el estilo y yo intentando seguirte el paso',
         body: 'Siempre tienes la pose lista antes que nadie y le pones tu sello a cada foto. A mí me tocó improvisar con las manos para no quedarme atrás, pero el resultado quedó buenísimo.',
@@ -540,19 +542,11 @@
       },
       {
         tab: '03 • Sin Filtros',
-        counter: 'RECUERDO 03 DE 04 • PURA RISA',
+        counter: 'RECUERDO 03 DE 03 • PURA RISA',
         img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.40.jpeg',
         title: 'Cero poses serias y toda la buena vibra',
         body: 'Prefiero mil veces estas fotos espontáneas donde salimos haciendo caras o riéndonos de cualquier bobada, porque muestran tal cual lo bien que la pasamos cuando salimos.',
         pd: 'P.D.: Aquí ya íbamos invictos en risas.'
-      },
-      {
-        tab: '04 • El Parche',
-        counter: 'RECUERDO 04 DE 04 • BUENA ENERGÍA',
-        img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.41.jpeg',
-        title: 'Música, luces y tu clásico bombón',
-        body: 'En medio del ruido y las luces de colores, siempre tienes esa energía ligera que hace que cualquier parche sea agradable y sin complicaciones.',
-        pd: 'P.D.: El bombón en medio de la fiesta ya es sello registrado tuyo 🍭'
       }
     ];
 
