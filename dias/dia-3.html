@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3 de Diciembre • Día 03</title>
+  <title>3 de Diciembre • Historias de Noche y Ruta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -21,8 +21,8 @@
 
     .dic03-card {
       max-width: 760px;
-      margin: 0 auto 32px;
-      padding: 24px 20px;
+      margin: 0 auto 34px;
+      padding: 26px 20px;
       border-radius: 26px;
       background: linear-gradient(160deg, rgba(10, 17, 38, 0.92), rgba(24, 14, 48, 0.94));
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -51,88 +51,207 @@
     .sec-lead {
       font-size: 0.93rem;
       color: #cbd5e1;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto 20px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
-    /* ================= 1. GALERÍA LIMPIA DE 4 FOTOS ================= */
-    .photo-grid-03 {
+    /* ================= 1. VISOR INTERACTIVO DE RECUERDOS ================= */
+    .story-tabs-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
-    .photo-tile-03 {
+    .story-tab-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(15, 23, 42, 0.88);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .story-tab-btn.active {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(168, 85, 247, 0.34));
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .story-showcase-box {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 20px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(5, 9, 22, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-align: left;
+    }
+
+    .story-photo-frame {
       position: relative;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       background: #070b19;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      border: 1px solid rgba(192, 132, 252, 0.35);
     }
 
-    .photo-tile-03:hover {
-      transform: translateY(-3px);
-      border-color: #38bdf8;
-    }
-
-    .photo-tile-03 img {
+    .story-photo-frame img {
       width: 100%;
-      height: 250px;
+      height: 290px;
       object-fit: cover;
       object-position: center 24%;
       display: block;
+      transition: opacity 0.3s ease, transform 0.4s ease;
     }
 
-    .photo-caption-bar {
-      padding: 10px 12px;
-      background: rgba(6, 10, 24, 0.95);
-      font-size: 0.85rem;
+    .story-photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .story-note-counter {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .story-note-title {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .story-note-body {
+      font-size: 0.94rem;
+      line-height: 1.68;
       color: #e2e8f0;
-      text-align: center;
+      margin-bottom: 14px;
     }
 
-    /* ================= 2. CLIP EN RUTA ================= */
+    .pd-toggle-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pd-toggle-btn:hover {
+      background: rgba(168, 85, 247, 0.3);
+    }
+
+    .pd-secret-bubble {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(168, 85, 247, 0.14);
+      border-left: 3px solid #c084fc;
+      font-family: 'Caveat', cursive;
+      font-size: 1.28rem;
+      color: #f3e8ff;
+      line-height: 1.35;
+      animation: domainReveal 0.3s ease forwards;
+    }
+
+    .pd-secret-bubble.open {
+      display: block;
+    }
+
+    /* ================= 2. DETRÁS DE CÁMARAS (VIDEO) ================= */
+    .backstage-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: center;
+      text-align: left;
+    }
+
     .single-video-wrap {
-      max-width: 420px;
-      margin: 0 auto;
-      border-radius: 20px;
+      border-radius: 18px;
       overflow: hidden;
       background: #02040a;
       border: 1.5px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
     }
 
     .single-video-wrap video {
       width: 100%;
-      max-height: 440px;
+      max-height: 360px;
       object-fit: cover;
       display: block;
     }
 
-    /* ================= 3. MEMORAMA RÁPIDO (6 CARTAS) ================= */
+    .backstage-quote-card {
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: rgba(5, 9, 22, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .backstage-quote-card p {
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .backstage-signature {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: #7dd3fc;
+    }
+
+    /* ================= 3. MEMORAMA QUE DESBLOQUEA CARTA POR PARTES ================= */
+    .memo-progress-pill {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+
     .memo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      max-width: 440px;
-      margin: 0 auto;
+      max-width: 430px;
+      margin: 0 auto 20px;
     }
 
     .memo-card {
       aspect-ratio: 1 / 1;
       border-radius: 18px;
       border: 1.5px solid rgba(56, 189, 248, 0.35);
-      background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.95));
+      background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.95));
       cursor: pointer;
       position: relative;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       color: #7dd3fc;
       transition: transform 0.2s ease, border-color 0.25s ease;
     }
@@ -163,29 +282,54 @@
       cursor: default;
     }
 
-    .memo-note-box {
-      display: none;
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: 18px;
-      background: rgba(5, 9, 22, 0.88);
-      border: 1px solid rgba(192, 132, 252, 0.5);
-      color: #f3e8ff;
-      font-size: 0.93rem;
-      line-height: 1.6;
-      animation: domainReveal 0.4s ease forwards;
+    .progressive-letter-stack {
+      display: grid;
+      gap: 12px;
+      text-align: left;
     }
 
-    .memo-note-box.unlocked {
+    .letter-fragment {
+      display: none;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(5, 9, 22, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #f1f5f9;
+      font-size: 0.94rem;
+      line-height: 1.68;
+      animation: domainReveal 0.45s ease forwards;
+    }
+
+    .letter-fragment.unlocked {
       display: block;
     }
 
-    @media (max-width: 600px) {
-      .photo-grid-03 {
+    .letter-fragment.final-piece {
+      border-color: #c084fc;
+      background: radial-gradient(circle at top left, rgba(168, 85, 247, 0.2), rgba(5, 9, 22, 0.92));
+    }
+
+    .fragment-tag {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 640px) {
+      .story-tabs-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .story-showcase-box,
+      .backstage-layout {
         grid-template-columns: 1fr;
       }
 
-      .photo-tile-03 img {
+      .story-photo-frame img {
         height: 270px;
       }
     }
@@ -226,47 +370,88 @@
         />
       </div>
       <span class="day-eyebrow">03 de Diciembre • Día 03</span>
-      <h1 class="day-title">Buenos Momentos</h1>
+      <h1 class="day-title">Historias de Noche y Ruta</h1>
       <p class="day-intro-lead">
-        Un sobre rápido y sin tanto texto: un par de fotos, un recuerdo en ruta y tus cupones de hoy ✨
+        Un par de recuerdos reales, un clip detrás de cámaras y unas palabras que se van destapando poco a poco ✨
       </p>
     </header>
 
-    <!-- 1. LAS 4 FOTOS -->
-    <section class="dic03-card" aria-label="Fotos de salidas">
-      <span class="sec-eyebrow">01 • Recuerdos</span>
-      <h2 class="sec-heading">De Esas Noches Que Se Pasan Volando</h2>
-
-      <div class="photo-grid-03" id="photoGrid03"></div>
-    </section>
-
-    <!-- 2. VIDEO EN RUTA -->
-    <section class="dic03-card" aria-label="Video en ruta">
-      <span class="sec-eyebrow">02 • En Ruta</span>
-      <h2 class="sec-heading">Camino a Jugar</h2>
+    <!-- 1. VISOR INTERACTIVO DE RECUERDOS CON P.D. OCULTA -->
+    <section class="dic03-card" aria-label="Álbum con notas">
+      <span class="sec-eyebrow">01 • Archivo de Salidas</span>
+      <h2 class="sec-heading">Cada Foto Tiene Su Historia</h2>
       <p class="sec-lead">
-        De esos trayectos cortos donde vas grabando todo con la mejor actitud 🎬
+        Cambia entre los 4 momentos y abre la posdata escondida en cada uno.
       </p>
 
-      <div class="single-video-wrap">
-        <video id="clipVideo2" controls playsinline preload="metadata">
-          <source src="../assets/video/WhatsApp%20Video%202026-11-26%20at%2022.04.40.mp4" type="video/mp4" />
-        </video>
+      <div class="story-tabs-row" id="storyTabsRow"></div>
+
+      <div class="story-showcase-box">
+        <div class="story-photo-frame">
+          <img id="showcaseImg" src="" alt="Recuerdo con Manu" />
+        </div>
+
+        <div>
+          <span class="story-note-counter" id="showcaseCounter">RECUERDO 01 DE 04</span>
+          <h3 class="story-note-title" id="showcaseTitle"></h3>
+          <p class="story-note-body" id="showcaseBody"></p>
+          <button type="button" class="pd-toggle-btn" id="pdToggleBtn">💌 Leer posdata secreta</button>
+          <div class="pd-secret-bubble" id="pdSecretBubble"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. MEMORAMA RÁPIDO -->
-    <section class="dic03-card" aria-label="Minijuego rápido">
-      <span class="sec-eyebrow">03 • Mini Reto</span>
-      <h2 class="sec-heading">Encuentra los 3 Pares</h2>
+    <!-- 2. DETRÁS DE CÁMARAS (VIDEO EN RUTA) -->
+    <section class="dic03-card" aria-label="Video en ruta">
+      <span class="sec-eyebrow">02 • Detrás de Cámaras</span>
+      <h2 class="sec-heading">Reportera Oficial del Plan</h2>
+
+      <div class="backstage-layout">
+        <div class="single-video-wrap">
+          <video id="clipVideo2" controls playsinline preload="metadata">
+            <source src="../assets/video/WhatsApp%20Video%202026-11-26%20at%2022.04.40.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="backstage-quote-card">
+          <p>
+            Antes de llegar a jugar Harry Potter, tú ya tenías el resumen oficial del plan grabado. Me encanta esa espontaneidad tuya para agarrar el celular y convertir hasta un trayecto corto en un recuerdo que da gusto volver a ver.
+          </p>
+          <p>
+            Con esa actitud tuya, cualquier salida arranca ganando desde antes de bajar del bus.
+          </p>
+          <span class="backstage-signature">— De mis clips favoritos tuyos 🎬</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMORAMA QUE ARMA LA CARTA POR PARTES -->
+    <section class="dic03-card" aria-label="Carta progresiva">
+      <span class="sec-eyebrow">03 • Tres Pares, Tres Notas</span>
+      <h2 class="sec-heading">Destapa la Carta de Hoy</h2>
       <p class="sec-lead">
-        Toca las tarjetas para armar las 3 parejas y destapar la nota de hoy.
+        Cada pareja que encuentres desbloquea un pedazo distinto de lo que quería decirte hoy.
       </p>
+
+      <div class="memo-progress-pill" id="memoProgressPill">Partes desbloqueadas: 0 / 3</div>
 
       <div class="memo-grid" id="memoGrid"></div>
 
-      <div class="memo-note-box" id="memoNoteBox">
-        Que este 3 de diciembre te trate súper bien, Manu. Gracias por las risas, por la buena energía de siempre y por hacer que cualquier salida se pase genial ✨
+      <div class="progressive-letter-stack">
+        <div class="letter-fragment" id="letterPart1">
+          <span class="fragment-tag">Parte 01 • Lo fácil que fluye todo</span>
+          Quería empezar recordándote lo bien que se siente compartir tiempo contigo. No importa si es una caminata larga por una salchipapa o una salida nocturna con música de fondo: siempre logras que uno se desconecte de todo y se olvide del estrés.
+        </div>
+
+        <div class="letter-fragment" id="letterPart2">
+          <span class="fragment-tag">Parte 02 • Tu forma de ser</span>
+          Tienes algo muy bonito y es lo genuina que eres. No necesitas exagerar ni aparentar nada para caer bien; tu risa, tus ocurrencias y la calma que transmites hacen que cualquier rato contigo valga oro.
+        </div>
+
+        <div class="letter-fragment final-piece" id="letterPart3">
+          <span class="fragment-tag">Parte 03 • Para este 3 de diciembre ✨</span>
+          Ojalá este mes y tus 20 años te traigan mil planes así de buenos, antojos pendientes por repetir y razones de sobra para seguir sonriendo como en estas fotos. ¡Feliz 3 de diciembre, Manu!
+        </div>
       </div>
     </section>
 
@@ -335,44 +520,93 @@
       audioToggle.classList.remove('playing');
     });
 
-    // ================= 1. GALERÍA DE 4 FOTOS =================
-    const PHOTOS_03 = [
+    // ================= 1. VISOR INTERACTIVO DE RECUERDOS =================
+    const STORIES_03 = [
       {
+        tab: '01 • Luz Azul',
+        counter: 'RECUERDO 01 DE 04 • NOCHE TRANQUILA',
         img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.40 (1).jpeg',
-        caption: 'Noche de luces azules y buena charla'
+        title: 'De esas charlas donde no miras el reloj',
+        body: 'Hay salidas en las que el tiempo pasa volando sin darse cuenta. Entre las luces azules del lugar y la buena conversación, esta foto quedó justo en uno de esos momentos relajados donde todo fluye natural.',
+        pd: 'P.D.: Y admitámoslo, esas gafas te quedan brutal.'
       },
       {
+        tab: '02 • La Selfie',
+        counter: 'RECUERDO 02 DE 04 • ACTITUD 10/10',
         img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.40 (2).jpeg',
-        caption: 'De esas salidas donde no miras el reloj'
+        title: 'Tú poniendo el estilo y yo intentando seguirte el paso',
+        body: 'Siempre tienes la pose lista antes que nadie y le pones tu sello a cada foto. A mí me tocó improvisar con las manos para no quedarme atrás, pero el resultado quedó buenísimo.',
+        pd: 'P.D.: De mis fotos favoritas de esa noche, sin duda.'
       },
       {
+        tab: '03 • Sin Filtros',
+        counter: 'RECUERDO 03 DE 04 • PURA RISA',
         img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.40.jpeg',
-        caption: 'Cero poses serias y pura risa ✌️'
+        title: 'Cero poses serias y toda la buena vibra',
+        body: 'Prefiero mil veces estas fotos espontáneas donde salimos haciendo caras o riéndonos de cualquier bobada, porque muestran tal cual lo bien que la pasamos cuando salimos.',
+        pd: 'P.D.: Aquí ya íbamos invictos en risas.'
       },
       {
+        tab: '04 • El Parche',
+        counter: 'RECUERDO 04 DE 04 • BUENA ENERGÍA',
         img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.41.jpeg',
-        caption: 'Buena música, bombón y buen parche'
+        title: 'Música, luces y tu clásico bombón',
+        body: 'En medio del ruido y las luces de colores, siempre tienes esa energía ligera que hace que cualquier parche sea agradable y sin complicaciones.',
+        pd: 'P.D.: El bombón en medio de la fiesta ya es sello registrado tuyo 🍭'
       }
     ];
 
-    const photoGrid03 = document.getElementById('photoGrid03');
-    PHOTOS_03.forEach((p) => {
-      const tile = document.createElement('div');
-      tile.className = 'photo-tile-03';
-      tile.innerHTML = `
-        <img src="${encodeURI(p.img)}" alt="${p.caption}" />
-        <div class="photo-caption-bar">${p.caption}</div>
-      `;
-      tile.addEventListener('click', (e) => {
-        startDayMusic();
-        if (window.emitCursedWave) {
-          window.emitCursedWave(e.clientX, e.clientY, 16);
-        }
+    const storyTabsRow = document.getElementById('storyTabsRow');
+    const showcaseImg = document.getElementById('showcaseImg');
+    const pdToggleBtn = document.getElementById('pdToggleBtn');
+    const pdSecretBubble = document.getElementById('pdSecretBubble');
+
+    function renderStoryTab(idx, triggerWave) {
+      const s = STORIES_03[idx];
+      showcaseImg.src = encodeURI(s.img);
+      document.getElementById('showcaseCounter').textContent = s.counter;
+      document.getElementById('showcaseTitle').textContent = s.title;
+      document.getElementById('showcaseBody').textContent = s.body;
+
+      pdSecretBubble.textContent = s.pd;
+      pdSecretBubble.classList.remove('open');
+      pdToggleBtn.textContent = '💌 Leer posdata secreta';
+
+      document.querySelectorAll('.story-tab-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
       });
-      photoGrid03.appendChild(tile);
+
+      if (triggerWave && window.emitCursedWave) {
+        const rect = showcaseImg.getBoundingClientRect();
+        window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+      }
+    }
+
+    STORIES_03.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'story-tab-btn' + (idx === 0 ? ' active' : '');
+      btn.textContent = s.tab;
+      btn.addEventListener('click', () => {
+        startDayMusic();
+        renderStoryTab(idx, true);
+      });
+      storyTabsRow.appendChild(btn);
     });
 
-    // ================= 3. MEMORAMA RÁPIDO (3 PARES) =================
+    pdToggleBtn.addEventListener('click', (e) => {
+      startDayMusic();
+      const willOpen = !pdSecretBubble.classList.contains('open');
+      pdSecretBubble.classList.toggle('open', willOpen);
+      pdToggleBtn.textContent = willOpen ? '✕ Ocultar posdata' : '💌 Leer posdata secreta';
+      if (willOpen && window.emitCursedWave) {
+        window.emitCursedWave(e.clientX, e.clientY, 14);
+      }
+    });
+
+    renderStoryTab(0, false);
+
+    // ================= 3. MEMORAMA PROGRESIVO (3 PARES = 3 PARTES DE CARTA) =================
     const PAIR_SOURCES = [
       '../assets/img/WhatsApp Image 2026-11-26 at 22.04.40 (1).jpeg',
       '../assets/img/WhatsApp Image 2026-11-26 at 22.04.40 (2).jpeg',
@@ -384,7 +618,7 @@
       .sort((a, b) => a.sort - b.sort);
 
     const memoGrid = document.getElementById('memoGrid');
-    const memoNoteBox = document.getElementById('memoNoteBox');
+    const memoProgressPill = document.getElementById('memoProgressPill');
     let flippedCards = [];
     let lockBoard = false;
     let matchedPairs = 0;
@@ -396,7 +630,7 @@
       card.dataset.pairId = item.pairId;
       card.innerHTML = `
         <span>✦</span>
-        <img src="${encodeURI(item.src)}" alt="Pareja" />
+        <img src="${encodeURI(item.src)}" alt="Recuerdo" />
       `;
 
       card.addEventListener('click', (e) => {
@@ -417,11 +651,15 @@
             lockBoard = false;
             matchedPairs++;
 
-            if (matchedPairs === 3) {
-              memoNoteBox.classList.add('unlocked');
-              if (window.emitCursedWave) {
-                window.emitCursedWave(e.clientX, e.clientY, 26);
-              }
+            memoProgressPill.textContent = matchedPairs === 3
+              ? '¡Carta completa desbloqueada! ✨'
+              : `Partes desbloqueadas: ${matchedPairs} / 3`;
+
+            const partEl = document.getElementById(`letterPart${matchedPairs}`);
+            if (partEl) partEl.classList.add('unlocked');
+
+            if (window.emitCursedWave) {
+              window.emitCursedWave(e.clientX, e.clientY, matchedPairs === 3 ? 28 : 16);
             }
           } else {
             setTimeout(() => {
