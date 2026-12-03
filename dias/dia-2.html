@@ -444,9 +444,9 @@
 </head>
 <body>
 
-  <audio id="dayBgMusic" src="../assets/audio/hipnotizame.mp3" loop preload="auto"></audio>
+  <audio id="dayBgMusic" src="../assets/audio/permitame.mp3" loop preload="auto"></audio>
 
-  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música del día">
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Permíteme">
     <div class="sound-waves">
       <span></span>
       <span></span>
@@ -617,7 +617,7 @@
     dayBgMusic.addEventListener('error', () => {
       if (!usedFallback) {
         usedFallback = true;
-        dayBgMusic.src = '../assets/audio/senal.mp3';
+        dayBgMusic.src = '../assets/audio/hipnotizame.mp3';
         dayBgMusic.load();
       }
     });
