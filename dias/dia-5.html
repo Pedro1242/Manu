@@ -25,7 +25,280 @@
       --fair-cyan: #38bdf8;
       --fair-violet: #a855f7;
       --fair-emerald: #34d399;
-      --fair-card-bg: linear-gradient(165deg, rgba(10, 16, 36, 0.95), rgba(24, 12, 46, 0.96));
+      --fair-card-bg: linear-gradient(165deg, rgba(16, 12, 38, 0.94), rgba(34, 12, 46, 0.96));
+    }
+
+    /* ================= FONDO TEMÁTICO DE FERIA (SE ACTIVA CON EL SWITCH) ================= */
+    .fairground-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.75s ease;
+      background:
+        radial-gradient(circle at 20% 88%, rgba(251, 191, 36, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(244, 63, 94, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 50% 25%, rgba(168, 85, 247, 0.22) 0%, transparent 55%),
+        linear-gradient(180deg, #130726 0%, #2b0b38 38%, #471130 76%, #180822 100%);
+      overflow: hidden;
+    }
+
+    body.fair-mood-active .fairground-backdrop {
+      opacity: 1;
+    }
+
+    body.fair-mood-active #cursedCanvas {
+      opacity: 0.14;
+      transition: opacity 0.75s ease;
+    }
+
+    /* Toldo de carpa de feria superior */
+    .fair-canopy-banner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: repeating-linear-gradient(
+        90deg,
+        #dc2626 0px,
+        #dc2626 28px,
+        #fef3c7 28px,
+        #fef3c7 56px
+      );
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65);
+      border-bottom: 3px solid #fbbf24;
+    }
+
+    .fair-canopy-bulbs {
+      position: absolute;
+      top: 29px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 8px;
+    }
+
+    .fair-canopy-bulbs span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fde047;
+      box-shadow: 0 0 10px #fbbf24, 0 0 18px #f59e0b;
+      animation: canopyGlow 1.1s infinite alternate;
+    }
+
+    .fair-canopy-bulbs span:nth-child(even) {
+      background: #fb7185;
+      box-shadow: 0 0 10px #f43f5e, 0 0 18px #e11d48;
+      animation-delay: 0.55s;
+    }
+
+    @keyframes canopyGlow {
+      0% { opacity: 0.35; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Silueta luminosa del parque de diversiones en el horizonte */
+    .fair-skyline-svg {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1280px, 185vw);
+      height: auto;
+      opacity: 0.42;
+      filter: drop-shadow(0 -4px 18px rgba(251, 191, 36, 0.35));
+    }
+
+    /* Luces bokeh cálidas de feria */
+    .fair-bokeh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: bokehFloat linear infinite;
+    }
+
+    @keyframes bokehFloat {
+      0% { transform: translateY(15vh) scale(0.8); opacity: 0; }
+      25% { opacity: 0.7; }
+      80% { opacity: 0.55; }
+      100% { transform: translateY(-95vh) scale(1.15); opacity: 0; }
+    }
+
+    main.day-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= PORTAL INICIAL: SWITCH "CAMBIAR MOOD" ================= */
+    .mood-gate-card {
+      max-width: 580px;
+      margin: 0 auto 28px;
+      padding: 24px 18px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(10, 17, 38, 0.94), rgba(24, 14, 48, 0.96));
+      border: 1.5px solid rgba(56, 189, 248, 0.36);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+      text-align: center;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease, background 0.45s ease;
+    }
+
+    body.fair-mood-active .mood-gate-card {
+      background: linear-gradient(160deg, rgba(28, 12, 44, 0.94), rgba(48, 14, 42, 0.95));
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8), 0 0 32px rgba(251, 191, 36, 0.16);
+    }
+
+    .mood-gate-eyebrow {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      margin-bottom: 10px;
+      transition: all 0.35s ease;
+    }
+
+    body.fair-mood-active .mood-gate-eyebrow {
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    .mood-gate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.8vw, 1.68rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .mood-gate-sub {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+      max-width: 460px;
+      margin: 0 auto 18px;
+    }
+
+    /* Interruptor táctil grande y claro */
+    .mood-switch-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(5, 9, 22, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.32);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+    }
+
+    .mood-switch-pill:active {
+      transform: scale(0.97);
+    }
+
+    body.fair-mood-active .mood-switch-pill {
+      border-color: #fbbf24;
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.32);
+    }
+
+    .mood-switch-label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .mood-toggle-track {
+      position: relative;
+      width: 68px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      transition: background 0.35s ease, border-color 0.35s ease;
+      flex-shrink: 0;
+    }
+
+    .mood-toggle-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    #moodSwitchCheckbox:checked + .mood-toggle-track {
+      background: linear-gradient(135deg, #dc2626, #f59e0b);
+      border-color: #fde047;
+    }
+
+    #moodSwitchCheckbox:checked + .mood-toggle-track .mood-toggle-knob {
+      transform: translateX(32px);
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(251, 191, 36, 0.9);
+    }
+
+    .mood-status-caption {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    body.fair-mood-active .mood-status-caption {
+      color: #fde68a;
+    }
+
+    /* ================= CONTENEDOR DE TODAS LAS ATRACCIONES ================= */
+    .fair-attractions-stage {
+      display: none;
+    }
+
+    .fair-attractions-stage.loaded {
+      display: block;
+    }
+
+    .fair-attractions-stage.loaded > * {
+      animation: fairStageReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .fair-attractions-stage.loaded > *:nth-child(1) { animation-delay: 0.04s; }
+    .fair-attractions-stage.loaded > *:nth-child(2) { animation-delay: 0.12s; }
+    .fair-attractions-stage.loaded > *:nth-child(3) { animation-delay: 0.20s; }
+    .fair-attractions-stage.loaded > *:nth-child(4) { animation-delay: 0.28s; }
+    .fair-attractions-stage.loaded > *:nth-child(5) { animation-delay: 0.36s; }
+    .fair-attractions-stage.loaded > *:nth-child(6) { animation-delay: 0.44s; }
+    .fair-attractions-stage.loaded > *:nth-child(7) { animation-delay: 0.52s; }
+    .fair-attractions-stage.loaded > *:nth-child(8) { animation-delay: 0.60s; }
+
+    @keyframes fairStageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     /* ================= MARQUEE / LUCES DE FERIA ================= */
@@ -34,11 +307,11 @@
       margin: 0 auto 28px;
       padding: 16px 16px 18px;
       border-radius: 26px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(18, 10, 38, 0.97));
-      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      background: linear-gradient(180deg, rgba(24, 12, 44, 0.95), rgba(38, 12, 42, 0.97));
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
       box-shadow:
         0 18px 46px rgba(0, 0, 0, 0.78),
-        inset 0 0 28px rgba(251, 191, 36, 0.08);
+        inset 0 0 28px rgba(251, 191, 36, 0.1);
       position: relative;
       overflow: hidden;
     }
@@ -89,8 +362,8 @@
     .hud-pill-box {
       padding: 10px 8px;
       border-radius: 16px;
-      background: rgba(5, 10, 24, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(10, 6, 24, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.25);
       text-align: center;
     }
 
@@ -104,7 +377,7 @@
 
     .hud-pill-lbl {
       font-size: 0.72rem;
-      color: #94a3b8;
+      color: #cbd5e1;
       letter-spacing: 0.4px;
     }
 
@@ -119,9 +392,9 @@
     .fair-jump-btn {
       padding: 8px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(15, 23, 42, 0.9);
-      color: #e2e8f0;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      background: rgba(18, 10, 34, 0.9);
+      color: #fef3c7;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
@@ -132,7 +405,7 @@
     .fair-jump-btn:active {
       transform: translateY(-2px);
       border-color: var(--fair-gold);
-      background: rgba(251, 191, 36, 0.16);
+      background: rgba(251, 191, 36, 0.22);
       color: #ffffff;
     }
 
@@ -143,18 +416,18 @@
       padding: 22px 16px 24px;
       border-radius: 28px;
       background: var(--fair-card-bg);
-      border: 1.5px solid rgba(56, 189, 248, 0.28);
+      border: 1.5px solid rgba(56, 189, 248, 0.32);
       box-shadow: 0 22px 52px rgba(0, 0, 0, 0.75);
       box-sizing: border-box;
       position: relative;
     }
 
     .attraction-card.gold-border {
-      border-color: rgba(251, 191, 36, 0.42);
+      border-color: rgba(251, 191, 36, 0.45);
     }
 
     .attraction-card.pink-border {
-      border-color: rgba(244, 63, 94, 0.42);
+      border-color: rgba(244, 63, 94, 0.45);
     }
 
     .attr-badge {
@@ -172,14 +445,14 @@
     }
 
     .attr-badge.gold {
-      background: rgba(251, 191, 36, 0.14);
-      border-color: rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
       color: #fde68a;
     }
 
     .attr-badge.pink {
-      background: rgba(244, 63, 94, 0.14);
-      border-color: rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.42);
       color: #fda4af;
     }
 
@@ -207,8 +480,8 @@
       margin: 0 auto;
       border-radius: 22px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #111c3d 0%, #050814 85%);
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at 50% 25%, #19133d 0%, #070614 85%);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
       box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.8);
       touch-action: manipulation;
     }
@@ -260,8 +533,8 @@
 
     .fair-btn.gold {
       border-color: #fbbf24;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.34), rgba(244, 63, 94, 0.36));
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.28);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.36), rgba(244, 63, 94, 0.38));
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
     }
 
     .fair-btn.subtle {
@@ -283,8 +556,8 @@
       margin: 14px auto 0;
       padding: 16px 18px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(30, 27, 75, 0.92), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: linear-gradient(135deg, rgba(38, 18, 68, 0.94), rgba(18, 14, 42, 0.96));
+      border: 1px solid rgba(251, 191, 36, 0.48);
       text-align: center;
       animation: domainReveal 0.35s ease forwards;
     }
@@ -316,8 +589,8 @@
       margin: 0 auto 10px;
       padding: 8px 14px;
       border-radius: 14px;
-      background: rgba(5, 10, 24, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: rgba(10, 6, 24, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.26);
       font-size: 0.84rem;
       font-weight: 700;
     }
@@ -335,8 +608,8 @@
     .striker-meter-panel {
       padding: 18px 14px;
       border-radius: 20px;
-      background: rgba(5, 10, 24, 0.86);
-      border: 1px solid rgba(244, 63, 94, 0.3);
+      background: rgba(10, 6, 24, 0.86);
+      border: 1px solid rgba(244, 63, 94, 0.32);
       text-align: center;
     }
 
@@ -375,7 +648,7 @@
       padding: 16px 14px;
       border-radius: 18px;
       border: 2px solid #f43f5e;
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(168, 85, 247, 0.45));
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.38), rgba(168, 85, 247, 0.46));
       color: #ffffff;
       font-family: var(--font-display);
       font-size: 1.05rem;
@@ -421,7 +694,7 @@
       height: 74px;
       border-radius: 50%;
       border: 3px solid #fbbf24;
-      background: radial-gradient(circle, #1e1b4b 0%, #090d1e 100%);
+      background: radial-gradient(circle, #2e1065 0%, #090d1e 100%);
       color: #ffffff;
       font-family: var(--font-display);
       font-size: 0.8rem;
@@ -442,8 +715,8 @@
       margin: 14px auto 0;
       padding: 13px 16px;
       border-radius: 16px;
-      background: rgba(5, 10, 24, 0.88);
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      background: rgba(10, 6, 24, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.4);
       text-align: center;
       font-size: 0.92rem;
       color: #fef08a;
@@ -462,8 +735,8 @@
     .prize-item-card {
       padding: 15px 12px;
       border-radius: 20px;
-      background: rgba(5, 10, 24, 0.88);
-      border: 1.5px solid rgba(56, 189, 248, 0.25);
+      background: rgba(10, 6, 24, 0.88);
+      border: 1.5px solid rgba(56, 189, 248, 0.26);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -474,7 +747,7 @@
 
     .prize-item-card.owned {
       border-color: #34d399;
-      background: linear-gradient(160deg, rgba(6, 78, 59, 0.28), rgba(5, 10, 24, 0.92));
+      background: linear-gradient(160deg, rgba(6, 78, 59, 0.3), rgba(10, 6, 24, 0.92));
     }
 
     .prize-emoji {
@@ -499,8 +772,8 @@
       margin: 0 auto 16px;
       padding: 14px 16px;
       border-radius: 18px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px dashed rgba(251, 191, 36, 0.45);
+      background: rgba(20, 10, 38, 0.9);
+      border: 1px dashed rgba(251, 191, 36, 0.48);
       font-size: 0.86rem;
       color: #e2e8f0;
       text-align: center;
@@ -519,12 +792,16 @@
       .attraction-card {
         padding: 18px 12px 20px;
       }
+
+      .mood-gate-card {
+        padding: 20px 14px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <audio id="dayBgMusic" src="../assets/audio/dreamon.mp3" loop preload="auto"></audio>
+  <audio id="dayBgMusic" src="../assets/audio/feria.mp3" loop preload="auto"></audio>
 
   <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música de la feria">
     <div class="sound-waves">
@@ -536,11 +813,46 @@
 
   <canvas id="cursedCanvas"></canvas>
 
-  <div class="ambient-layer" aria-hidden="true">
-    <div class="floating-icon icon-1">🎡</div>
-    <div class="floating-icon icon-2">🎟️</div>
+  <!-- FONDO DE FERIA NOCTURNA (SE ENCIENDE AL ACTIVAR EL SWITCH "CAMBIAR MOOD") -->
+  <div class="fairground-backdrop" id="fairgroundBackdrop" aria-hidden="true">
+    <div class="fair-canopy-banner"></div>
+    <div class="fair-canopy-bulbs" id="fairCanopyBulbs"></div>
+    <div id="fairBokehLayer"></div>
+
+    <!-- Silueta de parque de diversiones / feria en el horizonte -->
+    <svg class="fair-skyline-svg" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Carpa izquierda -->
+      <path d="M40 240 L135 125 L230 240 Z" fill="#1e0b2e" stroke="#fbbf24" stroke-width="2"/>
+      <path d="M135 125 L135 95" stroke="#fbbf24" stroke-width="2.5"/>
+      <polygon points="135,95 162,104 135,112" fill="#f43f5e"/>
+
+      <!-- Gran Rueda Panorámica -->
+      <circle cx="420" cy="135" r="88" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="420" cy="135" r="58" stroke="#38bdf8" stroke-width="2"/>
+      <line x1="420" y1="135" x2="355" y2="245" stroke="#fbbf24" stroke-width="4"/>
+      <line x1="420" y1="135" x2="485" y2="245" stroke="#fbbf24" stroke-width="4"/>
+
+      <!-- Carrusel central -->
+      <path d="M620 155 Q720 95 820 155 Z" fill="#2a0d3c" stroke="#f43f5e" stroke-width="2.5"/>
+      <rect x="635" y="155" width="170" height="85" fill="#160724" stroke="#fbbf24" stroke-width="1.5"/>
+      <line x1="670" y1="155" x2="670" y2="240" stroke="#fbbf24" stroke-width="2"/>
+      <line x1="720" y1="155" x2="720" y2="240" stroke="#38bdf8" stroke-width="2"/>
+      <line x1="770" y1="155" x2="770" y2="240" stroke="#fbbf24" stroke-width="2"/>
+
+      <!-- Carpa derecha -->
+      <path d="M930 240 L1035 118 L1140 240 Z" fill="#1e0b2e" stroke="#38bdf8" stroke-width="2"/>
+      <polygon points="1035,92 1062,101 1035,109" fill="#fbbf24"/>
+
+      <!-- Suelo iluminado -->
+      <rect x="0" y="238" width="1200" height="22" fill="#0d0417"/>
+    </svg>
+  </div>
+
+  <div class="ambient-layer" id="ambientIconsLayer" aria-hidden="true">
+    <div class="floating-icon icon-1">✦</div>
+    <div class="floating-icon icon-2">∞</div>
     <div class="floating-icon icon-3">✨</div>
-    <div class="floating-icon icon-4">🧸</div>
+    <div class="floating-icon icon-4">🎟️</div>
   </div>
 
   <main class="day-wrapper">
@@ -558,182 +870,207 @@
       </div>
       <span class="day-eyebrow">05 de Diciembre • Día 05</span>
       <h1 class="day-title">La Gran Feria Nocturna</h1>
-      <p class="day-intro-lead">
-        Cuatro atracciones iluminadas solo para ti: sube a la rueda de la fortuna, prueba tu puntería, haz sonar la campana y gira la ruleta de antojos ✨
+      <p class="day-intro-lead" id="heroLeadText">
+        Hoy dejamos el universo normal por un rato: activa el interruptor para encender las luces de la feria y abrir todas las atracciones ✨
       </p>
     </header>
 
-    <!-- TAQUILLA CENTRAL Y MAPA DE ATRACCIONES -->
-    <section class="fair-marquee-shell" aria-label="Taquilla de la feria">
-      <div class="bulb-strip" id="topBulbStrip"></div>
+    <!-- LO PRIMERO QUE SALE: SWITCH "CAMBIAR MOOD" -->
+    <section class="mood-gate-card" id="moodSwitchGate" aria-label="Cambiar mood a feria">
+      <span class="mood-gate-eyebrow" id="moodGateEyebrow">🌌 Escenario Actual: Universo Original</span>
+      <h2 class="mood-gate-title" id="moodGateTitle">Enciende la Feria Nocturna</h2>
+      <p class="mood-gate-sub" id="moodGateSub">
+        Toca el interruptor para cambiar el fondo por uno de parque de diversiones y cargar las 4 atracciones de esta noche.
+      </p>
 
-      <div class="fair-hud-grid">
-        <div class="hud-pill-box">
-          <span class="hud-pill-val" id="hudTokens">🎟️ 10</span>
-          <span class="hud-pill-lbl">Fichas Doradas</span>
-        </div>
-        <div class="hud-pill-box">
-          <span class="hud-pill-val" id="hudPoints">⭐ 250</span>
-          <span class="hud-pill-lbl">Puntos de Feria</span>
-        </div>
-        <div class="hud-pill-box">
-          <span class="hud-pill-val" id="hudPrizes">🧸 0 / 4</span>
-          <span class="hud-pill-lbl">Premios Canjeados</span>
-        </div>
-      </div>
+      <label class="mood-switch-pill" for="moodSwitchCheckbox">
+        <span class="mood-switch-label">Cambiar mood</span>
+        <input type="checkbox" id="moodSwitchCheckbox" hidden />
+        <span class="mood-toggle-track">
+          <span class="mood-toggle-knob" id="moodToggleKnob">🌌</span>
+        </span>
+      </label>
 
-      <div class="fair-nav-pills">
-        <button type="button" class="fair-jump-btn" data-target="attrFerris">🎡 Rueda de la Fortuna</button>
-        <button type="button" class="fair-jump-btn" data-target="attrShooting">🦆 Tiro al Blanco</button>
-        <button type="button" class="fair-jump-btn" data-target="attrStriker">🔨 Martillo de Fuerza</button>
-        <button type="button" class="fair-jump-btn" data-target="attrWheel">🎯 Ruleta de Antojos</button>
-        <button type="button" class="fair-jump-btn" data-target="attrBooth">🧸 Caseta de Premios</button>
+      <div class="mood-status-caption" id="moodStatusCaption">
+        Interruptor apagado • Esperando para abrir las puertas de la feria 🎟️
       </div>
     </section>
 
-    <!-- ATRACCIÓN 1: RUEDA DE LA FORTUNA -->
-    <section class="attraction-card gold-border" id="attrFerris">
-      <div style="text-align:center;">
-        <span class="attr-badge gold">Atracción 01 • Mirador Estelar</span>
-      </div>
-      <h2 class="attr-title">La Gran Rueda Iluminada</h2>
-      <p class="attr-desc">
-        Toca cualquiera de las 8 cabinas luminosas (o el botón de abordar) para detener la rueda, subir juntos hasta lo más alto y ver una vista secreta.
-      </p>
+    <!-- TODAS LAS ATRACCIONES (SE CARGAN AL ACTIVAR EL SWITCH) -->
+    <div class="fair-attractions-stage" id="fairAttractionsStage">
 
-      <div class="stage-canvas-wrap">
-        <canvas id="ferrisCanvas" width="680" height="450"></canvas>
-      </div>
+      <!-- TAQUILLA CENTRAL Y MAPA DE ATRACCIONES -->
+      <section class="fair-marquee-shell" aria-label="Taquilla de la feria">
+        <div class="bulb-strip" id="topBulbStrip"></div>
 
-      <div class="controls-row">
-        <button type="button" class="fair-btn gold" id="boardFerrisBtn">🎡 Subir a una cabina VIP</button>
-        <button type="button" class="fair-btn subtle active" data-ferris-speed="1">Paseo Normal</button>
-        <button type="button" class="fair-btn subtle" data-ferris-speed="2.5">Modo Rápido ⚡</button>
-        <button type="button" class="fair-btn subtle" data-ferris-speed="0">Pausar</button>
-      </div>
+        <div class="fair-hud-grid">
+          <div class="hud-pill-box">
+            <span class="hud-pill-val" id="hudTokens">🎟️ 10</span>
+            <span class="hud-pill-lbl">Fichas Doradas</span>
+          </div>
+          <div class="hud-pill-box">
+            <span class="hud-pill-val" id="hudPoints">⭐ 250</span>
+            <span class="hud-pill-lbl">Puntos de Feria</span>
+          </div>
+          <div class="hud-pill-box">
+            <span class="hud-pill-val" id="hudPrizes">🧸 0 / 4</span>
+            <span class="hud-pill-lbl">Premios Canjeados</span>
+          </div>
+        </div>
 
-      <div class="cabin-sky-card" id="cabinSkyCard">
-        <div class="cabin-sky-title" id="cabinSkyTitle">✨ Cabina #1 • Vista en la cima</div>
-        <div class="cabin-sky-text" id="cabinSkyText"></div>
-      </div>
-    </section>
+        <div class="fair-nav-pills">
+          <button type="button" class="fair-jump-btn" data-target="attrFerris">🎡 Rueda de la Fortuna</button>
+          <button type="button" class="fair-jump-btn" data-target="attrShooting">🦆 Tiro al Blanco</button>
+          <button type="button" class="fair-jump-btn" data-target="attrStriker">🔨 Martillo de Fuerza</button>
+          <button type="button" class="fair-jump-btn" data-target="attrWheel">🎯 Ruleta de Antojos</button>
+          <button type="button" class="fair-jump-btn" data-target="attrBooth">🧸 Caseta de Premios</button>
+        </div>
+      </section>
 
-    <!-- ATRACCIÓN 2: TIRO AL BLANCO DE PATITOS Y GLOBOS -->
-    <section class="attraction-card" id="attrShooting">
-      <div style="text-align:center;">
-        <span class="attr-badge">Atracción 02 • Puntería & Reflejos</span>
-      </div>
-      <h2 class="attr-title">Galería de Patitos & Globos</h2>
-      <p class="attr-desc">
-        Toca o haz clic directamente sobre los patitos amarillos, globos brillantes y corazones dorados antes de que se acabe el tiempo.
-      </p>
+      <!-- ATRACCIÓN 1: RUEDA DE LA FORTUNA -->
+      <section class="attraction-card gold-border" id="attrFerris">
+        <div style="text-align:center;">
+          <span class="attr-badge gold">Atracción 01 • Mirador Estelar</span>
+        </div>
+        <h2 class="attr-title">La Gran Rueda Iluminada</h2>
+        <p class="attr-desc">
+          Toca cualquiera de las 8 cabinas luminosas (o el botón de abordar) para detener la rueda, subir juntos hasta lo más alto y ver una vista secreta.
+        </p>
 
-      <div class="gallery-topbar">
-        <span id="shootTimerText">⏱️ Tiempo: 30s</span>
-        <span id="shootComboText">🔥 Racha: x1</span>
-        <span id="shootRoundScore">🎯 Ronda: 0 pts</span>
-      </div>
-
-      <div class="stage-canvas-wrap">
-        <canvas id="shootingCanvas" width="680" height="390"></canvas>
-      </div>
-
-      <div class="controls-row">
-        <button type="button" class="fair-btn" id="startShootingBtn">🎯 Iniciar Ronda (1 🎟️)</button>
-      </div>
-    </section>
-
-    <!-- ATRACCIÓN 3: MARTILLO DE FUERZA -->
-    <section class="attraction-card pink-border" id="attrStriker">
-      <div style="text-align:center;">
-        <span class="attr-badge pink">Atracción 03 • Destello Negro</span>
-      </div>
-      <h2 class="attr-title">Torre de Fuerza & Campana</h2>
-      <p class="attr-desc">
-        Presiona el botón de golpe cuando la barra pase por la zona dorada (o toca varias veces para cargar energía) y haz sonar la campana de arriba.
-      </p>
-
-      <div class="striker-layout">
         <div class="stage-canvas-wrap">
-          <canvas id="strikerCanvas" width="320" height="410"></canvas>
+          <canvas id="ferrisCanvas" width="680" height="450"></canvas>
         </div>
 
-        <div class="striker-meter-panel">
-          <div style="font-size:0.76rem; color:#fda4af; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;">
-            Medidor de Impacto
-          </div>
-          <div id="strikerRankLabel" style="font-family:var(--font-display); font-size:1.15rem; color:#fff; margin-top:6px;">
-            Listo para golpear 🔔
+        <div class="controls-row">
+          <button type="button" class="fair-btn gold" id="boardFerrisBtn">🎡 Subir a una cabina VIP</button>
+          <button type="button" class="fair-btn subtle active" data-ferris-speed="1">Paseo Normal</button>
+          <button type="button" class="fair-btn subtle" data-ferris-speed="2.5">Modo Rápido ⚡</button>
+          <button type="button" class="fair-btn subtle" data-ferris-speed="0">Pausar</button>
+        </div>
+
+        <div class="cabin-sky-card" id="cabinSkyCard">
+          <div class="cabin-sky-title" id="cabinSkyTitle">✨ Cabina #1 • Vista en la cima</div>
+          <div class="cabin-sky-text" id="cabinSkyText"></div>
+        </div>
+      </section>
+
+      <!-- ATRACCIÓN 2: TIRO AL BLANCO DE PATITOS Y GLOBOS -->
+      <section class="attraction-card" id="attrShooting">
+        <div style="text-align:center;">
+          <span class="attr-badge">Atracción 02 • Puntería & Reflejos</span>
+        </div>
+        <h2 class="attr-title">Galería de Patitos & Globos</h2>
+        <p class="attr-desc">
+          Toca o haz clic directamente sobre los patitos amarillos, globos brillantes y corazones dorados antes de que se acabe el tiempo.
+        </p>
+
+        <div class="gallery-topbar">
+          <span id="shootTimerText">⏱️ Tiempo: 30s</span>
+          <span id="shootComboText">🔥 Racha: x1</span>
+          <span id="shootRoundScore">🎯 Ronda: 0 pts</span>
+        </div>
+
+        <div class="stage-canvas-wrap">
+          <canvas id="shootingCanvas" width="680" height="390"></canvas>
+        </div>
+
+        <div class="controls-row">
+          <button type="button" class="fair-btn" id="startShootingBtn">🎯 Iniciar Ronda (1 🎟️)</button>
+        </div>
+      </section>
+
+      <!-- ATRACCIÓN 3: MARTILLO DE FUERZA -->
+      <section class="attraction-card pink-border" id="attrStriker">
+        <div style="text-align:center;">
+          <span class="attr-badge pink">Atracción 03 • Destello Negro</span>
+        </div>
+        <h2 class="attr-title">Torre de Fuerza & Campana</h2>
+        <p class="attr-desc">
+          Presiona el botón de golpe cuando la barra pase por la zona dorada y haz sonar la campana de arriba.
+        </p>
+
+        <div class="striker-layout">
+          <div class="stage-canvas-wrap">
+            <canvas id="strikerCanvas" width="320" height="410"></canvas>
           </div>
 
-          <div class="power-bar-track">
-            <div class="power-bar-sweetspot" title="Zona Crítica Destello Negro"></div>
-            <div class="power-bar-fill" id="strikerBarFill"></div>
+          <div class="striker-meter-panel">
+            <div style="font-size:0.76rem; color:#fda4af; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;">
+              Medidor de Impacto
+            </div>
+            <div id="strikerRankLabel" style="font-family:var(--font-display); font-size:1.15rem; color:#fff; margin-top:6px;">
+              Listo para golpear 🔔
+            </div>
+
+            <div class="power-bar-track">
+              <div class="power-bar-sweetspot" title="Zona Crítica Destello Negro"></div>
+              <div class="power-bar-fill" id="strikerBarFill"></div>
+            </div>
+
+            <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:14px; line-height:1.45;">
+              Tip: Si golpeas justo dentro de la franja dorada activas un <strong>Destello Negro</strong> y ganas puntos extra.
+            </p>
+
+            <button type="button" class="smash-pad-btn" id="smashHammerBtn">
+              ⚡ ¡GOLPEAR CON EL MARTILLO!
+            </button>
+
+            <div id="strikerFeedback" style="margin-top:12px; font-size:0.84rem; color:#fde68a; min-height:22px;"></div>
           </div>
+        </div>
+      </section>
 
-          <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:14px; line-height:1.45;">
-            Tip: Si golpeas justo dentro de la franja dorada activas un <strong>Destello Negro</strong> y ganas puntos extra.
-          </p>
+      <!-- ATRACCIÓN 4: RULETA DE ANTOJOS Y PLANES -->
+      <section class="attraction-card gold-border" id="attrWheel">
+        <div style="text-align:center;">
+          <span class="attr-badge gold">Atracción 04 • Suerte Nocturna</span>
+        </div>
+        <h2 class="attr-title">Ruleta de Antojos & Planes</h2>
+        <p class="attr-desc">
+          Gira la ruleta tocando el centro o deslizándola con el dedo. El plan que te salga queda registrado en tu pase oficial.
+        </p>
 
-          <button type="button" class="smash-pad-btn" id="smashHammerBtn">
-            ⚡ ¡GOLPEAR CON EL MARTILLO!
+        <div class="wheel-stage">
+          <canvas id="wheelCanvas" width="420" height="420"></canvas>
+          <button type="button" class="wheel-center-spin" id="spinWheelBtn">GIRAR</button>
+        </div>
+
+        <div class="wheel-result-banner" id="wheelResultBanner">
+          Toca <strong>GIRAR</strong> para descubrir tu próximo antojo o plan ✨
+        </div>
+      </section>
+
+      <!-- CASETA DE PREMIOS Y ENVÍO DE PASE -->
+      <section class="attraction-card" id="attrBooth">
+        <div style="text-align:center;">
+          <span class="attr-badge">Caseta Central • Canje de Recuerdos</span>
+        </div>
+        <h2 class="attr-title">Caseta de Premios de la Feria</h2>
+        <p class="attr-desc">
+          Usa los puntos que ganaste en las atracciones para llevarte recuerdos de esta noche y envíame tu pase completo.
+        </p>
+
+        <div class="prizes-grid" id="prizesGrid"></div>
+
+        <div class="pass-summary-box" id="passSummaryBox"></div>
+
+        <div class="controls-row">
+          <button type="button" class="fair-btn gold" id="saveFairPassBtn">
+            🎟️ Guardar y enviarte mi pase de la feria
           </button>
-
-          <div id="strikerFeedback" style="margin-top:12px; font-size:0.84rem; color:#fde68a; min-height:22px;"></div>
+          <button type="button" class="fair-btn subtle" id="refillTokensBtn">
+            +5 Fichas gratis 🎟️
+          </button>
         </div>
-      </div>
-    </section>
+        <div id="fairSaveFeedback" style="margin-top:10px; text-align:center; font-size:0.86rem; color:#a5f3fc; min-height:22px;"></div>
+      </section>
 
-    <!-- ATRACCIÓN 4: RULETA DE ANTOJOS Y PLANES -->
-    <section class="attraction-card gold-border" id="attrWheel">
-      <div style="text-align:center;">
-        <span class="attr-badge gold">Atracción 04 • Suerte Nocturna</span>
-      </div>
-      <h2 class="attr-title">Ruleta de Antojos & Planes</h2>
-      <p class="attr-desc">
-        Gira la ruleta tocando el centro o deslizándola con el dedo. El plan que te salga queda registrado en tu pase oficial.
-      </p>
+      <!-- CUPONERA OFICIAL -->
+      <div id="infinityCouponsPanel"></div>
 
-      <div class="wheel-stage">
-        <canvas id="wheelCanvas" width="420" height="420"></canvas>
-        <button type="button" class="wheel-center-spin" id="spinWheelBtn">GIRAR</button>
-      </div>
-
-      <div class="wheel-result-banner" id="wheelResultBanner">
-        Toca <strong>GIRAR</strong> para descubrir tu próximo antojo o plan ✨
-      </div>
-    </section>
-
-    <!-- CASETA DE PREMIOS Y ENVÍO DE PASE -->
-    <section class="attraction-card" id="attrBooth">
-      <div style="text-align:center;">
-        <span class="attr-badge">Caseta Central • Canje de Recuerdos</span>
-      </div>
-      <h2 class="attr-title">Caseta de Premios de la Feria</h2>
-      <p class="attr-desc">
-        Usa los puntos que ganaste en las atracciones para llevarte recuerdos de esta noche y envíame tu pase completo.
-      </p>
-
-      <div class="prizes-grid" id="prizesGrid"></div>
-
-      <div class="pass-summary-box" id="passSummaryBox"></div>
-
-      <div class="controls-row">
-        <button type="button" class="fair-btn gold" id="saveFairPassBtn">
-          🎟️ Guardar y enviarte mi pase de la feria
-        </button>
-        <button type="button" class="fair-btn subtle" id="refillTokensBtn">
-          +5 Fichas gratis 🎟️
-        </button>
-      </div>
-      <div id="fairSaveFeedback" style="margin-top:10px; text-align:center; font-size:0.86rem; color:#a5f3fc; min-height:22px;"></div>
-    </section>
-
-    <!-- CUPONERA OFICIAL -->
-    <div id="infinityCouponsPanel"></div>
-
-    <!-- PISTA DIARIA -->
-    <div id="dailyQuestionBox" data-day-id="dia-5"></div>
+      <!-- PISTA DIARIA -->
+      <div id="dailyQuestionBox" data-day-id="dia-5"></div>
+    </div>
   </main>
 
   <script defer src="../js/particles.js"></script>
@@ -804,7 +1141,22 @@
           osc.connect(gain);
           gain.connect(audioCtx.destination);
 
-          if (type === 'pop') {
+          if (type === 'fanfare') {
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, idx) => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.type = 'triangle';
+              o.frequency.setValueAtTime(freq, now + idx * 0.08);
+              g.gain.setValueAtTime(0.14, now + idx * 0.08);
+              g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+              o.connect(g);
+              g.connect(audioCtx.destination);
+              o.start(now + idx * 0.08);
+              o.stop(now + idx * 0.08 + 0.3);
+            });
+            return;
+          } else if (type === 'pop') {
             osc.type = 'sine';
             osc.frequency.setValueAtTime(520, now);
             osc.frequency.exponentialRampToValueAtTime(980, now + 0.09);
@@ -846,6 +1198,91 @@
           }
         } catch (e) {}
       }
+
+      // ================= PREPARAR LUCES Y BOKEH DEL FONDO DE FERIA =================
+      const fairCanopyBulbs = document.getElementById('fairCanopyBulbs');
+      for (let i = 0; i < 26; i++) {
+        const bulb = document.createElement('span');
+        fairCanopyBulbs.appendChild(bulb);
+      }
+
+      const fairBokehLayer = document.getElementById('fairBokehLayer');
+      const bokehColors = [
+        'rgba(251, 191, 36, 0.55)',
+        'rgba(244, 63, 94, 0.5)',
+        'rgba(56, 189, 248, 0.45)',
+        'rgba(253, 224, 71, 0.5)'
+      ];
+      for (let i = 0; i < 18; i++) {
+        const orb = document.createElement('div');
+        orb.className = 'fair-bokeh-orb';
+        const size = 8 + (i % 4) * 6;
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.left = `${(i * 19 + 7) % 96}%`;
+        orb.style.background = bokehColors[i % bokehColors.length];
+        orb.style.boxShadow = `0 0 14px ${bokehColors[i % bokehColors.length]}`;
+        orb.style.animationDuration = `${9 + (i % 6) * 2.2}s`;
+        orb.style.animationDelay = `${-(i * 1.1)}s`;
+        fairBokehLayer.appendChild(orb);
+      }
+
+      // ================= SWITCH "CAMBIAR MOOD" (ABRE EL FONDO DE FERIA Y TODAS LAS ATRACCIONES) =================
+      const moodSwitchCheckbox = document.getElementById('moodSwitchCheckbox');
+      const moodToggleKnob = document.getElementById('moodToggleKnob');
+      const moodGateEyebrow = document.getElementById('moodGateEyebrow');
+      const moodGateTitle = document.getElementById('moodGateTitle');
+      const moodGateSub = document.getElementById('moodGateSub');
+      const moodStatusCaption = document.getElementById('moodStatusCaption');
+      const fairAttractionsStage = document.getElementById('fairAttractionsStage');
+      const ambientIconsLayer = document.getElementById('ambientIconsLayer');
+      let attractionsBooted = false;
+
+      moodSwitchCheckbox.addEventListener('change', (e) => {
+        const active = moodSwitchCheckbox.checked;
+        startDayMusic();
+
+        if (active) {
+          document.body.classList.add('fair-mood-active');
+          moodToggleKnob.textContent = '🎡';
+          moodGateEyebrow.textContent = '🎪 Escenario Activo: Feria Nocturna';
+          moodGateTitle.textContent = '¡Bienvenida a la Gran Feria! 🎡';
+          moodGateSub.textContent = 'Luces encendidas y todas las atracciones listas para ti. ¡Disfruta el recorrido!';
+          moodStatusCaption.textContent = 'Mood Feria activado ✨ • Puedes volver al fondo original cuando quieras';
+
+          ambientIconsLayer.innerHTML = `
+            <div class="floating-icon icon-1">🎡</div>
+            <div class="floating-icon icon-2">🎪</div>
+            <div class="floating-icon icon-3">🎠</div>
+            <div class="floating-icon icon-4">🧸</div>
+          `;
+
+          fairAttractionsStage.classList.add('loaded');
+          playCarnivalSfx('fanfare');
+
+          if (!attractionsBooted) {
+            attractionsBooted = true;
+            if (window.emitCursedWave) {
+              const rect = moodSwitchCheckbox.parentElement.getBoundingClientRect();
+              window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+            }
+          }
+        } else {
+          document.body.classList.remove('fair-mood-active');
+          moodToggleKnob.textContent = '🌌';
+          moodGateEyebrow.textContent = '🌌 Escenario Actual: Universo Original';
+          moodGateTitle.textContent = 'Enciende la Feria Nocturna';
+          moodGateSub.textContent = 'Toca el interruptor para cambiar el fondo por uno de parque de diversiones y cargar las 4 atracciones de esta noche.';
+          moodStatusCaption.textContent = 'Interruptor apagado • Actívalo para volver al modo feria 🎟️';
+
+          ambientIconsLayer.innerHTML = `
+            <div class="floating-icon icon-1">✦</div>
+            <div class="floating-icon icon-2">∞</div>
+            <div class="floating-icon icon-3">✨</div>
+            <div class="floating-icon icon-4">🎟️</div>
+          `;
+        }
+      });
 
       // ================= ESTADO PERSISTENTE DE LA FERIA =================
       const FAIR_KEY = 'manu_feria_dia05_2026';
@@ -936,7 +1373,6 @@
 
       let ferrisAngle = 0;
       let ferrisSpeed = 1;
-      let boardingMode = false;
       let selectedCabinIdx = -1;
       let ridingToTop = false;
       let ferrisFireworks = [];
@@ -959,7 +1395,6 @@
         startDayMusic();
         selectedCabinIdx = idx;
         ridingToTop = true;
-        boardingMode = false;
         fairState.ferrisRides += 1;
         addPoints(80);
         playCarnivalSfx('gold');
@@ -1011,15 +1446,13 @@
         const h = ferrisCanvas.height;
         fCtx.clearRect(0, 0, w, h);
 
-        // Cielo nocturno con estrellas
         const skyGrad = fCtx.createLinearGradient(0, 0, 0, h);
-        skyGrad.addColorStop(0, '#060b1e');
-        skyGrad.addColorStop(0.65, '#12183b');
-        skyGrad.addColorStop(1, '#1e1035');
+        skyGrad.addColorStop(0, '#0f0826');
+        skyGrad.addColorStop(0.65, '#241042');
+        skyGrad.addColorStop(1, '#361038');
         fCtx.fillStyle = skyGrad;
         fCtx.fillRect(0, 0, w, h);
 
-        // Estrellas titilantes
         const now = Date.now() * 0.002;
         for (let s = 0; s < 36; s++) {
           const sx = (s * 97 + 31) % w;
@@ -1031,7 +1464,6 @@
           fCtx.fill();
         }
 
-        // Fuegos artificiales
         for (let i = ferrisFireworks.length - 1; i >= 0; i--) {
           const p = ferrisFireworks[i];
           p.x += p.vx;
@@ -1054,7 +1486,6 @@
         const cy = 215;
         const radius = 148;
 
-        // Si el usuario subió a una cabina, llevarla suavemente hasta la cima (-PI/2)
         if (ridingToTop && selectedCabinIdx >= 0) {
           const targetAngle = -Math.PI / 2 - (selectedCabinIdx * Math.PI * 2) / 8;
           let diff = targetAngle - ferrisAngle;
@@ -1068,8 +1499,7 @@
           ferrisAngle += 0.0065 * ferrisSpeed;
         }
 
-        // Base / Estructura soporte en A
-        fCtx.strokeStyle = '#334155';
+        fCtx.strokeStyle = '#475569';
         fCtx.lineWidth = 8;
         fCtx.beginPath();
         fCtx.moveTo(cx, cy);
@@ -1078,13 +1508,11 @@
         fCtx.lineTo(cx + 108, 415);
         fCtx.stroke();
 
-        // Plataforma de abordaje
         fCtx.fillStyle = '#1e293b';
         fCtx.fillRect(cx - 135, 410, 270, 18);
         fCtx.fillStyle = '#fbbf24';
         fCtx.fillRect(cx - 135, 408, 270, 3);
 
-        // Aros exteriores de neón
         fCtx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
         fCtx.lineWidth = 4;
         fCtx.beginPath();
@@ -1097,7 +1525,6 @@
         fCtx.arc(cx, cy, radius * 0.66, 0, Math.PI * 2);
         fCtx.stroke();
 
-        // Radios y bombillos del aro
         for (let i = 0; i < 16; i++) {
           const a = ferrisAngle + (i * Math.PI * 2) / 16;
           const rx = cx + Math.cos(a) * radius;
@@ -1117,7 +1544,6 @@
           fCtx.fill();
         }
 
-        // 8 Cabinas colgantes
         for (let i = 0; i < 8; i++) {
           const a = ferrisAngle + (i * Math.PI * 2) / 8;
           const px = cx + Math.cos(a) * radius;
@@ -1125,7 +1551,6 @@
           const isSelected = i === selectedCabinIdx;
           const cabinColor = CABIN_MEMORIES[i].color;
 
-          // Brazo colgante vertical
           fCtx.strokeStyle = '#cbd5e1';
           fCtx.lineWidth = 2;
           fCtx.beginPath();
@@ -1133,7 +1558,6 @@
           fCtx.lineTo(px, py + 12);
           fCtx.stroke();
 
-          // Cuerpo de cabina
           fCtx.save();
           fCtx.translate(px, py + 22);
           if (isSelected) {
@@ -1145,11 +1569,9 @@
           fCtx.roundRect(-16, -10, 32, 22, 7);
           fCtx.fill();
 
-          // Ventanita iluminada
           fCtx.fillStyle = '#0f172a';
           fCtx.fillRect(-10, -5, 20, 8);
 
-          // Número de cabina
           fCtx.fillStyle = '#ffffff';
           fCtx.font = 'bold 9px Plus Jakarta Sans, sans-serif';
           fCtx.textAlign = 'center';
@@ -1157,7 +1579,6 @@
           fCtx.restore();
         }
 
-        // Eje central luminoso
         const hubGrad = fCtx.createRadialGradient(cx, cy, 4, cx, cy, 24);
         hubGrad.addColorStop(0, '#ffffff');
         hubGrad.addColorStop(0.4, '#fbbf24');
@@ -1190,7 +1611,6 @@
 
       function createShootTargets() {
         shootTargets = [];
-        // Fila 1 (arriba): Globos flotantes
         for (let i = 0; i < 5; i++) {
           shootTargets.push({
             row: 0,
@@ -1204,7 +1624,6 @@
             hitCooldown: 0
           });
         }
-        // Fila 2 (abajo): Patitos de feria sobre agua
         for (let i = 0; i < 5; i++) {
           shootTargets.push({
             row: 1,
@@ -1318,11 +1737,9 @@
         const h = shootingCanvas.height;
         sCtx.clearRect(0, 0, w, h);
 
-        // Cortinas laterales de caseta de feria
-        sCtx.fillStyle = '#090e21';
+        sCtx.fillStyle = '#0d0924';
         sCtx.fillRect(0, 0, w, h);
 
-        // Repisa superior e inferior
         sCtx.fillStyle = '#1e293b';
         sCtx.fillRect(0, 148, w, 14);
         sCtx.fillStyle = '#0284c7';
@@ -1330,7 +1747,6 @@
         sCtx.fillStyle = '#38bdf8';
         sCtx.fillRect(0, 290, w, 5);
 
-        // Dibujar objetivos
         for (const t of shootTargets) {
           if (shootActive) {
             t.x += t.vx;
@@ -1345,14 +1761,12 @@
           sCtx.save();
           sCtx.translate(t.x, t.y);
           if (t.kind === 'balloon' || t.kind === 'heart') {
-            // Hilo
             sCtx.strokeStyle = 'rgba(255,255,255,0.45)';
             sCtx.beginPath();
             sCtx.moveTo(0, 22);
             sCtx.lineTo(0, 50);
             sCtx.stroke();
 
-            // Globo
             sCtx.fillStyle = t.color;
             sCtx.beginPath();
             sCtx.ellipse(0, 0, 21, 26, 0, 0, Math.PI * 2);
@@ -1363,7 +1777,6 @@
             sCtx.textAlign = 'center';
             sCtx.fillText(t.kind === 'heart' ? '💛' : '★', 0, 5);
           } else {
-            // Patito de feria
             sCtx.fillStyle = t.color;
             sCtx.beginPath();
             sCtx.ellipse(0, 6, 24, 16, 0, 0, Math.PI * 2);
@@ -1371,12 +1784,10 @@
             sCtx.beginPath();
             sCtx.arc(-8, -11, 12, 0, Math.PI * 2);
             sCtx.fill();
-            // Pico naranja
             sCtx.fillStyle = '#f97316';
             sCtx.beginPath();
             sCtx.ellipse(-21, -10, 7, 4, 0, 0, Math.PI * 2);
             sCtx.fill();
-            // Ojito
             sCtx.fillStyle = '#0f172a';
             sCtx.beginPath();
             sCtx.arc(-11, -13, 2.2, 0, Math.PI * 2);
@@ -1390,7 +1801,6 @@
           sCtx.restore();
         }
 
-        // Partículas de impacto
         for (let i = shootParticles.length - 1; i >= 0; i--) {
           const p = shootParticles[i];
           p.x += p.vx;
@@ -1414,7 +1824,6 @@
           sCtx.globalAlpha = 1;
         }
 
-        // Pantalla inicial antes de comenzar
         if (!shootActive && shootTargets.length === 0) {
           sCtx.fillStyle = 'rgba(5, 8, 20, 0.65)';
           sCtx.fillRect(0, 0, w, h);
@@ -1424,7 +1833,6 @@
           sCtx.fillText('Toca aquí o en "Iniciar Ronda" para jugar 🎯', w / 2, h / 2);
         }
 
-        // Mira láser en portátil
         if (crosshair.visible && shootActive) {
           sCtx.strokeStyle = '#38bdf8';
           sCtx.lineWidth = 2;
@@ -1451,7 +1859,7 @@
 
       let gaugeVal = 0;
       let gaugeDir = 1;
-      let puckHeight = 0;      // 0..100
+      let puckHeight = 0;
       let targetPuck = 0;
       let bellRingTimer = 0;
 
@@ -1493,13 +1901,11 @@
       });
 
       function renderStrikerLoop() {
-        // Oscilación fluida del medidor
         gaugeVal += 1.65 * gaugeDir;
         if (gaugeVal >= 100) { gaugeVal = 100; gaugeDir = -1; }
         if (gaugeVal <= 0) { gaugeVal = 0; gaugeDir = 1; }
         strikerBarFill.style.width = `${gaugeVal}%`;
 
-        // Física del disco subiendo y cayendo
         puckHeight += (targetPuck - puckHeight) * 0.14;
         if (Math.abs(targetPuck - puckHeight) < 1.2) {
           targetPuck = Math.max(0, targetPuck - 0.85);
@@ -1510,17 +1916,15 @@
         const h = strikerCanvas.height;
         kCtx.clearRect(0, 0, w, h);
 
-        kCtx.fillStyle = '#070c1d';
+        kCtx.fillStyle = '#0b0820';
         kCtx.fillRect(0, 0, w, h);
 
-        // Columna de la torre
         const colX = w / 2 - 16;
         kCtx.fillStyle = '#1e293b';
         kCtx.beginPath();
         kCtx.roundRect(colX, 62, 32, 290, 10);
         kCtx.fill();
 
-        // Escala luminosa interior
         const fillH = (puckHeight / 100) * 276;
         const barGrad = kCtx.createLinearGradient(0, 345, 0, 70);
         barGrad.addColorStop(0, '#38bdf8');
@@ -1529,7 +1933,6 @@
         kCtx.fillStyle = barGrad;
         kCtx.fillRect(w / 2 - 6, 345 - fillH, 12, fillH);
 
-        // Marcas de nivel
         const labels = [
           { pct: 95, txt: 'CAMPANA 🔔' },
           { pct: 70, txt: 'MODO GOJO' },
@@ -1544,7 +1947,6 @@
           kCtx.fillText(l.txt, w / 2 + 24, ly + 3);
         });
 
-        // Campana superior
         const shake = bellRingTimer > 0 ? Math.sin(bellRingTimer * 1.4) * 5 : 0;
         kCtx.save();
         kCtx.translate(w / 2 + shake, 42);
@@ -1557,14 +1959,12 @@
         kCtx.fill();
         kCtx.restore();
 
-        // Disco metálico
         const puckY = 342 - fillH;
         kCtx.fillStyle = '#f43f5e';
         kCtx.beginPath();
         kCtx.roundRect(w / 2 - 20, puckY - 7, 40, 14, 6);
         kCtx.fill();
 
-        // Base de impacto
         kCtx.fillStyle = '#f43f5e';
         kCtx.beginPath();
         kCtx.roundRect(w / 2 - 48, 355, 96, 26, 12);
@@ -1608,7 +2008,6 @@
 
       spinWheelBtn.addEventListener('click', () => triggerWheelSpin());
 
-      // Permitir deslizar con el dedo/mouse sobre la ruleta
       let dragStartAngle = null;
       wheelCanvas.addEventListener('pointerdown', (e) => {
         const rect = wheelCanvas.getBoundingClientRect();
@@ -1668,7 +2067,6 @@
 
         wCtx.clearRect(0, 0, w, h);
 
-        // Aro dorado exterior
         wCtx.fillStyle = '#1e293b';
         wCtx.beginPath();
         wCtx.arc(cx, cy, r + 14, 0, Math.PI * 2);
@@ -1696,7 +2094,6 @@
           wCtx.lineWidth = 2;
           wCtx.stroke();
 
-          // Texto radial
           wCtx.save();
           wCtx.translate(cx, cy);
           wCtx.rotate(start + sliceAngle / 2);
@@ -1707,7 +2104,6 @@
           wCtx.restore();
         });
 
-        // Puntero superior
         wCtx.fillStyle = '#ffffff';
         wCtx.beginPath();
         wCtx.moveTo(cx, cy - r + 8);
