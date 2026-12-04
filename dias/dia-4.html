@@ -1909,7 +1909,7 @@
         const commentsBox = article.querySelector('.ig-comments-box');
         function renderComments() {
           commentsBox.innerHTML = '';
-          (inter.comments || []).forEach((c, cIdx) => {
+          (inter.comments || []).forEach((c) => {
             const row = document.createElement('div');
             row.className = 'ig-comment-line';
             row.innerHTML = `
@@ -2252,7 +2252,6 @@
         if (!file) return;
         const compressed = await compressImageFile(file, 600, 0.85);
         igState.avatarUrl = compressed.dataUrl;
-        pushActivity('Actualizó la foto de perfil 📷');
         renderHeaderAndMeta();
         renderMainView();
 
@@ -2267,13 +2266,16 @@
             })
           });
           const data = await res.json();
-          if (data && data.avatarUrl) {
-            igState.avatarUrl = data.avatarUrl;
-            persistLocalIg();
-            renderHeaderAndMeta();
-            renderMainView();
+          if (!data || !data.ok || !data.avatarUrl) {
+            throw new Error((data && data.error) || 'Falta autorizar DriveApp en Apps Script.');
           }
-        } catch (err) {}
+          igState.avatarUrl = data.avatarUrl;
+          pushActivity('Actualizó la foto de perfil en Drive 📷');
+          renderHeaderAndMeta();
+          renderMainView();
+        } catch (err) {
+          alert('No se pudo guardar la foto de perfil en Drive: ' + err.message);
+        }
       });
 
       document.getElementById('editBioBtn').addEventListener('click', async () => {
@@ -2380,25 +2382,20 @@
           });
           const data = await res.json();
 
-          if (data && data.ok && data.post) {
-            igState.drivePosts.unshift({ ...data.post, location });
-          } else {
-            igState.drivePosts.unshift({
-              id: 'local_' + Date.now(),
-              mediaUrl: prepared.dataUrl,
-              mediaType: isVideo ? 'local-video' : 'image',
-              location,
-              caption,
-              createdAt: 'Hoy'
-            });
+          if (!data || !data.ok || !data.post) {
+            throw new Error(
+              (data && data.error) ||
+              'El servidor no guardó el post. Ejecuta getOrCreateInstaFolder en Apps Script y despliega una Nueva versión.'
+            );
           }
 
+          igState.drivePosts.unshift({ ...data.post, location });
           pushActivity(`Publicó un nuevo recuerdo (${location}) 📸`);
           renderHeaderAndMeta();
           switchTab('feed');
           uploadModalBackdrop.classList.remove('open');
         } catch (err) {
-          uploadStatusText.textContent = err.message || 'No se pudo subir el archivo.';
+          uploadStatusText.textContent = '⚠️ ' + (err.message || 'No se pudo subir el archivo.');
         } finally {
           publishPostBtn.disabled = false;
         }
@@ -2420,8 +2417,8 @@
       renderHighlightsRow();
       renderMainView();
 
-      // Sincronizar nube al cargar
-      fetch(`${API_URL}?action=getInsta`)
+      // Sincronizar nube al cargar (sin caché)
+      fetch(`${API_URL}?action=getInsta&t=${Date.now()}`)
         .then(r => r.json())
         .then((cloud) => {
           if (!cloud || !cloud.ok) return;
