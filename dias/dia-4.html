@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4 de Diciembre • Nuestro Álbum & Cápsula</title>
+  <title>4 de Diciembre • Instagram Privado & Cápsula</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@500;700&family=Grand+Hotel&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/animations.css" />
   <link rel="stylesheet" href="../css/day-page.css" />
@@ -20,14 +20,19 @@
     }
 
     .dic04-section {
-      max-width: 680px;
+      max-width: 560px;
       margin: 0 auto 36px;
-      padding: 24px 18px;
-      border-radius: 26px;
+      padding: 22px 14px;
+      border-radius: 28px;
       background: linear-gradient(160deg, rgba(10, 17, 38, 0.94), rgba(22, 14, 44, 0.96));
       border: 1px solid rgba(56, 189, 248, 0.28);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
       box-sizing: border-box;
+    }
+
+    .dic04-wide {
+      max-width: 720px;
+      padding: 26px 18px;
     }
 
     .sec-eyebrow {
@@ -53,394 +58,636 @@
       font-size: 0.92rem;
       color: #cbd5e1;
       text-align: center;
-      max-width: 520px;
-      margin: 0 auto 20px;
+      max-width: 500px;
+      margin: 0 auto 18px;
       line-height: 1.58;
     }
 
-    /* ================= MINI INSTAGRAM PRIVADO ================= */
-    .ig-shell {
-      border-radius: 22px;
-      background: #060914;
-      border: 1px solid rgba(148, 163, 184, 0.22);
+    /* ================= INSTAGRAM APP SHELL ================= */
+    .ig-app-frame {
+      border-radius: 26px;
+      background: #000000;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
       overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      color: #f5f5f5;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .ig-topbar {
+    /* Top Nav */
+    .ig-navbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      background: rgba(10, 15, 30, 0.95);
+      padding: 12px 16px;
+      background: #000000;
+      border-bottom: 1px solid #1c1c1e;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    .ig-brand {
+    .ig-wordmark-group {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: #ffffff;
-      letter-spacing: 0.3px;
+      gap: 7px;
     }
 
-    .ig-lock-pill {
-      font-size: 0.68rem;
-      padding: 3px 8px;
+    .ig-logo-script {
+      font-family: 'Grand Hotel', cursive;
+      font-size: 1.85rem;
+      line-height: 1;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .ig-private-chip {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #7dd3fc;
     }
 
-    .ig-new-post-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid #38bdf8;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.38));
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.18s ease;
-    }
-
-    .ig-new-post-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Perfil */
-    .ig-profile-card {
-      padding: 18px 16px 14px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-    }
-
-    .ig-profile-top {
+    .ig-nav-actions {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
     }
 
-    .ig-avatar-wrap {
+    .ig-nav-icon-btn {
       position: relative;
-      width: 82px;
-      height: 82px;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      padding: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease;
+    }
+
+    .ig-nav-icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .ig-notif-dot {
+      position: absolute;
+      top: 3px;
+      right: 2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff3040;
+      border: 1.5px solid #000000;
+    }
+
+    /* Profile Header + Instagram Note Bubble */
+    .ig-profile-section {
+      padding: 22px 16px 14px;
+      background: #000000;
+    }
+
+    .ig-username-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    .ig-verified-svg {
+      width: 16px;
+      height: 16px;
+      fill: #0095f6;
+      flex-shrink: 0;
+    }
+
+    .ig-header-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ig-avatar-note-col {
+      position: relative;
+      flex-shrink: 0;
+      padding-top: 14px;
+    }
+
+    /* Burbuja de Nota de Instagram flotando arriba del avatar */
+    .ig-note-bubble {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-44%);
+      min-width: 108px;
+      max-width: 145px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: #262626;
+      border: 1px solid #363636;
+      color: #f5f5f5;
+      font-size: 0.7rem;
+      line-height: 1.25;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      z-index: 5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ig-note-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 24px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #262626;
+    }
+
+    .ig-avatar-ring {
+      position: relative;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #38bdf8, #c084fc, #f472b6);
-      flex-shrink: 0;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
       cursor: pointer;
     }
 
-    .ig-avatar-wrap img {
+    .ig-avatar-ring img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 2.5px solid #060914;
+      border: 3px solid #000000;
       display: block;
-      background: #0f172a;
+      background: #121212;
     }
 
-    .ig-avatar-cam {
+    .ig-avatar-plus {
       position: absolute;
-      right: -2px;
-      bottom: -2px;
-      width: 26px;
-      height: 26px;
+      right: 0;
+      bottom: 0;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: #38bdf8;
-      color: #040814;
-      border: 2px solid #060914;
+      background: #0095f6;
+      color: #ffffff;
+      border: 2.5px solid #000000;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
 
-    .ig-stats-row {
+    .ig-metrics-grid {
       flex: 1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       text-align: center;
-      gap: 6px;
+      gap: 4px;
     }
 
-    .ig-stat-num {
+    .ig-metric-val {
       display: block;
       font-size: 1.08rem;
       font-weight: 700;
       color: #ffffff;
     }
 
-    .ig-stat-lbl {
-      font-size: 0.74rem;
-      color: #94a3b8;
+    .ig-metric-lbl {
+      font-size: 0.75rem;
+      color: #a8a8a8;
     }
 
-    .ig-bio-box {
+    .ig-bio-block {
       margin-top: 12px;
       text-align: left;
     }
 
-    .ig-display-name {
+    .ig-name-line {
       font-weight: 700;
-      font-size: 0.92rem;
-      color: #f8fafc;
+      font-size: 0.88rem;
+      color: #ffffff;
     }
 
-    .ig-bio-text {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      line-height: 1.48;
-      margin-top: 3px;
+    .ig-category-tag {
+      font-size: 0.76rem;
+      color: #8e8e8e;
+      margin-top: 1px;
     }
 
-    .ig-profile-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
+    .ig-bio-paragraph {
+      font-size: 0.84rem;
+      color: #f5f5f5;
+      line-height: 1.45;
+      margin-top: 4px;
     }
 
-    .ig-subtle-btn {
-      flex: 1;
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(15, 23, 42, 0.85);
-      color: #e2e8f0;
-      font-size: 0.78rem;
+    .ig-link-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #e0f1ff;
+    }
+
+    .ig-btn-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .ig-gray-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: none;
+      background: #262626;
+      color: #ffffff;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.16s ease;
     }
 
-    /* Historias destacadas / Filtros */
-    .ig-highlights-row {
+    .ig-gray-btn:hover {
+      background: #363636;
+    }
+
+    /* Story Highlights Row */
+    .ig-stories-strip {
       display: flex;
       gap: 14px;
-      padding: 14px 16px;
+      padding: 10px 16px 14px;
       overflow-x: auto;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      background: #000000;
+      scrollbar-width: none;
     }
 
-    .ig-highlight-item {
+    .ig-stories-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ig-story-bubble {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 5px;
       background: transparent;
       border: none;
-      color: #cbd5e1;
-      font-size: 0.74rem;
+      color: #f5f5f5;
+      font-size: 0.72rem;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .ig-highlight-ring {
-      width: 58px;
-      height: 58px;
+    .ig-story-ring {
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       padding: 2.5px;
-      background: rgba(148, 163, 184, 0.35);
-      transition: background 0.2s ease, transform 0.2s ease;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+      transition: transform 0.18s ease;
     }
 
-    .ig-highlight-item.active .ig-highlight-ring {
-      background: linear-gradient(135deg, #38bdf8, #c084fc);
-      transform: scale(1.05);
+    .ig-story-bubble.seen .ig-story-ring {
+      background: #363636;
     }
 
-    .ig-highlight-item.active {
-      color: #ffffff;
-      font-weight: 700;
+    .ig-story-bubble:active .ig-story-ring {
+      transform: scale(0.94);
     }
 
-    .ig-highlight-ring img {
+    .ig-story-ring img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #060914;
+      border: 2.5px solid #000000;
       display: block;
     }
 
-    /* Feed */
-    .ig-feed-list {
+    /* Profile Tabs (Grid / Feed / Reels / Saved) */
+    .ig-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #1c1c1e;
+      border-bottom: 1px solid #1c1c1e;
+      background: #000000;
+    }
+
+    .ig-tab-btn {
+      padding: 11px 0;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #737373;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ig-tab-btn.active {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    /* 3x3 Photo Grid View */
+    .ig-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: #000000;
+    }
+
+    .ig-grid-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #121212;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .ig-grid-tile img,
+    .ig-grid-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ig-grid-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      font-size: 0.85rem;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+    }
+
+    .ig-grid-hover-stats {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .ig-grid-tile:hover .ig-grid-hover-stats {
+      opacity: 1;
+    }
+
+    /* Vertical Feed View */
+    .ig-feed-stream {
       display: flex;
       flex-direction: column;
+      background: #000000;
     }
 
-    .ig-post-card {
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      background: #070b17;
+    .ig-post {
+      border-bottom: 1px solid #1c1c1e;
+      padding-bottom: 12px;
     }
 
-    .ig-post-header {
+    .ig-post-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
+      padding: 10px 14px;
     }
 
-    .ig-post-author {
+    .ig-post-user-row {
       display: flex;
       align-items: center;
       gap: 10px;
+      text-align: left;
     }
 
-    .ig-post-author img {
+    .ig-post-user-ring {
       width: 34px;
       height: 34px;
       border-radius: 50%;
+      padding: 1.5px;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+    }
+
+    .ig-post-user-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
       object-fit: cover;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-    }
-
-    .ig-post-user {
+      border: 1.5px solid #000000;
       display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #f8fafc;
     }
 
-    .ig-post-loc {
+    .ig-post-handle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .ig-post-place {
       display: block;
       font-size: 0.72rem;
-      color: #94a3b8;
+      color: #a8a8a8;
     }
 
-    .ig-post-media {
+    .ig-post-stage {
       position: relative;
       width: 100%;
-      background: #02040a;
+      background: #080808;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    .ig-post-media img {
+    .ig-post-stage img {
       width: 100%;
-      max-height: 470px;
+      max-height: 490px;
       object-fit: cover;
       display: block;
       user-select: none;
     }
 
-    .ig-post-media video {
+    .ig-post-stage video {
       width: 100%;
-      max-height: 470px;
+      max-height: 490px;
       object-fit: cover;
       display: block;
     }
 
-    .ig-post-media iframe {
+    .ig-post-stage iframe {
       width: 100%;
-      height: 380px;
+      height: 390px;
       border: none;
       display: block;
     }
 
-    .ig-double-heart {
+    .ig-heart-pop {
       position: absolute;
-      font-size: 4.2rem;
+      font-size: 4.5rem;
       opacity: 0;
-      transform: scale(0.4);
+      transform: scale(0.3);
       pointer-events: none;
-      transition: transform 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.49), opacity 0.35s ease;
-      filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.75));
+      transition: transform 0.34s cubic-bezier(0.17, 0.89, 0.32, 1.49), opacity 0.34s ease;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.8));
     }
 
-    .ig-double-heart.burst {
+    .ig-heart-pop.active {
       opacity: 1;
-      transform: scale(1.1);
+      transform: scale(1.12);
     }
 
-    .ig-post-body {
-      padding: 11px 14px 15px;
+    .ig-post-footer {
+      padding: 10px 14px 4px;
       text-align: left;
     }
 
-    .ig-actions-bar {
+    .ig-action-icons {
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
       margin-bottom: 8px;
     }
 
-    .ig-icon-btn {
+    .ig-action-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .ig-svg-btn {
       background: transparent;
       border: none;
-      color: #f8fafc;
-      font-size: 1.32rem;
-      cursor: pointer;
+      color: #ffffff;
       padding: 2px;
-      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.16s ease;
     }
 
-    .ig-icon-btn:active {
-      transform: scale(1.22);
+    .ig-svg-btn:active {
+      transform: scale(1.24);
     }
 
-    .ig-likes-line {
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: #ffffff;
+    .ig-liked-by {
+      font-size: 0.82rem;
+      color: #f5f5f5;
       margin-bottom: 5px;
     }
 
-    .ig-caption-line {
-      font-size: 0.87rem;
-      line-height: 1.5;
-      color: #e2e8f0;
+    .ig-post-caption {
+      font-size: 0.85rem;
+      line-height: 1.46;
+      color: #f5f5f5;
     }
 
-    .ig-caption-line strong {
+    .ig-post-caption .hashtag {
+      color: #e0f1ff;
+    }
+
+    .ig-timestamp {
+      display: block;
+      font-size: 0.68rem;
+      color: #737373;
+      margin-top: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .ig-comments-box {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ig-comment-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #e5e5e5;
+      line-height: 1.38;
+    }
+
+    .ig-comment-line strong {
       color: #ffffff;
       margin-right: 5px;
     }
 
-    .ig-date-line {
-      display: block;
-      font-size: 0.7rem;
-      color: #64748b;
-      margin-top: 5px;
-      text-transform: uppercase;
-    }
-
-    .ig-comments-list {
-      margin-top: 8px;
+    .ig-emoji-quickbar {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      gap: 10px;
+      margin-top: 9px;
+      padding-top: 7px;
+      border-top: 1px solid #1c1c1e;
+      font-size: 1.05rem;
     }
 
-    .ig-comment-row {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      line-height: 1.4;
+    .ig-emoji-quickbar button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      font-size: 1.05rem;
+      transition: transform 0.15s ease;
     }
 
-    .ig-comment-row strong {
-      color: #7dd3fc;
-      margin-right: 5px;
+    .ig-emoji-quickbar button:active {
+      transform: scale(1.3);
     }
 
-    .ig-add-comment {
+    .ig-comment-form {
       display: flex;
+      align-items: center;
       gap: 8px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      margin-top: 7px;
     }
 
-    .ig-add-comment input {
+    .ig-author-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #363636;
+      background: #171717;
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ig-comment-form input {
       flex: 1;
       background: transparent;
       border: none;
@@ -449,24 +696,172 @@
       font-family: inherit;
     }
 
-    .ig-add-comment input:focus {
+    .ig-comment-form input:focus {
       outline: none;
     }
 
-    .ig-add-comment button {
+    .ig-comment-form button[type="submit"] {
       background: transparent;
       border: none;
-      color: #38bdf8;
+      color: #0095f6;
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
     }
 
-    /* Modal subir post */
+    /* Bottom App Navigation Bar */
+    .ig-bottom-dock {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 10px 0;
+      background: #000000;
+      border-top: 1px solid #1c1c1e;
+    }
+
+    .ig-dock-btn {
+      background: transparent;
+      border: none;
+      color: #a8a8a8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .ig-dock-btn.active {
+      color: #ffffff;
+    }
+
+    .ig-dock-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+    }
+
+    /* ================= FULLSCREEN STORY VIEWER MODAL ================= */
+    .ig-story-viewer {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 14px 20px;
+      box-sizing: border-box;
+    }
+
+    .ig-story-viewer.open {
+      display: flex;
+    }
+
+    .ig-story-progress-bars {
+      display: flex;
+      gap: 4px;
+      z-index: 5;
+    }
+
+    .ig-story-bar-track {
+      flex: 1;
+      height: 2.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      overflow: hidden;
+    }
+
+    .ig-story-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+    }
+
+    .ig-story-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      z-index: 5;
+    }
+
+    .ig-story-media-canvas {
+      position: relative;
+      flex: 1;
+      margin: 12px 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ig-story-media-canvas img {
+      width: 100%;
+      height: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ig-story-caption-pill {
+      position: absolute;
+      bottom: 18px;
+      left: 16px;
+      right: 16px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .ig-story-tap-left,
+    .ig-story-tap-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 35%;
+      z-index: 4;
+    }
+
+    .ig-story-tap-left { left: 0; }
+    .ig-story-tap-right { right: 0; width: 65%; }
+
+    .ig-story-reply-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .ig-story-reply-bar input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 0.84rem;
+    }
+
+    .ig-story-react-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.45rem;
+      cursor: pointer;
+    }
+
+    /* ================= UPLOAD / ACTIVITY / NOTE MODALS ================= */
     .ig-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 20, 0.86);
+      background: rgba(0, 0, 0, 0.86);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -483,27 +878,30 @@
       width: 100%;
       max-width: 430px;
       border-radius: 22px;
-      background: #0b1124;
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: #121212;
+      border: 1px solid #2c2c2e;
       padding: 20px;
       color: #ffffff;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     .ig-modal-title {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
+      font-size: 1.08rem;
+      font-weight: 700;
       margin-bottom: 12px;
+      text-align: center;
     }
 
     .ig-file-label {
       display: block;
-      padding: 16px 12px;
-      border-radius: 16px;
-      border: 1.5px dashed rgba(56, 189, 248, 0.45);
-      background: rgba(15, 23, 42, 0.85);
+      padding: 15px 12px;
+      border-radius: 14px;
+      border: 1.5px dashed #38bdf8;
+      background: #1c1c1e;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: #bae6fd;
       cursor: pointer;
       margin-bottom: 12px;
@@ -511,11 +909,11 @@
 
     .ig-preview-box {
       display: none;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border-radius: 14px;
       overflow: hidden;
       max-height: 220px;
-      background: #02040a;
+      background: #000000;
     }
 
     .ig-preview-box img,
@@ -524,20 +922,52 @@
       max-height: 220px;
       object-fit: cover;
       display: block;
+      transition: filter 0.2s ease;
+    }
+
+    .ig-filters-strip {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ig-filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #363636;
+      background: #1c1c1e;
+      color: #e5e5e5;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ig-filter-chip.active {
+      border-color: #0095f6;
+      background: rgba(0, 149, 246, 0.22);
+      color: #ffffff;
+    }
+
+    .ig-modal-input,
+    .ig-modal-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #363636;
+      background: #1c1c1e;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      box-sizing: border-box;
+      margin-bottom: 10px;
     }
 
     .ig-modal-textarea {
-      width: 100%;
-      min-height: 74px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(15, 23, 42, 0.95);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.86rem;
-      box-sizing: border-box;
-      margin-bottom: 12px;
+      min-height: 70px;
+      resize: vertical;
     }
 
     .ig-modal-actions {
@@ -549,21 +979,21 @@
     .ig-btn-cancel {
       padding: 9px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      border: 1px solid #363636;
       background: transparent;
-      color: #cbd5e1;
-      font-size: 0.84rem;
+      color: #d4d4d4;
+      font-size: 0.83rem;
       cursor: pointer;
     }
 
     .ig-btn-publish {
       padding: 9px 18px;
       border-radius: 999px;
-      border: 1px solid #38bdf8;
-      background: linear-gradient(135deg, #0284c7, #7e22ce);
+      border: none;
+      background: #0095f6;
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
     }
 
@@ -732,76 +1162,166 @@
         />
       </div>
       <span class="day-eyebrow">04 de Diciembre • Día 04</span>
-      <h1 class="day-title">Nuestro Rincón & Cápsula</h1>
+      <h1 class="day-title">Nuestro Instagram & Cápsula</h1>
       <p class="day-intro-lead">
-        Nuestro feed privado con los recuerdos que ya tenemos (y espacio para seguir subiendo fotos o videos), más cuatro preguntas para ti ✨
+        Nuestro rincón privado para ver recuerdos, cambiar la foto de perfil, subir fotos o videos nuevos y responder cuatro preguntas ✨
       </p>
     </header>
 
-    <!-- ACTO 1: MINI INSTAGRAM PRIVADO -->
-    <section class="dic04-section" aria-label="Álbum tipo Instagram">
-      <span class="sec-eyebrow">01 • Nuestro Feed Privado</span>
-      <h2 class="sec-heading">Recuerdos Que Siguen Creciendo</h2>
-      <p class="sec-lead">
-        Puedes cambiar la foto de perfil cuando quieras, darle ❤️ a tus favoritas, dejar comentarios o subir fotos y videos nuevos con el botón <strong>+ Subir</strong>.
-      </p>
-
-      <div class="ig-shell">
-        <div class="ig-topbar">
-          <div class="ig-brand">
-            <span>pedro.y.manu</span>
-            <span class="ig-lock-pill">Solo nosotros ∞</span>
+    <!-- ACTO 1: CLON DE INSTAGRAM PRIVADO -->
+    <section class="dic04-section" aria-label="Instagram privado">
+      <div class="ig-app-frame" id="igAppFrame">
+        <!-- Top Bar -->
+        <div class="ig-navbar">
+          <div class="ig-wordmark-group">
+            <span class="ig-logo-script">Instagram</span>
+            <span class="ig-private-chip">Privado ∞</span>
           </div>
-          <button type="button" class="ig-new-post-btn" id="openUploadModalBtn">+ Subir</button>
+
+          <div class="ig-nav-actions">
+            <button type="button" class="ig-nav-icon-btn" id="openUploadModalBtn" title="Subir foto o video">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </button>
+
+            <button type="button" class="ig-nav-icon-btn" id="openActivityModalBtn" title="Actividad reciente">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span class="ig-notif-dot" id="igNotifDot"></span>
+            </button>
+          </div>
         </div>
 
-        <div class="ig-profile-card">
-          <div class="ig-profile-top">
-            <div class="ig-avatar-wrap" id="avatarWrap" title="Cambiar foto de perfil">
-              <img id="igProfileAvatar" src="" alt="Foto de perfil" />
-              <span class="ig-avatar-cam">📷</span>
-              <input type="file" id="avatarFileInput" accept="image/*" hidden />
+        <!-- Profile Header -->
+        <div class="ig-profile-section">
+          <div class="ig-username-bar">
+            <span>pedro.y.manu</span>
+            <svg class="ig-verified-svg" viewBox="0 0 40 40">
+              <path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"></path>
+            </svg>
+          </div>
+
+          <div class="ig-header-row">
+            <div class="ig-avatar-note-col">
+              <div class="ig-note-bubble" id="igNoteBubble" title="Toca para cambiar la nota">
+                ¿Qué antojo sale hoy? 🍟✨
+              </div>
+              <div class="ig-avatar-ring" id="avatarWrap" title="Cambiar foto de perfil">
+                <img id="igProfileAvatar" src="" alt="Foto de perfil" />
+                <span class="ig-avatar-plus">+</span>
+                <input type="file" id="avatarFileInput" accept="image/*" hidden />
+              </div>
             </div>
 
-            <div class="ig-stats-row">
+            <div class="ig-metrics-grid">
               <div>
-                <span class="ig-stat-num" id="igPostsCount">0</span>
-                <span class="ig-stat-lbl">Publicaciones</span>
+                <span class="ig-metric-val" id="igPostsCount">0</span>
+                <span class="ig-metric-lbl">publicaciones</span>
               </div>
               <div>
-                <span class="ig-stat-num">∞</span>
-                <span class="ig-stat-lbl">Risas</span>
+                <span class="ig-metric-val">2</span>
+                <span class="ig-metric-lbl">seguidores</span>
               </div>
               <div>
-                <span class="ig-stat-num">24/7</span>
-                <span class="ig-stat-lbl">Buen parche</span>
+                <span class="ig-metric-val">2</span>
+                <span class="ig-metric-lbl">seguidos</span>
               </div>
             </div>
           </div>
 
-          <div class="ig-bio-box">
-            <div class="ig-display-name">Pedro & Manu ✨</div>
-            <div class="ig-bio-text" id="igBioText">
+          <div class="ig-bio-block">
+            <div class="ig-name-line">Pedro & Manu ∞</div>
+            <div class="ig-category-tag">Álbum personal • Solo nosotros dos</div>
+            <div class="ig-bio-paragraph" id="igBioText">
               Salchipapas, trayectos en ruta, música a todo volumen y los mejores momentos guardados aquí.
             </div>
+            <div class="ig-link-row">🔗 calendario-infinito.app/nosotros</div>
           </div>
 
-          <div class="ig-profile-actions">
-            <button type="button" class="ig-subtle-btn" id="changeAvatarBtn">Cambiar foto de perfil</button>
-            <button type="button" class="ig-subtle-btn" id="editBioBtn">Editar descripción</button>
+          <div class="ig-btn-strip">
+            <button type="button" class="ig-gray-btn" id="changeAvatarBtn">Cambiar foto de perfil</button>
+            <button type="button" class="ig-gray-btn" id="editBioBtn">Editar descripción</button>
+            <button type="button" class="ig-gray-btn" id="editNoteBtn" title="Cambiar nota">💭 Nota</button>
           </div>
         </div>
 
-        <!-- Historias destacadas / Filtro -->
-        <div class="ig-highlights-row" id="igHighlightsRow"></div>
+        <!-- Story Highlights -->
+        <div class="ig-stories-strip" id="igStoriesStrip"></div>
 
-        <!-- Feed -->
-        <div class="ig-feed-list" id="igFeedList"></div>
+        <!-- Tabs Bar (Grid / Feed / Reels / Saved) -->
+        <div class="ig-tabs-bar">
+          <button type="button" class="ig-tab-btn active" data-view="grid" title="Cuadrícula">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </button>
+
+          <button type="button" class="ig-tab-btn" data-view="feed" title="Feed completo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <line x1="4" y1="9" x2="20" y2="9"></line>
+              <line x1="4" y1="15" x2="20" y2="15"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="ig-tab-btn" data-view="reels" title="Videos y clips">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+              <polygon points="10 8 16 12 10 16 10 8"></polygon>
+            </svg>
+          </button>
+
+          <button type="button" class="ig-tab-btn" data-view="saved" title="Guardados">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Main Content Container -->
+        <div id="igMainContainer"></div>
+
+        <!-- Bottom App Dock -->
+        <div class="ig-bottom-dock">
+          <button type="button" class="ig-dock-btn" data-dock="feed" title="Inicio">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+          </button>
+          <button type="button" class="ig-dock-btn active" data-dock="grid" title="Explorar álbum">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button type="button" class="ig-dock-btn" id="dockUploadBtn" title="Subir recuerdo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+          </button>
+          <button type="button" class="ig-dock-btn" data-dock="reels" title="Clips">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </button>
+          <button type="button" class="ig-dock-btn" data-dock="profile" title="Perfil">
+            <img class="ig-dock-avatar" id="igDockAvatar" src="" alt="Perfil" />
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- ACTO 2: BUZÓN DE 4 PREGUNTAS SOBRE NOSOTROS -->
-    <section class="dic04-section" aria-label="Preguntas sobre recuerdos">
+    <section class="dic04-section dic04-wide" aria-label="Preguntas sobre recuerdos">
       <span class="sec-eyebrow">02 • Tu Versión de la Historia</span>
       <h2 class="sec-heading">Cuatro Preguntas Para Ti</h2>
       <p class="sec-lead">
@@ -825,20 +1345,75 @@
     <div id="dailyQuestionBox" data-day-id="dia-4"></div>
   </main>
 
-  <!-- MODAL PARA SUBIR FOTO O VIDEO NUEVO -->
+  <!-- FULLSCREEN STORY VIEWER -->
+  <div class="ig-story-viewer" id="igStoryViewer">
+    <div>
+      <div class="ig-story-progress-bars" id="igStoryBars"></div>
+      <div class="ig-story-header-bar">
+        <div style="display:flex; align-items:center; gap:9px;">
+          <img id="storyViewerAvatar" src="" style="width:32px; height:32px; border-radius:50%; object-fit:cover;" alt="Avatar" />
+          <div>
+            <strong id="storyHighlightName" style="font-size:0.85rem; color:#fff; display:block;">Destacada</strong>
+            <span id="storySlideDate" style="font-size:0.7rem; color:#d4d4d4;">Recuerdo</span>
+          </div>
+        </div>
+        <button type="button" id="closeStoryViewerBtn" style="background:transparent; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">✕</button>
+      </div>
+    </div>
+
+    <div class="ig-story-media-canvas" id="storyMediaCanvas">
+      <div class="ig-story-tap-left" id="storyPrevTap"></div>
+      <div class="ig-story-tap-right" id="storyNextTap"></div>
+      <img id="storyCurrentImg" src="" alt="Historia" />
+      <div class="ig-story-caption-pill" id="storyCaptionPill"></div>
+    </div>
+
+    <form class="ig-story-reply-bar" id="storyReplyForm">
+      <input type="text" id="storyReplyInput" placeholder="Responder historia..." maxlength="140" />
+      <button type="button" class="ig-story-react-btn" data-react="❤️">❤️</button>
+      <button type="button" class="ig-story-react-btn" data-react="😂">😂</button>
+      <button type="button" class="ig-story-react-btn" data-react="🥹">🥹</button>
+    </form>
+  </div>
+
+  <!-- MODAL SUBIR FOTO O VIDEO CON FILTROS -->
   <div class="ig-modal-backdrop" id="uploadModalBackdrop">
     <div class="ig-modal-card">
-      <h3 class="ig-modal-title">Subir recuerdo nuevo ✨</h3>
+      <h3 class="ig-modal-title">Nueva publicación ✨</h3>
       <label class="ig-file-label" for="newMediaInput">
-        📸 Toca aquí para elegir una foto o video de tu galería
+        📸 Elige una foto o video de tu galería
         <input type="file" id="newMediaInput" accept="image/*,video/*" hidden />
       </label>
+
       <div class="ig-preview-box" id="newMediaPreviewBox"></div>
-      <textarea class="ig-modal-textarea" id="newPostCaption" placeholder="Escribe algo sobre este momento..."></textarea>
-      <div style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 10px;" id="uploadStatusText"></div>
+
+      <div class="ig-filters-strip" id="igFiltersStrip">
+        <button type="button" class="ig-filter-chip active" data-filter="none">Normal</button>
+        <button type="button" class="ig-filter-chip" data-filter="contrast(1.18) saturate(1.28)">Clarendon</button>
+        <button type="button" class="ig-filter-chip" data-filter="sepia(0.22) contrast(1.12) saturate(1.3)">Juno</button>
+        <button type="button" class="ig-filter-chip" data-filter="brightness(1.08) contrast(0.95) saturate(1.18)">Lark</button>
+        <button type="button" class="ig-filter-chip" data-filter="grayscale(1) contrast(1.15)">Moon B&N</button>
+        <button type="button" class="ig-filter-chip" data-filter="sepia(0.35) brightness(1.05) saturate(1.2)">Atardecer</button>
+      </div>
+
+      <input type="text" class="ig-modal-input" id="newPostLocation" placeholder="📍 Ubicación (ej. En ruta, Salchipapa, Villavo...)" maxlength="60" />
+      <textarea class="ig-modal-textarea" id="newPostCaption" placeholder="Escribe un pie de foto..."></textarea>
+      <div style="font-size: 0.78rem; color: #7dd3fc; margin-bottom: 10px;" id="uploadStatusText"></div>
+
       <div class="ig-modal-actions">
         <button type="button" class="ig-btn-cancel" id="cancelUploadBtn">Cancelar</button>
-        <button type="button" class="ig-btn-publish" id="publishPostBtn">Publicar</button>
+        <button type="button" class="ig-btn-publish" id="publishPostBtn">Compartir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ACTIVIDAD RECIENTE -->
+  <div class="ig-modal-backdrop" id="activityModalBackdrop">
+    <div class="ig-modal-card">
+      <h3 class="ig-modal-title">Actividad reciente ❤️</h3>
+      <div id="activityFeedList" style="display:flex; flex-direction:column; gap:10px; font-size:0.84rem; color:#e5e5e5; margin-bottom:14px;"></div>
+      <div class="ig-modal-actions">
+        <button type="button" class="ig-btn-publish" id="closeActivityBtn">Listo</button>
       </div>
     </div>
   </div>
@@ -898,7 +1473,6 @@
         }
       });
 
-      // Helper para resolver extensiones del repo (.jpg / .jpeg / .png) sin romper imágenes
       function setSmartRepoSrc(imgEl, baseName, exts = ['jpg', 'jpeg', 'png']) {
         let idx = 0;
         const tryNext = () => {
@@ -909,138 +1483,177 @@
         tryNext();
       }
 
-      // ================= MINI INSTAGRAM =================
+      function resolveRepoUrlPromise(baseName, exts = ['jpg', 'jpeg', 'png']) {
+        return new Promise((resolve) => {
+          const probe = new Image();
+          let idx = 0;
+          const next = () => {
+            if (idx >= exts.length) {
+              resolve(encodeURI(`../assets/img/${baseName}.jpg`));
+              return;
+            }
+            const candidate = encodeURI(`../assets/img/${baseName}.${exts[idx++]}`);
+            probe.onload = () => resolve(candidate);
+            probe.onerror = next;
+            probe.src = candidate;
+          };
+          next();
+        });
+      }
+
+      // ================= DATOS DEL CLON DE INSTAGRAM =================
       const STATIC_REPO_POSTS = [
         {
           id: 'repo_dic_01_1',
           baseName: 'dic-01-1',
           mediaType: 'repo-image',
-          category: 'salidas',
+          highlight: 'ruta',
           location: 'En ruta',
           caption: 'De esos trayectos cortos donde nace una buena foto sin planearla.',
+          hashtags: '#EnRuta #BuenaCompañía',
           createdAt: 'Recuerdo guardado'
         },
         {
           id: 'repo_dic_01_2',
           baseName: 'dic-01-2',
           mediaType: 'repo-image',
-          category: '11ago',
+          highlight: '11ago',
           location: 'Plan salchipapa',
           caption: 'Caminata larga, cero estrés y comida rica. De los mejores planes.',
+          hashtags: '#11DeAgosto #Salchipapa',
           createdAt: '11 de agosto'
         },
         {
           id: 'repo_mpvideo1',
           baseName: 'mpvideo1',
           mediaType: 'repo-video',
-          category: 'noches',
+          highlight: 'noches',
           location: 'Noche de luces',
           caption: 'Cantando a todo pulmón como si estuviéramos en primera fila.',
+          hashtags: '#ConciertoVIP #Noches',
           createdAt: 'Clip guardado'
         },
         {
           id: 'repo_wa_40_2',
           baseName: 'WhatsApp Image 2026-11-26 at 22.04.40 (2)',
           mediaType: 'repo-image',
-          category: 'noches',
+          highlight: 'noches',
           location: 'Noche azul',
           caption: 'Tú siempre con la mejor actitud para cada foto.',
+          hashtags: '#Actitud10 #NocheAzul',
           createdAt: 'Salida nocturna'
         },
         {
           id: 'repo_wa_40_1',
           baseName: 'WhatsApp Image 2026-11-26 at 22.04.40 (1)',
           mediaType: 'repo-image',
-          category: 'noches',
+          highlight: 'noches',
           location: 'Charla sin afán',
           caption: 'Cuando la conversación está buena y el tiempo pasa volando.',
+          hashtags: '#SinAfán #Nosotros',
           createdAt: 'Salida nocturna'
         },
         {
           id: 'repo_wa_40',
           baseName: 'WhatsApp Image 2026-11-26 at 22.04.40',
           mediaType: 'repo-image',
-          category: 'noches',
+          highlight: 'noches',
           location: 'Cero poses serias',
           caption: 'Pura risa espontánea sin filtros.',
+          hashtags: '#SinFiltros #Risas',
           createdAt: 'Salida nocturna'
         },
         {
           id: 'repo_mp1',
           baseName: 'mp1',
           mediaType: 'repo-image',
-          category: 'salidas',
+          highlight: 'salidas',
           location: 'Parche tranquilo',
           caption: 'Otra más para la colección de buenos momentos.',
+          hashtags: '#Recuerdos #Parche',
           createdAt: 'Archivo'
         },
         {
           id: 'repo_mp2',
           baseName: 'mp2',
           mediaType: 'repo-image',
-          category: 'noches',
+          highlight: 'noches',
           location: 'Luces neón',
           caption: 'Buena música y mejor compañía.',
+          hashtags: '#BuenaVibra #Neón',
           createdAt: 'Archivo'
         },
         {
           id: 'repo_mp3',
           baseName: 'mp3',
           mediaType: 'repo-image',
-          category: '11ago',
+          highlight: '11ago',
           location: 'Tarde relajada',
           caption: 'Desconectados de todo por un rato.',
+          hashtags: '#TardeTranquila',
           createdAt: 'Archivo'
         },
         {
           id: 'repo_dic_01_3',
           baseName: 'dic-01-3',
           mediaType: 'repo-image',
-          category: 'salidas',
+          highlight: 'salidas',
           location: 'Mirror selfie',
           caption: 'Modo foto activado.',
+          hashtags: '#Selfie',
           createdAt: 'Archivo'
         },
         {
           id: 'repo_dic_01_4',
           baseName: 'dic-01-4',
           mediaType: 'repo-image',
-          category: 'salidas',
+          highlight: 'salidas',
           location: 'Compartiendo mesa',
           caption: 'Siempre hay excusa para salir por algo rico.',
+          hashtags: '#Antojos',
           createdAt: 'Archivo'
         },
         {
           id: 'repo_nov_30_1',
           baseName: 'nov-30-1',
           mediaType: 'repo-image',
-          category: 'salidas',
+          highlight: 'ruta',
           location: 'En camino',
           caption: 'De trayecto en trayecto.',
+          hashtags: '#Ruta',
           createdAt: 'Archivo'
         },
         {
           id: 'repo_nov_30_2',
           baseName: 'nov-30-2',
           mediaType: 'repo-image',
-          category: 'salidas',
+          highlight: 'salidas',
           location: 'Antojo en mano',
           caption: 'Detalles que alegran el día.',
+          hashtags: '#Detalles',
           createdAt: 'Archivo'
         }
       ];
 
-      const HIGHLIGHTS = [
-        { id: 'all', label: 'Todo', baseName: 'dic-01-1' },
-        { id: '11ago', label: '11 de Ago', baseName: 'dic-01-2' },
-        { id: 'noches', label: 'Noches', baseName: 'WhatsApp Image 2026-11-26 at 22.04.40 (2)' },
-        { id: 'salidas', label: 'Salidas', baseName: 'mp1' }
+      const STORY_HIGHLIGHTS = [
+        { id: '11ago', label: '11 de Ago', cover: 'dic-01-2' },
+        { id: 'ruta', label: 'En Ruta', cover: 'dic-01-1' },
+        { id: 'noches', label: 'Noches', cover: 'WhatsApp Image 2026-11-26 at 22.04.40 (2)' },
+        { id: 'salidas', label: 'Salidas', cover: 'mp1' }
       ];
 
-      const LOCAL_IG_KEY = 'manu_insta_state_2026';
+      const LOCAL_IG_KEY = 'manu_insta_pro_2026';
       let igState = {
         avatarUrl: '',
         bio: 'Salchipapas, trayectos en ruta, música a todo volumen y los mejores momentos guardados aquí.',
+        note: '¿Qué antojo sale hoy? 🍟✨',
+        commentAuthor: 'Manu',
+        savedIds: [],
+        seenHighlights: [],
+        activityLog: [
+          'Pedro creó este álbum privado para ustedes ∞',
+          'Toca cualquier foto dos veces para darle ❤️'
+        ],
         drivePosts: [],
         interactions: {}
       };
@@ -1056,12 +1669,22 @@
         } catch (e) {}
       }
 
+      function pushActivity(text) {
+        igState.activityLog.unshift(`${text} • ahora`);
+        if (igState.activityLog.length > 25) igState.activityLog.pop();
+        document.getElementById('igNotifDot').style.display = 'block';
+        persistLocalIg();
+      }
+
       const igProfileAvatar = document.getElementById('igProfileAvatar');
+      const igDockAvatar = document.getElementById('igDockAvatar');
       const igBioText = document.getElementById('igBioText');
+      const igNoteBubble = document.getElementById('igNoteBubble');
       const igPostsCount = document.getElementById('igPostsCount');
-      const igFeedList = document.getElementById('igFeedList');
-      const igHighlightsRow = document.getElementById('igHighlightsRow');
-      let activeCategory = 'all';
+      const igMainContainer = document.getElementById('igMainContainer');
+      const igStoriesStrip = document.getElementById('igStoriesStrip');
+
+      let currentTab = 'grid'; // 'grid' | 'feed' | 'reels' | 'saved'
 
       function applyAvatarToElement(imgEl) {
         if (igState.avatarUrl) {
@@ -1071,34 +1694,37 @@
         }
       }
 
-      function renderProfileHeader() {
-        applyAvatarToElement(igProfileAvatar);
-        igBioText.textContent = igState.bio;
-        igPostsCount.textContent = igState.drivePosts.length + STATIC_REPO_POSTS.length;
+      function getAllPosts() {
+        return [...igState.drivePosts, ...STATIC_REPO_POSTS];
       }
 
-      function renderHighlights() {
-        igHighlightsRow.innerHTML = '';
-        HIGHLIGHTS.forEach((h) => {
+      function renderHeaderAndMeta() {
+        applyAvatarToElement(igProfileAvatar);
+        applyAvatarToElement(igDockAvatar);
+        igBioText.textContent = igState.bio;
+        igNoteBubble.textContent = igState.note;
+        igPostsCount.textContent = getAllPosts().length;
+      }
+
+      function renderHighlightsRow() {
+        igStoriesStrip.innerHTML = '';
+        STORY_HIGHLIGHTS.forEach((h) => {
+          const isSeen = (igState.seenHighlights || []).includes(h.id);
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'ig-highlight-item' + (activeCategory === h.id ? ' active' : '');
+          btn.className = 'ig-story-bubble' + (isSeen ? ' seen' : '');
           btn.innerHTML = `
-            <div class="ig-highlight-ring"><img alt="${h.label}" /></div>
+            <div class="ig-story-ring"><img alt="${h.label}" /></div>
             <span>${h.label}</span>
           `;
-          setSmartRepoSrc(btn.querySelector('img'), h.baseName);
-          btn.addEventListener('click', () => {
-            activeCategory = h.id;
-            renderHighlights();
-            renderFeed();
-          });
-          igHighlightsRow.appendChild(btn);
+          setSmartRepoSrc(btn.querySelector('img'), h.cover);
+          btn.addEventListener('click', () => openStoryHighlight(h));
+          igStoriesStrip.appendChild(btn);
         });
       }
 
       async function syncInteractionToCloud(postId) {
-        const entry = igState.interactions[postId] || { likes: 0, comments: [] };
+        const entry = igState.interactions[postId] || { likes: 1, comments: [] };
         persistLocalIg();
         try {
           await fetch(API_URL, {
@@ -1114,149 +1740,455 @@
         } catch (e) {}
       }
 
-      function renderFeed() {
-        igFeedList.innerHTML = '';
-        const allPosts = [
-          ...igState.drivePosts.map(p => ({ ...p, category: 'all' })),
-          ...STATIC_REPO_POSTS
-        ].filter(p => activeCategory === 'all' || p.category === activeCategory);
+      function buildPostElement(post) {
+        if (!igState.interactions[post.id]) {
+          igState.interactions[post.id] = { likes: 1, likedByMe: false, comments: [] };
+        }
+        const inter = igState.interactions[post.id];
+        const isSaved = (igState.savedIds || []).includes(post.id);
 
-        allPosts.forEach((post) => {
-          if (!igState.interactions[post.id]) {
-            igState.interactions[post.id] = { likes: 1, likedByMe: false, comments: [] };
-          }
-          const inter = igState.interactions[post.id];
+        const article = document.createElement('article');
+        article.className = 'ig-post';
+        article.id = `post_${post.id}`;
 
-          const article = document.createElement('article');
-          article.className = 'ig-post-card';
-
-          article.innerHTML = `
-            <div class="ig-post-header">
-              <div class="ig-post-author">
-                <img class="mini-author-avatar" alt="Avatar" />
-                <div>
-                  <span class="ig-post-user">pedro.y.manu</span>
-                  <span class="ig-post-loc">${post.location || 'Recuerdo en la nube ✨'}</span>
-                </div>
+        article.innerHTML = `
+          <div class="ig-post-top">
+            <div class="ig-post-user-row">
+              <div class="ig-post-user-ring"><img class="mini-author-avatar" alt="Avatar" /></div>
+              <div>
+                <span class="ig-post-handle">
+                  pedro.y.manu
+                  <svg class="ig-verified-svg" style="width:13px;height:13px;" viewBox="0 0 40 40">
+                    <path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"></path>
+                  </svg>
+                </span>
+                <span class="ig-post-place">${post.location || 'Recuerdo guardado ✨'}</span>
               </div>
-              <span style="color:#64748b; font-size:0.85rem;">•••</span>
             </div>
+            <span style="color:#a8a8a8; font-size:0.9rem;">•••</span>
+          </div>
 
-            <div class="ig-post-media">
-              <span class="ig-double-heart">❤️</span>
-            </div>
+          <div class="ig-post-stage">
+            <span class="ig-heart-pop">❤️</span>
+          </div>
 
-            <div class="ig-post-body">
-              <div class="ig-actions-bar">
-                <button type="button" class="ig-icon-btn like-toggle-btn">${inter.likedByMe ? '❤️' : '🤍'}</button>
-                <button type="button" class="ig-icon-btn focus-comment-btn">💬</button>
+          <div class="ig-post-footer">
+            <div class="ig-action-icons">
+              <div class="ig-action-left">
+                <button type="button" class="ig-svg-btn like-btn" aria-label="Me gusta">
+                  ${inter.likedByMe
+                    ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="#ff3040"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+                    : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'}
+                </button>
+                <button type="button" class="ig-svg-btn comment-focus-btn" aria-label="Comentar">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                </button>
               </div>
-              <div class="ig-likes-line">${inter.likes} ${inter.likes === 1 ? 'Me gusta' : 'Me gusta'}</div>
-              <div class="ig-caption-line"><strong>pedro.y.manu</strong>${post.caption}</div>
-              <span class="ig-date-line">${post.createdAt || ''}</span>
-              <div class="ig-comments-list"></div>
-              <form class="ig-add-comment">
-                <input type="text" placeholder="Añade un comentario..." maxlength="180" />
-                <button type="submit">Publicar</button>
-              </form>
+
+              <button type="button" class="ig-svg-btn save-bookmark-btn" aria-label="Guardar">
+                ${isSaved
+                  ? '<svg width="23" height="23" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'
+                  : '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'}
+              </button>
             </div>
-          `;
 
-          applyAvatarToElement(article.querySelector('.mini-author-avatar'));
+            <div class="ig-liked-by">
+              Les gusta a <strong>manu</strong> y <strong>${inter.likes} más</strong>
+            </div>
 
-          const mediaBox = article.querySelector('.ig-post-media');
-          const doubleHeart = article.querySelector('.ig-double-heart');
+            <div class="ig-post-caption">
+              <strong>pedro.y.manu</strong> ${post.caption}
+              ${post.hashtags ? `<span class="hashtag"> ${post.hashtags}</span>` : ''}
+            </div>
 
-          if (post.mediaType === 'repo-image') {
-            const img = document.createElement('img');
-            img.alt = post.caption;
-            setSmartRepoSrc(img, post.baseName);
-            mediaBox.insertBefore(img, doubleHeart);
-          } else if (post.mediaType === 'repo-video') {
-            const vid = document.createElement('video');
-            vid.controls = true;
-            vid.playsInline = true;
-            vid.preload = 'metadata';
-            vid.src = encodeURI(`../assets/img/${post.baseName}.mp4`);
-            vid.addEventListener('play', () => {
-              dayBgMusic.pause();
-              isBgPlaying = false;
-              audioToggle.classList.remove('playing');
-            });
-            mediaBox.insertBefore(vid, doubleHeart);
-          } else if (post.mediaType === 'local-video') {
-            const vid = document.createElement('video');
-            vid.controls = true;
-            vid.playsInline = true;
-            vid.src = post.mediaUrl;
-            mediaBox.insertBefore(vid, doubleHeart);
-          } else if (post.mediaType === 'drive-video') {
-            const ifr = document.createElement('iframe');
-            ifr.src = post.mediaUrl;
-            ifr.allow = 'autoplay';
-            mediaBox.insertBefore(ifr, doubleHeart);
-          } else {
-            const img = document.createElement('img');
-            img.src = post.mediaUrl;
-            img.alt = post.caption;
-            mediaBox.insertBefore(img, doubleHeart);
-          }
+            <span class="ig-timestamp">${post.createdAt || ''}</span>
 
-          const likeBtn = article.querySelector('.like-toggle-btn');
-          const likesLine = article.querySelector('.ig-likes-line');
+            <div class="ig-comments-box"></div>
 
-          function triggerLike(forceLike) {
-            if (forceLike && inter.likedByMe) {
-              doubleHeart.classList.add('burst');
-              setTimeout(() => doubleHeart.classList.remove('burst'), 600);
-              return;
-            }
-            inter.likedByMe = forceLike ? true : !inter.likedByMe;
-            inter.likes = Math.max(1, inter.likes + (inter.likedByMe ? 1 : -1));
-            likeBtn.textContent = inter.likedByMe ? '❤️' : '🤍';
-            likesLine.textContent = `${inter.likes} Me gusta`;
-            if (inter.likedByMe) {
-              doubleHeart.classList.add('burst');
-              setTimeout(() => doubleHeart.classList.remove('burst'), 600);
-            }
-            syncInteractionToCloud(post.id);
-          }
+            <div class="ig-emoji-quickbar">
+              <button type="button" data-emo="❤️">❤️</button>
+              <button type="button" data-emo="🥹">🥹</button>
+              <button type="button" data-emo="😂">😂</button>
+              <button type="button" data-emo="🔥">🔥</button>
+              <button type="button" data-emo="✨">✨</button>
+            </div>
 
-          likeBtn.addEventListener('click', () => triggerLike(false));
-          mediaBox.addEventListener('dblclick', () => triggerLike(true));
+            <form class="ig-comment-form">
+              <button type="button" class="ig-author-pill" title="Cambiar quién comenta">${igState.commentAuthor}</button>
+              <input type="text" placeholder="Agrega un comentario..." maxlength="180" />
+              <button type="submit">Publicar</button>
+            </form>
+          </div>
+        `;
 
-          const commentsList = article.querySelector('.ig-comments-list');
-          function paintComments() {
-            commentsList.innerHTML = '';
-            (inter.comments || []).forEach((c) => {
-              const row = document.createElement('div');
-              row.className = 'ig-comment-row';
-              row.innerHTML = `<strong>${c.author || 'Manu'}</strong>${c.text}`;
-              commentsList.appendChild(row);
-            });
-          }
-          paintComments();
+        applyAvatarToElement(article.querySelector('.mini-author-avatar'));
 
-          const form = article.querySelector('.ig-add-comment');
-          const commentInput = form.querySelector('input');
-          article.querySelector('.focus-comment-btn').addEventListener('click', () => commentInput.focus());
+        const stage = article.querySelector('.ig-post-stage');
+        const heartPop = article.querySelector('.ig-heart-pop');
 
-          form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const txt = commentInput.value.trim();
-            if (!txt) return;
-            inter.comments.push({ author: 'Manu', text: txt });
-            commentInput.value = '';
-            paintComments();
-            syncInteractionToCloud(post.id);
+        if (post.mediaType === 'repo-image') {
+          const img = document.createElement('img');
+          img.alt = post.caption;
+          setSmartRepoSrc(img, post.baseName);
+          stage.insertBefore(img, heartPop);
+        } else if (post.mediaType === 'repo-video') {
+          const vid = document.createElement('video');
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = 'metadata';
+          vid.src = encodeURI(`../assets/img/${post.baseName}.mp4`);
+          vid.addEventListener('play', () => {
+            dayBgMusic.pause();
+            isBgPlaying = false;
+            audioToggle.classList.remove('playing');
           });
+          stage.insertBefore(vid, heartPop);
+        } else if (post.mediaType === 'local-video') {
+          const vid = document.createElement('video');
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.src = post.mediaUrl;
+          stage.insertBefore(vid, heartPop);
+        } else if (post.mediaType === 'drive-video') {
+          const ifr = document.createElement('iframe');
+          ifr.src = post.mediaUrl;
+          ifr.allow = 'autoplay';
+          stage.insertBefore(ifr, heartPop);
+        } else {
+          const img = document.createElement('img');
+          img.src = post.mediaUrl;
+          img.alt = post.caption;
+          stage.insertBefore(img, heartPop);
+        }
 
-          igFeedList.appendChild(article);
+        const likeBtn = article.querySelector('.like-btn');
+        const likedByLine = article.querySelector('.ig-liked-by');
+
+        function handleLike(forceLike) {
+          if (forceLike && inter.likedByMe) {
+            heartPop.classList.add('active');
+            setTimeout(() => heartPop.classList.remove('active'), 600);
+            return;
+          }
+          inter.likedByMe = forceLike ? true : !inter.likedByMe;
+          inter.likes = Math.max(1, inter.likes + (inter.likedByMe ? 1 : -1));
+          likeBtn.innerHTML = inter.likedByMe
+            ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="#ff3040"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+            : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+          likedByLine.innerHTML = `Les gusta a <strong>manu</strong> y <strong>${inter.likes} más</strong>`;
+          if (inter.likedByMe) {
+            heartPop.classList.add('active');
+            setTimeout(() => heartPop.classList.remove('active'), 600);
+            pushActivity(`${igState.commentAuthor} le dio ❤️ a "${post.location || 'un recuerdo'}"`);
+          }
+          syncInteractionToCloud(post.id);
+        }
+
+        likeBtn.addEventListener('click', () => handleLike(false));
+        stage.addEventListener('dblclick', () => handleLike(true));
+
+        // Bookmark
+        const bookmarkBtn = article.querySelector('.save-bookmark-btn');
+        bookmarkBtn.addEventListener('click', () => {
+          const idx = igState.savedIds.indexOf(post.id);
+          if (idx >= 0) {
+            igState.savedIds.splice(idx, 1);
+            bookmarkBtn.innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+          } else {
+            igState.savedIds.push(post.id);
+            bookmarkBtn.innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+            pushActivity(`Guardaste "${post.location || 'un recuerdo'}" en favoritos 🔖`);
+          }
+          persistLocalIg();
+          if (currentTab === 'saved') renderMainView();
         });
+
+        // Comments
+        const commentsBox = article.querySelector('.ig-comments-box');
+        function renderComments() {
+          commentsBox.innerHTML = '';
+          (inter.comments || []).forEach((c, cIdx) => {
+            const row = document.createElement('div');
+            row.className = 'ig-comment-line';
+            row.innerHTML = `
+              <span><strong>${c.author || 'Manu'}</strong> ${c.text}</span>
+              <button type="button" style="background:transparent;border:none;color:${c.liked ? '#ff3040' : '#737373'};cursor:pointer;font-size:0.78rem;">${c.liked ? '❤️' : '♡'}</button>
+            `;
+            row.querySelector('button').addEventListener('click', () => {
+              c.liked = !c.liked;
+              renderComments();
+              syncInteractionToCloud(post.id);
+            });
+            commentsBox.appendChild(row);
+          });
+        }
+        renderComments();
+
+        const form = article.querySelector('.ig-comment-form');
+        const input = form.querySelector('input');
+        const authorPill = form.querySelector('.ig-author-pill');
+
+        authorPill.addEventListener('click', () => {
+          igState.commentAuthor = igState.commentAuthor === 'Manu' ? 'Pedro' : 'Manu';
+          document.querySelectorAll('.ig-author-pill').forEach(p => {
+            p.textContent = igState.commentAuthor;
+          });
+          persistLocalIg();
+        });
+
+        article.querySelector('.comment-focus-btn').addEventListener('click', () => input.focus());
+
+        article.querySelectorAll('.ig-emoji-quickbar button').forEach((ebtn) => {
+          ebtn.addEventListener('click', () => {
+            input.value = (input.value + ' ' + ebtn.dataset.emo).trim();
+            input.focus();
+          });
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const txt = input.value.trim();
+          if (!txt) return;
+          inter.comments.push({ author: igState.commentAuthor, text: txt, liked: false });
+          input.value = '';
+          renderComments();
+          pushActivity(`${igState.commentAuthor} comentó: "${txt}"`);
+          syncInteractionToCloud(post.id);
+        });
+
+        return article;
       }
 
-      // Comprimir imagen antes de subir a Drive para que suba rápido desde el celular
-      function compressImageFile(file, maxSide = 1280, quality = 0.82) {
+      function renderMainView(scrollToPostId = null) {
+        igMainContainer.innerHTML = '';
+        const all = getAllPosts();
+
+        if (currentTab === 'grid') {
+          const grid = document.createElement('div');
+          grid.className = 'ig-photo-grid';
+
+          all.forEach((post) => {
+            const inter = igState.interactions[post.id] || { likes: 1, comments: [] };
+            const tile = document.createElement('div');
+            tile.className = 'ig-grid-tile';
+
+            const isVideo = post.mediaType === 'repo-video' || post.mediaType === 'local-video' || post.mediaType === 'drive-video';
+
+            if (post.mediaType === 'repo-image') {
+              const img = document.createElement('img');
+              img.alt = post.caption;
+              setSmartRepoSrc(img, post.baseName);
+              tile.appendChild(img);
+            } else if (post.mediaType === 'repo-video') {
+              const vid = document.createElement('video');
+              vid.src = encodeURI(`../assets/img/${post.baseName}.mp4`);
+              vid.muted = true;
+              vid.preload = 'metadata';
+              tile.appendChild(vid);
+            } else if (post.mediaType === 'drive-video') {
+              const box = document.createElement('div');
+              box.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#161618;color:#fff;font-size:1.8rem;';
+              box.textContent = '🎬';
+              tile.appendChild(box);
+            } else {
+              const img = document.createElement('img');
+              img.src = post.mediaUrl;
+              img.alt = post.caption;
+              tile.appendChild(img);
+            }
+
+            if (isVideo) {
+              const badge = document.createElement('span');
+              badge.className = 'ig-grid-badge';
+              badge.textContent = '🎬';
+              tile.appendChild(badge);
+            }
+
+            const hoverOverlay = document.createElement('div');
+            hoverOverlay.className = 'ig-grid-hover-stats';
+            hoverOverlay.innerHTML = `<span>❤️ ${inter.likes}</span><span>💬 ${(inter.comments || []).length}</span>`;
+            tile.appendChild(hoverOverlay);
+
+            tile.addEventListener('click', () => {
+              switchTab('feed', post.id);
+            });
+
+            grid.appendChild(tile);
+          });
+
+          igMainContainer.appendChild(grid);
+          return;
+        }
+
+        let filtered = all;
+        if (currentTab === 'reels') {
+          filtered = all.filter(p => p.mediaType === 'repo-video' || p.mediaType === 'local-video' || p.mediaType === 'drive-video');
+        } else if (currentTab === 'saved') {
+          filtered = all.filter(p => (igState.savedIds || []).includes(p.id));
+        }
+
+        if (filtered.length === 0) {
+          igMainContainer.innerHTML = `
+            <div style="padding:36px 20px; text-align:center; color:#8e8e8e; font-size:0.88rem;">
+              ${currentTab === 'saved'
+                ? 'Todavía no has guardado publicaciones con 🔖. ¡Toca el ícono de guardar en tus favoritas!'
+                : 'No hay clips aquí todavía. Sube uno nuevo con el botón + ✨'}
+            </div>
+          `;
+          return;
+        }
+
+        const stream = document.createElement('div');
+        stream.className = 'ig-feed-stream';
+        filtered.forEach(p => stream.appendChild(buildPostElement(p)));
+        igMainContainer.appendChild(stream);
+
+        if (scrollToPostId) {
+          const targetEl = document.getElementById(`post_${scrollToPostId}`);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      function switchTab(tabName, scrollToPostId = null) {
+        currentTab = tabName;
+        document.querySelectorAll('.ig-tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === tabName);
+        });
+        document.querySelectorAll('.ig-dock-btn[data-dock]').forEach(btn => {
+          const d = btn.dataset.dock;
+          btn.classList.toggle('active', d === tabName || (d === 'profile' && tabName === 'grid'));
+        });
+        renderMainView(scrollToPostId);
+      }
+
+      document.querySelectorAll('.ig-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.view));
+      });
+
+      document.querySelectorAll('.ig-dock-btn[data-dock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.dock;
+          if (target === 'profile') {
+            switchTab('grid');
+            document.getElementById('igAppFrame').scrollIntoView({ behavior: 'smooth' });
+          } else {
+            switchTab(target);
+          }
+        });
+      });
+
+      // ================= FULLSCREEN STORY VIEWER =================
+      const igStoryViewer = document.getElementById('igStoryViewer');
+      const igStoryBars = document.getElementById('igStoryBars');
+      const storyCurrentImg = document.getElementById('storyCurrentImg');
+      const storyCaptionPill = document.getElementById('storyCaptionPill');
+      const storyHighlightName = document.getElementById('storyHighlightName');
+      const storySlideDate = document.getElementById('storySlideDate');
+      let storySlides = [];
+      let storyIndex = 0;
+      let storyTimer = null;
+
+      async function openStoryHighlight(highlightObj) {
+        if (!igState.seenHighlights.includes(highlightObj.id)) {
+          igState.seenHighlights.push(highlightObj.id);
+          persistLocalIg();
+          renderHighlightsRow();
+        }
+
+        const matching = STATIC_REPO_POSTS.filter(p => p.highlight === highlightObj.id && p.mediaType === 'repo-image');
+        const resolved = await Promise.all(matching.map(async (p) => ({
+          url: await resolveRepoUrlPromise(p.baseName),
+          caption: p.caption,
+          date: p.createdAt
+        })));
+
+        if (!resolved.length) return;
+        storySlides = resolved;
+        storyIndex = 0;
+        storyHighlightName.textContent = highlightObj.label;
+        applyAvatarToElement(document.getElementById('storyViewerAvatar'));
+        igStoryViewer.classList.add('open');
+        showStorySlide(0);
+      }
+
+      function showStorySlide(idx) {
+        clearInterval(storyTimer);
+        if (idx < 0) idx = 0;
+        if (idx >= storySlides.length) {
+          closeStoryViewer();
+          return;
+        }
+        storyIndex = idx;
+
+        igStoryBars.innerHTML = '';
+        storySlides.forEach((_, i) => {
+          const track = document.createElement('div');
+          track.className = 'ig-story-bar-track';
+          const fill = document.createElement('div');
+          fill.className = 'ig-story-bar-fill';
+          fill.style.width = i < idx ? '100%' : '0%';
+          track.appendChild(fill);
+          igStoryBars.appendChild(track);
+        });
+
+        const slide = storySlides[idx];
+        storyCurrentImg.src = slide.url;
+        storyCaptionPill.textContent = slide.caption;
+        storySlideDate.textContent = slide.date;
+
+        const activeFill = igStoryBars.children[idx].firstElementChild;
+        let pct = 0;
+        storyTimer = setInterval(() => {
+          pct += 2;
+          activeFill.style.width = `${Math.min(pct, 100)}%`;
+          if (pct >= 100) {
+            clearInterval(storyTimer);
+            showStorySlide(storyIndex + 1);
+          }
+        }, 90);
+      }
+
+      function closeStoryViewer() {
+        clearInterval(storyTimer);
+        igStoryViewer.classList.remove('open');
+      }
+
+      document.getElementById('closeStoryViewerBtn').addEventListener('click', closeStoryViewer);
+      document.getElementById('storyPrevTap').addEventListener('click', () => showStorySlide(storyIndex - 1));
+      document.getElementById('storyNextTap').addEventListener('click', () => showStorySlide(storyIndex + 1));
+
+      document.querySelectorAll('.ig-story-react-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pushActivity(`Reaccionaste con ${btn.dataset.react} a la historia "${storyHighlightName.textContent}"`);
+          storyCaptionPill.textContent = `Enviaste ${btn.dataset.react} a esta historia ✨`;
+        });
+      });
+
+      document.getElementById('storyReplyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('storyReplyInput');
+        const msg = inp.value.trim();
+        if (!msg) return;
+        pushActivity(`Respondiste en historia "${storyHighlightName.textContent}": "${msg}"`);
+        inp.value = '';
+        storyCaptionPill.textContent = '✓ Respuesta enviada';
+      });
+
+      // ================= CAMBIAR NOTA, AVATAR Y BIO =================
+      function promptChangeNote() {
+        const nextNote = prompt('Escribe una nota corta (máx. 45 caracteres):', igState.note);
+        if (nextNote === null || !nextNote.trim()) return;
+        igState.note = nextNote.trim().slice(0, 45);
+        pushActivity(`Actualizó la nota: "${igState.note}"`);
+        renderHeaderAndMeta();
+      }
+
+      igNoteBubble.addEventListener('click', promptChangeNote);
+      document.getElementById('editNoteBtn').addEventListener('click', promptChangeNote);
+
+      function compressImageFile(file, maxSide = 1280, quality = 0.82, cssFilter = 'none') {
         return new Promise((resolve) => {
           const reader = new FileReader();
           reader.onload = (ev) => {
@@ -1275,7 +2207,9 @@
               const canvas = document.createElement('canvas');
               canvas.width = width;
               canvas.height = height;
-              canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+              const ctx = canvas.getContext('2d');
+              if (cssFilter && cssFilter !== 'none') ctx.filter = cssFilter;
+              ctx.drawImage(img, 0, 0, width, height);
               const dataUrl = canvas.toDataURL('image/jpeg', quality);
               resolve({
                 dataUrl,
@@ -1309,7 +2243,6 @@
         });
       }
 
-      // Cambiar foto de perfil
       const avatarFileInput = document.getElementById('avatarFileInput');
       document.getElementById('avatarWrap').addEventListener('click', () => avatarFileInput.click());
       document.getElementById('changeAvatarBtn').addEventListener('click', () => avatarFileInput.click());
@@ -1319,9 +2252,9 @@
         if (!file) return;
         const compressed = await compressImageFile(file, 600, 0.85);
         igState.avatarUrl = compressed.dataUrl;
-        persistLocalIg();
-        renderProfileHeader();
-        renderFeed();
+        pushActivity('Actualizó la foto de perfil 📷');
+        renderHeaderAndMeta();
+        renderMainView();
 
         try {
           const res = await fetch(API_URL, {
@@ -1337,19 +2270,18 @@
           if (data && data.avatarUrl) {
             igState.avatarUrl = data.avatarUrl;
             persistLocalIg();
-            renderProfileHeader();
-            renderFeed();
+            renderHeaderAndMeta();
+            renderMainView();
           }
         } catch (err) {}
       });
 
-      // Editar descripción del perfil
       document.getElementById('editBioBtn').addEventListener('click', async () => {
         const nextBio = prompt('Escribe la nueva descripción del perfil:', igState.bio);
         if (nextBio === null || !nextBio.trim()) return;
         igState.bio = nextBio.trim();
-        persistLocalIg();
-        renderProfileHeader();
+        pushActivity('Editó la descripción del perfil ✏️');
+        renderHeaderAndMeta();
 
         try {
           await fetch(API_URL, {
@@ -1363,28 +2295,35 @@
         } catch (err) {}
       });
 
-      // Modal subir nueva foto o video
+      // ================= MODAL SUBIR CON FILTROS =================
       const uploadModalBackdrop = document.getElementById('uploadModalBackdrop');
       const newMediaInput = document.getElementById('newMediaInput');
       const newMediaPreviewBox = document.getElementById('newMediaPreviewBox');
+      const igFiltersStrip = document.getElementById('igFiltersStrip');
+      const newPostLocation = document.getElementById('newPostLocation');
       const newPostCaption = document.getElementById('newPostCaption');
       const uploadStatusText = document.getElementById('uploadStatusText');
       const publishPostBtn = document.getElementById('publishPostBtn');
       let pendingFile = null;
+      let selectedFilter = 'none';
 
-      document.getElementById('openUploadModalBtn').addEventListener('click', () => {
+      function openUploadModal() {
         pendingFile = null;
+        selectedFilter = 'none';
         newMediaInput.value = '';
+        newPostLocation.value = '';
         newPostCaption.value = '';
         uploadStatusText.textContent = '';
         newMediaPreviewBox.style.display = 'none';
         newMediaPreviewBox.innerHTML = '';
+        igFiltersStrip.style.display = 'none';
+        document.querySelectorAll('.ig-filter-chip').forEach((c, i) => c.classList.toggle('active', i === 0));
         uploadModalBackdrop.classList.add('open');
-      });
+      }
 
-      document.getElementById('cancelUploadBtn').addEventListener('click', () => {
-        uploadModalBackdrop.classList.remove('open');
-      });
+      document.getElementById('openUploadModalBtn').addEventListener('click', openUploadModal);
+      document.getElementById('dockUploadBtn').addEventListener('click', openUploadModal);
+      document.getElementById('cancelUploadBtn').addEventListener('click', () => uploadModalBackdrop.classList.remove('open'));
 
       newMediaInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
@@ -1394,9 +2333,21 @@
         newMediaPreviewBox.style.display = 'block';
         if (file.type.startsWith('video/')) {
           newMediaPreviewBox.innerHTML = `<video src="${previewUrl}" controls playsinline></video>`;
+          igFiltersStrip.style.display = 'none';
         } else {
-          newMediaPreviewBox.innerHTML = `<img src="${previewUrl}" alt="Vista previa" />`;
+          newMediaPreviewBox.innerHTML = `<img id="uploadPreviewImg" src="${previewUrl}" alt="Vista previa" />`;
+          igFiltersStrip.style.display = 'flex';
         }
+      });
+
+      document.querySelectorAll('.ig-filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.ig-filter-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          selectedFilter = chip.dataset.filter;
+          const prevImg = document.getElementById('uploadPreviewImg');
+          if (prevImg) prevImg.style.filter = selectedFilter;
+        });
       });
 
       publishPostBtn.addEventListener('click', async () => {
@@ -1411,9 +2362,10 @@
           const isVideo = pendingFile.type.startsWith('video/');
           const prepared = isVideo
             ? await readVideoBase64(pendingFile)
-            : await compressImageFile(pendingFile, 1280, 0.82);
+            : await compressImageFile(pendingFile, 1280, 0.82, selectedFilter);
 
           const caption = newPostCaption.value.trim() || 'Nuevo recuerdo guardado ✨';
+          const location = newPostLocation.value.trim() || 'Recuerdo compartido';
 
           const res = await fetch(API_URL, {
             method: 'POST',
@@ -1429,33 +2381,46 @@
           const data = await res.json();
 
           if (data && data.ok && data.post) {
-            igState.drivePosts.unshift(data.post);
+            igState.drivePosts.unshift({ ...data.post, location });
           } else {
             igState.drivePosts.unshift({
               id: 'local_' + Date.now(),
               mediaUrl: prepared.dataUrl,
               mediaType: isVideo ? 'local-video' : 'image',
-              caption: caption,
+              location,
+              caption,
               createdAt: 'Hoy'
             });
           }
 
-          persistLocalIg();
-          renderProfileHeader();
-          renderFeed();
+          pushActivity(`Publicó un nuevo recuerdo (${location}) 📸`);
+          renderHeaderAndMeta();
+          switchTab('feed');
           uploadModalBackdrop.classList.remove('open');
         } catch (err) {
-          uploadStatusText.textContent = err.message || 'No se pudo subir el archivo. Intenta de nuevo.';
+          uploadStatusText.textContent = err.message || 'No se pudo subir el archivo.';
         } finally {
           publishPostBtn.disabled = false;
         }
       });
 
-      renderProfileHeader();
-      renderHighlights();
-      renderFeed();
+      // Actividad modal
+      const activityModalBackdrop = document.getElementById('activityModalBackdrop');
+      document.getElementById('openActivityModalBtn').addEventListener('click', () => {
+        document.getElementById('igNotifDot').style.display = 'none';
+        const list = document.getElementById('activityFeedList');
+        list.innerHTML = igState.activityLog.map(item => `
+          <div style="padding:9px 12px; border-radius:12px; background:#1c1c1e;">${item}</div>
+        `).join('');
+        activityModalBackdrop.classList.add('open');
+      });
+      document.getElementById('closeActivityBtn').addEventListener('click', () => activityModalBackdrop.classList.remove('open'));
 
-      // Sincronizar desde Google Drive / Sheets al cargar
+      renderHeaderAndMeta();
+      renderHighlightsRow();
+      renderMainView();
+
+      // Sincronizar nube al cargar
       fetch(`${API_URL}?action=getInsta`)
         .then(r => r.json())
         .then((cloud) => {
@@ -1474,8 +2439,8 @@
             });
           }
           persistLocalIg();
-          renderProfileHeader();
-          renderFeed();
+          renderHeaderAndMeta();
+          renderMainView();
         })
         .catch(() => {});
 
