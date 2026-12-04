@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 de Diciembre • Cápsula de Nosotros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    .dic04-card {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      padding: 26px 20px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(10, 17, 38, 0.92), rgba(24, 14, 48, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .sec-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gojo-cyan);
+      margin-bottom: 6px;
+    }
+
+    .sec-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .sec-lead {
+      font-size: 0.93rem;
+      color: #cbd5e1;
+      max-width: 540px;
+      margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+
+    /* ================= 1. BUZÓN DE 4 PREGUNTAS ================= */
+    .q-progress-badge {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      text-align: left;
+    }
+
+    .env-card {
+      border-radius: 20px;
+      background: rgba(5, 9, 22, 0.86);
+      border: 1.5px solid rgba(56, 189, 248, 0.28);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .env-card.opened {
+      border-color: #c084fc;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.22);
+    }
+
+    .env-card.answered {
+      border-color: #38bdf8;
+    }
+
+    .env-header-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .env-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .env-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .env-label {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      color: #f8fafc;
+    }
+
+    .env-status-icon {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .env-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      animation: domainReveal 0.32s ease forwards;
+    }
+
+    .env-card.opened .env-body {
+      display: block;
+    }
+
+    .env-question-text {
+      font-size: 0.91rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin: 12px 0 10px;
+    }
+
+    .env-textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+
+    .env-textarea:focus {
+      outline: none;
+      border-color: #c084fc;
+      box-shadow: 0 0 14px rgba(192, 132, 252, 0.28);
+    }
+
+    .send-memories-btn {
+      margin-top: 20px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(168, 85, 247, 0.44));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.32);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .send-memories-btn:active {
+      transform: scale(0.97);
+    }
+
+    .send-feedback-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #a5f3fc;
+      min-height: 20px;
+    }
+
+    /* ================= 2. POLAROID REVELABLE AL TACTO ================= */
+    .polaroid-frame {
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+      border-radius: 18px;
+      background: #f8fafc;
+      color: #0f172a;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.22s ease;
+    }
+
+    .polaroid-frame:active {
+      transform: scale(0.98);
+    }
+
+    .polaroid-img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #090d16;
+    }
+
+    .polaroid-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.45s ease;
+    }
+
+    .polaroid-tap-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(5, 9, 24, 0.48);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      transition: opacity 0.35s ease;
+    }
+
+    .polaroid-tap-badge.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .polaroid-caption {
+      margin-top: 14px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: #1e293b;
+    }
+
+    .polaroid-secret-note {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(5, 9, 22, 0.86);
+      border: 1px solid rgba(192, 132, 252, 0.48);
+      color: #f3e8ff;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      animation: domainReveal 0.45s ease forwards;
+    }
+
+    .polaroid-secret-note.unlocked {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .envelopes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="dayBgMusic" src="../assets/audio/dia4.mp3" loop preload="auto"></audio>
+
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música del día">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">💌</div>
+    <div class="floating-icon icon-2">✦</div>
+    <div class="floating-icon icon-3">✨</div>
+    <div class="floating-icon icon-4">💌</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Avatar"
+        />
+      </div>
+      <span class="day-eyebrow">04 de Diciembre • Día 04</span>
+      <h1 class="day-title">Cápsula de Nosotros</h1>
+      <p class="day-intro-lead">
+        Hoy el turno es tuyo: abre los cuatro sobres, cuéntame cómo ves nuestros momentos y revela la foto escondida ✨
+      </p>
+    </header>
+
+    <!-- 1. BUZÓN DE 4 PREGUNTAS SOBRE NOSOTROS -->
+    <section class="dic04-card" aria-label="Preguntas sobre recuerdos">
+      <span class="sec-eyebrow">01 • Tu Versión de la Historia</span>
+      <h2 class="sec-heading">Cuatro Preguntas Para Ti</h2>
+      <p class="sec-lead">
+        Toca cada sobre para abrirlo, responde con total confianza y al final guárdalas para que me lleguen directo.
+      </p>
+
+      <div class="q-progress-badge" id="qProgressBadge">Sobres respondidos: 0 / 4</div>
+
+      <div class="envelopes-grid" id="envelopesGrid"></div>
+
+      <button type="button" class="send-memories-btn" id="sendMemoriesBtn">
+        💌 Guardar y enviarte mis respuestas
+      </button>
+      <div class="send-feedback-msg" id="sendFeedbackMsg"></div>
+    </section>
+
+    <!-- 2. POLAROID REVELABLE -->
+    <section class="dic04-card" aria-label="Polaroid revelable">
+      <span class="sec-eyebrow">02 • Cuarto Oscuro</span>
+      <h2 class="sec-heading">Revela la Polaroid de Hoy</h2>
+      <p class="sec-lead">
+        Toca la foto 4 veces para que vaya tomando color y aparezca el recuerdo completo.
+      </p>
+
+      <div class="polaroid-frame" id="polaroidFrame">
+        <div class="polaroid-img-box">
+          <img
+            id="polaroidImg"
+            src="../assets/img/dic-01-2.jpg"
+            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='../assets/img/dic-01-2.jpeg';}else{this.src='../assets/img/dic-01-2.png';}"
+            alt="Recuerdo revelado"
+          />
+          <div class="polaroid-tap-badge" id="polaroidTapBadge">
+            👆 Toca para revelar (0 / 4)
+          </div>
+        </div>
+        <div class="polaroid-caption" id="polaroidCaption">Revelando recuerdo...</div>
+      </div>
+
+      <div class="polaroid-secret-note" id="polaroidSecretNote">
+        De esos planes sencillos donde no hace falta nada lujoso para pasarla increíble: caminar sin afán, comer algo rico y olvidarse del resto del mundo por un rato ✨
+      </div>
+    </section>
+
+    <!-- 3. CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA PARA EL CUENTO DEL 24 -->
+    <div id="dailyQuestionBox" data-day-id="dia-4"></div>
+  </main>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+  <script>
+    // Pega aquí tu URL de Google Apps Script (la misma de js/story-vault.js)
+    const APPS_SCRIPT_URL = window.STORY_VAULT_URL || 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+
+    // ================= MÚSICA DE FONDO =================
+    const dayBgMusic = document.getElementById('dayBgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    let isBgPlaying = false;
+    let userPausedBg = false;
+    let fallbackStep = 0;
+
+    dayBgMusic.addEventListener('error', () => {
+      if (fallbackStep === 0) {
+        fallbackStep = 1;
+        dayBgMusic.src = '../assets/audio/permitame.mp3';
+        dayBgMusic.load();
+      } else if (fallbackStep === 1) {
+        fallbackStep = 2;
+        dayBgMusic.src = '../assets/audio/hipnotizame.mp3';
+        dayBgMusic.load();
+      }
+    });
+
+    function startDayMusic(e) {
+      if (e && audioToggle.contains(e.target)) return;
+      if (isBgPlaying || userPausedBg) return;
+      dayBgMusic.volume = 0.65;
+      dayBgMusic.play().then(() => {
+        isBgPlaying = true;
+        audioToggle.classList.add('playing');
+      }).catch(() => {});
+    }
+
+    document.addEventListener('click', startDayMusic);
+    document.addEventListener('touchstart', startDayMusic, { passive: true });
+
+    audioToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isBgPlaying) {
+        dayBgMusic.pause();
+        userPausedBg = true;
+        isBgPlaying = false;
+        audioToggle.classList.remove('playing');
+      } else {
+        userPausedBg = false;
+        startDayMusic();
+      }
+    });
+
+    // ================= 1. BUZÓN DE 4 PREGUNTAS =================
+    const MEMORY_QUESTIONS = [
+      {
+        id: 'p1',
+        num: 'Sobre 01',
+        title: 'Tu recuerdo favorito',
+        question: '¿Cuál es tu recuerdo favorito de nosotros hasta ahora y qué fue lo que más te gustó de ese día?',
+        placeholder: 'Escribe aquí ese momento que más te gustó...'
+      },
+      {
+        id: 'p2',
+        num: 'Sobre 02',
+        title: 'Repetir un plan',
+        question: 'Si pudieras volver a vivir tal cual una salida o momento que ya compartimos, ¿cuál elegirías?',
+        placeholder: 'Cuéntame cuál repetirías sin pensarlo...'
+      },
+      {
+        id: 'p3',
+        num: 'Sobre 03',
+        title: 'Lo que nos falta hacer',
+        question: '¿Qué plan que todavía no hemos hecho juntos te gustaría que armáramos pronto?',
+        placeholder: 'Algún antojo, lugar o plan pendiente...'
+      },
+      {
+        id: 'p4',
+        num: 'Sobre 04',
+        title: 'Momento más chistoso',
+        question: '¿Cuál dirías que es nuestra anécdota más chistosa o espontánea?',
+        placeholder: 'Ese momento en el que no podíamos parar de reír...'
+      }
+    ];
+
+    const STORAGE_KEY_04 = 'manu_dia04_respuestas';
+    let savedAnswers = {};
+    try {
+      savedAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_04) || '{}');
+    } catch (e) {}
+
+    const envelopesGrid = document.getElementById('envelopesGrid');
+    const qProgressBadge = document.getElementById('qProgressBadge');
+
+    function updateQuestionProgress() {
+      const count = MEMORY_QUESTIONS.filter(q => (savedAnswers[q.id] || '').trim().length > 0).length;
+      qProgressBadge.textContent = `Sobres respondidos: ${count} / 4`;
+    }
+
+    MEMORY_QUESTIONS.forEach((item, idx) => {
+      const initialVal = savedAnswers[item.id] || '';
+      const hasVal = initialVal.trim().length > 0;
+
+      const card = document.createElement('div');
+      card.className = 'env-card' + (idx === 0 || hasVal ? ' opened' : '') + (hasVal ? ' answered' : '');
+
+      card.innerHTML = `
+        <button type="button" class="env-header-btn">
+          <div class="env-meta">
+            <span class="env-num">${item.num}</span>
+            <span class="env-label">${item.title}</span>
+          </div>
+          <span class="env-status-icon">${hasVal ? '✅' : '✉️'}</span>
+        </button>
+        <div class="env-body">
+          <p class="env-question-text">${item.question}</p>
+          <textarea class="env-textarea" placeholder="${item.placeholder}">${initialVal}</textarea>
+        </div>
+      `;
+
+      const headerBtn = card.querySelector('.env-header-btn');
+      const statusIcon = card.querySelector('.env-status-icon');
+      const textarea = card.querySelector('.env-textarea');
+
+      headerBtn.addEventListener('click', () => {
+        startDayMusic();
+        card.classList.toggle('opened');
+      });
+
+      textarea.addEventListener('input', () => {
+        savedAnswers[item.id] = textarea.value;
+        localStorage.setItem(STORAGE_KEY_04, JSON.stringify(savedAnswers));
+        const filled = textarea.value.trim().length > 0;
+        card.classList.toggle('answered', filled);
+        statusIcon.textContent = filled ? '✅' : '✉️';
+        updateQuestionProgress();
+      });
+
+      envelopesGrid.appendChild(card);
+    });
+
+    updateQuestionProgress();
+
+    document.getElementById('sendMemoriesBtn').addEventListener('click', async (e) => {
+      startDayMusic();
+      const feedback = document.getElementById('sendFeedbackMsg');
+      const filledCount = MEMORY_QUESTIONS.filter(q => (savedAnswers[q.id] || '').trim().length > 0).length;
+
+      if (filledCount === 0) {
+        feedback.textContent = 'Abre al menos un sobre y escribe tu respuesta antes de enviar ✨';
+        return;
+      }
+
+      feedback.textContent = 'Guardando tus respuestas...';
+
+      const payload = {
+        dia: 'dia-4',
+        tipo: 'capsula_nosotros',
+        fecha: new Date().toLocaleString('es-CO'),
+        recuerdo_favorito: savedAnswers.p1 || '',
+        repetir_plan: savedAnswers.p2 || '',
+        plan_pendiente: savedAnswers.p3 || '',
+        momento_chistoso: savedAnswers.p4 || ''
+      };
+
+      try {
+        if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+        feedback.textContent = '¡Listo! Tus respuestas quedaron guardadas para mí 💌';
+        if (window.emitCursedWave) {
+          window.emitCursedWave(e.clientX, e.clientY, 28);
+        }
+      } catch (err) {
+        feedback.textContent = 'Quedaron guardadas en tu dispositivo. ¡Intenta enviar de nuevo en un momento!';
+      }
+    });
+
+    // ================= 2. POLAROID REVELABLE =================
+    const polaroidFrame = document.getElementById('polaroidFrame');
+    const polaroidImg = document.getElementById('polaroidImg');
+    const polaroidTapBadge = document.getElementById('polaroidTapBadge');
+    const polaroidCaption = document.getElementById('polaroidCaption');
+    const polaroidSecretNote = document.getElementById('polaroidSecretNote');
+
+    let revealTaps = 0;
+
+    function updatePolaroidVisual() {
+      const progress = Math.min(revealTaps, 4) / 4;
+      const brightness = 0.14 + progress * 0.86;
+      const blur = (1 - progress) * 7;
+      polaroidImg.style.filter = `brightness(${brightness}) blur(${blur}px)`;
+
+      if (revealTaps < 4) {
+        polaroidTapBadge.textContent = `👆 Toca para revelar (${revealTaps} / 4)`;
+      } else {
+        polaroidTapBadge.classList.add('done');
+        polaroidCaption.textContent = 'Tarde-noche sin afán ✨';
+        polaroidSecretNote.classList.add('unlocked');
+      }
+    }
+
+    updatePolaroidVisual();
+
+    polaroidFrame.addEventListener('click', (e) => {
+      startDayMusic();
+      if (revealTaps >= 4) return;
+      revealTaps++;
+      updatePolaroidVisual();
+      if (window.emitCursedWave) {
+        window.emitCursedWave(e.clientX, e.clientY, revealTaps === 4 ? 26 : 12);
+      }
+    });
+  </script>
+</body>
+</html>
