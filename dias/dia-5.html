@@ -25,10 +25,10 @@
       --fair-cyan: #38bdf8;
       --fair-violet: #a855f7;
       --fair-emerald: #34d399;
-      --fair-card-bg: linear-gradient(165deg, rgba(16, 12, 38, 0.94), rgba(34, 12, 46, 0.96));
+      --fair-card-bg: linear-gradient(165deg, rgba(16, 11, 38, 0.95), rgba(36, 12, 48, 0.97));
     }
 
-    /* ================= FONDO TEMÁTICO DE FERIA (SE ACTIVA CON EL SWITCH) ================= */
+    /* ================= FONDO TEMÁTICO DE FERIA ================= */
     .fairground-backdrop {
       position: fixed;
       inset: 0;
@@ -37,10 +37,10 @@
       opacity: 0;
       transition: opacity 0.75s ease;
       background:
-        radial-gradient(circle at 20% 88%, rgba(251, 191, 36, 0.24) 0%, transparent 42%),
-        radial-gradient(circle at 80% 85%, rgba(244, 63, 94, 0.26) 0%, transparent 45%),
-        radial-gradient(circle at 50% 25%, rgba(168, 85, 247, 0.22) 0%, transparent 55%),
-        linear-gradient(180deg, #130726 0%, #2b0b38 38%, #471130 76%, #180822 100%);
+        radial-gradient(circle at 20% 88%, rgba(251, 191, 36, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(244, 63, 94, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 50% 25%, rgba(168, 85, 247, 0.24) 0%, transparent 55%),
+        linear-gradient(180deg, #110624 0%, #290a36 38%, #471130 76%, #180822 100%);
       overflow: hidden;
     }
 
@@ -53,7 +53,6 @@
       transition: opacity 0.75s ease;
     }
 
-    /* Toldo de carpa de feria superior */
     .fair-canopy-banner {
       position: absolute;
       top: 0;
@@ -101,7 +100,6 @@
       100% { opacity: 1; transform: scale(1.2); }
     }
 
-    /* Silueta luminosa del parque de diversiones en el horizonte */
     .fair-skyline-svg {
       position: absolute;
       bottom: 0;
@@ -109,11 +107,10 @@
       transform: translateX(-50%);
       width: min(1280px, 185vw);
       height: auto;
-      opacity: 0.42;
+      opacity: 0.44;
       filter: drop-shadow(0 -4px 18px rgba(251, 191, 36, 0.35));
     }
 
-    /* Luces bokeh cálidas de feria */
     .fair-bokeh-orb {
       position: absolute;
       border-radius: 50%;
@@ -188,7 +185,6 @@
       margin: 0 auto 18px;
     }
 
-    /* Interruptor táctil grande y claro */
     .mood-switch-pill {
       display: inline-flex;
       align-items: center;
@@ -268,7 +264,7 @@
       color: #fde68a;
     }
 
-    /* ================= CONTENEDOR DE TODAS LAS ATRACCIONES ================= */
+    /* ================= CONTENEDOR DE ATRACCIONES ================= */
     .fair-attractions-stage {
       display: none;
     }
@@ -281,37 +277,20 @@
       animation: fairStageReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .fair-attractions-stage.loaded > *:nth-child(1) { animation-delay: 0.04s; }
-    .fair-attractions-stage.loaded > *:nth-child(2) { animation-delay: 0.12s; }
-    .fair-attractions-stage.loaded > *:nth-child(3) { animation-delay: 0.20s; }
-    .fair-attractions-stage.loaded > *:nth-child(4) { animation-delay: 0.28s; }
-    .fair-attractions-stage.loaded > *:nth-child(5) { animation-delay: 0.36s; }
-    .fair-attractions-stage.loaded > *:nth-child(6) { animation-delay: 0.44s; }
-    .fair-attractions-stage.loaded > *:nth-child(7) { animation-delay: 0.52s; }
-    .fair-attractions-stage.loaded > *:nth-child(8) { animation-delay: 0.60s; }
-
     @keyframes fairStageReveal {
-      from {
-        opacity: 0;
-        transform: translateY(26px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(26px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ================= MARQUEE / LUCES DE FERIA ================= */
+    /* ================= MARQUEE / TAQUILLA ================= */
     .fair-marquee-shell {
       max-width: 820px;
       margin: 0 auto 28px;
       padding: 16px 16px 18px;
       border-radius: 26px;
-      background: linear-gradient(180deg, rgba(24, 12, 44, 0.95), rgba(38, 12, 42, 0.97));
-      border: 1.5px solid rgba(251, 191, 36, 0.48);
-      box-shadow:
-        0 18px 46px rgba(0, 0, 0, 0.78),
-        inset 0 0 28px rgba(251, 191, 36, 0.1);
+      background: linear-gradient(180deg, rgba(24, 12, 44, 0.96), rgba(38, 12, 42, 0.98));
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), inset 0 0 28px rgba(251, 191, 36, 0.1);
       position: relative;
       overflow: hidden;
     }
@@ -351,7 +330,6 @@
       100% { opacity: 1; transform: scale(1.15); }
     }
 
-    /* Taquilla / HUD */
     .fair-hud-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -362,8 +340,8 @@
     .hud-pill-box {
       padding: 10px 8px;
       border-radius: 16px;
-      background: rgba(10, 6, 24, 0.85);
-      border: 1px solid rgba(251, 191, 36, 0.25);
+      background: rgba(10, 6, 24, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.28);
       text-align: center;
     }
 
@@ -373,6 +351,12 @@
       font-size: clamp(1.05rem, 2.5vw, 1.35rem);
       font-weight: 800;
       color: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .hud-pill-val.bump {
+      transform: scale(1.22);
+      color: #fde047;
     }
 
     .hud-pill-lbl {
@@ -381,7 +365,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* Mapa de navegación rápida de atracciones */
     .fair-nav-pills {
       display: flex;
       flex-wrap: wrap;
@@ -393,7 +376,7 @@
       padding: 8px 13px;
       border-radius: 999px;
       border: 1px solid rgba(251, 191, 36, 0.38);
-      background: rgba(18, 10, 34, 0.9);
+      background: rgba(18, 10, 34, 0.92);
       color: #fef3c7;
       font-size: 0.78rem;
       font-weight: 600;
@@ -405,7 +388,7 @@
     .fair-jump-btn:active {
       transform: translateY(-2px);
       border-color: var(--fair-gold);
-      background: rgba(251, 191, 36, 0.22);
+      background: rgba(251, 191, 36, 0.24);
       color: #ffffff;
     }
 
@@ -416,19 +399,15 @@
       padding: 22px 16px 24px;
       border-radius: 28px;
       background: var(--fair-card-bg);
-      border: 1.5px solid rgba(56, 189, 248, 0.32);
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.75);
+      border: 1.5px solid rgba(56, 189, 248, 0.34);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.78);
       box-sizing: border-box;
       position: relative;
     }
 
-    .attraction-card.gold-border {
-      border-color: rgba(251, 191, 36, 0.45);
-    }
-
-    .attraction-card.pink-border {
-      border-color: rgba(244, 63, 94, 0.45);
-    }
+    .attraction-card.gold-border { border-color: rgba(251, 191, 36, 0.48); }
+    .attraction-card.pink-border { border-color: rgba(244, 63, 94, 0.48); }
+    .attraction-card.violet-border { border-color: rgba(168, 85, 247, 0.48); }
 
     .attr-badge {
       display: inline-block;
@@ -456,6 +435,12 @@
       color: #fda4af;
     }
 
+    .attr-badge.violet {
+      background: rgba(168, 85, 247, 0.16);
+      border-color: rgba(168, 85, 247, 0.42);
+      color: #e9d5ff;
+    }
+
     .attr-title {
       font-family: var(--font-display);
       font-size: clamp(1.32rem, 2.8vw, 1.85rem);
@@ -467,7 +452,7 @@
     .attr-desc {
       font-size: 0.9rem;
       color: #cbd5e1;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto 16px;
       line-height: 1.55;
       text-align: center;
@@ -481,8 +466,8 @@
       border-radius: 22px;
       overflow: hidden;
       background: radial-gradient(circle at 50% 25%, #19133d 0%, #070614 85%);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.8);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.85), 0 10px 28px rgba(0, 0, 0, 0.55);
       touch-action: manipulation;
     }
 
@@ -506,7 +491,7 @@
       padding: 10px 18px;
       border-radius: 999px;
       border: 1.5px solid #38bdf8;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.36));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(168, 85, 247, 0.38));
       color: #ffffff;
       font-family: inherit;
       font-size: 0.85rem;
@@ -515,6 +500,7 @@
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
       user-select: none;
+      touch-action: manipulation;
     }
 
     .fair-btn:hover:not(:disabled) {
@@ -523,41 +509,42 @@
     }
 
     .fair-btn:active:not(:disabled) {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .fair-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.48;
       cursor: not-allowed;
     }
 
     .fair-btn.gold {
       border-color: #fbbf24;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.36), rgba(244, 63, 94, 0.38));
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.38), rgba(244, 63, 94, 0.4));
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.32);
     }
 
     .fair-btn.subtle {
       border-color: rgba(148, 163, 184, 0.35);
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       box-shadow: none;
       font-weight: 600;
     }
 
     .fair-btn.subtle.active {
       border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.24);
     }
 
-    /* Panel de vista panorámica de la Rueda de la Fortuna */
+    /* Polaroid de recuerdo en la Rueda de la Fortuna */
     .cabin-sky-card {
       display: none;
-      max-width: 580px;
-      margin: 14px auto 0;
-      padding: 16px 18px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(38, 18, 68, 0.94), rgba(18, 14, 42, 0.96));
-      border: 1px solid rgba(251, 191, 36, 0.48);
+      max-width: 560px;
+      margin: 16px auto 0;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(42, 16, 72, 0.96), rgba(18, 14, 42, 0.98));
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 24px rgba(251, 191, 36, 0.16);
       text-align: center;
       animation: domainReveal 0.35s ease forwards;
     }
@@ -568,15 +555,15 @@
 
     .cabin-sky-title {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: #fde68a;
       margin-bottom: 6px;
     }
 
     .cabin-sky-text {
-      font-size: 0.9rem;
-      color: #f1f5f9;
-      line-height: 1.55;
+      font-size: 0.92rem;
+      color: #f8fafc;
+      line-height: 1.58;
     }
 
     /* ================= ATRACCIÓN 2: GALERÍA DE TIRO ================= */
@@ -587,18 +574,24 @@
       gap: 8px;
       max-width: 680px;
       margin: 0 auto 10px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 14px;
-      background: rgba(10, 6, 24, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.26);
+      background: rgba(10, 6, 24, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       font-size: 0.84rem;
       font-weight: 700;
+    }
+
+    .gallery-topbar.frenzy {
+      border-color: #fbbf24;
+      background: linear-gradient(90deg, rgba(180, 83, 9, 0.45), rgba(190, 18, 60, 0.45));
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
     }
 
     /* ================= ATRACCIÓN 3: MARTILLO DE FUERZA ================= */
     .striker-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.08fr;
       gap: 16px;
       align-items: center;
       max-width: 680px;
@@ -608,17 +601,17 @@
     .striker-meter-panel {
       padding: 18px 14px;
       border-radius: 20px;
-      background: rgba(10, 6, 24, 0.86);
-      border: 1px solid rgba(244, 63, 94, 0.32);
+      background: rgba(10, 6, 24, 0.88);
+      border: 1px solid rgba(244, 63, 94, 0.36);
       text-align: center;
     }
 
     .power-bar-track {
       width: 100%;
-      height: 24px;
+      height: 28px;
       border-radius: 999px;
       background: #0f172a;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
       overflow: hidden;
       position: relative;
       margin: 12px 0;
@@ -628,11 +621,11 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 74%;
-      width: 22%;
-      background: rgba(251, 191, 36, 0.28);
-      border-left: 1.5px dashed #fbbf24;
-      border-right: 1.5px dashed #fbbf24;
+      left: 72%;
+      width: 24%;
+      background: rgba(251, 191, 36, 0.32);
+      border-left: 2px dashed #fbbf24;
+      border-right: 2px dashed #fbbf24;
       pointer-events: none;
     }
 
@@ -640,31 +633,78 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #38bdf8, #a855f7, #f43f5e, #fbbf24);
-      transition: width 0.05s linear;
     }
 
     .smash-pad-btn {
       width: 100%;
-      padding: 16px 14px;
+      padding: 17px 14px;
       border-radius: 18px;
       border: 2px solid #f43f5e;
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.38), rgba(168, 85, 247, 0.46));
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.42), rgba(168, 85, 247, 0.5));
       color: #ffffff;
       font-family: var(--font-display);
       font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: 0.6px;
       cursor: pointer;
-      box-shadow: 0 0 26px rgba(244, 63, 94, 0.35);
+      box-shadow: 0 0 26px rgba(244, 63, 94, 0.38);
       touch-action: manipulation;
       user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .smash-pad-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
-    /* ================= ATRACCIÓN 4: RULETA DE ANTOJOS ================= */
+    .smash-pad-btn.boost-phase {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, #dc2626, #f59e0b);
+      box-shadow: 0 0 34px rgba(251, 191, 36, 0.7);
+      animation: pulseBoost 0.28s infinite alternate;
+    }
+
+    @keyframes pulseBoost {
+      from { transform: scale(0.98); }
+      to { transform: scale(1.03); }
+    }
+
+    /* ================= ATRACCIÓN 4: MÁQUINA DE GARRA ================= */
+    .claw-controls-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      gap: 10px;
+      max-width: 520px;
+      margin: 14px auto 0;
+    }
+
+    .claw-pad-btn {
+      padding: 14px 10px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      background: rgba(24, 14, 48, 0.92);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .claw-pad-btn:active {
+      transform: scale(0.94);
+      background: rgba(168, 85, 247, 0.38);
+    }
+
+    .claw-pad-btn.drop {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.45), rgba(251, 191, 36, 0.42));
+      font-family: var(--font-display);
+      letter-spacing: 0.5px;
+    }
+
+    /* ================= ATRACCIÓN 5: RULETA DE ANTOJOS ================= */
     .wheel-stage {
       position: relative;
       width: 100%;
@@ -690,18 +730,18 @@
 
     .wheel-center-spin {
       position: absolute;
-      width: 74px;
-      height: 74px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       border: 3px solid #fbbf24;
-      background: radial-gradient(circle, #2e1065 0%, #090d1e 100%);
+      background: radial-gradient(circle, #3b0764 0%, #090d1e 100%);
       color: #ffffff;
       font-family: var(--font-display);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.5px;
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.6);
       z-index: 4;
       transition: transform 0.16s ease;
     }
@@ -781,21 +821,10 @@
     }
 
     @media (max-width: 640px) {
-      .striker-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .prizes-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .attraction-card {
-        padding: 18px 12px 20px;
-      }
-
-      .mood-gate-card {
-        padding: 20px 14px;
-      }
+      .striker-layout { grid-template-columns: 1fr; }
+      .prizes-grid { grid-template-columns: 1fr; }
+      .attraction-card { padding: 18px 12px 20px; }
+      .mood-gate-card { padding: 20px 14px; }
     }
   </style>
 </head>
@@ -813,37 +842,31 @@
 
   <canvas id="cursedCanvas"></canvas>
 
-  <!-- FONDO DE FERIA NOCTURNA (SE ENCIENDE AL ACTIVAR EL SWITCH "CAMBIAR MOOD") -->
+  <!-- FONDO DE FERIA NOCTURNA -->
   <div class="fairground-backdrop" id="fairgroundBackdrop" aria-hidden="true">
     <div class="fair-canopy-banner"></div>
     <div class="fair-canopy-bulbs" id="fairCanopyBulbs"></div>
     <div id="fairBokehLayer"></div>
 
-    <!-- Silueta de parque de diversiones / feria en el horizonte -->
     <svg class="fair-skyline-svg" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Carpa izquierda -->
       <path d="M40 240 L135 125 L230 240 Z" fill="#1e0b2e" stroke="#fbbf24" stroke-width="2"/>
       <path d="M135 125 L135 95" stroke="#fbbf24" stroke-width="2.5"/>
       <polygon points="135,95 162,104 135,112" fill="#f43f5e"/>
 
-      <!-- Gran Rueda Panorámica -->
       <circle cx="420" cy="135" r="88" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 6"/>
       <circle cx="420" cy="135" r="58" stroke="#38bdf8" stroke-width="2"/>
       <line x1="420" y1="135" x2="355" y2="245" stroke="#fbbf24" stroke-width="4"/>
       <line x1="420" y1="135" x2="485" y2="245" stroke="#fbbf24" stroke-width="4"/>
 
-      <!-- Carrusel central -->
       <path d="M620 155 Q720 95 820 155 Z" fill="#2a0d3c" stroke="#f43f5e" stroke-width="2.5"/>
       <rect x="635" y="155" width="170" height="85" fill="#160724" stroke="#fbbf24" stroke-width="1.5"/>
       <line x1="670" y1="155" x2="670" y2="240" stroke="#fbbf24" stroke-width="2"/>
       <line x1="720" y1="155" x2="720" y2="240" stroke="#38bdf8" stroke-width="2"/>
       <line x1="770" y1="155" x2="770" y2="240" stroke="#fbbf24" stroke-width="2"/>
 
-      <!-- Carpa derecha -->
       <path d="M930 240 L1035 118 L1140 240 Z" fill="#1e0b2e" stroke="#38bdf8" stroke-width="2"/>
       <polygon points="1035,92 1062,101 1035,109" fill="#fbbf24"/>
 
-      <!-- Suelo iluminado -->
       <rect x="0" y="238" width="1200" height="22" fill="#0d0417"/>
     </svg>
   </div>
@@ -875,12 +898,12 @@
       </p>
     </header>
 
-    <!-- LO PRIMERO QUE SALE: SWITCH "CAMBIAR MOOD" -->
+    <!-- SWITCH INICIAL "CAMBIAR MOOD" -->
     <section class="mood-gate-card" id="moodSwitchGate" aria-label="Cambiar mood a feria">
       <span class="mood-gate-eyebrow" id="moodGateEyebrow">🌌 Escenario Actual: Universo Original</span>
       <h2 class="mood-gate-title" id="moodGateTitle">Enciende la Feria Nocturna</h2>
       <p class="mood-gate-sub" id="moodGateSub">
-        Toca el interruptor para cambiar el fondo por uno de parque de diversiones y cargar las 4 atracciones de esta noche.
+        Toca el interruptor para cambiar el fondo por uno de parque de diversiones y cargar las 5 atracciones interactivas de esta noche.
       </p>
 
       <label class="mood-switch-pill" for="moodSwitchCheckbox">
@@ -896,16 +919,16 @@
       </div>
     </section>
 
-    <!-- TODAS LAS ATRACCIONES (SE CARGAN AL ACTIVAR EL SWITCH) -->
+    <!-- TODAS LAS ATRACCIONES -->
     <div class="fair-attractions-stage" id="fairAttractionsStage">
 
-      <!-- TAQUILLA CENTRAL Y MAPA DE ATRACCIONES -->
+      <!-- TAQUILLA CENTRAL -->
       <section class="fair-marquee-shell" aria-label="Taquilla de la feria">
         <div class="bulb-strip" id="topBulbStrip"></div>
 
         <div class="fair-hud-grid">
           <div class="hud-pill-box">
-            <span class="hud-pill-val" id="hudTokens">🎟️ 10</span>
+            <span class="hud-pill-val" id="hudTokens">🎟️ 12</span>
             <span class="hud-pill-lbl">Fichas Doradas</span>
           </div>
           <div class="hud-pill-box">
@@ -919,33 +942,33 @@
         </div>
 
         <div class="fair-nav-pills">
-          <button type="button" class="fair-jump-btn" data-target="attrFerris">🎡 Rueda de la Fortuna</button>
-          <button type="button" class="fair-jump-btn" data-target="attrShooting">🦆 Tiro al Blanco</button>
-          <button type="button" class="fair-jump-btn" data-target="attrStriker">🔨 Martillo de Fuerza</button>
-          <button type="button" class="fair-jump-btn" data-target="attrWheel">🎯 Ruleta de Antojos</button>
-          <button type="button" class="fair-jump-btn" data-target="attrBooth">🧸 Caseta de Premios</button>
+          <button type="button" class="fair-jump-btn" data-target="attrFerris">🎡 Rueda + Linternas</button>
+          <button type="button" class="fair-jump-btn" data-target="attrShooting">🦆 Tiro Arcade</button>
+          <button type="button" class="fair-jump-btn" data-target="attrStriker">🔨 Destello Negro</button>
+          <button type="button" class="fair-jump-btn" data-target="attrClaw">🕹️ Máquina de Garra</button>
+          <button type="button" class="fair-jump-btn" data-target="attrWheel">🎯 Ruleta</button>
+          <button type="button" class="fair-jump-btn" data-target="attrBooth">🧸 Caseta</button>
         </div>
       </section>
 
-      <!-- ATRACCIÓN 1: RUEDA DE LA FORTUNA -->
+      <!-- ATRACCIÓN 1: RUEDA ESTELAR + LLUVIA DE LINTERNAS -->
       <section class="attraction-card gold-border" id="attrFerris">
         <div style="text-align:center;">
-          <span class="attr-badge gold">Atracción 01 • Mirador Estelar</span>
+          <span class="attr-badge gold">Atracción 01 • Mirador & Caza-Deseos</span>
         </div>
-        <h2 class="attr-title">La Gran Rueda Iluminada</h2>
+        <h2 class="attr-title">La Gran Rueda & Lluvia de Linternas</h2>
         <p class="attr-desc">
-          Toca cualquiera de las 8 cabinas luminosas (o el botón de abordar) para detener la rueda, subir juntos hasta lo más alto y ver una vista secreta.
+          Toca una cabina para subir juntos hasta las nubes. ¡Cuando llegues arriba tendrás <strong>15 segundos</strong> para atrapar linternas voladoras y encender fuegos artificiales!
         </p>
 
         <div class="stage-canvas-wrap">
-          <canvas id="ferrisCanvas" width="680" height="450"></canvas>
+          <canvas id="ferrisCanvas" width="680" height="460"></canvas>
         </div>
 
         <div class="controls-row">
           <button type="button" class="fair-btn gold" id="boardFerrisBtn">🎡 Subir a una cabina VIP</button>
           <button type="button" class="fair-btn subtle active" data-ferris-speed="1">Paseo Normal</button>
-          <button type="button" class="fair-btn subtle" data-ferris-speed="2.5">Modo Rápido ⚡</button>
-          <button type="button" class="fair-btn subtle" data-ferris-speed="0">Pausar</button>
+          <button type="button" class="fair-btn subtle" data-ferris-speed="2.8">Turbo ⚡</button>
         </div>
 
         <div class="cabin-sky-card" id="cabinSkyCard">
@@ -954,24 +977,24 @@
         </div>
       </section>
 
-      <!-- ATRACCIÓN 2: TIRO AL BLANCO DE PATITOS Y GLOBOS -->
+      <!-- ATRACCIÓN 2: GALERÍA DE TIRO ARCADE -->
       <section class="attraction-card" id="attrShooting">
         <div style="text-align:center;">
-          <span class="attr-badge">Atracción 02 • Puntería & Reflejos</span>
+          <span class="attr-badge">Atracción 02 • Arcade & Fiebre Dorada</span>
         </div>
         <h2 class="attr-title">Galería de Patitos & Globos</h2>
         <p class="attr-desc">
-          Toca o haz clic directamente sobre los patitos amarillos, globos brillantes y corazones dorados antes de que se acabe el tiempo.
+          Dispara a los patitos, globos y cajas sorpresa. ¡Si logras una racha de <strong>4 aciertos seguidos</strong> activas la <strong>Fiebre Dorada x2</strong>!
         </p>
 
-        <div class="gallery-topbar">
+        <div class="gallery-topbar" id="galleryTopbar">
           <span id="shootTimerText">⏱️ Tiempo: 30s</span>
           <span id="shootComboText">🔥 Racha: x1</span>
           <span id="shootRoundScore">🎯 Ronda: 0 pts</span>
         </div>
 
         <div class="stage-canvas-wrap">
-          <canvas id="shootingCanvas" width="680" height="390"></canvas>
+          <canvas id="shootingCanvas" width="680" height="410"></canvas>
         </div>
 
         <div class="controls-row">
@@ -979,19 +1002,19 @@
         </div>
       </section>
 
-      <!-- ATRACCIÓN 3: MARTILLO DE FUERZA -->
+      <!-- ATRACCIÓN 3: MARTILLO DE FUERZA "DESTELLO NEGRO" -->
       <section class="attraction-card pink-border" id="attrStriker">
         <div style="text-align:center;">
-          <span class="attr-badge pink">Atracción 03 • Destello Negro</span>
+          <span class="attr-badge pink">Atracción 03 • Precisión + Toque Rápido</span>
         </div>
-        <h2 class="attr-title">Torre de Fuerza & Campana</h2>
+        <h2 class="attr-title">Torre de Fuerza "Destello Negro"</h2>
         <p class="attr-desc">
-          Presiona el botón de golpe cuando la barra pase por la zona dorada y haz sonar la campana de arriba.
+          <strong>Paso 1:</strong> Golpea cuando la barra pase por la zona dorada. <strong>Paso 2:</strong> ¡Sigue tocando rápido durante 2.5s para impulsar el disco hasta la campana!
         </p>
 
         <div class="striker-layout">
           <div class="stage-canvas-wrap">
-            <canvas id="strikerCanvas" width="320" height="410"></canvas>
+            <canvas id="strikerCanvas" width="320" height="420"></canvas>
           </div>
 
           <div class="striker-meter-panel">
@@ -1007,23 +1030,47 @@
               <div class="power-bar-fill" id="strikerBarFill"></div>
             </div>
 
-            <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:14px; line-height:1.45;">
-              Tip: Si golpeas justo dentro de la franja dorada activas un <strong>Destello Negro</strong> y ganas puntos extra.
+            <p id="strikerInstructionText" style="font-size:0.82rem; color:#cbd5e1; margin-bottom:14px; line-height:1.45;">
+              Detén la barra en la franja dorada para activar el <strong>Destello Negro</strong> y luego toca rápido para multiplicar la fuerza.
             </p>
 
             <button type="button" class="smash-pad-btn" id="smashHammerBtn">
               ⚡ ¡GOLPEAR CON EL MARTILLO!
             </button>
 
-            <div id="strikerFeedback" style="margin-top:12px; font-size:0.84rem; color:#fde68a; min-height:22px;"></div>
+            <div id="strikerFeedback" style="margin-top:12px; font-size:0.86rem; color:#fde68a; min-height:24px;"></div>
           </div>
         </div>
       </section>
 
-      <!-- ATRACCIÓN 4: RULETA DE ANTOJOS Y PLANES -->
+      <!-- ATRACCIÓN 4: MÁQUINA DE GARRA -->
+      <section class="attraction-card violet-border" id="attrClaw">
+        <div style="text-align:center;">
+          <span class="attr-badge violet">Atracción 04 • Vitrina de Peluches</span>
+        </div>
+        <h2 class="attr-title">Máquina de Garra "Atrapa-Recuerdos"</h2>
+        <p class="attr-desc">
+          Mueve la garra con los botones (o flechas del teclado / deslizando en la vitrina) y suéltala justo encima de un peluche o caja dorada.
+        </p>
+
+        <div class="stage-canvas-wrap">
+          <canvas id="clawCanvas" width="680" height="400"></canvas>
+        </div>
+
+        <div class="claw-controls-bar">
+          <button type="button" class="claw-pad-btn" id="clawLeftBtn">◀ Izquierda</button>
+          <button type="button" class="claw-pad-btn drop" id="clawDropBtn">🕹️ ¡BAJAR GARRA!</button>
+          <button type="button" class="claw-pad-btn" id="clawRightBtn">Derecha ▶</button>
+        </div>
+        <div id="clawFeedback" style="margin-top:10px; text-align:center; font-size:0.86rem; color:#e9d5ff; min-height:22px;">
+          Posiciona la garra y presiona <strong>¡BAJAR GARRA!</strong> ✨
+        </div>
+      </section>
+
+      <!-- ATRACCIÓN 5: RULETA DE ANTOJOS Y PLANES -->
       <section class="attraction-card gold-border" id="attrWheel">
         <div style="text-align:center;">
-          <span class="attr-badge gold">Atracción 04 • Suerte Nocturna</span>
+          <span class="attr-badge gold">Atracción 05 • Suerte Nocturna</span>
         </div>
         <h2 class="attr-title">Ruleta de Antojos & Planes</h2>
         <p class="attr-desc">
@@ -1079,7 +1126,7 @@
   <script defer src="../js/itadori-feedback.js"></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      // ================= MÚSICA DE FONDO + EFECTOS DE SONIDO DE FERIA =================
+      // ================= MÚSICA DE FONDO + SINTETIZADOR DE FERIA =================
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
       let isBgPlaying = false;
@@ -1089,10 +1136,14 @@
       dayBgMusic.addEventListener('error', () => {
         if (fallbackStep === 0) {
           fallbackStep = 1;
-          dayBgMusic.src = '../assets/audio/permitame.mp3';
+          dayBgMusic.src = '../assets/audio/dreamon.mp3';
           dayBgMusic.load();
         } else if (fallbackStep === 1) {
           fallbackStep = 2;
+          dayBgMusic.src = '../assets/audio/permitame.mp3';
+          dayBgMusic.load();
+        } else if (fallbackStep === 2) {
+          fallbackStep = 3;
           dayBgMusic.src = '../assets/audio/hipnotizame.mp3';
           dayBgMusic.load();
         }
@@ -1124,9 +1175,8 @@
         }
       });
 
-      // Sintetizador ligero Web Audio para efectos de feria sin archivos externos
       let audioCtx = null;
-      function playCarnivalSfx(type) {
+      function playCarnivalSfx(type, pitchMult = 1) {
         try {
           if (!audioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1136,10 +1186,6 @@
           if (audioCtx.state === 'suspended') audioCtx.resume();
 
           const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
 
           if (type === 'fanfare') {
             const notes = [523.25, 659.25, 783.99, 1046.5];
@@ -1156,54 +1202,67 @@
               o.stop(now + idx * 0.08 + 0.3);
             });
             return;
-          } else if (type === 'pop') {
+          }
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'pop') {
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(980, now + 0.09);
+            osc.frequency.setValueAtTime(480 * pitchMult, now);
+            osc.frequency.exponentialRampToValueAtTime(920 * pitchMult, now + 0.09);
             gain.gain.setValueAtTime(0.14, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
             osc.start(now);
             osc.stop(now + 0.11);
           } else if (type === 'gold') {
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(784, now);
-            osc.frequency.setValueAtTime(1046.5, now + 0.07);
+            osc.frequency.setValueAtTime(784 * pitchMult, now);
+            osc.frequency.setValueAtTime(1046.5 * pitchMult, now + 0.07);
             gain.gain.setValueAtTime(0.16, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
             osc.start(now);
-            osc.stop(now + 0.25);
+            osc.stop(now + 0.26);
           } else if (type === 'bell') {
             osc.type = 'sine';
             osc.frequency.setValueAtTime(1318.5, now);
-            osc.frequency.exponentialRampToValueAtTime(1310, now + 0.55);
-            gain.gain.setValueAtTime(0.22, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc.frequency.exponentialRampToValueAtTime(1308, now + 0.65);
+            gain.gain.setValueAtTime(0.24, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
             osc.start(now);
-            osc.stop(now + 0.62);
+            osc.stop(now + 0.72);
           } else if (type === 'tick') {
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.setValueAtTime(460, now);
             gain.gain.setValueAtTime(0.06, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
             osc.start(now);
             osc.stop(now + 0.035);
           } else if (type === 'thud') {
             osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(160, now);
-            osc.frequency.exponentialRampToValueAtTime(55, now + 0.16);
+            osc.frequency.setValueAtTime(170 * pitchMult, now);
+            osc.frequency.exponentialRampToValueAtTime(52, now + 0.16);
             gain.gain.setValueAtTime(0.16, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
             osc.start(now);
             osc.stop(now + 0.19);
+          } else if (type === 'claw') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(220 * pitchMult, now);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.start(now);
+            osc.stop(now + 0.055);
           }
         } catch (e) {}
       }
 
-      // ================= PREPARAR LUCES Y BOKEH DEL FONDO DE FERIA =================
+      // ================= PREPARAR FONDO DE FERIA =================
       const fairCanopyBulbs = document.getElementById('fairCanopyBulbs');
       for (let i = 0; i < 26; i++) {
-        const bulb = document.createElement('span');
-        fairCanopyBulbs.appendChild(bulb);
+        fairCanopyBulbs.appendChild(document.createElement('span'));
       }
 
       const fairBokehLayer = document.getElementById('fairBokehLayer');
@@ -1227,7 +1286,7 @@
         fairBokehLayer.appendChild(orb);
       }
 
-      // ================= SWITCH "CAMBIAR MOOD" (ABRE EL FONDO DE FERIA Y TODAS LAS ATRACCIONES) =================
+      // ================= SWITCH "CAMBIAR MOOD" =================
       const moodSwitchCheckbox = document.getElementById('moodSwitchCheckbox');
       const moodToggleKnob = document.getElementById('moodToggleKnob');
       const moodGateEyebrow = document.getElementById('moodGateEyebrow');
@@ -1238,7 +1297,7 @@
       const ambientIconsLayer = document.getElementById('ambientIconsLayer');
       let attractionsBooted = false;
 
-      moodSwitchCheckbox.addEventListener('change', (e) => {
+      moodSwitchCheckbox.addEventListener('change', () => {
         const active = moodSwitchCheckbox.checked;
         startDayMusic();
 
@@ -1272,7 +1331,7 @@
           moodToggleKnob.textContent = '🌌';
           moodGateEyebrow.textContent = '🌌 Escenario Actual: Universo Original';
           moodGateTitle.textContent = 'Enciende la Feria Nocturna';
-          moodGateSub.textContent = 'Toca el interruptor para cambiar el fondo por uno de parque de diversiones y cargar las 4 atracciones de esta noche.';
+          moodGateSub.textContent = 'Toca el interruptor para cambiar el fondo por uno de parque de diversiones y cargar las 5 atracciones interactivas de esta noche.';
           moodStatusCaption.textContent = 'Interruptor apagado • Actívalo para volver al modo feria 🎟️';
 
           ambientIconsLayer.innerHTML = `
@@ -1285,12 +1344,13 @@
       });
 
       // ================= ESTADO PERSISTENTE DE LA FERIA =================
-      const FAIR_KEY = 'manu_feria_dia05_2026';
+      const FAIR_KEY = 'manu_feria_dia05_2026_v2';
       let fairState = {
-        tokens: 10,
+        tokens: 12,
         points: 250,
         ownedPrizes: [],
         wheelPlans: [],
+        clawPlushies: [],
         bestHammer: 0,
         bestShooting: 0,
         ferrisRides: 0
@@ -1317,6 +1377,10 @@
 
       function addPoints(pts) {
         fairState.points = Math.max(0, fairState.points + pts);
+        const ptsEl = document.getElementById('hudPoints');
+        ptsEl.classList.remove('bump');
+        void ptsEl.offsetWidth;
+        ptsEl.classList.add('bump');
         saveFairState();
       }
 
@@ -1329,7 +1393,6 @@
         return true;
       }
 
-      // Luces superiores dinámicas
       const topBulbStrip = document.getElementById('topBulbStrip');
       for (let i = 0; i < 22; i++) {
         const b = document.createElement('span');
@@ -1337,7 +1400,6 @@
         topBulbStrip.appendChild(b);
       }
 
-      // Navegación suave entre atracciones
       document.querySelectorAll('.fair-jump-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           startDayMusic();
@@ -1353,8 +1415,18 @@
         saveFairState();
       });
 
-      // ================= ATRACCIÓN 1: RUEDA DE LA FORTUNA =================
+      // Helper para observar visibilidad de cada canvas (60fps fluidos en móvil)
+      const visibleCanvases = new Set();
+      const canvasObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) visibleCanvases.add(entry.target.id);
+          else visibleCanvases.delete(entry.target.id);
+        });
+      }, { threshold: 0.05 });
+
+      // ================= ATRACCIÓN 1: RUEDA ESTELAR + LLUVIA DE LINTERNAS =================
       const ferrisCanvas = document.getElementById('ferrisCanvas');
+      canvasObserver.observe(ferrisCanvas);
       const fCtx = ferrisCanvas.getContext('2d');
       const cabinSkyCard = document.getElementById('cabinSkyCard');
       const cabinSkyTitle = document.getElementById('cabinSkyTitle');
@@ -1375,12 +1447,16 @@
       let ferrisSpeed = 1;
       let selectedCabinIdx = -1;
       let ridingToTop = false;
+      let summitGameTimer = 0;
+      let summitCaughtCount = 0;
+      let skyLanterns = [];
       let ferrisFireworks = [];
+      let ferrisPopups = [];
 
       function spawnFerrisFirework(x, y, color) {
-        for (let i = 0; i < 24; i++) {
-          const a = (Math.PI * 2 * i) / 24;
-          const sp = 1.6 + Math.random() * 2.8;
+        for (let i = 0; i < 28; i++) {
+          const a = (Math.PI * 2 * i) / 28;
+          const sp = 1.5 + Math.random() * 3.4;
           ferrisFireworks.push({
             x, y,
             vx: Math.cos(a) * sp,
@@ -1391,10 +1467,30 @@
         }
       }
 
+      function spawnSkyLantern() {
+        const isGolden = Math.random() < 0.28;
+        skyLanterns.push({
+          x: 60 + Math.random() * 560,
+          y: 450,
+          vy: -(1.6 + Math.random() * 1.4),
+          wobble: Math.random() * Math.PI * 2,
+          radius: isGolden ? 24 : 21,
+          isGolden,
+          pts: isGolden ? 60 : 25
+        });
+      }
+
       function boardCabin(idx) {
         startDayMusic();
         selectedCabinIdx = idx;
         ridingToTop = true;
+        summitGameTimer = 15 * 60; // 15 segundos de lluvia de linternas
+        summitCaughtCount = 0;
+        skyLanterns = [];
+        for (let k = 0; k < 5; k++) {
+          spawnSkyLantern();
+          skyLanterns[k].y = 120 + k * 65;
+        }
         fairState.ferrisRides += 1;
         addPoints(80);
         playCarnivalSfx('gold');
@@ -1403,12 +1499,11 @@
         cabinSkyTitle.textContent = `✨ ${mem.name} (+80 pts)`;
         cabinSkyText.textContent = mem.text;
         cabinSkyCard.classList.add('show');
-        spawnFerrisFirework(340, 95, mem.color);
+        spawnFerrisFirework(340, 88, mem.color);
       }
 
       document.getElementById('boardFerrisBtn').addEventListener('click', () => {
-        const nextIdx = (selectedCabinIdx + 1) % CABIN_MEMORIES.length;
-        boardCabin(nextIdx);
+        boardCabin((selectedCabinIdx + 1) % CABIN_MEMORIES.length);
       });
 
       document.querySelectorAll('[data-ferris-speed]').forEach(btn => {
@@ -1422,68 +1517,83 @@
       });
 
       ferrisCanvas.addEventListener('pointerdown', (e) => {
+        startDayMusic();
         const rect = ferrisCanvas.getBoundingClientRect();
-        const scaleX = ferrisCanvas.width / rect.width;
-        const scaleY = ferrisCanvas.height / rect.height;
-        const mx = (e.clientX - rect.left) * scaleX;
-        const my = (e.clientY - rect.top) * scaleY;
+        const mx = ((e.clientX - rect.left) / rect.width) * ferrisCanvas.width;
+        const my = ((e.clientY - rect.top) / rect.height) * ferrisCanvas.height;
 
-        const cx = 340, cy = 215, radius = 148;
+        // 1. Verificar si atrapó una linterna voladora
+        for (let i = skyLanterns.length - 1; i >= 0; i--) {
+          const l = skyLanterns[i];
+          if (Math.hypot(mx - l.x, my - l.y) <= l.radius + 14) {
+            skyLanterns.splice(i, 1);
+            summitCaughtCount += 1;
+            addPoints(l.pts);
+            playCarnivalSfx(l.isGolden ? 'gold' : 'pop', 1.1);
+            spawnFerrisFirework(l.x, l.y, l.isGolden ? '#fbbf24' : '#fb7185');
+            ferrisPopups.push({ x: l.x, y: l.y, text: `+${l.pts} ✨`, alpha: 1 });
+            return;
+          }
+        }
+
+        // 2. Verificar si tocó una cabina
+        const cx = 340, cy = 225, radius = 148;
         for (let i = 0; i < 8; i++) {
           const a = ferrisAngle + (i * Math.PI * 2) / 8;
           const gx = cx + Math.cos(a) * radius;
           const gy = cy + Math.sin(a) * radius + 16;
-          if (Math.hypot(mx - gx, my - gy) < 34) {
+          if (Math.hypot(mx - gx, my - gy) < 36) {
             boardCabin(i);
             return;
           }
         }
-        boardCabin((selectedCabinIdx + 1) % 8);
+
+        // 3. Si toca cualquier parte del cielo, lanzar fuego artificial interactivo
+        spawnFerrisFirework(mx, my, ['#fbbf24', '#38bdf8', '#f43f5e', '#a855f7'][Math.floor(Math.random() * 4)]);
+        playCarnivalSfx('pop', 1.25);
       });
 
       function renderFerrisLoop() {
+        requestAnimationFrame(renderFerrisLoop);
+        if (!visibleCanvases.has('ferrisCanvas') && !fairAttractionsStage.classList.contains('loaded')) return;
+
         const w = ferrisCanvas.width;
         const h = ferrisCanvas.height;
         fCtx.clearRect(0, 0, w, h);
 
+        // Cielo nocturno degradado + reflejos de ciudad lejana
         const skyGrad = fCtx.createLinearGradient(0, 0, 0, h);
-        skyGrad.addColorStop(0, '#0f0826');
-        skyGrad.addColorStop(0.65, '#241042');
-        skyGrad.addColorStop(1, '#361038');
+        skyGrad.addColorStop(0, '#09051c');
+        skyGrad.addColorStop(0.6, '#1f0d3d');
+        skyGrad.addColorStop(1, '#3b1038');
         fCtx.fillStyle = skyGrad;
         fCtx.fillRect(0, 0, w, h);
 
         const now = Date.now() * 0.002;
-        for (let s = 0; s < 36; s++) {
+        for (let s = 0; s < 42; s++) {
           const sx = (s * 97 + 31) % w;
-          const sy = (s * 53 + 19) % 290;
-          const alpha = 0.35 + 0.55 * Math.abs(Math.sin(now + s));
+          const sy = (s * 53 + 19) % 310;
+          const alpha = 0.3 + 0.6 * Math.abs(Math.sin(now + s));
           fCtx.fillStyle = `rgba(255,255,255,${alpha})`;
           fCtx.beginPath();
           fCtx.arc(sx, sy, (s % 2) + 1, 0, Math.PI * 2);
           fCtx.fill();
         }
 
-        for (let i = ferrisFireworks.length - 1; i >= 0; i--) {
-          const p = ferrisFireworks[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.04;
-          p.alpha -= 0.018;
-          if (p.alpha <= 0) {
-            ferrisFireworks.splice(i, 1);
-            continue;
-          }
-          fCtx.fillStyle = p.color;
-          fCtx.globalAlpha = p.alpha;
-          fCtx.beginPath();
-          fCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-          fCtx.fill();
-          fCtx.globalAlpha = 1;
+        // Silueta de ciudad iluminada en el fondo
+        fCtx.fillStyle = '#0c061c';
+        for (let b = 0; b < 18; b++) {
+          const bx = b * 40;
+          const bh = 36 + ((b * 29) % 55);
+          fCtx.fillRect(bx, h - 38 - bh, 34, bh);
+          fCtx.fillStyle = 'rgba(251, 191, 36, 0.32)';
+          fCtx.fillRect(bx + 8, h - 30 - bh, 5, 5);
+          fCtx.fillRect(bx + 20, h - 18 - bh, 5, 5);
+          fCtx.fillStyle = '#0c061c';
         }
 
         const cx = 340;
-        const cy = 215;
+        const cy = 225;
         const radius = 148;
 
         if (ridingToTop && selectedCabinIdx >= 0) {
@@ -1491,35 +1601,35 @@
           let diff = targetAngle - ferrisAngle;
           while (diff > Math.PI) diff -= Math.PI * 2;
           while (diff < -Math.PI) diff += Math.PI * 2;
-          ferrisAngle += diff * 0.05;
-          if (Math.abs(diff) < 0.015) {
-            ridingToTop = false;
-          }
+          ferrisAngle += diff * 0.055;
+          if (Math.abs(diff) < 0.015) ridingToTop = false;
         } else {
           ferrisAngle += 0.0065 * ferrisSpeed;
         }
 
+        // Torres soporte
         fCtx.strokeStyle = '#475569';
         fCtx.lineWidth = 8;
         fCtx.beginPath();
         fCtx.moveTo(cx, cy);
-        fCtx.lineTo(cx - 108, 415);
+        fCtx.lineTo(cx - 112, 422);
         fCtx.moveTo(cx, cy);
-        fCtx.lineTo(cx + 108, 415);
+        fCtx.lineTo(cx + 112, 422);
         fCtx.stroke();
 
         fCtx.fillStyle = '#1e293b';
-        fCtx.fillRect(cx - 135, 410, 270, 18);
+        fCtx.fillRect(cx - 145, 418, 290, 20);
         fCtx.fillStyle = '#fbbf24';
-        fCtx.fillRect(cx - 135, 408, 270, 3);
+        fCtx.fillRect(cx - 145, 415, 290, 3);
 
-        fCtx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+        // Aros luminosos
+        fCtx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
         fCtx.lineWidth = 4;
         fCtx.beginPath();
         fCtx.arc(cx, cy, radius, 0, Math.PI * 2);
         fCtx.stroke();
 
-        fCtx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+        fCtx.strokeStyle = 'rgba(251, 191, 36, 0.6)';
         fCtx.lineWidth = 2;
         fCtx.beginPath();
         fCtx.arc(cx, cy, radius * 0.66, 0, Math.PI * 2);
@@ -1537,13 +1647,14 @@
             fCtx.lineTo(rx, ry);
             fCtx.stroke();
           }
-          const glow = Math.sin(now * 2 + i) > 0;
+          const glow = Math.sin(now * 2.5 + i) > 0;
           fCtx.fillStyle = glow ? '#fbbf24' : '#38bdf8';
           fCtx.beginPath();
-          fCtx.arc(rx, ry, 3.6, 0, Math.PI * 2);
+          fCtx.arc(rx, ry, 3.8, 0, Math.PI * 2);
           fCtx.fill();
         }
 
+        // 8 Cabinas con pasajeros iluminados cuando estás a bordo
         for (let i = 0; i < 8; i++) {
           const a = ferrisAngle + (i * Math.PI * 2) / 8;
           const px = cx + Math.cos(a) * radius;
@@ -1562,23 +1673,33 @@
           fCtx.translate(px, py + 22);
           if (isSelected) {
             fCtx.shadowColor = '#fbbf24';
-            fCtx.shadowBlur = 18;
+            fCtx.shadowBlur = 22;
           }
           fCtx.fillStyle = isSelected ? '#fbbf24' : cabinColor;
           fCtx.beginPath();
-          fCtx.roundRect(-16, -10, 32, 22, 7);
+          fCtx.roundRect(-18, -11, 36, 24, 8);
           fCtx.fill();
 
-          fCtx.fillStyle = '#0f172a';
-          fCtx.fillRect(-10, -5, 20, 8);
+          fCtx.fillStyle = isSelected ? '#fef08a' : '#0f172a';
+          fCtx.fillRect(-12, -6, 24, 9);
 
-          fCtx.fillStyle = '#ffffff';
+          // Dos siluetas lindas dentro de la cabina seleccionada
+          if (isSelected) {
+            fCtx.fillStyle = '#0f172a';
+            fCtx.beginPath();
+            fCtx.arc(-4, -2, 3, 0, Math.PI * 2);
+            fCtx.arc(4, -2, 3, 0, Math.PI * 2);
+            fCtx.fill();
+          }
+
+          fCtx.fillStyle = isSelected ? '#0f172a' : '#ffffff';
           fCtx.font = 'bold 9px Plus Jakarta Sans, sans-serif';
           fCtx.textAlign = 'center';
-          fCtx.fillText(`#${i + 1}`, 0, 10);
+          fCtx.fillText(`#${i + 1}`, 0, 11);
           fCtx.restore();
         }
 
+        // Eje central
         const hubGrad = fCtx.createRadialGradient(cx, cy, 4, cx, cy, 24);
         hubGrad.addColorStop(0, '#ffffff');
         hubGrad.addColorStop(0.4, '#fbbf24');
@@ -1588,13 +1709,93 @@
         fCtx.arc(cx, cy, 22, 0, Math.PI * 2);
         fCtx.fill();
 
-        requestAnimationFrame(renderFerrisLoop);
+        // Minijuego de Lluvia de Linternas en la cima
+        if (summitGameTimer > 0) {
+          summitGameTimer -= 1;
+          if (summitGameTimer % 36 === 0 && skyLanterns.length < 7) {
+            spawnSkyLantern();
+          }
+
+          fCtx.fillStyle = 'rgba(15, 23, 42, 0.84)';
+          fCtx.beginPath();
+          fCtx.roundRect(14, 12, 305, 34, 999);
+          fCtx.fill();
+          fCtx.strokeStyle = '#fbbf24';
+          fCtx.lineWidth = 1.5;
+          fCtx.stroke();
+
+          fCtx.fillStyle = '#fde68a';
+          fCtx.font = 'bold 12px Plus Jakarta Sans, sans-serif';
+          fCtx.textAlign = 'left';
+          fCtx.fillText(`🏮 ¡Toca las linternas! (${Math.ceil(summitGameTimer / 60)}s) • ${summitCaughtCount} atrapadas`, 28, 33);
+        }
+
+        for (let i = skyLanterns.length - 1; i >= 0; i--) {
+          const l = skyLanterns[i];
+          l.y += l.vy;
+          l.wobble += 0.05;
+          l.x += Math.sin(l.wobble) * 0.8;
+          if (l.y < -40) {
+            skyLanterns.splice(i, 1);
+            continue;
+          }
+
+          fCtx.save();
+          fCtx.translate(l.x, l.y);
+          fCtx.shadowColor = l.isGolden ? '#fbbf24' : '#f43f5e';
+          fCtx.shadowBlur = 16;
+          fCtx.fillStyle = l.isGolden ? '#fde047' : '#fb7185';
+          fCtx.beginPath();
+          fCtx.roundRect(-13, -16, 26, 30, 8);
+          fCtx.fill();
+          fCtx.fillStyle = '#ffffff';
+          fCtx.font = 'bold 12px sans-serif';
+          fCtx.textAlign = 'center';
+          fCtx.fillText(l.isGolden ? '★' : '♥', 0, 4);
+          fCtx.restore();
+        }
+
+        for (let i = ferrisFireworks.length - 1; i >= 0; i--) {
+          const p = ferrisFireworks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.alpha -= 0.018;
+          if (p.alpha <= 0) {
+            ferrisFireworks.splice(i, 1);
+            continue;
+          }
+          fCtx.fillStyle = p.color;
+          fCtx.globalAlpha = p.alpha;
+          fCtx.beginPath();
+          fCtx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+          fCtx.fill();
+          fCtx.globalAlpha = 1;
+        }
+
+        for (let i = ferrisPopups.length - 1; i >= 0; i--) {
+          const pop = ferrisPopups[i];
+          pop.y -= 1.2;
+          pop.alpha -= 0.022;
+          if (pop.alpha <= 0) {
+            ferrisPopups.splice(i, 1);
+            continue;
+          }
+          fCtx.globalAlpha = pop.alpha;
+          fCtx.fillStyle = '#fde047';
+          fCtx.font = 'bold 16px Plus Jakarta Sans, sans-serif';
+          fCtx.textAlign = 'center';
+          fCtx.fillText(pop.text, pop.x, pop.y);
+          fCtx.globalAlpha = 1;
+        }
       }
       renderFerrisLoop();
 
-      // ================= ATRACCIÓN 2: GALERÍA DE TIRO AL BLANCO =================
+      // ================= ATRACCIÓN 2: GALERÍA DE TIRO ARCADE =================
       const shootingCanvas = document.getElementById('shootingCanvas');
+      canvasObserver.observe(shootingCanvas);
       const sCtx = shootingCanvas.getContext('2d');
+      const galleryTopbar = document.getElementById('galleryTopbar');
       const shootTimerText = document.getElementById('shootTimerText');
       const shootComboText = document.getElementById('shootComboText');
       const shootRoundScore = document.getElementById('shootRoundScore');
@@ -1604,45 +1805,55 @@
       let shootTimeLeft = 30;
       let shootScore = 0;
       let shootCombo = 1;
+      let frenzyFrames = 0;
+      let shootShake = 0;
       let shootTargets = [];
       let shootParticles = [];
       let shootInterval = null;
-      let crosshair = { x: 340, y: 195, visible: false };
+      let crosshair = { x: 340, y: 205, visible: false };
 
       function createShootTargets() {
         shootTargets = [];
+        // Fila 1: Globos y cajas regalo
         for (let i = 0; i < 5; i++) {
+          const isGift = i === 2;
           shootTargets.push({
             row: 0,
-            x: 80 + i * 140,
-            y: 92,
-            vx: 1.5,
-            radius: 26,
-            kind: i === 2 ? 'heart' : 'balloon',
+            x: 75 + i * 142,
+            y: 96,
+            baseY: 96,
+            vx: 1.75,
+            phase: i * 1.1,
+            radius: 28,
+            kind: isGift ? 'gift' : 'balloon',
             color: ['#f43f5e', '#38bdf8', '#fbbf24', '#a855f7', '#34d399'][i],
-            points: i === 2 ? 60 : 25,
+            points: isGift ? 75 : 30,
             hitCooldown: 0
           });
         }
+        // Fila 2: Patitos de feria + Patito Satoru Gojo veloz
         for (let i = 0; i < 5; i++) {
+          const isGojoDuck = i === 4;
           shootTargets.push({
             row: 1,
             x: 60 + i * 145,
-            y: 255,
-            vx: -1.85,
-            radius: 28,
-            kind: i === 4 ? 'gold-duck' : 'duck',
-            color: i === 4 ? '#fbbf24' : '#fde047',
-            points: i === 4 ? 75 : 30,
+            y: 266,
+            baseY: 266,
+            vx: isGojoDuck ? -3.1 : -2.1,
+            phase: i * 0.9,
+            radius: 29,
+            kind: isGojoDuck ? 'gojo-duck' : 'duck',
+            color: isGojoDuck ? '#38bdf8' : '#fde047',
+            points: isGojoDuck ? 100 : 35,
             hitCooldown: 0
           });
         }
       }
 
       function spawnHitBurst(x, y, color, label) {
-        for (let i = 0; i < 16; i++) {
-          const a = (Math.PI * 2 * i) / 16;
-          const sp = 1.5 + Math.random() * 3.2;
+        for (let i = 0; i < 18; i++) {
+          const a = (Math.PI * 2 * i) / 18;
+          const sp = 1.8 + Math.random() * 3.8;
           shootParticles.push({
             x, y,
             vx: Math.cos(a) * sp,
@@ -1661,12 +1872,14 @@
         shootTimeLeft = 30;
         shootScore = 0;
         shootCombo = 1;
+        frenzyFrames = 0;
         createShootTargets();
         startShootingBtn.disabled = true;
         startShootingBtn.textContent = '🎯 ¡Dispara a los objetivos!';
         shootTimerText.textContent = `⏱️ Tiempo: ${shootTimeLeft}s`;
         shootComboText.textContent = `🔥 Racha: x${shootCombo}`;
         shootRoundScore.textContent = `🎯 Ronda: 0 pts`;
+        galleryTopbar.classList.remove('frenzy');
 
         clearInterval(shootInterval);
         shootInterval = setInterval(() => {
@@ -1675,6 +1888,8 @@
           if (shootTimeLeft <= 0) {
             clearInterval(shootInterval);
             shootActive = false;
+            frenzyFrames = 0;
+            galleryTopbar.classList.remove('frenzy');
             addPoints(shootScore);
             if (shootScore > fairState.bestShooting) {
               fairState.bestShooting = shootScore;
@@ -1711,16 +1926,22 @@
         let hitAny = false;
         for (const t of shootTargets) {
           if (t.hitCooldown > 0) continue;
-          if (Math.hypot(mx - t.x, my - t.y) <= t.radius + 10) {
+          if (Math.hypot(mx - t.x, my - t.y) <= t.radius + 12) {
             hitAny = true;
-            t.hitCooldown = 65;
-            const gained = t.points * shootCombo;
+            t.hitCooldown = 58;
+            shootCombo = Math.min(6, shootCombo + 1);
+            if (shootCombo >= 4 && frenzyFrames <= 0) {
+              frenzyFrames = 360; // 6 segundos de Fiebre Dorada x2
+              playCarnivalSfx('fanfare');
+            }
+            const frenzyMult = frenzyFrames > 0 ? 2 : 1;
+            const gained = t.points * shootCombo * frenzyMult;
             shootScore += gained;
-            shootCombo = Math.min(5, shootCombo + 1);
-            shootComboText.textContent = `🔥 Racha: x${shootCombo}`;
+            shootShake = t.points >= 75 ? 9 : 4;
+            shootComboText.textContent = frenzyFrames > 0 ? `⚡ FIEBRE x${shootCombo * 2}` : `🔥 Racha: x${shootCombo}`;
             shootRoundScore.textContent = `🎯 Ronda: ${shootScore} pts`;
-            playCarnivalSfx(t.points >= 60 ? 'gold' : 'pop');
-            spawnHitBurst(t.x, t.y, t.color, `+${gained}`);
+            playCarnivalSfx(t.points >= 75 ? 'gold' : 'pop', 0.95 + shootCombo * 0.08);
+            spawnHitBurst(t.x, t.y, t.color, `+${gained}${frenzyFrames > 0 ? '⚡' : ''}`);
             break;
           }
         }
@@ -1733,25 +1954,69 @@
       });
 
       function renderShootingLoop() {
+        requestAnimationFrame(renderShootingLoop);
+        if (!visibleCanvases.has('shootingCanvas') && !shootActive) return;
+
         const w = shootingCanvas.width;
         const h = shootingCanvas.height;
+        sCtx.save();
+
+        if (shootShake > 0) {
+          sCtx.translate((Math.random() - 0.5) * shootShake, (Math.random() - 0.5) * shootShake);
+          shootShake *= 0.82;
+          if (shootShake < 0.4) shootShake = 0;
+        }
+
+        if (frenzyFrames > 0) {
+          frenzyFrames -= 1;
+          galleryTopbar.classList.add('frenzy');
+          if (frenzyFrames === 0) galleryTopbar.classList.remove('frenzy');
+        }
+
         sCtx.clearRect(0, 0, w, h);
 
-        sCtx.fillStyle = '#0d0924';
+        // Fondo de caseta con focos cálidos
+        sCtx.fillStyle = frenzyFrames > 0 ? '#24112e' : '#0b0820';
         sCtx.fillRect(0, 0, w, h);
 
+        // Haces de luz de reflectores
+        const spotGrad = sCtx.createRadialGradient(w / 2, 0, 20, w / 2, 160, 360);
+        spotGrad.addColorStop(0, frenzyFrames > 0 ? 'rgba(251, 191, 36, 0.28)' : 'rgba(56, 189, 248, 0.16)');
+        spotGrad.addColorStop(1, 'transparent');
+        sCtx.fillStyle = spotGrad;
+        sCtx.fillRect(0, 0, w, h);
+
+        // Repisa superior y canal de agua con olas
         sCtx.fillStyle = '#1e293b';
-        sCtx.fillRect(0, 148, w, 14);
-        sCtx.fillStyle = '#0284c7';
-        sCtx.fillRect(0, 292, w, 98);
+        sCtx.fillRect(0, 155, w, 14);
+
+        const waveOffset = Date.now() * 0.005;
+        sCtx.fillStyle = '#0369a1';
+        sCtx.fillRect(0, 305, w, 105);
         sCtx.fillStyle = '#38bdf8';
-        sCtx.fillRect(0, 290, w, 5);
+        sCtx.beginPath();
+        sCtx.moveTo(0, 305);
+        for (let wx = 0; wx <= w; wx += 20) {
+          sCtx.lineTo(wx, 305 + Math.sin(wx * 0.04 + waveOffset) * 4);
+        }
+        sCtx.lineTo(w, 314);
+        sCtx.lineTo(0, 314);
+        sCtx.closePath();
+        sCtx.fill();
+
+        // Cortinas rojas laterales
+        sCtx.fillStyle = '#991b1b';
+        sCtx.fillRect(0, 0, 24, h);
+        sCtx.fillRect(w - 24, 0, 24, h);
 
         for (const t of shootTargets) {
           if (shootActive) {
-            t.x += t.vx;
-            if (t.x > w + 35) t.x = -35;
-            if (t.x < -35) t.x = w + 35;
+            const speedBoost = frenzyFrames > 0 ? 1.25 : 1;
+            t.x += t.vx * speedBoost;
+            t.phase += 0.06;
+            t.y = t.baseY + Math.sin(t.phase) * 7;
+            if (t.x > w + 38) t.x = -38;
+            if (t.x < -38) t.x = w + 38;
           }
           if (t.hitCooldown > 0) {
             t.hitCooldown -= 1;
@@ -1760,42 +2025,50 @@
 
           sCtx.save();
           sCtx.translate(t.x, t.y);
-          if (t.kind === 'balloon' || t.kind === 'heart') {
-            sCtx.strokeStyle = 'rgba(255,255,255,0.45)';
+          if (t.kind === 'balloon' || t.kind === 'gift') {
+            sCtx.strokeStyle = 'rgba(255,255,255,0.5)';
             sCtx.beginPath();
             sCtx.moveTo(0, 22);
-            sCtx.lineTo(0, 50);
+            sCtx.lineTo(0, 48);
             sCtx.stroke();
 
             sCtx.fillStyle = t.color;
             sCtx.beginPath();
-            sCtx.ellipse(0, 0, 21, 26, 0, 0, Math.PI * 2);
+            sCtx.ellipse(0, 0, 22, 27, 0, 0, Math.PI * 2);
             sCtx.fill();
 
             sCtx.fillStyle = '#ffffff';
-            sCtx.font = 'bold 14px Plus Jakarta Sans, sans-serif';
+            sCtx.font = 'bold 15px Plus Jakarta Sans, sans-serif';
             sCtx.textAlign = 'center';
-            sCtx.fillText(t.kind === 'heart' ? '💛' : '★', 0, 5);
+            sCtx.fillText(t.kind === 'gift' ? '🎁' : '★', 0, 5);
           } else {
-            sCtx.fillStyle = t.color;
+            // Patito de feria (o Patito Satoru con gafas oscuras)
+            sCtx.fillStyle = t.kind === 'gojo-duck' ? '#f8fafc' : t.color;
             sCtx.beginPath();
-            sCtx.ellipse(0, 6, 24, 16, 0, 0, Math.PI * 2);
+            sCtx.ellipse(0, 6, 25, 17, 0, 0, Math.PI * 2);
             sCtx.fill();
             sCtx.beginPath();
-            sCtx.arc(-8, -11, 12, 0, Math.PI * 2);
+            sCtx.arc(-8, -12, 13, 0, Math.PI * 2);
             sCtx.fill();
+
             sCtx.fillStyle = '#f97316';
             sCtx.beginPath();
-            sCtx.ellipse(-21, -10, 7, 4, 0, 0, Math.PI * 2);
+            sCtx.ellipse(-22, -11, 8, 4.5, 0, 0, Math.PI * 2);
             sCtx.fill();
-            sCtx.fillStyle = '#0f172a';
-            sCtx.beginPath();
-            sCtx.arc(-11, -13, 2.2, 0, Math.PI * 2);
-            sCtx.fill();
-            if (t.kind === 'gold-duck') {
+
+            if (t.kind === 'gojo-duck') {
+              // Gafas oscuras estilo Satoru
               sCtx.fillStyle = '#0f172a';
+              sCtx.fillRect(-19, -16, 16, 6);
+              sCtx.fillStyle = '#38bdf8';
               sCtx.font = 'bold 10px sans-serif';
-              sCtx.fillText('VIP', 4, 9);
+              sCtx.textAlign = 'center';
+              sCtx.fillText('∞', 5, 10);
+            } else {
+              sCtx.fillStyle = '#0f172a';
+              sCtx.beginPath();
+              sCtx.arc(-11, -14, 2.3, 0, Math.PI * 2);
+              sCtx.fill();
             }
           }
           sCtx.restore();
@@ -1812,13 +2085,13 @@
           }
           sCtx.globalAlpha = p.alpha;
           if (p.text) {
-            sCtx.fillStyle = '#ffffff';
-            sCtx.font = 'bold 15px Plus Jakarta Sans, sans-serif';
-            sCtx.fillText(p.text, p.x - 14, p.y - 8);
+            sCtx.fillStyle = '#fde047';
+            sCtx.font = 'bold 17px Plus Jakarta Sans, sans-serif';
+            sCtx.fillText(p.text, p.x - 16, p.y - 10);
           } else {
             sCtx.fillStyle = p.color;
             sCtx.beginPath();
-            sCtx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+            sCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
             sCtx.fill();
           }
           sCtx.globalAlpha = 1;
@@ -1834,81 +2107,146 @@
         }
 
         if (crosshair.visible && shootActive) {
-          sCtx.strokeStyle = '#38bdf8';
-          sCtx.lineWidth = 2;
+          sCtx.strokeStyle = frenzyFrames > 0 ? '#fbbf24' : '#38bdf8';
+          sCtx.lineWidth = 2.2;
           sCtx.beginPath();
-          sCtx.arc(crosshair.x, crosshair.y, 16, 0, Math.PI * 2);
-          sCtx.moveTo(crosshair.x - 22, crosshair.y);
-          sCtx.lineTo(crosshair.x + 22, crosshair.y);
-          sCtx.moveTo(crosshair.x, crosshair.y - 22);
-          sCtx.lineTo(crosshair.x, crosshair.y + 22);
+          sCtx.arc(crosshair.x, crosshair.y, 17, 0, Math.PI * 2);
+          sCtx.moveTo(crosshair.x - 24, crosshair.y);
+          sCtx.lineTo(crosshair.x + 24, crosshair.y);
+          sCtx.moveTo(crosshair.x, crosshair.y - 24);
+          sCtx.lineTo(crosshair.x, crosshair.y + 24);
           sCtx.stroke();
         }
 
-        requestAnimationFrame(renderShootingLoop);
+        sCtx.restore();
       }
       renderShootingLoop();
 
-      // ================= ATRACCIÓN 3: MARTILLO DE FUERZA =================
+      // ================= ATRACCIÓN 3: MARTILLO DE FUERZA (2 FASES) =================
       const strikerCanvas = document.getElementById('strikerCanvas');
+      canvasObserver.observe(strikerCanvas);
       const kCtx = strikerCanvas.getContext('2d');
       const strikerBarFill = document.getElementById('strikerBarFill');
       const strikerRankLabel = document.getElementById('strikerRankLabel');
+      const strikerInstructionText = document.getElementById('strikerInstructionText');
       const strikerFeedback = document.getElementById('strikerFeedback');
       const smashHammerBtn = document.getElementById('smashHammerBtn');
 
       let gaugeVal = 0;
       let gaugeDir = 1;
+      let strikerPhase = 'aim'; // 'aim' | 'boost' | 'cooldown'
+      let boostFramesLeft = 0;
       let puckHeight = 0;
       let targetPuck = 0;
+      let malletAngle = -0.9; // -0.9 arriba, 0 golpeando
       let bellRingTimer = 0;
+      let blackFlashActive = false;
+      let hammerSparks = [];
 
-      smashHammerBtn.addEventListener('pointerdown', (e) => {
-        startDayMusic();
-        const power = Math.round(gaugeVal);
-        const isBlackFlash = power >= 74 && power <= 96;
-        const effectivePower = isBlackFlash ? 100 : power;
-        targetPuck = effectivePower;
+      function spawnHammerSparks(x, y, isBlackFlash) {
+        for (let i = 0; i < 24; i++) {
+          const a = -Math.PI + Math.random() * Math.PI;
+          const sp = 2 + Math.random() * 5;
+          hammerSparks.push({
+            x, y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            alpha: 1,
+            color: isBlackFlash ? (i % 2 === 0 ? '#ef4444' : '#09090b') : '#fbbf24'
+          });
+        }
+      }
 
-        if (effectivePower >= 95) {
+      function finishHammerStrike(e) {
+        strikerPhase = 'cooldown';
+        smashHammerBtn.classList.remove('boost-phase');
+        smashHammerBtn.textContent = '⚡ ¡GOLPEAR CON EL MARTILLO!';
+        strikerInstructionText.innerHTML = 'Detén la barra en la franja dorada para activar el <strong>Destello Negro</strong> y luego toca rápido para multiplicar la fuerza.';
+
+        const finalPct = Math.min(100, Math.round(targetPuck));
+        if (finalPct >= 95) {
           playCarnivalSfx('bell');
-          bellRingTimer = 45;
-          const pts = isBlackFlash ? 150 : 110;
+          bellRingTimer = 55;
+          const pts = blackFlashActive ? 180 : 120;
           addPoints(pts);
-          strikerRankLabel.textContent = isBlackFlash
-            ? '⚡ ¡DESTELLO NEGRO! CAMPANA MAX 🔔'
+          strikerRankLabel.textContent = blackFlashActive
+            ? '⚡ ¡DESTELLO NEGRO! CAMPANA DESTROZADA 🔔'
             : '🔔 ¡HICISTE SONAR LA CAMPANA!';
-          strikerFeedback.textContent = `¡Golpe épico de ${effectivePower}%! Ganaste +${pts} puntos ⭐`;
-          if (window.emitCursedWave) {
-            window.emitCursedWave(e.clientX, e.clientY, 26);
+          strikerFeedback.textContent = `¡Potencia máxima ${finalPct}%! Ganaste +${pts} puntos ⭐`;
+          if (window.emitCursedWave && e) {
+            window.emitCursedWave(e.clientX, e.clientY, 28);
           }
-        } else if (effectivePower >= 65) {
+        } else if (finalPct >= 68) {
           playCarnivalSfx('gold');
-          addPoints(60);
+          addPoints(65);
           strikerRankLabel.textContent = '🔥 ¡Modo Gojo! Casi en la cima';
-          strikerFeedback.textContent = `Potencia: ${effectivePower}% (+60 pts). ¡Apunta a la franja dorada!`;
+          strikerFeedback.textContent = `Subiste hasta ${finalPct}% (+65 pts). ¡Toca más rápido en la Fase 2!`;
         } else {
           playCarnivalSfx('thud');
           addPoints(25);
           strikerRankLabel.textContent = '🍟 Calentando motores...';
-          strikerFeedback.textContent = `Potencia: ${effectivePower}% (+25 pts). ¡Inténtalo en la zona dorada!`;
+          strikerFeedback.textContent = `Subiste hasta ${finalPct}% (+25 pts). ¡Apunta a la franja dorada!`;
         }
 
-        if (effectivePower > fairState.bestHammer) {
-          fairState.bestHammer = effectivePower;
+        if (finalPct > fairState.bestHammer) {
+          fairState.bestHammer = finalPct;
           saveFairState();
+        }
+
+        setTimeout(() => {
+          strikerPhase = 'aim';
+          blackFlashActive = false;
+        }, 1200);
+      }
+
+      smashHammerBtn.addEventListener('pointerdown', (e) => {
+        startDayMusic();
+        if (strikerPhase === 'aim') {
+          const power = Math.round(gaugeVal);
+          blackFlashActive = power >= 72 && power <= 96;
+          targetPuck = blackFlashActive ? 74 : Math.max(28, Math.round(power * 0.72));
+          malletAngle = 0;
+          playCarnivalSfx('thud', blackFlashActive ? 1.3 : 1);
+          spawnHammerSparks(160, 355, blackFlashActive);
+
+          strikerPhase = 'boost';
+          boostFramesLeft = 150; // 2.5 segundos de toque rápido
+          smashHammerBtn.classList.add('boost-phase');
+          smashHammerBtn.textContent = '🔥 ¡TOCA RÁPIDO PARA IMPULSAR! 🔥';
+          strikerRankLabel.textContent = blackFlashActive
+            ? '⚡ ¡DESTELLO NEGRO ACTIVADO! ¡IMPULSA!'
+            : '💥 ¡BOMBEA ENERGÍA HACIA ARRIBA!';
+          strikerInstructionText.innerHTML = '<strong>¡Dale varios toques seguidos ahora mismo</strong> antes de que se acabe el impulso!';
+        } else if (strikerPhase === 'boost') {
+          targetPuck = Math.min(100, targetPuck + (blackFlashActive ? 6.5 : 5.2));
+          playCarnivalSfx('pop', 1 + targetPuck / 180);
+          spawnHammerSparks(160, 342 - (puckHeight / 100) * 276, blackFlashActive);
         }
       });
 
       function renderStrikerLoop() {
-        gaugeVal += 1.65 * gaugeDir;
-        if (gaugeVal >= 100) { gaugeVal = 100; gaugeDir = -1; }
-        if (gaugeVal <= 0) { gaugeVal = 0; gaugeDir = 1; }
-        strikerBarFill.style.width = `${gaugeVal}%`;
+        requestAnimationFrame(renderStrikerLoop);
+        if (!visibleCanvases.has('strikerCanvas') && strikerPhase === 'aim') return;
 
-        puckHeight += (targetPuck - puckHeight) * 0.14;
-        if (Math.abs(targetPuck - puckHeight) < 1.2) {
-          targetPuck = Math.max(0, targetPuck - 0.85);
+        if (strikerPhase === 'aim') {
+          gaugeVal += 1.9 * gaugeDir;
+          if (gaugeVal >= 100) { gaugeVal = 100; gaugeDir = -1; }
+          if (gaugeVal <= 0) { gaugeVal = 0; gaugeDir = 1; }
+          strikerBarFill.style.width = `${gaugeVal}%`;
+          malletAngle += (-0.9 - malletAngle) * 0.1;
+        } else if (strikerPhase === 'boost') {
+          boostFramesLeft -= 1;
+          strikerBarFill.style.width = `${(boostFramesLeft / 150) * 100}%`;
+          if (boostFramesLeft <= 0) {
+            finishHammerStrike();
+          }
+        } else {
+          malletAngle += (-0.9 - malletAngle) * 0.08;
+        }
+
+        puckHeight += (targetPuck - puckHeight) * 0.18;
+        if (strikerPhase === 'aim') {
+          targetPuck = Math.max(0, targetPuck - 1.1);
         }
         if (bellRingTimer > 0) bellRingTimer -= 1;
 
@@ -1916,9 +2254,10 @@
         const h = strikerCanvas.height;
         kCtx.clearRect(0, 0, w, h);
 
-        kCtx.fillStyle = '#0b0820';
+        kCtx.fillStyle = blackFlashActive && strikerPhase === 'boost' ? '#1c0612' : '#0b0820';
         kCtx.fillRect(0, 0, w, h);
 
+        // Columna de la torre
         const colX = w / 2 - 16;
         kCtx.fillStyle = '#1e293b';
         kCtx.beginPath();
@@ -1928,10 +2267,10 @@
         const fillH = (puckHeight / 100) * 276;
         const barGrad = kCtx.createLinearGradient(0, 345, 0, 70);
         barGrad.addColorStop(0, '#38bdf8');
-        barGrad.addColorStop(0.6, '#a855f7');
+        barGrad.addColorStop(0.55, '#a855f7');
         barGrad.addColorStop(1, '#fbbf24');
         kCtx.fillStyle = barGrad;
-        kCtx.fillRect(w / 2 - 6, 345 - fillH, 12, fillH);
+        kCtx.fillRect(w / 2 - 7, 345 - fillH, 14, fillH);
 
         const labels = [
           { pct: 95, txt: 'CAMPANA 🔔' },
@@ -1947,35 +2286,320 @@
           kCtx.fillText(l.txt, w / 2 + 24, ly + 3);
         });
 
-        const shake = bellRingTimer > 0 ? Math.sin(bellRingTimer * 1.4) * 5 : 0;
+        // Campana superior
+        const shake = bellRingTimer > 0 ? Math.sin(bellRingTimer * 1.5) * 6 : 0;
         kCtx.save();
         kCtx.translate(w / 2 + shake, 42);
+        if (bellRingTimer > 0) {
+          kCtx.shadowColor = '#fde047';
+          kCtx.shadowBlur = 22;
+        }
         kCtx.fillStyle = bellRingTimer > 0 ? '#fde047' : '#fbbf24';
         kCtx.beginPath();
         kCtx.arc(0, 0, 22, Math.PI, 0);
-        kCtx.lineTo(25, 14);
-        kCtx.lineTo(-25, 14);
+        kCtx.lineTo(26, 15);
+        kCtx.lineTo(-26, 15);
         kCtx.closePath();
         kCtx.fill();
         kCtx.restore();
 
+        // Disco
         const puckY = 342 - fillH;
-        kCtx.fillStyle = '#f43f5e';
+        kCtx.fillStyle = blackFlashActive ? '#ef4444' : '#f43f5e';
         kCtx.beginPath();
-        kCtx.roundRect(w / 2 - 20, puckY - 7, 40, 14, 6);
+        kCtx.roundRect(w / 2 - 22, puckY - 7, 44, 14, 6);
         kCtx.fill();
 
+        // Base de impacto
         kCtx.fillStyle = '#f43f5e';
         kCtx.beginPath();
         kCtx.roundRect(w / 2 - 48, 355, 96, 26, 12);
         kCtx.fill();
 
-        requestAnimationFrame(renderStrikerLoop);
+        // Mazo animado golpeando la base
+        kCtx.save();
+        kCtx.translate(w / 2 - 58, 358);
+        kCtx.rotate(malletAngle);
+        kCtx.fillStyle = '#94a3b8';
+        kCtx.fillRect(0, -4, 52, 8);
+        kCtx.fillStyle = '#fbbf24';
+        kCtx.beginPath();
+        kCtx.roundRect(42, -16, 22, 32, 6);
+        kCtx.fill();
+        kCtx.restore();
+
+        // Chispas de Destello Negro / oro
+        for (let i = hammerSparks.length - 1; i >= 0; i--) {
+          const sp = hammerSparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.14;
+          sp.alpha -= 0.03;
+          if (sp.alpha <= 0) {
+            hammerSparks.splice(i, 1);
+            continue;
+          }
+          kCtx.globalAlpha = sp.alpha;
+          kCtx.fillStyle = sp.color;
+          kCtx.beginPath();
+          kCtx.arc(sp.x, sp.y, 4, 0, Math.PI * 2);
+          kCtx.fill();
+          kCtx.globalAlpha = 1;
+        }
       }
       renderStrikerLoop();
 
-      // ================= ATRACCIÓN 4: RULETA DE ANTOJOS Y PLANES =================
+      // ================= ATRACCIÓN 4: MÁQUINA DE GARRA =================
+      const clawCanvas = document.getElementById('clawCanvas');
+      canvasObserver.observe(clawCanvas);
+      const cCtx = clawCanvas.getContext('2d');
+      const clawFeedback = document.getElementById('clawFeedback');
+
+      let clawX = 340;
+      let clawVelX = 0;
+      let clawDropLen = 36;
+      let clawAngle = 0;
+      let clawPhase = 'idle'; // 'idle' | 'dropping' | 'grabbing' | 'rising' | 'delivering'
+      let grabbedItem = null;
+      let moveDir = 0;
+
+      const CLAW_ITEMS = [
+        { id: 'c_osito', emoji: '🧸', name: 'Osito Satoru', x: 175, y: 335, pts: 110, color: '#38bdf8', caught: false },
+        { id: 'c_salchi', emoji: '🍟', name: 'Salchipapa Dorada', x: 270, y: 342, pts: 140, color: '#f43f5e', caught: false },
+        { id: 'c_corazon', emoji: '💖', name: 'Corazón Infinito', x: 375, y: 332, pts: 150, color: '#ec4899', caught: false },
+        { id: 'c_corona', emoji: '👑', name: 'Corona VIP', x: 480, y: 340, pts: 180, color: '#fbbf24', caught: false },
+        { id: 'c_helado', emoji: '🍦', name: 'Helado Estelar', x: 575, y: 336, pts: 100, color: '#a855f7', caught: false }
+      ];
+
+      function resetClawMachineIfEmpty() {
+        if (CLAW_ITEMS.every(it => it.caught)) {
+          CLAW_ITEMS.forEach((it, idx) => {
+            it.caught = false;
+            it.x = 175 + idx * 100;
+            it.y = 335 + (idx % 2) * 6;
+          });
+        }
+      }
+
+      function dropClaw() {
+        startDayMusic();
+        if (clawPhase !== 'idle') return;
+        spendToken(1);
+        clawPhase = 'dropping';
+        grabbedItem = null;
+        clawFeedback.textContent = 'Bajando la garra... 🕹️';
+      }
+
+      document.getElementById('clawDropBtn').addEventListener('click', dropClaw);
+
+      const bindMoveBtn = (btnId, dir) => {
+        const btn = document.getElementById(btnId);
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          startDayMusic();
+          moveDir = dir;
+        });
+        btn.addEventListener('pointerup', () => { if (moveDir === dir) moveDir = 0; });
+        btn.addEventListener('pointerleave', () => { if (moveDir === dir) moveDir = 0; });
+      };
+      bindMoveBtn('clawLeftBtn', -1);
+      bindMoveBtn('clawRightBtn', 1);
+
+      // Permitir arrastrar directamente en la vitrina de la garra
+      clawCanvas.addEventListener('pointermove', (e) => {
+        if (e.buttons !== 1 && e.pointerType === 'mouse') return;
+        if (clawPhase !== 'idle') return;
+        const rect = clawCanvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * clawCanvas.width;
+        const target = Math.max(145, Math.min(605, mx));
+        clawVelX = (target - clawX) * 0.25;
+        clawX = target;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!visibleCanvases.has('clawCanvas')) return;
+        if (e.key === 'ArrowLeft') moveDir = -1;
+        if (e.key === 'ArrowRight') moveDir = 1;
+        if (e.key === ' ' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          dropClaw();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' && moveDir === -1) moveDir = 0;
+        if (e.key === 'ArrowRight' && moveDir === 1) moveDir = 0;
+      });
+
+      function renderClawLoop() {
+        requestAnimationFrame(renderClawLoop);
+        if (!visibleCanvases.has('clawCanvas') && clawPhase === 'idle') return;
+
+        const w = clawCanvas.width;
+        const h = clawCanvas.height;
+
+        if (clawPhase === 'idle') {
+          if (moveDir !== 0) {
+            clawVelX = moveDir * 4.2;
+            clawX = Math.max(145, Math.min(605, clawX + clawVelX));
+            if (Math.random() < 0.25) playCarnivalSfx('claw', 1.1);
+          } else {
+            clawVelX *= 0.82;
+          }
+        } else if (clawPhase === 'dropping') {
+          clawDropLen += 5.5;
+          if (clawDropLen >= 265) {
+            clawDropLen = 265;
+            clawPhase = 'grabbing';
+            // Revisar si atrapó algún peluche cercano
+            let closest = null;
+            let bestDist = 44;
+            for (const it of CLAW_ITEMS) {
+              if (it.caught) continue;
+              const d = Math.abs(it.x - clawX);
+              if (d < bestDist) {
+                bestDist = d;
+                closest = it;
+              }
+            }
+            if (closest) {
+              grabbedItem = closest;
+              playCarnivalSfx('pop', 1.25);
+            } else {
+              playCarnivalSfx('thud', 0.8);
+            }
+            setTimeout(() => { clawPhase = 'rising'; }, 240);
+          }
+        } else if (clawPhase === 'rising') {
+          clawDropLen -= 4.8;
+          if (grabbedItem) {
+            grabbedItem.x = clawX;
+            grabbedItem.y = 48 + clawDropLen + 26;
+          }
+          if (clawDropLen <= 36) {
+            clawDropLen = 36;
+            if (grabbedItem) {
+              clawPhase = 'delivering';
+            } else {
+              clawPhase = 'idle';
+              clawFeedback.textContent = '¡Casi! Alinea un poco mejor la garra y vuelve a intentar 🎯';
+            }
+          }
+        } else if (clawPhase === 'delivering') {
+          clawX += (82 - clawX) * 0.09;
+          if (grabbedItem) {
+            grabbedItem.x = clawX;
+            grabbedItem.y = 48 + clawDropLen + 26;
+          }
+          if (Math.abs(clawX - 82) < 6) {
+            grabbedItem.caught = true;
+            addPoints(grabbedItem.pts);
+            if (!fairState.clawPlushies.includes(grabbedItem.name)) {
+              fairState.clawPlushies.push(grabbedItem.name);
+            }
+            saveFairState();
+            playCarnivalSfx('gold');
+            clawFeedback.innerHTML = `🎉 ¡Atrapaste <strong>${grabbedItem.emoji} ${grabbedItem.name}</strong> (+${grabbedItem.pts} ⭐)!`;
+            grabbedItem = null;
+            clawPhase = 'idle';
+            clawX = 220;
+            resetClawMachineIfEmpty();
+          }
+        }
+
+        // Balanceo físico de la garra
+        clawAngle = Math.sin(Date.now() * 0.006) * 0.03 + clawVelX * 0.04;
+
+        cCtx.clearRect(0, 0, w, h);
+        cCtx.fillStyle = '#0d0722';
+        cCtx.fillRect(0, 0, w, h);
+
+        // Riel superior
+        cCtx.fillStyle = '#334155';
+        cCtx.fillRect(30, 32, w - 60, 12);
+        cCtx.fillStyle = '#fbbf24';
+        cCtx.fillRect(30, 30, w - 60, 3);
+
+        // Buzón de entrega a la izquierda
+        cCtx.fillStyle = '#1e1b4b';
+        cCtx.fillRect(34, 240, 96, 145);
+        cCtx.strokeStyle = '#fbbf24';
+        cCtx.lineWidth = 2;
+        cCtx.strokeRect(34, 240, 96, 145);
+        cCtx.fillStyle = '#fde68a';
+        cCtx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('PREMIOS', 82, 265);
+        cCtx.fillText('AQUÍ ⬇', 82, 282);
+
+        // Suelo de peluches
+        cCtx.fillStyle = '#171136';
+        cCtx.fillRect(130, 355, w - 160, 30);
+
+        // Dibujar peluches
+        for (const it of CLAW_ITEMS) {
+          if (it.caught) continue;
+          cCtx.save();
+          cCtx.translate(it.x, it.y);
+          cCtx.shadowColor = it.color;
+          cCtx.shadowBlur = 14;
+          cCtx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+          cCtx.beginPath();
+          cCtx.arc(0, 0, 26, 0, Math.PI * 2);
+          cCtx.fill();
+          cCtx.strokeStyle = it.color;
+          cCtx.lineWidth = 2;
+          cCtx.stroke();
+
+          cCtx.font = '26px sans-serif';
+          cCtx.textAlign = 'center';
+          cCtx.textBaseline = 'middle';
+          cCtx.fillText(it.emoji, 0, 1);
+          cCtx.restore();
+        }
+
+        // Carro y cable de la garra
+        cCtx.fillStyle = '#a855f7';
+        cCtx.beginPath();
+        cCtx.roundRect(clawX - 22, 24, 44, 24, 8);
+        cCtx.fill();
+
+        cCtx.save();
+        cCtx.translate(clawX, 48);
+        cCtx.rotate(clawAngle);
+
+        cCtx.strokeStyle = '#cbd5e1';
+        cCtx.lineWidth = 3;
+        cCtx.beginPath();
+        cCtx.moveTo(0, 0);
+        cCtx.lineTo(0, clawDropLen);
+        cCtx.stroke();
+
+        // Pinzas articuladas
+        const openSpread = (clawPhase === 'grabbing' || clawPhase === 'rising' || clawPhase === 'delivering') ? 14 : 26;
+        cCtx.translate(0, clawDropLen);
+        cCtx.strokeStyle = '#fbbf24';
+        cCtx.lineWidth = 4;
+        cCtx.beginPath();
+        cCtx.moveTo(0, 0);
+        cCtx.lineTo(-openSpread, 18);
+        cCtx.lineTo(-openSpread + 8, 34);
+        cCtx.moveTo(0, 0);
+        cCtx.lineTo(openSpread, 18);
+        cCtx.lineTo(openSpread - 8, 34);
+        cCtx.stroke();
+
+        cCtx.fillStyle = '#f43f5e';
+        cCtx.beginPath();
+        cCtx.arc(0, 0, 8, 0, Math.PI * 2);
+        cCtx.fill();
+        cCtx.restore();
+      }
+      renderClawLoop();
+
+      // ================= ATRACCIÓN 5: RULETA CON PINES FÍSICOS =================
       const wheelCanvas = document.getElementById('wheelCanvas');
+      canvasObserver.observe(wheelCanvas);
       const wCtx = wheelCanvas.getContext('2d');
       const spinWheelBtn = document.getElementById('spinWheelBtn');
       const wheelResultBanner = document.getElementById('wheelResultBanner');
@@ -1995,6 +2619,7 @@
       let wheelVel = 0;
       let wheelSpinning = false;
       let lastTickSlice = -1;
+      let flapperKick = 0;
 
       function triggerWheelSpin(initialVel = null) {
         startDayMusic();
@@ -2002,7 +2627,7 @@
         spendToken(1);
         wheelSpinning = true;
         spinWheelBtn.disabled = true;
-        wheelVel = initialVel || (0.28 + Math.random() * 0.16);
+        wheelVel = initialVel || (0.31 + Math.random() * 0.16);
         wheelResultBanner.textContent = 'Girando la ruleta de la feria... ✨';
       }
 
@@ -2024,10 +2649,13 @@
         const endAngle = Math.atan2(e.clientY - cy, e.clientX - cx);
         const delta = Math.abs(endAngle - dragStartAngle);
         dragStartAngle = null;
-        triggerWheelSpin(delta > 0.15 ? 0.36 : null);
+        triggerWheelSpin(delta > 0.15 ? 0.38 : null);
       });
 
       function renderWheelLoop() {
+        requestAnimationFrame(renderWheelLoop);
+        if (!visibleCanvases.has('wheelCanvas') && !wheelSpinning) return;
+
         const w = wheelCanvas.width;
         const h = wheelCanvas.height;
         const cx = w / 2;
@@ -2043,6 +2671,7 @@
           const currentSlice = Math.floor(norm / sliceAngle);
           if (currentSlice !== lastTickSlice) {
             lastTickSlice = currentSlice;
+            flapperKick = 0.48;
             playCarnivalSfx('tick');
           }
 
@@ -2065,17 +2694,18 @@
           }
         }
 
+        flapperKick *= 0.82;
         wCtx.clearRect(0, 0, w, h);
 
         wCtx.fillStyle = '#1e293b';
         wCtx.beginPath();
-        wCtx.arc(cx, cy, r + 14, 0, Math.PI * 2);
+        wCtx.arc(cx, cy, r + 15, 0, Math.PI * 2);
         wCtx.fill();
 
         wCtx.strokeStyle = '#fbbf24';
         wCtx.lineWidth = 4;
         wCtx.beginPath();
-        wCtx.arc(cx, cy, r + 12, 0, Math.PI * 2);
+        wCtx.arc(cx, cy, r + 13, 0, Math.PI * 2);
         wCtx.stroke();
 
         const sliceAngle = (Math.PI * 2) / WHEEL_SLICES.length;
@@ -2090,9 +2720,17 @@
           wCtx.closePath();
           wCtx.fill();
 
-          wCtx.strokeStyle = 'rgba(15, 23, 42, 0.7)';
+          wCtx.strokeStyle = 'rgba(15, 23, 42, 0.72)';
           wCtx.lineWidth = 2;
           wCtx.stroke();
+
+          // Pin metálico en el borde de cada gajo
+          const px = cx + Math.cos(start) * (r - 6);
+          const py = cy + Math.sin(start) * (r - 6);
+          wCtx.fillStyle = '#fde047';
+          wCtx.beginPath();
+          wCtx.arc(px, py, 4, 0, Math.PI * 2);
+          wCtx.fill();
 
           wCtx.save();
           wCtx.translate(cx, cy);
@@ -2100,19 +2738,22 @@
           wCtx.fillStyle = '#ffffff';
           wCtx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
           wCtx.textAlign = 'right';
-          wCtx.fillText(sl.label, r - 16, 5);
+          wCtx.fillText(sl.label, r - 18, 5);
           wCtx.restore();
         });
 
+        // Puntero superior que rebota con los pines
+        wCtx.save();
+        wCtx.translate(cx, cy - r - 14);
+        wCtx.rotate(-flapperKick);
         wCtx.fillStyle = '#ffffff';
         wCtx.beginPath();
-        wCtx.moveTo(cx, cy - r + 8);
-        wCtx.lineTo(cx - 14, cy - r - 18);
-        wCtx.lineTo(cx + 14, cy - r - 18);
+        wCtx.moveTo(0, 24);
+        wCtx.lineTo(-14, -4);
+        wCtx.lineTo(14, -4);
         wCtx.closePath();
         wCtx.fill();
-
-        requestAnimationFrame(renderWheelLoop);
+        wCtx.restore();
       }
       renderWheelLoop();
 
@@ -2167,8 +2808,9 @@
         passSummaryBox.innerHTML = `
           <strong>🎟️ Resumen de tu Noche en la Feria:</strong><br/>
           Planes de ruleta: <strong>${fairState.wheelPlans.length ? fairState.wheelPlans.join(', ') : 'Aún por girar'}</strong> •
-          Premios canjeados: <strong>${ownedNames.length ? ownedNames.join(', ') : 'Ninguno todavía'}</strong><br/>
-          Récord Tiro al Blanco: <strong>${fairState.bestShooting} pts</strong> • Fuerza Martillo: <strong>${fairState.bestHammer}%</strong>
+          Garra: <strong>${fairState.clawPlushies.length ? fairState.clawPlushies.join(', ') : 'Sin peluches aún'}</strong><br/>
+          Premios canjeados: <strong>${ownedNames.length ? ownedNames.join(', ') : 'Ninguno todavía'}</strong> •
+          Tiro: <strong>${fairState.bestShooting} pts</strong> • Martillo: <strong>${fairState.bestHammer}%</strong>
         `;
       }
 
@@ -2188,7 +2830,8 @@
         const summary = [
           `Puntos: ${fairState.points}`,
           `Planes Ruleta: ${fairState.wheelPlans.join(', ') || 'Sin girar'}`,
-          `Premios: ${ownedNames.join(', ') || 'Ninguno'}`,
+          `Garra: ${fairState.clawPlushies.join(', ') || 'Ninguno'}`,
+          `Premios Caseta: ${ownedNames.join(', ') || 'Ninguno'}`,
           `Tiro: ${fairState.bestShooting} pts`,
           `Martillo: ${fairState.bestHammer}%`
         ].join(' | ');
