@@ -6,7 +6,7 @@
   <title>5 de Diciembre • La Gran Feria Nocturna</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/animations.css" />
   <link rel="stylesheet" href="../css/day-page.css" />
@@ -541,14 +541,14 @@
       background: rgba(56, 189, 248, 0.24);
     }
 
-    /* ================= NOVELA GRÁFICA EN LA RUEDA ESTELAR ================= */
+    /* ================= NOVELA GRÁFICA 3.0 EN LA RUEDA ESTELAR ================= */
     .vn-theater-shell {
       max-width: 680px;
       margin: 18px auto 0;
       border-radius: 24px;
-      background: linear-gradient(165deg, rgba(14, 9, 32, 0.98), rgba(34, 11, 46, 0.98));
-      border: 1.5px solid rgba(251, 191, 36, 0.52);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 28px rgba(244, 63, 94, 0.14);
+      background: linear-gradient(165deg, rgba(12, 8, 28, 0.98), rgba(32, 10, 44, 0.98));
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 34px rgba(244, 63, 94, 0.16);
       overflow: hidden;
       display: none;
       animation: domainReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -565,7 +565,7 @@
       align-items: center;
       gap: 8px;
       padding: 11px 16px;
-      background: rgba(9, 5, 22, 0.92);
+      background: rgba(8, 5, 20, 0.94);
       border-bottom: 1px solid rgba(251, 191, 36, 0.28);
       font-size: 0.78rem;
       font-weight: 700;
@@ -594,13 +594,13 @@
       height: 100%;
       width: 6%;
       background: linear-gradient(90deg, #38bdf8, #f43f5e, #fbbf24);
-      transition: width 0.4s ease;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .vn-art-frame {
       position: relative;
       width: 100%;
-      background: #080518;
+      background: #070415;
       border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -616,14 +616,26 @@
       position: absolute;
       top: 10px;
       right: 12px;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(9, 7, 24, 0.78);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(9, 7, 24, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.38);
       color: #fef3c7;
       font-size: 0.72rem;
       font-weight: 600;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
+    }
+
+    .vn-interactive-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(9, 7, 24, 0.65);
+      color: rgba(226, 232, 240, 0.78);
+      font-size: 0.68rem;
+      pointer-events: none;
     }
 
     .vn-keepsake-bar {
@@ -644,26 +656,27 @@
     }
 
     .vn-dialogue-box {
-      padding: 16px 18px 18px;
+      padding: 18px 20px 20px;
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
+      background: linear-gradient(180deg, rgba(16, 10, 36, 0.65), rgba(10, 6, 24, 0.92));
     }
 
     .vn-speaker-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .vn-speaker-tag {
       display: inline-block;
       padding: 4px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       background: rgba(56, 189, 248, 0.2);
       border: 1px solid rgba(56, 189, 248, 0.5);
@@ -694,10 +707,11 @@
     }
 
     .vn-dialogue-text {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: #f8fafc;
-      line-height: 1.65;
-      min-height: 66px;
+      line-height: 1.7;
+      min-height: 74px;
+      letter-spacing: 0.1px;
     }
 
     .vn-dialogue-text.narrador-style {
@@ -741,7 +755,7 @@
       align-items: center;
       gap: 8px;
       padding: 12px 16px 14px;
-      background: rgba(8, 5, 20, 0.85);
+      background: rgba(8, 5, 20, 0.9);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -1004,8 +1018,8 @@
       .prizes-grid { grid-template-columns: 1fr; }
       .attraction-card { padding: 18px 12px 20px; }
       .mood-gate-card { padding: 20px 14px; }
-      .vn-dialogue-box { padding: 14px 14px 16px; }
-      .vn-dialogue-text { font-size: 0.92rem; }
+      .vn-dialogue-box { padding: 14px 15px 16px; }
+      .vn-dialogue-text { font-size: 0.93rem; }
     }
   </style>
 </head>
@@ -1139,7 +1153,7 @@
         </div>
         <h2 class="attr-title">La Gran Rueda & Episodio 1: "Entre Luces y Alturas"</h2>
         <p class="attr-desc">
-          Sube a una cabina VIP para comenzar el <strong>Episodio 1</strong> de nuestra novela gráfica romántica. A medida que la rueda va dando vueltas en el cielo nocturno, se irá revelando cada escena de la historia ✨
+          Sube a una cabina VIP para comenzar el <strong>Episodio 1</strong> de nuestra novela gráfica. A medida que la rueda gira sobre la ciudad, cada vuelta revela un nuevo fragmento de la noche ✨
         </p>
 
         <div class="stage-canvas-wrap">
@@ -1151,11 +1165,11 @@
           <button type="button" class="fair-btn subtle" id="autoRideToggleBtn">🎡 Auto-giro: OFF</button>
         </div>
 
-        <!-- TEATRO DE NOVELA GRÁFICA SINCRONIZADO CON LA RUEDA -->
+        <!-- TEATRO DE NOVELA GRÁFICA 3.0 SINCRONIZADO CON LA RUEDA -->
         <div class="vn-theater-shell" id="vnTheaterShell">
           <div class="vn-header-bar">
             <span class="vn-ep-badge">📖 EPISODIO 1 • ENTRE LUCES Y ALTURAS</span>
-            <span class="vn-lap-pill" id="vnLapPill">🎡 Vuelta 1 / 4 • 12m</span>
+            <span class="vn-lap-pill" id="vnLapPill">🎡 Vuelta 1 / 4 • 6m</span>
             <span style="color:#fda4af;" id="vnAffinityPill">💖 Conexión: 100%</span>
           </div>
 
@@ -1164,8 +1178,9 @@
           </div>
 
           <div class="vn-art-frame">
-            <canvas id="vnArtCanvas" width="680" height="270"></canvas>
-            <div class="vn-scene-caption" id="vnSceneCaption">Escena 1 / 16 • Abordando</div>
+            <canvas id="vnArtCanvas" width="680" height="300"></canvas>
+            <div class="vn-scene-caption" id="vnSceneCaption">Escena 1 / 18 • Abordando</div>
+            <div class="vn-interactive-hint">✨ Toca la escena para lanzar destellos</div>
           </div>
 
           <div class="vn-keepsake-bar" id="vnKeepsakeBar">
@@ -1502,7 +1517,7 @@
           } else if (type === 'tick') {
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(460, now);
-            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.setValueAtTime(0.045, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
             osc.start(now);
             osc.stop(now + 0.03);
@@ -1691,7 +1706,7 @@
         });
       }, { threshold: 0.05 });
 
-      // ================= ATRACCIÓN 1: LA GRAN RUEDA + NOVELA GRÁFICA 2.0 (60 FPS) =================
+      // ================= ATRACCIÓN 1: LA GRAN RUEDA + MOTOR GRÁFICO 3.0 (NOVELA GRÁFICA) =================
       const ferrisCanvas = document.getElementById('ferrisCanvas');
       canvasObserver.observe(ferrisCanvas);
       const fCtx = ferrisCanvas.getContext('2d');
@@ -1716,108 +1731,120 @@
       const vnKeepsakeBar = document.getElementById('vnKeepsakeBar');
       const downloadVnKeepsakeBtn = document.getElementById('downloadVnKeepsakeBtn');
 
+      const VN_LOGICAL_W = 680;
+      const VN_LOGICAL_H = 300;
+      const vnDpr = Math.min(window.devicePixelRatio || 1, 2);
+      vnArtCanvas.width = VN_LOGICAL_W * vnDpr;
+      vnArtCanvas.height = VN_LOGICAL_H * vnDpr;
+
       const CABIN_COLORS = ['#38bdf8', '#f43f5e', '#fbbf24', '#a855f7', '#34d399', '#fb7185', '#60a5fa', '#facc15'];
 
+      // Guion mejorado del Episodio 1 (18 escenas con ritmo narrativo, sensibilidad y atmósfera)
       const VN_EPISODE_1 = [
         {
-          lap: 1, alt: '6m', heightPct: 0.1, art: 'boarding', mood: 'smile', zoom: 1.0,
-          speaker: 'Narrador', role: 'narrador', caption: 'Vuelta 1 • Embarque',
-          text: 'Las luces doradas de la feria parpadean sobre el muelle de embarque. El encargado abre la cabina #1 y te tiende la mano para subir antes de que la rueda comience a girar.'
+          lap: 1, alt: '4m', heightPct: 0.08, art: 'boarding', mood: 'smile', zoom: 1.0,
+          speaker: 'Narrador', role: 'narrador', caption: 'Vuelta 1 • El Umbral',
+          text: 'El bullicio de la feria parece bajar el volumen en cuanto cruzamos la reja del muelle. El encargado cierra la barra metálica con un clic seco, y la cabina se queda suspendida apenas a un palmo del suelo.'
         },
         {
-          lap: 1, alt: '14m', heightPct: 0.25, art: 'boarding', mood: 'smile', zoom: 1.04,
+          lap: 1, alt: '11m', heightPct: 0.22, art: 'boarding', mood: 'smile', zoom: 1.03,
           speaker: 'Él', role: 'el', caption: 'Vuelta 1 • Despegue',
-          text: '«Prometí que esta noche no íbamos a correr. Cuatro vueltas completas allá arriba, lejos del ruido de abajo... ¿lista para despegar?»'
+          text: '«Cuatro vueltas enteras sin relojes, sin afanes y sin el ruido de abajo... Te dije que esta noche iba a ser solo nuestra. ¿Lista para despegar?»'
         },
         {
-          lap: 1, alt: '24m', heightPct: 0.48, art: 'rising', mood: 'awe', zoom: 1.0,
-          speaker: 'Ella', role: 'ella', caption: 'Vuelta 1 • Ascenso',
-          text: '«Más que lista. Mira cómo se van haciendo chiquitas todas las carpas y las luces de colores desde aquí.»'
+          lap: 1, alt: '20m', heightPct: 0.44, art: 'rising', mood: 'awe', zoom: 1.0,
+          speaker: 'Ella', role: 'ella', caption: 'Vuelta 1 • Primer Ascenso',
+          text: '«Mira cómo las carpas se van volviendo constelaciones de colores... Todo se ve distinto cuando lo miras desde aquí arriba.»'
         },
         {
-          lap: 1, alt: '34m', heightPct: 0.72, art: 'rising', mood: 'shy', zoom: 1.05,
+          lap: 1, alt: '28m', heightPct: 0.62, art: 'rising', mood: 'smile', zoom: 1.04,
+          speaker: 'Él', role: 'el', caption: 'Vuelta 1 • Complicidad',
+          text: '«Especialmente cuando tengo la mejor vista justo al lado mío, y no precisamente mirando por la ventana.»'
+        },
+        {
+          lap: 1, alt: '34m', heightPct: 0.74, art: 'rising', mood: 'shy', zoom: 1.06,
           speaker: 'Narrador', role: 'narrador', caption: 'Vuelta 1 • Decisión 01',
-          text: 'La cabina cruje suavemente al tomar impulso hacia la primera cima y se balancea un poco con la brisa nocturna.',
+          text: 'Una ráfaga de brisa nocturna hace que la cabina se balancee suavemente sobre los cables de acero, arrancando un leve suspiro.',
           choices: [
             {
-              label: '💖 Acercarme un poco más a su lado mirando por la ventana',
+              label: '💖 Acercarme un poco más a su lado mirando las luces',
               tag: 'Se acercó mirando las luces',
               replySpeaker: 'Él',
               replyRole: 'el',
               replyMood: 'smile',
-              replyText: '«Eso es... quédate cerquita. Si el viento mueve la cabina, yo me encargo de que no sientas ni un poquito de vértigo.»',
+              replyText: '«Eso es... quédate así de cerquita. Si el viento mueve la cabina, yo me encargo de que el único vértigo que sientas sea bonito.»',
               bonus: 15
             },
             {
-              label: '✨ Reírme y apoyar mi cabeza cerca de su hombro',
+              label: '✨ Reírme bajito y apoyar mi cabeza cerca de su hombro',
               tag: 'Apoyó su cabeza en su hombro',
               replySpeaker: 'Él',
               replyRole: 'el',
               replyMood: 'shy',
-              replyText: '«Si te vas a poner así de cómoda desde la primera vuelta, voy a pedirle al operador que nos deje dando vueltas toda la noche.»',
+              replyText: '«Si te pones así de cómoda desde la primera vuelta, voy a terminar sobornando al operador para que no baje esta cabina nunca.»',
               bonus: 20
             }
           ]
         },
         {
-          lap: 2, alt: '28m', heightPct: 0.62, art: 'close_glance', mood: 'calm', zoom: 1.0,
-          speaker: 'Narrador', role: 'narrador', caption: 'Vuelta 2 • Luces de Neón',
-          text: 'La rueda completa su primera vuelta y empieza la segunda. El reflejo azul y rosa de los letreros ilumina el interior de la cabina.'
+          lap: 2, alt: '26m', heightPct: 0.58, art: 'close_glance', mood: 'calm', zoom: 1.0,
+          speaker: 'Narrador', role: 'narrador', caption: 'Vuelta 2 • Reflejos de Neón',
+          text: 'Al iniciar la segunda vuelta, el resplandor azul y magenta de los letreros se cuela por el cristal, dibujando destellos cálidos en el interior de la cabina.'
         },
         {
-          lap: 2, alt: '38m', heightPct: 0.82, art: 'close_glance', mood: 'smile', zoom: 1.06,
-          speaker: 'Él', role: 'el', caption: 'Vuelta 2 • Confesión',
-          text: '«¿Sabes qué es lo curioso de venir a una feria contigo? Que aunque haya mil juegos, luces y música por todos lados, yo solo termino prestándote atención a ti.»'
+          lap: 2, alt: '36m', heightPct: 0.78, art: 'close_glance', mood: 'smile', zoom: 1.05,
+          speaker: 'Él', role: 'el', caption: 'Vuelta 2 • Sin Prisas',
+          text: '«¿Sabes qué es lo que más me gusta de estar contigo? Que contigo el silencio nunca incomoda, y cualquier plan sencillo se convierte en mi parte favorita de la semana.»'
         },
         {
-          lap: 2, alt: '42m', heightPct: 0.9, art: 'close_glance', mood: 'shy', zoom: 1.08,
-          speaker: 'Ella', role: 'ella', caption: 'Vuelta 2 • Sonrisa',
-          text: '«Eso suena a frase de protagonista de novela romántica... ¿desde cuándo vienes ensayando ese guion?»'
+          lap: 2, alt: '41m', heightPct: 0.88, art: 'close_glance', mood: 'shy', zoom: 1.07,
+          speaker: 'Ella', role: 'ella', caption: 'Vuelta 2 • Miradas',
+          text: '«Me encanta cómo lo dices tan tranquilo, como si no supieras exactamente el efecto que tienen tus palabras...»'
         },
         {
-          lap: 2, alt: '36m', heightPct: 0.78, art: 'close_glance', mood: 'shy', zoom: 1.1,
+          lap: 2, alt: '38m', heightPct: 0.82, art: 'close_glance', mood: 'shy', zoom: 1.09,
           speaker: 'Él', role: 'el', caption: 'Vuelta 2 • Decisión 02',
-          text: '«No hay ningún guion, lo juro. Es lo que pasa cuando estás con alguien que hace que cada salida se sienta especial.»',
+          text: '«No hay ningún truco escondido, te lo juro. Es simplemente lo que pasa cuando encuentras a alguien con quien todo encaja sin forzar nada.»',
           choices: [
             {
-              label: '🥰 «A mí también me pasa exactamente lo mismo contigo»',
+              label: '🥰 «A mí también me pasa... contigo todo se siente más ligero»',
               tag: 'Confesó sentir lo mismo',
               replySpeaker: 'Narrador',
               replyRole: 'narrador',
               replyMood: 'shy',
-              replyText: 'Por un instante, el murmullo de la feria desaparece por completo y solo queda esa mirada compartida bajo el cielo estrellado.',
+              replyText: 'Por unos segundos, la música de la feria desaparece por completo y solo queda esa mirada compartida bajo el cielo de diciembre.',
               bonus: 20
             },
             {
-              label: '🍟 «Te creo... pero igual me debes una salchipapa al bajar»',
+              label: '🍟 «Me convenciste... pero igual me debes una salchipapa al bajar»',
               tag: 'Pidió su salchipapa oficial',
               replySpeaker: 'Él',
               replyRole: 'el',
               replyMood: 'smile',
-              replyText: '«Trato hecho. Apenas toquemos tierra vamos directo por la mejor salchipapa de la noche, sin excusas.»',
+              replyText: '«Trato cerrado. Apenas toquemos tierra vamos directo por la mejor salchipapa de la noche, con doble queso y sin excusas.»',
               bonus: 15
             }
           ]
         },
         {
-          lap: 3, alt: '40m', heightPct: 0.88, art: 'summit_fireworks', mood: 'awe', zoom: 1.0,
+          lap: 3, alt: '42m', heightPct: 0.92, art: 'summit_fireworks', mood: 'awe', zoom: 1.0,
           speaker: 'Narrador', role: 'narrador', caption: 'Vuelta 3 • La Cima',
-          text: 'Tercera vuelta. La rueda aminora la marcha justo cuando la cabina alcanza el punto más alto del cielo nocturno. De pronto, el horizonte estalla en fuegos artificiales.'
+          text: 'Tercera vuelta. La rueda frena su marcha justo cuando nuestra cabina corona el punto más alto del cielo. De repente, el horizonte entero estalla en una lluvia dorada de fuegos artificiales.'
         },
         {
-          lap: 3, alt: '45m', heightPct: 1.0, art: 'summit_fireworks', mood: 'awe', zoom: 1.05,
-          speaker: 'Ella', role: 'ella', caption: 'Vuelta 3 • Punto Más Alto',
-          text: '«¡Mira el cielo! Pareciera que encendieron todos los fuegos artificiales justo cuando llegamos arriba.»'
+          lap: 3, alt: '45m', heightPct: 1.0, art: 'summit_fireworks', mood: 'awe', zoom: 1.04,
+          speaker: 'Ella', role: 'ella', caption: 'Vuelta 3 • Cielo Encendido',
+          text: '«¡Mira eso! Parece que hubieran sincronizado todo el espectáculo pirotécnico para que explotara justo frente a nuestra ventana.»'
         },
         {
-          lap: 3, alt: '45m', heightPct: 1.0, art: 'summit_fireworks', mood: 'smile', zoom: 1.08,
-          speaker: 'Él', role: 'el', caption: 'Vuelta 3 • El Infinito',
-          text: '«Ni el infinito de Satoru alcanza para medir todo lo que quiero vivir contigo. Este es apenas el primer capítulo de muchas noches así.»'
+          lap: 3, alt: '45m', heightPct: 1.0, art: 'summit_fireworks', mood: 'smile', zoom: 1.07,
+          speaker: 'Él', role: 'el', caption: 'Vuelta 3 • Distancia Cero',
+          text: '«Dicen que entre dos personas siempre existe un espacio infinito que las separa... pero aquí arriba, contigo, siento que esa distancia se redujo a cero.»'
         },
         {
-          lap: 3, alt: '44m', heightPct: 0.96, art: 'pinky_promise', mood: 'promise', zoom: 1.04,
+          lap: 3, alt: '44m', heightPct: 0.96, art: 'pinky_promise', mood: 'promise', zoom: 1.03,
           speaker: 'Narrador', role: 'narrador', caption: 'Vuelta 3 • Decisión 03',
-          text: 'Bajo el destello dorado de los fuegos artificiales, él extiende su mano entre los dos dentro de la cabina.',
+          text: 'Bajo el destello ámbar de las chispas que caen en el cielo, él extiende su mano entre los dos en el centro de la cabina.',
           choices: [
             {
               label: '🤞 Entrelazar mi meñique con el suyo para sellar la promesa',
@@ -1825,39 +1852,39 @@
               replySpeaker: 'Ambos',
               replyRole: 'ambos',
               replyMood: 'promise',
-              replyText: '«Promesa sellada: que esta aventura siga creciendo dentro y fuera de esta pantalla.»',
+              replyText: '«Promesa sellada: que esta historia siga sumando capítulos dentro y fuera de esta pantalla.»',
               bonus: 25
             },
             {
-              label: '📸 Tomar su mano y guardar este momento en la memoria',
+              label: '📸 Tomar su mano y guardar este instante en la memoria',
               tag: 'Tomó su mano en la cima',
               replySpeaker: 'Él',
               replyRole: 'el',
               replyMood: 'smile',
-              replyText: '«Guardo este momento como mi favorito de todo diciembre. No lo cambiaría por ningún premio de la feria.»',
+              replyText: '«Guardo este momento como mi favorito de todo diciembre. No lo cambiaría por ningún premio de toda la feria.»',
               bonus: 20
             }
           ]
         },
         {
-          lap: 4, alt: '30m', heightPct: 0.65, art: 'pinky_promise', mood: 'smile', zoom: 1.0,
-          speaker: 'Narrador', role: 'narrador', caption: 'Vuelta 4 • Último Descenso',
-          text: 'Comienza la cuarta y última vuelta. La cabina empieza a descender despacio mientras una lluvia de linternas cálidas flota alrededor de la rueda.'
+          lap: 4, alt: '32m', heightPct: 0.68, art: 'pinky_promise', mood: 'smile', zoom: 1.0,
+          speaker: 'Narrador', role: 'narrador', caption: 'Vuelta 4 • El Descenso',
+          text: 'Comienza la cuarta y última vuelta. La cabina empieza a descender despacio mientras decenas de linternas cálidas flotan alrededor del acero iluminado.'
         },
         {
-          lap: 4, alt: '18m', heightPct: 0.38, art: 'rising', mood: 'smile', zoom: 1.03,
-          speaker: 'Ella', role: 'ella', caption: 'Vuelta 4 • Reflexión',
-          text: '«Ojalá todas las vueltas en la vida fueran así de bonitas. Gracias por crear este lugar solo para nosotros.»'
+          lap: 4, alt: '20m', heightPct: 0.42, art: 'rising', mood: 'smile', zoom: 1.03,
+          speaker: 'Ella', role: 'ella', caption: 'Vuelta 4 • Calma',
+          text: '«Ojalá todos los días tuvieran un ratito así de bonito. Gracias por armar todo este mundo solo para sacarme una sonrisa.»'
         },
         {
-          lap: 4, alt: '8m', heightPct: 0.16, art: 'cliffhanger', mood: 'smile', zoom: 1.0,
-          speaker: 'Él', role: 'el', caption: 'Vuelta 4 • Final del Episodio 1',
-          text: '«Gracias a ti por subirte conmigo. Y prepárate... porque el Episodio 2 apenas está por comenzar.»'
+          lap: 4, alt: '10m', heightPct: 0.2, art: 'rising', mood: 'smile', zoom: 1.05,
+          speaker: 'Él', role: 'el', caption: 'Vuelta 4 • Antes de Aterrizar',
+          text: '«Mientras tú sigas subiendo conmigo, yo nunca me voy a cansar de construir lugares nuevos para nosotros. Y esto apenas es el Episodio 1...»'
         },
         {
           lap: 4, alt: '0m', heightPct: 0.0, art: 'cliffhanger', mood: 'promise', zoom: 1.0,
           speaker: 'Narrador', role: 'narrador', caption: '✨ Fin del Episodio 1',
-          text: 'FIN DEL EPISODIO 1: «ENTRE LUCES Y ALTURAS». Has completado las 4 vueltas en la Gran Rueda Estelar (+250 ⭐ ganados). ¡Guarda tu postal o repite el episodio cuando quieras!'
+          text: 'FIN DEL EPISODIO 1: «ENTRE LUCES Y ALTURAS». Has completado las 4 vueltas en la Gran Rueda Estelar (+250 ⭐ ganados). Puedes guardar tu postal arriba o seguir recorriendo la feria.'
         }
       ];
 
@@ -1884,35 +1911,35 @@
       let vnFrameTick = 0;
       let vnParticles = [];
       let vnSkyFireworks = [];
-      let vnLanterns = Array.from({ length: 12 }, (_, i) => ({
-        x: (i * 61 + 25) % 660,
-        y: (i * 37 + 15) % 250,
-        r: 4 + (i % 3) * 2,
-        speed: 0.25 + (i % 4) * 0.08,
-        phase: i * 0.8
+      let vnLanterns = Array.from({ length: 14 }, (_, i) => ({
+        x: (i * 57 + 20) % 660,
+        y: (i * 39 + 15) % 270,
+        r: 4 + (i % 3) * 1.8,
+        speed: 0.22 + (i % 4) * 0.07,
+        phase: i * 0.85
       }));
 
       function spawnVnHeartBurst(x, y, count = 12) {
         const glyphs = ['💖', '✨', '💫', '💛'];
         for (let i = 0; i < count; i++) {
           const ang = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7;
-          const sp = 1.2 + Math.random() * 2.6;
+          const sp = 1.2 + Math.random() * 2.5;
           vnParticles.push({
             x,
             y,
             vx: Math.cos(ang) * sp + (Math.random() - 0.5) * 1.4,
             vy: Math.sin(ang) * sp,
             alpha: 1,
-            size: 13 + Math.random() * 7,
+            size: 13 + Math.random() * 6,
             glyph: glyphs[i % glyphs.length]
           });
         }
       }
 
       function spawnVnSkyFirework(x, y, color) {
-        for (let i = 0; i < 24; i++) {
-          const a = (Math.PI * 2 * i) / 24;
-          const sp = 1.2 + Math.random() * 2.6;
+        for (let i = 0; i < 28; i++) {
+          const a = (Math.PI * 2 * i) / 28;
+          const sp = 1.1 + Math.random() * 2.8;
           vnSkyFireworks.push({
             x,
             y,
@@ -1938,113 +1965,324 @@
         }
       }
 
+      // Renderizador Anime 3.0 con iluminación de contorno, anatomía estilizada y sombreado nocturno
       function drawAnimeActor(ctx, {
         x, y, scale = 1, isMale = true, facing = 1,
         mood = 'calm', isSpeaking = false, blushLevel = 0.4, blink = 0, time = 0
       }) {
-        const breathY = Math.sin(time * 2.4 + (isMale ? 0 : 1.2)) * 2.2;
-        const hairSway = Math.sin(time * 3.1 + (isMale ? 0.5 : 1.7)) * 1.8;
+        const breathY = Math.sin(time * 2.3 + (isMale ? 0 : 1.1)) * 2.0;
+        const hairSway = Math.sin(time * 3.0 + (isMale ? 0.4 : 1.6)) * 1.9;
+        const headTilt = isSpeaking ? Math.sin(time * 4.5) * 0.025 : Math.sin(time * 1.4) * 0.015;
 
         ctx.save();
         ctx.translate(x, y + breathY);
         ctx.scale(scale, scale);
 
+        // Aura suave cuando el personaje está hablando
         if (isSpeaking) {
-          const speakAura = ctx.createRadialGradient(0, -10, 6, 0, -10, 68);
-          speakAura.addColorStop(0, isMale ? 'rgba(56, 189, 248, 0.28)' : 'rgba(251, 113, 133, 0.3)');
+          const speakAura = ctx.createRadialGradient(0, -8, 8, 0, -8, 76);
+          speakAura.addColorStop(0, isMale ? 'rgba(56, 189, 248, 0.28)' : 'rgba(251, 113, 133, 0.32)');
           speakAura.addColorStop(1, 'transparent');
           ctx.fillStyle = speakAura;
           ctx.beginPath();
-          ctx.arc(0, -10, 68, 0, Math.PI * 2);
+          ctx.arc(0, -8, 76, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        ctx.fillStyle = isMale ? '#0f172a' : '#1e1035';
+        // Cabello trasero (para Ella, melena larga con ondas suaves)
+        if (!isMale) {
+          const backHairGrad = ctx.createLinearGradient(-35, -35, 35, 75);
+          backHairGrad.addColorStop(0, '#1e1035');
+          backHairGrad.addColorStop(0.6, '#2d154b');
+          backHairGrad.addColorStop(1, '#140926');
+          ctx.fillStyle = backHairGrad;
+          ctx.beginPath();
+          ctx.moveTo(-26, -18);
+          ctx.quadraticCurveTo(-40 + hairSway * 0.7, 26, -32 + hairSway, 72);
+          ctx.lineTo(32 + hairSway, 72);
+          ctx.quadraticCurveTo(40 + hairSway * 0.7, 26, 26, -18);
+          ctx.closePath();
+          ctx.fill();
+
+          // Rim light magenta en el contorno del cabello
+          ctx.strokeStyle = 'rgba(244, 114, 182, 0.42)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        // Torso / Ropa con volumen y luz de borde
+        const coatGrad = ctx.createLinearGradient(-36, 24, 36, 120);
+        if (isMale) {
+          coatGrad.addColorStop(0, '#162038');
+          coatGrad.addColorStop(0.5, '#0f172a');
+          coatGrad.addColorStop(1, '#090d1a');
+        } else {
+          coatGrad.addColorStop(0, '#311442');
+          coatGrad.addColorStop(0.5, '#1f0d30');
+          coatGrad.addColorStop(1, '#11061c');
+        }
+        ctx.fillStyle = coatGrad;
         ctx.beginPath();
-        ctx.roundRect(-34, 24, 68, 95, 22);
+        ctx.moveTo(-34, 120);
+        ctx.lineTo(-32, 48);
+        ctx.quadraticCurveTo(-30, 30, -14, 27);
+        ctx.lineTo(14, 27);
+        ctx.quadraticCurveTo(30, 30, 32, 48);
+        ctx.lineTo(34, 120);
+        ctx.closePath();
         ctx.fill();
 
-        ctx.strokeStyle = isMale ? 'rgba(56, 189, 248, 0.55)' : 'rgba(251, 191, 36, 0.55)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-12, 26);
-        ctx.lineTo(0, 40);
-        ctx.lineTo(12, 26);
+        // Rim light en hombros
+        ctx.strokeStyle = isMale ? 'rgba(56, 189, 248, 0.5)' : 'rgba(251, 191, 36, 0.45)';
+        ctx.lineWidth = 1.8;
         ctx.stroke();
 
-        if (!isMale) {
-          ctx.fillStyle = '#180c2e';
-          ctx.beginPath();
-          ctx.ellipse(hairSway * 0.6, 8, 34, 42, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = '#13172e';
+        // Detalle de cuello / solapa
+        ctx.strokeStyle = isMale ? '#38bdf8' : '#fda4af';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.arc(0, -8, 28, 0, Math.PI * 2);
+        ctx.moveTo(-10, 29);
+        ctx.lineTo(0, 44);
+        ctx.lineTo(10, 29);
+        ctx.stroke();
+
+        // Cuello con sombra anatómica
+        ctx.fillStyle = '#d49b87';
+        ctx.beginPath();
+        ctx.roundRect(-7, 13, 14, 18, 5);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(76, 29, 61, 0.38)';
+        ctx.beginPath();
+        ctx.ellipse(0, 16, 7, 4, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        if (isMale) {
-          ctx.fillStyle = '#f1f5f9';
-          ctx.beginPath();
-          ctx.arc(0, -16, 29, Math.PI * 0.92, Math.PI * 0.08);
-          ctx.lineTo(22 + hairSway, -6);
-          ctx.lineTo(10 + hairSway * 0.6, -15);
-          ctx.lineTo(0 + hairSway, -4);
-          ctx.lineTo(-12 + hairSway * 0.5, -14);
-          ctx.lineTo(-24 + hairSway, -6);
-          ctx.closePath();
-          ctx.fill();
-        } else {
-          ctx.fillStyle = '#1f1138';
-          ctx.beginPath();
-          ctx.arc(0, -15, 29, Math.PI * 0.95, Math.PI * 0.05);
-          ctx.lineTo(24 + hairSway, -4);
-          ctx.lineTo(0, -13);
-          ctx.lineTo(-24 + hairSway, -4);
-          ctx.closePath();
-          ctx.fill();
-        }
+        // Grupo de Cabeza (con leve inclinación expresiva)
+        ctx.save();
+        ctx.translate(0, -8);
+        ctx.rotate(headTilt);
 
-        const eyeX = facing * 11;
-        const eyeY = -6;
-        const eyeHeight = Math.max(0.6, 4.2 * (1 - blink));
-        ctx.fillStyle = isMale ? '#38bdf8' : '#fde047';
-        ctx.shadowColor = isMale ? '#38bdf8' : '#fbbf24';
-        ctx.shadowBlur = 8;
+        // Rostro con contorno anime (mejillas suaves y mentón definido)
+        const skinGrad = ctx.createRadialGradient(facing * 6, -4, 4, 0, 0, 30);
+        skinGrad.addColorStop(0, '#ffe3d5');
+        skinGrad.addColorStop(0.68, '#eab7a2');
+        skinGrad.addColorStop(1, '#b87d72');
+        ctx.fillStyle = skinGrad;
         ctx.beginPath();
-        ctx.ellipse(eyeX, eyeY, 5.2, eyeHeight, 0, 0, Math.PI * 2);
+        ctx.moveTo(-23, -10);
+        ctx.quadraticCurveTo(-24, 11, -11, 20);
+        ctx.quadraticCurveTo(0, 25, 11, 20);
+        ctx.quadraticCurveTo(24, 11, 23, -10);
+        ctx.arc(0, -10, 23, 0, Math.PI, true);
+        ctx.closePath();
         ctx.fill();
-        ctx.shadowBlur = 0;
 
-        const effectiveBlush = mood === 'shy' || mood === 'promise' ? Math.max(0.65, blushLevel) : blushLevel * 0.6;
-        if (effectiveBlush > 0.15) {
-          ctx.fillStyle = `rgba(251, 113, 133, ${effectiveBlush * 0.65})`;
+        // Luz cálida de contorno en el lado que mira hacia el centro
+        ctx.strokeStyle = isMale ? 'rgba(125, 211, 252, 0.55)' : 'rgba(253, 224, 71, 0.55)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Ojo estilo anime (iris + pupila + brillo)
+        const eyeX = facing * 10;
+        const eyeY = 1;
+        const eyeH = Math.max(0.7, 4.8 * (1 - blink));
+
+        // Esclerótica suave
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.ellipse(eyeX, eyeY, 5.6, eyeH, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (blink < 0.75) {
+          // Iris luminoso
+          const irisGrad = ctx.createRadialGradient(eyeX, eyeY - 1, 1, eyeX, eyeY, 4.6);
+          if (isMale) {
+            irisGrad.addColorStop(0, '#e0f2fe');
+            irisGrad.addColorStop(0.45, '#38bdf8');
+            irisGrad.addColorStop(1, '#0369a1');
+          } else {
+            irisGrad.addColorStop(0, '#fef9c3');
+            irisGrad.addColorStop(0.5, '#f59e0b');
+            irisGrad.addColorStop(1, '#92400e');
+          }
+          ctx.fillStyle = irisGrad;
           ctx.beginPath();
-          ctx.ellipse(eyeX - facing * 2, eyeY + 8, 7.5, 3.8, 0, 0, Math.PI * 2);
+          ctx.arc(eyeX + facing * 0.6, eyeY, Math.min(3.8, eyeH * 0.9), 0, Math.PI * 2);
+          ctx.fill();
+
+          // Pupila
+          ctx.fillStyle = '#090d16';
+          ctx.beginPath();
+          ctx.arc(eyeX + facing * 0.7, eyeY, Math.min(1.6, eyeH * 0.45), 0, Math.PI * 2);
+          ctx.fill();
+
+          // Catchlight blanco
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(eyeX + facing * 1.8, eyeY - 1.4, 1.15, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        const mouthX = facing * 9;
-        const mouthY = 6;
-        ctx.strokeStyle = isMale ? '#7dd3fc' : '#fda4af';
+        // Pestaña superior y ceja expresiva
+        ctx.strokeStyle = isMale ? '#334155' : '#1e1035';
+        ctx.lineWidth = 2.1;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(eyeX, eyeY + 0.5, 5.8, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+
+        const browLift = mood === 'awe' ? -2.2 : mood === 'shy' ? 1.0 : 0;
+        ctx.strokeStyle = isMale ? '#cbd5e1' : '#3b1d5e';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(eyeX - 4.5, eyeY - 7 + browLift);
+        ctx.quadraticCurveTo(eyeX, eyeY - 8.5 + browLift, eyeX + 4.5, eyeY - 6.8 + browLift);
+        ctx.stroke();
+
+        // Rubor en mejillas
+        const effectiveBlush = mood === 'shy' || mood === 'promise' ? Math.max(0.7, blushLevel) : blushLevel * 0.65;
+        if (effectiveBlush > 0.12) {
+          ctx.fillStyle = `rgba(244, 63, 94, ${effectiveBlush * 0.42})`;
+          ctx.beginPath();
+          ctx.ellipse(eyeX - facing * 1.5, eyeY + 7.5, 6.8, 3.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Boca expresiva
+        const mouthX = facing * 8;
+        const mouthY = 12.5;
+        ctx.strokeStyle = '#9f4a54';
         ctx.fillStyle = '#fb7185';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.7;
         if (isSpeaking && Math.sin(time * 24) > 0) {
           ctx.beginPath();
-          ctx.ellipse(mouthX, mouthY, 3.5, 2.6, 0, 0, Math.PI * 2);
+          ctx.ellipse(mouthX, mouthY, 3.2, 2.2, 0, 0, Math.PI * 2);
           ctx.fill();
+          ctx.stroke();
         } else if (mood === 'awe') {
           ctx.beginPath();
-          ctx.arc(mouthX, mouthY, 2.8, 0, Math.PI * 2);
+          ctx.arc(mouthX, mouthY, 2.4, 0, Math.PI * 2);
           ctx.stroke();
         } else {
           ctx.beginPath();
-          ctx.arc(mouthX, mouthY - 1.5, 5, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.arc(mouthX, mouthY - 1.5, 4.5, 0.15 * Math.PI, 0.85 * Math.PI);
           ctx.stroke();
         }
 
+        // Cabello frontal / Flequillo con mechones y brillo anime
+        if (isMale) {
+          const whiteHairGrad = ctx.createLinearGradient(-25, -36, 25, 0);
+          whiteHairGrad.addColorStop(0, '#ffffff');
+          whiteHairGrad.addColorStop(0.65, '#e2e8f0');
+          whiteHairGrad.addColorStop(1, '#94a3b8');
+          ctx.fillStyle = whiteHairGrad;
+          ctx.beginPath();
+          ctx.arc(0, -11, 25.5, Math.PI * 0.96, Math.PI * 0.04);
+          ctx.lineTo(24 + hairSway, -2);
+          ctx.lineTo(14 + hairSway * 0.7, -11);
+          ctx.lineTo(7 + hairSway, 1);
+          ctx.lineTo(0 + hairSway * 0.5, -10);
+          ctx.lineTo(-9 + hairSway, 0);
+          ctx.lineTo(-17 + hairSway * 0.6, -10);
+          ctx.lineTo(-24 + hairSway, -2);
+          ctx.closePath();
+          ctx.fill();
+
+          // Brillo cian en el flequillo
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.65)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        } else {
+          const darkHairGrad = ctx.createLinearGradient(-25, -35, 25, 4);
+          darkHairGrad.addColorStop(0, '#2e164d');
+          darkHairGrad.addColorStop(0.55, '#1b0c30');
+          darkHairGrad.addColorStop(1, '#110620');
+          ctx.fillStyle = darkHairGrad;
+          ctx.beginPath();
+          ctx.arc(0, -11, 25, Math.PI * 0.96, Math.PI * 0.04);
+          ctx.lineTo(23 + hairSway, 14);
+          ctx.lineTo(16 + hairSway * 0.6, -6);
+          ctx.lineTo(6 + hairSway, -1);
+          ctx.lineTo(0, -10);
+          ctx.lineTo(-8 + hairSway, -1);
+          ctx.lineTo(-17 + hairSway * 0.6, -6);
+          ctx.lineTo(-23 + hairSway, 14);
+          ctx.closePath();
+          ctx.fill();
+
+          // Halo dorado de brillo en el cabello
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.arc(0, -12, 23, Math.PI * 1.18, Math.PI * 1.82);
+          ctx.stroke();
+        }
+
+        ctx.restore(); // Fin cabeza
+        ctx.restore(); // Fin actor
+      }
+
+      // Dibuja el interior físico de la cabina VIP alrededor de los personajes
+      function drawGondolaInterior(ctx, w, h, t) {
+        // Asiento acolchado inferior
+        const seatGrad = ctx.createLinearGradient(0, h - 56, 0, h);
+        seatGrad.addColorStop(0, '#3b123e');
+        seatGrad.addColorStop(1, '#160722');
+        ctx.fillStyle = seatGrad;
+        ctx.beginPath();
+        ctx.roundRect(42, h - 54, w - 84, 54, [18, 18, 0, 0]);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Postes metálicos laterales de la cabina
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(56, h - 50);
+        ctx.lineTo(76, 18);
+        ctx.moveTo(w - 56, h - 50);
+        ctx.lineTo(w - 76, 18);
+        ctx.stroke();
+
+        // Reflejos sutiles en el vidrio panorámico
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const glassGrad = ctx.createLinearGradient(90, 20, 240, 240);
+        glassGrad.addColorStop(0, 'rgba(56, 189, 248, 0.08)');
+        glassGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.03)');
+        glassGrad.addColorStop(1, 'transparent');
+        ctx.fillStyle = glassGrad;
+        ctx.beginPath();
+        ctx.moveTo(95, 24);
+        ctx.lineTo(175, 24);
+        ctx.lineTo(125, h - 56);
+        ctx.lineTo(75, h - 56);
+        ctx.closePath();
+        ctx.fill();
         ctx.restore();
+
+        // Guirnalda superior de luces cálidas dentro de la cabina
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(76, 20);
+        ctx.quadraticCurveTo(w / 2, 34, w - 76, 20);
+        ctx.stroke();
+
+        for (let b = 0; b <= 10; b++) {
+          const u = b / 10;
+          const bx = 76 + (w - 152) * u;
+          const by = 20 + Math.sin(u * Math.PI) * 7;
+          const glow = 0.55 + 0.45 * Math.sin(t * 3.2 + b * 0.9);
+          ctx.fillStyle = b % 2 === 0 ? `rgba(253, 224, 71, ${glow})` : `rgba(251, 113, 133, ${glow})`;
+          ctx.shadowColor = b % 2 === 0 ? '#fbbf24' : '#f43f5e';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
       }
 
       function renderVnArtLoop() {
@@ -2053,8 +2291,8 @@
 
         vnFrameTick += 1;
         const t = vnFrameTick * 0.016;
-        const w = vnArtCanvas.width;
-        const h = vnArtCanvas.height;
+        const w = VN_LOGICAL_W;
+        const h = VN_LOGICAL_H;
         const ctx = vnArtCtx;
 
         const scene = VN_EPISODE_1[vnSceneIdx];
@@ -2075,15 +2313,17 @@
         vnCamZoom += (vnTargetZoom - vnCamZoom) * 0.055;
         vnAltitudeSmooth += ((scene.heightPct || 0.3) - vnAltitudeSmooth) * 0.04;
 
+        ctx.setTransform(vnDpr, 0, 0, vnDpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
         ctx.save();
 
-        const cabinSwayX = Math.sin(t * 1.1) * 3.5;
-        const cabinSwayY = Math.cos(t * 1.5) * 2.2;
+        const cabinSwayX = Math.sin(t * 1.1) * 3.0;
+        const cabinSwayY = Math.cos(t * 1.5) * 2.0;
         ctx.translate(w / 2 + cabinSwayX, h / 2 + cabinSwayY);
         ctx.scale(vnCamZoom, vnCamZoom);
         ctx.translate(-w / 2, -h / 2);
 
+        // CAPA 0: Cielo crepuscular profundo + Luna creciente + Estrellas
         const bg = ctx.createLinearGradient(0, 0, 0, h);
         if (scene.art === 'summit_fireworks') {
           bg.addColorStop(0, '#07031c');
@@ -2101,9 +2341,24 @@
         ctx.fillStyle = bg;
         ctx.fillRect(-20, -20, w + 40, h + 40);
 
-        for (let i = 0; i < 40; i++) {
+        // Luna suave en la esquina superior izquierda
+        const moonY = 58 + vnAltitudeSmooth * 18;
+        const moonGlow = ctx.createRadialGradient(115, moonY, 6, 115, moonY, 58);
+        moonGlow.addColorStop(0, 'rgba(254, 249, 195, 0.75)');
+        moonGlow.addColorStop(0.35, 'rgba(253, 224, 71, 0.2)');
+        moonGlow.addColorStop(1, 'transparent');
+        ctx.fillStyle = moonGlow;
+        ctx.beginPath();
+        ctx.arc(115, moonY, 58, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef9c3';
+        ctx.beginPath();
+        ctx.arc(115, moonY, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let i = 0; i < 42; i++) {
           const sx = (i * 89 + 23) % w;
-          const sy = (i * 47 + 17) % (h - 35);
+          const sy = (i * 47 + 17) % (h - 45);
           const twinkle = 0.25 + 0.75 * Math.abs(Math.sin(t * 1.8 + i));
           ctx.fillStyle = i % 3 === 0 ? `rgba(253, 224, 71, ${twinkle})` : `rgba(255, 255, 255, ${twinkle})`;
           ctx.beginPath();
@@ -2111,25 +2366,40 @@
           ctx.fill();
         }
 
+        // CAPA 1: Horizonte de edificios y feria con parallax según altura
+        const horizonShift = vnAltitudeSmooth * 54;
+        ctx.fillStyle = '#090518';
+        for (let c = 0; c < 18; c++) {
+          const bh = 44 + ((c * 31) % 66);
+          const by = h - bh + horizonShift * 0.55;
+          ctx.fillRect(c * 40 - 10, by, 35, bh + 45);
+          ctx.fillStyle = c % 2 === 0 ? 'rgba(251, 191, 36, 0.48)' : 'rgba(56, 189, 248, 0.42)';
+          ctx.fillRect(c * 40, by + 12, 5, 5);
+          ctx.fillRect(c * 40 + 13, by + 24, 5, 5);
+          ctx.fillStyle = '#090518';
+        }
+
+        // Linternas flotantes en vueltas altas
         if (scene.lap >= 3 || scene.art === 'rising') {
           vnLanterns.forEach(l => {
             l.y -= l.speed;
             if (l.y < -15) l.y = h + 15;
             const lx = l.x + Math.sin(t * 1.4 + l.phase) * 10;
-            const glow = ctx.createRadialGradient(lx, l.y, 1, lx, l.y, l.r * 3.2);
-            glow.addColorStop(0, 'rgba(253, 224, 71, 0.85)');
-            glow.addColorStop(0.5, 'rgba(251, 146, 60, 0.3)');
+            const glow = ctx.createRadialGradient(lx, l.y, 1, lx, l.y, l.r * 3.4);
+            glow.addColorStop(0, 'rgba(253, 224, 71, 0.9)');
+            glow.addColorStop(0.5, 'rgba(251, 146, 60, 0.32)');
             glow.addColorStop(1, 'transparent');
             ctx.fillStyle = glow;
             ctx.beginPath();
-            ctx.arc(lx, l.y, l.r * 3.2, 0, Math.PI * 2);
+            ctx.arc(lx, l.y, l.r * 3.4, 0, Math.PI * 2);
             ctx.fill();
           });
         }
 
-        if (scene.art === 'summit_fireworks' && vnFrameTick % 55 === 0) {
-          const fx = 120 + Math.random() * (w - 240);
-          const fy = 40 + Math.random() * 85;
+        // Fuegos artificiales en la cima
+        if (scene.art === 'summit_fireworks' && vnFrameTick % 48 === 0) {
+          const fx = 130 + Math.random() * (w - 260);
+          const fy = 44 + Math.random() * 88;
           const fcol = ['#fbbf24', '#f43f5e', '#38bdf8', '#a855f7'][Math.floor(Math.random() * 4)];
           spawnVnSkyFirework(fx, fy, fcol);
         }
@@ -2139,7 +2409,7 @@
           p.x += p.vx;
           p.y += p.vy;
           p.vy += 0.03;
-          p.alpha -= 0.018;
+          p.alpha -= 0.017;
           if (p.alpha <= 0) {
             vnSkyFireworks.splice(i, 1);
             continue;
@@ -2147,11 +2417,12 @@
           ctx.globalAlpha = p.alpha;
           ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
           ctx.fill();
           ctx.globalAlpha = 1;
         }
 
+        // CAPA 2: Escenografía y Personajes
         if (scene.art === 'boarding') {
           for (let b = 0; b < 10; b++) {
             const pulse = 0.16 + 0.1 * Math.sin(t * 3 + b);
@@ -2163,83 +2434,61 @@
 
           ctx.strokeStyle = '#fbbf24';
           ctx.lineWidth = 3.5;
-          ctx.strokeRect(455, 48, 165, 200);
+          ctx.strokeRect(455, 52, 165, 215);
           ctx.fillStyle = 'rgba(251, 191, 36, 0.1)';
-          ctx.fillRect(455, 48, 165, 200);
+          ctx.fillRect(455, 52, 165, 215);
 
           drawAnimeActor(ctx, {
-            x: 230, y: 158, scale: 1.0, isMale: true, facing: 1,
+            x: 230, y: 176, scale: 1.04, isMale: true, facing: 1,
             mood: activeMood, isSpeaking: vnIsTyping && (activeRole === 'el' || activeRole === 'ambos'),
             blushLevel, blink: vnBlinkValue, time: t
           });
           drawAnimeActor(ctx, {
-            x: 355, y: 162, scale: 0.96, isMale: false, facing: -1,
+            x: 358, y: 180, scale: 1.0, isMale: false, facing: -1,
             mood: activeMood, isSpeaking: vnIsTyping && (activeRole === 'ella' || activeRole === 'ambos'),
             blushLevel, blink: vnBlinkValue, time: t
           });
-
-          ctx.strokeStyle = '#fde047';
-          ctx.lineWidth = 2.8;
-          ctx.beginPath();
-          ctx.moveTo(264, 196);
-          ctx.lineTo(320, 196);
-          ctx.stroke();
 
         } else if (scene.art === 'rising') {
-          const horizonShift = vnAltitudeSmooth * 46;
-          ctx.fillStyle = '#070414';
-          for (let c = 0; c < 17; c++) {
-            const bh = 42 + ((c * 31) % 62);
-            const by = h - bh + horizonShift * 0.45;
-            ctx.fillRect(c * 42 - 10, by, 36, bh + 30);
-            ctx.fillStyle = 'rgba(251, 191, 36, 0.48)';
-            ctx.fillRect(c * 42, by + 12, 5, 5);
-            ctx.fillRect(c * 42 + 14, by + 24, 5, 5);
-            ctx.fillStyle = '#070414';
-          }
-
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
-          ctx.lineWidth = 5;
-          ctx.strokeRect(20, 16, w - 40, h - 32);
-
           drawAnimeActor(ctx, {
-            x: 285, y: 165, scale: 1.02, isMale: true, facing: 1,
+            x: 282, y: 182, scale: 1.06, isMale: true, facing: 1,
             mood: activeMood, isSpeaking: vnIsTyping && (activeRole === 'el' || activeRole === 'ambos'),
             blushLevel, blink: vnBlinkValue, time: t
           });
           drawAnimeActor(ctx, {
-            x: 385, y: 168, scale: 0.98, isMale: false, facing: -1,
+            x: 392, y: 185, scale: 1.02, isMale: false, facing: -1,
             mood: activeMood, isSpeaking: vnIsTyping && (activeRole === 'ella' || activeRole === 'ambos'),
             blushLevel, blink: vnBlinkValue, time: t
           });
+          drawGondolaInterior(ctx, w, h, t);
 
         } else if (scene.art === 'close_glance') {
-          const auraL = ctx.createRadialGradient(230, 140, 10, 230, 140, 145);
+          const auraL = ctx.createRadialGradient(240, 150, 10, 240, 150, 155);
           auraL.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
           auraL.addColorStop(1, 'transparent');
           ctx.fillStyle = auraL;
-          ctx.fillRect(50, 20, 320, 240);
+          ctx.fillRect(50, 20, 320, 260);
 
-          const auraR = ctx.createRadialGradient(450, 140, 10, 450, 140, 145);
+          const auraR = ctx.createRadialGradient(440, 150, 10, 440, 150, 155);
           auraR.addColorStop(0, 'rgba(244, 63, 94, 0.36)');
           auraR.addColorStop(1, 'transparent');
           ctx.fillStyle = auraR;
-          ctx.fillRect(300, 20, 320, 240);
+          ctx.fillRect(300, 20, 320, 260);
 
           drawAnimeActor(ctx, {
-            x: 245, y: 168, scale: 1.32, isMale: true, facing: 1,
+            x: 248, y: 188, scale: 1.34, isMale: true, facing: 1,
             mood: activeMood, isSpeaking: vnIsTyping && (activeRole === 'el' || activeRole === 'ambos'),
             blushLevel, blink: vnBlinkValue, time: t
           });
           drawAnimeActor(ctx, {
-            x: 435, y: 172, scale: 1.28, isMale: false, facing: -1,
+            x: 432, y: 192, scale: 1.3, isMale: false, facing: -1,
             mood: activeMood, isSpeaking: vnIsTyping && (activeRole === 'ella' || activeRole === 'ambos'),
             blushLevel, blink: vnBlinkValue, time: t
           });
 
           const heartBeatScale = 1 + Math.sin(t * 5.2) * 0.12;
           ctx.save();
-          ctx.translate(w / 2, 68);
+          ctx.translate(w / 2, 74);
           ctx.scale(heartBeatScale, heartBeatScale);
           ctx.fillStyle = 'rgba(251, 113, 133, 0.9)';
           ctx.font = '22px sans-serif';
@@ -2247,59 +2496,62 @@
           ctx.fillText('✨ 💖 ✨', 0, 0);
           ctx.restore();
 
+          drawGondolaInterior(ctx, w, h, t);
+
         } else if (scene.art === 'summit_fireworks') {
           drawAnimeActor(ctx, {
-            x: 300, y: 172, scale: 1.05, isMale: true, facing: 1,
+            x: 296, y: 186, scale: 1.08, isMale: true, facing: 1,
             mood: activeMood, isSpeaking: vnIsTyping && (activeRole === 'el' || activeRole === 'ambos'),
             blushLevel, blink: vnBlinkValue, time: t
           });
           drawAnimeActor(ctx, {
-            x: 378, y: 175, scale: 1.0, isMale: false, facing: -1,
+            x: 382, y: 189, scale: 1.04, isMale: false, facing: -1,
             mood: activeMood, isSpeaking: vnIsTyping && (activeRole === 'ella' || activeRole === 'ambos'),
             blushLevel, blink: vnBlinkValue, time: t
           });
+          drawGondolaInterior(ctx, w, h, t);
 
         } else if (scene.art === 'pinky_promise') {
-          const pulseR = 155 + Math.sin(t * 3.5) * 22;
+          const pulseR = 165 + Math.sin(t * 3.5) * 24;
           const halo = ctx.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, pulseR);
-          halo.addColorStop(0, 'rgba(56, 189, 248, 0.38)');
-          halo.addColorStop(0.5, 'rgba(251, 191, 36, 0.24)');
+          halo.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
+          halo.addColorStop(0.5, 'rgba(251, 191, 36, 0.25)');
           halo.addColorStop(1, 'transparent');
           ctx.fillStyle = halo;
           ctx.fillRect(0, 0, w, h);
 
-          ctx.strokeStyle = '#e2e8f0';
+          ctx.strokeStyle = '#f8fafc';
           ctx.lineWidth = 18;
           ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.moveTo(95, 215);
-          ctx.quadraticCurveTo(220, 165, 326, 145);
+          ctx.moveTo(95, 232);
+          ctx.quadraticCurveTo(220, 178, 326, 156);
           ctx.stroke();
 
           ctx.strokeStyle = '#fda4af';
           ctx.beginPath();
-          ctx.moveTo(585, 215);
-          ctx.quadraticCurveTo(460, 165, 354, 145);
+          ctx.moveTo(585, 232);
+          ctx.quadraticCurveTo(460, 178, 354, 156);
           ctx.stroke();
 
           ctx.save();
-          ctx.translate(340, 145);
+          ctx.translate(340, 156);
           ctx.rotate(t * 0.9);
           ctx.strokeStyle = '#fde047';
           ctx.lineWidth = 2.5;
           ctx.setLineDash([8, 6]);
           ctx.beginPath();
-          ctx.arc(0, 0, 26, 0, Math.PI * 2);
+          ctx.arc(0, 0, 28, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
 
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 26px sans-serif';
+          ctx.font = 'bold 28px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('∞', 340, 154);
+          ctx.fillText('∞', 340, 165);
 
         } else if (scene.art === 'cliffhanger') {
-          const sunGlow = ctx.createRadialGradient(w / 2, 130, 10, w / 2, 130, 220);
+          const sunGlow = ctx.createRadialGradient(w / 2, 145, 10, w / 2, 145, 235);
           sunGlow.addColorStop(0, 'rgba(251, 191, 36, 0.38)');
           sunGlow.addColorStop(1, 'transparent');
           ctx.fillStyle = sunGlow;
@@ -2308,17 +2560,18 @@
           ctx.fillStyle = '#fde68a';
           ctx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('★ TEMPORADA DE DICIEMBRE • CAPÍTULO 01 ★', w / 2, 86);
+          ctx.fillText('★ TEMPORADA DE DICIEMBRE • CAPÍTULO 01 ★', w / 2, 98);
 
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 28px Cinzel, serif';
-          ctx.fillText('ENTRE LUCES Y ALTURAS', w / 2, 132);
+          ctx.font = 'bold 29px Cinzel, serif';
+          ctx.fillText('ENTRE LUCES Y ALTURAS', w / 2, 146);
 
           ctx.fillStyle = '#fda4af';
           ctx.font = '600 15px Plus Jakarta Sans, sans-serif';
-          ctx.fillText(`Conexión alcanzada: ${vnAffinity}% • Continuará 💖`, w / 2, 170);
+          ctx.fillText(`Conexión alcanzada: ${vnAffinity}% • Continuará 💖`, w / 2, 186);
         }
 
+        // CAPA 3: Partículas interactivas (corazones/chispas al tocar)
         for (let i = vnParticles.length - 1; i >= 0; i--) {
           const p = vnParticles[i];
           p.x += p.vx;
@@ -2343,8 +2596,8 @@
       vnArtCanvas.addEventListener('pointerdown', (e) => {
         startDayMusic();
         const rect = vnArtCanvas.getBoundingClientRect();
-        const mx = ((e.clientX - rect.left) / rect.width) * vnArtCanvas.width;
-        const my = ((e.clientY - rect.top) / rect.height) * vnArtCanvas.height;
+        const mx = ((e.clientX - rect.left) / rect.width) * VN_LOGICAL_W;
+        const my = ((e.clientY - rect.top) / rect.height) * VN_LOGICAL_H;
         spawnVnHeartBurst(mx, my, 10);
         playCarnivalSfx('chime', 1 + Math.random() * 0.25);
       });
@@ -2360,8 +2613,9 @@
         });
       }
 
+      // Typewriter con cadencia dramática en signos de puntuación
       function typeVnText(fullText, isNarrator) {
-        clearInterval(vnTypingTimer);
+        clearTimeout(vnTypingTimer);
         vnFullCurrentText = fullText;
         vnIsTyping = true;
         vnDialogueText.textContent = '';
@@ -2369,16 +2623,22 @@
         vnTapHint.textContent = 'Toca para completar ▸';
 
         let i = 0;
-        vnTypingTimer = setInterval(() => {
+        function stepChar() {
           i += 1;
           vnDialogueText.textContent = fullText.slice(0, i);
           if (i % 4 === 0) playCarnivalSfx('tick');
           if (i >= fullText.length) {
-            clearInterval(vnTypingTimer);
             vnIsTyping = false;
             vnTapHint.textContent = vnAwaitingChoice ? 'Elige una respuesta abajo ⬇' : 'Toca para continuar ▸';
+            return;
           }
-        }, 18);
+          const lastChar = fullText[i - 1];
+          let delay = 18;
+          if (lastChar === '.' || lastChar === '!' || lastChar === '?') delay = 140;
+          else if (lastChar === ',') delay = 75;
+          vnTypingTimer = setTimeout(stepChar, delay);
+        }
+        vnTypingTimer = setTimeout(stepChar, 18);
       }
 
       function renderVnScene() {
@@ -2397,6 +2657,15 @@
 
         vnSpeakerTag.textContent = activeData.speaker;
         vnSpeakerTag.className = `vn-speaker-tag ${activeData.role}`;
+
+        // Mostrar recuerdo desbloqueado solo al llegar a la cima de fuegos artificiales o al completar
+        if (vnKeepsakeBar) {
+          if (vnSceneIdx >= 9 || fairState.vnCompleted && vnSceneIdx === total - 1) {
+            vnKeepsakeBar.classList.add('visible');
+          } else {
+            vnKeepsakeBar.classList.remove('visible');
+          }
+        }
 
         if (scene.art === 'summit_fireworks' && !vnDynamicReply) {
           playCarnivalSfx('romance_chord');
@@ -2432,7 +2701,7 @@
                 saveFairState();
               }
               playCarnivalSfx('romance_chord');
-              spawnVnHeartBurst(340, 145, 18);
+              spawnVnHeartBurst(340, 155, 18);
               spawnFerrisFirework(340, 88, '#fb7185');
               renderVnScene();
             });
@@ -2448,23 +2717,20 @@
 
         typeVnText(activeData.text, activeData.role === 'narrador');
 
-        if (vnSceneIdx === total - 1) {
-          if (vnKeepsakeBar) vnKeepsakeBar.classList.add('visible');
-          if (!fairState.vnCompleted) {
-            fairState.vnCompleted = true;
-            addPoints(250);
-            playCarnivalSfx('fanfare');
-            spawnVnHeartBurst(340, 130, 24);
-            spawnFerrisFirework(220, 95, '#fbbf24');
-            spawnFerrisFirework(460, 95, '#38bdf8');
-          }
+        if (vnSceneIdx === total - 1 && !fairState.vnCompleted) {
+          fairState.vnCompleted = true;
+          addPoints(250);
+          playCarnivalSfx('fanfare');
+          spawnVnHeartBurst(340, 140, 24);
+          spawnFerrisFirework(220, 95, '#fbbf24');
+          spawnFerrisFirework(460, 95, '#38bdf8');
         }
       }
 
       function advanceVnStep() {
         startDayMusic();
         if (vnIsTyping) {
-          clearInterval(vnTypingTimer);
+          clearTimeout(vnTypingTimer);
           vnIsTyping = false;
           vnDialogueText.textContent = vnFullCurrentText;
           vnTapHint.textContent = vnAwaitingChoice ? 'Elige una respuesta abajo ⬇' : 'Toca para continuar ▸';
@@ -2494,9 +2760,6 @@
         fairState.ferrisRides += 1;
         saveFairState();
         vnTheaterShell.classList.add('active');
-        if (fairState.vnCompleted && vnKeepsakeBar) {
-          vnKeepsakeBar.classList.add('visible');
-        }
         boardFerrisBtn.textContent = `📖 A bordo de Cabina #${cabinIdx + 1} • Episodio 1`;
         playCarnivalSfx('romance_chord');
         spawnFerrisFirework(340, 90, CABIN_COLORS[cabinIdx]);
