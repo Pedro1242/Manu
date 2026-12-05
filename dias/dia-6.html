@@ -110,7 +110,7 @@
     .sec-desc {
       font-size: 0.9rem;
       color: #cbd5e1;
-      max-width: 590px;
+      max-width: 600px;
       margin: 0 auto 18px;
       line-height: 1.58;
       text-align: center;
@@ -164,92 +164,56 @@
       font-weight: 600;
     }
 
-    /* ================= SECCIÓN 1: RADIO FM DEL AUTO & COMBO DE SNACKS ================= */
-    .car-dashboard-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 16px;
+    /* ================= SECCIÓN 1: RADIO FM EN VIVO & COMBO DE SNACKS ================= */
+    .live-radio-showcase {
       max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .radio-unit-box,
-    .snack-tray-box {
-      padding: 16px 14px;
+      margin: 0 auto 18px;
+      padding: 14px;
       border-radius: 22px;
-      background: rgba(6, 9, 24, 0.92);
-      border: 1.5px solid rgba(56, 189, 248, 0.3);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: rgba(6, 9, 24, 0.94);
+      border: 1.5px solid rgba(56, 189, 248, 0.34);
+      box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.1);
     }
 
-    .snack-tray-box {
-      border-color: rgba(251, 191, 36, 0.34);
-    }
-
-    .radio-screen {
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #071326, #131c3d);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.16);
+    .radio-banner-wrap {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
       margin-bottom: 12px;
     }
 
-    .radio-freq-top {
+    .radio-banner-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .radio-tuner-controls {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 6px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .radio-mhz {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #7dd3fc;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    .fm-dial-track {
+      flex: 1 1 230px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
     }
 
-    .radio-eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 16px;
-    }
-
-    .radio-eq-bars span {
-      width: 3px;
-      background: #fbbf24;
-      border-radius: 2px;
-      animation: eqDance 0.7s infinite alternate ease-in-out;
-    }
-
-    .radio-eq-bars span:nth-child(2) { animation-delay: 0.15s; background: #38bdf8; }
-    .radio-eq-bars span:nth-child(3) { animation-delay: 0.3s; background: #fb7185; }
-    .radio-eq-bars span:nth-child(4) { animation-delay: 0.45s; background: #fde047; }
-
-    @keyframes eqDance {
-      0% { height: 4px; }
-      100% { height: 16px; }
-    }
-
-    .radio-station-name {
-      font-size: 0.82rem;
+    .fm-dial-track span {
+      font-size: 0.72rem;
       font-weight: 700;
-      color: #fde68a;
-      margin-bottom: 4px;
-    }
-
-    .radio-station-msg {
-      font-size: 0.82rem;
-      color: #e2e8f0;
-      line-height: 1.45;
-    }
-
-    .fm-slider-wrap {
-      margin: 6px 0 10px;
+      color: #94a3b8;
+      white-space: nowrap;
     }
 
     .fm-range-input {
@@ -260,47 +224,75 @@
 
     .station-pills-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 7px;
     }
 
     .station-chip {
-      padding: 7px 8px;
+      padding: 8px 6px;
       border-radius: 12px;
       border: 1px solid rgba(148, 163, 184, 0.28);
       background: rgba(15, 23, 42, 0.85);
       color: #cbd5e1;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
+      text-align: center;
     }
 
     .station-chip.active {
       border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.22);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.28));
       color: #ffffff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .radio-block-preview-bar {
+      margin-top: 9px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.3);
+      font-size: 0.76rem;
+      color: #bae6fd;
+      text-align: center;
     }
 
     /* Selector de Combo de Snacks */
+    .snack-tray-box {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px;
+      border-radius: 22px;
+      background: rgba(6, 9, 24, 0.92);
+      border: 1.5px solid rgba(251, 191, 36, 0.34);
+    }
+
+    .snack-categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
     .snack-group-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: #fde68a;
-      margin: 6px 0;
+      margin-bottom: 6px;
+      text-align: center;
     }
 
-    .snack-options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .snack-options-col {
+      display: flex;
+      flex-direction: column;
       gap: 7px;
-      margin-bottom: 8px;
     }
 
     .snack-chip {
-      padding: 8px 8px;
+      padding: 9px 8px;
       border-radius: 12px;
       border: 1px solid rgba(251, 191, 36, 0.25);
       background: rgba(18, 12, 34, 0.88);
@@ -320,12 +312,12 @@
     }
 
     .combo-ticket-preview {
-      margin-top: 8px;
+      margin-top: 12px;
       padding: 9px 10px;
       border-radius: 12px;
       background: rgba(251, 191, 36, 0.1);
       border: 1px dashed rgba(251, 191, 36, 0.45);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: #fef3c7;
       text-align: center;
     }
@@ -630,7 +622,10 @@
     }
 
     @media (max-width: 680px) {
-      .car-dashboard-grid,
+      .station-pills-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .snack-categories-grid,
       .lantern-workshop-grid {
         grid-template-columns: 1fr;
       }
@@ -685,75 +680,80 @@
       <span class="day-eyebrow">06 de Diciembre • Día 06</span>
       <h1 class="day-title">Autocine Estelar & Víspera de Velitas</h1>
       <p class="day-intro-lead">
-        Estacionamos frente al mirador bajo las estrellas para continuar nuestra historia en pantalla gigante y encender los primeros faroles antes de medianoche 🎬🏮
+        Estacionamos frente al mirador bajo las estrellas para sintonizar nuestra emisora en vivo, continuar nuestra historia en pantalla gigante y encender los primeros faroles antes de medianoche 🎬🏮
       </p>
     </header>
 
-    <!-- SECCIÓN 1: TABLERO DEL AUTO, RADIO FM & COMBO DE SNACKS -->
+    <!-- SECCIÓN 1: CABINA DE RADIO EN VIVO & COMBO DE SNACKS -->
     <section class="night-section-card" id="secDashboard">
       <div style="text-align:center;">
-        <span class="sec-pill">Parada 01 • Dentro del Carro</span>
+        <span class="sec-pill">Parada 01 • Cabina FM en Vivo & Antojos</span>
       </div>
-      <h2 class="sec-title">Radio FM Estelar & Pedido para la Función</h2>
+      <h2 class="sec-title">Radio FM en Vivo & Pedido para la Función</h2>
       <p class="sec-desc">
-        Mueve el dial para sintonizar nuestra emisora favorita de esta noche y arma el combo de antojos que quieras pedir mientras vemos el segundo episodio.
+        Sintoniza cualquiera de las 4 emisoras presentadas por <strong>PedroDJ</strong> (con bloques continuos de locución y música) y arma tu combo de antojos para la película.
       </p>
 
-      <div class="car-dashboard-grid">
-        <!-- Radio FM -->
-        <div class="radio-unit-box">
-          <div>
-            <div class="radio-screen">
-              <div class="radio-freq-top">
-                <span class="radio-mhz" id="radioMhzLabel">88.9 FM</span>
-                <div class="radio-eq-bars" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span>
-                </div>
-              </div>
-              <div class="radio-station-name" id="radioStationName">Noches de Mirador • Lo-Fi</div>
-              <div class="radio-station-msg" id="radioStationMsg">
-                «Subiendo por la montaña con las ventanas abajo y la ciudad brillando allá atrás...»
-              </div>
-            </div>
+      <!-- Banner Animado de Radio en Vivo -->
+      <div class="live-radio-showcase">
+        <div class="radio-banner-wrap">
+          <canvas id="liveRadioBannerCanvas" width="680" height="235"></canvas>
+        </div>
 
-            <div class="fm-slider-wrap">
-              <input type="range" id="fmDialRange" class="fm-range-input" min="0" max="3" step="1" value="0" aria-label="Dial de radio FM" />
-            </div>
-          </div>
+        <div class="radio-tuner-controls">
+          <button type="button" class="action-btn gold" id="radioPowerBtn">
+            📻 Encender Radio en Vivo
+          </button>
 
-          <div class="station-pills-row" id="stationPillsRow">
-            <button type="button" class="station-chip active" data-st="0">88.9 Lo-Fi</button>
-            <button type="button" class="station-chip" data-st="1">95.5 Baladas</button>
-            <button type="button" class="station-chip" data-st="2">104.5 Infinito ∞</button>
-            <button type="button" class="station-chip" data-st="3">107.9 Velitas 🏮</button>
+          <div class="fm-dial-track">
+            <span>88.9</span>
+            <input type="range" id="fmDialRange" class="fm-range-input" min="0" max="3" step="1" value="0" aria-label="Dial de radio FM" />
+            <span>104.5 FM</span>
           </div>
         </div>
 
-        <!-- Combo de Snacks -->
-        <div class="snack-tray-box">
+        <div class="station-pills-row" id="stationPillsRow">
+          <button type="button" class="station-chip active" data-st="0">88.9 Manu FM 🔥</button>
+          <button type="button" class="station-chip" data-st="1">95.5 UniMusic 🎧</button>
+          <button type="button" class="station-chip" data-st="2">101.3 Sabrosura 💃</button>
+          <button type="button" class="station-chip" data-st="3">104.5 Infinito ∞</button>
+        </div>
+
+        <div class="radio-block-preview-bar" id="radioBlockPreviewBar">
+          💡 Tip: Toca el vinilo/espectro de la derecha para pausar o toca cualquiera de los <strong>9 bloques</strong> inferiores para ver la programación.
+        </div>
+      </div>
+
+      <!-- Selector de Combo de Snacks -->
+      <div class="snack-tray-box">
+        <div class="snack-categories-grid">
           <div>
             <div class="snack-group-label">1. Antojo Principal</div>
-            <div class="snack-options-grid" data-snack-cat="main">
-              <button type="button" class="snack-chip selected" data-val="Salchipapa Especial 🍟">Salchipapa 🍟</button>
-              <button type="button" class="snack-chip" data-val="Crispetas Mixtas 🍿">Crispetas 🍿</button>
+            <div class="snack-options-col" data-snack-cat="main">
+              <button type="button" class="snack-chip selected" data-val="Salchipapa Especial 🍟">Salchipapa Especial 🍟</button>
+              <button type="button" class="snack-chip" data-val="Crispetas Mixtas 🍿">Crispetas Mixtas 🍿</button>
             </div>
+          </div>
 
+          <div>
             <div class="snack-group-label">2. Bebida Nocturna</div>
-            <div class="snack-options-grid" data-snack-cat="drink">
-              <button type="button" class="snack-chip selected" data-val="Malteada de Vainilla 🥤">Malteada 🥤</button>
-              <button type="button" class="snack-chip" data-val="Soda Saborizada 🍹">Soda Frutal 🍹</button>
+            <div class="snack-options-col" data-snack-cat="drink">
+              <button type="button" class="snack-chip selected" data-val="Malteada de Vainilla 🥤">Malteada de Vainilla 🥤</button>
+              <button type="button" class="snack-chip" data-val="Soda Saborizada 🍹">Soda Saborizada 🍹</button>
             </div>
+          </div>
 
+          <div>
             <div class="snack-group-label">3. Toque Dulce</div>
-            <div class="snack-options-grid" data-snack-cat="sweet">
-              <button type="button" class="snack-chip selected" data-val="Brownie con Helado 🍫">Brownie 🍫</button>
-              <button type="button" class="snack-chip" data-val="Gomitas Ácidas 🍬">Gomitas 🍬</button>
+            <div class="snack-options-col" data-snack-cat="sweet">
+              <button type="button" class="snack-chip selected" data-val="Brownie con Helado 🍫">Brownie con Helado 🍫</button>
+              <button type="button" class="snack-chip" data-val="Gomitas Ácidas 🍬">Gomitas Ácidas 🍬</button>
             </div>
           </div>
+        </div>
 
-          <div class="combo-ticket-preview" id="comboTicketPreview">
-            🎟️ Combo: Salchipapa Especial 🍟 + Malteada de Vainilla 🥤 + Brownie con Helado 🍫
-          </div>
+        <div class="combo-ticket-preview" id="comboTicketPreview">
+          🎟️ Combo: Salchipapa Especial 🍟 + Malteada de Vainilla 🥤 + Brownie con Helado 🍫
         </div>
       </div>
     </section>
@@ -765,13 +765,13 @@
       </div>
       <h2 class="sec-title">Episodio 2: "Bajo el Cielo de Diciembre"</h2>
       <p class="sec-desc">
-        Continuación directa de nuestra promesa en la rueda de la fortuna. Toca los diálogos para avanzar la función y elige tus respuestas en los momentos clave ✨
+        Continuación directa de nuestra promesa en la rueda de la fortuna. Toca los diálogos para avanzar la función, mueve el cursor/dedo sobre la pantalla para el efecto 2.5D y elige tus respuestas ✨
       </p>
 
       <div class="cinema-screen-frame">
         <div class="cinema-topbar">
           <span style="color:#fde68a;">🎬 AUTOCINE ESTELAR • EPISODIO 2</span>
-          <span style="color:#7dd3fc;" id="vnSceneCounter">Escena 1 / 14</span>
+          <span style="color:#7dd3fc;" id="vnSceneCounter">Escena 1 / 12</span>
           <span style="color:#fda4af;" id="vnConnectionScore">💖 Conexión: 120%</span>
         </div>
 
@@ -795,7 +795,7 @@
 
         <div class="cinema-footer-controls">
           <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
-          <span style="font-size:0.76rem; color:#cbd5e1;" id="vnArtStyleTag">Ilustración: Pantalla Estelar</span>
+          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar recuerdo de esta escena">📸 Postal</button>
           <button type="button" class="action-btn gold" id="vnNextBtn">Siguiente escena ▶</button>
         </div>
       </div>
@@ -881,6 +881,7 @@
   <script defer src="../js/coupons-panel.js"></script>
   <script defer src="../js/itadori-feedback.js"></script>
   <script defer src="../js/anime-art-engine.js"></script>
+  <script defer src="../js/radio-engine.js"></script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
@@ -890,6 +891,7 @@
       let isBgPlaying = false;
       let userPausedBg = false;
       let fallbackStep = 0;
+      let liveRadio = null;
 
       dayBgMusic.addEventListener('error', () => {
         if (fallbackStep === 0) {
@@ -909,8 +911,11 @@
 
       function startDayMusic(e) {
         if (e && audioToggle.contains(e.target)) return;
+        // Si la radio en vivo está sonando, no superponer la música ambiental
+        if (liveRadio && liveRadio.isPlaying) return;
         if (isBgPlaying || userPausedBg) return;
-        dayBgMusic.volume = 0.56;
+
+        dayBgMusic.volume = 0.52;
         dayBgMusic.play().then(() => {
           isBgPlaying = true;
           audioToggle.classList.add('playing');
@@ -928,6 +933,9 @@
           isBgPlaying = false;
           audioToggle.classList.remove('playing');
         } else {
+          if (liveRadio && liveRadio.isPlaying) {
+            liveRadio.pause();
+          }
           userPausedBg = false;
           startDayMusic();
         }
@@ -984,9 +992,10 @@
       }
 
       // ================= ESTADO PERSISTENTE DEL DÍA 6 =================
-      const DAY6_KEY = 'manu_dia06_autocine_velitas_v1';
+      const DAY6_KEY = 'manu_dia06_autocine_velitas_v2';
       let day6State = {
-        station: '88.9 FM • Noches de Mirador',
+        stationIndex: 0,
+        station: '88.9 FM • Manu FM',
         snackMain: 'Salchipapa Especial 🍟',
         snackDrink: 'Malteada de Vainilla 🥤',
         snackSweet: 'Brownie con Helado 🍫',
@@ -1007,67 +1016,86 @@
         refreshSummaryBox();
       }
 
-      // ================= SECCIÓN 1: RADIO FM & SNACKS =================
-      const STATIONS = [
-        {
-          mhz: '88.9 FM',
-          name: 'Noches de Mirador • Lo-Fi',
-          msg: '«Subiendo por la montaña con las ventanas abajo y las luces de la ciudad brillando allá atrás...»',
-          palette: 'starlight'
-        },
-        {
-          mhz: '95.5 FM',
-          name: 'Baladas de Medianoche',
-          msg: '«Dedicada a quien convierte cualquier trayecto en carro en mi plan favorito de toda la semana.»',
-          palette: 'drive_in_sunset'
-        },
-        {
-          mhz: '104.5 FM',
-          name: 'Frecuencia Infinita ∞',
-          msg: '«Ni el infinito de Satoru puede frenar las ganas de seguir sumando capítulos contigo.»',
-          palette: 'aurora_infinite'
-        },
-        {
-          mhz: '107.9 FM',
-          name: 'Especial Víspera de Velitas 🏮',
-          msg: '«Ya casi es 7 de diciembre: ve preparando tus deseos porque esta noche encendemos el cielo.»',
-          palette: 'lantern_velitas'
-        }
-      ];
-
+      // ================= SECCIÓN 1: RADIO FM EN VIVO & SNACKS =================
+      const radioPowerBtn = document.getElementById('radioPowerBtn');
       const fmDialRange = document.getElementById('fmDialRange');
-      const radioMhzLabel = document.getElementById('radioMhzLabel');
-      const radioStationName = document.getElementById('radioStationName');
-      const radioStationMsg = document.getElementById('radioStationMsg');
       const stationChips = document.querySelectorAll('.station-chip');
+      const radioBlockPreviewBar = document.getElementById('radioBlockPreviewBar');
 
-      function selectStation(idx) {
-        startDayMusic();
-        const st = STATIONS[idx] || STATIONS[0];
-        fmDialRange.value = idx;
-        radioMhzLabel.textContent = st.mhz;
-        radioStationName.textContent = st.name;
-        radioStationMsg.textContent = st.msg;
-        stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === idx));
-        day6State.station = `${st.mhz} • ${st.name}`;
-        playSoftSfx('radio');
+      function syncRadioUI(station, live, playing) {
+        radioPowerBtn.textContent = playing ? '⏸️ Pausar Cabina en Vivo' : '📻 Encender Radio en Vivo';
+        radioPowerBtn.classList.toggle('rose', playing);
+        radioPowerBtn.classList.toggle('gold', !playing);
+
+        if (playing && isBgPlaying) {
+          dayBgMusic.pause();
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
+        }
+      }
+
+      if (window.LiveRadioEngine) {
+        liveRadio = LiveRadioEngine.create({
+          basePath: '../assets/audio/radio',
+          defaultStationIndex: day6State.stationIndex || 0,
+          onUpdate: (st, live, playing) => {
+            syncRadioUI(st, live, playing);
+          },
+          onBlockPreview: (st, blk, idx) => {
+            const label = blk.type === 'intermedio' ? '🎙️ Intermedio' : '🎵 Canción';
+            radioBlockPreviewBar.innerHTML = `<strong>Bloque ${idx + 1}/9 (${st.name}):</strong> ${label} — <em>${blk.title}</em>`;
+            playSoftSfx('tick');
+          }
+        });
+        liveRadio.attachBanner('liveRadioBannerCanvas');
+      }
+
+      function selectStation(idx, autoPlay = true) {
+        const safeIdx = Math.max(0, Math.min(3, idx));
+        fmDialRange.value = safeIdx;
+        stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === safeIdx));
+
+        if (liveRadio) {
+          liveRadio.tuneStation(safeIdx, autoPlay);
+          const st = liveRadio.getCurrentStation();
+          day6State.stationIndex = safeIdx;
+          day6State.station = `${st.freq} • ${st.name}`;
+        }
         persistDay6();
       }
 
-      fmDialRange.addEventListener('input', () => selectStation(parseInt(fmDialRange.value, 10)));
-      stationChips.forEach(btn => {
-        btn.addEventListener('click', () => selectStation(parseInt(btn.dataset.st, 10)));
+      // Restaurar emisora visual inicial sin disparar autoplay antes de interacción
+      selectStation(day6State.stationIndex || 0, false);
+
+      radioPowerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!liveRadio) return;
+        liveRadio.togglePlay();
+        if (!liveRadio.isPlaying && !userPausedBg) {
+          startDayMusic();
+        }
       });
 
-      // Selector de Combo de Snacks
+      fmDialRange.addEventListener('input', () => selectStation(parseInt(fmDialRange.value, 10), true));
+      stationChips.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectStation(parseInt(btn.dataset.st, 10), true);
+        });
+      });
+
+      // Selector de Combo de Snacks (restaura selección guardada)
       const comboTicketPreview = document.getElementById('comboTicketPreview');
       function updateComboPreview() {
         comboTicketPreview.textContent = `🎟️ Combo: ${day6State.snackMain} + ${day6State.snackDrink} + ${day6State.snackSweet}`;
       }
 
-      document.querySelectorAll('.snack-options-grid').forEach(group => {
+      document.querySelectorAll('.snack-options-col').forEach(group => {
         const cat = group.dataset.snackCat;
+        const savedVal = cat === 'main' ? day6State.snackMain : (cat === 'drink' ? day6State.snackDrink : day6State.snackSweet);
+
         group.querySelectorAll('.snack-chip').forEach(chip => {
+          chip.classList.toggle('selected', chip.dataset.val === savedVal);
           chip.addEventListener('click', () => {
             startDayMusic();
             group.querySelectorAll('.snack-chip').forEach(c => c.classList.remove('selected'));
@@ -1083,7 +1111,7 @@
       });
       updateComboPreview();
 
-      // ================= SECCIÓN 2: NOVELA GRÁFICA EPISODIO 2 (CON ANIMEARTENGINE) =================
+      // ================= SECCIÓN 2: NOVELA GRÁFICA EPISODIO 2 (ANIMEARTENGINE v3.0) =================
       const vnEp2Canvas = document.getElementById('vnEp2Canvas');
       const vnSceneCounter = document.getElementById('vnSceneCounter');
       const vnConnectionScore = document.getElementById('vnConnectionScore');
@@ -1094,45 +1122,50 @@
       const vnTapHint = document.getElementById('vnTapHint');
       const vnTextBody = document.getElementById('vnTextBody');
       const vnChoicesStack = document.getElementById('vnChoicesStack');
-      const vnArtStyleTag = document.getElementById('vnArtStyleTag');
       const vnPrevBtn = document.getElementById('vnPrevBtn');
       const vnNextBtn = document.getElementById('vnNextBtn');
+      const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
 
       let artStage = null;
       if (window.AnimeArtEngine) {
         artStage = AnimeArtEngine.mount(vnEp2Canvas, {
           preset: 'drive_in_screen',
           width: 680,
-          height: 330
+          height: 330,
+          closeness: 0.2
         });
       }
 
       const VN_EPISODE_2 = [
         {
           preset: 'drive_in_screen',
+          expression: 'smile',
+          emote: 'sparkles',
           location: 'Mirador del Autocine • 9:40 PM',
-          artLabel: 'Ilustración: Pantalla Estelar',
           speaker: 'Narrador', role: 'narrador',
           text: 'Después de bajar de la rueda de la fortuna, estacionamos en la fila más alta del autocine, justo frente a la pantalla gigante y con toda la ciudad iluminada a nuestros pies.'
         },
         {
           preset: 'drive_in_screen',
+          expression: 'smile',
+          emote: 'music',
           location: 'Interior del Auto • FM Sintonizada',
-          artLabel: 'Ilustración: Cabina & Pantalla',
           speaker: 'Él', role: 'el',
           text: '«¿Viste? Cumplí mi palabra: primera fila bajo las estrellas, nuestra emisora puesta en el radio y el combo listo antes de que empiece la función.»'
         },
         {
           preset: 'couple_closeup',
+          expression: 'blush',
+          emote: null,
           location: 'Primer Plano • Luces de Proyector',
-          artLabel: 'Ilustración: Mirada Cercana',
           speaker: 'Ella', role: 'ella',
           text: '«La verdad es que este lugar parece sacado de una película. Aunque siento que la mejor vista no está precisamente en la pantalla...»'
         },
         {
           preset: 'couple_closeup',
+          expression: 'playful',
+          emote: 'shy',
           location: 'Decisión 01 • Inicio de Función',
-          artLabel: 'Ilustración: Cómplices',
           speaker: 'Él', role: 'el',
           text: '«Cuidado que si me dices eso me voy a distraer toda la película mirándote a ti.»',
           choices: [
@@ -1142,6 +1175,8 @@
               replySpeaker: 'Narrador',
               replyRole: 'narrador',
               replyText: 'Entre risas y el reflejo cálido de la pantalla, ambos se acomodan lado a lado mientras empieza la música de la película.',
+              replyExpression: 'tender',
+              replyEmote: 'hearts',
               bonus: 15
             },
             {
@@ -1150,35 +1185,41 @@
               replySpeaker: 'Él',
               replyRole: 'el',
               replyText: '«Entonces declaro oficialmente que acabas de ganar esta ronda... y todavía ni vamos en la mitad de la noche.»',
+              replyExpression: 'blush',
+              replyEmote: 'sparkles',
               bonus: 20
             }
           ]
         },
         {
           preset: 'couple_closeup',
+          expression: 'tender',
+          emote: null,
           location: 'Intermedio • Víspera de Velitas',
-          artLabel: 'Ilustración: Reflejos Nocturnos',
           speaker: 'Narrador', role: 'narrador',
           text: 'A mitad de la función, el viento fresco de diciembre empaña un poco los vidrios laterales mientras afuera empiezan a verse los primeros faroles encendidos en las casas del valle.'
         },
         {
           preset: 'couple_closeup',
+          expression: 'tender',
+          emote: null,
           location: 'Conversación Sincera',
-          artLabel: 'Ilustración: Confidencia',
           speaker: 'Él', role: 'el',
           text: '«¿Sabes qué estaba pensando hoy? Que desde que empezamos a compartir estos momentos, los días se sienten distintos... como si siempre hubiera algo bonito esperando.»'
         },
         {
           preset: 'couple_closeup',
+          expression: 'blush',
+          emote: 'hearts',
           location: 'Bajo las Estrellas',
-          artLabel: 'Ilustración: Sonrisa',
           speaker: 'Ella', role: 'ella',
           text: '«A mí me encanta cómo cuidas cada detalle. Desde una canción hasta inventarte todo un universo de diciembre solo para sacarme una sonrisa.»'
         },
         {
           preset: 'pinky_promise',
+          expression: 'tender',
+          emote: 'sparkles',
           location: 'Decisión 02 • Hilo Infinito',
-          artLabel: 'Ilustración: Promesa Estelar',
           speaker: 'Narrador', role: 'narrador',
           text: 'Entre los dos asientos, su mano busca la tuya suavemente mientras la luz de la luna ilumina el tablero.',
           choices: [
@@ -1188,6 +1229,8 @@
               replySpeaker: 'Él',
               replyRole: 'el',
               replyText: '«Así... quédate así un rato. No hay ningún otro lugar en el mundo donde preferiría estar esta noche.»',
+              replyExpression: 'tender',
+              replyEmote: 'hearts',
               bonus: 25
             },
             {
@@ -1196,28 +1239,33 @@
               replySpeaker: 'Ambos',
               replyRole: 'ambos',
               replyText: '«Un infinito más para nuestra colección. Que diciembre apenas nos esté mostrando el comienzo.»',
+              replyExpression: 'smile',
+              replyEmote: 'sparkles',
               bonus: 20
             }
           ]
         },
         {
           preset: 'star_observatory',
+          expression: 'smile',
+          emote: 'sparkles',
           location: 'Mirador Exterior • 11:30 PM',
-          artLabel: 'Ilustración: Constelación Infinita',
           speaker: 'Narrador', role: 'narrador',
           text: 'Al terminar los créditos, bajamos del carro y nos apoyamos en el capó frente al mirador. El cielo está completamente despejado y las estrellas parecen formar nuestra propia constelación.'
         },
         {
           preset: 'lantern_festival',
+          expression: 'tender',
+          emote: null,
           location: 'Víspera del 7 de Diciembre',
-          artLabel: 'Ilustración: Cielo de Faroles',
           speaker: 'Él', role: 'el',
           text: '«Ya casi marca la medianoche y empieza el Día de Velitas. Traje unos faroles para que pidamos nuestros deseos antes de que empiece el 7 de diciembre.»'
         },
         {
           preset: 'lantern_festival',
+          expression: 'smile',
+          emote: 'hearts',
           location: 'Decisión 03 • El Primer Deseo',
-          artLabel: 'Ilustración: Lluvia de Faroles',
           speaker: 'Ella', role: 'ella',
           text: '«¿Y cuál va a ser tu primer deseo cuando encendamos el farol?»',
           choices: [
@@ -1227,6 +1275,8 @@
               replySpeaker: 'Él',
               replyRole: 'el',
               replyText: '«Ese deseo ya está medio cumplido, porque por mí canjeamos todos los cupones uno por uno.»',
+              replyExpression: 'playful',
+              replyEmote: 'sparkles',
               bonus: 20
             },
             {
@@ -1235,14 +1285,17 @@
               replySpeaker: 'Él',
               replyRole: 'el',
               replyText: '«Ese es exactamente el mismo deseo que yo iba a pedir. Ahora sí tenemos que encender el farol ya mismo.»',
+              replyExpression: 'blush',
+              replyEmote: 'hearts',
               bonus: 25
             }
           ]
         },
         {
           preset: 'lantern_festival',
+          expression: 'tender',
+          emote: 'sparkles',
           location: '✨ Fin del Episodio 2',
-          artLabel: 'Ilustración: Faroles en Ascenso',
           speaker: 'Narrador', role: 'narrador',
           text: 'FIN DEL EPISODIO 2: «BAJO EL CIELO DE DICIEMBRE». Ahora baja al Taller de Faroles de aquí abajo para diseñar, encender y soltar tu propio farol al cielo nocturno 🏮✨'
         }
@@ -1286,14 +1339,23 @@
         vnConnectionScore.textContent = `💖 Conexión: ${ep2Connection}%`;
         vnEp2Progress.style.width = `${Math.round(((ep2Idx + 1) / total) * 100)}%`;
         vnLocationTag.textContent = sc.location;
-        vnArtStyleTag.textContent = sc.artLabel;
 
         vnSpeakerBadge.textContent = active.speaker;
         vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
 
         if (artStage && window.AnimeArtEngine) {
           const presetCfg = AnimeArtEngine.presets[sc.preset] || {};
-          artStage.setScene({ ...presetCfg, seed: 20261206 + ep2Idx });
+          const closenessVal = Math.min(1, 0.2 + ((ep2Connection - 120) / 80) * 0.75);
+          artStage.setScene({
+            ...presetCfg,
+            expression: active.expression || sc.expression || 'smile',
+            closeness: closenessVal,
+            seed: 20261206 + ep2Idx
+          });
+          const emoteToShow = active.emote !== undefined ? active.emote : sc.emote;
+          if (emoteToShow) {
+            artStage.triggerEmote(emoteToShow, 2600);
+          }
         }
 
         vnChoicesStack.innerHTML = '';
@@ -1314,7 +1376,9 @@
               ep2DynamicReply = {
                 speaker: ch.replySpeaker,
                 role: ch.replyRole,
-                text: ch.replyText
+                text: ch.replyText,
+                expression: ch.replyExpression,
+                emote: ch.replyEmote
               };
               if (!day6State.ep2Choices.includes(ch.tag)) {
                 day6State.ep2Choices.push(ch.tag);
@@ -1379,11 +1443,28 @@
         }
       });
 
+      vnSnapshotBtn.addEventListener('click', () => {
+        if (!artStage) return;
+        const sc = VN_EPISODE_2[ep2Idx];
+        const dataUrl = artStage.exportSnapshot(`06 Dic • ${sc.location}`);
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `autocine-ep2-escena-${ep2Idx + 1}.png`;
+        a.click();
+        playSoftSfx('chime');
+      });
+
       renderEp2Scene();
 
-      // ================= SECCIÓN 3: TALLER DE FAROLES & CIELO DE VELITAS =================
+      // ================= SECCIÓN 3: TALLER DE FAROLES & CIELO DE VELITAS (HiDPI) =================
       const lanternCanvas = document.getElementById('lanternSkyCanvas');
       const lCtx = lanternCanvas.getContext('2d');
+      const L_WIDTH = 440;
+      const L_HEIGHT = 380;
+      const L_DPR = Math.min(window.devicePixelRatio || 1, 2);
+      lanternCanvas.width = Math.round(L_WIDTH * L_DPR);
+      lanternCanvas.height = Math.round(L_HEIGHT * L_DPR);
+
       const velitasWishInput = document.getElementById('velitasWishInput');
       const igniteHoldBtn = document.getElementById('igniteHoldBtn');
       const igniteProgressFill = document.getElementById('igniteProgressFill');
@@ -1413,11 +1494,27 @@
         { x: 155, y: 215, vy: -0.2, phase: 3.6, color: '#c084fc', glow: '#9333ea', note: '✨ Farol #4: «Mañana es 7 de diciembre, pero mi luz favorita de este mes ya eres tú.»' }
       ];
 
+      // Restaurar en el cielo los faroles personalizados que ya haya encendido antes
+      if (Array.isArray(day6State.wishesReleased)) {
+        day6State.wishesReleased.forEach((wish, idx) => {
+          SKY_LANTERNS.push({
+            x: 110 + ((idx * 95) % 240),
+            y: 90 + ((idx * 48) % 140),
+            vy: -0.32,
+            phase: idx * 1.1,
+            color: idx % 2 === 0 ? '#fbbf24' : '#fb7185',
+            glow: idx % 2 === 0 ? '#f59e0b' : '#e11d48',
+            isUserWish: true,
+            note: `🕯️ Tu Deseo Encendido: «${wish}»`
+          });
+        });
+      }
+
       function launchCustomLantern() {
         const rawWish = velitasWishInput.value.trim() || 'Que este diciembre esté lleno de momentos inolvidables juntos ✨';
         SKY_LANTERNS.push({
-          x: 220,
-          y: 300,
+          x: L_WIDTH / 2,
+          y: L_HEIGHT - 80,
           vy: -0.45,
           phase: 0,
           color: selectedLanternColor,
@@ -1435,11 +1532,11 @@
         skyNoteBanner.innerHTML = `✨ ¡Tu farol se elevó al cielo! <strong>«${rawWish}»</strong>`;
         velitasWishInput.value = '';
 
-        for (let i = 0; i < 26; i++) {
-          const ang = (Math.PI * 2 * i) / 26;
+        for (let i = 0; i < 28; i++) {
+          const ang = (Math.PI * 2 * i) / 28;
           igniteSparks.push({
-            x: 220,
-            y: 300,
+            x: L_WIDTH / 2,
+            y: L_HEIGHT - 80,
             vx: Math.cos(ang) * (1.2 + Math.random() * 2.5),
             vy: Math.sin(ang) * (1.2 + Math.random() * 2.5),
             alpha: 1,
@@ -1460,8 +1557,8 @@
       lanternCanvas.addEventListener('pointerdown', (e) => {
         startDayMusic();
         const rect = lanternCanvas.getBoundingClientRect();
-        const mx = ((e.clientX - rect.left) / rect.width) * lanternCanvas.width;
-        const my = ((e.clientY - rect.top) / rect.height) * lanternCanvas.height;
+        const mx = ((e.clientX - rect.left) / rect.width) * L_WIDTH;
+        const my = ((e.clientY - rect.top) / rect.height) * L_HEIGHT;
 
         for (let i = SKY_LANTERNS.length - 1; i >= 0; i--) {
           const l = SKY_LANTERNS[i];
@@ -1491,8 +1588,8 @@
           igniteCharge = Math.min(100, igniteCharge + 2.4);
           if (Math.random() < 0.4) playSoftSfx('spark');
           igniteSparks.push({
-            x: 220 + (Math.random() - 0.5) * 24,
-            y: 325,
+            x: L_WIDTH / 2 + (Math.random() - 0.5) * 24,
+            y: L_HEIGHT - 55,
             vx: (Math.random() - 0.5) * 1.4,
             vy: -(1.5 + Math.random() * 2),
             alpha: 1,
@@ -1508,25 +1605,25 @@
         }
         igniteProgressFill.style.width = `${igniteCharge}%`;
 
-        const w = lanternCanvas.width;
-        const h = lanternCanvas.height;
-        lCtx.clearRect(0, 0, w, h);
+        lCtx.save();
+        lCtx.scale(L_DPR, L_DPR);
+        lCtx.clearRect(0, 0, L_WIDTH, L_HEIGHT);
 
         // Cielo nocturno de víspera de Velitas
-        const sky = lCtx.createLinearGradient(0, 0, 0, h);
+        const sky = lCtx.createLinearGradient(0, 0, 0, L_HEIGHT);
         sky.addColorStop(0, '#050618');
         sky.addColorStop(0.6, '#1a0d36');
         sky.addColorStop(1, '#3b1236');
         lCtx.fillStyle = sky;
-        lCtx.fillRect(0, 0, w, h);
+        lCtx.fillRect(0, 0, L_WIDTH, L_HEIGHT);
 
         const now = Date.now() * 0.002;
-        for (let s = 0; s < 36; s++) {
-          const sx = (s * 73 + 19) % w;
-          const sy = (s * 41 + 13) % (h - 60);
+        for (let s = 0; s < 38; s++) {
+          const sx = (s * 73 + 19) % L_WIDTH;
+          const sy = (s * 41 + 13) % (L_HEIGHT - 70);
           lCtx.fillStyle = `rgba(255,255,255,${0.3 + 0.6 * Math.abs(Math.sin(now + s))})`;
           lCtx.beginPath();
-          lCtx.arc(sx, sy, (s % 2) + 1, 0, Math.PI * 2);
+          lCtx.arc(sx, sy, (s % 2) + 0.9, 0, Math.PI * 2);
           lCtx.fill();
         }
 
@@ -1535,7 +1632,7 @@
           l.y += l.vy;
           l.phase += 0.03;
           l.x += Math.sin(l.phase) * 0.35;
-          if (l.y < -35) l.y = h - 75;
+          if (l.y < -35) l.y = L_HEIGHT - 75;
 
           lCtx.save();
           lCtx.translate(l.x, l.y);
@@ -1547,7 +1644,6 @@
           lCtx.roundRect(-14, -18, 28, 34, 8);
           lCtx.fill();
 
-          // Llama interior cálida
           lCtx.fillStyle = '#ffffff';
           lCtx.beginPath();
           lCtx.arc(0, 5, 5, 0, Math.PI * 2);
@@ -1562,20 +1658,20 @@
           lCtx.restore();
         }
 
-        // Silueta de montaña en la base y farol listo en plataforma
+        // Silueta de montaña en la base
         lCtx.fillStyle = '#090617';
         lCtx.beginPath();
-        lCtx.moveTo(0, h);
-        lCtx.lineTo(0, h - 42);
-        lCtx.quadraticCurveTo(w * 0.5, h - 64, w, h - 38);
-        lCtx.lineTo(w, h);
+        lCtx.moveTo(0, L_HEIGHT);
+        lCtx.lineTo(0, L_HEIGHT - 42);
+        lCtx.quadraticCurveTo(L_WIDTH * 0.5, L_HEIGHT - 64, L_WIDTH, L_HEIGHT - 38);
+        lCtx.lineTo(L_WIDTH, L_HEIGHT);
         lCtx.closePath();
         lCtx.fill();
 
-        // Vista previa del farol que está armando en la base
+        // Vista previa del farol en plataforma
         const previewScale = 1 + (igniteCharge / 100) * 0.16;
         lCtx.save();
-        lCtx.translate(w / 2, h - 56);
+        lCtx.translate(L_WIDTH / 2, L_HEIGHT - 56);
         lCtx.scale(previewScale, previewScale);
         lCtx.shadowColor = selectedLanternGlow;
         lCtx.shadowBlur = 14 + igniteCharge * 0.25;
@@ -1609,6 +1705,8 @@
           lCtx.fill();
           lCtx.globalAlpha = 1;
         }
+
+        lCtx.restore();
       }
       renderLanternSkyLoop();
 
