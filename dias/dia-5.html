@@ -452,7 +452,7 @@
     .attr-desc {
       font-size: 0.9rem;
       color: #cbd5e1;
-      max-width: 580px;
+      max-width: 590px;
       margin: 0 auto 16px;
       line-height: 1.55;
       text-align: center;
@@ -523,6 +523,12 @@
       box-shadow: 0 0 20px rgba(251, 191, 36, 0.32);
     }
 
+    .fair-btn.pink {
+      border-color: #fb7185;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.42), rgba(168, 85, 247, 0.42));
+      box-shadow: 0 0 20px rgba(244, 63, 94, 0.32);
+    }
+
     .fair-btn.subtle {
       border-color: rgba(148, 163, 184, 0.35);
       background: rgba(15, 23, 42, 0.88);
@@ -535,35 +541,189 @@
       background: rgba(56, 189, 248, 0.24);
     }
 
-    /* Polaroid de recuerdo en la Rueda de la Fortuna */
-    .cabin-sky-card {
+    /* ================= NOVELA GRÁFICA EN LA RUEDA ESTELAR ================= */
+    .vn-theater-shell {
+      max-width: 680px;
+      margin: 18px auto 0;
+      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(14, 9, 32, 0.98), rgba(34, 11, 46, 0.98));
+      border: 1.5px solid rgba(251, 191, 36, 0.52);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 28px rgba(244, 63, 94, 0.14);
+      overflow: hidden;
       display: none;
-      max-width: 560px;
-      margin: 16px auto 0;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(42, 16, 72, 0.96), rgba(18, 14, 42, 0.98));
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 24px rgba(251, 191, 36, 0.16);
-      text-align: center;
-      animation: domainReveal 0.35s ease forwards;
+      animation: domainReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .cabin-sky-card.show {
+    .vn-theater-shell.active {
       display: block;
     }
 
-    .cabin-sky-title {
-      font-family: var(--font-display);
-      font-size: 1.08rem;
-      color: #fde68a;
-      margin-bottom: 6px;
+    .vn-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: rgba(9, 5, 22, 0.92);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
-    .cabin-sky-text {
-      font-size: 0.92rem;
+    .vn-ep-badge {
+      color: #fde68a;
+      letter-spacing: 0.6px;
+    }
+
+    .vn-lap-pill {
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+    }
+
+    .vn-progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .vn-progress-fill {
+      height: 100%;
+      width: 6%;
+      background: linear-gradient(90deg, #38bdf8, #f43f5e, #fbbf24);
+      transition: width 0.4s ease;
+    }
+
+    .vn-art-frame {
+      position: relative;
+      width: 100%;
+      background: #080518;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .vn-art-frame canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .vn-scene-caption {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(9, 7, 24, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fef3c7;
+      font-size: 0.72rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .vn-dialogue-box {
+      padding: 16px 18px 18px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .vn-speaker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .vn-speaker-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+    }
+
+    .vn-speaker-tag.ella {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: rgba(251, 113, 133, 0.55);
+      color: #fda4af;
+    }
+
+    .vn-speaker-tag.narrador {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .vn-speaker-tag.ambos {
+      background: rgba(168, 85, 247, 0.24);
+      border-color: rgba(192, 132, 252, 0.55);
+      color: #e9d5ff;
+    }
+
+    .vn-tap-hint {
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .vn-dialogue-text {
+      font-size: 0.96rem;
       color: #f8fafc;
-      line-height: 1.58;
+      line-height: 1.65;
+      min-height: 66px;
+    }
+
+    .vn-dialogue-text.narrador-style {
+      font-style: italic;
+      color: #fef3c7;
+    }
+
+    .vn-choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .vn-choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(251, 113, 133, 0.48);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(88, 28, 135, 0.34));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .vn-choice-btn:hover,
+    .vn-choice-btn:active {
+      transform: translateX(4px);
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 63, 94, 0.34));
+    }
+
+    .vn-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px 14px;
+      background: rgba(8, 5, 20, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     /* ================= ATRACCIÓN 2: GALERÍA DE TIRO ================= */
@@ -825,6 +985,8 @@
       .prizes-grid { grid-template-columns: 1fr; }
       .attraction-card { padding: 18px 12px 20px; }
       .mood-gate-card { padding: 20px 14px; }
+      .vn-dialogue-box { padding: 14px 14px 16px; }
+      .vn-dialogue-text { font-size: 0.92rem; }
     }
   </style>
 </head>
@@ -942,7 +1104,7 @@
         </div>
 
         <div class="fair-nav-pills">
-          <button type="button" class="fair-jump-btn" data-target="attrFerris">🎡 Rueda + Linternas</button>
+          <button type="button" class="fair-jump-btn" data-target="attrFerris">🎡 Rueda • Novela Ep. 1</button>
           <button type="button" class="fair-jump-btn" data-target="attrShooting">🦆 Tiro Arcade</button>
           <button type="button" class="fair-jump-btn" data-target="attrStriker">🔨 Destello Negro</button>
           <button type="button" class="fair-jump-btn" data-target="attrClaw">🕹️ Máquina de Garra</button>
@@ -951,29 +1113,56 @@
         </div>
       </section>
 
-      <!-- ATRACCIÓN 1: RUEDA ESTELAR + LLUVIA DE LINTERNAS -->
+      <!-- ATRACCIÓN 1: LA GRAN RUEDA & NOVELA GRÁFICA ROMÁNTICA (EPISODIO 1) -->
       <section class="attraction-card gold-border" id="attrFerris">
         <div style="text-align:center;">
-          <span class="attr-badge gold">Atracción 01 • Mirador & Caza-Deseos</span>
+          <span class="attr-badge gold">Atracción 01 • Novela Gráfica Interactiva</span>
         </div>
-        <h2 class="attr-title">La Gran Rueda & Lluvia de Linternas</h2>
+        <h2 class="attr-title">La Gran Rueda & Episodio 1: "Entre Luces y Alturas"</h2>
         <p class="attr-desc">
-          Toca una cabina para subir juntos hasta las nubes. ¡Cuando llegues arriba tendrás <strong>15 segundos</strong> para atrapar linternas voladoras y encender fuegos artificiales!
+          Sube a una cabina VIP para comenzar el <strong>Episodio 1</strong> de nuestra novela gráfica romántica. A medida que la rueda va dando vueltas en el cielo nocturno, se irá revelando cada escena de la historia ✨
         </p>
 
         <div class="stage-canvas-wrap">
-          <canvas id="ferrisCanvas" width="680" height="460"></canvas>
+          <canvas id="ferrisCanvas" width="680" height="420"></canvas>
         </div>
 
         <div class="controls-row">
-          <button type="button" class="fair-btn gold" id="boardFerrisBtn">🎡 Subir a una cabina VIP</button>
-          <button type="button" class="fair-btn subtle active" data-ferris-speed="1">Paseo Normal</button>
-          <button type="button" class="fair-btn subtle" data-ferris-speed="2.8">Turbo ⚡</button>
+          <button type="button" class="fair-btn gold" id="boardFerrisBtn">📖 Subir a la cabina & Ver Episodio 1</button>
+          <button type="button" class="fair-btn subtle" id="autoRideToggleBtn">🎡 Auto-giro: OFF</button>
         </div>
 
-        <div class="cabin-sky-card" id="cabinSkyCard">
-          <div class="cabin-sky-title" id="cabinSkyTitle">✨ Cabina #1 • Vista en la cima</div>
-          <div class="cabin-sky-text" id="cabinSkyText"></div>
+        <!-- TEATRO DE NOVELA GRÁFICA SINCRONIZADO CON LA RUEDA -->
+        <div class="vn-theater-shell" id="vnTheaterShell">
+          <div class="vn-header-bar">
+            <span class="vn-ep-badge">📖 EPISODIO 1 • ENTRE LUCES Y ALTURAS</span>
+            <span class="vn-lap-pill" id="vnLapPill">🎡 Vuelta 1 / 4 • 12m</span>
+            <span style="color:#fda4af;" id="vnAffinityPill">💖 Conexión: 100%</span>
+          </div>
+
+          <div class="vn-progress-track">
+            <div class="vn-progress-fill" id="vnProgressFill"></div>
+          </div>
+
+          <div class="vn-art-frame">
+            <canvas id="vnArtCanvas" width="680" height="270"></canvas>
+            <div class="vn-scene-caption" id="vnSceneCaption">Escena 1 / 18 • Abordando</div>
+          </div>
+
+          <div class="vn-dialogue-box" id="vnDialogueBox">
+            <div class="vn-speaker-row">
+              <span class="vn-speaker-tag narrador" id="vnSpeakerTag">Narrador</span>
+              <span class="vn-tap-hint" id="vnTapHint">Toca para continuar ▸</span>
+            </div>
+            <div class="vn-dialogue-text narrador-style" id="vnDialogueText"></div>
+            <div class="vn-choices-list" id="vnChoicesList"></div>
+          </div>
+
+          <div class="vn-nav-footer">
+            <button type="button" class="fair-btn subtle" id="vnPrevBtn">◀ Anterior</button>
+            <span style="font-size:0.76rem; color:#cbd5e1;" id="vnWheelAngleLabel">Giro de rueda: 0°</span>
+            <button type="button" class="fair-btn pink" id="vnNextBtn">Siguiente escena ▶</button>
+          </div>
         </div>
       </section>
 
@@ -1236,10 +1425,10 @@
           } else if (type === 'tick') {
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(460, now);
-            gain.gain.setValueAtTime(0.06, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
             osc.start(now);
-            osc.stop(now + 0.035);
+            osc.stop(now + 0.03);
           } else if (type === 'thud') {
             osc.type = 'sawtooth';
             osc.frequency.setValueAtTime(170 * pitchMult, now);
@@ -1344,13 +1533,15 @@
       });
 
       // ================= ESTADO PERSISTENTE DE LA FERIA =================
-      const FAIR_KEY = 'manu_feria_dia05_2026_v2';
+      const FAIR_KEY = 'manu_feria_dia05_2026_v3';
       let fairState = {
         tokens: 12,
         points: 250,
         ownedPrizes: [],
         wheelPlans: [],
         clawPlushies: [],
+        vnCompleted: false,
+        vnChoicesMade: [],
         bestHammer: 0,
         bestShooting: 0,
         ferrisRides: 0
@@ -1415,7 +1606,6 @@
         saveFairState();
       });
 
-      // Helper para observar visibilidad de cada canvas (60fps fluidos en móvil)
       const visibleCanvases = new Set();
       const canvasObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1424,34 +1614,183 @@
         });
       }, { threshold: 0.05 });
 
-      // ================= ATRACCIÓN 1: RUEDA ESTELAR + LLUVIA DE LINTERNAS =================
+      // ================= ATRACCIÓN 1: LA GRAN RUEDA + NOVELA GRÁFICA ROMÁNTICA (EP. 1) =================
       const ferrisCanvas = document.getElementById('ferrisCanvas');
       canvasObserver.observe(ferrisCanvas);
       const fCtx = ferrisCanvas.getContext('2d');
-      const cabinSkyCard = document.getElementById('cabinSkyCard');
-      const cabinSkyTitle = document.getElementById('cabinSkyTitle');
-      const cabinSkyText = document.getElementById('cabinSkyText');
 
-      const CABIN_MEMORIES = [
-        { name: 'Cabina #1 • Estrella Polar', color: '#38bdf8', text: 'Desde lo más alto de la rueda todo se ve más tranquilo. Gracias por hacer que cada salida contigo se sienta así de especial ✨' },
-        { name: 'Cabina #2 • Ruta Nocturna', color: '#f43f5e', text: 'No importa si es un trayecto corto o una caminata larga: contigo siempre hay tema de conversación y buenas risas 🚗' },
-        { name: 'Cabina #3 • Antojo Supremo', color: '#fbbf24', text: 'Vista panorámica con derecho oficial a elegir el próximo antojo de salchipapa o postre cuando nos veamos 🍟' },
-        { name: 'Cabina #4 • Noche Azul', color: '#a855f7', text: 'Como en esa noche de luces donde todo brillaba: tú siempre le pones la mejor energía a cada momento 💜' },
-        { name: 'Cabina #5 • Primera Fila', color: '#34d399', text: 'Para cantar nuestras canciones favoritas a todo pulmón como si estuviéramos en concierto privado 🎶' },
-        { name: 'Cabina #6 • Cero Prisas', color: '#fb7185', text: 'Un recordatorio desde las alturas de que el tiempo contigo siempre pasa volando ⏳✨' },
-        { name: 'Cabina #7 • Destello Infinito', color: '#60a5fa', text: 'Ni el infinito de Satoru supera las ganas de seguir sumando recuerdos nuevos contigo 🤞' },
-        { name: 'Cabina #8 • Deseo de Diciembre', color: '#facc15', text: 'Pide un deseo mientras la rueda gira en lo más alto: prometo ayudarte a cumplirlo 🌟' }
+      const vnTheaterShell = document.getElementById('vnTheaterShell');
+      const vnLapPill = document.getElementById('vnLapPill');
+      const vnAffinityPill = document.getElementById('vnAffinityPill');
+      const vnProgressFill = document.getElementById('vnProgressFill');
+      const vnArtCanvas = document.getElementById('vnArtCanvas');
+      const vnArtCtx = vnArtCanvas.getContext('2d');
+      const vnSceneCaption = document.getElementById('vnSceneCaption');
+      const vnDialogueBox = document.getElementById('vnDialogueBox');
+      const vnSpeakerTag = document.getElementById('vnSpeakerTag');
+      const vnTapHint = document.getElementById('vnTapHint');
+      const vnDialogueText = document.getElementById('vnDialogueText');
+      const vnChoicesList = document.getElementById('vnChoicesList');
+      const vnWheelAngleLabel = document.getElementById('vnWheelAngleLabel');
+      const vnPrevBtn = document.getElementById('vnPrevBtn');
+      const vnNextBtn = document.getElementById('vnNextBtn');
+      const boardFerrisBtn = document.getElementById('boardFerrisBtn');
+      const autoRideToggleBtn = document.getElementById('autoRideToggleBtn');
+
+      const CABIN_COLORS = ['#38bdf8', '#f43f5e', '#fbbf24', '#a855f7', '#34d399', '#fb7185', '#60a5fa', '#facc15'];
+
+      // Guion completo del Episodio 1 (18 escenas repartidas en las 4 vueltas de la rueda)
+      const VN_EPISODE_1 = [
+        {
+          lap: 1, alt: '6m', art: 'boarding', speaker: 'Narrador', role: 'narrador',
+          caption: 'Vuelta 1 • Embarque',
+          text: 'Las luces doradas de la feria parpadean sobre el muelle de embarque. El encargado abre la cabina #1 y te tiende la mano para subir antes de que la rueda comience a girar.'
+        },
+        {
+          lap: 1, alt: '14m', art: 'boarding', speaker: 'Él', role: 'el',
+          caption: 'Vuelta 1 • Despegue',
+          text: '«Prometí que esta noche no íbamos a correr. Cuatro vueltas completas allá arriba, lejos del ruido de abajo... ¿lista para despegar?»'
+        },
+        {
+          lap: 1, alt: '24m', art: 'rising', speaker: 'Ella', role: 'ella',
+          caption: 'Vuelta 1 • Ascenso',
+          text: '«Más que lista. Mira cómo se van haciendo chiquitas todas las carpas y las luces de colores desde aquí.»'
+        },
+        {
+          lap: 1, alt: '34m', art: 'rising', speaker: 'Narrador', role: 'narrador',
+          caption: 'Vuelta 1 • Decisión 01',
+          text: 'La cabina cruje suavemente al tomar impulso hacia la primera cima y se balancea un poco con la brisa nocturna.',
+          choices: [
+            {
+              label: '💖 Acercarme un poco más a su lado mirando por la ventana',
+              tag: 'Se acercó mirando las luces',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Eso es... quédate cerquita. Si el viento mueve la cabina, yo me encargo de que no sientas ni un poquito de vértigo.»',
+              bonus: 15
+            },
+            {
+              label: '✨ Reírme y apoyar mi cabeza cerca de su hombro',
+              tag: 'Apoyó su cabeza en su hombro',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Si te vas a poner así de cómoda desde la primera vuelta, voy a pedirle al operador que nos deje dando vueltas toda la noche.»',
+              bonus: 20
+            }
+          ]
+        },
+        {
+          lap: 2, alt: '28m', art: 'close_glance', speaker: 'Narrador', role: 'narrador',
+          caption: 'Vuelta 2 • Luces de Neón',
+          text: 'La rueda completa su primera vuelta y empieza la segunda. El reflejo azul y rosa de los letreros ilumina el interior de la cabina.'
+        },
+        {
+          lap: 2, alt: '38m', art: 'close_glance', speaker: 'Él', role: 'el',
+          caption: 'Vuelta 2 • Confesión',
+          text: '«¿Sabes qué es lo curioso de venir a una feria contigo? Que aunque haya mil juegos, luces y música por todos lados, yo solo termino prestándote atención a ti.»'
+        },
+        {
+          lap: 2, alt: '42m', art: 'close_glance', speaker: 'Ella', role: 'ella',
+          caption: 'Vuelta 2 • Sonrisa',
+          text: '«Eso suena a frase de protagonista de novela romántica... ¿desde cuándo vienes ensayando ese guion?»'
+        },
+        {
+          lap: 2, alt: '36m', art: 'close_glance', speaker: 'Él', role: 'el',
+          caption: 'Vuelta 2 • Decisión 02',
+          text: '«No hay ningún guion, lo juro. Es lo que pasa cuando estás con alguien que hace que cada salida se sienta especial.»',
+          choices: [
+            {
+              label: '🥰 «A mí también me pasa exactamente lo mismo contigo»',
+              tag: 'Confesó sentir lo mismo',
+              replySpeaker: 'Narrador',
+              replyRole: 'narrador',
+              replyText: 'Por un instante, el murmullo de la feria desaparece por completo y solo queda esa mirada compartida bajo el cielo estrellado.',
+              bonus: 20
+            },
+            {
+              label: '🍟 «Te creo... pero igual me debes una salchipapa al bajar»',
+              tag: 'Pidió su salchipapa oficial',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Trato hecho. Apenas toquemos tierra vamos directo por la mejor salchipapa de la noche, sin excusas.»',
+              bonus: 15
+            }
+          ]
+        },
+        {
+          lap: 3, alt: '40m', art: 'summit_fireworks', speaker: 'Narrador', role: 'narrador',
+          caption: 'Vuelta 3 • La Cima',
+          text: 'Tercera vuelta. La rueda aminora la marcha justo cuando la cabina alcanza el punto más alto del cielo nocturno. De pronto, el horizonte estalla en fuegos artificiales.'
+        },
+        {
+          lap: 3, alt: '45m', art: 'summit_fireworks', speaker: 'Ella', role: 'ella',
+          caption: 'Vuelta 3 • Punto Más Alto',
+          text: '«¡Mira el cielo! Pareciera que encendieron todos los fuegos artificiales justo cuando llegamos arriba.»'
+        },
+        {
+          lap: 3, alt: '45m', art: 'summit_fireworks', speaker: 'Él', role: 'el',
+          caption: 'Vuelta 3 • El Infinito',
+          text: '«Ni el infinito de Satoru alcanza para medir todo lo que quiero vivir contigo. Este es apenas el primer capítulo de muchas noches así.»'
+        },
+        {
+          lap: 3, alt: '44m', art: 'pinky_promise', speaker: 'Narrador', role: 'narrador',
+          caption: 'Vuelta 3 • Decisión 03',
+          text: 'Bajo el destello dorado de los fuegos artificiales, él extiende su mano entre los dos dentro de la cabina.',
+          choices: [
+            {
+              label: '🤞 Entrelazar mi meñique con el suyo para sellar la promesa',
+              tag: 'Selló la promesa de meñique',
+              replySpeaker: 'Ambos',
+              replyRole: 'ambos',
+              replyText: '«Promesa sellada: que esta aventura siga creciendo dentro y fuera de esta pantalla.»',
+              bonus: 25
+            },
+            {
+              label: '📸 Tomar su mano y guardar este momento en la memoria',
+              tag: 'Tomó su mano en la cima',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Guardo este momento como mi favorito de todo diciembre. No lo cambiaría por ningún premio de la feria.»',
+              bonus: 20
+            }
+          ]
+        },
+        {
+          lap: 4, alt: '30m', art: 'pinky_promise', speaker: 'Narrador', role: 'narrador',
+          caption: 'Vuelta 4 • Último Descenso',
+          text: 'Comienza la cuarta y última vuelta. La cabina empieza a descender despacio mientras una lluvia de linternas cálidas flota alrededor de la rueda.'
+        },
+        {
+          lap: 4, alt: '18m', art: 'rising', speaker: 'Ella', role: 'ella',
+          caption: 'Vuelta 4 • Reflexión',
+          text: '«Ojalá todas las vueltas en la vida fueran así de bonitas. Gracias por crear este lugar solo para nosotros.»'
+        },
+        {
+          lap: 4, alt: '8m', art: 'cliffhanger', speaker: 'Él', role: 'el',
+          caption: 'Vuelta 4 • Final del Episodio 1',
+          text: '«Gracias a ti por subirte conmigo. Y prepárate... porque el Episodio 2 apenas está por comenzar.»'
+        },
+        {
+          lap: 4, alt: '0m', art: 'cliffhanger', speaker: 'Narrador', role: 'narrador',
+          caption: '✨ Fin del Episodio 1',
+          text: 'FIN DEL EPISODIO 1: «ENTRE LUCES Y ALTURAS». Has completado las 4 vueltas en la Gran Rueda Estelar (+250 ⭐ ganados). ¡Sigue explorando la feria o repite el episodio cuando quieras!'
+        }
       ];
 
       let ferrisAngle = 0;
-      let ferrisSpeed = 1;
+      let targetFerrisAngle = 0;
       let selectedCabinIdx = -1;
-      let ridingToTop = false;
-      let summitGameTimer = 0;
-      let summitCaughtCount = 0;
-      let skyLanterns = [];
+      let vnActive = false;
+      let vnSceneIdx = 0;
+      let vnAffinity = 100;
+      let vnTypingTimer = null;
+      let vnIsTyping = false;
+      let vnFullCurrentText = '';
+      let vnAwaitingChoice = false;
+      let vnDynamicReply = null;
+      let autoRideEnabled = false;
+      let autoRideCounter = 0;
       let ferrisFireworks = [];
-      let ferrisPopups = [];
 
       function spawnFerrisFirework(x, y, color) {
         for (let i = 0; i < 28; i++) {
@@ -1467,53 +1806,422 @@
         }
       }
 
-      function spawnSkyLantern() {
-        const isGolden = Math.random() < 0.28;
-        skyLanterns.push({
-          x: 60 + Math.random() * 560,
-          y: 450,
-          vy: -(1.6 + Math.random() * 1.4),
-          wobble: Math.random() * Math.PI * 2,
-          radius: isGolden ? 24 : 21,
-          isGolden,
-          pts: isGolden ? 60 : 25
-        });
-      }
+      // Renderizador de ilustraciones estilo Novela Gráfica / Anime en #vnArtCanvas
+      function drawVnIllustration(artType) {
+        const w = vnArtCanvas.width;
+        const h = vnArtCanvas.height;
+        const ctx = vnArtCtx;
+        ctx.clearRect(0, 0, w, h);
 
-      function boardCabin(idx) {
-        startDayMusic();
-        selectedCabinIdx = idx;
-        ridingToTop = true;
-        summitGameTimer = 15 * 60; // 15 segundos de lluvia de linternas
-        summitCaughtCount = 0;
-        skyLanterns = [];
-        for (let k = 0; k < 5; k++) {
-          spawnSkyLantern();
-          skyLanterns[k].y = 120 + k * 65;
+        // Fondo base según escena
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        if (artType === 'summit_fireworks') {
+          bg.addColorStop(0, '#0a0424');
+          bg.addColorStop(0.55, '#2b0b42');
+          bg.addColorStop(1, '#4c1138');
+        } else if (artType === 'close_glance' || artType === 'pinky_promise') {
+          bg.addColorStop(0, '#12072b');
+          bg.addColorStop(0.6, '#361046');
+          bg.addColorStop(1, '#1c092c');
+        } else {
+          bg.addColorStop(0, '#09061f');
+          bg.addColorStop(0.65, '#1e1042');
+          bg.addColorStop(1, '#38123b');
         }
-        fairState.ferrisRides += 1;
-        addPoints(80);
-        playCarnivalSfx('gold');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
 
-        const mem = CABIN_MEMORIES[idx];
-        cabinSkyTitle.textContent = `✨ ${mem.name} (+80 pts)`;
-        cabinSkyText.textContent = mem.text;
-        cabinSkyCard.classList.add('show');
-        spawnFerrisFirework(340, 88, mem.color);
+        // Estrellas suaves
+        for (let i = 0; i < 34; i++) {
+          const sx = (i * 89 + 23) % w;
+          const sy = (i * 47 + 17) % (h - 40);
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(253, 224, 71, 0.7)' : 'rgba(255, 255, 255, 0.55)';
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 2) + 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (artType === 'boarding') {
+          // Luces cálidas de la feria y dos siluetas frente a la cabina
+          for (let b = 0; b < 10; b++) {
+            ctx.fillStyle = b % 2 === 0 ? 'rgba(251, 191, 36, 0.22)' : 'rgba(244, 63, 94, 0.22)';
+            ctx.beginPath();
+            ctx.arc(70 + b * 62, 65 + (b % 3) * 28, 22, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Arco de la cabina abierta
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(430, 52, 165, 195);
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
+          ctx.fillRect(430, 52, 165, 195);
+
+          // Silueta Él (izquierda) tendiendo la mano
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(235, 118, 24, 0, Math.PI * 2); // cabeza
+          ctx.fill();
+          // Cabello despeinado estilo anime
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.arc(235, 110, 25, Math.PI, 0);
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.roundRect(205, 145, 60, 125, 18);
+          ctx.fill();
+
+          // Silueta Ella (derecha)
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(340, 126, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.roundRect(314, 152, 52, 118, 18);
+          ctx.fill();
+
+          // Mano extendida con brillo
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(262, 178);
+          ctx.lineTo(316, 178);
+          ctx.stroke();
+        } else if (artType === 'rising') {
+          // Ventana panorámica de la cabina mirando las luces de la ciudad
+          ctx.fillStyle = '#070414';
+          for (let c = 0; c < 16; c++) {
+            const bh = 45 + ((c * 31) % 65);
+            ctx.fillRect(c * 44, h - bh, 38, bh);
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.45)';
+            ctx.fillRect(c * 44 + 10, h - bh + 12, 6, 6);
+            ctx.fillRect(c * 44 + 22, h - bh + 26, 6, 6);
+            ctx.fillStyle = '#070414';
+          }
+
+          // Marco de la ventana de la cabina
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(24, 18, w - 48, h - 36);
+
+          // Dos siluetas sentadas lado a lado mirando el paisaje
+          ctx.fillStyle = '#0b0f1f';
+          ctx.beginPath();
+          ctx.arc(285, 145, 24, 0, Math.PI * 2);
+          ctx.arc(365, 152, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.roundRect(252, 172, 66, 98, 20);
+          ctx.roundRect(336, 178, 58, 92, 20);
+          ctx.fill();
+
+          // Aura cálida alrededor de ambos
+          const glow = ctx.createRadialGradient(325, 165, 10, 325, 165, 120);
+          glow.addColorStop(0, 'rgba(251, 191, 36, 0.26)');
+          glow.addColorStop(1, 'transparent');
+          ctx.fillStyle = glow;
+          ctx.fillRect(180, 50, 290, 210);
+        } else if (artType === 'close_glance') {
+          // Primer plano romántico de dos rostros iluminados por luces neón
+          const auraL = ctx.createRadialGradient(230, 140, 10, 230, 140, 140);
+          auraL.addColorStop(0, 'rgba(56, 189, 248, 0.32)');
+          auraL.addColorStop(1, 'transparent');
+          ctx.fillStyle = auraL;
+          ctx.fillRect(60, 20, 320, 240);
+
+          const auraR = ctx.createRadialGradient(450, 140, 10, 450, 140, 140);
+          auraR.addColorStop(0, 'rgba(244, 63, 94, 0.34)');
+          auraR.addColorStop(1, 'transparent');
+          ctx.fillStyle = auraR;
+          ctx.fillRect(300, 20, 320, 240);
+
+          // Perfil Él (izquierda)
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(235, 132, 42, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.arc(235, 118, 44, Math.PI * 0.95, Math.PI * 0.05);
+          ctx.fill();
+          // Ojo azul brillante
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.ellipse(256, 134, 6, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.roundRect(182, 180, 106, 90, 28);
+          ctx.fill();
+
+          // Perfil Ella (derecha)
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(445, 138, 39, 0, Math.PI * 2);
+          ctx.fill();
+          // Sonrojo suave + ojo brillante
+          ctx.fillStyle = 'rgba(251, 113, 133, 0.55)';
+          ctx.beginPath();
+          ctx.ellipse(424, 148, 9, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.ellipse(425, 138, 6, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.roundRect(398, 182, 96, 88, 28);
+          ctx.fill();
+
+          // Corazón sutil flotando en el centro
+          ctx.fillStyle = 'rgba(251, 113, 133, 0.85)';
+          ctx.font = '24px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('✨ 💖 ✨', w / 2, 74);
+        } else if (artType === 'summit_fireworks') {
+          // Fuegos artificiales gigantes fuera de la cabina en la cima
+          const bursts = [
+            { x: 170, y: 78, color: '#fbbf24' },
+            { x: 510, y: 72, color: '#f43f5e' },
+            { x: 340, y: 54, color: '#38bdf8' }
+          ];
+          bursts.forEach(b => {
+            for (let r = 0; r < 18; r++) {
+              const ang = (Math.PI * 2 * r) / 18;
+              ctx.strokeStyle = b.color;
+              ctx.lineWidth = 2.2;
+              ctx.beginPath();
+              ctx.moveTo(b.x + Math.cos(ang) * 8, b.y + Math.sin(ang) * 8);
+              ctx.lineTo(b.x + Math.cos(ang) * 44, b.y + Math.sin(ang) * 44);
+              ctx.stroke();
+            }
+          });
+
+          // Siluetas juntas admirando el cielo
+          ctx.fillStyle = '#090d1e';
+          ctx.beginPath();
+          ctx.arc(312, 162, 23, 0, Math.PI * 2);
+          ctx.arc(366, 168, 21, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.roundRect(280, 188, 116, 82, 24);
+          ctx.fill();
+        } else if (artType === 'pinky_promise') {
+          // Primer plano de manos entrelazadas / promesa de meñique con hilo infinito
+          const halo = ctx.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, 175);
+          halo.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+          halo.addColorStop(0.5, 'rgba(251, 191, 36, 0.2)');
+          halo.addColorStop(1, 'transparent');
+          ctx.fillStyle = halo;
+          ctx.fillRect(0, 0, w, h);
+
+          // Brazo izquierdo y derecho acercándose
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 18;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(95, 215);
+          ctx.quadraticCurveTo(220, 165, 326, 145);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#fda4af';
+          ctx.beginPath();
+          ctx.moveTo(585, 215);
+          ctx.quadraticCurveTo(460, 165, 354, 145);
+          ctx.stroke();
+
+          // Destello infinito en el punto de unión
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(340, 145, 22, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('∞', 340, 153);
+        } else if (artType === 'cliffhanger') {
+          // Cierre cinematográfico de Episodio 1
+          const sunGlow = ctx.createRadialGradient(w / 2, 130, 10, w / 2, 130, 210);
+          sunGlow.addColorStop(0, 'rgba(251, 191, 36, 0.35)');
+          sunGlow.addColorStop(1, 'transparent');
+          ctx.fillStyle = sunGlow;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = '#fde68a';
+          ctx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('★ TEMPORADA DE DICIEMBRE • CAPÍTULO 01 ★', w / 2, 92);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 28px Cinzel, serif';
+          ctx.fillText('ENTRE LUCES Y ALTURAS', w / 2, 136);
+
+          ctx.fillStyle = '#fda4af';
+          ctx.font = '600 15px Plus Jakarta Sans, sans-serif';
+          ctx.fillText('Continuará en nuestra próxima salida... 💖', w / 2, 174);
+        }
       }
 
-      document.getElementById('boardFerrisBtn').addEventListener('click', () => {
-        boardCabin((selectedCabinIdx + 1) % CABIN_MEMORIES.length);
+      function typeVnText(fullText, isNarrator) {
+        clearInterval(vnTypingTimer);
+        vnFullCurrentText = fullText;
+        vnIsTyping = true;
+        vnDialogueText.textContent = '';
+        vnDialogueText.className = 'vn-dialogue-text' + (isNarrator ? ' narrador-style' : '');
+        vnTapHint.textContent = 'Toca para completar ▸';
+
+        let i = 0;
+        vnTypingTimer = setInterval(() => {
+          i += 1;
+          vnDialogueText.textContent = fullText.slice(0, i);
+          if (i % 4 === 0) playCarnivalSfx('tick');
+          if (i >= fullText.length) {
+            clearInterval(vnTypingTimer);
+            vnIsTyping = false;
+            vnTapHint.textContent = vnAwaitingChoice ? 'Elige una respuesta abajo ⬇' : 'Toca para continuar ▸';
+          }
+        }, 18);
+      }
+
+      function renderVnScene() {
+        const total = VN_EPISODE_1.length;
+        const scene = VN_EPISODE_1[vnSceneIdx];
+        const activeData = vnDynamicReply || scene;
+
+        // Sincronizar rotación de la rueda con el avance de la novela (4 vueltas = 8 * PI radianes)
+        const progressRatio = (vnSceneIdx + 1) / total;
+        targetFerrisAngle = progressRatio * Math.PI * 8;
+
+        vnLapPill.textContent = `🎡 Vuelta ${scene.lap} / 4 • ${scene.alt}`;
+        vnAffinityPill.textContent = `💖 Conexión: ${vnAffinity}%`;
+        vnProgressFill.style.width = `${Math.round(progressRatio * 100)}%`;
+        vnSceneCaption.textContent = `${scene.caption} (${vnSceneIdx + 1}/${total})`;
+
+        vnSpeakerTag.textContent = activeData.speaker;
+        vnSpeakerTag.className = `vn-speaker-tag ${activeData.role}`;
+
+        drawVnIllustration(scene.art);
+
+        vnChoicesList.innerHTML = '';
+        if (!vnDynamicReply && scene.choices && scene.choices.length) {
+          vnAwaitingChoice = true;
+          vnNextBtn.disabled = true;
+          scene.choices.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vn-choice-btn';
+            btn.textContent = ch.label;
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              startDayMusic();
+              vnAffinity = Math.min(150, vnAffinity + ch.bonus);
+              vnAwaitingChoice = false;
+              vnNextBtn.disabled = false;
+              vnDynamicReply = {
+                speaker: ch.replySpeaker,
+                role: ch.replyRole,
+                text: ch.replyText
+              };
+              if (!fairState.vnChoicesMade.includes(ch.tag)) {
+                fairState.vnChoicesMade.push(ch.tag);
+                saveFairState();
+              }
+              playCarnivalSfx('gold');
+              spawnFerrisFirework(340, 88, '#fb7185');
+              renderVnScene();
+            });
+            vnChoicesList.appendChild(btn);
+          });
+        } else {
+          vnAwaitingChoice = false;
+          vnNextBtn.disabled = false;
+        }
+
+        vnPrevBtn.disabled = vnSceneIdx === 0 && !vnDynamicReply;
+        vnNextBtn.textContent = vnSceneIdx === total - 1 ? '🔄 Volver a leer Ep. 1' : 'Siguiente escena ▶';
+
+        typeVnText(activeData.text, activeData.role === 'narrador');
+
+        // Recompensa al completar el Episodio 1 por primera vez
+        if (vnSceneIdx === total - 1 && !fairState.vnCompleted) {
+          fairState.vnCompleted = true;
+          addPoints(250);
+          playCarnivalSfx('fanfare');
+          spawnFerrisFirework(220, 95, '#fbbf24');
+          spawnFerrisFirework(460, 95, '#38bdf8');
+        }
+      }
+
+      function advanceVnStep() {
+        startDayMusic();
+        if (vnIsTyping) {
+          clearInterval(vnTypingTimer);
+          vnIsTyping = false;
+          vnDialogueText.textContent = vnFullCurrentText;
+          vnTapHint.textContent = vnAwaitingChoice ? 'Elige una respuesta abajo ⬇' : 'Toca para continuar ▸';
+          return;
+        }
+        if (vnAwaitingChoice) return;
+
+        if (vnDynamicReply) {
+          vnDynamicReply = null;
+        }
+
+        if (vnSceneIdx < VN_EPISODE_1.length - 1) {
+          vnSceneIdx += 1;
+          playCarnivalSfx('pop', 1.1);
+          renderVnScene();
+        } else {
+          vnSceneIdx = 0;
+          vnDynamicReply = null;
+          renderVnScene();
+        }
+      }
+
+      function startFerrisVisualNovel(cabinIdx = 0) {
+        startDayMusic();
+        selectedCabinIdx = cabinIdx;
+        vnActive = true;
+        fairState.ferrisRides += 1;
+        saveFairState();
+        vnTheaterShell.classList.add('active');
+        boardFerrisBtn.textContent = `📖 A bordo de Cabina #${cabinIdx + 1} • Episodio 1`;
+        playCarnivalSfx('gold');
+        spawnFerrisFirework(340, 90, CABIN_COLORS[cabinIdx]);
+        renderVnScene();
+        vnTheaterShell.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      boardFerrisBtn.addEventListener('click', () => {
+        startFerrisVisualNovel(selectedCabinIdx >= 0 ? selectedCabinIdx : 0);
       });
 
-      document.querySelectorAll('[data-ferris-speed]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          startDayMusic();
-          document.querySelectorAll('[data-ferris-speed]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          ridingToTop = false;
-          ferrisSpeed = parseFloat(btn.dataset.ferrisSpeed);
-        });
+      autoRideToggleBtn.addEventListener('click', () => {
+        startDayMusic();
+        autoRideEnabled = !autoRideEnabled;
+        autoRideToggleBtn.classList.toggle('active', autoRideEnabled);
+        autoRideToggleBtn.textContent = autoRideEnabled ? '🎡 Auto-giro: ON' : '🎡 Auto-giro: OFF';
+        if (autoRideEnabled && !vnActive) {
+          startFerrisVisualNovel(0);
+        }
+      });
+
+      vnDialogueBox.addEventListener('click', advanceVnStep);
+      vnNextBtn.addEventListener('click', advanceVnStep);
+      vnPrevBtn.addEventListener('click', () => {
+        startDayMusic();
+        if (vnDynamicReply) {
+          vnDynamicReply = null;
+          renderVnScene();
+          return;
+        }
+        if (vnSceneIdx > 0) {
+          vnSceneIdx -= 1;
+          renderVnScene();
+        }
       });
 
       ferrisCanvas.addEventListener('pointerdown', (e) => {
@@ -1522,46 +2230,29 @@
         const mx = ((e.clientX - rect.left) / rect.width) * ferrisCanvas.width;
         const my = ((e.clientY - rect.top) / rect.height) * ferrisCanvas.height;
 
-        // 1. Verificar si atrapó una linterna voladora
-        for (let i = skyLanterns.length - 1; i >= 0; i--) {
-          const l = skyLanterns[i];
-          if (Math.hypot(mx - l.x, my - l.y) <= l.radius + 14) {
-            skyLanterns.splice(i, 1);
-            summitCaughtCount += 1;
-            addPoints(l.pts);
-            playCarnivalSfx(l.isGolden ? 'gold' : 'pop', 1.1);
-            spawnFerrisFirework(l.x, l.y, l.isGolden ? '#fbbf24' : '#fb7185');
-            ferrisPopups.push({ x: l.x, y: l.y, text: `+${l.pts} ✨`, alpha: 1 });
-            return;
-          }
-        }
-
-        // 2. Verificar si tocó una cabina
-        const cx = 340, cy = 225, radius = 148;
+        const cx = 340, cy = 205, radius = 140;
         for (let i = 0; i < 8; i++) {
           const a = ferrisAngle + (i * Math.PI * 2) / 8;
           const gx = cx + Math.cos(a) * radius;
           const gy = cy + Math.sin(a) * radius + 16;
-          if (Math.hypot(mx - gx, my - gy) < 36) {
-            boardCabin(i);
+          if (Math.hypot(mx - gx, my - gy) < 38) {
+            startFerrisVisualNovel(i);
             return;
           }
         }
 
-        // 3. Si toca cualquier parte del cielo, lanzar fuego artificial interactivo
         spawnFerrisFirework(mx, my, ['#fbbf24', '#38bdf8', '#f43f5e', '#a855f7'][Math.floor(Math.random() * 4)]);
         playCarnivalSfx('pop', 1.25);
       });
 
       function renderFerrisLoop() {
         requestAnimationFrame(renderFerrisLoop);
-        if (!visibleCanvases.has('ferrisCanvas') && !fairAttractionsStage.classList.contains('loaded')) return;
+        if (!visibleCanvases.has('ferrisCanvas') && !vnActive) return;
 
         const w = ferrisCanvas.width;
         const h = ferrisCanvas.height;
         fCtx.clearRect(0, 0, w, h);
 
-        // Cielo nocturno degradado + reflejos de ciudad lejana
         const skyGrad = fCtx.createLinearGradient(0, 0, 0, h);
         skyGrad.addColorStop(0, '#09051c');
         skyGrad.addColorStop(0.6, '#1f0d3d');
@@ -1570,9 +2261,9 @@
         fCtx.fillRect(0, 0, w, h);
 
         const now = Date.now() * 0.002;
-        for (let s = 0; s < 42; s++) {
+        for (let s = 0; s < 38; s++) {
           const sx = (s * 97 + 31) % w;
-          const sy = (s * 53 + 19) % 310;
+          const sy = (s * 53 + 19) % 280;
           const alpha = 0.3 + 0.6 * Math.abs(Math.sin(now + s));
           fCtx.fillStyle = `rgba(255,255,255,${alpha})`;
           fCtx.beginPath();
@@ -1580,31 +2271,40 @@
           fCtx.fill();
         }
 
-        // Silueta de ciudad iluminada en el fondo
+        // Silueta de ciudad iluminada
         fCtx.fillStyle = '#0c061c';
         for (let b = 0; b < 18; b++) {
           const bx = b * 40;
-          const bh = 36 + ((b * 29) % 55);
-          fCtx.fillRect(bx, h - 38 - bh, 34, bh);
+          const bh = 32 + ((b * 29) % 48);
+          fCtx.fillRect(bx, h - 34 - bh, 34, bh);
           fCtx.fillStyle = 'rgba(251, 191, 36, 0.32)';
-          fCtx.fillRect(bx + 8, h - 30 - bh, 5, 5);
-          fCtx.fillRect(bx + 20, h - 18 - bh, 5, 5);
+          fCtx.fillRect(bx + 8, h - 26 - bh, 5, 5);
+          fCtx.fillRect(bx + 20, h - 16 - bh, 5, 5);
           fCtx.fillStyle = '#0c061c';
         }
 
         const cx = 340;
-        const cy = 225;
-        const radius = 148;
+        const cy = 205;
+        const radius = 140;
 
-        if (ridingToTop && selectedCabinIdx >= 0) {
-          const targetAngle = -Math.PI / 2 - (selectedCabinIdx * Math.PI * 2) / 8;
-          let diff = targetAngle - ferrisAngle;
-          while (diff > Math.PI) diff -= Math.PI * 2;
-          while (diff < -Math.PI) diff += Math.PI * 2;
-          ferrisAngle += diff * 0.055;
-          if (Math.abs(diff) < 0.015) ridingToTop = false;
+        if (vnActive) {
+          if (autoRideEnabled) {
+            ferrisAngle += 0.015;
+            targetFerrisAngle = ferrisAngle;
+            if (!vnAwaitingChoice && !vnIsTyping) {
+              autoRideCounter += 1;
+              if (autoRideCounter > 240) {
+                autoRideCounter = 0;
+                if (vnSceneIdx < VN_EPISODE_1.length - 1) advanceVnStep();
+              }
+            }
+          } else {
+            ferrisAngle += (targetFerrisAngle - ferrisAngle) * 0.06;
+          }
+          const deg = Math.round((ferrisAngle * 180) / Math.PI);
+          vnWheelAngleLabel.textContent = `Giro de rueda: ${deg}°`;
         } else {
-          ferrisAngle += 0.0065 * ferrisSpeed;
+          ferrisAngle += 0.0065;
         }
 
         // Torres soporte
@@ -1612,15 +2312,15 @@
         fCtx.lineWidth = 8;
         fCtx.beginPath();
         fCtx.moveTo(cx, cy);
-        fCtx.lineTo(cx - 112, 422);
+        fCtx.lineTo(cx - 106, 386);
         fCtx.moveTo(cx, cy);
-        fCtx.lineTo(cx + 112, 422);
+        fCtx.lineTo(cx + 106, 386);
         fCtx.stroke();
 
         fCtx.fillStyle = '#1e293b';
-        fCtx.fillRect(cx - 145, 418, 290, 20);
+        fCtx.fillRect(cx - 140, 382, 280, 18);
         fCtx.fillStyle = '#fbbf24';
-        fCtx.fillRect(cx - 145, 415, 290, 3);
+        fCtx.fillRect(cx - 140, 379, 280, 3);
 
         // Aros luminosos
         fCtx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
@@ -1650,110 +2350,63 @@
           const glow = Math.sin(now * 2.5 + i) > 0;
           fCtx.fillStyle = glow ? '#fbbf24' : '#38bdf8';
           fCtx.beginPath();
-          fCtx.arc(rx, ry, 3.8, 0, Math.PI * 2);
+          fCtx.arc(rx, ry, 3.6, 0, Math.PI * 2);
           fCtx.fill();
         }
 
-        // 8 Cabinas con pasajeros iluminados cuando estás a bordo
+        // 8 Cabinas
         for (let i = 0; i < 8; i++) {
           const a = ferrisAngle + (i * Math.PI * 2) / 8;
           const px = cx + Math.cos(a) * radius;
           const py = cy + Math.sin(a) * radius;
           const isSelected = i === selectedCabinIdx;
-          const cabinColor = CABIN_MEMORIES[i].color;
+          const cabinColor = CABIN_COLORS[i];
 
           fCtx.strokeStyle = '#cbd5e1';
           fCtx.lineWidth = 2;
           fCtx.beginPath();
           fCtx.moveTo(px, py);
-          fCtx.lineTo(px, py + 12);
+          fCtx.lineTo(px, py + 11);
           fCtx.stroke();
 
           fCtx.save();
-          fCtx.translate(px, py + 22);
+          fCtx.translate(px, py + 20);
           if (isSelected) {
             fCtx.shadowColor = '#fbbf24';
             fCtx.shadowBlur = 22;
           }
           fCtx.fillStyle = isSelected ? '#fbbf24' : cabinColor;
           fCtx.beginPath();
-          fCtx.roundRect(-18, -11, 36, 24, 8);
+          fCtx.roundRect(-18, -10, 36, 23, 8);
           fCtx.fill();
 
           fCtx.fillStyle = isSelected ? '#fef08a' : '#0f172a';
-          fCtx.fillRect(-12, -6, 24, 9);
+          fCtx.fillRect(-12, -5, 24, 8);
 
-          // Dos siluetas lindas dentro de la cabina seleccionada
           if (isSelected) {
             fCtx.fillStyle = '#0f172a';
             fCtx.beginPath();
-            fCtx.arc(-4, -2, 3, 0, Math.PI * 2);
-            fCtx.arc(4, -2, 3, 0, Math.PI * 2);
+            fCtx.arc(-4, -1, 2.8, 0, Math.PI * 2);
+            fCtx.arc(4, -1, 2.8, 0, Math.PI * 2);
             fCtx.fill();
           }
 
           fCtx.fillStyle = isSelected ? '#0f172a' : '#ffffff';
           fCtx.font = 'bold 9px Plus Jakarta Sans, sans-serif';
           fCtx.textAlign = 'center';
-          fCtx.fillText(`#${i + 1}`, 0, 11);
+          fCtx.fillText(`#${i + 1}`, 0, 10);
           fCtx.restore();
         }
 
         // Eje central
-        const hubGrad = fCtx.createRadialGradient(cx, cy, 4, cx, cy, 24);
+        const hubGrad = fCtx.createRadialGradient(cx, cy, 4, cx, cy, 22);
         hubGrad.addColorStop(0, '#ffffff');
         hubGrad.addColorStop(0.4, '#fbbf24');
         hubGrad.addColorStop(1, '#f43f5e');
         fCtx.fillStyle = hubGrad;
         fCtx.beginPath();
-        fCtx.arc(cx, cy, 22, 0, Math.PI * 2);
+        fCtx.arc(cx, cy, 20, 0, Math.PI * 2);
         fCtx.fill();
-
-        // Minijuego de Lluvia de Linternas en la cima
-        if (summitGameTimer > 0) {
-          summitGameTimer -= 1;
-          if (summitGameTimer % 36 === 0 && skyLanterns.length < 7) {
-            spawnSkyLantern();
-          }
-
-          fCtx.fillStyle = 'rgba(15, 23, 42, 0.84)';
-          fCtx.beginPath();
-          fCtx.roundRect(14, 12, 305, 34, 999);
-          fCtx.fill();
-          fCtx.strokeStyle = '#fbbf24';
-          fCtx.lineWidth = 1.5;
-          fCtx.stroke();
-
-          fCtx.fillStyle = '#fde68a';
-          fCtx.font = 'bold 12px Plus Jakarta Sans, sans-serif';
-          fCtx.textAlign = 'left';
-          fCtx.fillText(`🏮 ¡Toca las linternas! (${Math.ceil(summitGameTimer / 60)}s) • ${summitCaughtCount} atrapadas`, 28, 33);
-        }
-
-        for (let i = skyLanterns.length - 1; i >= 0; i--) {
-          const l = skyLanterns[i];
-          l.y += l.vy;
-          l.wobble += 0.05;
-          l.x += Math.sin(l.wobble) * 0.8;
-          if (l.y < -40) {
-            skyLanterns.splice(i, 1);
-            continue;
-          }
-
-          fCtx.save();
-          fCtx.translate(l.x, l.y);
-          fCtx.shadowColor = l.isGolden ? '#fbbf24' : '#f43f5e';
-          fCtx.shadowBlur = 16;
-          fCtx.fillStyle = l.isGolden ? '#fde047' : '#fb7185';
-          fCtx.beginPath();
-          fCtx.roundRect(-13, -16, 26, 30, 8);
-          fCtx.fill();
-          fCtx.fillStyle = '#ffffff';
-          fCtx.font = 'bold 12px sans-serif';
-          fCtx.textAlign = 'center';
-          fCtx.fillText(l.isGolden ? '★' : '♥', 0, 4);
-          fCtx.restore();
-        }
 
         for (let i = ferrisFireworks.length - 1; i >= 0; i--) {
           const p = ferrisFireworks[i];
@@ -1770,22 +2423,6 @@
           fCtx.beginPath();
           fCtx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
           fCtx.fill();
-          fCtx.globalAlpha = 1;
-        }
-
-        for (let i = ferrisPopups.length - 1; i >= 0; i--) {
-          const pop = ferrisPopups[i];
-          pop.y -= 1.2;
-          pop.alpha -= 0.022;
-          if (pop.alpha <= 0) {
-            ferrisPopups.splice(i, 1);
-            continue;
-          }
-          fCtx.globalAlpha = pop.alpha;
-          fCtx.fillStyle = '#fde047';
-          fCtx.font = 'bold 16px Plus Jakarta Sans, sans-serif';
-          fCtx.textAlign = 'center';
-          fCtx.fillText(pop.text, pop.x, pop.y);
           fCtx.globalAlpha = 1;
         }
       }
@@ -1814,7 +2451,6 @@
 
       function createShootTargets() {
         shootTargets = [];
-        // Fila 1: Globos y cajas regalo
         for (let i = 0; i < 5; i++) {
           const isGift = i === 2;
           shootTargets.push({
@@ -1831,7 +2467,6 @@
             hitCooldown: 0
           });
         }
-        // Fila 2: Patitos de feria + Patito Satoru Gojo veloz
         for (let i = 0; i < 5; i++) {
           const isGojoDuck = i === 4;
           shootTargets.push({
@@ -1931,7 +2566,7 @@
             t.hitCooldown = 58;
             shootCombo = Math.min(6, shootCombo + 1);
             if (shootCombo >= 4 && frenzyFrames <= 0) {
-              frenzyFrames = 360; // 6 segundos de Fiebre Dorada x2
+              frenzyFrames = 360;
               playCarnivalSfx('fanfare');
             }
             const frenzyMult = frenzyFrames > 0 ? 2 : 1;
@@ -1974,19 +2609,15 @@
         }
 
         sCtx.clearRect(0, 0, w, h);
-
-        // Fondo de caseta con focos cálidos
         sCtx.fillStyle = frenzyFrames > 0 ? '#24112e' : '#0b0820';
         sCtx.fillRect(0, 0, w, h);
 
-        // Haces de luz de reflectores
         const spotGrad = sCtx.createRadialGradient(w / 2, 0, 20, w / 2, 160, 360);
         spotGrad.addColorStop(0, frenzyFrames > 0 ? 'rgba(251, 191, 36, 0.28)' : 'rgba(56, 189, 248, 0.16)');
         spotGrad.addColorStop(1, 'transparent');
         sCtx.fillStyle = spotGrad;
         sCtx.fillRect(0, 0, w, h);
 
-        // Repisa superior y canal de agua con olas
         sCtx.fillStyle = '#1e293b';
         sCtx.fillRect(0, 155, w, 14);
 
@@ -2004,7 +2635,6 @@
         sCtx.closePath();
         sCtx.fill();
 
-        // Cortinas rojas laterales
         sCtx.fillStyle = '#991b1b';
         sCtx.fillRect(0, 0, 24, h);
         sCtx.fillRect(w - 24, 0, 24, h);
@@ -2042,7 +2672,6 @@
             sCtx.textAlign = 'center';
             sCtx.fillText(t.kind === 'gift' ? '🎁' : '★', 0, 5);
           } else {
-            // Patito de feria (o Patito Satoru con gafas oscuras)
             sCtx.fillStyle = t.kind === 'gojo-duck' ? '#f8fafc' : t.color;
             sCtx.beginPath();
             sCtx.ellipse(0, 6, 25, 17, 0, 0, Math.PI * 2);
@@ -2057,7 +2686,6 @@
             sCtx.fill();
 
             if (t.kind === 'gojo-duck') {
-              // Gafas oscuras estilo Satoru
               sCtx.fillStyle = '#0f172a';
               sCtx.fillRect(-19, -16, 16, 6);
               sCtx.fillStyle = '#38bdf8';
@@ -2134,11 +2762,11 @@
 
       let gaugeVal = 0;
       let gaugeDir = 1;
-      let strikerPhase = 'aim'; // 'aim' | 'boost' | 'cooldown'
+      let strikerPhase = 'aim';
       let boostFramesLeft = 0;
       let puckHeight = 0;
       let targetPuck = 0;
-      let malletAngle = -0.9; // -0.9 arriba, 0 golpeando
+      let malletAngle = -0.9;
       let bellRingTimer = 0;
       let blackFlashActive = false;
       let hammerSparks = [];
@@ -2210,7 +2838,7 @@
           spawnHammerSparks(160, 355, blackFlashActive);
 
           strikerPhase = 'boost';
-          boostFramesLeft = 150; // 2.5 segundos de toque rápido
+          boostFramesLeft = 150;
           smashHammerBtn.classList.add('boost-phase');
           smashHammerBtn.textContent = '🔥 ¡TOCA RÁPIDO PARA IMPULSAR! 🔥';
           strikerRankLabel.textContent = blackFlashActive
@@ -2257,7 +2885,6 @@
         kCtx.fillStyle = blackFlashActive && strikerPhase === 'boost' ? '#1c0612' : '#0b0820';
         kCtx.fillRect(0, 0, w, h);
 
-        // Columna de la torre
         const colX = w / 2 - 16;
         kCtx.fillStyle = '#1e293b';
         kCtx.beginPath();
@@ -2286,7 +2913,6 @@
           kCtx.fillText(l.txt, w / 2 + 24, ly + 3);
         });
 
-        // Campana superior
         const shake = bellRingTimer > 0 ? Math.sin(bellRingTimer * 1.5) * 6 : 0;
         kCtx.save();
         kCtx.translate(w / 2 + shake, 42);
@@ -2303,20 +2929,17 @@
         kCtx.fill();
         kCtx.restore();
 
-        // Disco
         const puckY = 342 - fillH;
         kCtx.fillStyle = blackFlashActive ? '#ef4444' : '#f43f5e';
         kCtx.beginPath();
         kCtx.roundRect(w / 2 - 22, puckY - 7, 44, 14, 6);
         kCtx.fill();
 
-        // Base de impacto
         kCtx.fillStyle = '#f43f5e';
         kCtx.beginPath();
         kCtx.roundRect(w / 2 - 48, 355, 96, 26, 12);
         kCtx.fill();
 
-        // Mazo animado golpeando la base
         kCtx.save();
         kCtx.translate(w / 2 - 58, 358);
         kCtx.rotate(malletAngle);
@@ -2328,7 +2951,6 @@
         kCtx.fill();
         kCtx.restore();
 
-        // Chispas de Destello Negro / oro
         for (let i = hammerSparks.length - 1; i >= 0; i--) {
           const sp = hammerSparks[i];
           sp.x += sp.vx;
@@ -2359,7 +2981,7 @@
       let clawVelX = 0;
       let clawDropLen = 36;
       let clawAngle = 0;
-      let clawPhase = 'idle'; // 'idle' | 'dropping' | 'grabbing' | 'rising' | 'delivering'
+      let clawPhase = 'idle';
       let grabbedItem = null;
       let moveDir = 0;
 
@@ -2405,7 +3027,6 @@
       bindMoveBtn('clawLeftBtn', -1);
       bindMoveBtn('clawRightBtn', 1);
 
-      // Permitir arrastrar directamente en la vitrina de la garra
       clawCanvas.addEventListener('pointermove', (e) => {
         if (e.buttons !== 1 && e.pointerType === 'mouse') return;
         if (clawPhase !== 'idle') return;
@@ -2451,7 +3072,6 @@
           if (clawDropLen >= 265) {
             clawDropLen = 265;
             clawPhase = 'grabbing';
-            // Revisar si atrapó algún peluche cercano
             let closest = null;
             let bestDist = 44;
             for (const it of CLAW_ITEMS) {
@@ -2507,20 +3127,17 @@
           }
         }
 
-        // Balanceo físico de la garra
         clawAngle = Math.sin(Date.now() * 0.006) * 0.03 + clawVelX * 0.04;
 
         cCtx.clearRect(0, 0, w, h);
         cCtx.fillStyle = '#0d0722';
         cCtx.fillRect(0, 0, w, h);
 
-        // Riel superior
         cCtx.fillStyle = '#334155';
         cCtx.fillRect(30, 32, w - 60, 12);
         cCtx.fillStyle = '#fbbf24';
         cCtx.fillRect(30, 30, w - 60, 3);
 
-        // Buzón de entrega a la izquierda
         cCtx.fillStyle = '#1e1b4b';
         cCtx.fillRect(34, 240, 96, 145);
         cCtx.strokeStyle = '#fbbf24';
@@ -2532,11 +3149,9 @@
         cCtx.fillText('PREMIOS', 82, 265);
         cCtx.fillText('AQUÍ ⬇', 82, 282);
 
-        // Suelo de peluches
         cCtx.fillStyle = '#171136';
         cCtx.fillRect(130, 355, w - 160, 30);
 
-        // Dibujar peluches
         for (const it of CLAW_ITEMS) {
           if (it.caught) continue;
           cCtx.save();
@@ -2558,7 +3173,6 @@
           cCtx.restore();
         }
 
-        // Carro y cable de la garra
         cCtx.fillStyle = '#a855f7';
         cCtx.beginPath();
         cCtx.roundRect(clawX - 22, 24, 44, 24, 8);
@@ -2575,7 +3189,6 @@
         cCtx.lineTo(0, clawDropLen);
         cCtx.stroke();
 
-        // Pinzas articuladas
         const openSpread = (clawPhase === 'grabbing' || clawPhase === 'rising' || clawPhase === 'delivering') ? 14 : 26;
         cCtx.translate(0, clawDropLen);
         cCtx.strokeStyle = '#fbbf24';
@@ -2724,7 +3337,6 @@
           wCtx.lineWidth = 2;
           wCtx.stroke();
 
-          // Pin metálico en el borde de cada gajo
           const px = cx + Math.cos(start) * (r - 6);
           const py = cy + Math.sin(start) * (r - 6);
           wCtx.fillStyle = '#fde047';
@@ -2742,7 +3354,6 @@
           wCtx.restore();
         });
 
-        // Puntero superior que rebota con los pines
         wCtx.save();
         wCtx.translate(cx, cy - r - 14);
         wCtx.rotate(-flapperKick);
@@ -2807,6 +3418,8 @@
 
         passSummaryBox.innerHTML = `
           <strong>🎟️ Resumen de tu Noche en la Feria:</strong><br/>
+          Novela Gráfica Ep. 1: <strong>${fairState.vnCompleted ? 'Completado 💖' : 'En curso'}</strong>
+          ${fairState.vnChoicesMade.length ? `(${fairState.vnChoicesMade.join(' • ')})` : ''}<br/>
           Planes de ruleta: <strong>${fairState.wheelPlans.length ? fairState.wheelPlans.join(', ') : 'Aún por girar'}</strong> •
           Garra: <strong>${fairState.clawPlushies.length ? fairState.clawPlushies.join(', ') : 'Sin peluches aún'}</strong><br/>
           Premios canjeados: <strong>${ownedNames.length ? ownedNames.join(', ') : 'Ninguno todavía'}</strong> •
@@ -2829,6 +3442,7 @@
 
         const summary = [
           `Puntos: ${fairState.points}`,
+          `Novela Ep.1: ${fairState.vnCompleted ? 'Completado' : 'En progreso'} (${fairState.vnChoicesMade.join(', ') || 'Sin elecciones'})`,
           `Planes Ruleta: ${fairState.wheelPlans.join(', ') || 'Sin girar'}`,
           `Garra: ${fairState.clawPlushies.join(', ') || 'Ninguno'}`,
           `Premios Caseta: ${ownedNames.join(', ') || 'Ninguno'}`,
@@ -2842,7 +3456,7 @@
 
         btn.disabled = false;
         fb.textContent = ok
-          ? '¡Listo! Tu pase y tus antojos de la feria quedaron guardados para mí 🎡💌'
+          ? '¡Listo! Tu pase, tus decisiones de la novela y tus antojos quedaron guardados para mí 🎡💌'
           : 'Guardado en este dispositivo. ¡Intenta sincronizar de nuevo en un momento!';
 
         if (ok && window.emitCursedWave) {
