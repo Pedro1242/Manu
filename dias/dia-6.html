@@ -66,7 +66,6 @@
 
     .night-section-card.gold-border {
       border-color: rgba(251, 191, 36, 0.48);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8), 0 0 28px rgba(251, 191, 36, 0.1);
     }
 
     .night-section-card.rose-border {
@@ -172,14 +171,12 @@
       border-radius: 22px;
       background: rgba(6, 9, 24, 0.94);
       border: 1.5px solid rgba(56, 189, 248, 0.34);
-      box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.1);
     }
 
     .radio-banner-wrap {
       width: 100%;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
       margin-bottom: 12px;
     }
 
@@ -187,6 +184,7 @@
       display: block;
       width: 100%;
       height: auto;
+      aspect-ratio: 680 / 235;
     }
 
     .radio-tuner-controls {
@@ -245,7 +243,6 @@
       border-color: #38bdf8;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.28));
       color: #ffffff;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
     }
 
     .radio-block-preview-bar {
@@ -308,7 +305,6 @@
       border-color: #fbbf24;
       background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 63, 94, 0.26));
       color: #ffffff;
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.22);
     }
 
     .combo-ticket-preview {
@@ -329,7 +325,6 @@
       border-radius: 24px;
       background: linear-gradient(180deg, #070817 0%, #160c2b 100%);
       border: 2px solid rgba(251, 191, 36, 0.46);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(56, 189, 248, 0.14);
       overflow: hidden;
     }
 
@@ -370,6 +365,8 @@
       display: block;
       width: 100%;
       height: auto;
+      aspect-ratio: 680 / 330;
+      touch-action: pan-y;
     }
 
     .scene-location-badge {
@@ -378,12 +375,12 @@
       right: 12px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(6, 9, 24, 0.8);
+      background: rgba(6, 9, 24, 0.86);
       border: 1px solid rgba(251, 191, 36, 0.38);
       color: #fde68a;
       font-size: 0.72rem;
       font-weight: 600;
-      backdrop-filter: blur(4px);
+      pointer-events: none;
     }
 
     .vn-dialogue-area {
@@ -499,14 +496,14 @@
       overflow: hidden;
       border: 2px solid rgba(251, 191, 36, 0.42);
       background: #070516;
-      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
-      touch-action: manipulation;
+      touch-action: pan-y;
     }
 
     .lantern-sky-wrap canvas {
       display: block;
       width: 100%;
       height: auto;
+      aspect-ratio: 440 / 380;
       cursor: pointer;
     }
 
@@ -540,7 +537,6 @@
     .lantern-swatch.active {
       transform: scale(1.16);
       border-color: #ffffff;
-      box-shadow: 0 0 14px rgba(255, 255, 255, 0.6);
     }
 
     .wish-input-box {
@@ -559,7 +555,6 @@
     .wish-input-box:focus {
       outline: none;
       border-color: #fbbf24;
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
     }
 
     .ignite-hold-btn {
@@ -795,7 +790,7 @@
 
         <div class="cinema-footer-controls">
           <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
-          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar recuerdo de esta escena">📸 Postal</button>
+          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar recuerdo de esta escena">📸 Postal Día 6</button>
           <button type="button" class="action-btn gold" id="vnNextBtn">Siguiente escena ▶</button>
         </div>
       </div>
@@ -892,6 +887,9 @@
       let userPausedBg = false;
       let fallbackStep = 0;
       let liveRadio = null;
+      let radioBanner = null;
+      let artStage = null;
+      let lanternRafId = null;
 
       dayBgMusic.addEventListener('error', () => {
         if (fallbackStep === 0) {
@@ -911,7 +909,6 @@
 
       function startDayMusic(e) {
         if (e && audioToggle.contains(e.target)) return;
-        // Si la radio en vivo está sonando, no superponer la música ambiental
         if (liveRadio && liveRadio.isPlaying) return;
         if (isBgPlaying || userPausedBg) return;
 
@@ -941,21 +938,21 @@
         }
       });
 
-      let audioCtx = null;
+      let sfxAudioCtx = null;
       function playSoftSfx(type) {
         try {
-          if (!audioCtx) {
+          if (!sfxAudioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) audioCtx = new Ctx();
+            if (Ctx) sfxAudioCtx = new Ctx();
           }
-          if (!audioCtx) return;
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const now = audioCtx.currentTime;
+          if (!sfxAudioCtx) return;
+          if (sfxAudioCtx.state === 'suspended') sfxAudioCtx.resume();
+          const now = sfxAudioCtx.currentTime;
 
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          const osc = sfxAudioCtx.createOscillator();
+          const gain = sfxAudioCtx.createGain();
           osc.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.connect(sfxAudioCtx.destination);
 
           if (type === 'radio') {
             osc.type = 'sine';
@@ -1016,11 +1013,40 @@
         refreshSummaryBox();
       }
 
-      // ================= SECCIÓN 1: RADIO FM EN VIVO & SNACKS =================
+      // ================= SECCIÓN 1: RADIO FM REACTIVA AL AUDIO REAL (v4.0) =================
       const radioPowerBtn = document.getElementById('radioPowerBtn');
       const fmDialRange = document.getElementById('fmDialRange');
       const stationChips = document.querySelectorAll('.station-chip');
       const radioBlockPreviewBar = document.getElementById('radioBlockPreviewBar');
+
+      let radioAudioCtx = null;
+      let radioAnalyser = null;
+      const connectedAudioEls = new WeakSet();
+
+      function ensureAudioAnalyser(audioEl) {
+        if (!audioEl || !radioBanner) return;
+        try {
+          if (!radioAudioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            radioAudioCtx = new Ctx();
+          }
+          if (radioAudioCtx.state === 'suspended') {
+            radioAudioCtx.resume();
+          }
+          if (!radioAnalyser) {
+            radioAnalyser = radioAudioCtx.createAnalyser();
+            radioAnalyser.fftSize = 128;
+            radioAnalyser.connect(radioAudioCtx.destination);
+          }
+          if (!connectedAudioEls.has(audioEl)) {
+            const source = radioAudioCtx.createMediaElementSource(audioEl);
+            source.connect(radioAnalyser);
+            connectedAudioEls.add(audioEl);
+          }
+          radioBanner.attachAnalyser(radioAnalyser);
+        } catch (e) {}
+      }
 
       function syncRadioUI(station, live, playing) {
         radioPowerBtn.textContent = playing ? '⏸️ Pausar Cabina en Vivo' : '📻 Encender Radio en Vivo';
@@ -1032,6 +1058,35 @@
           isBgPlaying = false;
           audioToggle.classList.remove('playing');
         }
+        if (playing && liveRadio) {
+          const activeAudio = liveRadio.audio || liveRadio.audioEl || liveRadio.player;
+          if (activeAudio instanceof HTMLMediaElement) {
+            ensureAudioAnalyser(activeAudio);
+          }
+        }
+      }
+
+      function toggleRadioPlayback() {
+        if (!liveRadio) return;
+        liveRadio.togglePlay();
+        if (liveRadio.isPlaying) {
+          const activeAudio = liveRadio.audio || liveRadio.audioEl || liveRadio.player;
+          if (activeAudio instanceof HTMLMediaElement) {
+            ensureAudioAnalyser(activeAudio);
+          }
+        } else if (!userPausedBg) {
+          startDayMusic();
+        }
+      }
+
+      function jumpToProgramBlock(blockIndex) {
+        if (!liveRadio) return;
+        if (typeof liveRadio.jumpToBlock === 'function') {
+          liveRadio.jumpToBlock(blockIndex);
+        } else if (typeof liveRadio.selectBlock === 'function') {
+          liveRadio.selectBlock(blockIndex);
+        }
+        playSoftSfx('tick');
       }
 
       if (window.LiveRadioEngine) {
@@ -1048,12 +1103,22 @@
           }
         });
         liveRadio.attachBanner('liveRadioBannerCanvas');
+        radioBanner = liveRadio.banner || liveRadio.bannerRenderer || null;
+      } else if (window.AnimeArtEngine) {
+        radioBanner = AnimeArtEngine.mountBanner('liveRadioBannerCanvas', {
+          onTogglePlay: () => toggleRadioPlayback(),
+          onSelectBlock: (blockIndex) => jumpToProgramBlock(blockIndex)
+        });
       }
 
       function selectStation(idx, autoPlay = true) {
         const safeIdx = Math.max(0, Math.min(3, idx));
         fmDialRange.value = safeIdx;
         stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === safeIdx));
+
+        if (autoPlay && radioBanner && typeof radioBanner.triggerStaticGlitch === 'function') {
+          radioBanner.triggerStaticGlitch(250);
+        }
 
         if (liveRadio) {
           liveRadio.tuneStation(safeIdx, autoPlay);
@@ -1069,11 +1134,7 @@
 
       radioPowerBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (!liveRadio) return;
-        liveRadio.togglePlay();
-        if (!liveRadio.isPlaying && !userPausedBg) {
-          startDayMusic();
-        }
+        toggleRadioPlayback();
       });
 
       fmDialRange.addEventListener('input', () => selectStation(parseInt(fmDialRange.value, 10), true));
@@ -1111,7 +1172,7 @@
       });
       updateComboPreview();
 
-      // ================= SECCIÓN 2: NOVELA GRÁFICA EPISODIO 2 (ANIMEARTENGINE v3.0) =================
+      // ================= SECCIÓN 2: NOVELA GRÁFICA EPISODIO 2 (ANIMEARTENGINE v4.0) =================
       const vnEp2Canvas = document.getElementById('vnEp2Canvas');
       const vnSceneCounter = document.getElementById('vnSceneCounter');
       const vnConnectionScore = document.getElementById('vnConnectionScore');
@@ -1126,14 +1187,31 @@
       const vnNextBtn = document.getElementById('vnNextBtn');
       const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
 
-      let artStage = null;
+      let currentPreset = 'drive_in_screen';
       if (window.AnimeArtEngine) {
         artStage = AnimeArtEngine.mount(vnEp2Canvas, {
-          preset: 'drive_in_screen',
+          preset: currentPreset,
           width: 680,
           height: 330,
-          closeness: 0.2
+          seed: 20261206,
+          bokeh: true,
+          closeness: 0.15
         });
+      }
+
+      // Cambio de locación con crossfade (solo cuando cambia el preset)
+      function goToLocation(presetName, extra = {}) {
+        if (!artStage || !window.AnimeArtEngine) return;
+        const preset = AnimeArtEngine.presets[presetName] || {};
+        artStage.setScene({ ...preset, ...extra }, { transition: true, duration: 480 });
+      }
+
+      // Reacciones puntuales dentro de la misma escena (sin crossfade)
+      function applyDialogueBeat(beat) {
+        if (!artStage) return;
+        if (beat.expression) artStage.setExpression(beat.expression);
+        if (typeof beat.closeness === 'number') artStage.setCloseness(beat.closeness);
+        if (beat.emote) artStage.triggerEmote(beat.emote, 2600);
       }
 
       const VN_EPISODE_2 = [
@@ -1141,6 +1219,7 @@
           preset: 'drive_in_screen',
           expression: 'smile',
           emote: 'sparkles',
+          closeness: 0.15,
           location: 'Mirador del Autocine • 9:40 PM',
           speaker: 'Narrador', role: 'narrador',
           text: 'Después de bajar de la rueda de la fortuna, estacionamos en la fila más alta del autocine, justo frente a la pantalla gigante y con toda la ciudad iluminada a nuestros pies.'
@@ -1149,6 +1228,7 @@
           preset: 'drive_in_screen',
           expression: 'smile',
           emote: 'music',
+          closeness: 0.22,
           location: 'Interior del Auto • FM Sintonizada',
           speaker: 'Él', role: 'el',
           text: '«¿Viste? Cumplí mi palabra: primera fila bajo las estrellas, nuestra emisora puesta en el radio y el combo listo antes de que empiece la función.»'
@@ -1157,6 +1237,7 @@
           preset: 'couple_closeup',
           expression: 'blush',
           emote: null,
+          closeness: 0.30,
           location: 'Primer Plano • Luces de Proyector',
           speaker: 'Ella', role: 'ella',
           text: '«La verdad es que este lugar parece sacado de una película. Aunque siento que la mejor vista no está precisamente en la pantalla...»'
@@ -1165,6 +1246,7 @@
           preset: 'couple_closeup',
           expression: 'playful',
           emote: 'shy',
+          closeness: 0.38,
           location: 'Decisión 01 • Inicio de Función',
           speaker: 'Él', role: 'el',
           text: '«Cuidado que si me dices eso me voy a distraer toda la película mirándote a ti.»',
@@ -1192,17 +1274,19 @@
           ]
         },
         {
-          preset: 'couple_closeup',
+          preset: 'cafe_midnight',
           expression: 'tender',
           emote: null,
-          location: 'Intermedio • Víspera de Velitas',
+          closeness: 0.48,
+          location: 'Intermedio • Momento Íntimo',
           speaker: 'Narrador', role: 'narrador',
           text: 'A mitad de la función, el viento fresco de diciembre empaña un poco los vidrios laterales mientras afuera empiezan a verse los primeros faroles encendidos en las casas del valle.'
         },
         {
-          preset: 'couple_closeup',
+          preset: 'cafe_midnight',
           expression: 'tender',
           emote: null,
+          closeness: 0.56,
           location: 'Conversación Sincera',
           speaker: 'Él', role: 'el',
           text: '«¿Sabes qué estaba pensando hoy? Que desde que empezamos a compartir estos momentos, los días se sienten distintos... como si siempre hubiera algo bonito esperando.»'
@@ -1211,6 +1295,7 @@
           preset: 'couple_closeup',
           expression: 'blush',
           emote: 'hearts',
+          closeness: 0.64,
           location: 'Bajo las Estrellas',
           speaker: 'Ella', role: 'ella',
           text: '«A mí me encanta cómo cuidas cada detalle. Desde una canción hasta inventarte todo un universo de diciembre solo para sacarme una sonrisa.»'
@@ -1219,6 +1304,7 @@
           preset: 'pinky_promise',
           expression: 'tender',
           emote: 'sparkles',
+          closeness: 0.72,
           location: 'Decisión 02 • Hilo Infinito',
           speaker: 'Narrador', role: 'narrador',
           text: 'Entre los dos asientos, su mano busca la tuya suavemente mientras la luz de la luna ilumina el tablero.',
@@ -1246,9 +1332,10 @@
           ]
         },
         {
-          preset: 'star_observatory',
+          preset: 'lantern_festival',
           expression: 'smile',
           emote: 'sparkles',
+          closeness: 0.76,
           location: 'Mirador Exterior • 11:30 PM',
           speaker: 'Narrador', role: 'narrador',
           text: 'Al terminar los créditos, bajamos del carro y nos apoyamos en el capó frente al mirador. El cielo está completamente despejado y las estrellas parecen formar nuestra propia constelación.'
@@ -1257,6 +1344,7 @@
           preset: 'lantern_festival',
           expression: 'tender',
           emote: null,
+          closeness: 0.80,
           location: 'Víspera del 7 de Diciembre',
           speaker: 'Él', role: 'el',
           text: '«Ya casi marca la medianoche y empieza el Día de Velitas. Traje unos faroles para que pidamos nuestros deseos antes de que empiece el 7 de diciembre.»'
@@ -1265,6 +1353,7 @@
           preset: 'lantern_festival',
           expression: 'smile',
           emote: 'hearts',
+          closeness: 0.85,
           location: 'Decisión 03 • El Primer Deseo',
           speaker: 'Ella', role: 'ella',
           text: '«¿Y cuál va a ser tu primer deseo cuando encendamos el farol?»',
@@ -1292,9 +1381,10 @@
           ]
         },
         {
-          preset: 'lantern_festival',
+          preset: 'pinky_promise',
           expression: 'tender',
           emote: 'sparkles',
+          closeness: 0.85,
           location: '✨ Fin del Episodio 2',
           speaker: 'Narrador', role: 'narrador',
           text: 'FIN DEL EPISODIO 2: «BAJO EL CIELO DE DICIEMBRE». Ahora baja al Taller de Faroles de aquí abajo para diseñar, encender y soltar tu propio farol al cielo nocturno 🏮✨'
@@ -1343,19 +1433,28 @@
         vnSpeakerBadge.textContent = active.speaker;
         vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
 
-        if (artStage && window.AnimeArtEngine) {
-          const presetCfg = AnimeArtEngine.presets[sc.preset] || {};
-          const closenessVal = Math.min(1, 0.2 + ((ep2Connection - 120) / 80) * 0.75);
-          artStage.setScene({
-            ...presetCfg,
-            expression: active.expression || sc.expression || 'smile',
-            closeness: closenessVal,
-            seed: 20261206 + ep2Idx
+        const baseCloseness = typeof sc.closeness === 'number' ? sc.closeness : 0.25;
+        const bonusCloseness = Math.min(0.1, ((ep2Connection - 120) / 80) * 0.1);
+        const closenessVal = Math.min(0.85, baseCloseness + bonusCloseness);
+        const activeExpr = active.expression || sc.expression || 'smile';
+        const activeEmote = active.emote !== undefined ? active.emote : sc.emote;
+
+        if (sc.preset !== currentPreset) {
+          currentPreset = sc.preset;
+          goToLocation(sc.preset, {
+            bokeh: true,
+            expression: activeExpr,
+            closeness: closenessVal
           });
-          const emoteToShow = active.emote !== undefined ? active.emote : sc.emote;
-          if (emoteToShow) {
-            artStage.triggerEmote(emoteToShow, 2600);
+          if (activeEmote && artStage) {
+            artStage.triggerEmote(activeEmote, 2600);
           }
+        } else {
+          applyDialogueBeat({
+            expression: activeExpr,
+            closeness: closenessVal,
+            emote: activeEmote
+          });
         }
 
         vnChoicesStack.innerHTML = '';
@@ -1445,20 +1544,19 @@
 
       vnSnapshotBtn.addEventListener('click', () => {
         if (!artStage) return;
-        const sc = VN_EPISODE_2[ep2Idx];
-        const dataUrl = artStage.exportSnapshot(`06 Dic • ${sc.location}`);
+        const dataUrl = artStage.exportSnapshot('Día 6 • Noche de Velitas');
         const a = document.createElement('a');
         a.href = dataUrl;
-        a.download = `autocine-ep2-escena-${ep2Idx + 1}.png`;
+        a.download = `dia-6-velitas-escena-${ep2Idx + 1}.png`;
         a.click();
         playSoftSfx('chime');
       });
 
       renderEp2Scene();
 
-      // ================= SECCIÓN 3: TALLER DE FAROLES & CIELO DE VELITAS (HiDPI) =================
+      // ================= SECCIÓN 3: TALLER DE FAROLES & CIELO DE VELITAS (HiDPI + dt) =================
       const lanternCanvas = document.getElementById('lanternSkyCanvas');
-      const lCtx = lanternCanvas.getContext('2d');
+      const lCtx = lanternCanvas.getContext('2d', { alpha: false });
       const L_WIDTH = 440;
       const L_HEIGHT = 380;
       const L_DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -1488,19 +1586,18 @@
       });
 
       const SKY_LANTERNS = [
-        { x: 90, y: 110, vy: -0.22, phase: 0.3, color: '#fbbf24', glow: '#f59e0b', note: '🏮 Farol #1: «Que nunca nos falten noches de risas, música buena y salchipapas compartidas.»' },
-        { x: 220, y: 76, vy: -0.18, phase: 1.4, color: '#fb7185', glow: '#e11d48', note: '💖 Farol #2: «Por cada vez que me haces sentir que el tiempo pasa volando cuando estoy contigo.»' },
-        { x: 345, y: 132, vy: -0.25, phase: 2.5, color: '#38bdf8', glow: '#0284c7', note: '∞ Farol #3: «Ni el infinito de Satoru supera todo lo bonito que quiero vivir contigo.»' },
-        { x: 155, y: 215, vy: -0.2, phase: 3.6, color: '#c084fc', glow: '#9333ea', note: '✨ Farol #4: «Mañana es 7 de diciembre, pero mi luz favorita de este mes ya eres tú.»' }
+        { x: 90, y: 110, vy: -13, phase: 0.3, color: '#fbbf24', glow: '#f59e0b', note: '🏮 Farol #1: «Que nunca nos falten noches de risas, música buena y salchipapas compartidas.»' },
+        { x: 220, y: 76, vy: -11, phase: 1.4, color: '#fb7185', glow: '#e11d48', note: '💖 Farol #2: «Por cada vez que me haces sentir que el tiempo pasa volando cuando estoy contigo.»' },
+        { x: 345, y: 132, vy: -15, phase: 2.5, color: '#38bdf8', glow: '#0284c7', note: '∞ Farol #3: «Ni el infinito de Satoru supera todo lo bonito que quiero vivir contigo.»' },
+        { x: 155, y: 215, vy: -12, phase: 3.6, color: '#c084fc', glow: '#9333ea', note: '✨ Farol #4: «Mañana es 7 de diciembre, pero mi luz favorita de este mes ya eres tú.»' }
       ];
 
-      // Restaurar en el cielo los faroles personalizados que ya haya encendido antes
       if (Array.isArray(day6State.wishesReleased)) {
         day6State.wishesReleased.forEach((wish, idx) => {
           SKY_LANTERNS.push({
             x: 110 + ((idx * 95) % 240),
             y: 90 + ((idx * 48) % 140),
-            vy: -0.32,
+            vy: -19,
             phase: idx * 1.1,
             color: idx % 2 === 0 ? '#fbbf24' : '#fb7185',
             glow: idx % 2 === 0 ? '#f59e0b' : '#e11d48',
@@ -1515,7 +1612,7 @@
         SKY_LANTERNS.push({
           x: L_WIDTH / 2,
           y: L_HEIGHT - 80,
-          vy: -0.45,
+          vy: -26,
           phase: 0,
           color: selectedLanternColor,
           glow: selectedLanternGlow,
@@ -1537,8 +1634,8 @@
           igniteSparks.push({
             x: L_WIDTH / 2,
             y: L_HEIGHT - 80,
-            vx: Math.cos(ang) * (1.2 + Math.random() * 2.5),
-            vy: Math.sin(ang) * (1.2 + Math.random() * 2.5),
+            vx: Math.cos(ang) * (72 + Math.random() * 145),
+            vy: Math.sin(ang) * (72 + Math.random() * 145),
             alpha: 1,
             color: selectedLanternColor
           });
@@ -1570,8 +1667,8 @@
               igniteSparks.push({
                 x: l.x,
                 y: l.y,
-                vx: Math.cos(a) * 2,
-                vy: Math.sin(a) * 2,
+                vx: Math.cos(a) * 115,
+                vy: Math.sin(a) * 115,
                 alpha: 1,
                 color: l.color
               });
@@ -1581,17 +1678,25 @@
         }
       });
 
-      function renderLanternSkyLoop() {
-        requestAnimationFrame(renderLanternSkyLoop);
+      const lanternSkyGrad = lCtx.createLinearGradient(0, 0, 0, L_HEIGHT);
+      lanternSkyGrad.addColorStop(0, '#050618');
+      lanternSkyGrad.addColorStop(0.6, '#1a0d36');
+      lanternSkyGrad.addColorStop(1, '#3b1236');
+
+      let lastLanternNow = performance.now();
+      function renderLanternSkyLoop(now) {
+        lanternRafId = requestAnimationFrame(renderLanternSkyLoop);
+        const dt = Math.min(Math.max((now - lastLanternNow) * 0.001, 0), 0.05);
+        lastLanternNow = now;
 
         if (isHoldingIgnite) {
-          igniteCharge = Math.min(100, igniteCharge + 2.4);
+          igniteCharge = Math.min(100, igniteCharge + 135 * dt);
           if (Math.random() < 0.4) playSoftSfx('spark');
           igniteSparks.push({
             x: L_WIDTH / 2 + (Math.random() - 0.5) * 24,
             y: L_HEIGHT - 55,
-            vx: (Math.random() - 0.5) * 1.4,
-            vy: -(1.5 + Math.random() * 2),
+            vx: (Math.random() - 0.5) * 85,
+            vy: -(90 + Math.random() * 120),
             alpha: 1,
             color: '#fde047'
           });
@@ -1601,44 +1706,46 @@
             launchCustomLantern();
           }
         } else if (igniteCharge > 0) {
-          igniteCharge = Math.max(0, igniteCharge - 2.5);
+          igniteCharge = Math.max(0, igniteCharge - 140 * dt);
         }
         igniteProgressFill.style.width = `${igniteCharge}%`;
 
         lCtx.save();
-        lCtx.scale(L_DPR, L_DPR);
-        lCtx.clearRect(0, 0, L_WIDTH, L_HEIGHT);
+        lCtx.setTransform(L_DPR, 0, 0, L_DPR, 0, 0);
 
-        // Cielo nocturno de víspera de Velitas
-        const sky = lCtx.createLinearGradient(0, 0, 0, L_HEIGHT);
-        sky.addColorStop(0, '#050618');
-        sky.addColorStop(0.6, '#1a0d36');
-        sky.addColorStop(1, '#3b1236');
-        lCtx.fillStyle = sky;
+        lCtx.fillStyle = lanternSkyGrad;
         lCtx.fillRect(0, 0, L_WIDTH, L_HEIGHT);
 
-        const now = Date.now() * 0.002;
+        const tSec = now * 0.002;
+        lCtx.fillStyle = '#ffffff';
         for (let s = 0; s < 38; s++) {
           const sx = (s * 73 + 19) % L_WIDTH;
           const sy = (s * 41 + 13) % (L_HEIGHT - 70);
-          lCtx.fillStyle = `rgba(255,255,255,${0.3 + 0.6 * Math.abs(Math.sin(now + s))})`;
+          lCtx.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(tSec + s));
           lCtx.beginPath();
           lCtx.arc(sx, sy, (s % 2) + 0.9, 0, Math.PI * 2);
           lCtx.fill();
         }
+        lCtx.globalAlpha = 1;
 
-        // Faroles flotando en el cielo
-        for (const l of SKY_LANTERNS) {
-          l.y += l.vy;
-          l.phase += 0.03;
-          l.x += Math.sin(l.phase) * 0.35;
+        for (let i = 0; i < SKY_LANTERNS.length; i++) {
+          const l = SKY_LANTERNS[i];
+          l.y += l.vy * dt;
+          l.phase += 1.8 * dt;
+          l.x += Math.sin(l.phase) * 20 * dt;
           if (l.y < -35) l.y = L_HEIGHT - 75;
 
           lCtx.save();
           lCtx.translate(l.x, l.y);
-          lCtx.shadowColor = l.glow;
-          lCtx.shadowBlur = 20;
+          lCtx.globalCompositeOperation = 'screen';
+          lCtx.globalAlpha = 0.28;
+          lCtx.fillStyle = l.glow;
+          lCtx.beginPath();
+          lCtx.arc(0, 0, 26, 0, Math.PI * 2);
+          lCtx.fill();
 
+          lCtx.globalCompositeOperation = 'source-over';
+          lCtx.globalAlpha = 1;
           lCtx.fillStyle = l.color;
           lCtx.beginPath();
           lCtx.roundRect(-14, -18, 28, 34, 8);
@@ -1658,7 +1765,6 @@
           lCtx.restore();
         }
 
-        // Silueta de montaña en la base
         lCtx.fillStyle = '#090617';
         lCtx.beginPath();
         lCtx.moveTo(0, L_HEIGHT);
@@ -1668,13 +1774,10 @@
         lCtx.closePath();
         lCtx.fill();
 
-        // Vista previa del farol en plataforma
         const previewScale = 1 + (igniteCharge / 100) * 0.16;
         lCtx.save();
         lCtx.translate(L_WIDTH / 2, L_HEIGHT - 56);
         lCtx.scale(previewScale, previewScale);
-        lCtx.shadowColor = selectedLanternGlow;
-        lCtx.shadowBlur = 14 + igniteCharge * 0.25;
         lCtx.fillStyle = selectedLanternColor;
         lCtx.beginPath();
         lCtx.roundRect(-18, -22, 36, 42, 10);
@@ -1688,12 +1791,11 @@
         }
         lCtx.restore();
 
-        // Chispas de encendido
         for (let i = igniteSparks.length - 1; i >= 0; i--) {
           const sp = igniteSparks[i];
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          sp.alpha -= 0.024;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.alpha -= 1.4 * dt;
           if (sp.alpha <= 0) {
             igniteSparks.splice(i, 1);
             continue;
@@ -1703,12 +1805,12 @@
           lCtx.beginPath();
           lCtx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
           lCtx.fill();
-          lCtx.globalAlpha = 1;
         }
+        lCtx.globalAlpha = 1;
 
         lCtx.restore();
       }
-      renderLanternSkyLoop();
+      lanternRafId = requestAnimationFrame(renderLanternSkyLoop);
 
       // ================= RESUMEN Y GUARDADO FINAL DEL DÍA 6 =================
       const day6SummaryCard = document.getElementById('day6SummaryCard');
@@ -1750,6 +1852,25 @@
           window.emitCursedWave(e.clientX, e.clientY, 30);
         }
       });
+
+      // ================= LIMPIEZA DE INSTANCIAS Y MEMORIA =================
+      function cleanupDay6Engines() {
+        if (artStage && typeof artStage.destroy === 'function') {
+          artStage.destroy();
+          artStage = null;
+        }
+        if (radioBanner && typeof radioBanner.destroy === 'function') {
+          radioBanner.destroy();
+          radioBanner = null;
+        }
+        if (lanternRafId) {
+          cancelAnimationFrame(lanternRafId);
+          lanternRafId = null;
+        }
+      }
+
+      window.addEventListener('pagehide', cleanupDay6Engines);
+      window.addEventListener('beforeunload', cleanupDay6Engines);
     });
   </script>
 </body>
