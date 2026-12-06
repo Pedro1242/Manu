@@ -880,10 +880,75 @@
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      // ================= AUDIO DE FONDO + EFECTOS WEB AUDIO =================
+      // ================= REFERENCIAS DOM =================
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
       const secDashboard = document.getElementById('secDashboard');
+
+      const radioPowerBtn = document.getElementById('radioPowerBtn');
+      const fmDialRange = document.getElementById('fmDialRange');
+      const stationChips = document.querySelectorAll('.station-chip');
+      const radioBlockPreviewBar = document.getElementById('radioBlockPreviewBar');
+      const comboTicketPreview = document.getElementById('comboTicketPreview');
+
+      const vnEp2Canvas = document.getElementById('vnEp2Canvas');
+      const vnSceneCounter = document.getElementById('vnSceneCounter');
+      const vnConnectionScore = document.getElementById('vnConnectionScore');
+      const vnEp2Progress = document.getElementById('vnEp2Progress');
+      const vnLocationTag = document.getElementById('vnLocationTag');
+      const vnDialogueArea = document.getElementById('vnDialogueArea');
+      const vnSpeakerBadge = document.getElementById('vnSpeakerBadge');
+      const vnTapHint = document.getElementById('vnTapHint');
+      const vnTextBody = document.getElementById('vnTextBody');
+      const vnChoicesStack = document.getElementById('vnChoicesStack');
+      const vnPrevBtn = document.getElementById('vnPrevBtn');
+      const vnNextBtn = document.getElementById('vnNextBtn');
+      const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
+
+      const lanternCanvas = document.getElementById('lanternSkyCanvas');
+      const velitasWishInput = document.getElementById('velitasWishInput');
+      const igniteHoldBtn = document.getElementById('igniteHoldBtn');
+      const igniteProgressFill = document.getElementById('igniteProgressFill');
+      const skyNoteBanner = document.getElementById('skyNoteBanner');
+      const day6SummaryCard = document.getElementById('day6SummaryCard');
+
+      // ================= ESTADO PERSISTENTE DEL DÍA 6 =================
+      const DAY6_KEY = 'manu_dia06_autocine_velitas_v2';
+      let day6State = {
+        stationIndex: 0,
+        station: '88.9 FM • Manu FM',
+        snackMain: 'Salchipapa Especial 🍟',
+        snackDrink: 'Malteada de Vainilla 🥤',
+        snackSweet: 'Brownie con Helado 🍫',
+        ep2Completed: false,
+        ep2Choices: [],
+        wishesReleased: []
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(DAY6_KEY) || 'null');
+        if (saved) day6State = { ...day6State, ...saved };
+      } catch (e) {}
+
+      function refreshSummaryBox() {
+        if (!day6SummaryCard) return;
+        day6SummaryCard.innerHTML = `
+          <strong>📻 Emisora sintonizada:</strong> ${day6State.station}<br/>
+          <strong>🍟 Pedido para la cita:</strong> ${day6State.snackMain} + ${day6State.snackDrink} + ${day6State.snackSweet}<br/>
+          <strong>🎬 Novela Gráfica Ep. 2:</strong> ${day6State.ep2Completed ? 'Completado 💖' : 'En curso'}
+          ${day6State.ep2Choices.length ? `(${day6State.ep2Choices.join(' • ')})` : ''}<br/>
+          <strong>🏮 Deseos lanzados al cielo:</strong> ${day6State.wishesReleased.length ? day6State.wishesReleased.map(w => `«${w}»`).join(' | ') : 'Aún por encender'}
+        `;
+      }
+
+      function persistDay6() {
+        try {
+          localStorage.setItem(DAY6_KEY, JSON.stringify(day6State));
+        } catch (e) {}
+        refreshSummaryBox();
+      }
+
+      // ================= AUDIO DE FONDO + EFECTOS WEB AUDIO =================
       let isBgPlaying = false;
       let userPausedBg = false;
       let fallbackStep = 0;
@@ -998,37 +1063,7 @@
         } catch (e) {}
       }
 
-      // ================= ESTADO PERSISTENTE DEL DÍA 6 =================
-      const DAY6_KEY = 'manu_dia06_autocine_velitas_v2';
-      let day6State = {
-        stationIndex: 0,
-        station: '88.9 FM • Manu FM',
-        snackMain: 'Salchipapa Especial 🍟',
-        snackDrink: 'Malteada de Vainilla 🥤',
-        snackSweet: 'Brownie con Helado 🍫',
-        ep2Completed: false,
-        ep2Choices: [],
-        wishesReleased: []
-      };
-
-      try {
-        const saved = JSON.parse(localStorage.getItem(DAY6_KEY) || 'null');
-        if (saved) day6State = { ...day6State, ...saved };
-      } catch (e) {}
-
-      function persistDay6() {
-        try {
-          localStorage.setItem(DAY6_KEY, JSON.stringify(day6State));
-        } catch (e) {}
-        refreshSummaryBox();
-      }
-
       // ================= SECCIÓN 1: RADIO FM EN VIVO & SINTONIZACIÓN =================
-      const radioPowerBtn = document.getElementById('radioPowerBtn');
-      const fmDialRange = document.getElementById('fmDialRange');
-      const stationChips = document.querySelectorAll('.station-chip');
-      const radioBlockPreviewBar = document.getElementById('radioBlockPreviewBar');
-
       const STATION_FALLBACKS = [
         '88.9 FM • Manu FM',
         '95.5 FM • UniMusic',
@@ -1042,7 +1077,6 @@
 
       function ensureAudioAnalyser(audioEl) {
         if (!audioEl || !radioBanner) return;
-        // Evita silenciar el audio en local (file://) o duplicar MediaElementSource
         if (window.location.protocol === 'file:') return;
         if (radioBanner.analyser || typeof radioBanner.attachAnalyser !== 'function') return;
 
@@ -1200,6 +1234,7 @@
             if (st && st.freq && st.name) {
               day6State.station = `${st.freq} • ${st.name}`;
             }
+            syncRadioUI(st, true, Boolean(liveRadio.isPlaying));
           } catch (e) {
             console.warn('Error al sintonizar emisora:', e);
           }
@@ -1207,7 +1242,6 @@
         persistDay6();
       }
 
-      // Restaurar emisora visual inicial sin disparar autoplay antes de interacción
       selectStation(day6State.stationIndex || 0, false);
 
       radioPowerBtn.addEventListener('click', (e) => {
@@ -1229,8 +1263,7 @@
         });
       });
 
-      // Selector de Combo de Snacks (restaura selección guardada)
-      const comboTicketPreview = document.getElementById('comboTicketPreview');
+      // Selector de Combo de Snacks
       function updateComboPreview() {
         comboTicketPreview.textContent = `🎟️ Combo: ${day6State.snackMain} + ${day6State.snackDrink} + ${day6State.snackSweet}`;
       }
@@ -1256,20 +1289,6 @@
       updateComboPreview();
 
       // ================= SECCIÓN 2: NOVELA GRÁFICA EPISODIO 2 (ANIMEARTENGINE v4.0) =================
-      const vnEp2Canvas = document.getElementById('vnEp2Canvas');
-      const vnSceneCounter = document.getElementById('vnSceneCounter');
-      const vnConnectionScore = document.getElementById('vnConnectionScore');
-      const vnEp2Progress = document.getElementById('vnEp2Progress');
-      const vnLocationTag = document.getElementById('vnLocationTag');
-      const vnDialogueArea = document.getElementById('vnDialogueArea');
-      const vnSpeakerBadge = document.getElementById('vnSpeakerBadge');
-      const vnTapHint = document.getElementById('vnTapHint');
-      const vnTextBody = document.getElementById('vnTextBody');
-      const vnChoicesStack = document.getElementById('vnChoicesStack');
-      const vnPrevBtn = document.getElementById('vnPrevBtn');
-      const vnNextBtn = document.getElementById('vnNextBtn');
-      const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
-
       let currentPreset = 'drive_in_screen';
       try {
         if (window.AnimeArtEngine && typeof AnimeArtEngine.mount === 'function') {
@@ -1286,16 +1305,21 @@
         console.warn('Error montando escena AnimeArtEngine:', err);
       }
 
-      // Cambio de locación con crossfade (solo cuando cambia el preset)
       function goToLocation(presetName, extra = {}) {
         if (!artStage || !window.AnimeArtEngine || typeof artStage.setScene !== 'function') return;
         try {
           const preset = (AnimeArtEngine.presets && AnimeArtEngine.presets[presetName]) || {};
-          artStage.setScene({ ...preset, ...extra }, { transition: true, duration: 480 });
+          artStage.setScene({
+            fairyLights: false,
+            fireworks: false,
+            constellation: false,
+            holdingHands: false,
+            ...preset,
+            ...extra
+          }, { transition: true, duration: 480 });
         } catch (e) {}
       }
 
-      // Reacciones puntuales dentro de la misma escena (sin crossfade)
       function applyDialogueBeat(beat) {
         if (!artStage) return;
         try {
@@ -1653,18 +1677,12 @@
       renderEp2Scene();
 
       // ================= SECCIÓN 3: TALLER DE FAROLES & CIELO DE VELITAS (HiDPI + dt) =================
-      const lanternCanvas = document.getElementById('lanternSkyCanvas');
       const lCtx = lanternCanvas.getContext('2d', { alpha: false });
       const L_WIDTH = 440;
       const L_HEIGHT = 380;
       const L_DPR = Math.min(window.devicePixelRatio || 1, 2);
       lanternCanvas.width = Math.round(L_WIDTH * L_DPR);
       lanternCanvas.height = Math.round(L_HEIGHT * L_DPR);
-
-      const velitasWishInput = document.getElementById('velitasWishInput');
-      const igniteHoldBtn = document.getElementById('igniteHoldBtn');
-      const igniteProgressFill = document.getElementById('igniteProgressFill');
-      const skyNoteBanner = document.getElementById('skyNoteBanner');
 
       document.addEventListener('keydown', (e) => {
         if (document.activeElement === velitasWishInput) return;
@@ -1933,16 +1951,6 @@
       lanternRafId = requestAnimationFrame(renderLanternSkyLoop);
 
       // ================= RESUMEN Y GUARDADO FINAL DEL DÍA 6 =================
-      const day6SummaryCard = document.getElementById('day6SummaryCard');
-      function refreshSummaryBox() {
-        day6SummaryCard.innerHTML = `
-          <strong>📻 Emisora sintonizada:</strong> ${day6State.station}<br/>
-          <strong>🍟 Pedido para la cita:</strong> ${day6State.snackMain} + ${day6State.snackDrink} + ${day6State.snackSweet}<br/>
-          <strong>🎬 Novela Gráfica Ep. 2:</strong> ${day6State.ep2Completed ? 'Completado 💖' : 'En curso'}
-          ${day6State.ep2Choices.length ? `(${day6State.ep2Choices.join(' • ')})` : ''}<br/>
-          <strong>🏮 Deseos lanzados al cielo:</strong> ${day6State.wishesReleased.length ? day6State.wishesReleased.map(w => `«${w}»`).join(' | ') : 'Aún por encender'}
-        `;
-      }
       refreshSummaryBox();
 
       document.getElementById('sendDay6Btn').addEventListener('click', async (e) => {
