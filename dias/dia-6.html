@@ -883,6 +883,7 @@
       // ================= AUDIO DE FONDO + EFECTOS WEB AUDIO =================
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
+      const secDashboard = document.getElementById('secDashboard');
       let isBgPlaying = false;
       let userPausedBg = false;
       let fallbackStep = 0;
@@ -908,12 +909,21 @@
       });
 
       function startDayMusic(e) {
-        if (e && audioToggle.contains(e.target)) return;
+        if (e) {
+          if (audioToggle.contains(e.target)) return;
+          if (secDashboard && secDashboard.contains(e.target)) return;
+        }
         if (liveRadio && liveRadio.isPlaying) return;
         if (isBgPlaying || userPausedBg) return;
 
         dayBgMusic.volume = 0.52;
         dayBgMusic.play().then(() => {
+          if ((liveRadio && liveRadio.isPlaying) || userPausedBg) {
+            dayBgMusic.pause();
+            isBgPlaying = false;
+            audioToggle.classList.remove('playing');
+            return;
+          }
           isBgPlaying = true;
           audioToggle.classList.add('playing');
         }).catch(() => {});
@@ -1013,11 +1023,18 @@
         refreshSummaryBox();
       }
 
-      // ================= SECCIÓN 1: RADIO FM REACTIVA AL AUDIO REAL (v4.0) =================
+      // ================= SECCIÓN 1: RADIO FM EN VIVO & SINTONIZACIÓN =================
       const radioPowerBtn = document.getElementById('radioPowerBtn');
       const fmDialRange = document.getElementById('fmDialRange');
       const stationChips = document.querySelectorAll('.station-chip');
       const radioBlockPreviewBar = document.getElementById('radioBlockPreviewBar');
+
+      const STATION_FALLBACKS = [
+        '88.9 FM • Manu FM',
+        '95.5 FM • UniMusic',
+        '101.3 FM • Sabrosura',
+        '104.5 FM • Infinito'
+      ];
 
       let radioAudioCtx = null;
       let radioAnalyser = null;
@@ -1025,6 +1042,10 @@
 
       function ensureAudioAnalyser(audioEl) {
         if (!audioEl || !radioBanner) return;
+        // Evita silenciar el audio en local (file://) o duplicar MediaElementSource
+        if (window.location.protocol === 'file:') return;
+        if (radioBanner.analyser || typeof radioBanner.attachAnalyser !== 'function') return;
+
         try {
           if (!radioAudioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1053,22 +1074,40 @@
         radioPowerBtn.classList.toggle('rose', playing);
         radioPowerBtn.classList.toggle('gold', !playing);
 
-        if (playing && isBgPlaying) {
+        if (station && typeof station.index === 'number') {
+          const stIdx = Math.max(0, Math.min(3, station.index));
+          fmDialRange.value = stIdx;
+          stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === stIdx));
+          day6State.stationIndex = stIdx;
+          day6State.station = station.freq && station.name ? `${station.freq} • ${station.name}` : STATION_FALLBACKS[stIdx];
+        }
+
+        if (playing) {
           dayBgMusic.pause();
           isBgPlaying = false;
           audioToggle.classList.remove('playing');
-        }
-        if (playing && liveRadio) {
-          const activeAudio = liveRadio.audio || liveRadio.audioEl || liveRadio.player;
-          if (activeAudio instanceof HTMLMediaElement) {
-            ensureAudioAnalyser(activeAudio);
+
+          if (liveRadio) {
+            const activeAudio = liveRadio.audio || liveRadio.audioEl || liveRadio.player;
+            if (activeAudio instanceof HTMLMediaElement) {
+              ensureAudioAnalyser(activeAudio);
+            }
           }
         }
       }
 
       function toggleRadioPlayback() {
         if (!liveRadio) return;
-        liveRadio.togglePlay();
+        try {
+          if (typeof liveRadio.togglePlay === 'function') {
+            liveRadio.togglePlay();
+          } else if (liveRadio.isPlaying && typeof liveRadio.pause === 'function') {
+            liveRadio.pause();
+          } else if (typeof liveRadio.play === 'function') {
+            liveRadio.play();
+          }
+        } catch (e) {}
+
         if (liveRadio.isPlaying) {
           const activeAudio = liveRadio.audio || liveRadio.audioEl || liveRadio.player;
           if (activeAudio instanceof HTMLMediaElement) {
@@ -1081,50 +1120,89 @@
 
       function jumpToProgramBlock(blockIndex) {
         if (!liveRadio) return;
-        if (typeof liveRadio.jumpToBlock === 'function') {
-          liveRadio.jumpToBlock(blockIndex);
-        } else if (typeof liveRadio.selectBlock === 'function') {
-          liveRadio.selectBlock(blockIndex);
-        }
+        try {
+          if (typeof liveRadio.jumpToBlock === 'function') {
+            liveRadio.jumpToBlock(blockIndex);
+          } else if (typeof liveRadio.selectBlock === 'function') {
+            liveRadio.selectBlock(blockIndex);
+          }
+        } catch (e) {}
         playSoftSfx('tick');
       }
 
-      if (window.LiveRadioEngine) {
-        liveRadio = LiveRadioEngine.create({
-          basePath: '../assets/audio/radio',
-          defaultStationIndex: day6State.stationIndex || 0,
-          onUpdate: (st, live, playing) => {
-            syncRadioUI(st, live, playing);
-          },
-          onBlockPreview: (st, blk, idx) => {
-            const label = blk.type === 'intermedio' ? '🎙️ Intermedio' : '🎵 Canción';
-            radioBlockPreviewBar.innerHTML = `<strong>Bloque ${idx + 1}/9 (${st.name}):</strong> ${label} — <em>${blk.title}</em>`;
-            playSoftSfx('tick');
+      try {
+        if (window.LiveRadioEngine) {
+          liveRadio = LiveRadioEngine.create({
+            basePath: '../assets/audio/radio',
+            defaultStationIndex: day6State.stationIndex || 0,
+            onUpdate: (st, live, playing) => {
+              syncRadioUI(st, live, playing);
+            },
+            onBlockPreview: (st, blk, idx) => {
+              const label = blk.type === 'intermedio' ? '🎙️ Intermedio' : '🎵 Canción';
+              radioBlockPreviewBar.innerHTML = `<strong>Bloque ${idx + 1}/9 (${st.name}):</strong> ${label} — <em>${blk.title}</em>`;
+              playSoftSfx('tick');
+            }
+          });
+          if (typeof liveRadio.attachBanner === 'function') {
+            liveRadio.attachBanner('liveRadioBannerCanvas');
           }
-        });
-        liveRadio.attachBanner('liveRadioBannerCanvas');
-        radioBanner = liveRadio.banner || liveRadio.bannerRenderer || null;
-      } else if (window.AnimeArtEngine) {
-        radioBanner = AnimeArtEngine.mountBanner('liveRadioBannerCanvas', {
-          onTogglePlay: () => toggleRadioPlayback(),
-          onSelectBlock: (blockIndex) => jumpToProgramBlock(blockIndex)
-        });
+          radioBanner = liveRadio.banner || liveRadio.bannerRenderer || null;
+          if (radioBanner) {
+            if (!radioBanner.onTogglePlay) {
+              radioBanner.onTogglePlay = () => toggleRadioPlayback();
+            }
+            if (!radioBanner.onSelectBlock) {
+              radioBanner.onSelectBlock = (blockIndex) => jumpToProgramBlock(blockIndex);
+            }
+          }
+        } else if (window.AnimeArtEngine) {
+          radioBanner = AnimeArtEngine.mountBanner('liveRadioBannerCanvas', {
+            onTogglePlay: () => toggleRadioPlayback(),
+            onSelectBlock: (blockIndex) => jumpToProgramBlock(blockIndex)
+          });
+        }
+      } catch (err) {
+        console.warn('Error inicializando cabina de radio:', err);
       }
 
       function selectStation(idx, autoPlay = true) {
-        const safeIdx = Math.max(0, Math.min(3, idx));
+        const safeIdx = Math.max(0, Math.min(3, Number.isNaN(idx) ? 0 : idx));
         fmDialRange.value = safeIdx;
         stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === safeIdx));
 
-        if (autoPlay && radioBanner && typeof radioBanner.triggerStaticGlitch === 'function') {
-          radioBanner.triggerStaticGlitch(250);
+        day6State.stationIndex = safeIdx;
+        day6State.station = STATION_FALLBACKS[safeIdx];
+
+        if (autoPlay) {
+          playSoftSfx('radio');
+          if (radioBanner && typeof radioBanner.triggerStaticGlitch === 'function') {
+            radioBanner.triggerStaticGlitch(250);
+          }
         }
 
         if (liveRadio) {
-          liveRadio.tuneStation(safeIdx, autoPlay);
-          const st = liveRadio.getCurrentStation();
-          day6State.stationIndex = safeIdx;
-          day6State.station = `${st.freq} • ${st.name}`;
+          try {
+            if (typeof liveRadio.tuneStation === 'function') {
+              liveRadio.tuneStation(safeIdx, autoPlay);
+            } else if (typeof liveRadio.setStation === 'function') {
+              liveRadio.setStation(safeIdx, autoPlay);
+            }
+
+            if (autoPlay && !liveRadio.isPlaying && typeof liveRadio.play === 'function') {
+              liveRadio.play();
+            }
+
+            const st = typeof liveRadio.getCurrentStation === 'function'
+              ? liveRadio.getCurrentStation()
+              : (liveRadio.currentStation || (Array.isArray(liveRadio.stations) ? liveRadio.stations[safeIdx] : null));
+
+            if (st && st.freq && st.name) {
+              day6State.station = `${st.freq} • ${st.name}`;
+            }
+          } catch (e) {
+            console.warn('Error al sintonizar emisora:', e);
+          }
         }
         persistDay6();
       }
@@ -1137,7 +1215,13 @@
         toggleRadioPlayback();
       });
 
-      fmDialRange.addEventListener('input', () => selectStation(parseInt(fmDialRange.value, 10), true));
+      fmDialRange.addEventListener('input', () => {
+        selectStation(parseInt(fmDialRange.value, 10), true);
+      });
+      fmDialRange.addEventListener('change', () => {
+        selectStation(parseInt(fmDialRange.value, 10), true);
+      });
+
       stationChips.forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -1158,7 +1242,6 @@
         group.querySelectorAll('.snack-chip').forEach(chip => {
           chip.classList.toggle('selected', chip.dataset.val === savedVal);
           chip.addEventListener('click', () => {
-            startDayMusic();
             group.querySelectorAll('.snack-chip').forEach(c => c.classList.remove('selected'));
             chip.classList.add('selected');
             if (cat === 'main') day6State.snackMain = chip.dataset.val;
@@ -1188,30 +1271,44 @@
       const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
 
       let currentPreset = 'drive_in_screen';
-      if (window.AnimeArtEngine) {
-        artStage = AnimeArtEngine.mount(vnEp2Canvas, {
-          preset: currentPreset,
-          width: 680,
-          height: 330,
-          seed: 20261206,
-          bokeh: true,
-          closeness: 0.15
-        });
+      try {
+        if (window.AnimeArtEngine && typeof AnimeArtEngine.mount === 'function') {
+          artStage = AnimeArtEngine.mount('vnEp2Canvas', {
+            preset: currentPreset,
+            width: 680,
+            height: 330,
+            seed: 20261206,
+            bokeh: true,
+            closeness: 0.15
+          });
+        }
+      } catch (err) {
+        console.warn('Error montando escena AnimeArtEngine:', err);
       }
 
       // Cambio de locación con crossfade (solo cuando cambia el preset)
       function goToLocation(presetName, extra = {}) {
-        if (!artStage || !window.AnimeArtEngine) return;
-        const preset = AnimeArtEngine.presets[presetName] || {};
-        artStage.setScene({ ...preset, ...extra }, { transition: true, duration: 480 });
+        if (!artStage || !window.AnimeArtEngine || typeof artStage.setScene !== 'function') return;
+        try {
+          const preset = (AnimeArtEngine.presets && AnimeArtEngine.presets[presetName]) || {};
+          artStage.setScene({ ...preset, ...extra }, { transition: true, duration: 480 });
+        } catch (e) {}
       }
 
       // Reacciones puntuales dentro de la misma escena (sin crossfade)
       function applyDialogueBeat(beat) {
         if (!artStage) return;
-        if (beat.expression) artStage.setExpression(beat.expression);
-        if (typeof beat.closeness === 'number') artStage.setCloseness(beat.closeness);
-        if (beat.emote) artStage.triggerEmote(beat.emote, 2600);
+        try {
+          if (beat.expression && typeof artStage.setExpression === 'function') {
+            artStage.setExpression(beat.expression);
+          }
+          if (typeof beat.closeness === 'number' && typeof artStage.setCloseness === 'function') {
+            artStage.setCloseness(beat.closeness);
+          }
+          if (beat.emote && typeof artStage.triggerEmote === 'function') {
+            artStage.triggerEmote(beat.emote, 2600);
+          }
+        } catch (e) {}
       }
 
       const VN_EPISODE_2 = [
@@ -1446,7 +1543,7 @@
             expression: activeExpr,
             closeness: closenessVal
           });
-          if (activeEmote && artStage) {
+          if (activeEmote && artStage && typeof artStage.triggerEmote === 'function') {
             artStage.triggerEmote(activeEmote, 2600);
           }
         } else {
@@ -1543,8 +1640,9 @@
       });
 
       vnSnapshotBtn.addEventListener('click', () => {
-        if (!artStage) return;
-        const dataUrl = artStage.exportSnapshot('Día 6 • Noche de Velitas');
+        const dataUrl = (artStage && typeof artStage.exportSnapshot === 'function')
+          ? artStage.exportSnapshot(`Día 6 • Bajo el Cielo de Diciembre • Conexión ${ep2Connection}%`)
+          : vnEp2Canvas.toDataURL('image/png');
         const a = document.createElement('a');
         a.href = dataUrl;
         a.download = `dia-6-velitas-escena-${ep2Idx + 1}.png`;
@@ -1567,6 +1665,31 @@
       const igniteHoldBtn = document.getElementById('igniteHoldBtn');
       const igniteProgressFill = document.getElementById('igniteProgressFill');
       const skyNoteBanner = document.getElementById('skyNoteBanner');
+
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement === velitasWishInput) return;
+        if (e.key === 'ArrowRight') advanceEp2();
+      });
+
+      function fillRoundRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w * 0.5, h * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      let isLanternVisible = true;
+      if ('IntersectionObserver' in window) {
+        const lanternObserver = new IntersectionObserver((entries) => {
+          isLanternVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        lanternObserver.observe(lanternCanvas);
+      }
 
       let selectedLanternColor = '#fbbf24';
       let selectedLanternGlow = '#f59e0b';
@@ -1688,6 +1811,7 @@
         lanternRafId = requestAnimationFrame(renderLanternSkyLoop);
         const dt = Math.min(Math.max((now - lastLanternNow) * 0.001, 0), 0.05);
         lastLanternNow = now;
+        if (!isLanternVisible) return;
 
         if (isHoldingIgnite) {
           igniteCharge = Math.min(100, igniteCharge + 135 * dt);
@@ -1747,9 +1871,7 @@
           lCtx.globalCompositeOperation = 'source-over';
           lCtx.globalAlpha = 1;
           lCtx.fillStyle = l.color;
-          lCtx.beginPath();
-          lCtx.roundRect(-14, -18, 28, 34, 8);
-          lCtx.fill();
+          fillRoundRect(lCtx, -14, -18, 28, 34, 8);
 
           lCtx.fillStyle = '#ffffff';
           lCtx.beginPath();
@@ -1779,9 +1901,7 @@
         lCtx.translate(L_WIDTH / 2, L_HEIGHT - 56);
         lCtx.scale(previewScale, previewScale);
         lCtx.fillStyle = selectedLanternColor;
-        lCtx.beginPath();
-        lCtx.roundRect(-18, -22, 36, 42, 10);
-        lCtx.fill();
+        fillRoundRect(lCtx, -18, -22, 36, 42, 10);
 
         if (igniteCharge > 5) {
           lCtx.fillStyle = '#ffffff';
