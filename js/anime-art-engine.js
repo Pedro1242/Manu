@@ -1,8 +1,9 @@
 /**
- * AnimeArtEngine v4.0
- * Motor de ilustración procedural estilo Anime / Webtoon Lo-Fi con cel-shading real,
- * iluminación atmosférica (screen/bloom), sprite atlas offscreen, layer baking,
- * física independiente del framerate (dt), parallax 2.5D y Banners de Radio reactivos.
+ * AnimeArtEngine v5.0
+ * Motor de ilustración procedural estilo Anime / Webtoon Lo-Fi:
+ * - Rostros anime 3/4 con perspectiva binocular, cel-shading y cabello multicapa
+ * - Vestuario anatómico, iluminación rim-light y atmósfera bloom/screen
+ * - Layer baking, sprite atlas offscreen, física independiente de framerate (dt) y parallax 2.5D
  */
 (function (global) {
   'use strict';
@@ -58,10 +59,10 @@
       skyBottom: '#2d1a4e',
       accent: '#38bdf8',
       warm: '#fbbf24',
-      rimLeft: '#38bdf8',
-      rimRight: '#f472b6',
-      haze: 'rgba(56, 189, 248, 0.22)',
-      hazeWarm: 'rgba(244, 114, 182, 0.24)'
+      rimLeft: '#7dd3fc',
+      rimRight: '#f9a8d4',
+      haze: 'rgba(56, 189, 248, 0.2)',
+      hazeWarm: 'rgba(244, 114, 182, 0.22)'
     },
     drive_in_sunset: {
       skyTop: '#0a051d',
@@ -69,10 +70,10 @@
       skyBottom: '#6b1d4a',
       accent: '#fb7185',
       warm: '#fde047',
-      rimLeft: '#60a5fa',
-      rimRight: '#fb7185',
-      haze: 'rgba(251, 113, 133, 0.24)',
-      hazeWarm: 'rgba(253, 224, 71, 0.22)'
+      rimLeft: '#93c5fd',
+      rimRight: '#fda4af',
+      haze: 'rgba(251, 113, 133, 0.22)',
+      hazeWarm: 'rgba(253, 224, 71, 0.2)'
     },
     lantern_velitas: {
       skyTop: '#080416',
@@ -80,10 +81,10 @@
       skyBottom: '#591c27',
       accent: '#fbbf24',
       warm: '#fb923c',
-      rimLeft: '#fbbf24',
-      rimRight: '#fb7185',
-      haze: 'rgba(251, 191, 36, 0.26)',
-      hazeWarm: 'rgba(251, 113, 133, 0.24)'
+      rimLeft: '#fde68a',
+      rimRight: '#fda4af',
+      haze: 'rgba(251, 191, 36, 0.24)',
+      hazeWarm: 'rgba(251, 113, 133, 0.22)'
     },
     cafe_cozy: {
       skyTop: '#120a18',
@@ -91,10 +92,10 @@
       skyBottom: '#4a252c',
       accent: '#f59e0b',
       warm: '#fde68a',
-      rimLeft: '#fbbf24',
-      rimRight: '#f43f5e',
-      haze: 'rgba(245, 158, 11, 0.22)',
-      hazeWarm: 'rgba(244, 63, 94, 0.22)'
+      rimLeft: '#fde68a',
+      rimRight: '#fda4af',
+      haze: 'rgba(245, 158, 11, 0.2)',
+      hazeWarm: 'rgba(244, 63, 94, 0.2)'
     },
     aurora_infinite: {
       skyTop: '#040b1a',
@@ -102,28 +103,27 @@
       skyBottom: '#1e1b4b',
       accent: '#34d399',
       warm: '#38bdf8',
-      rimLeft: '#34d399',
-      rimRight: '#818cf8',
-      haze: 'rgba(52, 211, 153, 0.22)',
-      hazeWarm: 'rgba(129, 140, 248, 0.22)'
+      rimLeft: '#6ee7b7',
+      rimRight: '#a5b4fc',
+      haze: 'rgba(52, 211, 153, 0.2)',
+      hazeWarm: 'rgba(129, 140, 248, 0.2)'
     }
   };
 
-  // Offsets pre-alojados para evitar basura en GC durante el loop
   const EMOTE_HEART_OFFSETS = [
-    [-36, -6],
+    [-34, -4],
     [0, -18],
-    [36, -4]
+    [34, -2]
   ];
   const EMOTE_SPARKLE_OFFSETS = [
-    [-52, 4],
-    [52, -6],
-    [0, -20]
+    [-54, 4],
+    [54, -6],
+    [0, -22]
   ];
   const FIREWORK_BURSTS = [
-    { rx: 0.2, ry: 0.24, c: '#fbbf24', spriteKey: 'warm', offset: 0 },
-    { rx: 0.78, ry: 0.2, c: '#f43f5e', spriteKey: 'rose', offset: 1.7 },
-    { rx: 0.5, ry: 0.16, c: '#38bdf8', spriteKey: 'accent', offset: 3.1 }
+    { rx: 0.2, ry: 0.24, c: '#fbbf24', offset: 0 },
+    { rx: 0.78, ry: 0.2, c: '#f43f5e', offset: 1.7 },
+    { rx: 0.5, ry: 0.16, c: '#38bdf8', offset: 3.1 }
   ];
   const CONSTELLATION_PTS = [
     [-48, -12], [-24, -22], [0, 0],
@@ -132,7 +132,7 @@
   ];
 
   // =========================================================================
-  // 1. RENDERIZADOR DE ESCENAS ANIME / NOVELA GRÁFICA (v4.0)
+  // 1. RENDERIZADOR DE ESCENAS ANIME / NOVELA GRÁFICA (v5.0)
   // =========================================================================
   class SceneRenderer {
     constructor(canvas, initialConfig = {}) {
@@ -146,20 +146,17 @@
       this.startTime = performance.now();
       this._lastNow = this.startTime;
 
-      // Parpadeo y sacadas oculares basados en tiempo (dt)
       this.blinkTimer = 0;
       this.isBlinking = false;
       this._saccadeTimer = 0;
       this._saccadeOffset = { x: 0, y: 0 };
 
-      // Buffer para transiciones crossfade entre escenas
       this._prevFrameCanvas = document.createElement('canvas');
       this._prevFrameCtx = this._prevFrameCanvas.getContext('2d');
       this._transitionAlpha = 0;
       this._transitionStart = 0;
       this._transitionDuration = 420;
 
-      // Offscreen layers para Layer Baking y Post-procesado
       this._envLayer = document.createElement('canvas');
       this._envLayerCtx = this._envLayer.getContext('2d');
       this._envPadX = 24;
@@ -168,18 +165,13 @@
       this._vignetteCanvas = document.createElement('canvas');
       this._vignetteCtx = this._vignetteCanvas.getContext('2d');
 
-      // Sprite Atlas & Gradientes cacheados
       this._sprites = {};
       this._cachedGradients = {};
 
-      // Parallax 2.5D suave
       this._targetPointer = { x: 0, y: 0 };
       this._pointer = { x: 0, y: 0 };
 
-      // Estrella fugaz ocasional
       this._shootingStar = { active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0 };
-
-      // Emote temporal
       this._emoteTimeout = null;
 
       this.config = {
@@ -187,9 +179,9 @@
         environment: 'city_lake',
         subject: 'couple_closeup',
         particles: 'fireflies',
-        expression: 'smile', // 'smile' | 'blush' | 'playful' | 'tender' | 'surprised'
-        emote: null,         // null | 'hearts' | 'sparkles' | 'music' | 'shy'
-        closeness: 0.25,     // 0.0 a 1.0
+        expression: 'smile',
+        emote: null,
+        closeness: 0.25,
         moon: true,
         milkyWay: true,
         fairyLights: false,
@@ -236,9 +228,9 @@
       vctx.save();
       vctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       vctx.clearRect(0, 0, w, h);
-      const vig = vctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.28, w * 0.5, h * 0.5, w * 0.68);
+      const vig = vctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.3, w * 0.5, h * 0.5, w * 0.68);
       vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      vig.addColorStop(1, 'rgba(3, 4, 12, 0.58)');
+      vig.addColorStop(1, 'rgba(3, 4, 12, 0.52)');
       vctx.fillStyle = vig;
       vctx.fillRect(0, 0, w, h);
       vctx.restore();
@@ -253,8 +245,10 @@
         gold: createGlowSprite(48, 'rgba(254, 249, 195, 0.95)', 'rgba(251, 191, 36, 0.6)'),
         moonHalo: createGlowSprite(200, 'rgba(254, 249, 195, 0.55)', 'rgba(186, 230, 253, 0.16)'),
         star: createGlowSprite(32, 'rgba(255, 255, 255, 1)', 'rgba(56, 189, 248, 0.65)'),
-        bokehWarm: createGlowSprite(96, 'rgba(253, 224, 71, 0.22)', 'rgba(251, 191, 36, 0.08)'),
-        bokehCool: createGlowSprite(96, 'rgba(56, 189, 248, 0.2)', 'rgba(129, 140, 248, 0.08)')
+        bokehWarm: createGlowSprite(96, 'rgba(253, 224, 71, 0.2)', 'rgba(251, 191, 36, 0.06)'),
+        bokehCool: createGlowSprite(96, 'rgba(56, 189, 248, 0.18)', 'rgba(129, 140, 248, 0.06)'),
+        blushSoft: createGlowSprite(40, 'rgba(244, 114, 182, 0.48)', 'rgba(251, 113, 133, 0.16)'),
+        blushStrong: createGlowSprite(44, 'rgba(244, 63, 94, 0.65)', 'rgba(251, 113, 133, 0.24)')
       };
     }
 
@@ -279,29 +273,33 @@
       waterGrad.addColorStop(0, '#090d24');
       waterGrad.addColorStop(1, '#040612');
 
-      const coatGradL = ctx.createLinearGradient(0, 44, 0, 140);
+      const coatGradL = ctx.createLinearGradient(0, 38, 0, 145);
       coatGradL.addColorStop(0, '#1e293b');
+      coatGradL.addColorStop(0.6, '#131b2e');
       coatGradL.addColorStop(1, '#090d1a');
 
-      const coatGradR = ctx.createLinearGradient(0, 44, 0, 135);
-      coatGradR.addColorStop(0, '#3b1847');
-      coatGradR.addColorStop(1, '#180921');
+      const coatGradR = ctx.createLinearGradient(0, 38, 0, 145);
+      coatGradR.addColorStop(0, '#4a1d54');
+      coatGradR.addColorStop(0.6, '#2d1136');
+      coatGradR.addColorStop(1, '#180820');
 
-      const irisBlue = ctx.createRadialGradient(1.2, -1, 1, 1.2, 0, 5.4);
-      irisBlue.addColorStop(0, '#e0f2fe');
-      irisBlue.addColorStop(0.35, '#38bdf8');
-      irisBlue.addColorStop(1, '#0f172a');
+      const irisBlue = ctx.createLinearGradient(0, -6, 0, 6);
+      irisBlue.addColorStop(0, '#0c2d48');
+      irisBlue.addColorStop(0.45, '#0284c7');
+      irisBlue.addColorStop(0.85, '#38bdf8');
+      irisBlue.addColorStop(1, '#bae6fd');
 
-      const irisAmber = ctx.createRadialGradient(-1.2, -1, 1, -1.2, 0, 5.4);
-      irisAmber.addColorStop(0, '#fef3c7');
-      irisAmber.addColorStop(0.35, '#fbbf24');
-      irisAmber.addColorStop(1, '#451a03');
+      const irisAmber = ctx.createLinearGradient(0, -6, 0, 6);
+      irisAmber.addColorStop(0, '#3b1506');
+      irisAmber.addColorStop(0.45, '#9a3412');
+      irisAmber.addColorStop(0.85, '#d97706');
+      irisAmber.addColorStop(1, '#fde68a');
 
-      const glowL = ctx.createRadialGradient(0, 0, 10, 0, 0, 150);
+      const glowL = ctx.createRadialGradient(0, 0, 10, 0, 0, 160);
       glowL.addColorStop(0, pal.haze);
       glowL.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
-      const glowR = ctx.createRadialGradient(0, 0, 10, 0, 0, 150);
+      const glowR = ctx.createRadialGradient(0, 0, 10, 0, 0, 160);
       glowR.addColorStop(0, pal.hazeWarm);
       glowR.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
@@ -494,7 +492,6 @@
         return { x: i * (w / 20) - 20, w: bw, h: bh, windows };
       });
 
-      // Columnas de reflejo en el lago bajo ventanas iluminadas
       this.lakeReflections = [];
       for (let i = 0; i < this.buildings.length; i++) {
         const b = this.buildings[i];
@@ -508,22 +505,22 @@
         }
       }
 
-      this.floatingParticles = Array.from({ length: 30 }, () => ({
+      this.floatingParticles = Array.from({ length: 28 }, () => ({
         x: rand() * w,
         y: rand() * h,
-        r: 2 + rand() * 4.5,
-        vy: -(16 + rand() * 38), // px/seg
-        vx: (rand() - 0.5) * 20, // px/seg
+        r: 2 + rand() * 4.2,
+        vy: -(16 + rand() * 36),
+        vx: (rand() - 0.5) * 18,
         phase: rand() * Math.PI * 2,
         warm: rand() > 0.45
       }));
 
-      this.rainDrops = Array.from({ length: 26 }, () => ({
+      this.rainDrops = Array.from({ length: 24 }, () => ({
         x: rand() * w,
         y: rand() * h,
         len: 10 + rand() * 18,
-        speed: 95 + rand() * 115, // px/seg
-        alpha: 0.14 + rand() * 0.22
+        speed: 95 + rand() * 115,
+        alpha: 0.14 + rand() * 0.2
       }));
 
       this.bokehOrbs = Array.from({ length: 5 }, (_, i) => ({
@@ -569,7 +566,7 @@
 
     _updateBlink(dt) {
       this.blinkTimer += dt;
-      if (!this.isBlinking && this.blinkTimer > 3.4) {
+      if (!this.isBlinking && this.blinkTimer > 3.5) {
         this.isBlinking = true;
         this.blinkTimer = 0;
       } else if (this.isBlinking && this.blinkTimer > 0.13) {
@@ -580,14 +577,14 @@
 
     _updateSaccades(dt) {
       this._saccadeTimer += dt;
-      if (this._saccadeTimer > 2.4) {
+      if (this._saccadeTimer > 2.5) {
         this._saccadeTimer = 0;
         const r = Math.random();
         if (r < 0.35) {
-          this._saccadeOffset.x = -0.6;
-          this._saccadeOffset.y = 0.15;
+          this._saccadeOffset.x = -0.45;
+          this._saccadeOffset.y = 0.12;
         } else if (r < 0.7) {
-          this._saccadeOffset.x = 0.6;
+          this._saccadeOffset.x = 0.45;
           this._saccadeOffset.y = -0.1;
         } else {
           this._saccadeOffset.x = 0;
@@ -598,12 +595,12 @@
 
     _updateShootingStar(dt) {
       if (!this._shootingStar.active) {
-        if (Math.random() < dt * 0.25) {
+        if (Math.random() < dt * 0.22) {
           this._shootingStar = {
             active: true,
             x: this.logicalWidth * (0.15 + Math.random() * 0.5),
             y: this.logicalHeight * (0.06 + Math.random() * 0.18),
-            vx: 320 + Math.random() * 180, // px/seg
+            vx: 320 + Math.random() * 180,
             vy: 130 + Math.random() * 90,
             life: 1.0
           };
@@ -629,19 +626,14 @@
       ctx.save();
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-      // Capa 1: Cielo (Parallax leve 0.3x)
       this._drawSky(ctx, w, h, pal, t, px * 4, py * 2.5);
-
-      // Capa 2: Entorno horneado + reflejos líquidos (Parallax medio 0.6x)
       this._drawEnvironment(ctx, w, h, pal, t, px * 8, py * 3);
 
       if (this.config.fireworks) this._drawFireworks(ctx, w, h, t);
       if (this.config.fairyLights) this._drawFairyLights(ctx, w, t, px * 10);
 
-      // Capa 3: Personajes con Cel-Shading real (Parallax principal 1.0x)
       this._drawSubject(ctx, w, h, pal, t, px * 12, py * 4);
 
-      // Capa 4: Partículas, Bokeh y Primer plano atmosférico (Parallax frontal 1.4x)
       this._drawParticles(ctx, w, h, t, dt, px * 16);
       this._drawForeground(ctx, w, h, t, dt, px * 18);
       if (this.config.bokeh) this._drawBokeh(ctx, w, h, t, dt, px * 22);
@@ -650,7 +642,6 @@
         this.config.customOverlay(ctx, w, h, t, pal);
       }
 
-      // Crossfade suave si hubo cambio reciente de escena
       if (this._transitionAlpha > 0) {
         const elapsed = now - this._transitionStart;
         this._transitionAlpha = Math.max(0, 1 - elapsed / this._transitionDuration);
@@ -753,7 +744,6 @@
     _drawEnvironment(ctx, w, h, pal, t, ox, oy) {
       const env = this.config.environment;
 
-      // Dibuja el layer horneado (montañas + edificios + ventanas)
       if (env !== 'cafe_window') {
         ctx.drawImage(
           this._envLayer,
@@ -769,7 +759,6 @@
         ctx.fillStyle = this._cachedGradients.waterGrad;
         ctx.fillRect(0, horizonY, w, h - horizonY);
 
-        // Reflejos dinámicos fragmentados por ondas sinusoidales (luna + edificios)
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
         const moonX = w * 0.8 + ox * 1.2;
@@ -795,15 +784,20 @@
         }
         ctx.restore();
       } else if (env === 'drive_in') {
-        const scrW = 284;
-        const scrH = 150;
+        const scrW = 296;
+        const scrH = 154;
         const scrX = (w - scrW) * 0.5 + ox * 0.6;
-        const scrY = 34 + oy * 0.5;
+        const scrY = 30 + oy * 0.5;
+
+        // Soportes metálicos de la pantalla gigante
+        ctx.fillStyle = '#070a17';
+        ctx.fillRect(scrX + 34, scrY + scrH, 10, 44);
+        ctx.fillRect(scrX + scrW - 44, scrY + scrH, 10, 44);
 
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = 0.55 + 0.15 * Math.sin(t * 7);
-        ctx.drawImage(this._sprites.gold, scrX - 40, scrY - 30, scrW + 80, scrH + 60);
+        ctx.globalAlpha = 0.52 + 0.14 * Math.sin(t * 6);
+        ctx.drawImage(this._sprites.gold, scrX - 44, scrY - 30, scrW + 88, scrH + 64);
         ctx.restore();
 
         ctx.fillStyle = '#0f172a';
@@ -811,25 +805,47 @@
         ctx.fill();
 
         const filmGrad = ctx.createLinearGradient(scrX, scrY, scrX + scrW, scrY + scrH);
-        filmGrad.addColorStop(0, '#311042');
-        filmGrad.addColorStop(0.5, '#be185d');
+        filmGrad.addColorStop(0, '#1e1b4b');
+        filmGrad.addColorStop(0.55, '#9d174d');
         filmGrad.addColorStop(1, '#f59e0b');
         ctx.fillStyle = filmGrad;
         roundedRectPath(ctx, scrX, scrY, scrW, scrH, 6);
         ctx.fill();
 
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        // Escena romántica proyectada en la pantalla gigante
+        ctx.save();
+        roundedRectPath(ctx, scrX, scrY, scrW, scrH, 6);
+        ctx.clip();
+
+        ctx.fillStyle = 'rgba(254, 249, 195, 0.9)';
         ctx.beginPath();
-        ctx.arc(scrX + scrW * 0.5, scrY + 54, 24, 0, Math.PI * 2);
+        ctx.arc(scrX + scrW * 0.68, scrY + 46, 20, 0, Math.PI * 2);
         ctx.fill();
 
+        // Colina y siluetas de película
         ctx.fillStyle = '#0f172a';
         ctx.beginPath();
-        ctx.arc(scrX + scrW * 0.45, scrY + 95, 12, 0, Math.PI * 2);
-        ctx.arc(scrX + scrW * 0.55, scrY + 98, 11, 0, Math.PI * 2);
+        ctx.moveTo(scrX, scrY + scrH);
+        ctx.quadraticCurveTo(scrX + scrW * 0.5, scrY + scrH - 38, scrX + scrW, scrY + scrH - 12);
+        ctx.lineTo(scrX + scrW, scrY + scrH);
+        ctx.closePath();
         ctx.fill();
-        roundedRectPath(ctx, scrX + scrW * 0.38, scrY + 108, 68, 40, 14);
+
+        const fx = scrX + scrW * 0.46;
+        const fy = scrY + scrH - 36;
+        ctx.beginPath();
+        ctx.arc(fx - 10, fy - 12, 7.5, 0, Math.PI * 2);
+        ctx.arc(fx + 10, fy - 10, 7, 0, Math.PI * 2);
         ctx.fill();
+        roundedRectPath(ctx, fx - 20, fy - 4, 19, 26, 7);
+        roundedRectPath(ctx, fx + 1, fy - 2, 18, 24, 7);
+        ctx.fill();
+
+        // Franjas cinematográficas internas
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+        ctx.fillRect(scrX, scrY, scrW, 12);
+        ctx.fillRect(scrX, scrY + scrH - 12, scrW, 12);
+        ctx.restore();
       } else if (env === 'cafe_window') {
         ctx.fillStyle = '#1c0f1d';
         ctx.fillRect(0, 0, w, h);
@@ -896,14 +912,14 @@
 
     _drawSubject(ctx, w, h, pal, t, ox, oy) {
       const subj = this.config.subject;
-      const breath = Math.sin(t * 2.1) * 2.2;
+      const breath = Math.sin(t * 2.1) * 1.8;
 
       if (subj === 'couple_closeup') {
         this._drawAnimeCloseupCouple(ctx, w, h, pal, t, breath, ox, oy);
       } else if (subj === 'couple_back_view') {
         this._drawCoupleSceneryView(ctx, w, h, pal, t, breath, ox, oy);
       } else if (subj === 'car_interior') {
-        this._drawCarInteriorCouple(ctx, w, h, pal, breath, ox, oy);
+        this._drawCarInteriorCouple(ctx, w, h, pal, t, breath, ox, oy);
       } else if (subj === 'hands_promise') {
         this._drawHandsPromise(ctx, w, h, pal, t, ox, oy);
       }
@@ -913,59 +929,79 @@
       }
     }
 
+    // =========================================================================
+    // PRIMER PLANO ANIME REDISEÑADO (v5.0 — Proporciones Reales + Binocular)
+    // =========================================================================
     _drawAnimeCloseupCouple(ctx, w, h, pal, t, breath, ox, oy) {
-      const closeShift = (this.config.closeness || 0) * 26;
-      const leftX = w * 0.34 + closeShift + ox;
-      const rightX = w * 0.66 - closeShift + ox;
+      const closeShift = (this.config.closeness || 0) * 28;
+      const leftX = w * 0.33 + closeShift + ox;
+      const rightX = w * 0.67 - closeShift + ox;
       const baseY = h * 0.56 + breath + oy;
       const expr = this.config.expression;
 
-      // Luces ambientales en modo 'screen'
+      // Resplandores ambientales
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      ctx.translate(leftX, baseY - 10);
+      ctx.translate(leftX, baseY - 12);
       ctx.fillStyle = this._cachedGradients.glowL;
-      ctx.fillRect(-150, -150, 300, 300);
+      ctx.fillRect(-160, -160, 320, 320);
       ctx.restore();
 
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      ctx.translate(rightX, baseY - 10);
+      ctx.translate(rightX, baseY - 12);
       ctx.fillStyle = this._cachedGradients.glowR;
-      ctx.fillRect(-150, -150, 300, 300);
+      ctx.fillRect(-160, -160, 320, 320);
       ctx.restore();
 
-      // --- ÉL (Izquierda) ---
+      // ==================== 1. ÉL (Izquierda, mirando hacia Ella) ====================
       ctx.save();
       ctx.translate(leftX, baseY);
 
-      ctx.fillStyle = this._cachedGradients.coatGradL;
-      ctx.strokeStyle = pal.rimLeft;
-      ctx.lineWidth = 2.2;
+      // 1A. Cabello trasero (nuca)
+      ctx.fillStyle = '#94a3b8';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(-78, 140);
-      ctx.quadraticCurveTo(-72, 54, -22, 46);
-      ctx.lineTo(24, 46);
-      ctx.quadraticCurveTo(68, 56, 76, 140);
+      ctx.moveTo(-34, -36);
+      ctx.quadraticCurveTo(-40, 2, -26, 26);
+      ctx.lineTo(-10, 24);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Cuello + sombra curva afilada de barbilla
-      ctx.fillStyle = '#e2c6b8';
-      ctx.fillRect(-13, 18, 26, 34);
-      ctx.fillStyle = '#b98878';
+      // 1B. Torso anatómico con chaqueta abierta y camiseta
+      this._drawMaleBust(ctx, pal.rimLeft);
+
+      // 1C. Cuello con sombra de barbilla
+      ctx.fillStyle = '#edd1c2';
+      ctx.strokeStyle = '#8c584c';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(-13, 18);
-      ctx.quadraticCurveTo(2, 36, 13, 21);
-      ctx.lineTo(13, 18);
+      ctx.moveTo(-11, 20);
+      ctx.lineTo(-12, 48);
+      ctx.lineTo(12, 48);
+      ctx.lineTo(11, 20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Sombra proyectada por la barbilla
+      ctx.fillStyle = '#cfa391';
+      ctx.beginPath();
+      ctx.moveTo(-11, 22);
+      ctx.quadraticCurveTo(2, 36, 11, 23);
+      ctx.lineTo(11, 20);
+      ctx.lineTo(-11, 20);
       ctx.closePath();
       ctx.fill();
 
-      this._drawDetailedAnimeHead(ctx, {
+      // 1D. Cabeza, rostro binocular y flequillo en capas
+      this._drawAnimeCharacterHead(ctx, {
         dir: 1,
-        skinBase: '#f3d9ca',
-        skinShadow: '#d8b09e',
+        isFemale: false,
+        skinBase: '#f6ddd0',
+        skinShadow: '#dab2a1',
         sssColor: '#e88b76',
         lineart: '#7c4a3e',
         hairBase: '#e2e8f0',
@@ -975,323 +1011,598 @@
         rimColor: pal.rimLeft,
         expr,
         t,
-        blush: false
+        blush: expr === 'blush'
       });
       ctx.restore();
 
-      // --- ELLA (Derecha) ---
+      // ==================== 2. ELLA (Derecha, mirando hacia Él) ====================
       ctx.save();
-      ctx.translate(rightX, baseY + 6);
+      ctx.translate(rightX, baseY + 7);
 
-      // Cabello largo trasero con inercia
-      const hairRoot = Math.sin(t * 2.4 + 1) * 2.2;
-      const hairTip = Math.sin(t * 2.4 + 0.4) * 4.5;
-      ctx.fillStyle = '#1e1326';
-      ctx.strokeStyle = '#0f0816';
+      // 2A. Cabello largo trasero cayendo sobre la espalda
+      const swayBack = Math.sin(t * 2.2 + 0.8) * 3.5;
+      ctx.fillStyle = '#1b1124';
+      ctx.strokeStyle = '#0d0714';
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(2, -32, 41, Math.PI * 0.9, Math.PI * 0.1);
-      ctx.quadraticCurveTo(54 + hairRoot, 45, 48 + hairTip, 135);
-      ctx.lineTo(-42 + hairTip * 0.4, 135);
-      ctx.quadraticCurveTo(-48, 45, -38, -22);
+      ctx.moveTo(-34, -36);
+      ctx.bezierCurveTo(-48, 8, -46 + swayBack * 0.4, 72, -38 + swayBack, 138);
+      ctx.lineTo(46 + swayBack, 138);
+      ctx.bezierCurveTo(54 + swayBack * 0.5, 68, 48, 4, 34, -36);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = this._cachedGradients.coatGradR;
-      ctx.strokeStyle = pal.rimRight;
-      ctx.lineWidth = 2.2;
+      // 2B. Torso anatómico con suéter suave
+      this._drawFemaleBust(ctx, pal.rimRight);
+
+      // 2C. Cuello estilizado y clavículas
+      ctx.fillStyle = '#f2d7ca';
+      ctx.strokeStyle = '#915c50';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(-68, 135);
-      ctx.quadraticCurveTo(-60, 52, -18, 44);
-      ctx.lineTo(20, 44);
-      ctx.quadraticCurveTo(62, 52, 70, 135);
+      ctx.moveTo(-9.5, 18);
+      ctx.lineTo(-10.5, 45);
+      ctx.lineTo(10.5, 45);
+      ctx.lineTo(9.5, 18);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Cuello + sombra curva afilada de barbilla
-      ctx.fillStyle = '#e6c8b8';
-      ctx.fillRect(-11, 16, 22, 32);
-      ctx.fillStyle = '#bd8d80';
+      ctx.fillStyle = '#d6aba0';
       ctx.beginPath();
-      ctx.moveTo(-11, 16);
-      ctx.quadraticCurveTo(-2, 33, 11, 19);
-      ctx.lineTo(11, 16);
+      ctx.moveTo(-9.5, 20);
+      ctx.quadraticCurveTo(-1, 33, 9.5, 21);
+      ctx.lineTo(9.5, 18);
+      ctx.lineTo(-9.5, 18);
       ctx.closePath();
       ctx.fill();
 
-      this._drawDetailedAnimeHead(ctx, {
+      // 2D. Cabeza, rostro binocular y flequillo en capas
+      this._drawAnimeCharacterHead(ctx, {
         dir: -1,
-        skinBase: '#f6ddd0',
-        skinShadow: '#ddb5a7',
+        isFemale: true,
+        skinBase: '#f8e2d6',
+        skinShadow: '#deb6a8',
         sssColor: '#ec7c7e',
         lineart: '#854d42',
         hairBase: '#271933',
-        hairShadow: '#160c20',
-        hairLine: '#12091a',
+        hairShadow: '#150c1f',
+        hairLine: '#0f0717',
         irisGrad: this._cachedGradients.irisAmber,
         rimColor: pal.rimRight,
         expr,
         t,
         blush: this.config.blush || expr === 'blush' || expr === 'tender'
       });
-      ctx.restore();
-    }
 
-    _drawDetailedAnimeHead(ctx, opts) {
-      const {
-        dir, skinBase, skinShadow, sssColor, lineart,
-        hairBase, hairShadow, hairLine, irisGrad, rimColor, expr, t, blush
-      } = opts;
-
-      // Oreja sutil en el lado externo del perfil 3/4
-      ctx.fillStyle = skinShadow;
-      ctx.strokeStyle = lineart;
+      // 2E. Mechones frontales largos cayendo sobre los hombros
+      const swayFront = Math.sin(t * 2.5) * 2.2;
+      ctx.fillStyle = '#271933';
+      ctx.strokeStyle = '#0f0717';
       ctx.lineWidth = 1.5;
+
+      // Mechón izquierdo (cercano)
       ctx.beginPath();
-      ctx.ellipse(-dir * 34, -4, 5.5, 9, dir * 0.15, 0, Math.PI * 2);
+      ctx.moveTo(-34, -24);
+      ctx.quadraticCurveTo(-39, 24, -27 + swayFront, 86);
+      ctx.quadraticCurveTo(-21 + swayFront, 62, -23, 18);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // 1. Silueta base del rostro (para recorte Cel-Shaded)
+      // Mechón derecho (hombro externo)
+      ctx.beginPath();
+      ctx.moveTo(32, -22);
+      ctx.quadraticCurveTo(38, 28, 28 + swayFront, 92);
+      ctx.quadraticCurveTo(21 + swayFront, 64, 22, 20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    _drawMaleBust(ctx, rimColor) {
+      // Hombros con caída natural (trapecio -> deltoides)
+      ctx.fillStyle = this._cachedGradients.coatGradL;
+      ctx.strokeStyle = '#090d1a';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-76, 138);
+      ctx.bezierCurveTo(-74, 84, -66, 56, -42, 48);
+      ctx.lineTo(-14, 42);
+      ctx.lineTo(14, 42);
+      ctx.lineTo(42, 48);
+      ctx.bezierCurveTo(64, 56, 70, 84, 72, 138);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Camiseta interior
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.moveTo(-15, 43);
+      ctx.quadraticCurveTo(0, 62, 15, 43);
+      ctx.lineTo(18, 138);
+      ctx.lineTo(-18, 138);
+      ctx.closePath();
+      ctx.fill();
+
+      // Solapas de la chaqueta
+      ctx.fillStyle = '#27354f';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-14, 42);
+      ctx.lineTo(-26, 68);
+      ctx.lineTo(-16, 76);
+      ctx.lineTo(-10, 138);
+      ctx.lineTo(-18, 138);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(14, 42);
+      ctx.lineTo(25, 68);
+      ctx.lineTo(15, 76);
+      ctx.lineTo(10, 138);
+      ctx.lineTo(18, 138);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Pliegues de manga
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-46, 62);
+      ctx.quadraticCurveTo(-42, 86, -48, 112);
+      ctx.moveTo(44, 62);
+      ctx.quadraticCurveTo(40, 86, 46, 112);
+      ctx.stroke();
+
+      // Rim light sutil en el borde iluminado (derecho)
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.strokeStyle = rimColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(16, 43);
+      ctx.lineTo(42, 49);
+      ctx.bezierCurveTo(63, 57, 69, 84, 71, 136);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    _drawFemaleBust(ctx, rimColor) {
+      // Hombros suaves y estilizados
+      ctx.fillStyle = this._cachedGradients.coatGradR;
+      ctx.strokeStyle = '#14071c';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-66, 135);
+      ctx.bezierCurveTo(-64, 80, -56, 54, -35, 46);
+      ctx.lineTo(-12, 40);
+      ctx.lineTo(12, 40);
+      ctx.lineTo(35, 46);
+      ctx.bezierCurveTo(56, 54, 64, 80, 66, 135);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Cuello tejido / escote suave del suéter
+      ctx.fillStyle = '#6b276e';
+      ctx.strokeStyle = '#240b29';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-22, 43);
+      ctx.quadraticCurveTo(0, 62, 22, 43);
+      ctx.quadraticCurveTo(18, 52, 0, 54);
+      ctx.quadraticCurveTo(-18, 52, -22, 43);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Clavículas sutiles
+      ctx.strokeStyle = 'rgba(133, 77, 66, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-16, 43);
+      ctx.quadraticCurveTo(-8, 46, -3, 45);
+      ctx.moveTo(16, 43);
+      ctx.quadraticCurveTo(8, 46, 3, 45);
+      ctx.stroke();
+
+      // Rim light sutil en el borde iluminado (izquierdo)
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.strokeStyle = rimColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-14, 41);
+      ctx.lineTo(-35, 47);
+      ctx.bezierCurveTo(-55, 55, -63, 80, -65, 132);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    _drawAnimeCharacterHead(ctx, opts) {
+      const {
+        dir, isFemale, skinBase, skinShadow, sssColor, lineart,
+        hairBase, hairShadow, hairLine, irisGrad, rimColor, expr, t, blush
+      } = opts;
+
+      // 1. Oreja externa (lado opuesto a la dirección de mirada)
+      ctx.fillStyle = skinShadow;
+      ctx.strokeStyle = lineart;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(-dir * 31, -2, 5, 8.5, dir * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 2. Silueta del rostro 3/4 con barbilla afilada y mejilla suave
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(-dir * 34, -36);
-      ctx.quadraticCurveTo(-dir * 38, 12, -dir * 8, 26);
-      ctx.quadraticCurveTo(dir * 22, 34, dir * 34, 12);
-      ctx.quadraticCurveTo(dir * 40, -10, dir * 34, -36);
+      ctx.moveTo(-dir * 31, -34);
+      ctx.bezierCurveTo(-dir * 34, -10, -dir * 30, 8, -dir * 12, 20);
+      ctx.quadraticCurveTo(dir * 6, 30, dir * 13, 29); // Punta de barbilla desplazada hacia la mirada
+      ctx.quadraticCurveTo(dir * 27, 23, dir * 31, 6);  // Mejilla cercana
+      ctx.bezierCurveTo(dir * 34, -8, dir * 32, -24, dir * 28, -34);
       ctx.closePath();
 
       ctx.fillStyle = skinBase;
       ctx.fill();
 
-      // Recorte estricto dentro del rostro
+      // Recorte interno del rostro para sombras cel-shaded
       ctx.save();
       ctx.clip();
 
-      // Sombra dura cel-shaded en el lado alejado de la luz + mejilla
+      // Sombra lateral suave en el lado alejado de la luz
       ctx.fillStyle = skinShadow;
       ctx.beginPath();
-      ctx.moveTo(-dir * 40, -40);
-      ctx.lineTo(-dir * 12, -40);
-      ctx.quadraticCurveTo(-dir * 16, 4, dir * 4, 28);
-      ctx.lineTo(-dir * 40, 34);
+      ctx.moveTo(-dir * 38, -38);
+      ctx.lineTo(-dir * 14, -38);
+      ctx.quadraticCurveTo(-dir * 18, 2, dir * 4, 30);
+      ctx.lineTo(-dir * 38, 32);
       ctx.closePath();
       ctx.fill();
 
-      // Franja delgada de Subsurface Scattering (SSS) entre luz y sombra
+      // Línea sutil de dispersión subsuperficial (SSS)
       ctx.strokeStyle = sssColor;
-      ctx.globalAlpha = 0.55;
-      ctx.lineWidth = 2.6;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.moveTo(-dir * 12, -38);
-      ctx.quadraticCurveTo(-dir * 16, 4, dir * 4, 28);
+      ctx.moveTo(-dir * 14, -36);
+      ctx.quadraticCurveTo(-dir * 18, 2, dir * 4, 30);
       ctx.stroke();
       ctx.globalAlpha = 1;
 
-      // Sombra proyectada por el flequillo sobre la frente y parte alta de ojos
+      // Sombra proyectada por el flequillo en la parte alta de la frente
       ctx.fillStyle = skinShadow;
-      ctx.globalAlpha = 0.68;
+      ctx.globalAlpha = 0.58;
       ctx.beginPath();
-      ctx.moveTo(-42, -42);
-      ctx.lineTo(42, -42);
-      ctx.lineTo(42, -10);
-      ctx.lineTo(22, -17);
-      ctx.lineTo(2, -11);
-      ctx.lineTo(-18, -17);
-      ctx.lineTo(-42, -10);
+      ctx.moveTo(-38, -40);
+      ctx.lineTo(38, -40);
+      ctx.lineTo(38, -14);
+      ctx.quadraticCurveTo(dir * 18, -20, 0, -14);
+      ctx.quadraticCurveTo(-dir * 18, -20, -38, -13);
       ctx.closePath();
       ctx.fill();
       ctx.globalAlpha = 1;
 
-      // Rubor anime con líneas diagonales sutiles
+      // Rubor suave bajo AMBOS ojos (usando sprites radiales, nunca círculos sólidos)
       if (blush) {
-        ctx.fillStyle = expr === 'blush' ? 'rgba(244, 63, 94, 0.48)' : 'rgba(244, 63, 94, 0.32)';
-        ctx.beginPath();
-        ctx.ellipse(dir * 15, 2, 10, 4.8, dir * 0.1, 0, Math.PI * 2);
-        ctx.fill();
+        const bSprite = expr === 'blush' ? this._sprites.blushStrong : this._sprites.blushSoft;
+        // Mejilla cercana
+        ctx.drawImage(bSprite, dir * 18 - 16, -2, 32, 16);
+        // Mejilla lejana
+        ctx.drawImage(bSprite, -dir * 8 - 14, -3, 28, 14);
+
+        if (expr === 'blush') {
+          ctx.strokeStyle = 'rgba(225, 29, 72, 0.42)';
+          ctx.lineWidth = 1.2;
+          for (let hIdx = -1; hIdx <= 1; hIdx++) {
+            const hx = dir * 18 + hIdx * 4.5;
+            ctx.beginPath();
+            ctx.moveTo(hx, 3);
+            ctx.lineTo(hx - dir * 2.5, 8);
+            ctx.stroke();
+          }
+        }
       }
 
-      // Luz de borde (Rim Light) en modo screen sobre la mandíbula iluminada
+      // Rim light cálido/frío en el borde del rostro que mira hacia el centro
       ctx.globalCompositeOperation = 'screen';
       ctx.strokeStyle = rimColor;
-      ctx.lineWidth = 2.8;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.moveTo(dir * 34, -30);
-      ctx.quadraticCurveTo(dir * 38, -2, dir * 24, 20);
+      ctx.moveTo(dir * 29, -28);
+      ctx.bezierCurveTo(dir * 33, -8, dir * 30, 8, dir * 15, 27);
       ctx.stroke();
-      ctx.restore(); // Fin ctx.clip()
+      ctx.restore(); // Fin clip rostro
 
-      // Lineart coloreado (Irotore) de mandíbula y rostro
+      // Contorno limpio del rostro
       ctx.strokeStyle = lineart;
-      ctx.lineWidth = 1.7;
+      ctx.lineWidth = 1.6;
       ctx.stroke();
       ctx.restore();
 
-      // 2. Nariz minimalista anime (sombra de tabique + punto de luz)
+      // 3. AMBOS OJOS EN PERSPECTIVA 3/4
+      // Ojo lejano (across the nose bridge, slightly smaller & foreshortened)
+      this._drawAnimeEye(ctx, {
+        x: -dir * 4.5,
+        y: -8.5,
+        rx: 5.8,
+        ry: isFemale ? 5.6 : 4.8,
+        irisGrad,
+        dir,
+        isFemale,
+        closed: this.isBlinking,
+        isFar: true
+      });
+
+      // Ojo cercano (wider, detailed)
+      this._drawAnimeEye(ctx, {
+        x: dir * 17.5,
+        y: -8.0,
+        rx: 7.4,
+        ry: isFemale ? 6.0 : 5.1,
+        irisGrad,
+        dir,
+        isFemale,
+        closed: this.isBlinking,
+        isFar: false
+      });
+
+      // 4. Nariz minimalista anime (ubicada entre los ojos y la boca)
+      const noseX = dir * 8.5;
       ctx.strokeStyle = lineart;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.35;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(dir * 18, -3);
-      ctx.lineTo(dir * 20.5, 3);
-      ctx.lineTo(dir * 17.5, 4);
+      ctx.moveTo(noseX, 1.5);
+      ctx.lineTo(noseX + dir * 2.4, 5.2);
+      ctx.lineTo(noseX + dir * 0.6, 6.2);
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
       ctx.beginPath();
-      ctx.arc(dir * 19.5, 2, 1.1, 0, Math.PI * 2);
+      ctx.arc(noseX + dir * 1.4, 4.5, 0.95, 0, Math.PI * 2);
       ctx.fill();
 
-      // 3. Ojo anime multicapa
-      this._drawAnimeEye(ctx, dir * 17, -11, irisGrad, dir, this.isBlinking);
-
-      // 4. Boca expresiva
+      // 5. Boca expresiva centrada bajo la nariz
+      const mouthX = dir * 8.5;
+      const mouthY = 14.5;
       ctx.strokeStyle = lineart;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
+      ctx.lineWidth = 1.65;
+      ctx.lineCap = 'round';
+
       if (expr === 'surprised') {
-        ctx.arc(dir * 15, 11, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath();
+        ctx.ellipse(mouthX, mouthY + 1, 2.6, 3.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
       } else if (expr === 'playful') {
-        ctx.arc(dir * 16, 9.5, 8.5, 0.08 * Math.PI, 0.78 * Math.PI);
+        ctx.beginPath();
+        ctx.moveTo(mouthX - dir * 5, mouthY);
+        ctx.quadraticCurveTo(mouthX + dir * 1, mouthY + 3.5, mouthX + dir * 7.5, mouthY - 2.5);
+        ctx.stroke();
+      } else if (expr === 'tender' || expr === 'blush') {
+        ctx.beginPath();
+        ctx.arc(mouthX, mouthY - 2.5, 5.8, 0.22 * Math.PI, 0.78 * Math.PI);
+        ctx.stroke();
       } else {
-        ctx.arc(dir * 15, 10, 7.2, 0.18 * Math.PI, 0.82 * Math.PI);
+        // Sonrisa anime abierta suave
+        ctx.beginPath();
+        ctx.arc(mouthX, mouthY - 3, 6.8, 0.16 * Math.PI, 0.84 * Math.PI);
+        ctx.stroke();
       }
+
+      // 6. CABELLO SUPERIOR Y FLEQUILLO MULTICAPA (Sin triángulos sobre los ojos)
+      this._drawCleanAnimeHair(ctx, {
+        dir,
+        isFemale,
+        hairBase,
+        hairShadow,
+        hairLine,
+        rimColor,
+        t
+      });
+
+      // 7. CEJAS EXPRESIVAS (dibujadas sutilmente sobre el flequillo como en anime)
+      const browTilt = expr === 'playful' ? -2.2 : (expr === 'tender' || expr === 'blush' ? 1.5 : 0);
+      ctx.save();
+      ctx.globalAlpha = 0.88;
+      ctx.strokeStyle = hairLine;
+      ctx.lineWidth = isFemale ? 1.55 : 2.1;
+      ctx.lineCap = 'round';
+
+      // Ceja lejana
+      ctx.beginPath();
+      ctx.moveTo(-dir * 10, -17.5 + browTilt * 0.5);
+      ctx.quadraticCurveTo(-dir * 4.5, -19.5, dir * 0.5, -17.5 - browTilt * 0.5);
       ctx.stroke();
 
-      // 5. Cabello frontal con inercia en puntas, halo escalonado y mechones sueltos
-      const swayRoot = Math.sin(t * 2.6) * 1.3;
-      const swayTip = Math.sin(t * 2.6 - 0.55) * 2.8;
+      // Ceja cercana
+      ctx.beginPath();
+      ctx.moveTo(dir * 10.5, -17.5 - browTilt * 0.5);
+      ctx.quadraticCurveTo(dir * 17.5, -19.8, dir * 24.5, -17.0 + browTilt);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    _drawCleanAnimeHair(ctx, opts) {
+      const { dir, isFemale, hairBase, hairShadow, hairLine, rimColor, t } = opts;
+      const sway = Math.sin(t * 2.5) * 1.6;
 
       ctx.save();
+
+      // A. Masa principal de la coronilla + flequillo en mechones curvos limpios
       ctx.beginPath();
-      ctx.arc(-dir * 2, -34, 41, Math.PI * 0.92, Math.PI * 0.08);
-      ctx.lineTo(dir * 40 + swayTip, -11);
-      ctx.lineTo(dir * 22 + swayRoot, -21);
-      ctx.lineTo(dir * 14 + swayTip, -4);
-      ctx.lineTo(dir * 1 + swayRoot, -19);
-      ctx.lineTo(-dir * 16 + swayTip * 0.7, -6);
-      ctx.lineTo(-dir * 38, -14);
+      // Contorno exterior de la cabeza (desde patilla trasera, pasando por coronilla, hasta patilla delantera)
+      ctx.moveTo(-dir * 33, -12);
+      ctx.bezierCurveTo(-dir * 38, -46, -dir * 18, -66, dir * 4, -65);
+      ctx.bezierCurveTo(dir * 26, -64, dir * 37, -44, dir * 34, -14);
+
+      // Patilla delantera + mechones del flequillo (todos POR ENCIMA de la línea de ojos y = -13)
+      ctx.quadraticCurveTo(dir * 31 + sway * 0.5, -18, dir * 26, -24);
+      // Mechón derecho (sobre ojo cercano, punta en y = -14)
+      ctx.quadraticCurveTo(dir * 23 + sway, -15, dir * 18 + sway, -14);
+      ctx.quadraticCurveTo(dir * 16, -21, dir * 13, -27);
+      // Mechón central (entre ambos ojos, punta en y = -13)
+      ctx.quadraticCurveTo(dir * 9 + sway * 0.8, -15, dir * 5 + sway * 0.8, -13);
+      ctx.quadraticCurveTo(dir * 3, -21, 0, -27);
+      // Mechón izquierdo (sobre ojo lejano, punta en y = -15)
+      ctx.quadraticCurveTo(-dir * 5 + sway * 0.6, -16, -dir * 10 + sway * 0.6, -15);
+      ctx.quadraticCurveTo(-dir * 14, -22, -dir * 18, -26);
+      // Patilla trasera
+      ctx.quadraticCurveTo(-dir * 25, -16, -dir * 33, -12);
       ctx.closePath();
 
       ctx.fillStyle = hairBase;
       ctx.fill();
 
+      // Recorte dentro de la masa del cabello para sombreado cel-shaded y halo de luz
       ctx.save();
       ctx.clip();
-      // Sombra cel-shaded en la masa del cabello
+
+      // Sombra en el lado opuesto a la luz
       ctx.fillStyle = hairShadow;
       ctx.beginPath();
-      ctx.arc(-dir * 14, -26, 38, 0, Math.PI * 2);
+      ctx.ellipse(-dir * 22, -36, 26, 36, -dir * 0.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Halo anime segmentado
-      ctx.strokeStyle = dir > 0 ? 'rgba(255, 255, 255, 0.78)' : 'rgba(251, 113, 133, 0.5)';
+      // Sombra sutil en las puntas del flequillo
+      ctx.globalAlpha = 0.45;
+      ctx.fillRect(-40, -22, 80, 12);
+      ctx.globalAlpha = 1;
+
+      // Halo anime (Tenshi no Wa) segmentado sobre la coronilla
+      ctx.strokeStyle = isFemale ? 'rgba(244, 114, 182, 0.55)' : 'rgba(255, 255, 255, 0.85)';
       ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.arc(-dir * 2, -36, 29, Math.PI * 1.15, Math.PI * 1.38);
+      ctx.arc(dir * 2, -34, 24, Math.PI * 1.18, Math.PI * 1.38);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(-dir * 2, -36, 29, Math.PI * 1.44, Math.PI * 1.66);
+      ctx.arc(dir * 2, -34, 24, Math.PI * 1.45, Math.PI * 1.66);
       ctx.stroke();
-      ctx.restore();
 
+      // Luz de borde en la coronilla
+      ctx.globalCompositeOperation = 'screen';
+      ctx.strokeStyle = rimColor;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(dir * 2, -34, 31, Math.PI * 1.55, Math.PI * 1.95);
+      ctx.stroke();
+
+      ctx.restore(); // Fin clip cabello
+
+      // Lineart limpio del cabello
       ctx.strokeStyle = hairLine;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.55;
+      ctx.lineJoin = 'round';
       ctx.stroke();
 
-      // Mechones sueltos (flyaways)
+      // B. Mechón suelto (ahoge / flyaway) en la coronilla
       ctx.beginPath();
-      ctx.moveTo(dir * 8, -73);
-      ctx.quadraticCurveTo(dir * 18 + swayTip, -83, dir * 26 + swayTip * 1.3, -76);
-      ctx.moveTo(-dir * 36, -12);
-      ctx.quadraticCurveTo(-dir * 43 + swayTip, 2, -dir * 37 + swayTip, 12);
+      ctx.moveTo(dir * 4, -64);
+      ctx.quadraticCurveTo(dir * 13 + sway, -74, dir * 21 + sway * 1.2, -67);
       ctx.stroke();
-      ctx.restore();
 
-      // 6. Ceja sobre el flequillo con transparencia sutil estilo anime
-      ctx.save();
-      ctx.globalAlpha = 0.85;
-      ctx.strokeStyle = hairLine;
-      ctx.lineWidth = 1.9;
-      ctx.beginPath();
-      ctx.moveTo(dir * 9, -21);
-      ctx.lineTo(dir * 24, expr === 'playful' || expr === 'tender' ? -24 : -20);
-      ctx.stroke();
       ctx.restore();
     }
 
-    _drawAnimeEye(ctx, x, y, irisGrad, dir, closed) {
+    _drawAnimeEye(ctx, opts) {
+      const { x, y, rx, ry, irisGrad, dir, isFemale, closed, isFar } = opts;
       ctx.save();
       ctx.translate(x, y);
+
       if (closed) {
         ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2.0;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.arc(0, 0, 7, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.arc(0, 0, rx * 0.9, 0.12 * Math.PI, 0.88 * Math.PI);
         ctx.stroke();
         ctx.restore();
         return;
       }
 
-      // Pliegue sutil del párpado superior
-      ctx.strokeStyle = 'rgba(124, 74, 62, 0.55)';
-      ctx.lineWidth = 1.1;
+      // Pliegue sutil del párpado
+      ctx.strokeStyle = 'rgba(124, 74, 62, 0.45)';
+      ctx.lineWidth = 1.0;
       ctx.beginPath();
-      ctx.arc(0, -1.5, 8.6, Math.PI * 1.2, Math.PI * 1.8);
+      ctx.arc(0, -1.6, rx * 1.05, Math.PI * 1.22, Math.PI * 1.78);
       ctx.stroke();
 
-      // Esclerótica + sombra superior proyectada por pestañas
+      // Esclerótica blanca + sombra superior proyectada por pestañas
       ctx.save();
       ctx.beginPath();
-      ctx.ellipse(0, 0, 7.6, 5.7, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.clip();
 
       ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(-9, -6, 18, 3.2);
+      ctx.fillRect(-rx - 2, -ry - 1, (rx + 2) * 2, ry * 0.58);
 
-      // Iris con sacada ocular sutil
-      const sx = dir * 1.1 + this._saccadeOffset.x;
-      const sy = this._saccadeOffset.y;
+      // Iris posicionado mirando hacia la pareja
+      const lookX = dir * (isFar ? 1.1 : 1.3) + this._saccadeOffset.x;
+      const lookY = this._saccadeOffset.y;
+      const irisR = ry * 0.86;
+
       ctx.save();
-      ctx.translate(sx, sy);
+      ctx.translate(lookX, lookY);
 
       ctx.fillStyle = irisGrad;
       ctx.beginPath();
-      ctx.arc(0, 0, 4.7, 0, Math.PI * 2);
+      ctx.arc(0, 0, irisR, 0, Math.PI * 2);
       ctx.fill();
 
-      // Pupila oscura central
+      // Pupila oscura
       ctx.fillStyle = '#090d1a';
       ctx.beginPath();
-      ctx.arc(0, 0, 2.0, 0, Math.PI * 2);
+      ctx.arc(0, -0.2, irisR * 0.44, 0, Math.PI * 2);
       ctx.fill();
 
-      // Arco de luz reflejada inferior (caústica)
+      // Reflejo luminoso inferior en el iris
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.lineWidth = 1.3;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(0, 0.4, 3.4, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.arc(0, 0.3, irisR * 0.72, 0.18 * Math.PI, 0.82 * Math.PI);
       ctx.stroke();
 
-      // Brillos especulares
+      // Dos brillos especulares (principal + secundario)
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(dir * 1.8, -1.9, 1.65, 0, Math.PI * 2);
-      ctx.arc(-dir * 1.4, 1.5, 0.85, 0, Math.PI * 2);
+      ctx.arc(dir * irisR * 0.42, -irisR * 0.42, irisR * 0.34, 0, Math.PI * 2);
+      ctx.arc(-dir * irisR * 0.34, irisR * 0.36, irisR * 0.18, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
-      ctx.restore();
 
-      // Pestaña superior gruesa con terminación en punta
+      ctx.restore();
+      ctx.restore(); // Fin clip esclerótica
+
+      // Pestaña superior con grosor anime
       ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = isFemale ? 2.5 : 2.1;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.arc(0, 0, 7.7, Math.PI * 1.08, Math.PI * 1.92);
-      ctx.lineTo(dir * 9.5, -2.5);
+      ctx.arc(0, 0, rx * 1.02, Math.PI * 1.08, Math.PI * 1.92);
+      if (isFemale && !isFar) {
+        ctx.lineTo(dir * (rx + 2.2), -2.2);
+      }
+      ctx.stroke();
+
+      // Línea inferior muy sutil
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx * 0.92, 0.22 * Math.PI, 0.78 * Math.PI);
       ctx.stroke();
 
       ctx.restore();
@@ -1300,7 +1611,7 @@
     _drawAnimeEmote(ctx, w, h, t, ox, oy) {
       const type = this.config.emote;
       const cx = w * 0.5 + ox;
-      const cy = h * 0.26 + oy;
+      const cy = h * 0.24 + oy;
       const bob = Math.sin(t * 4) * 5;
 
       ctx.save();
@@ -1372,20 +1683,34 @@
       ctx.fillRect(-150, -150, 300, 300);
       ctx.restore();
 
-      // --- ÉL (Izquierda, hombros orgánicos con Bézier y cuello) ---
+      // Baranda del mirador
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, baseY + 34);
+      ctx.lineTo(w, baseY + 34);
+      ctx.stroke();
+
+      // --- ÉL (Izquierda, de espaldas mirando el cielo) ---
       ctx.fillStyle = '#0b1024';
       ctx.strokeStyle = pal.rimLeft;
-      ctx.lineWidth = 1.9;
+      ctx.lineWidth = 1.8;
 
-      // Cuello
       ctx.fillRect(cx - 42, baseY - 26, 16, 16);
-      // Cabeza
       ctx.beginPath();
-      ctx.arc(cx - 34, baseY - 44, 21, 0, Math.PI * 2);
+      ctx.arc(cx - 34, baseY - 44, 20, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Torso orgánico con caída de hombros y pliegues
+      // Mechones de cabello en nuca
+      ctx.beginPath();
+      ctx.moveTo(cx - 44, baseY - 28);
+      ctx.lineTo(cx - 38, baseY - 20);
+      ctx.lineTo(cx - 34, baseY - 27);
+      ctx.lineTo(cx - 28, baseY - 20);
+      ctx.lineTo(cx - 24, baseY - 28);
+      ctx.stroke();
+
       ctx.beginPath();
       ctx.moveTo(cx - 68, baseY + 95);
       ctx.bezierCurveTo(cx - 70, baseY + 28, cx - 64, baseY - 6, cx - 42, baseY - 14);
@@ -1395,23 +1720,13 @@
       ctx.fill();
       ctx.stroke();
 
-      // Pliegues sutiles en chaqueta
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(cx - 50, baseY + 12);
-      ctx.quadraticCurveTo(cx - 42, baseY + 38, cx - 46, baseY + 64);
-      ctx.stroke();
-
-      // --- ELLA (Derecha, hombros orgánicos + cabello largo cayendo en espalda) ---
+      // --- ELLA (Derecha, con melena larga ondulando) ---
       ctx.fillStyle = '#0b1024';
       ctx.strokeStyle = pal.rimRight;
-      ctx.lineWidth = 1.9;
+      ctx.lineWidth = 1.8;
 
-      // Cuello
       ctx.fillRect(cx + 21, baseY - 22, 14, 14);
 
-      // Torso orgánico
       ctx.beginPath();
       ctx.moveTo(cx - 1, baseY + 95);
       ctx.bezierCurveTo(cx - 2, baseY + 26, cx + 4, baseY - 2, cx + 21, baseY - 10);
@@ -1421,11 +1736,10 @@
       ctx.fill();
       ctx.stroke();
 
-      // Cabeza + melena larga cayendo sobre la espalda
       ctx.beginPath();
-      ctx.arc(cx + 28, baseY - 38, 19, Math.PI * 0.85, Math.PI * 0.15);
-      ctx.bezierCurveTo(cx + 48 + sway * 0.4, baseY - 12, cx + 46 + sway, baseY + 24, cx + 38 + sway, baseY + 52);
-      ctx.quadraticCurveTo(cx + 26 + sway * 0.5, baseY + 58, cx + 14 + sway * 0.3, baseY + 48);
+      ctx.arc(cx + 28, baseY - 38, 18.5, Math.PI * 0.85, Math.PI * 0.15);
+      ctx.bezierCurveTo(cx + 48 + sway * 0.4, baseY - 12, cx + 46 + sway, baseY + 24, cx + 38 + sway, baseY + 54);
+      ctx.quadraticCurveTo(cx + 26 + sway * 0.5, baseY + 60, cx + 14 + sway * 0.3, baseY + 50);
       ctx.bezierCurveTo(cx + 10, baseY + 18, cx + 8, baseY - 12, cx + 10, baseY - 30);
       ctx.closePath();
       ctx.fill();
@@ -1445,9 +1759,10 @@
       }
     }
 
-    _drawCarInteriorCouple(ctx, w, h, pal, breath, ox, oy) {
+    _drawCarInteriorCouple(ctx, w, h, pal, t, breath, ox, oy) {
       const cx = w * 0.5 + ox;
-      const baseY = h * 0.76 + breath + oy;
+      const baseY = h * 0.77 + breath + oy;
+      const hairSway = Math.sin(t * 2.0) * 2;
 
       // Pilares A inclinados del parabrisas
       ctx.fillStyle = '#05060f';
@@ -1477,28 +1792,69 @@
       ctx.fill();
       ctx.stroke();
 
-      // Asientos con reposacabezas integrados + siluetas
+      // Respaldos de asientos y reposacabezas
       ctx.fillStyle = '#070917';
-      roundedRectPath(ctx, cx - 78, baseY - 74, 40, 28, 10);
-      roundedRectPath(ctx, cx + 36, baseY - 68, 38, 26, 10);
-      roundedRectPath(ctx, cx - 95, baseY - 46, 72, 130, 18);
-      roundedRectPath(ctx, cx + 23, baseY - 42, 72, 126, 18);
+      roundedRectPath(ctx, cx - 96, baseY - 38, 72, 120, 18);
+      roundedRectPath(ctx, cx + 24, baseY - 36, 72, 120, 18);
       ctx.fill();
 
+      // Silueta detallada de ÉL (asiento izquierdo, levemente inclinado al centro)
+      ctx.save();
+      ctx.translate(cx - 56, baseY - 46);
+      ctx.rotate(0.06);
+      ctx.fillStyle = '#0b1024';
       ctx.strokeStyle = pal.rimLeft;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.7;
+
+      // Hombros y cuello
+      ctx.fillRect(-7, 14, 14, 14);
       ctx.beginPath();
-      ctx.arc(cx - 58, baseY - 56, 20, 0, Math.PI * 2);
+      ctx.moveTo(-34, 72);
+      ctx.bezierCurveTo(-34, 38, -28, 24, -12, 20);
+      ctx.lineTo(12, 20);
+      ctx.bezierCurveTo(28, 24, 34, 38, 34, 72);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
+      // Cabeza con cabello corto estilizado
+      ctx.beginPath();
+      ctx.arc(0, -4, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Silueta detallada de ELLA (asiento derecho, con melena larga sobre el respaldo)
+      ctx.save();
+      ctx.translate(cx + 54, baseY - 42);
+      ctx.rotate(-0.07);
+      ctx.fillStyle = '#0b1024';
       ctx.strokeStyle = pal.rimRight;
+      ctx.lineWidth = 1.7;
+
+      // Hombros
+      ctx.fillRect(-6, 12, 12, 12);
       ctx.beginPath();
-      ctx.arc(cx + 56, baseY - 50, 18, 0, Math.PI * 2);
+      ctx.moveTo(-30, 68);
+      ctx.bezierCurveTo(-30, 36, -24, 22, -10, 18);
+      ctx.lineTo(10, 18);
+      ctx.bezierCurveTo(24, 22, 30, 36, 30, 68);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Contorno del tablero + sutil reflejo del cielo sobre el vidrio
+      // Cabeza + melena cayendo
+      ctx.beginPath();
+      ctx.arc(0, -4, 16.5, Math.PI * 0.85, Math.PI * 0.15);
+      ctx.bezierCurveTo(18, 16, 20 + hairSway, 42, 14 + hairSway, 62);
+      ctx.lineTo(-14 + hairSway * 0.4, 62);
+      ctx.bezierCurveTo(-18, 40, -17, 16, -15, -2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Tablero del auto + volante a la izquierda + radio FM iluminada
       ctx.fillStyle = '#0a0d1f';
       ctx.beginPath();
       ctx.moveTo(0, h);
@@ -1508,7 +1864,14 @@
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(186, 230, 253, 0.16)';
+      // Arco superior del volante
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(cx - 64, h - 22, 26, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.18)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(22, h - 36);
@@ -1531,35 +1894,79 @@
 
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      ctx.drawImage(this._sprites.gold, cx - 140 * pulse, cy - 140 * pulse, 280 * pulse, 280 * pulse);
+      ctx.drawImage(this._sprites.gold, cx - 150 * pulse, cy - 150 * pulse, 300 * pulse, 300 * pulse);
       ctx.restore();
 
-      ctx.strokeStyle = '#e2c6b8';
-      ctx.lineWidth = 22;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.14, h * 0.84);
-      ctx.quadraticCurveTo(w * 0.32, h * 0.62, cx - 12, cy);
-      ctx.stroke();
-
-      ctx.strokeStyle = '#f6ddd0';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.86, h * 0.84);
-      ctx.quadraticCurveTo(w * 0.68, h * 0.62, cx + 12, cy);
-      ctx.stroke();
-
+      // Antebrazo y mano izquierda (Él)
       ctx.save();
-      ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 3;
+      ctx.fillStyle = '#edd1c2';
+      ctx.strokeStyle = '#8c584c';
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(cx, cy, 24 * pulse, 0, Math.PI * 2);
+      ctx.moveTo(w * 0.12, h * 0.88);
+      ctx.quadraticCurveTo(w * 0.30, h * 0.68, cx - 22, cy - 6);
+      ctx.quadraticCurveTo(cx - 4, cy - 12, cx + 10, cy - 2);
+      ctx.quadraticCurveTo(cx + 4, cy + 12, cx - 18, cy + 10);
+      ctx.quadraticCurveTo(w * 0.32, h * 0.76, w * 0.16, h * 0.94);
+      ctx.closePath();
+      ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 26px sans-serif';
+      // Manga oscura izquierda
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.08, h * 0.86);
+      ctx.lineTo(w * 0.26, h * 0.68);
+      ctx.lineTo(w * 0.31, h * 0.77);
+      ctx.lineTo(w * 0.14, h * 0.96);
+      ctx.closePath();
+      ctx.fill();
+
+      // Antebrazo y mano derecha (Ella, dedos entrelazados)
+      ctx.fillStyle = '#f8e2d6';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.88, h * 0.88);
+      ctx.quadraticCurveTo(w * 0.70, h * 0.68, cx + 22, cy - 4);
+      ctx.quadraticCurveTo(cx + 4, cy - 10, cx - 8, cy + 2);
+      ctx.quadraticCurveTo(cx - 2, cy + 14, cx + 20, cy + 11);
+      ctx.quadraticCurveTo(w * 0.68, h * 0.76, w * 0.84, h * 0.94);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Detalle de dedos entrelazados
+      for (let f = -1; f <= 1; f++) {
+        ctx.beginPath();
+        ctx.ellipse(cx + f * 6, cy + 4 + Math.abs(f), 3.4, 5.5, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Manga oscura derecha
+      ctx.fillStyle = '#3b1847';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.92, h * 0.86);
+      ctx.lineTo(w * 0.74, h * 0.68);
+      ctx.lineTo(w * 0.69, h * 0.77);
+      ctx.lineTo(w * 0.86, h * 0.96);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Aro luminoso e infinito flotando sobre las manos
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 28, 22 * pulse, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#fef9c3';
+      ctx.font = 'bold 24px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('∞', cx, cy + 1);
+      ctx.fillText('∞', cx, cy - 27);
       ctx.restore();
     }
 
@@ -1658,7 +2065,7 @@
         if (b.y < -b.size) b.y = h + b.size;
         if (b.x < -b.size) b.x = w + b.size;
         if (b.x > w + b.size) b.x = -b.size;
-        ctx.globalAlpha = 0.55 + 0.3 * Math.sin(t * 1.4 + b.phase);
+        ctx.globalAlpha = 0.5 + 0.28 * Math.sin(t * 1.4 + b.phase);
         const sprite = b.warm ? this._sprites.bokehWarm : this._sprites.bokehCool;
         ctx.drawImage(sprite, b.x + ox - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size);
       }
@@ -1677,7 +2084,7 @@
   }
 
   // =========================================================================
-  // 2. RENDERIZADOR DE BANNERS DE EMISORAS EN VIVO (v4.0 — Audio Reactivo)
+  // 2. RENDERIZADOR DE BANNERS DE EMISORAS EN VIVO (v5.0 — Audio Reactivo)
   // =========================================================================
   const GENRE_THEMES = {
     perreo: {
@@ -1732,7 +2139,6 @@
       this.rafId = null;
       this.isVisible = true;
 
-      // Audio reactivo (AnalyserNode opcional) + buffers pre-alojados
       this.analyser = null;
       this._freqData = null;
       this._bands = new Float32Array(12);
@@ -1949,7 +2355,6 @@
       ctx.font = 'bold 10px Plus Jakarta Sans, sans-serif';
       this._drawFittedText(ctx, theme.badgeText, 192, 33, 192);
 
-      // Título con brillo simulado sin shadowBlur costoso
       const leftMaxW = w - 220;
       const titleUpper = st.name.toUpperCase();
       ctx.font = '800 30px Cinzel, serif';
@@ -2170,7 +2575,7 @@
   };
 
   global.AnimeArtEngine = {
-    version: '4.0.0',
+    version: '5.0.0',
     mount(canvasOrId, config = {}) {
       const el = typeof canvasOrId === 'string' ? document.getElementById(canvasOrId) : canvasOrId;
       if (!el) return null;
