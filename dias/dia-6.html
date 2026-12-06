@@ -1,2592 +1,2005 @@
-/**
- * AnimeArtEngine v5.0
- * Motor de ilustración procedural estilo Anime / Webtoon Lo-Fi:
- * - Rostros anime 3/4 con perspectiva binocular, cel-shading y cabello multicapa
- * - Vestuario anatómico, iluminación rim-light y atmósfera bloom/screen
- * - Layer baking, sprite atlas offscreen, física independiente de framerate (dt) y parallax 2.5D
- */
-(function (global) {
-  'use strict';
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>6 de Diciembre • Autocine & Víspera de Velitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
 
-  function mulberry32(seed) {
-    let a = seed >>> 0;
-    return function () {
-      a |= 0;
-      a = (a + 0x6D2B79F5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  function roundedRectPath(ctx, x, y, w, h, r) {
-    const radius = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + radius, y);
-    ctx.arcTo(x + w, y, x + w, y + h, radius);
-    ctx.arcTo(x + w, y + h, x, y + h, radius);
-    ctx.arcTo(x, y + h, x, y, radius);
-    ctx.arcTo(x, y, x + w, y, radius);
-    ctx.closePath();
-  }
-
-  function formatTimeMMSS(sec) {
-    const safe = Math.max(0, Math.floor(sec));
-    const m = String(Math.floor(safe / 60)).padStart(2, '0');
-    const s = String(safe % 60).padStart(2, '0');
-    return `${m}:${s}`;
-  }
-
-  function createGlowSprite(size, innerColor, midColor) {
-    const c = document.createElement('canvas');
-    c.width = size;
-    c.height = size;
-    const gctx = c.getContext('2d');
-    const half = size * 0.5;
-    const grad = gctx.createRadialGradient(half, half, 0, half, half, half);
-    grad.addColorStop(0, innerColor);
-    if (midColor) grad.addColorStop(0.45, midColor);
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    gctx.fillStyle = grad;
-    gctx.fillRect(0, 0, size, size);
-    return c;
-  }
-
-  const PALETTES = {
-    starlight: {
-      skyTop: '#050617',
-      skyMid: '#121842',
-      skyBottom: '#2d1a4e',
-      accent: '#38bdf8',
-      warm: '#fbbf24',
-      rimLeft: '#7dd3fc',
-      rimRight: '#f9a8d4',
-      haze: 'rgba(56, 189, 248, 0.2)',
-      hazeWarm: 'rgba(244, 114, 182, 0.22)'
-    },
-    drive_in_sunset: {
-      skyTop: '#0a051d',
-      skyMid: '#2b1045',
-      skyBottom: '#6b1d4a',
-      accent: '#fb7185',
-      warm: '#fde047',
-      rimLeft: '#93c5fd',
-      rimRight: '#fda4af',
-      haze: 'rgba(251, 113, 133, 0.22)',
-      hazeWarm: 'rgba(253, 224, 71, 0.2)'
-    },
-    lantern_velitas: {
-      skyTop: '#080416',
-      skyMid: '#260d2e',
-      skyBottom: '#591c27',
-      accent: '#fbbf24',
-      warm: '#fb923c',
-      rimLeft: '#fde68a',
-      rimRight: '#fda4af',
-      haze: 'rgba(251, 191, 36, 0.24)',
-      hazeWarm: 'rgba(251, 113, 133, 0.22)'
-    },
-    cafe_cozy: {
-      skyTop: '#120a18',
-      skyMid: '#2b1726',
-      skyBottom: '#4a252c',
-      accent: '#f59e0b',
-      warm: '#fde68a',
-      rimLeft: '#fde68a',
-      rimRight: '#fda4af',
-      haze: 'rgba(245, 158, 11, 0.2)',
-      hazeWarm: 'rgba(244, 63, 94, 0.2)'
-    },
-    aurora_infinite: {
-      skyTop: '#040b1a',
-      skyMid: '#0c2340',
-      skyBottom: '#1e1b4b',
-      accent: '#34d399',
-      warm: '#38bdf8',
-      rimLeft: '#6ee7b7',
-      rimRight: '#a5b4fc',
-      haze: 'rgba(52, 211, 153, 0.2)',
-      hazeWarm: 'rgba(129, 140, 248, 0.2)'
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
     }
-  };
 
-  const EMOTE_HEART_OFFSETS = [
-    [-34, -4],
-    [0, -18],
-    [34, -2]
-  ];
-  const EMOTE_SPARKLE_OFFSETS = [
-    [-54, 4],
-    [54, -6],
-    [0, -22]
-  ];
-  const FIREWORK_BURSTS = [
-    { rx: 0.2, ry: 0.24, c: '#fbbf24', offset: 0 },
-    { rx: 0.78, ry: 0.2, c: '#f43f5e', offset: 1.7 },
-    { rx: 0.5, ry: 0.16, c: '#38bdf8', offset: 3.1 }
-  ];
-  const CONSTELLATION_PTS = [
-    [-48, -12], [-24, -22], [0, 0],
-    [24, -22], [48, -12], [24, 16],
-    [0, 0], [-24, 16], [-48, -12]
-  ];
+    :root {
+      --velitas-gold: #fbbf24;
+      --velitas-amber: #f59e0b;
+      --velitas-rose: #fb7185;
+      --velitas-cyan: #38bdf8;
+      --velitas-violet: #a855f7;
+      --night-card-bg: linear-gradient(165deg, rgba(11, 13, 34, 0.95), rgba(32, 13, 44, 0.97));
+    }
 
-  // =========================================================================
-  // 1. RENDERIZADOR DE ESCENAS ANIME / NOVELA GRÁFICA (v5.0)
-  // =========================================================================
-  class SceneRenderer {
-    constructor(canvas, initialConfig = {}) {
-      this.canvas = canvas;
-      this.ctx = canvas.getContext('2d', { alpha: false });
-      this.logicalWidth = initialConfig.width || canvas.width || 680;
-      this.logicalHeight = initialConfig.height || canvas.height || 330;
-      this.dpr = 1;
-      this.rafId = null;
-      this.isVisible = true;
-      this.startTime = performance.now();
-      this._lastNow = this.startTime;
+    /* ================= FONDO NOCTURNO AUTOCINE & VELITAS ================= */
+    .velitas-sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 85%, rgba(251, 191, 36, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 50% 60%, rgba(244, 63, 94, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, #050716 0%, #111538 45%, #2b1236 82%, #13081c 100%);
+      overflow: hidden;
+    }
 
-      this.blinkTimer = 0;
-      this.isBlinking = false;
-      this._saccadeTimer = 0;
-      this._saccadeOffset = { x: 0, y: 0 };
+    #cursedCanvas {
+      opacity: 0.28;
+    }
 
-      this._prevFrameCanvas = document.createElement('canvas');
-      this._prevFrameCtx = this._prevFrameCanvas.getContext('2d');
-      this._transitionAlpha = 0;
-      this._transitionStart = 0;
-      this._transitionDuration = 420;
+    main.day-wrapper {
+      position: relative;
+      z-index: 2;
+    }
 
-      this._envLayer = document.createElement('canvas');
-      this._envLayerCtx = this._envLayer.getContext('2d');
-      this._envPadX = 24;
-      this._envPadY = 12;
+    /* ================= TARJETAS DE SECCIÓN ================= */
+    .night-section-card {
+      max-width: 820px;
+      margin: 0 auto 30px;
+      padding: 22px 16px 24px;
+      border-radius: 28px;
+      background: var(--night-card-bg);
+      border: 1.5px solid rgba(56, 189, 248, 0.34);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8);
+      box-sizing: border-box;
+      position: relative;
+    }
 
-      this._vignetteCanvas = document.createElement('canvas');
-      this._vignetteCtx = this._vignetteCanvas.getContext('2d');
+    .night-section-card.gold-border {
+      border-color: rgba(251, 191, 36, 0.48);
+    }
 
-      this._sprites = {};
-      this._cachedGradients = {};
+    .night-section-card.rose-border {
+      border-color: rgba(251, 113, 133, 0.46);
+    }
 
-      this._targetPointer = { x: 0, y: 0 };
-      this._pointer = { x: 0, y: 0 };
+    .sec-pill {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
 
-      this._shootingStar = { active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0 };
-      this._emoteTimeout = null;
+    .sec-pill.gold {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+    }
 
-      this.config = {
-        palette: 'starlight',
-        environment: 'city_lake',
-        subject: 'couple_closeup',
-        particles: 'fireflies',
-        expression: 'smile',
-        emote: null,
-        closeness: 0.25,
-        moon: true,
-        milkyWay: true,
-        fairyLights: false,
-        fireworks: false,
-        constellation: false,
-        cinemaBars: true,
-        blush: true,
-        holdingHands: false,
-        bokeh: true,
-        seed: 20261206,
-        customOverlay: null,
-        ...initialConfig
+    .sec-pill.rose {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.42);
+      color: #fda4af;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.8vw, 1.82rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .sec-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 18px;
+      line-height: 1.58;
+      text-align: center;
+    }
+
+    .action-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.36));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.42);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .action-btn.gold {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.36), rgba(244, 63, 94, 0.38));
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+    }
+
+    .action-btn.rose {
+      border-color: #fb7185;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.4), rgba(168, 85, 247, 0.4));
+    }
+
+    .action-btn.subtle {
+      border-color: rgba(148, 163, 184, 0.34);
+      background: rgba(15, 23, 42, 0.88);
+      box-shadow: none;
+      font-weight: 600;
+    }
+
+    /* ================= SECCIÓN 1: RADIO FM EN VIVO & COMBO DE SNACKS ================= */
+    .live-radio-showcase {
+      max-width: 720px;
+      margin: 0 auto 18px;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(6, 9, 24, 0.94);
+      border: 1.5px solid rgba(56, 189, 248, 0.34);
+    }
+
+    .radio-banner-wrap {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .radio-banner-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 680 / 235;
+    }
+
+    .radio-tuner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .fm-dial-track {
+      flex: 1 1 230px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+
+    .fm-dial-track span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .fm-range-input {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .station-pills-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .station-chip {
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .station-chip.active {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.28));
+      color: #ffffff;
+    }
+
+    .radio-block-preview-bar {
+      margin-top: 9px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.3);
+      font-size: 0.76rem;
+      color: #bae6fd;
+      text-align: center;
+    }
+
+    /* Selector de Combo de Snacks */
+    .snack-tray-box {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px;
+      border-radius: 22px;
+      background: rgba(6, 9, 24, 0.92);
+      border: 1.5px solid rgba(251, 191, 36, 0.34);
+    }
+
+    .snack-categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .snack-group-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fde68a;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .snack-options-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .snack-chip {
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      background: rgba(18, 12, 34, 0.88);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .snack-chip.selected {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 63, 94, 0.26));
+      color: #ffffff;
+    }
+
+    .combo-ticket-preview {
+      margin-top: 12px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      font-size: 0.8rem;
+      color: #fef3c7;
+      text-align: center;
+    }
+
+    /* ================= SECCIÓN 2: PANTALLA GIGANTE AUTOCINE (EPISODIO 2) ================= */
+    .cinema-screen-frame {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #070817 0%, #160c2b 100%);
+      border: 2px solid rgba(251, 191, 36, 0.46);
+      overflow: hidden;
+    }
+
+    .cinema-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: rgba(5, 7, 18, 0.95);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .vn-progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .vn-progress-fill {
+      height: 100%;
+      width: 7%;
+      background: linear-gradient(90deg, #38bdf8, #fb7185, #fbbf24);
+      transition: width 0.35s ease;
+    }
+
+    .cinema-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #050614;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cinema-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 680 / 330;
+      touch-action: pan-y;
+    }
+
+    .scene-location-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(6, 9, 24, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .vn-dialogue-area {
+      padding: 16px 18px 18px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .vn-speaker-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .vn-speaker-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+    }
+
+    .vn-speaker-badge.ella {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: rgba(251, 113, 133, 0.55);
+      color: #fda4af;
+    }
+
+    .vn-speaker-badge.narrador {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .vn-speaker-badge.ambos {
+      background: rgba(168, 85, 247, 0.24);
+      border-color: rgba(192, 132, 252, 0.55);
+      color: #e9d5ff;
+    }
+
+    .vn-text-body {
+      font-size: 0.96rem;
+      color: #f8fafc;
+      line-height: 1.65;
+      min-height: 68px;
+    }
+
+    .vn-text-body.narrador-style {
+      font-style: italic;
+      color: #fef3c7;
+    }
+
+    .vn-choices-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .vn-choice-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(251, 113, 133, 0.48);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(88, 28, 135, 0.34));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .vn-choice-opt:hover,
+    .vn-choice-opt:active {
+      transform: translateX(4px);
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 63, 94, 0.34));
+    }
+
+    .cinema-footer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px 14px;
+      background: rgba(6, 8, 20, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ================= SECCIÓN 3: TALLER DE FAROLES & CIELO DE VELITAS ================= */
+    .lantern-workshop-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .lantern-sky-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.42);
+      background: #070516;
+      touch-action: pan-y;
+    }
+
+    .lantern-sky-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 440 / 380;
+      cursor: pointer;
+    }
+
+    .lantern-builder-panel {
+      padding: 16px 14px;
+      border-radius: 22px;
+      background: rgba(10, 7, 26, 0.92);
+      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .color-swatches-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .lantern-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .lantern-swatch.active {
+      transform: scale(1.16);
+      border-color: #ffffff;
+    }
+
+    .wish-input-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(251, 191, 36, 0.38);
+      background: rgba(18, 13, 38, 0.9);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      resize: none;
+      box-sizing: border-box;
+    }
+
+    .wish-input-box:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+
+    .ignite-hold-btn {
+      width: 100%;
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 2px solid #fbbf24;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(244, 63, 94, 0.38));
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ignite-progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .ignite-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #ffffff);
+      transition: width 0.06s linear;
+    }
+
+    .sky-note-banner {
+      max-width: 720px;
+      margin: 14px auto 0;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(22, 12, 38, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      text-align: center;
+      font-size: 0.88rem;
+      color: #fef3c7;
+      line-height: 1.5;
+    }
+
+    /* ================= RESUMEN FINAL ================= */
+    .night-summary-card {
+      max-width: 660px;
+      margin: 0 auto 16px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: rgba(12, 10, 30, 0.92);
+      border: 1px dashed rgba(251, 191, 36, 0.48);
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      .station-pills-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .snack-categories-grid,
+      .lantern-workshop-grid {
+        grid-template-columns: 1fr;
+      }
+      .night-section-card {
+        padding: 18px 12px 20px;
+      }
+      .vn-dialogue-area {
+        padding: 14px 14px 16px;
+      }
+      .vn-text-body {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="dayBgMusic" src="../assets/audio/autocine.mp3" loop preload="auto"></audio>
+
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música nocturna">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <div class="velitas-sky-backdrop" aria-hidden="true"></div>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">🏮</div>
+    <div class="floating-icon icon-2">✨</div>
+    <div class="floating-icon icon-3">🎬</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Avatar"
+        />
+      </div>
+      <span class="day-eyebrow">06 de Diciembre • Día 06</span>
+      <h1 class="day-title">Autocine Estelar & Víspera de Velitas</h1>
+      <p class="day-intro-lead">
+        Estacionamos frente al mirador bajo las estrellas para sintonizar nuestra emisora en vivo, continuar nuestra historia en pantalla gigante y encender los primeros faroles antes de medianoche 🎬🏮
+      </p>
+    </header>
+
+    <!-- SECCIÓN 1: CABINA DE RADIO EN VIVO & COMBO DE SNACKS -->
+    <section class="night-section-card" id="secDashboard">
+      <div style="text-align:center;">
+        <span class="sec-pill">Parada 01 • Cabina FM en Vivo & Antojos</span>
+      </div>
+      <h2 class="sec-title">Radio FM en Vivo & Pedido para la Función</h2>
+      <p class="sec-desc">
+        Sintoniza cualquiera de las 4 emisoras presentadas por <strong>PedroDJ</strong> (con bloques continuos de locución y música) y arma tu combo de antojos para la película.
+      </p>
+
+      <!-- Banner Animado de Radio en Vivo -->
+      <div class="live-radio-showcase">
+        <div class="radio-banner-wrap">
+          <canvas id="liveRadioBannerCanvas" width="680" height="235"></canvas>
+        </div>
+
+        <div class="radio-tuner-controls">
+          <button type="button" class="action-btn gold" id="radioPowerBtn">
+            📻 Encender Radio en Vivo
+          </button>
+
+          <div class="fm-dial-track">
+            <span>88.9</span>
+            <input type="range" id="fmDialRange" class="fm-range-input" min="0" max="3" step="1" value="0" aria-label="Dial de radio FM" />
+            <span>104.5 FM</span>
+          </div>
+        </div>
+
+        <div class="station-pills-row" id="stationPillsRow">
+          <button type="button" class="station-chip active" data-st="0">88.9 Manu FM 🔥</button>
+          <button type="button" class="station-chip" data-st="1">95.5 UniMusic 🎧</button>
+          <button type="button" class="station-chip" data-st="2">101.3 Sabrosura 💃</button>
+          <button type="button" class="station-chip" data-st="3">104.5 Infinito ∞</button>
+        </div>
+
+        <div class="radio-block-preview-bar" id="radioBlockPreviewBar">
+          💡 Tip: Toca el vinilo/espectro de la derecha para pausar o toca cualquiera de los <strong>9 bloques</strong> inferiores para ver la programación.
+        </div>
+      </div>
+
+      <!-- Selector de Combo de Snacks -->
+      <div class="snack-tray-box">
+        <div class="snack-categories-grid">
+          <div>
+            <div class="snack-group-label">1. Antojo Principal</div>
+            <div class="snack-options-col" data-snack-cat="main">
+              <button type="button" class="snack-chip selected" data-val="Salchipapa Especial 🍟">Salchipapa Especial 🍟</button>
+              <button type="button" class="snack-chip" data-val="Crispetas Mixtas 🍿">Crispetas Mixtas 🍿</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="snack-group-label">2. Bebida Nocturna</div>
+            <div class="snack-options-col" data-snack-cat="drink">
+              <button type="button" class="snack-chip selected" data-val="Malteada de Vainilla 🥤">Malteada de Vainilla 🥤</button>
+              <button type="button" class="snack-chip" data-val="Soda Saborizada 🍹">Soda Saborizada 🍹</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="snack-group-label">3. Toque Dulce</div>
+            <div class="snack-options-col" data-snack-cat="sweet">
+              <button type="button" class="snack-chip selected" data-val="Brownie con Helado 🍫">Brownie con Helado 🍫</button>
+              <button type="button" class="snack-chip" data-val="Gomitas Ácidas 🍬">Gomitas Ácidas 🍬</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="combo-ticket-preview" id="comboTicketPreview">
+          🎟️ Combo: Salchipapa Especial 🍟 + Malteada de Vainilla 🥤 + Brownie con Helado 🍫
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: PANTALLA GIGANTE AUTOCINE — NOVELA GRÁFICA EPISODIO 2 -->
+    <section class="night-section-card gold-border" id="secCinema">
+      <div style="text-align:center;">
+        <span class="sec-pill gold">Parada 02 • Novela Gráfica • Episodio 2</span>
+      </div>
+      <h2 class="sec-title">Episodio 2: "Bajo el Cielo de Diciembre"</h2>
+      <p class="sec-desc">
+        Continuación directa de nuestra promesa en la rueda de la fortuna. Toca los diálogos para avanzar la función, mueve el cursor/dedo sobre la pantalla para el efecto 2.5D y elige tus respuestas ✨
+      </p>
+
+      <div class="cinema-screen-frame">
+        <div class="cinema-topbar">
+          <span style="color:#fde68a;">🎬 AUTOCINE ESTELAR • EPISODIO 2</span>
+          <span style="color:#7dd3fc;" id="vnSceneCounter">Escena 1 / 12</span>
+          <span style="color:#fda4af;" id="vnConnectionScore">💖 Conexión: 120%</span>
+        </div>
+
+        <div class="vn-progress-track">
+          <div class="vn-progress-fill" id="vnEp2Progress"></div>
+        </div>
+
+        <div class="cinema-canvas-wrap">
+          <canvas id="vnEp2Canvas" width="680" height="330"></canvas>
+          <div class="scene-location-badge" id="vnLocationTag">Mirador del Autocine</div>
+        </div>
+
+        <div class="vn-dialogue-area" id="vnDialogueArea">
+          <div class="vn-speaker-line">
+            <span class="vn-speaker-badge narrador" id="vnSpeakerBadge">Narrador</span>
+            <span style="font-size:0.74rem; color:#94a3b8;" id="vnTapHint">Toca para continuar ▸</span>
+          </div>
+          <div class="vn-text-body narrador-style" id="vnTextBody"></div>
+          <div class="vn-choices-stack" id="vnChoicesStack"></div>
+        </div>
+
+        <div class="cinema-footer-controls">
+          <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
+          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar recuerdo de esta escena">📸 Postal Día 6</button>
+          <button type="button" class="action-btn gold" id="vnNextBtn">Siguiente escena ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: TALLER DE FAROLES & CIELO DE DESEOS (ANTESALA DE VELITAS) -->
+    <section class="night-section-card rose-border" id="secLanterns">
+      <div style="text-align:center;">
+        <span class="sec-pill rose">Parada 03 • Antesala del 7 de Diciembre</span>
+      </div>
+      <h2 class="sec-title">Taller de Faroles & Cielo de Deseos</h2>
+      <p class="sec-desc">
+        Prepara tu farol antes de medianoche: elige su color, escribe un deseo adentro y <strong>mantén presionado el encendedor</strong> para soltarlo al cielo. ¡Toca los faroles que ya flotan arriba para leer notas ocultas!
+      </p>
+
+      <div class="lantern-workshop-grid">
+        <div class="lantern-sky-wrap">
+          <canvas id="lanternSkyCanvas" width="440" height="380"></canvas>
+        </div>
+
+        <div class="lantern-builder-panel">
+          <div>
+            <div class="snack-group-label" style="text-align:center;">1. Color de tu Farol</div>
+            <div class="color-swatches-row" id="lanternColorRow">
+              <button type="button" class="lantern-swatch active" data-color="#fbbf24" data-glow="#f59e0b" style="background:#fbbf24;" aria-label="Dorado Velitas"></button>
+              <button type="button" class="lantern-swatch" data-color="#fb7185" data-glow="#e11d48" style="background:#fb7185;" aria-label="Rosa Estelar"></button>
+              <button type="button" class="lantern-swatch" data-color="#38bdf8" data-glow="#0284c7" style="background:#38bdf8;" aria-label="Azul Infinito"></button>
+              <button type="button" class="lantern-swatch" data-color="#c084fc" data-glow="#9333ea" style="background:#c084fc;" aria-label="Violeta Mágico"></button>
+            </div>
+
+            <div class="snack-group-label" style="margin-top:10px;">2. Tu Deseo para Diciembre</div>
+            <textarea
+              id="velitasWishInput"
+              class="wish-input-box"
+              rows="3"
+              maxlength="140"
+              placeholder="Escribe aquí un deseo especial para esta víspera de Velitas..."
+            ></textarea>
+          </div>
+
+          <div>
+            <div class="ignite-progress-bar" style="margin-bottom:8px;">
+              <div class="ignite-progress-fill" id="igniteProgressFill"></div>
+            </div>
+            <button type="button" class="ignite-hold-btn" id="igniteHoldBtn">
+              🕯️ Mantén presionado para encender y soltar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sky-note-banner" id="skyNoteBanner">
+        ✨ Toca cualquiera de los faroles encendidos en el cielo para descubrir un mensaje escondido.
+      </div>
+    </section>
+
+    <!-- RESUMEN Y ENVÍO DEL DÍA 6 -->
+    <section class="night-section-card" id="secSaveDay6">
+      <div style="text-align:center;">
+        <span class="sec-pill gold">Cierre del Día 06</span>
+      </div>
+      <h2 class="sec-title">Guarda tu Noche de Autocine & Velitas</h2>
+
+      <div class="night-summary-card" id="day6SummaryCard"></div>
+
+      <div style="text-align:center;">
+        <button type="button" class="action-btn gold" id="sendDay6Btn">
+          💌 Enviarte mi pedido, elecciones y deseo de Velitas
+        </button>
+        <div id="day6SaveFeedback" style="margin-top:10px; font-size:0.86rem; color:#a5f3fc; min-height:22px;"></div>
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PISTA DIARIA -->
+    <div id="dailyQuestionBox" data-day-id="dia-6"></div>
+  </main>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+  <script defer src="../js/anime-art-engine.js"></script>
+  <script defer src="../js/radio-engine.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // ================= REFERENCIAS DOM =================
+      const dayBgMusic = document.getElementById('dayBgMusic');
+      const audioToggle = document.getElementById('audioToggle');
+      const secDashboard = document.getElementById('secDashboard');
+
+      const radioPowerBtn = document.getElementById('radioPowerBtn');
+      const fmDialRange = document.getElementById('fmDialRange');
+      const stationChips = document.querySelectorAll('.station-chip');
+      const radioBlockPreviewBar = document.getElementById('radioBlockPreviewBar');
+      const comboTicketPreview = document.getElementById('comboTicketPreview');
+
+      const vnEp2Canvas = document.getElementById('vnEp2Canvas');
+      const vnSceneCounter = document.getElementById('vnSceneCounter');
+      const vnConnectionScore = document.getElementById('vnConnectionScore');
+      const vnEp2Progress = document.getElementById('vnEp2Progress');
+      const vnLocationTag = document.getElementById('vnLocationTag');
+      const vnDialogueArea = document.getElementById('vnDialogueArea');
+      const vnSpeakerBadge = document.getElementById('vnSpeakerBadge');
+      const vnTapHint = document.getElementById('vnTapHint');
+      const vnTextBody = document.getElementById('vnTextBody');
+      const vnChoicesStack = document.getElementById('vnChoicesStack');
+      const vnPrevBtn = document.getElementById('vnPrevBtn');
+      const vnNextBtn = document.getElementById('vnNextBtn');
+      const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
+
+      const lanternCanvas = document.getElementById('lanternSkyCanvas');
+      const velitasWishInput = document.getElementById('velitasWishInput');
+      const igniteHoldBtn = document.getElementById('igniteHoldBtn');
+      const igniteProgressFill = document.getElementById('igniteProgressFill');
+      const skyNoteBanner = document.getElementById('skyNoteBanner');
+      const day6SummaryCard = document.getElementById('day6SummaryCard');
+
+      // ================= ESTADO PERSISTENTE DEL DÍA 6 =================
+      const DAY6_KEY = 'manu_dia06_autocine_velitas_v2';
+      let day6State = {
+        stationIndex: 0,
+        station: '88.9 FM • Manu FM',
+        snackMain: 'Salchipapa Especial 🍟',
+        snackDrink: 'Malteada de Vainilla 🥤',
+        snackSweet: 'Brownie con Helado 🍫',
+        ep2Completed: false,
+        ep2Choices: [],
+        wishesReleased: []
       };
 
-      this._setupHiDPI();
-      this._buildVignetteCache();
-      this._buildStaticCache();
-      this._rebuildPaletteCaches();
-      this._bakeEnvironmentLayer();
-      this._bindEvents();
-      this.start();
-    }
+      try {
+        const saved = JSON.parse(localStorage.getItem(DAY6_KEY) || 'null');
+        if (saved) day6State = { ...day6State, ...saved };
+      } catch (e) {}
 
-    _setupHiDPI() {
-      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const pw = Math.round(this.logicalWidth * this.dpr);
-      const ph = Math.round(this.logicalHeight * this.dpr);
-      this.canvas.width = pw;
-      this.canvas.height = ph;
-      this._prevFrameCanvas.width = pw;
-      this._prevFrameCanvas.height = ph;
-
-      this._envLayer.width = Math.round((this.logicalWidth + this._envPadX * 2) * this.dpr);
-      this._envLayer.height = Math.round((this.logicalHeight + this._envPadY * 2) * this.dpr);
-
-      this._vignetteCanvas.width = pw;
-      this._vignetteCanvas.height = ph;
-    }
-
-    _buildVignetteCache() {
-      const w = this.logicalWidth;
-      const h = this.logicalHeight;
-      const vctx = this._vignetteCtx;
-      vctx.save();
-      vctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-      vctx.clearRect(0, 0, w, h);
-      const vig = vctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.3, w * 0.5, h * 0.5, w * 0.68);
-      vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      vig.addColorStop(1, 'rgba(3, 4, 12, 0.52)');
-      vctx.fillStyle = vig;
-      vctx.fillRect(0, 0, w, h);
-      vctx.restore();
-    }
-
-    _buildGlowSprites() {
-      const pal = PALETTES[this.config.palette] || PALETTES.starlight;
-      this._sprites = {
-        warm: createGlowSprite(48, 'rgba(255, 255, 255, 0.95)', pal.warm + '88'),
-        accent: createGlowSprite(48, 'rgba(255, 255, 255, 0.95)', pal.accent + '88'),
-        rose: createGlowSprite(48, 'rgba(255, 228, 230, 0.95)', 'rgba(244, 63, 94, 0.55)'),
-        gold: createGlowSprite(48, 'rgba(254, 249, 195, 0.95)', 'rgba(251, 191, 36, 0.6)'),
-        moonHalo: createGlowSprite(200, 'rgba(254, 249, 195, 0.55)', 'rgba(186, 230, 253, 0.16)'),
-        star: createGlowSprite(32, 'rgba(255, 255, 255, 1)', 'rgba(56, 189, 248, 0.65)'),
-        bokehWarm: createGlowSprite(96, 'rgba(253, 224, 71, 0.2)', 'rgba(251, 191, 36, 0.06)'),
-        bokehCool: createGlowSprite(96, 'rgba(56, 189, 248, 0.18)', 'rgba(129, 140, 248, 0.06)'),
-        blushSoft: createGlowSprite(40, 'rgba(244, 114, 182, 0.48)', 'rgba(251, 113, 133, 0.16)'),
-        blushStrong: createGlowSprite(44, 'rgba(244, 63, 94, 0.65)', 'rgba(251, 113, 133, 0.24)')
-      };
-    }
-
-    _rebuildPaletteCaches() {
-      const ctx = this.ctx;
-      const w = this.logicalWidth;
-      const h = this.logicalHeight;
-      const pal = PALETTES[this.config.palette] || PALETTES.starlight;
-
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-      skyGrad.addColorStop(0, pal.skyTop);
-      skyGrad.addColorStop(0.55, pal.skyMid);
-      skyGrad.addColorStop(1, pal.skyBottom);
-
-      const mwGrad = ctx.createLinearGradient(0, -58, 0, 58);
-      mwGrad.addColorStop(0, 'rgba(186, 230, 253, 0)');
-      mwGrad.addColorStop(0.5, 'rgba(186, 230, 253, 0.14)');
-      mwGrad.addColorStop(1, 'rgba(186, 230, 253, 0)');
-
-      const horizonY = this.config.environment === 'city_lake' ? h * 0.74 : h * 0.84;
-      const waterGrad = ctx.createLinearGradient(0, horizonY, 0, h);
-      waterGrad.addColorStop(0, '#090d24');
-      waterGrad.addColorStop(1, '#040612');
-
-      const coatGradL = ctx.createLinearGradient(0, 38, 0, 145);
-      coatGradL.addColorStop(0, '#1e293b');
-      coatGradL.addColorStop(0.6, '#131b2e');
-      coatGradL.addColorStop(1, '#090d1a');
-
-      const coatGradR = ctx.createLinearGradient(0, 38, 0, 145);
-      coatGradR.addColorStop(0, '#4a1d54');
-      coatGradR.addColorStop(0.6, '#2d1136');
-      coatGradR.addColorStop(1, '#180820');
-
-      const irisBlue = ctx.createLinearGradient(0, -6, 0, 6);
-      irisBlue.addColorStop(0, '#0c2d48');
-      irisBlue.addColorStop(0.45, '#0284c7');
-      irisBlue.addColorStop(0.85, '#38bdf8');
-      irisBlue.addColorStop(1, '#bae6fd');
-
-      const irisAmber = ctx.createLinearGradient(0, -6, 0, 6);
-      irisAmber.addColorStop(0, '#3b1506');
-      irisAmber.addColorStop(0.45, '#9a3412');
-      irisAmber.addColorStop(0.85, '#d97706');
-      irisAmber.addColorStop(1, '#fde68a');
-
-      const glowL = ctx.createRadialGradient(0, 0, 10, 0, 0, 160);
-      glowL.addColorStop(0, pal.haze);
-      glowL.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-      const glowR = ctx.createRadialGradient(0, 0, 10, 0, 0, 160);
-      glowR.addColorStop(0, pal.hazeWarm);
-      glowR.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-      const cafeWinGrad = ctx.createLinearGradient(0, 20, 0, h * 0.75);
-      cafeWinGrad.addColorStop(0, '#0c122e');
-      cafeWinGrad.addColorStop(1, '#2b1338');
-
-      this._cachedGradients = {
-        skyGrad,
-        mwGrad,
-        waterGrad,
-        coatGradL,
-        coatGradR,
-        irisBlue,
-        irisAmber,
-        glowL,
-        glowR,
-        cafeWinGrad
-      };
-
-      this._buildGlowSprites();
-    }
-
-    _bakeEnvironmentLayer() {
-      const env = this.config.environment;
-      const w = this.logicalWidth;
-      const h = this.logicalHeight;
-      const ectx = this._envLayerCtx;
-
-      ectx.save();
-      ectx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-      ectx.clearRect(0, 0, w + this._envPadX * 2, h + this._envPadY * 2);
-      ectx.translate(this._envPadX, this._envPadY);
-
-      if (env !== 'cafe_window') {
-        ectx.fillStyle = 'rgba(15, 12, 36, 0.78)';
-        ectx.beginPath();
-        ectx.moveTo(-24, h + 12);
-        ectx.lineTo(-24, h * 0.64);
-        ectx.quadraticCurveTo(w * 0.22, h * 0.46, w * 0.45, h * 0.62);
-        ectx.quadraticCurveTo(w * 0.72, h * 0.44, w + 24, h * 0.6);
-        ectx.lineTo(w + 24, h + 12);
-        ectx.closePath();
-        ectx.fill();
+      function refreshSummaryBox() {
+        if (!day6SummaryCard) return;
+        day6SummaryCard.innerHTML = `
+          <strong>📻 Emisora sintonizada:</strong> ${day6State.station}<br/>
+          <strong>🍟 Pedido para la cita:</strong> ${day6State.snackMain} + ${day6State.snackDrink} + ${day6State.snackSweet}<br/>
+          <strong>🎬 Novela Gráfica Ep. 2:</strong> ${day6State.ep2Completed ? 'Completado 💖' : 'En curso'}
+          ${day6State.ep2Choices.length ? `(${day6State.ep2Choices.join(' • ')})` : ''}<br/>
+          <strong>🏮 Deseos lanzados al cielo:</strong> ${day6State.wishesReleased.length ? day6State.wishesReleased.map(w => `«${w}»`).join(' | ') : 'Aún por encender'}
+        `;
       }
 
-      if (env === 'city_lake' || env === 'mountain_overlook') {
-        const horizonY = env === 'city_lake' ? h * 0.74 : h * 0.84;
-        for (let i = 0; i < this.buildings.length; i++) {
-          const b = this.buildings[i];
-          ectx.fillStyle = '#09071a';
-          ectx.fillRect(b.x, horizonY - b.h, b.w, b.h);
-          for (let j = 0; j < b.windows.length; j++) {
-            const win = b.windows[j];
-            ectx.fillStyle = win.color;
-            ectx.fillRect(b.x + win.wx, horizonY - b.h + win.wy, 4, 4);
-          }
+      function persistDay6() {
+        try {
+          localStorage.setItem(DAY6_KEY, JSON.stringify(day6State));
+        } catch (e) {}
+        refreshSummaryBox();
+      }
+
+      // ================= AUDIO DE FONDO + EFECTOS WEB AUDIO =================
+      let isBgPlaying = false;
+      let userPausedBg = false;
+      let fallbackStep = 0;
+      let liveRadio = null;
+      let radioBanner = null;
+      let artStage = null;
+      let lanternRafId = null;
+
+      dayBgMusic.addEventListener('error', () => {
+        if (fallbackStep === 0) {
+          fallbackStep = 1;
+          dayBgMusic.src = '../assets/audio/dreamon.mp3';
+          dayBgMusic.load();
+        } else if (fallbackStep === 1) {
+          fallbackStep = 2;
+          dayBgMusic.src = '../assets/audio/permitame.mp3';
+          dayBgMusic.load();
+        } else if (fallbackStep === 2) {
+          fallbackStep = 3;
+          dayBgMusic.src = '../assets/audio/hipnotizame.mp3';
+          dayBgMusic.load();
         }
+      });
+
+      function startDayMusic(e) {
+        if (e) {
+          if (audioToggle.contains(e.target)) return;
+          if (secDashboard && secDashboard.contains(e.target)) return;
+        }
+        if (liveRadio && liveRadio.isPlaying) return;
+        if (isBgPlaying || userPausedBg) return;
+
+        dayBgMusic.volume = 0.52;
+        dayBgMusic.play().then(() => {
+          if ((liveRadio && liveRadio.isPlaying) || userPausedBg) {
+            dayBgMusic.pause();
+            isBgPlaying = false;
+            audioToggle.classList.remove('playing');
+            return;
+          }
+          isBgPlaying = true;
+          audioToggle.classList.add('playing');
+        }).catch(() => {});
       }
 
-      ectx.restore();
-    }
+      document.addEventListener('click', startDayMusic);
+      document.addEventListener('touchstart', startDayMusic, { passive: true });
 
-    _bindEvents() {
-      if ('IntersectionObserver' in window) {
-        this._observer = new IntersectionObserver((entries) => {
-          this.isVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
-        this._observer.observe(this.canvas);
+      audioToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isBgPlaying) {
+          dayBgMusic.pause();
+          userPausedBg = true;
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
+        } else {
+          if (liveRadio && liveRadio.isPlaying) {
+            liveRadio.pause();
+          }
+          userPausedBg = false;
+          startDayMusic();
+        }
+      });
+
+      let sfxAudioCtx = null;
+      function playSoftSfx(type) {
+        try {
+          if (!sfxAudioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) sfxAudioCtx = new Ctx();
+          }
+          if (!sfxAudioCtx) return;
+          if (sfxAudioCtx.state === 'suspended') sfxAudioCtx.resume();
+          const now = sfxAudioCtx.currentTime;
+
+          const osc = sfxAudioCtx.createOscillator();
+          const gain = sfxAudioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(sfxAudioCtx.destination);
+
+          if (type === 'radio') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(620, now);
+            osc.frequency.exponentialRampToValueAtTime(980, now + 0.08);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          } else if (type === 'chime') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(784, now);
+            osc.frequency.setValueAtTime(1046.5, now + 0.08);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          } else if (type === 'spark') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520 + Math.random() * 260, now);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.start(now);
+            osc.stop(now + 0.055);
+          } else if (type === 'tick') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(480, now);
+            gain.gain.setValueAtTime(0.035, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+            osc.start(now);
+            osc.stop(now + 0.03);
+          }
+        } catch (e) {}
       }
 
-      this._onPointerMove = (e) => {
-        const rect = this.canvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-        this._targetPointer.x = Math.max(-1, Math.min(1, nx));
-        this._targetPointer.y = Math.max(-1, Math.min(1, ny));
-      };
+      // ================= SECCIÓN 1: RADIO FM EN VIVO & SINTONIZACIÓN =================
+      const STATION_FALLBACKS = [
+        '88.9 FM • Manu FM',
+        '95.5 FM • UniMusic',
+        '101.3 FM • Sabrosura',
+        '104.5 FM • Infinito'
+      ];
 
-      this._onPointerLeave = () => {
-        this._targetPointer.x = 0;
-        this._targetPointer.y = 0;
-      };
+      let radioAudioCtx = null;
+      let radioAnalyser = null;
+      const connectedAudioEls = new WeakSet();
 
-      this.canvas.addEventListener('pointermove', this._onPointerMove, { passive: true });
-      this.canvas.addEventListener('pointerleave', this._onPointerLeave, { passive: true });
-    }
+      function ensureAudioAnalyser(audioEl) {
+        if (!audioEl || !radioBanner) return;
+        if (window.location.protocol === 'file:') return;
+        if (radioBanner.analyser || typeof radioBanner.attachAnalyser !== 'function') return;
 
-    setScene(newConfig = {}, options = {}) {
-      const useFade = options.transition !== false;
-      if (useFade && this.canvas.width > 0) {
-        this._prevFrameCtx.clearRect(0, 0, this._prevFrameCanvas.width, this._prevFrameCanvas.height);
-        this._prevFrameCtx.drawImage(this.canvas, 0, 0);
-        this._transitionAlpha = 1;
-        this._transitionStart = performance.now();
-        this._transitionDuration = options.duration || 420;
+        try {
+          if (!radioAudioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            radioAudioCtx = new Ctx();
+          }
+          if (radioAudioCtx.state === 'suspended') {
+            radioAudioCtx.resume();
+          }
+          if (!radioAnalyser) {
+            radioAnalyser = radioAudioCtx.createAnalyser();
+            radioAnalyser.fftSize = 128;
+            radioAnalyser.connect(radioAudioCtx.destination);
+          }
+          if (!connectedAudioEls.has(audioEl)) {
+            const source = radioAudioCtx.createMediaElementSource(audioEl);
+            source.connect(radioAnalyser);
+            connectedAudioEls.add(audioEl);
+          }
+          radioBanner.attachAnalyser(radioAnalyser);
+        } catch (e) {}
       }
 
-      const prevSeed = this.config.seed;
-      const prevPalette = this.config.palette;
-      const prevEnv = this.config.environment;
-      this.config = { ...this.config, ...newConfig };
+      function syncRadioUI(station, live, playing) {
+        radioPowerBtn.textContent = playing ? '⏸️ Pausar Cabina en Vivo' : '📻 Encender Radio en Vivo';
+        radioPowerBtn.classList.toggle('rose', playing);
+        radioPowerBtn.classList.toggle('gold', !playing);
 
-      if (newConfig.seed !== undefined && newConfig.seed !== prevSeed) {
-        this._buildStaticCache();
-      }
-      if (this.config.palette !== prevPalette || this.config.environment !== prevEnv) {
-        this._rebuildPaletteCaches();
-      }
-      if (this.config.seed !== prevSeed || this.config.environment !== prevEnv || this.config.palette !== prevPalette) {
-        this._bakeEnvironmentLayer();
-      }
-    }
+        if (station && typeof station.index === 'number') {
+          const stIdx = Math.max(0, Math.min(3, station.index));
+          fmDialRange.value = stIdx;
+          stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === stIdx));
+          day6State.stationIndex = stIdx;
+          day6State.station = station.freq && station.name ? `${station.freq} • ${station.name}` : STATION_FALLBACKS[stIdx];
+        }
 
-    setExpression(expression) {
-      this.config.expression = expression;
-      if (expression === 'blush' || expression === 'tender') {
-        this.config.blush = true;
-      }
-    }
+        if (playing) {
+          dayBgMusic.pause();
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
 
-    setCloseness(value) {
-      this.config.closeness = Math.max(0, Math.min(1, Number(value) || 0));
-    }
-
-    triggerEmote(emoteType, durationMs = 2600) {
-      clearTimeout(this._emoteTimeout);
-      this.config.emote = emoteType;
-      if (durationMs > 0) {
-        this._emoteTimeout = setTimeout(() => {
-          this.config.emote = null;
-        }, durationMs);
-      }
-    }
-
-    exportSnapshot(captionText = '') {
-      const out = document.createElement('canvas');
-      out.width = this.canvas.width;
-      out.height = this.canvas.height;
-      const octx = out.getContext('2d');
-      octx.drawImage(this.canvas, 0, 0);
-
-      if (captionText) {
-        octx.save();
-        octx.scale(this.dpr, this.dpr);
-        const w = this.logicalWidth;
-        const h = this.logicalHeight;
-        octx.fillStyle = 'rgba(5, 7, 18, 0.78)';
-        roundedRectPath(octx, 18, h - 44, w - 36, 28, 10);
-        octx.fill();
-        octx.fillStyle = '#fde68a';
-        octx.font = '600 12px Plus Jakarta Sans, sans-serif';
-        octx.textAlign = 'center';
-        octx.fillText(captionText, w / 2, h - 26);
-        octx.restore();
-      }
-      return out.toDataURL('image/png');
-    }
-
-    _buildStaticCache() {
-      const rand = mulberry32(this.config.seed);
-      const w = this.logicalWidth;
-      const h = this.logicalHeight;
-
-      this.stars = Array.from({ length: 85 }, () => ({
-        x: rand() * w,
-        y: rand() * (h * 0.68),
-        r: 0.6 + rand() * 1.7,
-        phase: rand() * Math.PI * 2,
-        speed: 1.5 + rand() * 2.5,
-        tint: rand() > 0.72 ? '#fde047' : (rand() > 0.45 ? '#bae6fd' : '#ffffff')
-      }));
-
-      this.buildings = Array.from({ length: 24 }, (_, i) => {
-        const bw = 26 + rand() * 34;
-        const bh = 36 + rand() * 78;
-        const windows = [];
-        for (let wy = 10; wy < bh - 12; wy += 11) {
-          for (let wx = 6; wx < bw - 8; wx += 9) {
-            if (rand() > 0.44) {
-              windows.push({
-                wx,
-                wy,
-                color: rand() > 0.3 ? 'rgba(253, 224, 71, 0.58)' : 'rgba(56, 189, 248, 0.48)'
-              });
+          if (liveRadio) {
+            const activeAudio = liveRadio.audio || liveRadio.audioEl || liveRadio.player;
+            if (activeAudio instanceof HTMLMediaElement) {
+              ensureAudioAnalyser(activeAudio);
             }
           }
         }
-        return { x: i * (w / 20) - 20, w: bw, h: bh, windows };
+      }
+
+      function toggleRadioPlayback() {
+        if (!liveRadio) return;
+        try {
+          if (typeof liveRadio.togglePlay === 'function') {
+            liveRadio.togglePlay();
+          } else if (liveRadio.isPlaying && typeof liveRadio.pause === 'function') {
+            liveRadio.pause();
+          } else if (typeof liveRadio.play === 'function') {
+            liveRadio.play();
+          }
+        } catch (e) {}
+
+        if (liveRadio.isPlaying) {
+          const activeAudio = liveRadio.audio || liveRadio.audioEl || liveRadio.player;
+          if (activeAudio instanceof HTMLMediaElement) {
+            ensureAudioAnalyser(activeAudio);
+          }
+        } else if (!userPausedBg) {
+          startDayMusic();
+        }
+      }
+
+      function jumpToProgramBlock(blockIndex) {
+        if (!liveRadio) return;
+        try {
+          if (typeof liveRadio.jumpToBlock === 'function') {
+            liveRadio.jumpToBlock(blockIndex);
+          } else if (typeof liveRadio.selectBlock === 'function') {
+            liveRadio.selectBlock(blockIndex);
+          }
+        } catch (e) {}
+        playSoftSfx('tick');
+      }
+
+      try {
+        if (window.LiveRadioEngine) {
+          liveRadio = LiveRadioEngine.create({
+            basePath: '../assets/audio/radio',
+            defaultStationIndex: day6State.stationIndex || 0,
+            onUpdate: (st, live, playing) => {
+              syncRadioUI(st, live, playing);
+            },
+            onBlockPreview: (st, blk, idx) => {
+              const label = blk.type === 'intermedio' ? '🎙️ Intermedio' : '🎵 Canción';
+              radioBlockPreviewBar.innerHTML = `<strong>Bloque ${idx + 1}/9 (${st.name}):</strong> ${label} — <em>${blk.title}</em>`;
+              playSoftSfx('tick');
+            }
+          });
+          if (typeof liveRadio.attachBanner === 'function') {
+            liveRadio.attachBanner('liveRadioBannerCanvas');
+          }
+          radioBanner = liveRadio.banner || liveRadio.bannerRenderer || null;
+          if (radioBanner) {
+            if (!radioBanner.onTogglePlay) {
+              radioBanner.onTogglePlay = () => toggleRadioPlayback();
+            }
+            if (!radioBanner.onSelectBlock) {
+              radioBanner.onSelectBlock = (blockIndex) => jumpToProgramBlock(blockIndex);
+            }
+          }
+        } else if (window.AnimeArtEngine) {
+          radioBanner = AnimeArtEngine.mountBanner('liveRadioBannerCanvas', {
+            onTogglePlay: () => toggleRadioPlayback(),
+            onSelectBlock: (blockIndex) => jumpToProgramBlock(blockIndex)
+          });
+        }
+      } catch (err) {
+        console.warn('Error inicializando cabina de radio:', err);
+      }
+
+      function selectStation(idx, autoPlay = true) {
+        const safeIdx = Math.max(0, Math.min(3, Number.isNaN(idx) ? 0 : idx));
+        fmDialRange.value = safeIdx;
+        stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === safeIdx));
+
+        day6State.stationIndex = safeIdx;
+        day6State.station = STATION_FALLBACKS[safeIdx];
+
+        if (autoPlay) {
+          playSoftSfx('radio');
+          if (radioBanner && typeof radioBanner.triggerStaticGlitch === 'function') {
+            radioBanner.triggerStaticGlitch(250);
+          }
+        }
+
+        if (liveRadio) {
+          try {
+            if (typeof liveRadio.tuneStation === 'function') {
+              liveRadio.tuneStation(safeIdx, autoPlay);
+            } else if (typeof liveRadio.setStation === 'function') {
+              liveRadio.setStation(safeIdx, autoPlay);
+            }
+
+            if (autoPlay && !liveRadio.isPlaying && typeof liveRadio.play === 'function') {
+              liveRadio.play();
+            }
+
+            const st = typeof liveRadio.getCurrentStation === 'function'
+              ? liveRadio.getCurrentStation()
+              : (liveRadio.currentStation || (Array.isArray(liveRadio.stations) ? liveRadio.stations[safeIdx] : null));
+
+            if (st && st.freq && st.name) {
+              day6State.station = `${st.freq} • ${st.name}`;
+            }
+            syncRadioUI(st, true, Boolean(liveRadio.isPlaying));
+          } catch (e) {
+            console.warn('Error al sintonizar emisora:', e);
+          }
+        }
+        persistDay6();
+      }
+
+      selectStation(day6State.stationIndex || 0, false);
+
+      radioPowerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleRadioPlayback();
       });
 
-      this.lakeReflections = [];
-      for (let i = 0; i < this.buildings.length; i++) {
-        const b = this.buildings[i];
-        if (b.windows.length > 0 && rand() > 0.35) {
-          this.lakeReflections.push({
-            x: b.x + b.w * 0.45,
-            w: 4 + rand() * 5,
-            warm: rand() > 0.35,
-            phase: rand() * Math.PI * 2
+      fmDialRange.addEventListener('input', () => {
+        selectStation(parseInt(fmDialRange.value, 10), true);
+      });
+      fmDialRange.addEventListener('change', () => {
+        selectStation(parseInt(fmDialRange.value, 10), true);
+      });
+
+      stationChips.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectStation(parseInt(btn.dataset.st, 10), true);
+        });
+      });
+
+      // Selector de Combo de Snacks
+      function updateComboPreview() {
+        comboTicketPreview.textContent = `🎟️ Combo: ${day6State.snackMain} + ${day6State.snackDrink} + ${day6State.snackSweet}`;
+      }
+
+      document.querySelectorAll('.snack-options-col').forEach(group => {
+        const cat = group.dataset.snackCat;
+        const savedVal = cat === 'main' ? day6State.snackMain : (cat === 'drink' ? day6State.snackDrink : day6State.snackSweet);
+
+        group.querySelectorAll('.snack-chip').forEach(chip => {
+          chip.classList.toggle('selected', chip.dataset.val === savedVal);
+          chip.addEventListener('click', () => {
+            group.querySelectorAll('.snack-chip').forEach(c => c.classList.remove('selected'));
+            chip.classList.add('selected');
+            if (cat === 'main') day6State.snackMain = chip.dataset.val;
+            if (cat === 'drink') day6State.snackDrink = chip.dataset.val;
+            if (cat === 'sweet') day6State.snackSweet = chip.dataset.val;
+            playSoftSfx('radio');
+            updateComboPreview();
+            persistDay6();
+          });
+        });
+      });
+      updateComboPreview();
+
+      // ================= SECCIÓN 2: NOVELA GRÁFICA EPISODIO 2 (ANIMEARTENGINE v4.0) =================
+      let currentPreset = 'drive_in_screen';
+      try {
+        if (window.AnimeArtEngine && typeof AnimeArtEngine.mount === 'function') {
+          artStage = AnimeArtEngine.mount('vnEp2Canvas', {
+            preset: currentPreset,
+            width: 680,
+            height: 330,
+            seed: 20261206,
+            bokeh: true,
+            closeness: 0.15
+          });
+        }
+      } catch (err) {
+        console.warn('Error montando escena AnimeArtEngine:', err);
+      }
+
+      function goToLocation(presetName, extra = {}) {
+        if (!artStage || !window.AnimeArtEngine || typeof artStage.setScene !== 'function') return;
+        try {
+          const preset = (AnimeArtEngine.presets && AnimeArtEngine.presets[presetName]) || {};
+          artStage.setScene({
+            fairyLights: false,
+            fireworks: false,
+            constellation: false,
+            holdingHands: false,
+            ...preset,
+            ...extra
+          }, { transition: true, duration: 480 });
+        } catch (e) {}
+      }
+
+      function applyDialogueBeat(beat) {
+        if (!artStage) return;
+        try {
+          if (beat.expression && typeof artStage.setExpression === 'function') {
+            artStage.setExpression(beat.expression);
+          }
+          if (typeof beat.closeness === 'number' && typeof artStage.setCloseness === 'function') {
+            artStage.setCloseness(beat.closeness);
+          }
+          if (beat.emote && typeof artStage.triggerEmote === 'function') {
+            artStage.triggerEmote(beat.emote, 2600);
+          }
+        } catch (e) {}
+      }
+
+      const VN_EPISODE_2 = [
+        {
+          preset: 'drive_in_screen',
+          expression: 'smile',
+          emote: 'sparkles',
+          closeness: 0.15,
+          location: 'Mirador del Autocine • 9:40 PM',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'Después de bajar de la rueda de la fortuna, estacionamos en la fila más alta del autocine, justo frente a la pantalla gigante y con toda la ciudad iluminada a nuestros pies.'
+        },
+        {
+          preset: 'drive_in_screen',
+          expression: 'smile',
+          emote: 'music',
+          closeness: 0.22,
+          location: 'Interior del Auto • FM Sintonizada',
+          speaker: 'Él', role: 'el',
+          text: '«¿Viste? Cumplí mi palabra: primera fila bajo las estrellas, nuestra emisora puesta en el radio y el combo listo antes de que empiece la función.»'
+        },
+        {
+          preset: 'couple_closeup',
+          expression: 'blush',
+          emote: null,
+          closeness: 0.30,
+          location: 'Primer Plano • Luces de Proyector',
+          speaker: 'Ella', role: 'ella',
+          text: '«La verdad es que este lugar parece sacado de una película. Aunque siento que la mejor vista no está precisamente en la pantalla...»'
+        },
+        {
+          preset: 'couple_closeup',
+          expression: 'playful',
+          emote: 'shy',
+          closeness: 0.38,
+          location: 'Decisión 01 • Inicio de Función',
+          speaker: 'Él', role: 'el',
+          text: '«Cuidado que si me dices eso me voy a distraer toda la película mirándote a ti.»',
+          choices: [
+            {
+              label: '🍿 Compartirle del combo y acercarme más hacia su asiento',
+              tag: 'Compartió el combo cerquita de él',
+              replySpeaker: 'Narrador',
+              replyRole: 'narrador',
+              replyText: 'Entre risas y el reflejo cálido de la pantalla, ambos se acomodan lado a lado mientras empieza la música de la película.',
+              replyExpression: 'tender',
+              replyEmote: 'hearts',
+              bonus: 15
+            },
+            {
+              label: '😏 «Ese era exactamente mi plan desde que nos subimos al carro»',
+              tag: 'Admitió que quería distraerlo',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Entonces declaro oficialmente que acabas de ganar esta ronda... y todavía ni vamos en la mitad de la noche.»',
+              replyExpression: 'blush',
+              replyEmote: 'sparkles',
+              bonus: 20
+            }
+          ]
+        },
+        {
+          preset: 'cafe_midnight',
+          expression: 'tender',
+          emote: null,
+          closeness: 0.48,
+          location: 'Intermedio • Momento Íntimo',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'A mitad de la función, el viento fresco de diciembre empaña un poco los vidrios laterales mientras afuera empiezan a verse los primeros faroles encendidos en las casas del valle.'
+        },
+        {
+          preset: 'cafe_midnight',
+          expression: 'tender',
+          emote: null,
+          closeness: 0.56,
+          location: 'Conversación Sincera',
+          speaker: 'Él', role: 'el',
+          text: '«¿Sabes qué estaba pensando hoy? Que desde que empezamos a compartir estos momentos, los días se sienten distintos... como si siempre hubiera algo bonito esperando.»'
+        },
+        {
+          preset: 'couple_closeup',
+          expression: 'blush',
+          emote: 'hearts',
+          closeness: 0.64,
+          location: 'Bajo las Estrellas',
+          speaker: 'Ella', role: 'ella',
+          text: '«A mí me encanta cómo cuidas cada detalle. Desde una canción hasta inventarte todo un universo de diciembre solo para sacarme una sonrisa.»'
+        },
+        {
+          preset: 'pinky_promise',
+          expression: 'tender',
+          emote: 'sparkles',
+          closeness: 0.72,
+          location: 'Decisión 02 • Hilo Infinito',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'Entre los dos asientos, su mano busca la tuya suavemente mientras la luz de la luna ilumina el tablero.',
+          choices: [
+            {
+              label: '🤝 Entrelazar mis dedos con los suyos sin soltarlo',
+              tag: 'Entrelazó sus manos en el autocine',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Así... quédate así un rato. No hay ningún otro lugar en el mundo donde preferiría estar esta noche.»',
+              replyExpression: 'tender',
+              replyEmote: 'hearts',
+              bonus: 25
+            },
+            {
+              label: '✨ Dibujar el símbolo ∞ en la palma de su mano',
+              tag: 'Dibujó el infinito en su mano',
+              replySpeaker: 'Ambos',
+              replyRole: 'ambos',
+              replyText: '«Un infinito más para nuestra colección. Que diciembre apenas nos esté mostrando el comienzo.»',
+              replyExpression: 'smile',
+              replyEmote: 'sparkles',
+              bonus: 20
+            }
+          ]
+        },
+        {
+          preset: 'lantern_festival',
+          expression: 'smile',
+          emote: 'sparkles',
+          closeness: 0.76,
+          location: 'Mirador Exterior • 11:30 PM',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'Al terminar los créditos, bajamos del carro y nos apoyamos en el capó frente al mirador. El cielo está completamente despejado y las estrellas parecen formar nuestra propia constelación.'
+        },
+        {
+          preset: 'lantern_festival',
+          expression: 'tender',
+          emote: null,
+          closeness: 0.80,
+          location: 'Víspera del 7 de Diciembre',
+          speaker: 'Él', role: 'el',
+          text: '«Ya casi marca la medianoche y empieza el Día de Velitas. Traje unos faroles para que pidamos nuestros deseos antes de que empiece el 7 de diciembre.»'
+        },
+        {
+          preset: 'lantern_festival',
+          expression: 'smile',
+          emote: 'hearts',
+          closeness: 0.85,
+          location: 'Decisión 03 • El Primer Deseo',
+          speaker: 'Ella', role: 'ella',
+          text: '«¿Y cuál va a ser tu primer deseo cuando encendamos el farol?»',
+          choices: [
+            {
+              label: '🏮 «Que sigamos cumpliendo todas las salidas de nuestra cuponera»',
+              tag: 'Pidió cumplir toda la cuponera juntos',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Ese deseo ya está medio cumplido, porque por mí canjeamos todos los cupones uno por uno.»',
+              replyExpression: 'playful',
+              replyEmote: 'sparkles',
+              bonus: 20
+            },
+            {
+              label: '💖 «Que este sea el primero de muchos diciembres juntos»',
+              tag: 'Pidió muchos diciembres juntos',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Ese es exactamente el mismo deseo que yo iba a pedir. Ahora sí tenemos que encender el farol ya mismo.»',
+              replyExpression: 'blush',
+              replyEmote: 'hearts',
+              bonus: 25
+            }
+          ]
+        },
+        {
+          preset: 'pinky_promise',
+          expression: 'tender',
+          emote: 'sparkles',
+          closeness: 0.85,
+          location: '✨ Fin del Episodio 2',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'FIN DEL EPISODIO 2: «BAJO EL CIELO DE DICIEMBRE». Ahora baja al Taller de Faroles de aquí abajo para diseñar, encender y soltar tu propio farol al cielo nocturno 🏮✨'
+        }
+      ];
+
+      let ep2Idx = 0;
+      let ep2Connection = 120;
+      let ep2TypingTimer = null;
+      let ep2IsTyping = false;
+      let ep2FullText = '';
+      let ep2AwaitingChoice = false;
+      let ep2DynamicReply = null;
+
+      function typeEp2Text(text, isNarrator) {
+        clearInterval(ep2TypingTimer);
+        ep2FullText = text;
+        ep2IsTyping = true;
+        vnTextBody.textContent = '';
+        vnTextBody.className = 'vn-text-body' + (isNarrator ? ' narrador-style' : '');
+        vnTapHint.textContent = 'Toca para completar ▸';
+
+        let i = 0;
+        ep2TypingTimer = setInterval(() => {
+          i += 1;
+          vnTextBody.textContent = text.slice(0, i);
+          if (i % 4 === 0) playSoftSfx('tick');
+          if (i >= text.length) {
+            clearInterval(ep2TypingTimer);
+            ep2IsTyping = false;
+            vnTapHint.textContent = ep2AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          }
+        }, 17);
+      }
+
+      function renderEp2Scene() {
+        const total = VN_EPISODE_2.length;
+        const sc = VN_EPISODE_2[ep2Idx];
+        const active = ep2DynamicReply || sc;
+
+        vnSceneCounter.textContent = `Escena ${ep2Idx + 1} / ${total}`;
+        vnConnectionScore.textContent = `💖 Conexión: ${ep2Connection}%`;
+        vnEp2Progress.style.width = `${Math.round(((ep2Idx + 1) / total) * 100)}%`;
+        vnLocationTag.textContent = sc.location;
+
+        vnSpeakerBadge.textContent = active.speaker;
+        vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
+
+        const baseCloseness = typeof sc.closeness === 'number' ? sc.closeness : 0.25;
+        const bonusCloseness = Math.min(0.1, ((ep2Connection - 120) / 80) * 0.1);
+        const closenessVal = Math.min(0.85, baseCloseness + bonusCloseness);
+        const activeExpr = active.expression || sc.expression || 'smile';
+        const activeEmote = active.emote !== undefined ? active.emote : sc.emote;
+
+        if (sc.preset !== currentPreset) {
+          currentPreset = sc.preset;
+          goToLocation(sc.preset, {
+            bokeh: true,
+            expression: activeExpr,
+            closeness: closenessVal
+          });
+          if (activeEmote && artStage && typeof artStage.triggerEmote === 'function') {
+            artStage.triggerEmote(activeEmote, 2600);
+          }
+        } else {
+          applyDialogueBeat({
+            expression: activeExpr,
+            closeness: closenessVal,
+            emote: activeEmote
+          });
+        }
+
+        vnChoicesStack.innerHTML = '';
+        if (!ep2DynamicReply && sc.choices && sc.choices.length) {
+          ep2AwaitingChoice = true;
+          vnNextBtn.disabled = true;
+          sc.choices.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vn-choice-opt';
+            btn.textContent = ch.label;
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              startDayMusic();
+              ep2Connection = Math.min(200, ep2Connection + ch.bonus);
+              ep2AwaitingChoice = false;
+              vnNextBtn.disabled = false;
+              ep2DynamicReply = {
+                speaker: ch.replySpeaker,
+                role: ch.replyRole,
+                text: ch.replyText,
+                expression: ch.replyExpression,
+                emote: ch.replyEmote
+              };
+              if (!day6State.ep2Choices.includes(ch.tag)) {
+                day6State.ep2Choices.push(ch.tag);
+                persistDay6();
+              }
+              playSoftSfx('chime');
+              renderEp2Scene();
+            });
+            vnChoicesStack.appendChild(btn);
+          });
+        } else {
+          ep2AwaitingChoice = false;
+          vnNextBtn.disabled = false;
+        }
+
+        vnPrevBtn.disabled = ep2Idx === 0 && !ep2DynamicReply;
+        vnNextBtn.textContent = ep2Idx === total - 1 ? '🔄 Volver a ver Ep. 2' : 'Siguiente escena ▶';
+
+        typeEp2Text(active.text, active.role === 'narrador');
+
+        if (ep2Idx === total - 1 && !day6State.ep2Completed) {
+          day6State.ep2Completed = true;
+          playSoftSfx('chime');
+          persistDay6();
+        }
+      }
+
+      function advanceEp2() {
+        startDayMusic();
+        if (ep2IsTyping) {
+          clearInterval(ep2TypingTimer);
+          ep2IsTyping = false;
+          vnTextBody.textContent = ep2FullText;
+          vnTapHint.textContent = ep2AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          return;
+        }
+        if (ep2AwaitingChoice) return;
+        if (ep2DynamicReply) ep2DynamicReply = null;
+
+        if (ep2Idx < VN_EPISODE_2.length - 1) {
+          ep2Idx += 1;
+          playSoftSfx('radio');
+          renderEp2Scene();
+        } else {
+          ep2Idx = 0;
+          renderEp2Scene();
+        }
+      }
+
+      vnDialogueArea.addEventListener('click', advanceEp2);
+      vnNextBtn.addEventListener('click', advanceEp2);
+      vnPrevBtn.addEventListener('click', () => {
+        startDayMusic();
+        if (ep2DynamicReply) {
+          ep2DynamicReply = null;
+          renderEp2Scene();
+          return;
+        }
+        if (ep2Idx > 0) {
+          ep2Idx -= 1;
+          renderEp2Scene();
+        }
+      });
+
+      vnSnapshotBtn.addEventListener('click', () => {
+        const dataUrl = (artStage && typeof artStage.exportSnapshot === 'function')
+          ? artStage.exportSnapshot(`Día 6 • Bajo el Cielo de Diciembre • Conexión ${ep2Connection}%`)
+          : vnEp2Canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `dia-6-velitas-escena-${ep2Idx + 1}.png`;
+        a.click();
+        playSoftSfx('chime');
+      });
+
+      renderEp2Scene();
+
+      // ================= SECCIÓN 3: TALLER DE FAROLES & CIELO DE VELITAS (HiDPI + dt) =================
+      const lCtx = lanternCanvas.getContext('2d', { alpha: false });
+      const L_WIDTH = 440;
+      const L_HEIGHT = 380;
+      const L_DPR = Math.min(window.devicePixelRatio || 1, 2);
+      lanternCanvas.width = Math.round(L_WIDTH * L_DPR);
+      lanternCanvas.height = Math.round(L_HEIGHT * L_DPR);
+
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement === velitasWishInput) return;
+        if (e.key === 'ArrowRight') advanceEp2();
+      });
+
+      function fillRoundRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w * 0.5, h * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      let isLanternVisible = true;
+      if ('IntersectionObserver' in window) {
+        const lanternObserver = new IntersectionObserver((entries) => {
+          isLanternVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        lanternObserver.observe(lanternCanvas);
+      }
+
+      let selectedLanternColor = '#fbbf24';
+      let selectedLanternGlow = '#f59e0b';
+      let igniteCharge = 0;
+      let isHoldingIgnite = false;
+      let igniteSparks = [];
+
+      document.querySelectorAll('.lantern-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          startDayMusic();
+          document.querySelectorAll('.lantern-swatch').forEach(s => s.classList.remove('active'));
+          sw.classList.add('active');
+          selectedLanternColor = sw.dataset.color;
+          selectedLanternGlow = sw.dataset.glow;
+          playSoftSfx('radio');
+        });
+      });
+
+      const SKY_LANTERNS = [
+        { x: 90, y: 110, vy: -13, phase: 0.3, color: '#fbbf24', glow: '#f59e0b', note: '🏮 Farol #1: «Que nunca nos falten noches de risas, música buena y salchipapas compartidas.»' },
+        { x: 220, y: 76, vy: -11, phase: 1.4, color: '#fb7185', glow: '#e11d48', note: '💖 Farol #2: «Por cada vez que me haces sentir que el tiempo pasa volando cuando estoy contigo.»' },
+        { x: 345, y: 132, vy: -15, phase: 2.5, color: '#38bdf8', glow: '#0284c7', note: '∞ Farol #3: «Ni el infinito de Satoru supera todo lo bonito que quiero vivir contigo.»' },
+        { x: 155, y: 215, vy: -12, phase: 3.6, color: '#c084fc', glow: '#9333ea', note: '✨ Farol #4: «Mañana es 7 de diciembre, pero mi luz favorita de este mes ya eres tú.»' }
+      ];
+
+      if (Array.isArray(day6State.wishesReleased)) {
+        day6State.wishesReleased.forEach((wish, idx) => {
+          SKY_LANTERNS.push({
+            x: 110 + ((idx * 95) % 240),
+            y: 90 + ((idx * 48) % 140),
+            vy: -19,
+            phase: idx * 1.1,
+            color: idx % 2 === 0 ? '#fbbf24' : '#fb7185',
+            glow: idx % 2 === 0 ? '#f59e0b' : '#e11d48',
+            isUserWish: true,
+            note: `🕯️ Tu Deseo Encendido: «${wish}»`
+          });
+        });
+      }
+
+      function launchCustomLantern() {
+        const rawWish = velitasWishInput.value.trim() || 'Que este diciembre esté lleno de momentos inolvidables juntos ✨';
+        SKY_LANTERNS.push({
+          x: L_WIDTH / 2,
+          y: L_HEIGHT - 80,
+          vy: -26,
+          phase: 0,
+          color: selectedLanternColor,
+          glow: selectedLanternGlow,
+          isUserWish: true,
+          note: `🕯️ Tu Deseo Encendido: «${rawWish}»`
+        });
+
+        if (!day6State.wishesReleased.includes(rawWish)) {
+          day6State.wishesReleased.push(rawWish);
+          persistDay6();
+        }
+
+        playSoftSfx('chime');
+        skyNoteBanner.innerHTML = `✨ ¡Tu farol se elevó al cielo! <strong>«${rawWish}»</strong>`;
+        velitasWishInput.value = '';
+
+        for (let i = 0; i < 28; i++) {
+          const ang = (Math.PI * 2 * i) / 28;
+          igniteSparks.push({
+            x: L_WIDTH / 2,
+            y: L_HEIGHT - 80,
+            vx: Math.cos(ang) * (72 + Math.random() * 145),
+            vy: Math.sin(ang) * (72 + Math.random() * 145),
+            alpha: 1,
+            color: selectedLanternColor
           });
         }
       }
 
-      this.floatingParticles = Array.from({ length: 28 }, () => ({
-        x: rand() * w,
-        y: rand() * h,
-        r: 2 + rand() * 4.2,
-        vy: -(16 + rand() * 36),
-        vx: (rand() - 0.5) * 18,
-        phase: rand() * Math.PI * 2,
-        warm: rand() > 0.45
-      }));
-
-      this.rainDrops = Array.from({ length: 24 }, () => ({
-        x: rand() * w,
-        y: rand() * h,
-        len: 10 + rand() * 18,
-        speed: 95 + rand() * 115,
-        alpha: 0.14 + rand() * 0.2
-      }));
-
-      this.bokehOrbs = Array.from({ length: 5 }, (_, i) => ({
-        x: (i * 0.22 + 0.08 + rand() * 0.1) * w,
-        y: h * (0.25 + rand() * 0.62),
-        size: 56 + rand() * 44,
-        vx: (rand() - 0.5) * 12,
-        vy: -(6 + rand() * 10),
-        phase: rand() * Math.PI * 2,
-        warm: i % 2 === 0
-      }));
-    }
-
-    start() {
-      if (this.rafId) return;
-      this._lastNow = performance.now();
-      const loop = (now) => {
-        this.rafId = requestAnimationFrame(loop);
-        const dt = Math.min(Math.max((now - this._lastNow) * 0.001, 0), 0.05);
-        this._lastNow = now;
-        if (!this.isVisible) return;
-
-        const t = (now - this.startTime) * 0.001;
-        const lerp = 1 - Math.exp(-5.0 * dt);
-        this._pointer.x += (this._targetPointer.x - this._pointer.x) * lerp;
-        this._pointer.y += (this._targetPointer.y - this._pointer.y) * lerp;
-
-        this._updateBlink(dt);
-        this._updateSaccades(dt);
-        this._updateShootingStar(dt);
-        this.render(t, dt, now);
-      };
-      this.rafId = requestAnimationFrame(loop);
-    }
-
-    destroy() {
-      if (this.rafId) cancelAnimationFrame(this.rafId);
-      if (this._observer) this._observer.disconnect();
-      clearTimeout(this._emoteTimeout);
-      this.canvas.removeEventListener('pointermove', this._onPointerMove);
-      this.canvas.removeEventListener('pointerleave', this._onPointerLeave);
-    }
-
-    _updateBlink(dt) {
-      this.blinkTimer += dt;
-      if (!this.isBlinking && this.blinkTimer > 3.5) {
-        this.isBlinking = true;
-        this.blinkTimer = 0;
-      } else if (this.isBlinking && this.blinkTimer > 0.13) {
-        this.isBlinking = false;
-        this.blinkTimer = 0;
-      }
-    }
-
-    _updateSaccades(dt) {
-      this._saccadeTimer += dt;
-      if (this._saccadeTimer > 2.5) {
-        this._saccadeTimer = 0;
-        const r = Math.random();
-        if (r < 0.35) {
-          this._saccadeOffset.x = -0.45;
-          this._saccadeOffset.y = 0.12;
-        } else if (r < 0.7) {
-          this._saccadeOffset.x = 0.45;
-          this._saccadeOffset.y = -0.1;
-        } else {
-          this._saccadeOffset.x = 0;
-          this._saccadeOffset.y = 0;
-        }
-      }
-    }
-
-    _updateShootingStar(dt) {
-      if (!this._shootingStar.active) {
-        if (Math.random() < dt * 0.22) {
-          this._shootingStar = {
-            active: true,
-            x: this.logicalWidth * (0.15 + Math.random() * 0.5),
-            y: this.logicalHeight * (0.06 + Math.random() * 0.18),
-            vx: 320 + Math.random() * 180,
-            vy: 130 + Math.random() * 90,
-            life: 1.0
-          };
-        }
-      } else {
-        this._shootingStar.x += this._shootingStar.vx * dt;
-        this._shootingStar.y += this._shootingStar.vy * dt;
-        this._shootingStar.life -= 1.5 * dt;
-        if (this._shootingStar.life <= 0) {
-          this._shootingStar.active = false;
-        }
-      }
-    }
-
-    render(t, dt, now) {
-      const ctx = this.ctx;
-      const w = this.logicalWidth;
-      const h = this.logicalHeight;
-      const pal = PALETTES[this.config.palette] || PALETTES.starlight;
-      const px = this._pointer.x;
-      const py = this._pointer.y;
-
-      ctx.save();
-      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-
-      this._drawSky(ctx, w, h, pal, t, px * 4, py * 2.5);
-      this._drawEnvironment(ctx, w, h, pal, t, px * 8, py * 3);
-
-      if (this.config.fireworks) this._drawFireworks(ctx, w, h, t);
-      if (this.config.fairyLights) this._drawFairyLights(ctx, w, t, px * 10);
-
-      this._drawSubject(ctx, w, h, pal, t, px * 12, py * 4);
-
-      this._drawParticles(ctx, w, h, t, dt, px * 16);
-      this._drawForeground(ctx, w, h, t, dt, px * 18);
-      if (this.config.bokeh) this._drawBokeh(ctx, w, h, t, dt, px * 22);
-
-      if (typeof this.config.customOverlay === 'function') {
-        this.config.customOverlay(ctx, w, h, t, pal);
-      }
-
-      if (this._transitionAlpha > 0) {
-        const elapsed = now - this._transitionStart;
-        this._transitionAlpha = Math.max(0, 1 - elapsed / this._transitionDuration);
-        if (this._transitionAlpha > 0) {
-          ctx.save();
-          ctx.globalAlpha = this._transitionAlpha;
-          ctx.drawImage(this._prevFrameCanvas, 0, 0, w, h);
-          ctx.restore();
-        }
-      }
-
-      this._drawPostProcessing(ctx, w, h);
-      ctx.restore();
-    }
-
-    _drawSky(ctx, w, h, pal, t, ox, oy) {
-      ctx.fillStyle = this._cachedGradients.skyGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      if (this.config.milkyWay) {
-        ctx.save();
-        ctx.translate(w * 0.5 + ox, h * 0.35 + oy);
-        ctx.rotate(-0.32);
-        ctx.fillStyle = this._cachedGradients.mwGrad;
-        ctx.fillRect(-w, -58, w * 2, 116);
-        ctx.restore();
-      }
-
-      for (let i = 0; i < this.stars.length; i++) {
-        const s = this.stars[i];
-        ctx.globalAlpha = 0.25 + 0.75 * Math.abs(Math.sin(t * s.speed + s.phase));
-        ctx.fillStyle = s.tint;
-        ctx.beginPath();
-        ctx.arc(s.x + ox, s.y + oy, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      if (this._shootingStar.active) {
-        const ss = this._shootingStar;
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = ss.life;
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(ss.x, ss.y);
-        ctx.lineTo(ss.x - ss.vx * 0.14, ss.y - ss.vy * 0.14);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      if (this.config.constellation) {
-        this._drawConstellation(ctx, w, h, t, ox, oy);
-      }
-
-      if (this.config.moon) {
-        const mx = w * 0.8 + ox * 1.2;
-        const my = h * 0.22 + oy * 1.2;
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        ctx.drawImage(this._sprites.moonHalo, mx - 100, my - 100, 200, 200);
-        ctx.restore();
-
-        ctx.fillStyle = '#fef9c3';
-        ctx.beginPath();
-        ctx.arc(mx, my, 22, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    _drawConstellation(ctx, w, h, t, ox, oy) {
-      const cx = w * 0.32 + ox;
-      const cy = h * 0.24 + oy;
-      ctx.save();
-      ctx.globalAlpha = 0.44 + 0.2 * Math.sin(t * 2);
-      ctx.strokeStyle = '#7dd3fc';
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      for (let i = 0; i < CONSTELLATION_PTS.length; i++) {
-        const px = cx + CONSTELLATION_PTS[i][0];
-        const py = cy + CONSTELLATION_PTS[i][1];
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.globalCompositeOperation = 'screen';
-      ctx.globalAlpha = 1;
-      for (let i = 0; i < CONSTELLATION_PTS.length; i++) {
-        const px = cx + CONSTELLATION_PTS[i][0];
-        const py = cy + CONSTELLATION_PTS[i][1];
-        ctx.drawImage(this._sprites.star, px - 12, py - 12, 24, 24);
-      }
-      ctx.restore();
-    }
-
-    _drawEnvironment(ctx, w, h, pal, t, ox, oy) {
-      const env = this.config.environment;
-
-      if (env !== 'cafe_window') {
-        ctx.drawImage(
-          this._envLayer,
-          ox - this._envPadX,
-          oy - this._envPadY,
-          w + this._envPadX * 2,
-          h + this._envPadY * 2
-        );
-      }
-
-      if (env === 'city_lake') {
-        const horizonY = h * 0.74 + oy;
-        ctx.fillStyle = this._cachedGradients.waterGrad;
-        ctx.fillRect(0, horizonY, w, h - horizonY);
-
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        const moonX = w * 0.8 + ox * 1.2;
-        const waterH = h - horizonY;
-
-        for (let y = 4; y < waterH; y += 4.5) {
-          const wave = Math.sin(y * 0.3 + t * 3.0) * (3 + y * 0.08);
-          const fade = Math.max(0, 1 - y / waterH);
-          ctx.globalAlpha = 0.28 * fade;
-          ctx.fillStyle = '#fef9c3';
-          const mw = 28 - y * 0.14;
-          if (mw > 4) {
-            ctx.fillRect(moonX - mw * 0.5 + wave, horizonY + y, mw, 2.2);
-          }
-
-          for (let j = 0; j < this.lakeReflections.length; j++) {
-            const ref = this.lakeReflections[j];
-            const rw = Math.sin(y * 0.34 + t * 2.6 + ref.phase) * 4.5;
-            ctx.globalAlpha = 0.14 * fade;
-            ctx.fillStyle = ref.warm ? '#fde047' : '#38bdf8';
-            ctx.fillRect(ref.x + ox + rw, horizonY + y, ref.w, 1.8);
-          }
-        }
-        ctx.restore();
-      } else if (env === 'drive_in') {
-        const scrW = 296;
-        const scrH = 154;
-        const scrX = (w - scrW) * 0.5 + ox * 0.6;
-        const scrY = 30 + oy * 0.5;
-
-        // Soportes metálicos de la pantalla gigante
-        ctx.fillStyle = '#070a17';
-        ctx.fillRect(scrX + 34, scrY + scrH, 10, 44);
-        ctx.fillRect(scrX + scrW - 44, scrY + scrH, 10, 44);
-
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = 0.52 + 0.14 * Math.sin(t * 6);
-        ctx.drawImage(this._sprites.gold, scrX - 44, scrY - 30, scrW + 88, scrH + 64);
-        ctx.restore();
-
-        ctx.fillStyle = '#0f172a';
-        roundedRectPath(ctx, scrX - 8, scrY - 8, scrW + 16, scrH + 16, 10);
-        ctx.fill();
-
-        const filmGrad = ctx.createLinearGradient(scrX, scrY, scrX + scrW, scrY + scrH);
-        filmGrad.addColorStop(0, '#1e1b4b');
-        filmGrad.addColorStop(0.55, '#9d174d');
-        filmGrad.addColorStop(1, '#f59e0b');
-        ctx.fillStyle = filmGrad;
-        roundedRectPath(ctx, scrX, scrY, scrW, scrH, 6);
-        ctx.fill();
-
-        // Escena romántica proyectada en la pantalla gigante
-        ctx.save();
-        roundedRectPath(ctx, scrX, scrY, scrW, scrH, 6);
-        ctx.clip();
-
-        ctx.fillStyle = 'rgba(254, 249, 195, 0.9)';
-        ctx.beginPath();
-        ctx.arc(scrX + scrW * 0.68, scrY + 46, 20, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Colina y siluetas de película
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath();
-        ctx.moveTo(scrX, scrY + scrH);
-        ctx.quadraticCurveTo(scrX + scrW * 0.5, scrY + scrH - 38, scrX + scrW, scrY + scrH - 12);
-        ctx.lineTo(scrX + scrW, scrY + scrH);
-        ctx.closePath();
-        ctx.fill();
-
-        const fx = scrX + scrW * 0.46;
-        const fy = scrY + scrH - 36;
-        ctx.beginPath();
-        ctx.arc(fx - 10, fy - 12, 7.5, 0, Math.PI * 2);
-        ctx.arc(fx + 10, fy - 10, 7, 0, Math.PI * 2);
-        ctx.fill();
-        roundedRectPath(ctx, fx - 20, fy - 4, 19, 26, 7);
-        roundedRectPath(ctx, fx + 1, fy - 2, 18, 24, 7);
-        ctx.fill();
-
-        // Franjas cinematográficas internas
-        ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
-        ctx.fillRect(scrX, scrY, scrW, 12);
-        ctx.fillRect(scrX, scrY + scrH - 12, scrW, 12);
-        ctx.restore();
-      } else if (env === 'cafe_window') {
-        ctx.fillStyle = '#1c0f1d';
-        ctx.fillRect(0, 0, w, h);
-
-        ctx.fillStyle = this._cachedGradients.cafeWinGrad;
-        roundedRectPath(ctx, 40 + ox * 0.4, 22, w - 80, h * 0.68, 16);
-        ctx.fill();
-        ctx.strokeStyle = '#78350f';
-        ctx.lineWidth = 6;
-        ctx.stroke();
-
-        ctx.fillStyle = '#291518';
-        ctx.fillRect(0, h * 0.78, w, h * 0.22);
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillRect(0, h * 0.78, w, 2);
-      }
-    }
-
-    _drawFairyLights(ctx, w, t, ox) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(253, 230, 138, 0.45)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(-20, 18);
-      ctx.quadraticCurveTo(w * 0.5 + ox, 58, w + 20, 18);
-      ctx.stroke();
-
-      ctx.globalCompositeOperation = 'screen';
-      for (let i = 1; i <= 15; i++) {
-        const u = i / 16;
-        const bx = u * w + ox * 0.8;
-        const by = 18 + 4 * u * (1 - u) * 40;
-        const pulse = 0.65 + 0.35 * Math.sin(t * 3 + i);
-        const sprite = i % 2 === 0 ? this._sprites.gold : this._sprites.rose;
-        ctx.globalAlpha = pulse;
-        ctx.drawImage(sprite, bx - 14, by - 10, 28, 28);
-      }
-      ctx.restore();
-    }
-
-    _drawFireworks(ctx, w, h, t) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      for (let i = 0; i < FIREWORK_BURSTS.length; i++) {
-        const b = FIREWORK_BURSTS[i];
-        const cycle = (t * 0.7 + b.offset) % 2.4;
-        if (cycle > 1.6) continue;
-        const bx = w * b.rx;
-        const by = h * b.ry;
-        const radius = cycle * 44;
-        ctx.globalAlpha = Math.max(0, 1 - cycle / 1.6);
-        ctx.strokeStyle = b.c;
-        ctx.lineWidth = 2;
-        for (let r = 0; r < 16; r++) {
-          const ang = (Math.PI * 2 * r) / 16;
-          ctx.beginPath();
-          ctx.moveTo(bx + Math.cos(ang) * (radius * 0.25), by + Math.sin(ang) * (radius * 0.25));
-          ctx.lineTo(bx + Math.cos(ang) * radius, by + Math.sin(ang) * radius);
-          ctx.stroke();
-        }
-      }
-      ctx.restore();
-    }
-
-    _drawSubject(ctx, w, h, pal, t, ox, oy) {
-      const subj = this.config.subject;
-      const breath = Math.sin(t * 2.1) * 1.8;
-
-      if (subj === 'couple_closeup') {
-        this._drawAnimeCloseupCouple(ctx, w, h, pal, t, breath, ox, oy);
-      } else if (subj === 'couple_back_view') {
-        this._drawCoupleSceneryView(ctx, w, h, pal, t, breath, ox, oy);
-      } else if (subj === 'car_interior') {
-        this._drawCarInteriorCouple(ctx, w, h, pal, t, breath, ox, oy);
-      } else if (subj === 'hands_promise') {
-        this._drawHandsPromise(ctx, w, h, pal, t, ox, oy);
-      }
-
-      if (this.config.emote) {
-        this._drawAnimeEmote(ctx, w, h, t, ox, oy);
-      }
-    }
-
-    // =========================================================================
-    // PRIMER PLANO ANIME REDISEÑADO (v5.0 — Proporciones Reales + Binocular)
-    // =========================================================================
-    _drawAnimeCloseupCouple(ctx, w, h, pal, t, breath, ox, oy) {
-      const closeShift = (this.config.closeness || 0) * 28;
-      const leftX = w * 0.33 + closeShift + ox;
-      const rightX = w * 0.67 - closeShift + ox;
-      const baseY = h * 0.56 + breath + oy;
-      const expr = this.config.expression;
-
-      // Resplandores ambientales
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.translate(leftX, baseY - 12);
-      ctx.fillStyle = this._cachedGradients.glowL;
-      ctx.fillRect(-160, -160, 320, 320);
-      ctx.restore();
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.translate(rightX, baseY - 12);
-      ctx.fillStyle = this._cachedGradients.glowR;
-      ctx.fillRect(-160, -160, 320, 320);
-      ctx.restore();
-
-      // ==================== 1. ÉL (Izquierda, mirando hacia Ella) ====================
-      ctx.save();
-      ctx.translate(leftX, baseY);
-
-      // 1A. Cabello trasero (nuca)
-      ctx.fillStyle = '#94a3b8';
-      ctx.strokeStyle = '#475569';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(-34, -36);
-      ctx.quadraticCurveTo(-40, 2, -26, 26);
-      ctx.lineTo(-10, 24);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // 1B. Torso anatómico con chaqueta abierta y camiseta
-      this._drawMaleBust(ctx, pal.rimLeft);
-
-      // 1C. Cuello con sombra de barbilla
-      ctx.fillStyle = '#edd1c2';
-      ctx.strokeStyle = '#8c584c';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(-11, 20);
-      ctx.lineTo(-12, 48);
-      ctx.lineTo(12, 48);
-      ctx.lineTo(11, 20);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Sombra proyectada por la barbilla
-      ctx.fillStyle = '#cfa391';
-      ctx.beginPath();
-      ctx.moveTo(-11, 22);
-      ctx.quadraticCurveTo(2, 36, 11, 23);
-      ctx.lineTo(11, 20);
-      ctx.lineTo(-11, 20);
-      ctx.closePath();
-      ctx.fill();
-
-      // 1D. Cabeza, rostro binocular y flequillo en capas
-      this._drawAnimeCharacterHead(ctx, {
-        dir: 1,
-        isFemale: false,
-        skinBase: '#f6ddd0',
-        skinShadow: '#dab2a1',
-        sssColor: '#e88b76',
-        lineart: '#7c4a3e',
-        hairBase: '#e2e8f0',
-        hairShadow: '#94a3b8',
-        hairLine: '#475569',
-        irisGrad: this._cachedGradients.irisBlue,
-        rimColor: pal.rimLeft,
-        expr,
-        t,
-        blush: expr === 'blush'
+      igniteHoldBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        startDayMusic();
+        isHoldingIgnite = true;
       });
-      ctx.restore();
-
-      // ==================== 2. ELLA (Derecha, mirando hacia Él) ====================
-      ctx.save();
-      ctx.translate(rightX, baseY + 7);
-
-      // 2A. Cabello largo trasero cayendo sobre la espalda
-      const swayBack = Math.sin(t * 2.2 + 0.8) * 3.5;
-      ctx.fillStyle = '#1b1124';
-      ctx.strokeStyle = '#0d0714';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(-34, -36);
-      ctx.bezierCurveTo(-48, 8, -46 + swayBack * 0.4, 72, -38 + swayBack, 138);
-      ctx.lineTo(46 + swayBack, 138);
-      ctx.bezierCurveTo(54 + swayBack * 0.5, 68, 48, 4, 34, -36);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // 2B. Torso anatómico con suéter suave
-      this._drawFemaleBust(ctx, pal.rimRight);
-
-      // 2C. Cuello estilizado y clavículas
-      ctx.fillStyle = '#f2d7ca';
-      ctx.strokeStyle = '#915c50';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(-9.5, 18);
-      ctx.lineTo(-10.5, 45);
-      ctx.lineTo(10.5, 45);
-      ctx.lineTo(9.5, 18);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#d6aba0';
-      ctx.beginPath();
-      ctx.moveTo(-9.5, 20);
-      ctx.quadraticCurveTo(-1, 33, 9.5, 21);
-      ctx.lineTo(9.5, 18);
-      ctx.lineTo(-9.5, 18);
-      ctx.closePath();
-      ctx.fill();
-
-      // 2D. Cabeza, rostro binocular y flequillo en capas
-      this._drawAnimeCharacterHead(ctx, {
-        dir: -1,
-        isFemale: true,
-        skinBase: '#f8e2d6',
-        skinShadow: '#deb6a8',
-        sssColor: '#ec7c7e',
-        lineart: '#854d42',
-        hairBase: '#271933',
-        hairShadow: '#150c1f',
-        hairLine: '#0f0717',
-        irisGrad: this._cachedGradients.irisAmber,
-        rimColor: pal.rimRight,
-        expr,
-        t,
-        blush: this.config.blush || expr === 'blush' || expr === 'tender'
+      window.addEventListener('pointerup', () => {
+        isHoldingIgnite = false;
       });
 
-      // 2E. Mechones frontales largos cayendo sobre los hombros
-      const swayFront = Math.sin(t * 2.5) * 2.2;
-      ctx.fillStyle = '#271933';
-      ctx.strokeStyle = '#0f0717';
-      ctx.lineWidth = 1.5;
+      lanternCanvas.addEventListener('pointerdown', (e) => {
+        startDayMusic();
+        const rect = lanternCanvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * L_WIDTH;
+        const my = ((e.clientY - rect.top) / rect.height) * L_HEIGHT;
 
-      // Mechón izquierdo (cercano)
-      ctx.beginPath();
-      ctx.moveTo(-34, -24);
-      ctx.quadraticCurveTo(-39, 24, -27 + swayFront, 86);
-      ctx.quadraticCurveTo(-21 + swayFront, 62, -23, 18);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Mechón derecho (hombro externo)
-      ctx.beginPath();
-      ctx.moveTo(32, -22);
-      ctx.quadraticCurveTo(38, 28, 28 + swayFront, 92);
-      ctx.quadraticCurveTo(21 + swayFront, 64, 22, 20);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    _drawMaleBust(ctx, rimColor) {
-      // Hombros con caída natural (trapecio -> deltoides)
-      ctx.fillStyle = this._cachedGradients.coatGradL;
-      ctx.strokeStyle = '#090d1a';
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(-76, 138);
-      ctx.bezierCurveTo(-74, 84, -66, 56, -42, 48);
-      ctx.lineTo(-14, 42);
-      ctx.lineTo(14, 42);
-      ctx.lineTo(42, 48);
-      ctx.bezierCurveTo(64, 56, 70, 84, 72, 138);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Camiseta interior
-      ctx.fillStyle = '#cbd5e1';
-      ctx.beginPath();
-      ctx.moveTo(-15, 43);
-      ctx.quadraticCurveTo(0, 62, 15, 43);
-      ctx.lineTo(18, 138);
-      ctx.lineTo(-18, 138);
-      ctx.closePath();
-      ctx.fill();
-
-      // Solapas de la chaqueta
-      ctx.fillStyle = '#27354f';
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(-14, 42);
-      ctx.lineTo(-26, 68);
-      ctx.lineTo(-16, 76);
-      ctx.lineTo(-10, 138);
-      ctx.lineTo(-18, 138);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(14, 42);
-      ctx.lineTo(25, 68);
-      ctx.lineTo(15, 76);
-      ctx.lineTo(10, 138);
-      ctx.lineTo(18, 138);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Pliegues de manga
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(-46, 62);
-      ctx.quadraticCurveTo(-42, 86, -48, 112);
-      ctx.moveTo(44, 62);
-      ctx.quadraticCurveTo(40, 86, 46, 112);
-      ctx.stroke();
-
-      // Rim light sutil en el borde iluminado (derecho)
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.strokeStyle = rimColor;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(16, 43);
-      ctx.lineTo(42, 49);
-      ctx.bezierCurveTo(63, 57, 69, 84, 71, 136);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    _drawFemaleBust(ctx, rimColor) {
-      // Hombros suaves y estilizados
-      ctx.fillStyle = this._cachedGradients.coatGradR;
-      ctx.strokeStyle = '#14071c';
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(-66, 135);
-      ctx.bezierCurveTo(-64, 80, -56, 54, -35, 46);
-      ctx.lineTo(-12, 40);
-      ctx.lineTo(12, 40);
-      ctx.lineTo(35, 46);
-      ctx.bezierCurveTo(56, 54, 64, 80, 66, 135);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Cuello tejido / escote suave del suéter
-      ctx.fillStyle = '#6b276e';
-      ctx.strokeStyle = '#240b29';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(-22, 43);
-      ctx.quadraticCurveTo(0, 62, 22, 43);
-      ctx.quadraticCurveTo(18, 52, 0, 54);
-      ctx.quadraticCurveTo(-18, 52, -22, 43);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Clavículas sutiles
-      ctx.strokeStyle = 'rgba(133, 77, 66, 0.35)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(-16, 43);
-      ctx.quadraticCurveTo(-8, 46, -3, 45);
-      ctx.moveTo(16, 43);
-      ctx.quadraticCurveTo(8, 46, 3, 45);
-      ctx.stroke();
-
-      // Rim light sutil en el borde iluminado (izquierdo)
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.strokeStyle = rimColor;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(-14, 41);
-      ctx.lineTo(-35, 47);
-      ctx.bezierCurveTo(-55, 55, -63, 80, -65, 132);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    _drawAnimeCharacterHead(ctx, opts) {
-      const {
-        dir, isFemale, skinBase, skinShadow, sssColor, lineart,
-        hairBase, hairShadow, hairLine, irisGrad, rimColor, expr, t, blush
-      } = opts;
-
-      // 1. Oreja externa (lado opuesto a la dirección de mirada)
-      ctx.fillStyle = skinShadow;
-      ctx.strokeStyle = lineart;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.ellipse(-dir * 31, -2, 5, 8.5, dir * 0.14, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // 2. Silueta del rostro 3/4 con barbilla afilada y mejilla suave
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(-dir * 31, -34);
-      ctx.bezierCurveTo(-dir * 34, -10, -dir * 30, 8, -dir * 12, 20);
-      ctx.quadraticCurveTo(dir * 6, 30, dir * 13, 29); // Punta de barbilla desplazada hacia la mirada
-      ctx.quadraticCurveTo(dir * 27, 23, dir * 31, 6);  // Mejilla cercana
-      ctx.bezierCurveTo(dir * 34, -8, dir * 32, -24, dir * 28, -34);
-      ctx.closePath();
-
-      ctx.fillStyle = skinBase;
-      ctx.fill();
-
-      // Recorte interno del rostro para sombras cel-shaded
-      ctx.save();
-      ctx.clip();
-
-      // Sombra lateral suave en el lado alejado de la luz
-      ctx.fillStyle = skinShadow;
-      ctx.beginPath();
-      ctx.moveTo(-dir * 38, -38);
-      ctx.lineTo(-dir * 14, -38);
-      ctx.quadraticCurveTo(-dir * 18, 2, dir * 4, 30);
-      ctx.lineTo(-dir * 38, 32);
-      ctx.closePath();
-      ctx.fill();
-
-      // Línea sutil de dispersión subsuperficial (SSS)
-      ctx.strokeStyle = sssColor;
-      ctx.globalAlpha = 0.45;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(-dir * 14, -36);
-      ctx.quadraticCurveTo(-dir * 18, 2, dir * 4, 30);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-
-      // Sombra proyectada por el flequillo en la parte alta de la frente
-      ctx.fillStyle = skinShadow;
-      ctx.globalAlpha = 0.58;
-      ctx.beginPath();
-      ctx.moveTo(-38, -40);
-      ctx.lineTo(38, -40);
-      ctx.lineTo(38, -14);
-      ctx.quadraticCurveTo(dir * 18, -20, 0, -14);
-      ctx.quadraticCurveTo(-dir * 18, -20, -38, -13);
-      ctx.closePath();
-      ctx.fill();
-      ctx.globalAlpha = 1;
-
-      // Rubor suave bajo AMBOS ojos (usando sprites radiales, nunca círculos sólidos)
-      if (blush) {
-        const bSprite = expr === 'blush' ? this._sprites.blushStrong : this._sprites.blushSoft;
-        // Mejilla cercana
-        ctx.drawImage(bSprite, dir * 18 - 16, -2, 32, 16);
-        // Mejilla lejana
-        ctx.drawImage(bSprite, -dir * 8 - 14, -3, 28, 14);
-
-        if (expr === 'blush') {
-          ctx.strokeStyle = 'rgba(225, 29, 72, 0.42)';
-          ctx.lineWidth = 1.2;
-          for (let hIdx = -1; hIdx <= 1; hIdx++) {
-            const hx = dir * 18 + hIdx * 4.5;
-            ctx.beginPath();
-            ctx.moveTo(hx, 3);
-            ctx.lineTo(hx - dir * 2.5, 8);
-            ctx.stroke();
+        for (let i = SKY_LANTERNS.length - 1; i >= 0; i--) {
+          const l = SKY_LANTERNS[i];
+          if (Math.hypot(mx - l.x, my - l.y) < 34) {
+            playSoftSfx('chime');
+            skyNoteBanner.innerHTML = l.note;
+            for (let k = 0; k < 14; k++) {
+              const a = (Math.PI * 2 * k) / 14;
+              igniteSparks.push({
+                x: l.x,
+                y: l.y,
+                vx: Math.cos(a) * 115,
+                vy: Math.sin(a) * 115,
+                alpha: 1,
+                color: l.color
+              });
+            }
+            return;
           }
         }
-      }
-
-      // Rim light cálido/frío en el borde del rostro que mira hacia el centro
-      ctx.globalCompositeOperation = 'screen';
-      ctx.strokeStyle = rimColor;
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.moveTo(dir * 29, -28);
-      ctx.bezierCurveTo(dir * 33, -8, dir * 30, 8, dir * 15, 27);
-      ctx.stroke();
-      ctx.restore(); // Fin clip rostro
-
-      // Contorno limpio del rostro
-      ctx.strokeStyle = lineart;
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-      ctx.restore();
-
-      // 3. AMBOS OJOS EN PERSPECTIVA 3/4
-      // Ojo lejano (across the nose bridge, slightly smaller & foreshortened)
-      this._drawAnimeEye(ctx, {
-        x: -dir * 4.5,
-        y: -8.5,
-        rx: 5.8,
-        ry: isFemale ? 5.6 : 4.8,
-        irisGrad,
-        dir,
-        isFemale,
-        closed: this.isBlinking,
-        isFar: true
       });
 
-      // Ojo cercano (wider, detailed)
-      this._drawAnimeEye(ctx, {
-        x: dir * 17.5,
-        y: -8.0,
-        rx: 7.4,
-        ry: isFemale ? 6.0 : 5.1,
-        irisGrad,
-        dir,
-        isFemale,
-        closed: this.isBlinking,
-        isFar: false
+      const lanternSkyGrad = lCtx.createLinearGradient(0, 0, 0, L_HEIGHT);
+      lanternSkyGrad.addColorStop(0, '#050618');
+      lanternSkyGrad.addColorStop(0.6, '#1a0d36');
+      lanternSkyGrad.addColorStop(1, '#3b1236');
+
+      let lastLanternNow = performance.now();
+      function renderLanternSkyLoop(now) {
+        lanternRafId = requestAnimationFrame(renderLanternSkyLoop);
+        const dt = Math.min(Math.max((now - lastLanternNow) * 0.001, 0), 0.05);
+        lastLanternNow = now;
+        if (!isLanternVisible) return;
+
+        if (isHoldingIgnite) {
+          igniteCharge = Math.min(100, igniteCharge + 135 * dt);
+          if (Math.random() < 0.4) playSoftSfx('spark');
+          igniteSparks.push({
+            x: L_WIDTH / 2 + (Math.random() - 0.5) * 24,
+            y: L_HEIGHT - 55,
+            vx: (Math.random() - 0.5) * 85,
+            vy: -(90 + Math.random() * 120),
+            alpha: 1,
+            color: '#fde047'
+          });
+          if (igniteCharge >= 100) {
+            isHoldingIgnite = false;
+            igniteCharge = 0;
+            launchCustomLantern();
+          }
+        } else if (igniteCharge > 0) {
+          igniteCharge = Math.max(0, igniteCharge - 140 * dt);
+        }
+        igniteProgressFill.style.width = `${igniteCharge}%`;
+
+        lCtx.save();
+        lCtx.setTransform(L_DPR, 0, 0, L_DPR, 0, 0);
+
+        lCtx.fillStyle = lanternSkyGrad;
+        lCtx.fillRect(0, 0, L_WIDTH, L_HEIGHT);
+
+        const tSec = now * 0.002;
+        lCtx.fillStyle = '#ffffff';
+        for (let s = 0; s < 38; s++) {
+          const sx = (s * 73 + 19) % L_WIDTH;
+          const sy = (s * 41 + 13) % (L_HEIGHT - 70);
+          lCtx.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(tSec + s));
+          lCtx.beginPath();
+          lCtx.arc(sx, sy, (s % 2) + 0.9, 0, Math.PI * 2);
+          lCtx.fill();
+        }
+        lCtx.globalAlpha = 1;
+
+        for (let i = 0; i < SKY_LANTERNS.length; i++) {
+          const l = SKY_LANTERNS[i];
+          l.y += l.vy * dt;
+          l.phase += 1.8 * dt;
+          l.x += Math.sin(l.phase) * 20 * dt;
+          if (l.y < -35) l.y = L_HEIGHT - 75;
+
+          lCtx.save();
+          lCtx.translate(l.x, l.y);
+          lCtx.globalCompositeOperation = 'screen';
+          lCtx.globalAlpha = 0.28;
+          lCtx.fillStyle = l.glow;
+          lCtx.beginPath();
+          lCtx.arc(0, 0, 26, 0, Math.PI * 2);
+          lCtx.fill();
+
+          lCtx.globalCompositeOperation = 'source-over';
+          lCtx.globalAlpha = 1;
+          lCtx.fillStyle = l.color;
+          fillRoundRect(lCtx, -14, -18, 28, 34, 8);
+
+          lCtx.fillStyle = '#ffffff';
+          lCtx.beginPath();
+          lCtx.arc(0, 5, 5, 0, Math.PI * 2);
+          lCtx.fill();
+
+          if (l.isUserWish) {
+            lCtx.fillStyle = '#fef08a';
+            lCtx.font = 'bold 9px Plus Jakarta Sans, sans-serif';
+            lCtx.textAlign = 'center';
+            lCtx.fillText('TU DESEO', 0, -24);
+          }
+          lCtx.restore();
+        }
+
+        lCtx.fillStyle = '#090617';
+        lCtx.beginPath();
+        lCtx.moveTo(0, L_HEIGHT);
+        lCtx.lineTo(0, L_HEIGHT - 42);
+        lCtx.quadraticCurveTo(L_WIDTH * 0.5, L_HEIGHT - 64, L_WIDTH, L_HEIGHT - 38);
+        lCtx.lineTo(L_WIDTH, L_HEIGHT);
+        lCtx.closePath();
+        lCtx.fill();
+
+        const previewScale = 1 + (igniteCharge / 100) * 0.16;
+        lCtx.save();
+        lCtx.translate(L_WIDTH / 2, L_HEIGHT - 56);
+        lCtx.scale(previewScale, previewScale);
+        lCtx.fillStyle = selectedLanternColor;
+        fillRoundRect(lCtx, -18, -22, 36, 42, 10);
+
+        if (igniteCharge > 5) {
+          lCtx.fillStyle = '#ffffff';
+          lCtx.beginPath();
+          lCtx.arc(0, 8, 4 + (igniteCharge / 100) * 6, 0, Math.PI * 2);
+          lCtx.fill();
+        }
+        lCtx.restore();
+
+        for (let i = igniteSparks.length - 1; i >= 0; i--) {
+          const sp = igniteSparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.alpha -= 1.4 * dt;
+          if (sp.alpha <= 0) {
+            igniteSparks.splice(i, 1);
+            continue;
+          }
+          lCtx.globalAlpha = sp.alpha;
+          lCtx.fillStyle = sp.color;
+          lCtx.beginPath();
+          lCtx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
+          lCtx.fill();
+        }
+        lCtx.globalAlpha = 1;
+
+        lCtx.restore();
+      }
+      lanternRafId = requestAnimationFrame(renderLanternSkyLoop);
+
+      // ================= RESUMEN Y GUARDADO FINAL DEL DÍA 6 =================
+      refreshSummaryBox();
+
+      document.getElementById('sendDay6Btn').addEventListener('click', async (e) => {
+        startDayMusic();
+        const btn = e.currentTarget;
+        const fb = document.getElementById('day6SaveFeedback');
+        btn.disabled = true;
+        fb.textContent = 'Guardando tu noche de autocine y velitas...';
+
+        const summary = [
+          `Radio: ${day6State.station}`,
+          `Combo: ${day6State.snackMain} + ${day6State.snackDrink} + ${day6State.snackSweet}`,
+          `Ep. 2: ${day6State.ep2Completed ? 'Completado' : 'En progreso'} (${day6State.ep2Choices.join(', ') || 'Sin elecciones'})`,
+          `Deseos Velitas: ${day6State.wishesReleased.join(' / ') || 'Ninguno aún'}`
+        ].join(' | ');
+
+        const ok = typeof saveDayAnswer === 'function'
+          ? await saveDayAnswer('dia-6-autocine-velitas', 'Autocine & Víspera de Velitas (Día 6)', summary)
+          : false;
+
+        btn.disabled = false;
+        fb.textContent = ok
+          ? '¡Listo! Ya recibí tu combo de antojos, tus elecciones del Episodio 2 y tu deseo de Velitas 🎬🏮💌'
+          : 'Guardado en este dispositivo. ¡Intenta sincronizar de nuevo en un momento!';
+
+        if (ok && window.emitCursedWave) {
+          window.emitCursedWave(e.clientX, e.clientY, 30);
+        }
       });
 
-      // 4. Nariz minimalista anime (ubicada entre los ojos y la boca)
-      const noseX = dir * 8.5;
-      ctx.strokeStyle = lineart;
-      ctx.lineWidth = 1.35;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(noseX, 1.5);
-      ctx.lineTo(noseX + dir * 2.4, 5.2);
-      ctx.lineTo(noseX + dir * 0.6, 6.2);
-      ctx.stroke();
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-      ctx.beginPath();
-      ctx.arc(noseX + dir * 1.4, 4.5, 0.95, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 5. Boca expresiva centrada bajo la nariz
-      const mouthX = dir * 8.5;
-      const mouthY = 14.5;
-      ctx.strokeStyle = lineart;
-      ctx.lineWidth = 1.65;
-      ctx.lineCap = 'round';
-
-      if (expr === 'surprised') {
-        ctx.fillStyle = '#e11d48';
-        ctx.beginPath();
-        ctx.ellipse(mouthX, mouthY + 1, 2.6, 3.4, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      } else if (expr === 'playful') {
-        ctx.beginPath();
-        ctx.moveTo(mouthX - dir * 5, mouthY);
-        ctx.quadraticCurveTo(mouthX + dir * 1, mouthY + 3.5, mouthX + dir * 7.5, mouthY - 2.5);
-        ctx.stroke();
-      } else if (expr === 'tender' || expr === 'blush') {
-        ctx.beginPath();
-        ctx.arc(mouthX, mouthY - 2.5, 5.8, 0.22 * Math.PI, 0.78 * Math.PI);
-        ctx.stroke();
-      } else {
-        // Sonrisa anime abierta suave
-        ctx.beginPath();
-        ctx.arc(mouthX, mouthY - 3, 6.8, 0.16 * Math.PI, 0.84 * Math.PI);
-        ctx.stroke();
-      }
-
-      // 6. CABELLO SUPERIOR Y FLEQUILLO MULTICAPA (Sin triángulos sobre los ojos)
-      this._drawCleanAnimeHair(ctx, {
-        dir,
-        isFemale,
-        hairBase,
-        hairShadow,
-        hairLine,
-        rimColor,
-        t
-      });
-
-      // 7. CEJAS EXPRESIVAS (dibujadas sutilmente sobre el flequillo como en anime)
-      const browTilt = expr === 'playful' ? -2.2 : (expr === 'tender' || expr === 'blush' ? 1.5 : 0);
-      ctx.save();
-      ctx.globalAlpha = 0.88;
-      ctx.strokeStyle = hairLine;
-      ctx.lineWidth = isFemale ? 1.55 : 2.1;
-      ctx.lineCap = 'round';
-
-      // Ceja lejana
-      ctx.beginPath();
-      ctx.moveTo(-dir * 10, -17.5 + browTilt * 0.5);
-      ctx.quadraticCurveTo(-dir * 4.5, -19.5, dir * 0.5, -17.5 - browTilt * 0.5);
-      ctx.stroke();
-
-      // Ceja cercana
-      ctx.beginPath();
-      ctx.moveTo(dir * 10.5, -17.5 - browTilt * 0.5);
-      ctx.quadraticCurveTo(dir * 17.5, -19.8, dir * 24.5, -17.0 + browTilt);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    _drawCleanAnimeHair(ctx, opts) {
-      const { dir, isFemale, hairBase, hairShadow, hairLine, rimColor, t } = opts;
-      const sway = Math.sin(t * 2.5) * 1.6;
-
-      ctx.save();
-
-      // A. Masa principal de la coronilla + flequillo en mechones curvos limpios
-      ctx.beginPath();
-      // Contorno exterior de la cabeza (desde patilla trasera, pasando por coronilla, hasta patilla delantera)
-      ctx.moveTo(-dir * 33, -12);
-      ctx.bezierCurveTo(-dir * 38, -46, -dir * 18, -66, dir * 4, -65);
-      ctx.bezierCurveTo(dir * 26, -64, dir * 37, -44, dir * 34, -14);
-
-      // Patilla delantera + mechones del flequillo (todos POR ENCIMA de la línea de ojos y = -13)
-      ctx.quadraticCurveTo(dir * 31 + sway * 0.5, -18, dir * 26, -24);
-      // Mechón derecho (sobre ojo cercano, punta en y = -14)
-      ctx.quadraticCurveTo(dir * 23 + sway, -15, dir * 18 + sway, -14);
-      ctx.quadraticCurveTo(dir * 16, -21, dir * 13, -27);
-      // Mechón central (entre ambos ojos, punta en y = -13)
-      ctx.quadraticCurveTo(dir * 9 + sway * 0.8, -15, dir * 5 + sway * 0.8, -13);
-      ctx.quadraticCurveTo(dir * 3, -21, 0, -27);
-      // Mechón izquierdo (sobre ojo lejano, punta en y = -15)
-      ctx.quadraticCurveTo(-dir * 5 + sway * 0.6, -16, -dir * 10 + sway * 0.6, -15);
-      ctx.quadraticCurveTo(-dir * 14, -22, -dir * 18, -26);
-      // Patilla trasera
-      ctx.quadraticCurveTo(-dir * 25, -16, -dir * 33, -12);
-      ctx.closePath();
-
-      ctx.fillStyle = hairBase;
-      ctx.fill();
-
-      // Recorte dentro de la masa del cabello para sombreado cel-shaded y halo de luz
-      ctx.save();
-      ctx.clip();
-
-      // Sombra en el lado opuesto a la luz
-      ctx.fillStyle = hairShadow;
-      ctx.beginPath();
-      ctx.ellipse(-dir * 22, -36, 26, 36, -dir * 0.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Sombra sutil en las puntas del flequillo
-      ctx.globalAlpha = 0.45;
-      ctx.fillRect(-40, -22, 80, 12);
-      ctx.globalAlpha = 1;
-
-      // Halo anime (Tenshi no Wa) segmentado sobre la coronilla
-      ctx.strokeStyle = isFemale ? 'rgba(244, 114, 182, 0.55)' : 'rgba(255, 255, 255, 0.85)';
-      ctx.lineWidth = 3.2;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.arc(dir * 2, -34, 24, Math.PI * 1.18, Math.PI * 1.38);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(dir * 2, -34, 24, Math.PI * 1.45, Math.PI * 1.66);
-      ctx.stroke();
-
-      // Luz de borde en la coronilla
-      ctx.globalCompositeOperation = 'screen';
-      ctx.strokeStyle = rimColor;
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.arc(dir * 2, -34, 31, Math.PI * 1.55, Math.PI * 1.95);
-      ctx.stroke();
-
-      ctx.restore(); // Fin clip cabello
-
-      // Lineart limpio del cabello
-      ctx.strokeStyle = hairLine;
-      ctx.lineWidth = 1.55;
-      ctx.lineJoin = 'round';
-      ctx.stroke();
-
-      // B. Mechón suelto (ahoge / flyaway) en la coronilla
-      ctx.beginPath();
-      ctx.moveTo(dir * 4, -64);
-      ctx.quadraticCurveTo(dir * 13 + sway, -74, dir * 21 + sway * 1.2, -67);
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    _drawAnimeEye(ctx, opts) {
-      const { x, y, rx, ry, irisGrad, dir, isFemale, closed, isFar } = opts;
-      ctx.save();
-      ctx.translate(x, y);
-
-      if (closed) {
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 2.0;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(0, 0, rx * 0.9, 0.12 * Math.PI, 0.88 * Math.PI);
-        ctx.stroke();
-        ctx.restore();
-        return;
-      }
-
-      // Pliegue sutil del párpado
-      ctx.strokeStyle = 'rgba(124, 74, 62, 0.45)';
-      ctx.lineWidth = 1.0;
-      ctx.beginPath();
-      ctx.arc(0, -1.6, rx * 1.05, Math.PI * 1.22, Math.PI * 1.78);
-      ctx.stroke();
-
-      // Esclerótica blanca + sombra superior proyectada por pestañas
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.clip();
-
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(-rx - 2, -ry - 1, (rx + 2) * 2, ry * 0.58);
-
-      // Iris posicionado mirando hacia la pareja
-      const lookX = dir * (isFar ? 1.1 : 1.3) + this._saccadeOffset.x;
-      const lookY = this._saccadeOffset.y;
-      const irisR = ry * 0.86;
-
-      ctx.save();
-      ctx.translate(lookX, lookY);
-
-      ctx.fillStyle = irisGrad;
-      ctx.beginPath();
-      ctx.arc(0, 0, irisR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Pupila oscura
-      ctx.fillStyle = '#090d1a';
-      ctx.beginPath();
-      ctx.arc(0, -0.2, irisR * 0.44, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Reflejo luminoso inferior en el iris
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(0, 0.3, irisR * 0.72, 0.18 * Math.PI, 0.82 * Math.PI);
-      ctx.stroke();
-
-      // Dos brillos especulares (principal + secundario)
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(dir * irisR * 0.42, -irisR * 0.42, irisR * 0.34, 0, Math.PI * 2);
-      ctx.arc(-dir * irisR * 0.34, irisR * 0.36, irisR * 0.18, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-      ctx.restore(); // Fin clip esclerótica
-
-      // Pestaña superior con grosor anime
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = isFemale ? 2.5 : 2.1;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.arc(0, 0, rx * 1.02, Math.PI * 1.08, Math.PI * 1.92);
-      if (isFemale && !isFar) {
-        ctx.lineTo(dir * (rx + 2.2), -2.2);
-      }
-      ctx.stroke();
-
-      // Línea inferior muy sutil
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
-      ctx.lineWidth = 1.0;
-      ctx.beginPath();
-      ctx.arc(0, 0, rx * 0.92, 0.22 * Math.PI, 0.78 * Math.PI);
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    _drawAnimeEmote(ctx, w, h, t, ox, oy) {
-      const type = this.config.emote;
-      const cx = w * 0.5 + ox;
-      const cy = h * 0.24 + oy;
-      const bob = Math.sin(t * 4) * 5;
-
-      ctx.save();
-      if (type === 'hearts') {
-        for (let i = 0; i < EMOTE_HEART_OFFSETS.length; i++) {
-          const dx = EMOTE_HEART_OFFSETS[i][0];
-          const dy = EMOTE_HEART_OFFSETS[i][1];
-          const s = 0.85 + 0.2 * Math.sin(t * 5 + i);
-          const hx = cx + dx;
-          const hy = cy + dy + bob * (i % 2 === 0 ? 1 : -1);
-          ctx.globalCompositeOperation = 'screen';
-          ctx.drawImage(this._sprites.rose, hx - 18, hy - 14, 36, 36);
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.save();
-          ctx.translate(hx, hy);
-          ctx.scale(s, s);
-          ctx.fillStyle = '#fb7185';
-          ctx.beginPath();
-          ctx.moveTo(0, 4);
-          ctx.bezierCurveTo(-8, -4, -14, 4, 0, 14);
-          ctx.bezierCurveTo(14, 4, 8, -4, 0, 4);
-          ctx.fill();
-          ctx.restore();
+      // ================= LIMPIEZA DE INSTANCIAS Y MEMORIA =================
+      function cleanupDay6Engines() {
+        if (artStage && typeof artStage.destroy === 'function') {
+          artStage.destroy();
+          artStage = null;
         }
-      } else if (type === 'sparkles') {
-        ctx.globalCompositeOperation = 'screen';
-        for (let i = 0; i < EMOTE_SPARKLE_OFFSETS.length; i++) {
-          const dx = EMOTE_SPARKLE_OFFSETS[i][0];
-          const dy = EMOTE_SPARKLE_OFFSETS[i][1];
-          const r = 8 + Math.sin(t * 6 + i) * 3;
-          ctx.drawImage(this._sprites.gold, cx + dx - 16, cy + dy - 16, 32, 32);
-          ctx.strokeStyle = '#fde047';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(cx + dx - r, cy + dy);
-          ctx.lineTo(cx + dx + r, cy + dy);
-          ctx.moveTo(cx + dx, cy + dy - r);
-          ctx.lineTo(cx + dx, cy + dy + r);
-          ctx.stroke();
+        if (radioBanner && typeof radioBanner.destroy === 'function') {
+          radioBanner.destroy();
+          radioBanner = null;
         }
-      } else if (type === 'music') {
-        ctx.fillStyle = '#7dd3fc';
-        ctx.font = 'bold 20px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('♪', cx - 34, cy + bob);
-        ctx.fillText('♫', cx + 34, cy - 8 - bob);
-      } else if (type === 'shy') {
-        ctx.strokeStyle = '#fb7185';
-        ctx.lineWidth = 2;
-        for (let i = -1; i <= 1; i++) {
-          ctx.beginPath();
-          ctx.moveTo(cx + 88 + i * 7, cy + 52);
-          ctx.lineTo(cx + 84 + i * 7, cy + 62);
-          ctx.stroke();
-        }
-      }
-      ctx.restore();
-    }
-
-    _drawCoupleSceneryView(ctx, w, h, pal, t, breath, ox, oy) {
-      const cx = w * 0.5 + ox;
-      const baseY = h * 0.72 + breath + oy;
-      const sway = Math.sin(t * 2.1) * 4;
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.translate(cx, baseY - 20);
-      ctx.fillStyle = this._cachedGradients.glowL;
-      ctx.fillRect(-150, -150, 300, 300);
-      ctx.restore();
-
-      // Baranda del mirador
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(0, baseY + 34);
-      ctx.lineTo(w, baseY + 34);
-      ctx.stroke();
-
-      // --- ÉL (Izquierda, de espaldas mirando el cielo) ---
-      ctx.fillStyle = '#0b1024';
-      ctx.strokeStyle = pal.rimLeft;
-      ctx.lineWidth = 1.8;
-
-      ctx.fillRect(cx - 42, baseY - 26, 16, 16);
-      ctx.beginPath();
-      ctx.arc(cx - 34, baseY - 44, 20, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Mechones de cabello en nuca
-      ctx.beginPath();
-      ctx.moveTo(cx - 44, baseY - 28);
-      ctx.lineTo(cx - 38, baseY - 20);
-      ctx.lineTo(cx - 34, baseY - 27);
-      ctx.lineTo(cx - 28, baseY - 20);
-      ctx.lineTo(cx - 24, baseY - 28);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(cx - 68, baseY + 95);
-      ctx.bezierCurveTo(cx - 70, baseY + 28, cx - 64, baseY - 6, cx - 42, baseY - 14);
-      ctx.lineTo(cx - 26, baseY - 14);
-      ctx.bezierCurveTo(cx - 8, baseY - 6, cx - 4, baseY + 26, cx - 4, baseY + 95);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // --- ELLA (Derecha, con melena larga ondulando) ---
-      ctx.fillStyle = '#0b1024';
-      ctx.strokeStyle = pal.rimRight;
-      ctx.lineWidth = 1.8;
-
-      ctx.fillRect(cx + 21, baseY - 22, 14, 14);
-
-      ctx.beginPath();
-      ctx.moveTo(cx - 1, baseY + 95);
-      ctx.bezierCurveTo(cx - 2, baseY + 26, cx + 4, baseY - 2, cx + 21, baseY - 10);
-      ctx.lineTo(cx + 35, baseY - 10);
-      ctx.bezierCurveTo(cx + 54, baseY - 2, cx + 60, baseY + 28, cx + 58, baseY + 95);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(cx + 28, baseY - 38, 18.5, Math.PI * 0.85, Math.PI * 0.15);
-      ctx.bezierCurveTo(cx + 48 + sway * 0.4, baseY - 12, cx + 46 + sway, baseY + 24, cx + 38 + sway, baseY + 54);
-      ctx.quadraticCurveTo(cx + 26 + sway * 0.5, baseY + 60, cx + 14 + sway * 0.3, baseY + 50);
-      ctx.bezierCurveTo(cx + 10, baseY + 18, cx + 8, baseY - 12, cx + 10, baseY - 30);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      if (this.config.holdingHands) {
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        ctx.drawImage(this._sprites.gold, cx - 18, baseY + 16, 36, 36);
-        ctx.restore();
-        ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(cx - 6, baseY + 34);
-        ctx.lineTo(cx + 6, baseY + 34);
-        ctx.stroke();
-      }
-    }
-
-    _drawCarInteriorCouple(ctx, w, h, pal, t, breath, ox, oy) {
-      const cx = w * 0.5 + ox;
-      const baseY = h * 0.77 + breath + oy;
-      const hairSway = Math.sin(t * 2.0) * 2;
-
-      // Pilares A inclinados del parabrisas
-      ctx.fillStyle = '#05060f';
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(54, 0);
-      ctx.lineTo(18, h - 38);
-      ctx.lineTo(0, h - 38);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(w, 0);
-      ctx.lineTo(w - 54, 0);
-      ctx.lineTo(w - 18, h - 38);
-      ctx.lineTo(w, h - 38);
-      ctx.closePath();
-      ctx.fill();
-
-      // Techo superior y espejo retrovisor central
-      ctx.fillRect(0, 0, w, 14);
-      ctx.fillRect(cx - 4, 14, 8, 12);
-      ctx.fillStyle = '#0f172a';
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-      ctx.lineWidth = 1.5;
-      roundedRectPath(ctx, cx - 34, 24, 68, 16, 5);
-      ctx.fill();
-      ctx.stroke();
-
-      // Respaldos de asientos y reposacabezas
-      ctx.fillStyle = '#070917';
-      roundedRectPath(ctx, cx - 96, baseY - 38, 72, 120, 18);
-      roundedRectPath(ctx, cx + 24, baseY - 36, 72, 120, 18);
-      ctx.fill();
-
-      // Silueta detallada de ÉL (asiento izquierdo, levemente inclinado al centro)
-      ctx.save();
-      ctx.translate(cx - 56, baseY - 46);
-      ctx.rotate(0.06);
-      ctx.fillStyle = '#0b1024';
-      ctx.strokeStyle = pal.rimLeft;
-      ctx.lineWidth = 1.7;
-
-      // Hombros y cuello
-      ctx.fillRect(-7, 14, 14, 14);
-      ctx.beginPath();
-      ctx.moveTo(-34, 72);
-      ctx.bezierCurveTo(-34, 38, -28, 24, -12, 20);
-      ctx.lineTo(12, 20);
-      ctx.bezierCurveTo(28, 24, 34, 38, 34, 72);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Cabeza con cabello corto estilizado
-      ctx.beginPath();
-      ctx.arc(0, -4, 18, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      // Silueta detallada de ELLA (asiento derecho, con melena larga sobre el respaldo)
-      ctx.save();
-      ctx.translate(cx + 54, baseY - 42);
-      ctx.rotate(-0.07);
-      ctx.fillStyle = '#0b1024';
-      ctx.strokeStyle = pal.rimRight;
-      ctx.lineWidth = 1.7;
-
-      // Hombros
-      ctx.fillRect(-6, 12, 12, 12);
-      ctx.beginPath();
-      ctx.moveTo(-30, 68);
-      ctx.bezierCurveTo(-30, 36, -24, 22, -10, 18);
-      ctx.lineTo(10, 18);
-      ctx.bezierCurveTo(24, 22, 30, 36, 30, 68);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Cabeza + melena cayendo
-      ctx.beginPath();
-      ctx.arc(0, -4, 16.5, Math.PI * 0.85, Math.PI * 0.15);
-      ctx.bezierCurveTo(18, 16, 20 + hairSway, 42, 14 + hairSway, 62);
-      ctx.lineTo(-14 + hairSway * 0.4, 62);
-      ctx.bezierCurveTo(-18, 40, -17, 16, -15, -2);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      // Tablero del auto + volante a la izquierda + radio FM iluminada
-      ctx.fillStyle = '#0a0d1f';
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      ctx.lineTo(0, h - 34);
-      ctx.quadraticCurveTo(cx, h - 46, w, h - 34);
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // Arco superior del volante
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.arc(cx - 64, h - 22, 26, Math.PI * 1.1, Math.PI * 1.9);
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(186, 230, 253, 0.18)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(22, h - 36);
-      ctx.quadraticCurveTo(cx, h - 46, w - 22, h - 36);
-      ctx.stroke();
-
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-      roundedRectPath(ctx, cx - 64, h - 30, 128, 20, 6);
-      ctx.fill();
-      ctx.fillStyle = '#7dd3fc';
-      ctx.font = 'bold 10px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('FM EN VIVO • PEDRODJ', cx, h - 17);
-    }
-
-    _drawHandsPromise(ctx, w, h, pal, t, ox, oy) {
-      const cx = w * 0.5 + ox;
-      const cy = h * 0.54 + oy;
-      const pulse = 1 + Math.sin(t * 3) * 0.08;
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.drawImage(this._sprites.gold, cx - 150 * pulse, cy - 150 * pulse, 300 * pulse, 300 * pulse);
-      ctx.restore();
-
-      // Antebrazo y mano izquierda (Él)
-      ctx.save();
-      ctx.fillStyle = '#edd1c2';
-      ctx.strokeStyle = '#8c584c';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.12, h * 0.88);
-      ctx.quadraticCurveTo(w * 0.30, h * 0.68, cx - 22, cy - 6);
-      ctx.quadraticCurveTo(cx - 4, cy - 12, cx + 10, cy - 2);
-      ctx.quadraticCurveTo(cx + 4, cy + 12, cx - 18, cy + 10);
-      ctx.quadraticCurveTo(w * 0.32, h * 0.76, w * 0.16, h * 0.94);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Manga oscura izquierda
-      ctx.fillStyle = '#1e293b';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.08, h * 0.86);
-      ctx.lineTo(w * 0.26, h * 0.68);
-      ctx.lineTo(w * 0.31, h * 0.77);
-      ctx.lineTo(w * 0.14, h * 0.96);
-      ctx.closePath();
-      ctx.fill();
-
-      // Antebrazo y mano derecha (Ella, dedos entrelazados)
-      ctx.fillStyle = '#f8e2d6';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.88, h * 0.88);
-      ctx.quadraticCurveTo(w * 0.70, h * 0.68, cx + 22, cy - 4);
-      ctx.quadraticCurveTo(cx + 4, cy - 10, cx - 8, cy + 2);
-      ctx.quadraticCurveTo(cx - 2, cy + 14, cx + 20, cy + 11);
-      ctx.quadraticCurveTo(w * 0.68, h * 0.76, w * 0.84, h * 0.94);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Detalle de dedos entrelazados
-      for (let f = -1; f <= 1; f++) {
-        ctx.beginPath();
-        ctx.ellipse(cx + f * 6, cy + 4 + Math.abs(f), 3.4, 5.5, 0.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      // Manga oscura derecha
-      ctx.fillStyle = '#3b1847';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.92, h * 0.86);
-      ctx.lineTo(w * 0.74, h * 0.68);
-      ctx.lineTo(w * 0.69, h * 0.77);
-      ctx.lineTo(w * 0.86, h * 0.96);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-
-      // Aro luminoso e infinito flotando sobre las manos
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.arc(cx, cy - 28, 22 * pulse, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#fef9c3';
-      ctx.font = 'bold 24px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('∞', cx, cy - 27);
-      ctx.restore();
-    }
-
-    _drawParticles(ctx, w, h, t, dt, ox) {
-      const mode = this.config.particles;
-      ctx.save();
-      if (mode !== 'petals') {
-        ctx.globalCompositeOperation = 'screen';
-      }
-
-      for (let i = 0; i < this.floatingParticles.length; i++) {
-        const p = this.floatingParticles[i];
-        p.y += p.vy * dt;
-        p.x += (p.vx + Math.sin(t * 1.5 + p.phase) * 14) * dt;
-        if (p.y < -20) {
-          p.y = h + 15;
-          p.x = (p.x + 97) % w;
-        }
-
-        const drawX = p.x + ox * 0.7;
-        if (mode === 'lanterns') {
-          const sprite = p.warm ? this._sprites.gold : this._sprites.rose;
-          ctx.globalAlpha = 0.85;
-          ctx.drawImage(sprite, drawX - 18, p.y - 18, 36, 36);
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = p.warm ? '#fbbf24' : '#fb7185';
-          roundedRectPath(ctx, drawX - 6, p.y - 8, 12, 16, 3.5);
-          ctx.fill();
-        } else if (mode === 'petals') {
-          ctx.save();
-          ctx.translate(drawX, p.y);
-          ctx.rotate(t + p.phase);
-          ctx.fillStyle = 'rgba(251, 113, 133, 0.72)';
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.r + 2, p.r * 0.6, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        } else {
-          ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.2 + p.phase));
-          const sprite = p.warm ? this._sprites.warm : this._sprites.accent;
-          const sz = p.r * 4.2;
-          ctx.drawImage(sprite, drawX - sz * 0.5, p.y - sz * 0.5, sz, sz);
-        }
-      }
-      ctx.restore();
-    }
-
-    _drawForeground(ctx, w, h, t, dt, ox) {
-      const env = this.config.environment;
-
-      if (env === 'drive_in') {
-        ctx.save();
-        ctx.strokeStyle = '#bae6fd';
-        ctx.lineWidth = 1.4;
-        for (let i = 0; i < this.rainDrops.length; i++) {
-          const d = this.rainDrops[i];
-          d.y += d.speed * dt;
-          if (d.y > h) {
-            d.y = -20;
-            d.x = (d.x + 53) % w;
-          }
-          ctx.globalAlpha = d.alpha;
-          ctx.beginPath();
-          ctx.moveTo(d.x + ox, d.y);
-          ctx.lineTo(d.x + ox - 2, d.y + d.len);
-          ctx.stroke();
-        }
-        ctx.restore();
-      } else if (env === 'cafe_window') {
-        const my = h - 42;
-        for (let idx = 0; idx < 2; idx++) {
-          const mx = (idx === 0 ? w * 0.24 : w * 0.76) + ox;
-          ctx.save();
-          ctx.fillStyle = idx === 0 ? '#1e293b' : '#4c1d3d';
-          roundedRectPath(ctx, mx - 16, my - 18, 32, 24, 6);
-          ctx.fill();
-
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(mx - 4, my - 24);
-          ctx.quadraticCurveTo(mx + Math.sin(t * 2 + idx) * 8, my - 36, mx - 2, my - 48);
-          ctx.stroke();
-          ctx.restore();
-        }
-      }
-    }
-
-    _drawBokeh(ctx, w, h, t, dt, ox) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      for (let i = 0; i < this.bokehOrbs.length; i++) {
-        const b = this.bokehOrbs[i];
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        if (b.y < -b.size) b.y = h + b.size;
-        if (b.x < -b.size) b.x = w + b.size;
-        if (b.x > w + b.size) b.x = -b.size;
-        ctx.globalAlpha = 0.5 + 0.28 * Math.sin(t * 1.4 + b.phase);
-        const sprite = b.warm ? this._sprites.bokehWarm : this._sprites.bokehCool;
-        ctx.drawImage(sprite, b.x + ox - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size);
-      }
-      ctx.restore();
-    }
-
-    _drawPostProcessing(ctx, w, h) {
-      ctx.drawImage(this._vignetteCanvas, 0, 0, w, h);
-
-      if (this.config.cinemaBars) {
-        ctx.fillStyle = 'rgba(4, 5, 14, 0.88)';
-        ctx.fillRect(0, 0, w, 14);
-        ctx.fillRect(0, h - 14, w, 14);
-      }
-    }
-  }
-
-  // =========================================================================
-  // 2. RENDERIZADOR DE BANNERS DE EMISORAS EN VIVO (v5.0 — Audio Reactivo)
-  // =========================================================================
-  const GENRE_THEMES = {
-    perreo: {
-      bg1: '#150526',
-      bg2: '#3b0764',
-      bg3: '#701a75',
-      primary: '#f43f5e',
-      secondary: '#d946ef',
-      highlight: '#fde047',
-      badgeText: 'URBANO & PERREO INTENSO'
-    },
-    pop: {
-      bg1: '#051329',
-      bg2: '#0c2d5e',
-      bg3: '#1e1b4b',
-      primary: '#38bdf8',
-      secondary: '#818cf8',
-      highlight: '#fef08a',
-      badgeText: 'HITS & VIBRAS UNIVERSITARIAS'
-    },
-    merengue: {
-      bg1: '#1f0b05',
-      bg2: '#5c1d0c',
-      bg3: '#78350f',
-      primary: '#fb923c',
-      secondary: '#fbbf24',
-      highlight: '#fef08a',
-      badgeText: 'MERENGUE CLÁSICO & TROPICAL'
-    },
-    romantic: {
-      bg1: '#09061f',
-      bg2: '#240b36',
-      bg3: '#4c1138',
-      primary: '#fb7185',
-      secondary: '#c084fc',
-      highlight: '#fde68a',
-      badgeText: 'BALADAS & DEDICATORIAS'
-    }
-  };
-
-  class RadioBannerRenderer {
-    constructor(canvas, options = {}) {
-      this.canvas = canvas;
-      this.ctx = canvas.getContext('2d', { alpha: false });
-      this.logicalWidth = options.width || canvas.width || 680;
-      this.logicalHeight = options.height || canvas.height || 235;
-      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.canvas.width = Math.round(this.logicalWidth * this.dpr);
-      this.canvas.height = Math.round(this.logicalHeight * this.dpr);
-
-      this.startTime = performance.now();
-      this.rafId = null;
-      this.isVisible = true;
-
-      this.analyser = null;
-      this._freqData = null;
-      this._bands = new Float32Array(12);
-      this._idleBands = new Float32Array(12).fill(0.12);
-
-      this._staticUntil = 0;
-      this._bgCache = {};
-      this._glowSprites = {};
-
-      this.onTogglePlay = options.onTogglePlay || null;
-      this.onSelectBlock = options.onSelectBlock || null;
-
-      this.state = {
-        id: 'manu-fm',
-        freq: '88.9 FM',
-        name: 'Manu FM',
-        genre: 'perreo',
-        slogan: 'La mejor música con perreo intenso',
-        presenter: 'PedroDJ',
-        isPlaying: false,
-        blockType: 'intermedio',
-        blockIndex: 0,
-        totalBlocks: 9,
-        nowPlayingTitle: 'Intermedio 1 • Bienvenida en vivo',
-        elapsedSec: 0,
-        durationSec: 18
-      };
-
-      this._buildBannerCaches();
-
-      if ('IntersectionObserver' in window) {
-        this._observer = new IntersectionObserver((entries) => {
-          this.isVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
-        this._observer.observe(this.canvas);
-      }
-
-      this._onCanvasClick = (e) => {
-        const rect = this.canvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const mx = ((e.clientX - rect.left) / rect.width) * this.logicalWidth;
-        const my = ((e.clientY - rect.top) / rect.height) * this.logicalHeight;
-
-        if (my >= 196 && my <= 220 && mx >= 30 && mx <= this.logicalWidth - 30) {
-          const totalBarW = this.logicalWidth - 60;
-          const idx = Math.min(
-            this.state.totalBlocks - 1,
-            Math.max(0, Math.floor(((mx - 30) / totalBarW) * this.state.totalBlocks))
-          );
-          if (typeof this.onSelectBlock === 'function') {
-            this.onSelectBlock(idx);
-          }
-          return;
-        }
-
-        if (mx >= this.logicalWidth - 190 && my <= 150) {
-          if (typeof this.onTogglePlay === 'function') {
-            this.onTogglePlay();
-          }
-        }
-      };
-
-      this.canvas.style.cursor = 'pointer';
-      this.canvas.addEventListener('click', this._onCanvasClick);
-      this.start();
-    }
-
-    _buildBannerCaches() {
-      const w = this.logicalWidth;
-      const h = this.logicalHeight;
-      const keys = Object.keys(GENRE_THEMES);
-      for (let i = 0; i < keys.length; i++) {
-        const key = keys[i];
-        const theme = GENRE_THEMES[key];
-        const grad = this.ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, theme.bg1);
-        grad.addColorStop(0.55, theme.bg2);
-        grad.addColorStop(1, theme.bg3);
-        this._bgCache[key] = grad;
-        this._glowSprites[key] = createGlowSprite(140, theme.primary + '66', theme.secondary + '22');
-      }
-    }
-
-    attachAnalyser(analyserNode) {
-      this.analyser = analyserNode;
-      if (analyserNode) {
-        this._freqData = new Uint8Array(analyserNode.frequencyBinCount);
-      }
-    }
-
-    triggerStaticGlitch(durationMs = 240) {
-      this._staticUntil = performance.now() + durationMs;
-    }
-
-    updateState(patch = {}) {
-      this.state = { ...this.state, ...patch };
-    }
-
-    start() {
-      if (this.rafId) return;
-      const loop = (now) => {
-        this.rafId = requestAnimationFrame(loop);
-        if (!this.isVisible) return;
-        const t = (now - this.startTime) * 0.001;
-        this.render(t, now);
-      };
-      this.rafId = requestAnimationFrame(loop);
-    }
-
-    destroy() {
-      if (this.rafId) cancelAnimationFrame(this.rafId);
-      if (this._observer) this._observer.disconnect();
-      this.canvas.removeEventListener('click', this._onCanvasClick);
-    }
-
-    _getAudioEnergy(t) {
-      if (!this.state.isPlaying) {
-        return { bass: 0.12, bands: this._idleBands };
-      }
-
-      if (this.analyser && this._freqData) {
-        this.analyser.getByteFrequencyData(this._freqData);
-        let bassSum = 0;
-        for (let i = 0; i < 6; i++) bassSum += this._freqData[i];
-        const bass = bassSum / (6 * 255);
-
-        if (bass > 0.02) {
-          const step = Math.max(1, Math.floor(this._freqData.length / 24));
-          for (let b = 0; b < 12; b++) {
-            this._bands[b] = this._freqData[b * step] / 255;
-          }
-          return { bass, bands: this._bands };
+        if (lanternRafId) {
+          cancelAnimationFrame(lanternRafId);
+          lanternRafId = null;
         }
       }
 
-      const bass = 0.25 + 0.55 * Math.abs(Math.sin(t * 5.2));
-      for (let i = 0; i < 12; i++) {
-        this._bands[i] = 0.18 + 0.65 * Math.abs(Math.sin(t * 7 + i * 0.85));
-      }
-      return { bass, bands: this._bands };
-    }
-
-    _drawFittedText(ctx, text, x, y, maxWidth, ellipsis = true) {
-      if (ctx.measureText(text).width <= maxWidth) {
-        ctx.fillText(text, x, y);
-        return;
-      }
-      if (!ellipsis) {
-        ctx.fillText(text, x, y, maxWidth);
-        return;
-      }
-      let trimmed = text;
-      while (trimmed.length > 3 && ctx.measureText(trimmed + '…').width > maxWidth) {
-        trimmed = trimmed.slice(0, -1);
-      }
-      ctx.fillText(trimmed + '…', x, y);
-    }
-
-    _drawMarqueeText(ctx, text, x, y, maxWidth, t) {
-      const fullW = ctx.measureText(text).width;
-      if (fullW <= maxWidth) {
-        ctx.fillText(text, x, y);
-        return;
-      }
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x, y - 16, maxWidth, 24);
-      ctx.clip();
-      const travel = fullW + 48;
-      const offset = (t * 36) % travel;
-      ctx.fillText(text, x - offset, y);
-      ctx.fillText(text, x - offset + travel, y);
-      ctx.restore();
-    }
-
-    render(t, now) {
-      const ctx = this.ctx;
-      const w = this.logicalWidth;
-      const h = this.logicalHeight;
-      const st = this.state;
-      const genreKey = GENRE_THEMES[st.genre] ? st.genre : 'perreo';
-      const theme = GENRE_THEMES[genreKey];
-      const energy = this._getAudioEnergy(t);
-
-      ctx.save();
-      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-
-      ctx.fillStyle = this._bgCache[genreKey];
-      ctx.fillRect(0, 0, w, h);
-
-      this._drawGenreArtwork(ctx, w, genreKey, theme, t, st.isPlaying, energy);
-
-      const livePulse = st.isPlaying ? (0.55 + 0.45 * Math.sin(t * 5)) : 0.4;
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-      roundedRectPath(ctx, 18, 16, 152, 26, 13);
-      ctx.fill();
-
-      ctx.fillStyle = st.isPlaying ? '#ef4444' : '#94a3b8';
-      ctx.globalAlpha = st.isPlaying ? livePulse : 1;
-      ctx.beginPath();
-      ctx.arc(33, 29, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`${st.isPlaying ? 'EN VIVO' : 'EN ESPERA'} • ${st.freq}`, 44, 33);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-      roundedRectPath(ctx, 180, 16, 214, 26, 13);
-      ctx.fill();
-      ctx.fillStyle = theme.highlight;
-      ctx.font = 'bold 10px Plus Jakarta Sans, sans-serif';
-      this._drawFittedText(ctx, theme.badgeText, 192, 33, 192);
-
-      const leftMaxW = w - 220;
-      const titleUpper = st.name.toUpperCase();
-      ctx.font = '800 30px Cinzel, serif';
-      ctx.globalAlpha = 0.35;
-      ctx.fillStyle = theme.primary;
-      this._drawFittedText(ctx, titleUpper, 21, 83, leftMaxW);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#ffffff';
-      this._drawFittedText(ctx, titleUpper, 20, 82, leftMaxW);
-
-      ctx.fillStyle = '#f1f5f9';
-      ctx.font = 'italic 500 13.5px Plus Jakarta Sans, sans-serif';
-      this._drawFittedText(ctx, `«${st.slogan}»`, 20, 106, leftMaxW);
-
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
-      ctx.strokeStyle = theme.secondary;
-      ctx.lineWidth = 1.2;
-      roundedRectPath(ctx, 20, 118, 224, 26, 13);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = 'bold 11.5px Plus Jakarta Sans, sans-serif';
-      ctx.fillText(`🎙️ Presentada por: ${st.presenter}`, 32, 135);
-
-      ctx.fillStyle = 'rgba(6, 8, 20, 0.82)';
-      roundedRectPath(ctx, 18, 156, w - 36, 64, 14);
-      ctx.fill();
-
-      const isTalk = st.blockType === 'intermedio';
-      ctx.fillStyle = isTalk ? '#fde047' : theme.primary;
-      ctx.font = 'bold 10.5px Plus Jakarta Sans, sans-serif';
-      ctx.fillText(
-        isTalk ? '🎙️ INTERMEDIO DE LOCUCIÓN (CORTINA ACTIVA)' : '🎵 CANCIÓN AL AIRE',
-        30,
-        175
-      );
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 13px Plus Jakarta Sans, sans-serif';
-      this._drawMarqueeText(ctx, st.nowPlayingTitle, 30, 194, w - 135, t);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = 'bold 11px monospace';
-      ctx.fillText(`${formatTimeMMSS(st.elapsedSec)} / ${formatTimeMMSS(st.durationSec)}`, w - 30, 175);
-      ctx.textAlign = 'left';
-
-      const barX = 30;
-      const barY = 204;
-      const totalBarW = w - 60;
-      const gap = 4;
-      const segW = (totalBarW - gap * (st.totalBlocks - 1)) / st.totalBlocks;
-      const blockProgress = st.durationSec > 0 ? Math.min(1, st.elapsedSec / st.durationSec) : 0;
-
-      for (let b = 0; b < st.totalBlocks; b++) {
-        const sx = barX + b * (segW + gap);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-        roundedRectPath(ctx, sx, barY, segW, 6, 3);
-        ctx.fill();
-
-        if (b < st.blockIndex) {
-          ctx.fillStyle = theme.secondary;
-          roundedRectPath(ctx, sx, barY, segW, 6, 3);
-          ctx.fill();
-        } else if (b === st.blockIndex) {
-          ctx.fillStyle = theme.highlight;
-          roundedRectPath(ctx, sx, barY, Math.max(4, segW * blockProgress), 6, 3);
-          ctx.fill();
-        }
-      }
-
-      if (now < this._staticUntil) {
-        this._drawStaticOverlay(ctx, w, h);
-      }
-
-      ctx.strokeStyle = theme.primary;
-      ctx.lineWidth = 1.5;
-      roundedRectPath(ctx, 1, 1, w - 2, h - 2, 18);
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    _drawStaticOverlay(ctx, w, h) {
-      ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-      for (let i = 0; i < 18; i++) {
-        const sy = Math.random() * h;
-        const sh = 2 + Math.random() * 6;
-        ctx.fillRect(0, sy, w, sh);
-      }
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-      ctx.fillRect(0, Math.random() * h, w, 10);
-      ctx.restore();
-    }
-
-    _drawGenreArtwork(ctx, w, genreKey, theme, t, isPlaying, energy) {
-      const cx = w - 115;
-      const cy = 84;
-      const beat = energy.bass;
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.drawImage(this._glowSprites[genreKey], cx - 70, cy - 70, 140, 140);
-      ctx.globalCompositeOperation = 'source-over';
-
-      if (genreKey === 'perreo') {
-        for (let r = 1; r <= 3; r++) {
-          ctx.strokeStyle = r % 2 === 0 ? theme.secondary : theme.primary;
-          ctx.globalAlpha = 0.22 + beat * 0.45;
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 20 + r * 13 + beat * 12, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-        for (let i = 0; i < 12; i++) {
-          const val = energy.bands[i] || 0.15;
-          const bh = 8 + val * 48;
-          ctx.fillStyle = i % 2 === 0 ? theme.primary : theme.secondary;
-          ctx.fillRect(cx - 54 + i * 9, cy + 28 - bh, 6, bh);
-        }
-      } else if (genreKey === 'pop') {
-        ctx.translate(cx, cy);
-        ctx.rotate(isPlaying ? t * (1.2 + beat * 0.6) : 0.3);
-        ctx.fillStyle = '#090d1e';
-        ctx.beginPath();
-        ctx.arc(0, 0, 50 + beat * 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = theme.primary;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-        ctx.beginPath();
-        ctx.arc(0, 0, 35, 0, Math.PI * 1.2);
-        ctx.stroke();
-
-        ctx.fillStyle = theme.secondary;
-        ctx.beginPath();
-        ctx.arc(0, 0, 18, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(0, 0, 4, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (genreKey === 'merengue') {
-        for (let i = 0; i < 10; i++) {
-          const ang = (Math.PI * 2 * i) / 10 + t * 0.6;
-          const bandVal = energy.bands[i % energy.bands.length] || 0.2;
-          const len = 20 + bandVal * 26;
-          ctx.strokeStyle = i % 2 === 0 ? '#fbbf24' : '#fb923c';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(ang) * 16, cy + Math.sin(ang) * 16);
-          ctx.lineTo(cx + Math.cos(ang) * (16 + len), cy + Math.sin(ang) * (16 + len));
-          ctx.stroke();
-        }
-      } else {
-        ctx.strokeStyle = '#fde68a';
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        ctx.arc(cx - 18, cy, 17 + beat * 6, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(cx + 18, cy, 17 + beat * 6, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-  }
-
-  const SCENE_PRESETS = {
-    drive_in_screen: {
-      palette: 'drive_in_sunset',
-      environment: 'drive_in',
-      subject: 'car_interior',
-      particles: 'fireflies',
-      fairyLights: true
-    },
-    couple_closeup: {
-      palette: 'starlight',
-      environment: 'city_lake',
-      subject: 'couple_closeup',
-      particles: 'fireflies',
-      blush: true
-    },
-    lantern_festival: {
-      palette: 'lantern_velitas',
-      environment: 'mountain_overlook',
-      subject: 'couple_back_view',
-      particles: 'lanterns',
-      holdingHands: true
-    },
-    star_observatory: {
-      palette: 'aurora_infinite',
-      environment: 'deep_sky',
-      subject: 'couple_back_view',
-      particles: 'fireflies',
-      constellation: true
-    },
-    pinky_promise: {
-      palette: 'starlight',
-      environment: 'deep_sky',
-      subject: 'hands_promise',
-      particles: 'petals',
-      fireworks: true
-    },
-    cafe_midnight: {
-      palette: 'cafe_cozy',
-      environment: 'cafe_window',
-      subject: 'couple_closeup',
-      particles: 'fireflies',
-      fairyLights: true
-    }
-  };
-
-  global.AnimeArtEngine = {
-    version: '5.0.0',
-    mount(canvasOrId, config = {}) {
-      const el = typeof canvasOrId === 'string' ? document.getElementById(canvasOrId) : canvasOrId;
-      if (!el) return null;
-      const preset = config.preset ? (SCENE_PRESETS[config.preset] || {}) : {};
-      return new SceneRenderer(el, { ...preset, ...config });
-    },
-    mountBanner(canvasOrId, options = {}) {
-      const el = typeof canvasOrId === 'string' ? document.getElementById(canvasOrId) : canvasOrId;
-      if (!el) return null;
-      return new RadioBannerRenderer(el, options);
-    },
-    presets: SCENE_PRESETS
-  };
-})(window);
+      window.addEventListener('pagehide', cleanupDay6Engines);
+      window.addEventListener('beforeunload', cleanupDay6Engines);
+    });
+  </script>
+</body>
+</html>
