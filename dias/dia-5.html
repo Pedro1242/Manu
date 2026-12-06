@@ -541,7 +541,7 @@
       background: rgba(56, 189, 248, 0.24);
     }
 
-    /* ================= NOVELA GRÁFICA 3.0 EN LA RUEDA ESTELAR ================= */
+    /* ================= NOVELA GRÁFICA 3.5 EN LA RUEDA ESTELAR ================= */
     .vn-theater-shell {
       max-width: 680px;
       margin: 18px auto 0;
@@ -1165,11 +1165,11 @@
           <button type="button" class="fair-btn subtle" id="autoRideToggleBtn">🎡 Auto-giro: OFF</button>
         </div>
 
-        <!-- TEATRO DE NOVELA GRÁFICA 3.0 SINCRONIZADO CON LA RUEDA -->
+        <!-- TEATRO DE NOVELA GRÁFICA 3.5 SINCRONIZADO CON LA RUEDA -->
         <div class="vn-theater-shell" id="vnTheaterShell">
           <div class="vn-header-bar">
             <span class="vn-ep-badge">📖 EPISODIO 1 • ENTRE LUCES Y ALTURAS</span>
-            <span class="vn-lap-pill" id="vnLapPill">🎡 Vuelta 1 / 4 • 6m</span>
+            <span class="vn-lap-pill" id="vnLapPill">🎡 Vuelta 1 / 4 • 4m</span>
             <span style="color:#fda4af;" id="vnAffinityPill">💖 Conexión: 100%</span>
           </div>
 
@@ -1179,7 +1179,7 @@
 
           <div class="vn-art-frame">
             <canvas id="vnArtCanvas" width="680" height="300"></canvas>
-            <div class="vn-scene-caption" id="vnSceneCaption">Escena 1 / 18 • Abordando</div>
+            <div class="vn-scene-caption" id="vnSceneCaption">Escena 1 / 17 • Abordando</div>
             <div class="vn-interactive-hint">✨ Toca la escena para lanzar destellos</div>
           </div>
 
@@ -1345,7 +1345,7 @@
       <!-- CUPONERA OFICIAL -->
       <div id="infinityCouponsPanel"></div>
 
-      <!-- PISTA DIARIA -->
+      <!-- PISTA DIARIA (MANU: LIRIOS) -->
       <div id="dailyQuestionBox" data-day-id="dia-5"></div>
     </div>
   </main>
@@ -1356,6 +1356,16 @@
   <script defer src="../js/itadori-feedback.js"></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
+      // ================= UTILIDAD HIDPI RETINA PARA TODOS LOS CANVAS =================
+      const ENGINE_DPR = Math.min(window.devicePixelRatio || 1, 2);
+      function setupHiDPICanvas(canvas, logicalW, logicalH) {
+        canvas.width = logicalW * ENGINE_DPR;
+        canvas.height = logicalH * ENGINE_DPR;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        return ctx;
+      }
+
       // ================= MÚSICA DE FONDO + SINTETIZADOR DE FERIA =================
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
@@ -1706,17 +1716,18 @@
         });
       }, { threshold: 0.05 });
 
-      // ================= ATRACCIÓN 1: LA GRAN RUEDA + MOTOR GRÁFICO 3.0 (NOVELA GRÁFICA) =================
+      // ================= ATRACCIÓN 1: LA GRAN RUEDA & MOTOR GRÁFICO 3.5 (NOVELA GRÁFICA) =================
+      const FERRIS_W = 680;
+      const FERRIS_H = 420;
       const ferrisCanvas = document.getElementById('ferrisCanvas');
       canvasObserver.observe(ferrisCanvas);
-      const fCtx = ferrisCanvas.getContext('2d');
+      const fCtx = setupHiDPICanvas(ferrisCanvas, FERRIS_W, FERRIS_H);
 
       const vnTheaterShell = document.getElementById('vnTheaterShell');
       const vnLapPill = document.getElementById('vnLapPill');
       const vnAffinityPill = document.getElementById('vnAffinityPill');
       const vnProgressFill = document.getElementById('vnProgressFill');
       const vnArtCanvas = document.getElementById('vnArtCanvas');
-      const vnArtCtx = vnArtCanvas.getContext('2d');
       const vnSceneCaption = document.getElementById('vnSceneCaption');
       const vnDialogueBox = document.getElementById('vnDialogueBox');
       const vnSpeakerTag = document.getElementById('vnSpeakerTag');
@@ -1733,13 +1744,10 @@
 
       const VN_LOGICAL_W = 680;
       const VN_LOGICAL_H = 300;
-      const vnDpr = Math.min(window.devicePixelRatio || 1, 2);
-      vnArtCanvas.width = VN_LOGICAL_W * vnDpr;
-      vnArtCanvas.height = VN_LOGICAL_H * vnDpr;
+      const vnArtCtx = setupHiDPICanvas(vnArtCanvas, VN_LOGICAL_W, VN_LOGICAL_H);
 
       const CABIN_COLORS = ['#38bdf8', '#f43f5e', '#fbbf24', '#a855f7', '#34d399', '#fb7185', '#60a5fa', '#facc15'];
 
-      // Guion mejorado del Episodio 1 (18 escenas con ritmo narrativo, sensibilidad y atmósfera)
       const VN_EPISODE_1 = [
         {
           lap: 1, alt: '4m', heightPct: 0.08, art: 'boarding', mood: 'smile', zoom: 1.0,
@@ -1965,7 +1973,6 @@
         }
       }
 
-      // Renderizador Anime 3.0 con iluminación de contorno, anatomía estilizada y sombreado nocturno
       function drawAnimeActor(ctx, {
         x, y, scale = 1, isMale = true, facing = 1,
         mood = 'calm', isSpeaking = false, blushLevel = 0.4, blink = 0, time = 0
@@ -1978,7 +1985,6 @@
         ctx.translate(x, y + breathY);
         ctx.scale(scale, scale);
 
-        // Aura suave cuando el personaje está hablando
         if (isSpeaking) {
           const speakAura = ctx.createRadialGradient(0, -8, 8, 0, -8, 76);
           speakAura.addColorStop(0, isMale ? 'rgba(56, 189, 248, 0.28)' : 'rgba(251, 113, 133, 0.32)');
@@ -1989,7 +1995,6 @@
           ctx.fill();
         }
 
-        // Cabello trasero (para Ella, melena larga con ondas suaves)
         if (!isMale) {
           const backHairGrad = ctx.createLinearGradient(-35, -35, 35, 75);
           backHairGrad.addColorStop(0, '#1e1035');
@@ -2004,13 +2009,11 @@
           ctx.closePath();
           ctx.fill();
 
-          // Rim light magenta en el contorno del cabello
           ctx.strokeStyle = 'rgba(244, 114, 182, 0.42)';
           ctx.lineWidth = 1.6;
           ctx.stroke();
         }
 
-        // Torso / Ropa con volumen y luz de borde
         const coatGrad = ctx.createLinearGradient(-36, 24, 36, 120);
         if (isMale) {
           coatGrad.addColorStop(0, '#162038');
@@ -2032,12 +2035,10 @@
         ctx.closePath();
         ctx.fill();
 
-        // Rim light en hombros
         ctx.strokeStyle = isMale ? 'rgba(56, 189, 248, 0.5)' : 'rgba(251, 191, 36, 0.45)';
         ctx.lineWidth = 1.8;
         ctx.stroke();
 
-        // Detalle de cuello / solapa
         ctx.strokeStyle = isMale ? '#38bdf8' : '#fda4af';
         ctx.lineWidth = 1.8;
         ctx.beginPath();
@@ -2046,7 +2047,6 @@
         ctx.lineTo(10, 29);
         ctx.stroke();
 
-        // Cuello con sombra anatómica
         ctx.fillStyle = '#d49b87';
         ctx.beginPath();
         ctx.roundRect(-7, 13, 14, 18, 5);
@@ -2056,12 +2056,10 @@
         ctx.ellipse(0, 16, 7, 4, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Grupo de Cabeza (con leve inclinación expresiva)
         ctx.save();
         ctx.translate(0, -8);
         ctx.rotate(headTilt);
 
-        // Rostro con contorno anime (mejillas suaves y mentón definido)
         const skinGrad = ctx.createRadialGradient(facing * 6, -4, 4, 0, 0, 30);
         skinGrad.addColorStop(0, '#ffe3d5');
         skinGrad.addColorStop(0.68, '#eab7a2');
@@ -2076,24 +2074,20 @@
         ctx.closePath();
         ctx.fill();
 
-        // Luz cálida de contorno en el lado que mira hacia el centro
         ctx.strokeStyle = isMale ? 'rgba(125, 211, 252, 0.55)' : 'rgba(253, 224, 71, 0.55)';
         ctx.lineWidth = 1.4;
         ctx.stroke();
 
-        // Ojo estilo anime (iris + pupila + brillo)
         const eyeX = facing * 10;
         const eyeY = 1;
         const eyeH = Math.max(0.7, 4.8 * (1 - blink));
 
-        // Esclerótica suave
         ctx.fillStyle = '#f8fafc';
         ctx.beginPath();
         ctx.ellipse(eyeX, eyeY, 5.6, eyeH, 0, 0, Math.PI * 2);
         ctx.fill();
 
         if (blink < 0.75) {
-          // Iris luminoso
           const irisGrad = ctx.createRadialGradient(eyeX, eyeY - 1, 1, eyeX, eyeY, 4.6);
           if (isMale) {
             irisGrad.addColorStop(0, '#e0f2fe');
@@ -2109,20 +2103,17 @@
           ctx.arc(eyeX + facing * 0.6, eyeY, Math.min(3.8, eyeH * 0.9), 0, Math.PI * 2);
           ctx.fill();
 
-          // Pupila
           ctx.fillStyle = '#090d16';
           ctx.beginPath();
           ctx.arc(eyeX + facing * 0.7, eyeY, Math.min(1.6, eyeH * 0.45), 0, Math.PI * 2);
           ctx.fill();
 
-          // Catchlight blanco
           ctx.fillStyle = '#ffffff';
           ctx.beginPath();
           ctx.arc(eyeX + facing * 1.8, eyeY - 1.4, 1.15, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Pestaña superior y ceja expresiva
         ctx.strokeStyle = isMale ? '#334155' : '#1e1035';
         ctx.lineWidth = 2.1;
         ctx.lineCap = 'round';
@@ -2138,7 +2129,6 @@
         ctx.quadraticCurveTo(eyeX, eyeY - 8.5 + browLift, eyeX + 4.5, eyeY - 6.8 + browLift);
         ctx.stroke();
 
-        // Rubor en mejillas
         const effectiveBlush = mood === 'shy' || mood === 'promise' ? Math.max(0.7, blushLevel) : blushLevel * 0.65;
         if (effectiveBlush > 0.12) {
           ctx.fillStyle = `rgba(244, 63, 94, ${effectiveBlush * 0.42})`;
@@ -2147,7 +2137,6 @@
           ctx.fill();
         }
 
-        // Boca expresiva
         const mouthX = facing * 8;
         const mouthY = 12.5;
         ctx.strokeStyle = '#9f4a54';
@@ -2168,7 +2157,6 @@
           ctx.stroke();
         }
 
-        // Cabello frontal / Flequillo con mechones y brillo anime
         if (isMale) {
           const whiteHairGrad = ctx.createLinearGradient(-25, -36, 25, 0);
           whiteHairGrad.addColorStop(0, '#ffffff');
@@ -2187,7 +2175,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // Brillo cian en el flequillo
           ctx.strokeStyle = 'rgba(125, 211, 252, 0.65)';
           ctx.lineWidth = 1.2;
           ctx.stroke();
@@ -2209,7 +2196,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // Halo dorado de brillo en el cabello
           ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
           ctx.lineWidth = 1.3;
           ctx.beginPath();
@@ -2217,13 +2203,11 @@
           ctx.stroke();
         }
 
-        ctx.restore(); // Fin cabeza
-        ctx.restore(); // Fin actor
+        ctx.restore();
+        ctx.restore();
       }
 
-      // Dibuja el interior físico de la cabina VIP alrededor de los personajes
       function drawGondolaInterior(ctx, w, h, t) {
-        // Asiento acolchado inferior
         const seatGrad = ctx.createLinearGradient(0, h - 56, 0, h);
         seatGrad.addColorStop(0, '#3b123e');
         seatGrad.addColorStop(1, '#160722');
@@ -2235,7 +2219,6 @@
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Postes metálicos laterales de la cabina
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
         ctx.lineWidth = 5;
         ctx.beginPath();
@@ -2245,7 +2228,6 @@
         ctx.lineTo(w - 76, 18);
         ctx.stroke();
 
-        // Reflejos sutiles en el vidrio panorámico
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
         const glassGrad = ctx.createLinearGradient(90, 20, 240, 240);
@@ -2262,7 +2244,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Guirnalda superior de luces cálidas dentro de la cabina
         ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -2285,11 +2266,14 @@
         ctx.shadowBlur = 0;
       }
 
-      function renderVnArtLoop() {
+      let lastVnTime = performance.now();
+      function renderVnArtLoop(now = performance.now()) {
         requestAnimationFrame(renderVnArtLoop);
+        const dt = Math.min((now - lastVnTime) / 16.667, 2.5);
+        lastVnTime = now;
         if (!vnActive) return;
 
-        vnFrameTick += 1;
+        vnFrameTick += dt;
         const t = vnFrameTick * 0.016;
         const w = VN_LOGICAL_W;
         const h = VN_LOGICAL_H;
@@ -2310,10 +2294,10 @@
           }
         }
 
-        vnCamZoom += (vnTargetZoom - vnCamZoom) * 0.055;
-        vnAltitudeSmooth += ((scene.heightPct || 0.3) - vnAltitudeSmooth) * 0.04;
+        vnCamZoom += (vnTargetZoom - vnCamZoom) * Math.min(1, 0.055 * dt);
+        vnAltitudeSmooth += ((scene.heightPct || 0.3) - vnAltitudeSmooth) * Math.min(1, 0.04 * dt);
 
-        ctx.setTransform(vnDpr, 0, 0, vnDpr, 0, 0);
+        ctx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
         ctx.clearRect(0, 0, w, h);
         ctx.save();
 
@@ -2323,7 +2307,6 @@
         ctx.scale(vnCamZoom, vnCamZoom);
         ctx.translate(-w / 2, -h / 2);
 
-        // CAPA 0: Cielo crepuscular profundo + Luna creciente + Estrellas
         const bg = ctx.createLinearGradient(0, 0, 0, h);
         if (scene.art === 'summit_fireworks') {
           bg.addColorStop(0, '#07031c');
@@ -2341,7 +2324,6 @@
         ctx.fillStyle = bg;
         ctx.fillRect(-20, -20, w + 40, h + 40);
 
-        // Luna suave en la esquina superior izquierda
         const moonY = 58 + vnAltitudeSmooth * 18;
         const moonGlow = ctx.createRadialGradient(115, moonY, 6, 115, moonY, 58);
         moonGlow.addColorStop(0, 'rgba(254, 249, 195, 0.75)');
@@ -2366,7 +2348,6 @@
           ctx.fill();
         }
 
-        // CAPA 1: Horizonte de edificios y feria con parallax según altura
         const horizonShift = vnAltitudeSmooth * 54;
         ctx.fillStyle = '#090518';
         for (let c = 0; c < 18; c++) {
@@ -2379,10 +2360,9 @@
           ctx.fillStyle = '#090518';
         }
 
-        // Linternas flotantes en vueltas altas
         if (scene.lap >= 3 || scene.art === 'rising') {
           vnLanterns.forEach(l => {
-            l.y -= l.speed;
+            l.y -= l.speed * dt;
             if (l.y < -15) l.y = h + 15;
             const lx = l.x + Math.sin(t * 1.4 + l.phase) * 10;
             const glow = ctx.createRadialGradient(lx, l.y, 1, lx, l.y, l.r * 3.4);
@@ -2396,8 +2376,7 @@
           });
         }
 
-        // Fuegos artificiales en la cima
-        if (scene.art === 'summit_fireworks' && vnFrameTick % 48 === 0) {
+        if (scene.art === 'summit_fireworks' && Math.floor(vnFrameTick) % 48 === 0 && vnSkyFireworks.length < 70) {
           const fx = 130 + Math.random() * (w - 260);
           const fy = 44 + Math.random() * 88;
           const fcol = ['#fbbf24', '#f43f5e', '#38bdf8', '#a855f7'][Math.floor(Math.random() * 4)];
@@ -2406,10 +2385,10 @@
 
         for (let i = vnSkyFireworks.length - 1; i >= 0; i--) {
           const p = vnSkyFireworks[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.03;
-          p.alpha -= 0.017;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 0.03 * dt;
+          p.alpha -= 0.017 * dt;
           if (p.alpha <= 0) {
             vnSkyFireworks.splice(i, 1);
             continue;
@@ -2422,7 +2401,6 @@
           ctx.globalAlpha = 1;
         }
 
-        // CAPA 2: Escenografía y Personajes
         if (scene.art === 'boarding') {
           for (let b = 0; b < 10; b++) {
             const pulse = 0.16 + 0.1 * Math.sin(t * 3 + b);
@@ -2512,72 +2490,115 @@
           drawGondolaInterior(ctx, w, h, t);
 
         } else if (scene.art === 'pinky_promise') {
-          const pulseR = 165 + Math.sin(t * 3.5) * 24;
+          const pulseR = 175 + Math.sin(t * 3.5) * 24;
           const halo = ctx.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, pulseR);
-          halo.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
-          halo.addColorStop(0.5, 'rgba(251, 191, 36, 0.25)');
+          halo.addColorStop(0, 'rgba(56, 189, 248, 0.42)');
+          halo.addColorStop(0.5, 'rgba(251, 191, 36, 0.28)');
           halo.addColorStop(1, 'transparent');
           ctx.fillStyle = halo;
           ctx.fillRect(0, 0, w, h);
 
-          ctx.strokeStyle = '#f8fafc';
-          ctx.lineWidth = 18;
+          // Manga izquierda (Él)
+          ctx.fillStyle = '#0f172a';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(45, 195, 130, 46, 18);
+          ctx.fill();
+          ctx.stroke();
+
+          // Mano izquierda + meñique extendido
+          ctx.fillStyle = '#eab7a2';
+          ctx.beginPath();
+          ctx.roundRect(162, 188, 92, 42, 18);
+          ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 10;
           ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.moveTo(95, 232);
-          ctx.quadraticCurveTo(220, 178, 326, 156);
+          ctx.moveTo(250, 200);
+          ctx.quadraticCurveTo(298, 192, 336, 166);
           ctx.stroke();
 
+          // Manga derecha (Ella)
+          ctx.fillStyle = '#311442';
           ctx.strokeStyle = '#fda4af';
+          ctx.lineWidth = 2.5;
           ctx.beginPath();
-          ctx.moveTo(585, 232);
-          ctx.quadraticCurveTo(460, 178, 354, 156);
+          ctx.roundRect(w - 175, 195, 130, 46, 18);
+          ctx.fill();
           ctx.stroke();
 
+          // Mano derecha + meñique entrelazado
+          ctx.fillStyle = '#f3c4b0';
+          ctx.beginPath();
+          ctx.roundRect(w - 254, 188, 92, 42, 18);
+          ctx.fill();
+          ctx.strokeStyle = '#fda4af';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(w - 250, 200);
+          ctx.quadraticCurveTo(w - 298, 192, 344, 166);
+          ctx.stroke();
+
+          // Sello energético infinito en el enlace
           ctx.save();
-          ctx.translate(340, 156);
+          ctx.translate(w / 2, 152);
           ctx.rotate(t * 0.9);
           ctx.strokeStyle = '#fde047';
-          ctx.lineWidth = 2.5;
-          ctx.setLineDash([8, 6]);
+          ctx.lineWidth = 2.4;
+          ctx.setLineDash([7, 6]);
           ctx.beginPath();
-          ctx.arc(0, 0, 28, 0, Math.PI * 2);
+          ctx.arc(0, 0, 32, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
 
           ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = '#fbbf24';
+          ctx.shadowBlur = 14;
           ctx.font = 'bold 28px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('∞', 340, 165);
+          ctx.fillText('∞', w / 2, 161);
+          ctx.shadowBlur = 0;
+
+          drawGondolaInterior(ctx, w, h, t);
 
         } else if (scene.art === 'cliffhanger') {
-          const sunGlow = ctx.createRadialGradient(w / 2, 145, 10, w / 2, 145, 235);
+          const sunGlow = ctx.createRadialGradient(w / 2, 145, 10, w / 2, 145, 245);
           sunGlow.addColorStop(0, 'rgba(251, 191, 36, 0.38)');
           sunGlow.addColorStop(1, 'transparent');
           ctx.fillStyle = sunGlow;
           ctx.fillRect(0, 0, w, h);
 
+          drawAnimeActor(ctx, {
+            x: 138, y: 215, scale: 0.85, isMale: true, facing: 1,
+            mood: 'smile', isSpeaking: false, blushLevel: 0.7, blink: vnBlinkValue, time: t
+          });
+          drawAnimeActor(ctx, {
+            x: w - 138, y: 218, scale: 0.82, isMale: false, facing: -1,
+            mood: 'smile', isSpeaking: false, blushLevel: 0.7, blink: vnBlinkValue, time: t
+          });
+
           ctx.fillStyle = '#fde68a';
           ctx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('★ TEMPORADA DE DICIEMBRE • CAPÍTULO 01 ★', w / 2, 98);
+          ctx.fillText('★ TEMPORADA DE DICIEMBRE • CAPÍTULO 01 ★', w / 2, 96);
 
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 29px Cinzel, serif';
-          ctx.fillText('ENTRE LUCES Y ALTURAS', w / 2, 146);
+          ctx.font = 'bold 28px Cinzel, serif';
+          ctx.fillText('ENTRE LUCES Y ALTURAS', w / 2, 144);
 
           ctx.fillStyle = '#fda4af';
           ctx.font = '600 15px Plus Jakarta Sans, sans-serif';
-          ctx.fillText(`Conexión alcanzada: ${vnAffinity}% • Continuará 💖`, w / 2, 186);
+          ctx.fillText(`Conexión alcanzada: ${vnAffinity}% • Continuará 💖`, w / 2, 184);
         }
 
-        // CAPA 3: Partículas interactivas (corazones/chispas al tocar)
         for (let i = vnParticles.length - 1; i >= 0; i--) {
           const p = vnParticles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy -= 0.02;
-          p.alpha -= 0.016;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy -= 0.02 * dt;
+          p.alpha -= 0.016 * dt;
           if (p.alpha <= 0) {
             vnParticles.splice(i, 1);
             continue;
@@ -2605,15 +2626,31 @@
       if (downloadVnKeepsakeBtn) {
         downloadVnKeepsakeBtn.addEventListener('click', () => {
           startDayMusic();
+          const exportCanvas = document.createElement('canvas');
+          exportCanvas.width = vnArtCanvas.width;
+          exportCanvas.height = vnArtCanvas.height + 56 * ENGINE_DPR;
+          const eCtx = exportCanvas.getContext('2d');
+          eCtx.fillStyle = '#0d061f';
+          eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+          eCtx.drawImage(vnArtCanvas, 0, 0);
+
+          eCtx.scale(ENGINE_DPR, ENGINE_DPR);
+          eCtx.strokeStyle = '#fbbf24';
+          eCtx.lineWidth = 2;
+          eCtx.strokeRect(4, 4, VN_LOGICAL_W - 8, VN_LOGICAL_H + 48);
+          eCtx.fillStyle = '#fde68a';
+          eCtx.font = 'bold 13px Cinzel, serif';
+          eCtx.textAlign = 'center';
+          eCtx.fillText('05 DE DICIEMBRE • GRAN FERIA NOCTURNA • EPISODIO 1 ∞', VN_LOGICAL_W / 2, VN_LOGICAL_H + 33);
+
           const link = document.createElement('a');
           link.download = 'recuerdo-rueda-estelar-dia5.png';
-          link.href = vnArtCanvas.toDataURL('image/png');
+          link.href = exportCanvas.toDataURL('image/png');
           link.click();
           playCarnivalSfx('gold');
         });
       }
 
-      // Typewriter con cadencia dramática en signos de puntuación
       function typeVnText(fullText, isNarrator) {
         clearTimeout(vnTypingTimer);
         vnFullCurrentText = fullText;
@@ -2658,9 +2695,8 @@
         vnSpeakerTag.textContent = activeData.speaker;
         vnSpeakerTag.className = `vn-speaker-tag ${activeData.role}`;
 
-        // Mostrar recuerdo desbloqueado solo al llegar a la cima de fuegos artificiales o al completar
         if (vnKeepsakeBar) {
-          if (vnSceneIdx >= 9 || fairState.vnCompleted && vnSceneIdx === total - 1) {
+          if (vnSceneIdx >= 9 || (fairState.vnCompleted && vnSceneIdx === total - 1)) {
             vnKeepsakeBar.classList.add('visible');
           } else {
             vnKeepsakeBar.classList.remove('visible');
@@ -2799,8 +2835,8 @@
       ferrisCanvas.addEventListener('pointerdown', (e) => {
         startDayMusic();
         const rect = ferrisCanvas.getBoundingClientRect();
-        const mx = ((e.clientX - rect.left) / rect.width) * ferrisCanvas.width;
-        const my = ((e.clientY - rect.top) / rect.height) * ferrisCanvas.height;
+        const mx = ((e.clientX - rect.left) / rect.width) * FERRIS_W;
+        const my = ((e.clientY - rect.top) / rect.height) * FERRIS_H;
 
         const cx = 340, cy = 205, radius = 140;
         for (let i = 0; i < 8; i++) {
@@ -2817,12 +2853,16 @@
         playCarnivalSfx('pop', 1.25);
       });
 
-      function renderFerrisLoop() {
+      let lastFerrisTime = performance.now();
+      function renderFerrisLoop(now = performance.now()) {
         requestAnimationFrame(renderFerrisLoop);
+        const dt = Math.min((now - lastFerrisTime) / 16.667, 2.5);
+        lastFerrisTime = now;
         if (!visibleCanvases.has('ferrisCanvas') && !vnActive) return;
 
-        const w = ferrisCanvas.width;
-        const h = ferrisCanvas.height;
+        const w = FERRIS_W;
+        const h = FERRIS_H;
+        fCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
         fCtx.clearRect(0, 0, w, h);
 
         const skyGrad = fCtx.createLinearGradient(0, 0, 0, h);
@@ -2832,11 +2872,11 @@
         fCtx.fillStyle = skyGrad;
         fCtx.fillRect(0, 0, w, h);
 
-        const now = Date.now() * 0.002;
+        const pulseTime = now * 0.002;
         for (let s = 0; s < 38; s++) {
           const sx = (s * 97 + 31) % w;
           const sy = (s * 53 + 19) % 280;
-          const alpha = 0.3 + 0.6 * Math.abs(Math.sin(now + s));
+          const alpha = 0.3 + 0.6 * Math.abs(Math.sin(pulseTime + s));
           fCtx.fillStyle = `rgba(255,255,255,${alpha})`;
           fCtx.beginPath();
           fCtx.arc(sx, sy, (s % 2) + 1, 0, Math.PI * 2);
@@ -2860,22 +2900,22 @@
 
         if (vnActive) {
           if (autoRideEnabled) {
-            ferrisAngle += 0.015;
+            ferrisAngle += 0.015 * dt;
             targetFerrisAngle = ferrisAngle;
             if (!vnAwaitingChoice && !vnIsTyping) {
-              autoRideCounter += 1;
+              autoRideCounter += dt;
               if (autoRideCounter > 240) {
                 autoRideCounter = 0;
                 if (vnSceneIdx < VN_EPISODE_1.length - 1) advanceVnStep();
               }
             }
           } else {
-            ferrisAngle += (targetFerrisAngle - ferrisAngle) * 0.06;
+            ferrisAngle += (targetFerrisAngle - ferrisAngle) * Math.min(1, 0.06 * dt);
           }
           const deg = Math.round((ferrisAngle * 180) / Math.PI);
           vnWheelAngleLabel.textContent = `Giro de rueda: ${deg}°`;
         } else {
-          ferrisAngle += 0.0065;
+          ferrisAngle += 0.0065 * dt;
         }
 
         fCtx.strokeStyle = '#475569';
@@ -2916,7 +2956,7 @@
             fCtx.lineTo(rx, ry);
             fCtx.stroke();
           }
-          const glow = Math.sin(now * 2.5 + i) > 0;
+          const glow = Math.sin(pulseTime * 2.5 + i) > 0;
           fCtx.fillStyle = glow ? '#fbbf24' : '#38bdf8';
           fCtx.beginPath();
           fCtx.arc(rx, ry, 3.6, 0, Math.PI * 2);
@@ -2977,10 +3017,10 @@
 
         for (let i = ferrisFireworks.length - 1; i >= 0; i--) {
           const p = ferrisFireworks[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.04;
-          p.alpha -= 0.018;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 0.04 * dt;
+          p.alpha -= 0.018 * dt;
           if (p.alpha <= 0) {
             ferrisFireworks.splice(i, 1);
             continue;
@@ -2996,9 +3036,11 @@
       renderFerrisLoop();
 
       // ================= ATRACCIÓN 2: GALERÍA DE TIRO ARCADE =================
+      const SHOOT_W = 680;
+      const SHOOT_H = 410;
       const shootingCanvas = document.getElementById('shootingCanvas');
       canvasObserver.observe(shootingCanvas);
-      const sCtx = shootingCanvas.getContext('2d');
+      const sCtx = setupHiDPICanvas(shootingCanvas, SHOOT_W, SHOOT_H);
       const galleryTopbar = document.getElementById('galleryTopbar');
       const shootTimerText = document.getElementById('shootTimerText');
       const shootComboText = document.getElementById('shootComboText');
@@ -3031,7 +3073,8 @@
             kind: isGift ? 'gift' : 'balloon',
             color: ['#f43f5e', '#38bdf8', '#fbbf24', '#a855f7', '#34d399'][i],
             points: isGift ? 75 : 30,
-            hitCooldown: 0
+            hitCooldown: 0,
+            spawnScale: 1
           });
         }
         for (let i = 0; i < 5; i++) {
@@ -3047,7 +3090,8 @@
             kind: isGojoDuck ? 'gojo-duck' : 'duck',
             color: isGojoDuck ? '#38bdf8' : '#fde047',
             points: isGojoDuck ? 100 : 35,
-            hitCooldown: 0
+            hitCooldown: 0,
+            spawnScale: 1
           });
         }
       }
@@ -3108,16 +3152,16 @@
 
       shootingCanvas.addEventListener('pointermove', (e) => {
         const rect = shootingCanvas.getBoundingClientRect();
-        crosshair.x = ((e.clientX - rect.left) / rect.width) * shootingCanvas.width;
-        crosshair.y = ((e.clientY - rect.top) / rect.height) * shootingCanvas.height;
+        crosshair.x = ((e.clientX - rect.left) / rect.width) * SHOOT_W;
+        crosshair.y = ((e.clientY - rect.top) / rect.height) * SHOOT_H;
         crosshair.visible = true;
       });
 
       shootingCanvas.addEventListener('pointerdown', (e) => {
         startDayMusic();
         const rect = shootingCanvas.getBoundingClientRect();
-        const mx = ((e.clientX - rect.left) / rect.width) * shootingCanvas.width;
-        const my = ((e.clientY - rect.top) / rect.height) * shootingCanvas.height;
+        const mx = ((e.clientX - rect.left) / rect.width) * SHOOT_W;
+        const my = ((e.clientY - rect.top) / rect.height) * SHOOT_H;
         crosshair = { x: mx, y: my, visible: true };
 
         if (!shootActive) {
@@ -3130,7 +3174,8 @@
           if (t.hitCooldown > 0) continue;
           if (Math.hypot(mx - t.x, my - t.y) <= t.radius + 12) {
             hitAny = true;
-            t.hitCooldown = 58;
+            t.hitCooldown = 55;
+            t.spawnScale = 0;
             shootCombo = Math.min(6, shootCombo + 1);
             if (shootCombo >= 4 && frenzyFrames <= 0) {
               frenzyFrames = 360;
@@ -3155,22 +3200,26 @@
         }
       });
 
-      function renderShootingLoop() {
+      let lastShootTime = performance.now();
+      function renderShootingLoop(now = performance.now()) {
         requestAnimationFrame(renderShootingLoop);
+        const dt = Math.min((now - lastShootTime) / 16.667, 2.5);
+        lastShootTime = now;
         if (!visibleCanvases.has('shootingCanvas') && !shootActive) return;
 
-        const w = shootingCanvas.width;
-        const h = shootingCanvas.height;
+        const w = SHOOT_W;
+        const h = SHOOT_H;
+        sCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
         sCtx.save();
 
         if (shootShake > 0) {
           sCtx.translate((Math.random() - 0.5) * shootShake, (Math.random() - 0.5) * shootShake);
-          shootShake *= 0.82;
+          shootShake *= Math.pow(0.82, dt);
           if (shootShake < 0.4) shootShake = 0;
         }
 
         if (frenzyFrames > 0) {
-          frenzyFrames -= 1;
+          frenzyFrames = Math.max(0, frenzyFrames - dt);
           galleryTopbar.classList.add('frenzy');
           if (frenzyFrames === 0) galleryTopbar.classList.remove('frenzy');
         }
@@ -3188,7 +3237,7 @@
         sCtx.fillStyle = '#1e293b';
         sCtx.fillRect(0, 155, w, 14);
 
-        const waveOffset = Date.now() * 0.005;
+        const waveOffset = now * 0.005;
         sCtx.fillStyle = '#0369a1';
         sCtx.fillRect(0, 305, w, 105);
         sCtx.fillStyle = '#38bdf8';
@@ -3209,19 +3258,23 @@
         for (const t of shootTargets) {
           if (shootActive) {
             const speedBoost = frenzyFrames > 0 ? 1.25 : 1;
-            t.x += t.vx * speedBoost;
-            t.phase += 0.06;
+            t.x += t.vx * speedBoost * dt;
+            t.phase += 0.06 * dt;
             t.y = t.baseY + Math.sin(t.phase) * 7;
             if (t.x > w + 38) t.x = -38;
             if (t.x < -38) t.x = w + 38;
           }
           if (t.hitCooldown > 0) {
-            t.hitCooldown -= 1;
+            t.hitCooldown = Math.max(0, t.hitCooldown - dt);
             continue;
+          }
+          if (t.spawnScale < 1) {
+            t.spawnScale = Math.min(1, t.spawnScale + 0.12 * dt);
           }
 
           sCtx.save();
           sCtx.translate(t.x, t.y);
+          sCtx.scale(t.spawnScale, t.spawnScale);
           if (t.kind === 'balloon' || t.kind === 'gift') {
             sCtx.strokeStyle = 'rgba(255,255,255,0.5)';
             sCtx.beginPath();
@@ -3271,9 +3324,9 @@
 
         for (let i = shootParticles.length - 1; i >= 0; i--) {
           const p = shootParticles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.alpha -= 0.025;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.alpha -= 0.025 * dt;
           if (p.alpha <= 0) {
             shootParticles.splice(i, 1);
             continue;
@@ -3318,9 +3371,11 @@
       renderShootingLoop();
 
       // ================= ATRACCIÓN 3: MARTILLO DE FUERZA (2 FASES) =================
+      const STRIKER_W = 320;
+      const STRIKER_H = 420;
       const strikerCanvas = document.getElementById('strikerCanvas');
       canvasObserver.observe(strikerCanvas);
-      const kCtx = strikerCanvas.getContext('2d');
+      const kCtx = setupHiDPICanvas(strikerCanvas, STRIKER_W, STRIKER_H);
       const strikerBarFill = document.getElementById('strikerBarFill');
       const strikerRankLabel = document.getElementById('strikerRankLabel');
       const strikerInstructionText = document.getElementById('strikerInstructionText');
@@ -3419,34 +3474,38 @@
         }
       });
 
-      function renderStrikerLoop() {
+      let lastStrikerTime = performance.now();
+      function renderStrikerLoop(now = performance.now()) {
         requestAnimationFrame(renderStrikerLoop);
+        const dt = Math.min((now - lastStrikerTime) / 16.667, 2.5);
+        lastStrikerTime = now;
         if (!visibleCanvases.has('strikerCanvas') && strikerPhase === 'aim') return;
 
         if (strikerPhase === 'aim') {
-          gaugeVal += 1.9 * gaugeDir;
+          gaugeVal += 1.9 * gaugeDir * dt;
           if (gaugeVal >= 100) { gaugeVal = 100; gaugeDir = -1; }
           if (gaugeVal <= 0) { gaugeVal = 0; gaugeDir = 1; }
           strikerBarFill.style.width = `${gaugeVal}%`;
-          malletAngle += (-0.9 - malletAngle) * 0.1;
+          malletAngle += (-0.9 - malletAngle) * Math.min(1, 0.1 * dt);
         } else if (strikerPhase === 'boost') {
-          boostFramesLeft -= 1;
-          strikerBarFill.style.width = `${(boostFramesLeft / 150) * 100}%`;
+          boostFramesLeft -= dt;
+          strikerBarFill.style.width = `${Math.max(0, (boostFramesLeft / 150) * 100)}%`;
           if (boostFramesLeft <= 0) {
             finishHammerStrike();
           }
         } else {
-          malletAngle += (-0.9 - malletAngle) * 0.08;
+          malletAngle += (-0.9 - malletAngle) * Math.min(1, 0.08 * dt);
         }
 
-        puckHeight += (targetPuck - puckHeight) * 0.18;
+        puckHeight += (targetPuck - puckHeight) * Math.min(1, 0.18 * dt);
         if (strikerPhase === 'aim') {
-          targetPuck = Math.max(0, targetPuck - 1.1);
+          targetPuck = Math.max(0, targetPuck - 1.1 * dt);
         }
-        if (bellRingTimer > 0) bellRingTimer -= 1;
+        if (bellRingTimer > 0) bellRingTimer = Math.max(0, bellRingTimer - dt);
 
-        const w = strikerCanvas.width;
-        const h = strikerCanvas.height;
+        const w = STRIKER_W;
+        const h = STRIKER_H;
+        kCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
         kCtx.clearRect(0, 0, w, h);
 
         kCtx.fillStyle = blackFlashActive && strikerPhase === 'boost' ? '#1c0612' : '#0b0820';
@@ -3520,10 +3579,10 @@
 
         for (let i = hammerSparks.length - 1; i >= 0; i--) {
           const sp = hammerSparks[i];
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          sp.vy += 0.14;
-          sp.alpha -= 0.03;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vy += 0.14 * dt;
+          sp.alpha -= 0.03 * dt;
           if (sp.alpha <= 0) {
             hammerSparks.splice(i, 1);
             continue;
@@ -3539,9 +3598,11 @@
       renderStrikerLoop();
 
       // ================= ATRACCIÓN 4: MÁQUINA DE GARRA =================
+      const CLAW_W = 680;
+      const CLAW_H = 400;
       const clawCanvas = document.getElementById('clawCanvas');
       canvasObserver.observe(clawCanvas);
-      const cCtx = clawCanvas.getContext('2d');
+      const cCtx = setupHiDPICanvas(clawCanvas, CLAW_W, CLAW_H);
       const clawFeedback = document.getElementById('clawFeedback');
 
       let clawX = 340;
@@ -3598,7 +3659,7 @@
         if (e.buttons !== 1 && e.pointerType === 'mouse') return;
         if (clawPhase !== 'idle') return;
         const rect = clawCanvas.getBoundingClientRect();
-        const mx = ((e.clientX - rect.left) / rect.width) * clawCanvas.width;
+        const mx = ((e.clientX - rect.left) / rect.width) * CLAW_W;
         const target = Math.max(145, Math.min(605, mx));
         clawVelX = (target - clawX) * 0.25;
         clawX = target;
@@ -3619,23 +3680,26 @@
         if (e.key === 'ArrowRight' && moveDir === 1) moveDir = 0;
       });
 
-      function renderClawLoop() {
+      let lastClawTime = performance.now();
+      function renderClawLoop(now = performance.now()) {
         requestAnimationFrame(renderClawLoop);
+        const dt = Math.min((now - lastClawTime) / 16.667, 2.5);
+        lastClawTime = now;
         if (!visibleCanvases.has('clawCanvas') && clawPhase === 'idle') return;
 
-        const w = clawCanvas.width;
-        const h = clawCanvas.height;
+        const w = CLAW_W;
+        const h = CLAW_H;
 
         if (clawPhase === 'idle') {
           if (moveDir !== 0) {
             clawVelX = moveDir * 4.2;
-            clawX = Math.max(145, Math.min(605, clawX + clawVelX));
-            if (Math.random() < 0.25) playCarnivalSfx('claw', 1.1);
+            clawX = Math.max(145, Math.min(605, clawX + clawVelX * dt));
+            if (Math.random() < 0.25 * dt) playCarnivalSfx('claw', 1.1);
           } else {
-            clawVelX *= 0.82;
+            clawVelX *= Math.pow(0.82, dt);
           }
         } else if (clawPhase === 'dropping') {
-          clawDropLen += 5.5;
+          clawDropLen += 5.5 * dt;
           if (clawDropLen >= 265) {
             clawDropLen = 265;
             clawPhase = 'grabbing';
@@ -3658,7 +3722,7 @@
             setTimeout(() => { clawPhase = 'rising'; }, 240);
           }
         } else if (clawPhase === 'rising') {
-          clawDropLen -= 4.8;
+          clawDropLen -= 4.8 * dt;
           if (grabbedItem) {
             grabbedItem.x = clawX;
             grabbedItem.y = 48 + clawDropLen + 26;
@@ -3673,7 +3737,7 @@
             }
           }
         } else if (clawPhase === 'delivering') {
-          clawX += (82 - clawX) * 0.09;
+          clawX += (82 - clawX) * Math.min(1, 0.09 * dt);
           if (grabbedItem) {
             grabbedItem.x = clawX;
             grabbedItem.y = 48 + clawDropLen + 26;
@@ -3694,8 +3758,9 @@
           }
         }
 
-        clawAngle = Math.sin(Date.now() * 0.006) * 0.03 + clawVelX * 0.04;
+        clawAngle = Math.sin(now * 0.006) * 0.03 + clawVelX * 0.04;
 
+        cCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
         cCtx.clearRect(0, 0, w, h);
         cCtx.fillStyle = '#0d0722';
         cCtx.fillRect(0, 0, w, h);
@@ -3778,9 +3843,10 @@
       renderClawLoop();
 
       // ================= ATRACCIÓN 5: RULETA CON PINES FÍSICOS =================
+      const WHEEL_SIZE = 420;
       const wheelCanvas = document.getElementById('wheelCanvas');
       canvasObserver.observe(wheelCanvas);
-      const wCtx = wheelCanvas.getContext('2d');
+      const wCtx = setupHiDPICanvas(wheelCanvas, WHEEL_SIZE, WHEEL_SIZE);
       const spinWheelBtn = document.getElementById('spinWheelBtn');
       const wheelResultBanner = document.getElementById('wheelResultBanner');
 
@@ -3832,19 +3898,22 @@
         triggerWheelSpin(delta > 0.15 ? 0.38 : null);
       });
 
-      function renderWheelLoop() {
+      let lastWheelTime = performance.now();
+      function renderWheelLoop(now = performance.now()) {
         requestAnimationFrame(renderWheelLoop);
+        const dt = Math.min((now - lastWheelTime) / 16.667, 2.5);
+        lastWheelTime = now;
         if (!visibleCanvases.has('wheelCanvas') && !wheelSpinning) return;
 
-        const w = wheelCanvas.width;
-        const h = wheelCanvas.height;
+        const w = WHEEL_SIZE;
+        const h = WHEEL_SIZE;
         const cx = w / 2;
         const cy = h / 2;
         const r = 182;
 
         if (wheelSpinning) {
-          wheelAngle += wheelVel;
-          wheelVel *= 0.985;
+          wheelAngle += wheelVel * dt;
+          wheelVel *= Math.pow(0.985, dt);
 
           const sliceAngle = (Math.PI * 2) / WHEEL_SLICES.length;
           const norm = (((-Math.PI / 2 - wheelAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
@@ -3874,7 +3943,8 @@
           }
         }
 
-        flapperKick *= 0.82;
+        flapperKick *= Math.pow(0.82, dt);
+        wCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
         wCtx.clearRect(0, 0, w, h);
 
         wCtx.fillStyle = '#1e293b';
