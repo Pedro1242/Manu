@@ -1,4 +1,4 @@
-/* js/radio-engine.js — Motor de Radio FM en Vivo + Cortinas Broadcast (4 Emisoras × 9 Bloques) */
+/* js/radio-engine.js — Motor de Radio FM en Vivo + Cortinas Broadcast & Contador de Silencios */
 (function (global) {
   'use strict';
 
@@ -93,21 +93,41 @@
     }
   ];
 
-  // ================= PROCESADOR DE CABINA FM & CORTINAS WEB AUDIO =================
+  // Niveles base de cortina en escala perceptual (Voz = 100%)
+  const BED_PRESETS = [
+    { label: '60%', speakGain: 0.62, silenceMaxGain: 0.94 }, // Por defecto: 60% hablando -> hasta 94% en silencios
+    { label: '75%', speakGain: 0.76, silenceMaxGain: 1.00 }, // Extra: 75% hablando -> hasta 100% en silencios
+    { label: '45%', speakGain: 0.46, silenceMaxGain: 0.82 }  // Suave: 45% hablando -> hasta 82% en silencios
+  ];
+
+  // ================= PROCESADOR DE CABINA FM, CORTINAS & CONTADOR DE SILENCIOS =================
   class RadioSynthBed {
     constructor() {
       this.ctx = null;
       this.masterGain = null;
-      this.compressor = null;
+      this.masterLimiter = null;
+      this.bedCompressor = null;
       this.bedGain = null;
+      this.voiceCompressor = null;
       this.voiceGain = null;
+      this.voiceAnalyser = null;
+      this.voiceTimeData = null;
       this.analyser = null;
+
       this.stepTimer = null;
+      this.silenceMonitorTimer = null;
       this.isRunning = false;
       this.isDucked = false;
+      this.voiceElementConnected = false;
+
+      // Estado del contador de silencios
+      this.silenceMs = 0;
+      this.isVoiceActive = false;
+      this.currentPerceptualPct = 60;
+      this.presetIndex = 0;
+
       this.step = 0;
       this.currentStyle = 'romance';
-      this.bedBoost = 1.0; // 1.0 = Alta (por defecto), 1.35 = Extra
     }
 
     init() {
@@ -116,20 +136,40 @@
         if (!AudioCtx) return null;
         this.ctx = new AudioCtx();
 
+        // Analizador visual principal (espectro del banner)
         this.analyser = this.ctx.createAnalyser();
         this.analyser.fftSize = 128;
         this.analyser.smoothingTimeConstant = 0.80;
 
-        // Compresor tipo broadcast FM para nivelar voz + cortinas con cuerpo y sin saturación
-        this.compressor = this.ctx.createDynamicsCompressor();
-        this.compressor.threshold.value = -18;
-        this.compressor.knee.value = 12;
-        this.compressor.ratio.value = 4;
-        this.compressor.attack.value = 0.005;
-        this.compressor.release.value = 0.18;
+        // Analizador exclusivo para medir actividad de voz y contar silencios
+        this.voiceAnalyser = this.ctx.createAnalyser();
+        this.voiceAnalyser.fftSize = 256;
+        this.voiceAnalyser.smoothingTimeConstant = 0.45;
+        this.voiceTimeData = new Uint8Array(this.voiceAnalyser.frequencyBinCount);
 
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = 0.95;
+        // Compresor dedicado de la cortina (le da pegada y cuerpo sin depender de la voz)
+        this.bedCompressor = this.ctx.createDynamicsCompressor();
+        this.bedCompressor.threshold.value = -22;
+        this.bedCompressor.knee.value = 10;
+        this.bedCompressor.ratio.value = 3.5;
+        this.bedCompressor.attack.value = 0.008;
+        this.bedCompressor.release.value = 0.16;
+
+        // Nivelador suave para la voz del DJ (100% referencia)
+        this.voiceCompressor = this.ctx.createDynamicsCompressor();
+        this.voiceCompressor.threshold.value = -14;
+        this.voiceCompressor.knee.value = 8;
+        this.voiceCompressor.ratio.value = 2.5;
+        this.voiceCompressor.attack.value = 0.004;
+        this.voiceCompressor.release.value = 0.14;
+
+        // Limitador maestro final anti-clipping
+        this.masterLimiter = this.ctx.createDynamicsCompressor();
+        this.masterLimiter.threshold.value = -2.5;
+        this.masterLimiter.knee.value = 3;
+        this.masterLimiter.ratio.value = 12;
+        this.masterLimiter.attack.value = 0.002;
+        this.masterLimiter.release.value = 0.10;
 
         this.bedGain = this.ctx.createGain();
         this.bedGain.gain.value = 0.0001;
@@ -137,12 +177,24 @@
         this.voiceGain = this.ctx.createGain();
         this.voiceGain.gain.value = 1.0;
 
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.98;
+
+        // Enrutamiento separado:
+        // Cortina -> bedCompressor -> bedGain -> analyser -> masterLimiter
+        this.bedCompressor.connect(this.bedGain);
         this.bedGain.connect(this.analyser);
+
+        // Voz -> voiceAnalyser -> voiceCompressor -> voiceGain -> analyser -> masterLimiter
+        this.voiceAnalyser.connect(this.voiceCompressor);
+        this.voiceCompressor.connect(this.voiceGain);
         this.voiceGain.connect(this.analyser);
-        this.analyser.connect(this.compressor);
-        this.compressor.connect(this.masterGain);
+
+        this.analyser.connect(this.masterLimiter);
+        this.masterLimiter.connect(this.masterGain);
         this.masterGain.connect(this.ctx.destination);
       }
+
       if (this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
       }
@@ -152,31 +204,125 @@
     connectMediaElement(audioEl) {
       if (!this.init() || !audioEl) return;
       if (window.location.protocol === 'file:') return;
-      if (audioEl._webAudioRouted) return;
+      if (audioEl._webAudioRouted) {
+        this.voiceElementConnected = true;
+        return;
+      }
       try {
         const src = this.ctx.createMediaElementSource(audioEl);
-        src.connect(this.voiceGain);
+        src.connect(this.voiceAnalyser);
         audioEl._webAudioRouted = true;
-      } catch (e) {}
-    }
-
-    setBedBoost(multiplier) {
-      this.bedBoost = Math.max(0.5, Math.min(1.5, multiplier));
-      if (this.isRunning) {
-        this.setDucking(this.isDucked);
+        this.voiceElementConnected = true;
+      } catch (e) {
+        this.voiceElementConnected = false;
       }
     }
 
-    toggleBedBoost() {
-      const next = this.bedBoost > 1.1 ? 1.0 : 1.35;
-      this.setBedBoost(next);
-      return next;
+    getPreset() {
+      return BED_PRESETS[this.presetIndex] || BED_PRESETS[0];
     }
 
-    _computeTargetGain(isVoiceSpeaking) {
-      // Niveles reforzados: 0.42 bajo la locución de PedroDJ, 0.75 en intro/outro o pista musical
-      const base = isVoiceSpeaking ? 0.42 : 0.75;
-      return Math.min(0.95, base * this.bedBoost);
+    cycleBedPreset() {
+      this.presetIndex = (this.presetIndex + 1) % BED_PRESETS.length;
+      if (this.isRunning) {
+        const p = this.getPreset();
+        const target = this.isDucked ? p.speakGain : p.silenceMaxGain;
+        this.currentPerceptualPct = Math.round(target * 100);
+        if (this.ctx && this.bedGain) {
+          const now = this.ctx.currentTime;
+          this.bedGain.gain.cancelScheduledValues(now);
+          this.bedGain.gain.setTargetAtTime(target, now, 0.18);
+        }
+      }
+      return this.getPreset();
+    }
+
+    getTelemetry() {
+      return {
+        presetLabel: this.getPreset().label,
+        currentPct: this.currentPerceptualPct,
+        silenceSec: (this.silenceMs / 1000).toFixed(1),
+        isSilenceBoosted: this.isRunning && this.isDucked && this.silenceMs >= 260,
+        isVoiceActive: this.isVoiceActive
+      };
+    }
+
+    _measureVoiceRms() {
+      if (!this.voiceAnalyser || !this.voiceTimeData || !this.voiceElementConnected) return 0;
+      this.voiceAnalyser.getByteTimeDomainData(this.voiceTimeData);
+      let sumSq = 0;
+      for (let i = 0; i < this.voiceTimeData.length; i++) {
+        const centered = (this.voiceTimeData[i] - 128) / 128;
+        sumSq += centered * centered;
+      }
+      return Math.sqrt(sumSq / this.voiceTimeData.length);
+    }
+
+    _startSilenceMonitor(audioEl) {
+      this._stopSilenceMonitor();
+      this.silenceMs = 0;
+      this.isVoiceActive = true;
+
+      const TICK_MS = 40;
+      const GRACE_MS = 260;     // Espera 260ms de silencio antes de subir para evitar bombeo entre sílabas
+      const RAMP_SPAN_MS = 850; // Escala gradual durante 850ms adicionales hasta el máximo
+
+      this.silenceMonitorTimer = setInterval(() => {
+        if (!this.isRunning || !this.ctx || !this.bedGain) return;
+        const p = this.getPreset();
+        const now = this.ctx.currentTime;
+
+        // Si estamos en pre-roll o post-roll (isDucked === false), mantener cortina alta
+        if (!this.isDucked) {
+          this.silenceMs = 0;
+          this.isVoiceActive = false;
+          this.currentPerceptualPct = Math.round(p.silenceMaxGain * 100);
+          return;
+        }
+
+        // Si el audio no está enrutado por WebAudio (ej. file://), mantener firme en 60%
+        if (!this.voiceElementConnected || !audioEl || audioEl.paused) {
+          this.currentPerceptualPct = Math.round(p.speakGain * 100);
+          return;
+        }
+
+        const rms = this._measureVoiceRms();
+        const speakingNow = rms > 0.017;
+
+        if (speakingNow) {
+          // El DJ está hablando: reinicia el contador de silencios y baja suavemente al 60%
+          this.silenceMs = 0;
+          this.isVoiceActive = true;
+          this.currentPerceptualPct = Math.round(p.speakGain * 100);
+          this.bedGain.gain.cancelScheduledValues(now);
+          // Constante 0.11s (~250ms de descenso natural, cero cortes bruscos)
+          this.bedGain.gain.setTargetAtTime(p.speakGain, now, 0.11);
+        } else {
+          // El DJ guardó silencio: incrementa contador en ms
+          this.silenceMs = Math.min(9900, this.silenceMs + TICK_MS);
+          this.isVoiceActive = false;
+
+          if (this.silenceMs >= GRACE_MS) {
+            const progress = Math.min(1, (this.silenceMs - GRACE_MS) / RAMP_SPAN_MS);
+            // Curva suave ease-out cuadrática para subir de 60% hasta ~94% sin saltos
+            const eased = 1 - Math.pow(1 - progress, 2);
+            const targetGain = p.speakGain + (p.silenceMaxGain - p.speakGain) * eased;
+            this.currentPerceptualPct = Math.round(targetGain * 100);
+
+            this.bedGain.gain.cancelScheduledValues(now);
+            this.bedGain.gain.setTargetAtTime(targetGain, now, 0.22);
+          }
+        }
+      }, TICK_MS);
+    }
+
+    _stopSilenceMonitor() {
+      if (this.silenceMonitorTimer) {
+        clearInterval(this.silenceMonitorTimer);
+        this.silenceMonitorTimer = null;
+      }
+      this.silenceMs = 0;
+      this.isVoiceActive = false;
     }
 
     playStaticAndJingle(station) {
@@ -201,12 +347,12 @@
       bandpass.Q.value = 2.2;
 
       const noiseGain = this.ctx.createGain();
-      noiseGain.gain.setValueAtTime(0.18, now);
+      noiseGain.gain.setValueAtTime(0.22, now);
       noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
 
       noise.connect(bandpass);
       bandpass.connect(noiseGain);
-      noiseGain.connect(this.compressor);
+      noiseGain.connect(this.masterLimiter);
       noise.start(now);
 
       // 2. Jingle identificador de 4 notas de la emisora
@@ -219,7 +365,7 @@
         osc.frequency.setValueAtTime(freq, t);
 
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(0.18, t + 0.02);
+        g.gain.linearRampToValueAtTime(0.24, t + 0.02);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
 
         osc.connect(g);
@@ -231,29 +377,34 @@
 
     setDucking(isVoiceSpeaking) {
       this.isDucked = Boolean(isVoiceSpeaking);
+      this.silenceMs = 0;
       if (!this.ctx || !this.bedGain) return;
+      const p = this.getPreset();
       const now = this.ctx.currentTime;
-      const target = this._computeTargetGain(this.isDucked);
+      const target = this.isDucked ? p.speakGain : p.silenceMaxGain;
+      this.currentPerceptualPct = Math.round(target * 100);
       this.bedGain.gain.cancelScheduledValues(now);
-      this.bedGain.gain.setTargetAtTime(target, now, 0.18);
+      this.bedGain.gain.setTargetAtTime(target, now, 0.16);
     }
 
-    startBed(station, isVoiceSpeaking = true) {
+    startBed(station, isVoiceSpeaking = true, audioEl = null) {
       if (!this.init()) return;
       this.stopBed(true);
 
       this.currentStyle = (station && station.bedStyle) || 'romance';
       this.isDucked = Boolean(isVoiceSpeaking);
+      const p = this.getPreset();
       const bpm = (station && station.bpm) || 82;
       const stepMs = Math.round((60 / bpm / 2) * 1000);
       this.step = 0;
       this.isRunning = true;
 
       const now = this.ctx.currentTime;
-      const target = this._computeTargetGain(this.isDucked);
+      const target = this.isDucked ? p.speakGain : p.silenceMaxGain;
+      this.currentPerceptualPct = Math.round(target * 100);
       this.bedGain.gain.cancelScheduledValues(now);
-      this.bedGain.gain.setValueAtTime(0.002, now);
-      this.bedGain.gain.linearRampToValueAtTime(target, now + 0.32);
+      this.bedGain.gain.setValueAtTime(0.01, now);
+      this.bedGain.gain.linearRampToValueAtTime(target, now + 0.28);
 
       const tick = () => {
         if (!this.isRunning) return;
@@ -263,10 +414,11 @@
 
       tick();
       this.stepTimer = setInterval(tick, stepMs);
+      this._startSilenceMonitor(audioEl);
     }
 
     _playTone(freq, duration, type, vol, detune = 0) {
-      if (!this.ctx || !this.bedGain) return;
+      if (!this.ctx || !this.bedCompressor) return;
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const filter = this.ctx.createBiquadFilter();
@@ -276,45 +428,45 @@
       osc.frequency.setValueAtTime(freq, now);
       if (detune) osc.detune.setValueAtTime(detune, now);
 
-      // Mayor brillo armónico para que se escuche nítido en cualquier parlante
+      // Rango de frecuencias abierto para presencia real al 60%
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(type === 'sawtooth' ? 1450 : 2600, now);
+      filter.frequency.setValueAtTime(type === 'sawtooth' ? 2200 : 3800, now);
 
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(vol, now + 0.025);
-      g.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      g.gain.linearRampToValueAtTime(vol, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
       osc.connect(filter);
       filter.connect(g);
-      g.connect(this.bedGain);
+      g.connect(this.bedCompressor);
 
       osc.start(now);
       osc.stop(now + duration + 0.02);
     }
 
-    _playPerc(high = true, vol = 0.14) {
-      if (!this.ctx || !this.bedGain) return;
+    _playPerc(high = true, vol = 0.28) {
+      if (!this.ctx || !this.bedCompressor) return;
       const now = this.ctx.currentTime;
-      const len = Math.floor(this.ctx.sampleRate * (high ? 0.05 : 0.12));
+      const len = Math.floor(this.ctx.sampleRate * (high ? 0.055 : 0.13));
       const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
       const data = buf.getChannelData(0);
       for (let i = 0; i < len; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.38));
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.40));
       }
       const src = this.ctx.createBufferSource();
       src.buffer = buf;
 
       const filter = this.ctx.createBiquadFilter();
       filter.type = high ? 'highpass' : 'lowpass';
-      filter.frequency.value = high ? 4600 : 260;
+      filter.frequency.value = high ? 4200 : 280;
 
       const g = this.ctx.createGain();
       g.gain.setValueAtTime(vol, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + (high ? 0.05 : 0.12));
+      g.gain.exponentialRampToValueAtTime(0.001, now + (high ? 0.055 : 0.13));
 
       src.connect(filter);
       filter.connect(g);
-      g.connect(this.bedGain);
+      g.connect(this.bedCompressor);
       src.start(now);
     }
 
@@ -331,13 +483,13 @@
           [130.81, 164.81, 196.00, 246.94]
         ];
         if (beat === 0) {
-          chords[bar].forEach((f, idx) => this._playTone(f, 1.9, 'triangle', 0.21, idx % 2 ? 5 : -5));
-          this._playTone(chords[bar][0] * 0.5, 1.6, 'sine', 0.32);
+          chords[bar].forEach((f, idx) => this._playTone(f, 1.9, 'triangle', 0.36, idx % 2 ? 6 : -6));
+          this._playTone(chords[bar][0] * 0.5, 1.6, 'sine', 0.54);
         }
         if (beat === 3 || beat === 6) {
-          this._playTone(chords[bar][beat === 3 ? 2 : 3] * 2, 0.75, 'sine', 0.15);
+          this._playTone(chords[bar][beat === 3 ? 2 : 3] * 2, 0.80, 'triangle', 0.28);
         }
-        if (beat % 2 === 0) this._playPerc(true, 0.08);
+        if (beat % 2 === 0) this._playPerc(true, 0.18);
       } else if (style === 'chill') {
         // Progresión Indie Nocturna: Am7 -> Fmaj7 -> Cmaj7 -> G6
         const chords = [
@@ -348,23 +500,23 @@
         ];
         const ch = chords[bar];
         const arpNote = ch[beat % ch.length] * (beat >= 4 ? 2 : 1);
-        this._playTone(arpNote, 0.52, 'triangle', 0.20);
+        this._playTone(arpNote, 0.54, 'triangle', 0.36);
         if (beat === 0) {
-          ch.forEach(f => this._playTone(f, 1.6, 'sine', 0.13));
-          this._playTone(ch[0] * 0.5, 1.5, 'sine', 0.32);
+          ch.forEach(f => this._playTone(f, 1.6, 'sine', 0.24));
+          this._playTone(ch[0] * 0.5, 1.5, 'sine', 0.54);
         }
-        if (beat === 2 || beat === 6) this._playPerc(true, 0.11);
+        if (beat === 2 || beat === 6) this._playPerc(true, 0.24);
       } else if (style === 'tropical') {
         // Ritmo alegre de víspera de Velitas (Cumbia / Sabrosura)
         const roots = [146.83, 146.83, 110.00, 110.00];
         const fifths = [220.00, 220.00, 164.81, 164.81];
         const r = roots[bar];
         const f = fifths[bar];
-        if (beat === 0 || beat === 4) this._playTone(r, 0.30, 'triangle', 0.34);
-        if (beat === 2 || beat === 6) this._playTone(f, 0.26, 'triangle', 0.28);
-        if (beat === 1 || beat === 3 || beat === 5 || beat === 7) this._playPerc(true, 0.14);
-        if (beat === 0 || beat === 4) this._playPerc(false, 0.24);
-        if (beat === 3 || beat === 7) this._playTone(r * 2.5, 0.36, 'sawtooth', 0.15);
+        if (beat === 0 || beat === 4) this._playTone(r, 0.32, 'triangle', 0.56);
+        if (beat === 2 || beat === 6) this._playTone(f, 0.28, 'triangle', 0.46);
+        if (beat === 1 || beat === 3 || beat === 5 || beat === 7) this._playPerc(true, 0.28);
+        if (beat === 0 || beat === 4) this._playPerc(false, 0.44);
+        if (beat === 3 || beat === 7) this._playTone(r * 2.5, 0.38, 'sawtooth', 0.28);
       } else {
         // Estilo Infinito / Cósmico (Bm9 -> Gmaj7 -> Em9 -> F#m7)
         const pads = [
@@ -375,11 +527,11 @@
         ];
         const p = pads[bar];
         if (beat === 0) {
-          p.forEach(freq => this._playTone(freq, 2.0, 'triangle', 0.18));
-          this._playTone(p[0] * 0.5, 1.9, 'sine', 0.34);
+          p.forEach(freq => this._playTone(freq, 2.0, 'triangle', 0.32));
+          this._playTone(p[0] * 0.5, 1.9, 'sine', 0.56);
         }
         if (beat % 2 === 1) {
-          this._playTone(p[beat % 4] * 2, 0.60, 'sine', 0.16);
+          this._playTone(p[beat % 4] * 2, 0.62, 'triangle', 0.30);
         }
       }
     }
@@ -387,6 +539,7 @@
     stopBed(immediate = false) {
       this.isRunning = false;
       this.isDucked = false;
+      this._stopSilenceMonitor();
       if (this.stepTimer) {
         clearInterval(this.stepTimer);
         this.stepTimer = null;
@@ -461,8 +614,8 @@
           return;
         }
 
-        // Pill superior de nivel de cortina (x entre 380 y 515, y entre 14 y 42)
-        if (y >= 14 && y <= 42 && x >= 380 && x <= 515) {
+        // Pill superior de nivel de cortina y contador de silencios
+        if (y >= 14 && y <= 42 && x >= 310 && x <= 515) {
           this.engine.toggleBedBoost();
           return;
         }
@@ -496,6 +649,12 @@
       const blk = st.blocks[blkIdx] || st.blocks[0];
       const playing = this.engine.isPlaying;
       const progress = this.engine.getBlockProgress();
+      const telemetry = this.engine.synth ? this.engine.synth.getTelemetry() : {
+        presetLabel: '60%',
+        currentPct: 60,
+        silenceSec: '0.0',
+        isSilenceBoosted: false
+      };
 
       if (playing) this.vinylAngle += dt * 2.5;
 
@@ -533,17 +692,20 @@
       ctx.textAlign = 'left';
       ctx.fillText(playing ? 'EN VIVO • ON AIR' : 'CABINA LISTA', 47, 32);
 
-      // Pill interactivo de nivel de cortina
-      const isExtra = this.engine.synth && this.engine.synth.bedBoost > 1.1;
-      ctx.fillStyle = isExtra ? 'rgba(251, 191, 36, 0.24)' : 'rgba(56, 189, 248, 0.16)';
+      // Pill interactivo: Nivel dinámico de cortina + Contador de silencios
+      const boosted = telemetry.isSilenceBoosted;
+      ctx.fillStyle = boosted ? 'rgba(251, 191, 36, 0.28)' : 'rgba(56, 189, 248, 0.18)';
       ctx.beginPath();
-      ctx.roundRect(382, 16, 130, 24, 12);
+      ctx.roundRect(316, 16, 196, 24, 12);
       ctx.fill();
 
-      ctx.fillStyle = isExtra ? '#fde68a' : '#7dd3fc';
+      ctx.fillStyle = boosted ? '#fde68a' : '#7dd3fc';
       ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(isExtra ? '🎚️ CORTINA: EXTRA' : '🎚️ CORTINA: ALTA', 447, 32);
+      const pillText = (playing && blk.type === 'intermedio')
+        ? `🎚️ CORTINA ${telemetry.currentPct}% • SILENCIO ${telemetry.silenceSec}s`
+        : `🎚️ BASE CORTINA: ${telemetry.presetLabel}`;
+      ctx.fillText(pillText, 414, 32);
       ctx.textAlign = 'left';
 
       // Frecuencia y Nombre
@@ -557,7 +719,7 @@
 
       // Etiqueta de bloque y cortina
       const badgeText = blk.type === 'intermedio'
-        ? '🎙️ LOCUCIÓN PEDRODJ + CORTINA FM'
+        ? `🎙️ LOCUCIÓN PEDRODJ + CORTINA (${telemetry.currentPct}%)`
         : (this.engine.isUsingSyntheticSong ? '🎹 CORTINA MUSICAL EN VIVO' : '🎵 EN REPRODUCCIÓN');
       ctx.fillStyle = '#fde68a';
       ctx.font = '700 10.5px Plus Jakarta Sans, sans-serif';
@@ -718,12 +880,12 @@
         const st = this.getCurrentStation();
         const blk = st.blocks[this.currentBlockIndex];
         if (blk && blk.type === 'intermedio' && this.isPlaying) {
-          // Sube la cortina musical 1.1s al terminar de hablar PedroDJ antes de pasar a la canción
+          // Sube la cortina musical suavemente 1.2s al terminar de hablar PedroDJ antes de la canción
           this.synth.setDucking(false);
           this._clearTimers();
           this.transitionTimer = setTimeout(() => {
             if (this.isPlaying) this.nextBlock(true);
-          }, 1100);
+          }, 1200);
         } else {
           this.nextBlock(true);
         }
@@ -794,7 +956,7 @@
     }
 
     toggleBedBoost() {
-      return this.synth.toggleBedBoost();
+      return this.synth.cycleBedPreset();
     }
 
     getBlockProgress() {
@@ -828,7 +990,7 @@
       this._clearTimers();
       this.isUsingSyntheticSong = true;
       this.syntheticSongStart = performance.now();
-      this.synth.startBed(station, false);
+      this.synth.startBed(station, false, this.audio);
       this._notify();
 
       this.syntheticSongTimer = setTimeout(() => {
@@ -869,9 +1031,9 @@
         }
 
         if (blk.type === 'intermedio') {
-          // 1. Arranca la cortina musical con fuerza durante 650ms de entrada antes de soltar la voz
+          // Arranca la cortina alta (~94%) durante 750ms de entrada antes de soltar la voz al 60%
           this.isPlaying = true;
-          this.synth.startBed(st, false);
+          this.synth.startBed(st, false, this.audio);
           this._notify();
 
           this.preRollTimer = setTimeout(() => {
@@ -882,7 +1044,7 @@
               this.synth.stopBed(true);
               this._notify();
             });
-          }, 650);
+          }, 750);
         } else {
           this.synth.stopBed(false);
           this.audio.play().then(() => {
@@ -942,7 +1104,7 @@
       }
 
       if (blk && blk.type === 'intermedio') {
-        this.synth.startBed(st, true);
+        this.synth.startBed(st, true, this.audio);
       }
 
       this.audio.play().then(() => {
