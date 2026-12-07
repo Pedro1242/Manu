@@ -1,10 +1,10 @@
 /**
- * AnimeArtEngine v5.2.0
- * Motor de ilustración procedural estilo Anime / Webtoon Lo-Fi:
- * - Rostros anime 3/4 armoniosos con inercia secundaria, cacheo offscreen y tinte ambiental
- * - Siluetas vistas desde atrás e interior de auto ilustrados con volumen, ropa y rim-light
- * - Promesa de meñiques anatómica e infinito vectorial luminoso
- * - Layer baking, sprite atlas offscreen, física independiente de framerate (dt) y parallax 2.5D
+ * AnimeArtEngine v6.0.0
+ * Motor de ilustración y audio procedural estilo Anime / Webtoon Lo-Fi:
+ * - Lip-Sync dinámico por fonemas/vocales y actuación de hablante activo (Él / Ella)
+ * - Atmósfera volumétrica (nubes parallax, haces de luz, neblina de horizonte) y toque interactivo
+ * - Rostros anime 3/4 con inercia secundaria, cacheo HiDPI y tinte ambiental
+ * - ProceduralSoundEngine: síntesis Web Audio virtual (voces, música Lo-Fi, lluvia/viento y SFX)
  */
 (function (global) {
   'use strict';
@@ -62,9 +62,11 @@
       warm: '#fbbf24',
       rimLeft: '#7dd3fc',
       rimRight: '#f9a8d4',
-      haze: 'rgba(56, 189, 248, 0.2)',
-      hazeWarm: 'rgba(244, 114, 182, 0.22)',
-      ambientTint: 'rgba(56, 189, 248, 0.08)'
+      haze: 'rgba(56, 189, 248, 0.22)',
+      hazeWarm: 'rgba(244, 114, 182, 0.24)',
+      ambientTint: 'rgba(56, 189, 248, 0.08)',
+      cloudColor: 'rgba(125, 211, 252, 0.06)',
+      beamColor: 'rgba(254, 249, 195, 0.06)'
     },
     drive_in_sunset: {
       skyTop: '#0a051d',
@@ -76,7 +78,9 @@
       rimRight: '#fda4af',
       haze: 'rgba(251, 113, 133, 0.22)',
       hazeWarm: 'rgba(253, 224, 71, 0.2)',
-      ambientTint: 'rgba(251, 113, 133, 0.11)'
+      ambientTint: 'rgba(251, 113, 133, 0.11)',
+      cloudColor: 'rgba(253, 164, 175, 0.07)',
+      beamColor: 'rgba(253, 224, 71, 0.07)'
     },
     lantern_velitas: {
       skyTop: '#080416',
@@ -88,7 +92,9 @@
       rimRight: '#fda4af',
       haze: 'rgba(251, 191, 36, 0.24)',
       hazeWarm: 'rgba(251, 113, 133, 0.22)',
-      ambientTint: 'rgba(251, 191, 36, 0.12)'
+      ambientTint: 'rgba(251, 191, 36, 0.12)',
+      cloudColor: 'rgba(253, 230, 138, 0.06)',
+      beamColor: 'rgba(251, 191, 36, 0.07)'
     },
     cafe_cozy: {
       skyTop: '#120a18',
@@ -100,7 +106,9 @@
       rimRight: '#fda4af',
       haze: 'rgba(245, 158, 11, 0.2)',
       hazeWarm: 'rgba(244, 63, 94, 0.2)',
-      ambientTint: 'rgba(245, 158, 11, 0.11)'
+      ambientTint: 'rgba(245, 158, 11, 0.11)',
+      cloudColor: 'rgba(253, 230, 138, 0.05)',
+      beamColor: 'rgba(253, 230, 138, 0.06)'
     },
     aurora_infinite: {
       skyTop: '#040b1a',
@@ -110,9 +118,11 @@
       warm: '#38bdf8',
       rimLeft: '#6ee7b7',
       rimRight: '#a5b4fc',
-      haze: 'rgba(52, 211, 153, 0.2)',
-      hazeWarm: 'rgba(129, 140, 248, 0.2)',
-      ambientTint: 'rgba(52, 211, 153, 0.11)'
+      haze: 'rgba(52, 211, 153, 0.22)',
+      hazeWarm: 'rgba(129, 140, 248, 0.22)',
+      ambientTint: 'rgba(52, 211, 153, 0.11)',
+      cloudColor: 'rgba(52, 211, 153, 0.08)',
+      beamColor: 'rgba(110, 231, 183, 0.07)'
     }
   };
 
@@ -138,7 +148,449 @@
   ];
 
   // =========================================================================
-  // 1. RENDERIZADOR DE ESCENAS ANIME / NOVELA GRÁFICA (v5.2.0)
+  // 0. MOTOR DE AUDIO VIRTUAL PROCEDURAL (Web Audio API — Cero Archivos)
+  // =========================================================================
+  class ProceduralSoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.masterGain = null;
+      this.musicGain = null;
+      this.ambienceGain = null;
+      this.sfxGain = null;
+      this.voiceGain = null;
+
+      this.muted = false;
+      this.musicPlaying = false;
+      this.currentMood = 'starlight';
+      this.currentAmbience = null;
+
+      this._musicTimer = null;
+      this._chordStep = 0;
+      this._ambienceNodes = [];
+      this._noiseBuffer = null;
+      this._boundStage = null;
+      this._lastSyllableTime = 0;
+
+      this._setupAutoUnlock();
+    }
+
+    _setupAutoUnlock() {
+      const unlock = () => {
+        this.init();
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      };
+      window.addEventListener('pointerdown', unlock, { passive: true });
+      window.addEventListener('keydown', unlock, { passive: true });
+    }
+
+    init() {
+      if (this.ctx) return true;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return false;
+
+      this.ctx = new AudioCtx();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = this.muted ? 0 : 0.85;
+      this.masterGain.connect(this.ctx.destination);
+
+      this.musicGain = this.ctx.createGain();
+      this.musicGain.gain.value = 0.22;
+      this.musicGain.connect(this.masterGain);
+
+      this.ambienceGain = this.ctx.createGain();
+      this.ambienceGain.gain.value = 0.16;
+      this.ambienceGain.connect(this.masterGain);
+
+      this.sfxGain = this.ctx.createGain();
+      this.sfxGain.gain.value = 0.35;
+      this.sfxGain.connect(this.masterGain);
+
+      this.voiceGain = this.ctx.createGain();
+      this.voiceGain.gain.value = 0.28;
+      this.voiceGain.connect(this.masterGain);
+
+      this._noiseBuffer = this._createPinkNoiseBuffer(3);
+      return true;
+    }
+
+    bindStage(stage) {
+      this._boundStage = stage;
+    }
+
+    setMuted(muted) {
+      this.muted = Boolean(muted);
+      if (this.masterGain && this.ctx) {
+        this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.85, this.ctx.currentTime, 0.04);
+      }
+      return this.muted;
+    }
+
+    toggleMute() {
+      return this.setMuted(!this.muted);
+    }
+
+    _createPinkNoiseBuffer(seconds = 3) {
+      const sr = this.ctx.sampleRate;
+      const len = sr * seconds;
+      const buf = this.ctx.createBuffer(1, len, sr);
+      const out = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        b6 = white * 0.115926;
+      }
+      return buf;
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. MÚSICA LO-FI / PIANO ELÉCTRICO AMBIENTAL GENERATIVO
+    // -----------------------------------------------------------------------
+    startMusic(mood = 'starlight') {
+      this.currentMood = mood;
+      if (!this.init()) return;
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      if (this.musicPlaying) return;
+
+      this.musicPlaying = true;
+      this._chordStep = 0;
+
+      const progressions = {
+        starlight: [
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [164.81, 196.00, 246.94, 293.66], // Em7
+          [146.83, 174.61, 220.00, 261.63], // Dm7
+          [130.81, 196.00, 246.94, 329.63]  // Cmaj7
+        ],
+        drive_in_sunset: [
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [130.81, 164.81, 196.00, 246.94], // Cmaj7
+          [196.00, 246.94, 293.66, 329.63]  // G6
+        ],
+        lantern_velitas: [
+          [196.00, 246.94, 293.66, 369.99], // Gmaj7
+          [164.81, 196.00, 246.94, 293.66], // Em7
+          [130.81, 164.81, 196.00, 246.94], // Cmaj7
+          [146.83, 220.00, 261.63, 329.63]  // D9sus4
+        ],
+        cafe_cozy: [
+          [146.83, 174.61, 220.00, 261.63], // Dm7
+          [196.00, 246.94, 293.66, 349.23], // G7
+          [130.81, 164.81, 196.00, 246.94], // Cmaj7
+          [220.00, 261.63, 329.63, 392.00]  // Am7
+        ],
+        aurora_infinite: [
+          [130.81, 196.00, 246.94, 329.63], // Cmaj7
+          [146.83, 220.00, 261.63, 329.63], // Dm9
+          [164.81, 246.94, 293.66, 392.00], // Em7
+          [174.61, 220.00, 261.63, 329.63]  // Fmaj7
+        ]
+      };
+
+      const playStep = () => {
+        if (!this.musicPlaying) return;
+        if (this.ctx && this.ctx.state === 'running' && !this.muted) {
+          const prog = progressions[this.currentMood] || progressions.starlight;
+          const chord = prog[this._chordStep % prog.length];
+          this._playLoFiChord(chord, 3.1);
+          this._chordStep++;
+        }
+        this._musicTimer = setTimeout(playStep, 3200);
+      };
+
+      playStep();
+    }
+
+    stopMusic() {
+      this.musicPlaying = false;
+      clearTimeout(this._musicTimer);
+    }
+
+    _playLoFiChord(freqs, durationSec) {
+      const now = this.ctx.currentTime;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(780, now);
+      filter.frequency.exponentialRampToValueAtTime(340, now + durationSec);
+      filter.connect(this.musicGain);
+
+      // Bajo suave en la fundamental
+      const bassOsc = this.ctx.createOscillator();
+      const bassGain = this.ctx.createGain();
+      bassOsc.type = 'sine';
+      bassOsc.frequency.setValueAtTime(freqs[0] * 0.5, now);
+      bassGain.gain.setValueAtTime(0.0001, now);
+      bassGain.gain.linearRampToValueAtTime(0.32, now + 0.18);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+      bassOsc.connect(bassGain);
+      bassGain.connect(filter);
+      bassOsc.start(now);
+      bassOsc.stop(now + durationSec + 0.05);
+
+      // Arpegio de teclas cálidas tipo Rhodes
+      freqs.forEach((f, idx) => {
+        const delay = idx * 0.085;
+        const osc = this.ctx.createOscillator();
+        const noteGain = this.ctx.createGain();
+        osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(f, now + delay);
+        // Ligero vibrato Lo-Fi
+        osc.detune.setValueAtTime((idx - 1.5) * 4, now + delay);
+
+        noteGain.gain.setValueAtTime(0.0001, now + delay);
+        noteGain.gain.linearRampToValueAtTime(0.16, now + delay + 0.14);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        osc.connect(noteGain);
+        noteGain.connect(filter);
+        osc.start(now + delay);
+        osc.stop(now + durationSec + 0.05);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. AMBIENTE VIRTUAL SEGÚN EL ESCENARIO (Brisa, Lluvia, Café, Cosmos)
+    // -----------------------------------------------------------------------
+    setAmbience(environment) {
+      if (!this.init()) return;
+      if (this.currentAmbience === environment) return;
+      this.stopAmbience();
+      this.currentAmbience = environment;
+
+      const src = this.ctx.createBufferSource();
+      src.buffer = this._noiseBuffer;
+      src.loop = true;
+
+      const filter = this.ctx.createBiquadFilter();
+      const envGain = this.ctx.createGain();
+
+      if (environment === 'drive_in') {
+        // Lluvia suave sobre el parabrisas y techo del auto
+        filter.type = 'bandpass';
+        filter.frequency.value = 1150;
+        filter.Q.value = 0.7;
+        envGain.gain.value = 0.42;
+      } else if (environment === 'cafe_window') {
+        // Murmullo cálido de cafetería nocturna
+        filter.type = 'lowpass';
+        filter.frequency.value = 420;
+        envGain.gain.value = 0.35;
+      } else if (environment === 'deep_sky') {
+        // Brisa etérea de altura
+        filter.type = 'bandpass';
+        filter.frequency.value = 320;
+        filter.Q.value = 1.8;
+        envGain.gain.value = 0.25;
+      } else {
+        // Brisa nocturna junto al lago o mirador (city_lake / mountain_overlook)
+        filter.type = 'bandpass';
+        filter.frequency.value = 460;
+        filter.Q.value = 1.2;
+        envGain.gain.value = 0.32;
+      }
+
+      // Modulación lenta de viento (LFO)
+      const lfo = this.ctx.createOscillator();
+      const lfoGain = this.ctx.createGain();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.16;
+      lfoGain.gain.value = 130;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+
+      src.connect(filter);
+      filter.connect(envGain);
+      envGain.connect(this.ambienceGain);
+
+      src.start();
+      lfo.start();
+      this._ambienceNodes = [src, lfo, filter, envGain, lfoGain];
+    }
+
+    stopAmbience() {
+      for (let i = 0; i < this._ambienceNodes.length; i++) {
+        const node = this._ambienceNodes[i];
+        try {
+          if (typeof node.stop === 'function') node.stop();
+          node.disconnect();
+        } catch (_) {}
+      }
+      this._ambienceNodes = [];
+      this.currentAmbience = null;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. VOCES SINTETIZADAS POR SÍLABA + SINCRONIZACIÓN DE BOCA (LIP-SYNC)
+    // -----------------------------------------------------------------------
+    speakCharacter(speaker, char = 'a') {
+      const normalized = this._normalizeSpeaker(speaker);
+      const cleanChar = String(char || '').toLowerCase();
+
+      // Calcular apertura vocal para mover la boca incluso si el audio aún está desbloqueándose
+      let aperture = 0;
+      if (/[aá]/.test(cleanChar)) aperture = 1.0;
+      else if (/[oó]/.test(cleanChar)) aperture = 0.8;
+      else if (/[eé]/.test(cleanChar)) aperture = 0.62;
+      else if (/[iíuú]/.test(cleanChar)) aperture = 0.44;
+      else if (/[a-zñ]/.test(cleanChar)) aperture = 0.35;
+      else aperture = 0.0;
+
+      if (this._boundStage && typeof this._boundStage.feedSpeech === 'function') {
+        this._boundStage.feedSpeech(normalized, aperture);
+      }
+
+      if (aperture <= 0.05) return;
+      if (!this.init() || this.muted) return;
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+        return;
+      }
+
+      const now = this.ctx.currentTime;
+      if (now - this._lastSyllableTime < 0.048) return;
+      this._lastSyllableTime = now;
+
+      const osc = this.ctx.createOscillator();
+      const formant = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
+
+      let baseFreq = 210;
+      let formantFreq = 950;
+      osc.type = 'triangle';
+
+      if (normalized === 'male') {
+        // Timbre cálido barítono para Él
+        baseFreq = 148 + (Math.random() - 0.5) * 26 + aperture * 16;
+        formantFreq = 720;
+        osc.type = 'triangle';
+      } else if (normalized === 'female') {
+        // Timbre dulce expresivo para Ella
+        baseFreq = 285 + (Math.random() - 0.5) * 34 + aperture * 24;
+        formantFreq = 1280;
+        osc.type = 'sine';
+      } else {
+        // Narrador: toque suave tipo máquina/papel
+        baseFreq = 420 + (Math.random() - 0.5) * 30;
+        formantFreq = 1100;
+        osc.type = 'sine';
+      }
+
+      formant.type = 'bandpass';
+      formant.frequency.setValueAtTime(formantFreq, now);
+      formant.Q.value = 2.2;
+
+      const dur = 0.055;
+      const peak = normalized === 'narrator' ? 0.09 : 0.24;
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.06, now + dur * 0.6);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc.connect(formant);
+      formant.connect(gain);
+      gain.connect(this.voiceGain);
+
+      osc.start(now);
+      osc.stop(now + dur + 0.01);
+    }
+
+    _normalizeSpeaker(raw) {
+      const s = String(raw || '').trim().toLowerCase();
+      if (s === 'male' || s === 'el' || s === 'él') return 'male';
+      if (s === 'female' || s === 'ella') return 'female';
+      return 'narrator';
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. EFECTOS DE SONIDO PROCEDURALES (SFX)
+    // -----------------------------------------------------------------------
+    playSFX(type = 'sparkle') {
+      if (!this.init() || this.muted) return;
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+        return;
+      }
+
+      const now = this.ctx.currentTime;
+
+      if (type === 'choice' || type === 'select') {
+        const notes = [523.25, 659.25, 783.99]; // Do5 - Mi5 - Sol5
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.045);
+          g.gain.setValueAtTime(0.0001, now + i * 0.045);
+          g.gain.linearRampToValueAtTime(0.22, now + i * 0.045 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.045 + 0.34);
+          osc.connect(g);
+          g.connect(this.sfxGain);
+          osc.start(now + i * 0.045);
+          osc.stop(now + i * 0.045 + 0.36);
+        });
+      } else if (type === 'hearts' || type === 'promise') {
+        const notes = [587.33, 739.99, 880.00, 1174.66]; // Re5 - Fa#5 - La5 - Re6
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.06);
+          g.gain.setValueAtTime(0.0001, now + i * 0.06);
+          g.gain.linearRampToValueAtTime(0.2, now + i * 0.06 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.55);
+          osc.connect(g);
+          g.connect(this.sfxGain);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 0.58);
+        });
+      } else if (type === 'next') {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(510, now + 0.09);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.16, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+        osc.connect(g);
+        g.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } else {
+        // 'sparkle' al tocar la escena
+        const notes = [880, 1174.66, 1318.51];
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.03);
+          g.gain.setValueAtTime(0.0001, now + i * 0.03);
+          g.gain.linearRampToValueAtTime(0.14, now + i * 0.03 + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.03 + 0.25);
+          osc.connect(g);
+          g.connect(this.sfxGain);
+          osc.start(now + i * 0.03);
+          osc.stop(now + i * 0.03 + 0.27);
+        });
+      }
+    }
+  }
+
+  // =========================================================================
+  // 1. RENDERIZADOR DE ESCENAS ANIME / NOVELA GRÁFICA (v6.0.0)
   // =========================================================================
   class SceneRenderer {
     constructor(canvas, initialConfig = {}) {
@@ -156,6 +608,19 @@
       this.isBlinking = false;
       this._saccadeTimer = 0;
       this._saccadeOffset = { x: 0, y: 0 };
+
+      // Estado de habla y Lip-Sync en tiempo real
+      this._speech = {
+        speaker: null,       // 'male' | 'female' | 'narrator' | null
+        targetMale: 0,
+        targetFemale: 0,
+        mouthMale: 0,
+        mouthFemale: 0,
+        decayTimer: 0
+      };
+
+      // Partículas interactivas al tocar/clicar la escena
+      this._tapBursts = [];
 
       this._prevFrameCanvas = document.createElement('canvas');
       this._prevFrameCtx = this._prevFrameCanvas.getContext('2d');
@@ -192,6 +657,7 @@
         subject: 'couple_closeup',
         particles: 'fireflies',
         expression: 'smile',
+        speaker: null,
         emote: null,
         closeness: 0.25,
         moon: true,
@@ -203,6 +669,7 @@
         blush: true,
         holdingHands: false,
         bokeh: true,
+        interactiveTap: true,
         seed: 20261206,
         customOverlay: null,
         ...initialConfig
@@ -302,6 +769,15 @@
       waterGrad.addColorStop(0, '#090d24');
       waterGrad.addColorStop(1, '#040612');
 
+      const horizonMistGrad = ctx.createLinearGradient(0, horizonY - 46, 0, horizonY + 12);
+      horizonMistGrad.addColorStop(0, 'rgba(15, 23, 42, 0)');
+      horizonMistGrad.addColorStop(0.65, pal.cloudColor);
+      horizonMistGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+
+      const beamGrad = ctx.createLinearGradient(w * 0.8, 0, w * 0.35, h);
+      beamGrad.addColorStop(0, pal.beamColor);
+      beamGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
       const coatGradL = ctx.createLinearGradient(0, 38, 0, 145);
       coatGradL.addColorStop(0, '#1e293b');
       coatGradL.addColorStop(0.6, '#131b2e');
@@ -349,6 +825,8 @@
         skyGrad,
         mwGrad,
         waterGrad,
+        horizonMistGrad,
+        beamGrad,
         coatGradL,
         coatGradR,
         irisBlue,
@@ -410,7 +888,6 @@
       hctx.clearRect(0, 0, w, h);
       hctx.translate(ox, oy);
 
-      // 1. Oreja externa proporcionada
       hctx.fillStyle = skinShadow;
       hctx.strokeStyle = lineart;
       hctx.lineWidth = 1.3;
@@ -419,7 +896,6 @@
       hctx.fill();
       hctx.stroke();
 
-      // 2. Silueta facial 3/4 armoniosa
       hctx.save();
       hctx.beginPath();
       hctx.moveTo(-dir * 29, -32);
@@ -435,7 +911,6 @@
       hctx.save();
       hctx.clip();
 
-      // Sombra lateral cel-shaded
       hctx.fillStyle = skinShadow;
       hctx.globalAlpha = 0.62;
       hctx.beginPath();
@@ -446,7 +921,6 @@
       hctx.closePath();
       hctx.fill();
 
-      // Sombra proyectada por el flequillo
       hctx.globalAlpha = 0.45;
       hctx.beginPath();
       hctx.moveTo(-36, -38);
@@ -458,18 +932,15 @@
       hctx.fill();
       hctx.globalAlpha = 1;
 
-      // Rubor bajo ambos ojos
       if (blush) {
         const bSprite = blushStrong ? this._sprites.blushStrong : this._sprites.blushSoft;
         hctx.drawImage(bSprite, dir * 14.5 - 15, -1.5, 30, 14);
         hctx.drawImage(bSprite, -dir * 11 - 13, -2, 26, 12);
       }
 
-      // Tinte ambiental de la escena para integrar la piel al entorno nocturno
       hctx.fillStyle = ambientTint;
       hctx.fillRect(-38, -38, 76, 70);
 
-      // Rim light sutil en el borde iluminado del rostro
       hctx.globalCompositeOperation = 'screen';
       hctx.strokeStyle = rimColor;
       hctx.lineWidth = 2.0;
@@ -485,7 +956,6 @@
       hctx.stroke();
       hctx.restore();
 
-      // 3. Corona superior del cabello (estática; las puntas con viento se dibujan encima)
       hctx.save();
       hctx.beginPath();
       hctx.moveTo(-dir * 31.5, -10);
@@ -512,7 +982,6 @@
       hctx.fillStyle = ambientTint;
       hctx.fillRect(-40, -68, 80, 62);
 
-      // Halo anime suave en la coronilla
       hctx.strokeStyle = isFemale ? 'rgba(244, 114, 182, 0.48)' : 'rgba(255, 255, 255, 0.78)';
       hctx.lineWidth = 2.8;
       hctx.lineCap = 'round';
@@ -523,7 +992,6 @@
       hctx.arc(dir * 1, -32, 22, Math.PI * 1.45, Math.PI * 1.64);
       hctx.stroke();
 
-      // Luz de borde en la coronilla
       hctx.globalCompositeOperation = 'screen';
       hctx.strokeStyle = rimColor;
       hctx.lineWidth = 2.1;
@@ -532,7 +1000,6 @@
       hctx.stroke();
       hctx.restore();
 
-      // Contorno exterior de la coronilla (sin cerrar la línea inferior del flequillo)
       hctx.strokeStyle = hairLine;
       hctx.lineWidth = 1.45;
       hctx.lineJoin = 'round';
@@ -608,8 +1075,75 @@
         this._targetPointer.y = 0;
       };
 
+      this._onPointerDown = (e) => {
+        if (!this.config.interactiveTap) return;
+        const rect = this.canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const lx = ((e.clientX - rect.left) / rect.width) * this.logicalWidth;
+        const ly = ((e.clientY - rect.top) / rect.height) * this.logicalHeight;
+        this.spawnTapBurst(lx, ly);
+        if (global.AnimeArtEngine && global.AnimeArtEngine.sound) {
+          global.AnimeArtEngine.sound.playSFX('sparkle');
+        }
+      };
+
       this.canvas.addEventListener('pointermove', this._onPointerMove, { passive: true });
       this.canvas.addEventListener('pointerleave', this._onPointerLeave, { passive: true });
+      this.canvas.addEventListener('pointerdown', this._onPointerDown, { passive: true });
+    }
+
+    spawnTapBurst(x, y) {
+      for (let i = 0; i < 8; i++) {
+        const ang = (Math.PI * 2 * i) / 8 + this._rng() * 0.4;
+        const spd = 28 + this._rng() * 44;
+        this._tapBursts.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 16,
+          life: 1.0,
+          warm: i % 2 === 0
+        });
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // API DE HABLA Y LIP-SYNC EN TIEMPO REAL
+    // -----------------------------------------------------------------------
+    setSpeaker(speaker) {
+      const s = String(speaker || '').trim().toLowerCase();
+      if (s === 'male' || s === 'el' || s === 'él') {
+        this._speech.speaker = 'male';
+      } else if (s === 'female' || s === 'ella') {
+        this._speech.speaker = 'female';
+      } else if (s === 'narrator' || s === 'narrador') {
+        this._speech.speaker = 'narrator';
+      } else {
+        this._speech.speaker = null;
+      }
+      this.config.speaker = this._speech.speaker;
+    }
+
+    feedSpeech(speaker, aperture = 0.7) {
+      this.setSpeaker(speaker);
+      const clamped = Math.max(0, Math.min(1, Number(aperture) || 0));
+      if (this._speech.speaker === 'male') {
+        this._speech.targetMale = clamped;
+        this._speech.targetFemale = 0;
+        this._speech.decayTimer = 0.16;
+      } else if (this._speech.speaker === 'female') {
+        this._speech.targetFemale = clamped;
+        this._speech.targetMale = 0;
+        this._speech.decayTimer = 0.16;
+      } else {
+        this._speech.targetMale = 0;
+        this._speech.targetFemale = 0;
+      }
+    }
+
+    stopSpeech() {
+      this._speech.targetMale = 0;
+      this._speech.targetFemale = 0;
     }
 
     setScene(newConfig = {}, options = {}) {
@@ -633,6 +1167,10 @@
       const prevExpr = this.config.expression;
 
       this.config = { ...this.config, ...resolved };
+
+      if (resolved.speaker !== undefined) {
+        this.setSpeaker(resolved.speaker);
+      }
 
       if (resolved.blush !== undefined) {
         this.config.blush = Boolean(resolved.blush);
@@ -723,6 +1261,14 @@
         tint: rand() > 0.72 ? '#fde047' : (rand() > 0.45 ? '#bae6fd' : '#ffffff')
       }));
 
+      this.clouds = Array.from({ length: 5 }, (_, i) => ({
+        x: (i * 0.24 - 0.1) * w,
+        y: h * (0.14 + rand() * 0.28),
+        rx: 95 + rand() * 75,
+        ry: 18 + rand() * 14,
+        speed: 4 + rand() * 5
+      }));
+
       this.buildings = Array.from({ length: 24 }, (_, i) => {
         const bw = 26 + rand() * 34;
         const bh = 36 + rand() * 78;
@@ -797,6 +1343,7 @@
         this._pointer.x += (this._targetPointer.x - this._pointer.x) * lerp;
         this._pointer.y += (this._targetPointer.y - this._pointer.y) * lerp;
 
+        this._updateSpeech(dt);
         this._updateBlink(dt);
         this._updateSaccades(dt);
         this._updateShootingStar(dt);
@@ -811,6 +1358,20 @@
       clearTimeout(this._emoteTimeout);
       this.canvas.removeEventListener('pointermove', this._onPointerMove);
       this.canvas.removeEventListener('pointerleave', this._onPointerLeave);
+      this.canvas.removeEventListener('pointerdown', this._onPointerDown);
+    }
+
+    _updateSpeech(dt) {
+      if (this._speech.decayTimer > 0) {
+        this._speech.decayTimer -= dt;
+        if (this._speech.decayTimer <= 0) {
+          this._speech.targetMale = 0;
+          this._speech.targetFemale = 0;
+        }
+      }
+      const rate = 1 - Math.exp(-24.0 * dt);
+      this._speech.mouthMale += (this._speech.targetMale - this._speech.mouthMale) * rate;
+      this._speech.mouthFemale += (this._speech.targetFemale - this._speech.mouthFemale) * rate;
     }
 
     _updateBlink(dt) {
@@ -875,7 +1436,7 @@
       ctx.save();
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-      this._drawSky(ctx, w, h, pal, t, px * 4, py * 2.5);
+      this._drawSky(ctx, w, h, pal, t, dt, px * 4, py * 2.5);
       this._drawEnvironment(ctx, w, h, pal, t, px * 8, py * 3);
 
       if (this.config.fireworks) this._drawFireworks(ctx, w, h, t);
@@ -886,6 +1447,7 @@
       this._drawParticles(ctx, w, h, t, dt, px * 16);
       this._drawForeground(ctx, w, h, t, dt, px * 18);
       if (this.config.bokeh) this._drawBokeh(ctx, w, h, t, dt, px * 22);
+      if (this._tapBursts.length > 0) this._drawTapBursts(ctx, dt);
 
       if (typeof this.config.customOverlay === 'function') {
         this.config.customOverlay(ctx, w, h, t, pal);
@@ -906,7 +1468,7 @@
       ctx.restore();
     }
 
-    _drawSky(ctx, w, h, pal, t, ox, oy) {
+    _drawSky(ctx, w, h, pal, t, dt, ox, oy) {
       ctx.fillStyle = this._cachedGradients.skyGrad;
       ctx.fillRect(0, 0, w, h);
 
@@ -919,6 +1481,21 @@
         ctx.restore();
       }
 
+      // Haces de luz volumétricos descendiendo desde la luna / cielo
+      if (this.config.environment !== 'cafe_window') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.fillStyle = this._cachedGradients.beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.72 + ox, 0);
+        ctx.lineTo(w * 0.92 + ox, 0);
+        ctx.lineTo(w * 0.52 + ox * 1.4, h * 0.8);
+        ctx.lineTo(w * 0.18 + ox * 1.4, h * 0.8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
       for (let i = 0; i < this.stars.length; i++) {
         const s = this.stars[i];
         ctx.globalAlpha = 0.25 + 0.75 * Math.abs(Math.sin(t * s.speed + s.phase));
@@ -928,6 +1505,21 @@
         ctx.fill();
       }
       ctx.globalAlpha = 1;
+
+      // Nubes nocturnas translúcidas con deriva suave
+      if (this.config.environment !== 'cafe_window') {
+        ctx.save();
+        ctx.fillStyle = pal.cloudColor;
+        for (let i = 0; i < this.clouds.length; i++) {
+          const c = this.clouds[i];
+          c.x += c.speed * dt;
+          if (c.x - c.rx > w + 40) c.x = -c.rx - 40;
+          ctx.beginPath();
+          ctx.ellipse(c.x + ox * 1.3, c.y + oy * 0.8, c.rx, c.ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
 
       if (this._shootingStar.active) {
         const ss = this._shootingStar;
@@ -1001,6 +1593,11 @@
           w + this._envPadX * 2,
           h + this._envPadY * 2
         );
+
+        // Neblina atmosférica en el horizonte para separar los edificios de los personajes
+        const horizonY = env === 'city_lake' ? h * 0.74 : h * 0.84;
+        ctx.fillStyle = this._cachedGradients.horizonMistGrad;
+        ctx.fillRect(0, horizonY - 46 + oy, w, 58);
       }
 
       if (env === 'city_lake') {
@@ -1013,7 +1610,6 @@
         const moonX = w * 0.8 + ox * 1.2;
         const waterH = h - horizonY;
 
-        // 1. Pasada de reflejo lunar
         ctx.fillStyle = '#fef9c3';
         for (let y = 4; y < waterH; y += 4.5) {
           const wave = Math.sin(y * 0.3 + t * 3.0) * (3 + y * 0.08);
@@ -1025,7 +1621,6 @@
           }
         }
 
-        // 2. Pasada agrupada de reflejos cálidos
         ctx.fillStyle = '#fde047';
         for (let y = 4; y < waterH; y += 4.5) {
           ctx.globalAlpha = 0.14 * Math.max(0, 1 - y / waterH);
@@ -1037,7 +1632,6 @@
           }
         }
 
-        // 3. Pasada agrupada de reflejos fríos
         ctx.fillStyle = '#38bdf8';
         for (let y = 4; y < waterH; y += 4.5) {
           ctx.globalAlpha = 0.14 * Math.max(0, 1 - y / waterH);
@@ -1055,7 +1649,6 @@
         const scrX = (w - scrW) * 0.5 + ox * 0.6;
         const scrY = 20 + oy * 0.4;
 
-        // Soportes metálicos de la pantalla gigante
         ctx.fillStyle = '#070a17';
         ctx.fillRect(scrX + 34, scrY + scrH, 10, 56);
         ctx.fillRect(scrX + scrW - 44, scrY + scrH, 10, 56);
@@ -1074,7 +1667,6 @@
         roundedRectPath(ctx, scrX, scrY, scrW, scrH, 6);
         ctx.fill();
 
-        // Escena romántica proyectada en la pantalla gigante (despejada sobre las cabezas)
         ctx.save();
         roundedRectPath(ctx, scrX, scrY, scrW, scrH, 6);
         ctx.clip();
@@ -1209,27 +1801,35 @@
     }
 
     // =========================================================================
-    // 1. PRIMER PLANO ANIME ARMONIOSO (v5.2.0 — Inercia secundaria + Cache HiDPI)
+    // 1. PRIMER PLANO ANIME CON LIP-SYNC Y ACTUACIÓN DE HABLANTE (v6.0.0)
     // =========================================================================
     _drawAnimeCloseupCouple(ctx, w, h, pal, t, breath, ox, oy) {
       const closeShift = (this.config.closeness || 0) * 26;
-      const leftX = w * 0.335 + closeShift + ox;
-      const rightX = w * 0.665 - closeShift + ox;
+      const maleTalking = this._speech.mouthMale > 0.06 || this._speech.speaker === 'male';
+      const femaleTalking = this._speech.mouthFemale > 0.06 || this._speech.speaker === 'female';
+
+      const leftX = w * 0.335 + closeShift + (maleTalking ? 3.5 : 0) + ox;
+      const rightX = w * 0.665 - closeShift - (femaleTalking ? 3.5 : 0) + ox;
       const baseY = h * 0.56 + breath + oy;
       const bottomExt = Math.max(138, h - baseY + 28);
       const expr = this.config.expression;
 
-      const headLagL = Math.sin(t * 2.1 - 0.38) * 1.4;
-      const headTiltL = Math.sin(t * 1.35) * 0.014;
-      const headLagR = Math.sin(t * 2.1 - 0.45) * 1.45;
-      const headTiltR = -Math.sin(t * 1.35 + 0.5) * 0.014;
+      const talkNodL = this._speech.mouthMale * 1.4;
+      const talkNodR = this._speech.mouthFemale * 1.4;
+      const headLagL = Math.sin(t * 2.1 - 0.38) * 1.4 + talkNodL;
+      const headTiltL = Math.sin(t * 1.35) * 0.014 + (maleTalking ? 0.022 : 0);
+      const headLagR = Math.sin(t * 2.1 - 0.45) * 1.45 + talkNodR;
+      const headTiltR = -Math.sin(t * 1.35 + 0.5) * 0.014 - (femaleTalking ? 0.022 : 0);
 
-      // Resplandores ambientales agrupados
+      // Resplandores ambientales (el hablante activo brilla un poco más)
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = maleTalking ? 1.0 : 0.72;
       ctx.translate(leftX, baseY - 12);
       ctx.fillStyle = this._cachedGradients.glowL;
       ctx.fillRect(-160, -160, 320, 320);
+
+      ctx.globalAlpha = femaleTalking ? 1.0 : 0.72;
       ctx.translate(rightX - leftX, 0);
       ctx.fillStyle = this._cachedGradients.glowR;
       ctx.fillRect(-160, -160, 320, 320);
@@ -1239,10 +1839,8 @@
       ctx.save();
       ctx.translate(leftX, baseY);
 
-      // Torso con chaqueta abierta y camiseta
       this._drawMaleBust(ctx, pal.rimLeft, pal.ambientTint, bottomExt);
 
-      // Cuello limpio con sombra suave de barbilla
       ctx.fillStyle = '#edd1c2';
       ctx.strokeStyle = '#8c584c';
       ctx.lineWidth = 1.35;
@@ -1264,12 +1862,10 @@
       ctx.closePath();
       ctx.fill();
 
-      // Cabeza con inercia secundaria
       ctx.save();
       ctx.translate(0, headLagL);
       ctx.rotate(headTiltL);
 
-      // Cabello trasero (nuca)
       ctx.fillStyle = '#8c9cb0';
       ctx.strokeStyle = '#475569';
       ctx.lineWidth = 1.4;
@@ -1289,6 +1885,7 @@
         hairBase: '#dce4ee',
         hairLine: '#475569',
         irisGrad: this._cachedGradients.irisBlue,
+        mouthOpen: this._speech.mouthMale,
         expr,
         t
       });
@@ -1299,7 +1896,6 @@
       ctx.save();
       ctx.translate(rightX, baseY + 7);
 
-      // Cabello largo trasero cayendo sobre la espalda
       const swayBack = Math.sin(t * 2.1 + 0.8) * 3.0;
       ctx.fillStyle = '#190f24';
       ctx.strokeStyle = '#0d0614';
@@ -1313,10 +1909,8 @@
       ctx.fill();
       ctx.stroke();
 
-      // Torso con suéter suave
       this._drawFemaleBust(ctx, pal.rimRight, pal.ambientTint, bottomExt);
 
-      // Cuello estilizado
       ctx.fillStyle = '#f2d7ca';
       ctx.strokeStyle = '#915c50';
       ctx.lineWidth = 1.35;
@@ -1338,7 +1932,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Cabeza con inercia secundaria
       ctx.save();
       ctx.translate(0, headLagR);
       ctx.rotate(headTiltR);
@@ -1351,11 +1944,11 @@
         hairBase: '#261832',
         hairLine: '#0d0614',
         irisGrad: this._cachedGradients.irisAmber,
+        mouthOpen: this._speech.mouthFemale,
         expr,
         t
       });
 
-      // Mechones frontales largos cayendo con fluidez sobre los hombros
       const swayFront = Math.sin(t * 2.4) * 2.0;
       ctx.fillStyle = '#261832';
       ctx.strokeStyle = '#0d0614';
@@ -1405,7 +1998,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Integración cromática ambiental en camiseta
       ctx.fillStyle = ambientTint;
       ctx.fill();
 
@@ -1505,13 +2097,11 @@
     }
 
     _drawAnimeCharacterHead(ctx, opts) {
-      const { headSprite, dir, isFemale, lineart, hairBase, hairLine, irisGrad, expr, t } = opts;
+      const { headSprite, dir, isFemale, lineart, hairBase, hairLine, irisGrad, mouthOpen, expr, t } = opts;
       const { w, h, ox, oy } = this._headSpriteSize;
 
-      // 1. Sprite pre-horneado (oreja, rostro cel-shaded, rubor, tinte, corona cabello y rim-lights)
       ctx.drawImage(headSprite, -ox, -oy, w, h);
 
-      // 2. Ojos en perspectiva 3/4 equilibrada
       this._drawAnimeEye(ctx, {
         x: -dir * 10.2,
         y: -7.5,
@@ -1538,7 +2128,7 @@
         expr
       });
 
-      // 3. Nariz delicada alineada con el eje facial
+      // Nariz delicada
       const noseX = dir * 2.2;
       ctx.strokeStyle = lineart;
       ctx.lineWidth = 1.25;
@@ -1554,14 +2144,38 @@
       ctx.arc(noseX + dir * 1.1, 4.5, 0.85, 0, Math.PI * 2);
       ctx.fill();
 
-      // 4. Boca expresiva y armoniosa
+      // Boca dinámica con Lip-Sync cuando el personaje está hablando
       const mouthX = dir * 2.4;
       const mouthY = 13.8;
       ctx.strokeStyle = lineart;
       ctx.lineWidth = 1.55;
       ctx.lineCap = 'round';
 
-      if (expr === 'surprised') {
+      if (mouthOpen > 0.14) {
+        const mrx = 2.6 + mouthOpen * 2.4;
+        const mry = 1.2 + mouthOpen * 2.7;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(mouthX - mrx, mouthY);
+        ctx.quadraticCurveTo(mouthX, mouthY - mry * 0.45, mouthX + mrx, mouthY);
+        ctx.quadraticCurveTo(mouthX, mouthY + mry * 1.45, mouthX - mrx, mouthY);
+        ctx.closePath();
+
+        ctx.fillStyle = '#9f1239';
+        ctx.fill();
+        ctx.clip();
+
+        // Lengua suave interior en aperturas amplias
+        if (mouthOpen > 0.45) {
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath();
+          ctx.ellipse(mouthX, mouthY + mry * 0.85, mrx * 0.72, mry * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        ctx.stroke();
+      } else if (expr === 'surprised') {
         ctx.fillStyle = '#e11d48';
         ctx.beginPath();
         ctx.ellipse(mouthX, mouthY + 0.8, 2.3, 3.0, 0, 0, Math.PI * 2);
@@ -1582,7 +2196,7 @@
         ctx.stroke();
       }
 
-      // 5. Puntas dinámicas del flequillo y mechón superior (ahoge) con viento suave
+      // Puntas dinámicas del flequillo y mechón superior (ahoge)
       const sway = Math.sin(t * 2.4) * 1.4;
       ctx.save();
       ctx.fillStyle = hairBase;
@@ -1612,7 +2226,8 @@
       ctx.stroke();
       ctx.restore();
 
-      // 6. Cejas expresivas
+      // Cejas expresivas
+      const talkBrowLift = mouthOpen > 0.2 ? -0.9 : 0;
       const browTilt = expr === 'playful' ? -1.8 : (expr === 'tender' || expr === 'blush' ? 1.2 : 0);
       ctx.save();
       ctx.globalAlpha = 0.86;
@@ -1621,13 +2236,13 @@
       ctx.lineCap = 'round';
 
       ctx.beginPath();
-      ctx.moveTo(-dir * 15.2, -16.2 + browTilt * 0.5);
-      ctx.quadraticCurveTo(-dir * 10.2, -18.2, -dir * 5.0, -16.4 - browTilt * 0.5);
+      ctx.moveTo(-dir * 15.2, -16.2 + browTilt * 0.5 + talkBrowLift);
+      ctx.quadraticCurveTo(-dir * 10.2, -18.2 + talkBrowLift, -dir * 5.0, -16.4 - browTilt * 0.5 + talkBrowLift);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.moveTo(dir * 7.2, -16.4 - browTilt * 0.5);
-      ctx.quadraticCurveTo(dir * 13.8, -18.4, dir * 20.2, -15.8 + browTilt);
+      ctx.moveTo(dir * 7.2, -16.4 - browTilt * 0.5 + talkBrowLift);
+      ctx.quadraticCurveTo(dir * 13.8, -18.4 + talkBrowLift, dir * 20.2, -15.8 + browTilt + talkBrowLift);
       ctx.stroke();
       ctx.restore();
     }
@@ -1648,7 +2263,6 @@
         return;
       }
 
-      // Pliegue sutil del párpado superior
       ctx.strokeStyle = 'rgba(124, 74, 62, 0.4)';
       ctx.lineWidth = 0.95;
       ctx.beginPath();
@@ -1667,11 +2281,9 @@
       ctx.fill();
       ctx.clip();
 
-      // Sombra suave proyectada por las pestañas superiores
       ctx.fillStyle = '#cbd5e1';
       ctx.fillRect(-rx - 2, -ry - 1, (rx + 2) * 2, ry * 0.56 + lidDrop);
 
-      // Iris ovalado vertical mirando hacia su pareja
       const lookX = dir * (isFar ? 0.95 : 1.15) + this._saccadeOffset.x;
       const lookY = 0.35 + this._saccadeOffset.y;
       const irisRx = rx * 0.56;
@@ -1685,13 +2297,11 @@
       ctx.ellipse(0, 0, irisRx, irisRy, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Pupila centrada
       ctx.fillStyle = '#090d1a';
       ctx.beginPath();
       ctx.ellipse(0, -0.1, irisRx * 0.46, irisRy * 0.44, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Reflejo luminoso inferior
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
       ctx.lineWidth = 1.1;
       ctx.beginPath();
@@ -1700,16 +2310,14 @@
 
       ctx.restore();
 
-      // Brillos especulares anclados a la córnea (desplazamiento reducido al 20% para volumen 3D)
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.arc(lookX * 0.2 + dir * irisRx * 0.42, lookY * 0.2 - irisRy * 0.34, irisRx * 0.38, 0, Math.PI * 2);
       ctx.arc(lookX * 0.2 - dir * irisRx * 0.35, lookY * 0.2 + irisRy * 0.36, irisRx * 0.2, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.restore(); // Fin clip apertura ocular
+      ctx.restore();
 
-      // Línea de pestaña superior expresiva
       ctx.strokeStyle = '#0f172a';
       ctx.lineWidth = isFemale ? 2.4 : 2.0;
       ctx.lineCap = 'round';
@@ -1721,7 +2329,6 @@
       }
       ctx.stroke();
 
-      // Línea inferior muy delicada
       ctx.strokeStyle = 'rgba(15, 23, 42, 0.3)';
       ctx.lineWidth = 0.95;
       ctx.beginPath();
@@ -1795,7 +2402,7 @@
     }
 
     // =========================================================================
-    // 2. SILUETAS VISTAS DESDE ATRÁS ILUSTRADAS (v5.2.0)
+    // 2. SILUETAS VISTAS DESDE ATRÁS ILUSTRADAS
     // =========================================================================
     _drawCoupleSceneryView(ctx, w, h, pal, t, breath, ox, oy) {
       const cx = w * 0.5 + ox;
@@ -1803,7 +2410,6 @@
       const bottomExt = Math.max(96, h - baseY + 24);
       const sway = Math.sin(t * 2.1) * 3.5;
 
-      // Resplandor ambiental detrás de ambos
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
       ctx.translate(cx, baseY - 22);
@@ -1811,7 +2417,6 @@
       ctx.fillRect(-155, -155, 310, 310);
       ctx.restore();
 
-      // Baranda del mirador con reflejo sutil
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -1819,7 +2424,7 @@
       ctx.lineTo(w, baseY + 34);
       ctx.stroke();
 
-      // ==================== ÉL (Izquierda, de espaldas) ====================
+      // ÉL
       ctx.save();
       ctx.translate(cx - 34, baseY);
 
@@ -1875,7 +2480,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Cabeza y cabello plateado-ceniza visto desde atrás
       ctx.fillStyle = '#cbd5e1';
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 1.5;
@@ -1920,7 +2524,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // ==================== ELLA (Derecha, de espaldas) ====================
+      // ELLA
       ctx.save();
       ctx.translate(cx + 28, baseY + 3);
 
@@ -1955,7 +2559,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Melena larga oscura en capas cayendo sobre la espalda
       ctx.fillStyle = '#241630';
       ctx.strokeStyle = '#0d0614';
       ctx.lineWidth = 1.5;
@@ -2001,7 +2604,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Brazos y manos entrelazadas entre ambos
       if (this.config.holdingHands) {
         ctx.fillStyle = '#182238';
         ctx.strokeStyle = '#090d1a';
@@ -2039,14 +2641,13 @@
     }
 
     // =========================================================================
-    // 3. INTERIOR DEL AUTO ILUSTRADO (v5.2.0 — Encuadre despejado con pantalla)
+    // 3. INTERIOR DEL AUTO ILUSTRADO
     // =========================================================================
     _drawCarInteriorCouple(ctx, w, h, pal, t, breath, ox, oy) {
       const cx = w * 0.5 + ox;
       const baseY = h * 0.78 + breath + oy;
       const hairSway = Math.sin(t * 2.0) * 1.8;
 
-      // Pilares A inclinados del parabrisas
       ctx.fillStyle = '#05060f';
       ctx.beginPath();
       ctx.moveTo(0, 0);
@@ -2064,7 +2665,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Techo superior y espejo retrovisor central compacto
       ctx.fillRect(0, 0, w, 12);
       ctx.fillRect(cx - 3, 12, 6, 8);
       ctx.fillStyle = '#0f172a';
@@ -2074,7 +2674,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Respaldos de asientos y reposacabezas
       ctx.fillStyle = '#090c1d';
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
       ctx.lineWidth = 1.2;
@@ -2085,7 +2684,7 @@
       ctx.fill();
       ctx.stroke();
 
-      // --- ÉL (Asiento izquierdo) ---
+      // ÉL
       ctx.save();
       ctx.translate(cx - 56, baseY - 46);
       ctx.rotate(0.05);
@@ -2146,7 +2745,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // --- ELLA (Asiento derecho) ---
+      // ELLA
       ctx.save();
       ctx.translate(cx + 54, baseY - 42);
       ctx.rotate(-0.06);
@@ -2188,7 +2787,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // Tablero del auto + volante + radio FM iluminada
+      // Tablero y volante
       ctx.fillStyle = '#0a0d1f';
       ctx.beginPath();
       ctx.moveTo(0, h);
@@ -2217,11 +2816,11 @@
       ctx.fillStyle = '#7dd3fc';
       ctx.font = 'bold 10px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('FM EN VIVO • PEDRODJ', cx, h - 17);
+      ctx.fillText('NOCHE ESTELAR • AUTOCINE', cx, h - 17);
     }
 
     // =========================================================================
-    // 4. PROMESA DE MEÑIQUES + INFINITO VECTORIAL LUMINOSO (v5.2.0)
+    // 4. PROMESA DE MEÑIQUES + INFINITO VECTORIAL LUMINOSO
     // =========================================================================
     _drawHandsPromise(ctx, w, h, pal, t, ox, oy) {
       const cx = w * 0.5 + ox;
@@ -2229,7 +2828,6 @@
       const pulse = 1 + Math.sin(t * 2.8) * 0.06;
       const claspBob = Math.sin(t * 2.1) * 1.5;
 
-      // Halo cálido detrás de la unión
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
       ctx.drawImage(this._sprites.gold, cx - 140 * pulse, cy - 150 * pulse, 280 * pulse, 280 * pulse);
@@ -2238,14 +2836,13 @@
       ctx.save();
       ctx.translate(0, claspBob);
 
-      // --- 1. ANTEBRAZO Y MANO IZQUIERDA (Él) ---
+      // Mano izquierda (Él)
       ctx.fillStyle = '#edd1c2';
       ctx.strokeStyle = '#8c584c';
       ctx.lineWidth = 1.5;
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
 
-      // Palma y muñeca izquierda
       ctx.beginPath();
       ctx.moveTo(w * 0.14, h * 0.92);
       ctx.bezierCurveTo(w * 0.27, h * 0.78, cx - 54, cy + 8, cx - 22, cy - 2);
@@ -2256,7 +2853,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Dedos cerrados de la mano izquierda (índice, medio, anular recogidos con volumen)
       ctx.fillStyle = '#e2beac';
       for (let i = 0; i < 3; i++) {
         const fx = cx - 21 + i * 3.5;
@@ -2267,7 +2863,6 @@
         ctx.stroke();
       }
 
-      // Meñique izquierdo extendido y curvado hacia arriba formando el gancho inferior
       ctx.fillStyle = '#edd1c2';
       ctx.beginPath();
       ctx.moveTo(cx - 16, cy - 1);
@@ -2278,7 +2873,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Manga oscura izquierda con puño suavizado
       ctx.fillStyle = '#182238';
       ctx.strokeStyle = '#090d1a';
       ctx.beginPath();
@@ -2290,11 +2884,10 @@
       ctx.fill();
       ctx.stroke();
 
-      // --- 2. ANTEBRAZO Y MANO DERECHA (Ella) ---
+      // Mano derecha (Ella)
       ctx.fillStyle = '#f8e2d6';
       ctx.strokeStyle = '#8c584c';
 
-      // Palma y muñeca derecha
       ctx.beginPath();
       ctx.moveTo(w * 0.86, h * 0.92);
       ctx.bezierCurveTo(w * 0.73, h * 0.78, cx + 54, cy + 8, cx + 22, cy - 2);
@@ -2305,7 +2898,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Dedos cerrados de la mano derecha
       ctx.fillStyle = '#ebd0c3';
       for (let i = 0; i < 3; i++) {
         const fx = cx + 21 - i * 3.5;
@@ -2316,7 +2908,6 @@
         ctx.stroke();
       }
 
-      // Meñique derecho enganchado por encima del izquierdo (promesa sellada)
       ctx.fillStyle = '#f8e2d6';
       ctx.beginPath();
       ctx.moveTo(cx + 16, cy - 2);
@@ -2327,7 +2918,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Manga ciruela derecha con puño suavizado
       ctx.fillStyle = '#43194d';
       ctx.strokeStyle = '#14071c';
       ctx.beginPath();
@@ -2339,15 +2929,14 @@
       ctx.fill();
       ctx.stroke();
 
-      // Destello puntual en el cruce de ambos meñiques
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
       ctx.drawImage(this._sprites.star, cx - 14, cy - 16, 28, 28);
       ctx.restore();
 
-      ctx.restore(); // Fin claspBob
+      ctx.restore();
 
-      // --- 3. INFINITO VECTORIAL LUMINOSO (Lemniscata Bézier + Partícula orbital) ---
+      // Infinito vectorial luminoso
       const iy = cy - 42;
       const rx = 26 * pulse;
       const ry = 13 * pulse;
@@ -2365,19 +2954,16 @@
         ctx.bezierCurveTo(cx - rx * 1.35, iy + ry * 1.15, cx - rx * 0.55, iy + ry * 1.45, cx, iy);
       };
 
-      // Halo dorado exterior
       ctx.strokeStyle = 'rgba(251, 191, 36, 0.38)';
       ctx.lineWidth = 6.5;
       drawInfinityPath();
       ctx.stroke();
 
-      // Trazo principal luminoso
       ctx.strokeStyle = '#fef08a';
       ctx.lineWidth = 2.4;
       drawInfinityPath();
       ctx.stroke();
 
-      // Destello recorriendo la curva lemniscata
       const theta = t * 2.2;
       const denom = 1 + Math.sin(theta) * Math.sin(theta);
       const sx = cx + (rx * 0.96 * Math.cos(theta)) / denom;
@@ -2489,6 +3075,27 @@
       ctx.restore();
     }
 
+    _drawTapBursts(ctx, dt) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      for (let i = this._tapBursts.length - 1; i >= 0; i--) {
+        const p = this._tapBursts[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 28 * dt;
+        p.life -= 1.45 * dt;
+        if (p.life <= 0) {
+          this._tapBursts.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.life;
+        const sprite = p.warm ? this._sprites.gold : this._sprites.star;
+        const sz = 18 * p.life + 6;
+        ctx.drawImage(sprite, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+      }
+      ctx.restore();
+    }
+
     _drawPostProcessing(ctx, w, h) {
       ctx.drawImage(this._vignetteCanvas, 0, 0, w, h);
 
@@ -2497,463 +3104,6 @@
         ctx.fillRect(0, 0, w, 14);
         ctx.fillRect(0, h - 14, w, 14);
       }
-    }
-  }
-
-  // =========================================================================
-  // 2. RENDERIZADOR DE BANNERS DE EMISORAS EN VIVO (Audio Reactivo)
-  // =========================================================================
-  const GENRE_THEMES = {
-    perreo: {
-      bg1: '#150526',
-      bg2: '#3b0764',
-      bg3: '#701a75',
-      primary: '#f43f5e',
-      secondary: '#d946ef',
-      highlight: '#fde047',
-      badgeText: 'URBANO & PERREO INTENSO'
-    },
-    pop: {
-      bg1: '#051329',
-      bg2: '#0c2d5e',
-      bg3: '#1e1b4b',
-      primary: '#38bdf8',
-      secondary: '#818cf8',
-      highlight: '#fef08a',
-      badgeText: 'HITS & VIBRAS UNIVERSITARIAS'
-    },
-    merengue: {
-      bg1: '#1f0b05',
-      bg2: '#5c1d0c',
-      bg3: '#78350f',
-      primary: '#fb923c',
-      secondary: '#fbbf24',
-      highlight: '#fef08a',
-      badgeText: 'MERENGUE CLÁSICO & TROPICAL'
-    },
-    romantic: {
-      bg1: '#09061f',
-      bg2: '#240b36',
-      bg3: '#4c1138',
-      primary: '#fb7185',
-      secondary: '#c084fc',
-      highlight: '#fde68a',
-      badgeText: 'BALADAS & DEDICATORIAS'
-    }
-  };
-
-  class RadioBannerRenderer {
-    constructor(canvas, options = {}) {
-      this.canvas = canvas;
-      this.ctx = canvas.getContext('2d', { alpha: false });
-      this.logicalWidth = options.width || canvas.width || 680;
-      this.logicalHeight = options.height || canvas.height || 235;
-      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.canvas.width = Math.round(this.logicalWidth * this.dpr);
-      this.canvas.height = Math.round(this.logicalHeight * this.dpr);
-
-      this.startTime = performance.now();
-      this.rafId = null;
-      this.isVisible = true;
-
-      this.analyser = null;
-      this._freqData = null;
-      this._bands = new Float32Array(12);
-      this._idleBands = new Float32Array(12).fill(0.12);
-
-      this._staticUntil = 0;
-      this._bgCache = {};
-      this._glowSprites = {};
-      this._rng = mulberry32(1337);
-
-      this.onTogglePlay = options.onTogglePlay || null;
-      this.onSelectBlock = options.onSelectBlock || null;
-
-      this.state = {
-        id: 'manu-fm',
-        freq: '88.9 FM',
-        name: 'Manu FM',
-        genre: 'perreo',
-        slogan: 'La mejor música con perreo intenso',
-        presenter: 'PedroDJ',
-        isPlaying: false,
-        blockType: 'intermedio',
-        blockIndex: 0,
-        totalBlocks: 9,
-        nowPlayingTitle: 'Intermedio 1 • Bienvenida en vivo',
-        elapsedSec: 0,
-        durationSec: 18
-      };
-
-      this._buildBannerCaches();
-
-      if ('IntersectionObserver' in window) {
-        this._observer = new IntersectionObserver((entries) => {
-          this.isVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
-        this._observer.observe(this.canvas);
-      }
-
-      this._onCanvasClick = (e) => {
-        const rect = this.canvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const mx = ((e.clientX - rect.left) / rect.width) * this.logicalWidth;
-        const my = ((e.clientY - rect.top) / rect.height) * this.logicalHeight;
-        const sy = this.logicalHeight / 235;
-
-        if (my >= 196 * sy && my <= 220 * sy && mx >= 30 && mx <= this.logicalWidth - 30) {
-          const totalBarW = this.logicalWidth - 60;
-          const idx = Math.min(
-            this.state.totalBlocks - 1,
-            Math.max(0, Math.floor(((mx - 30) / totalBarW) * this.state.totalBlocks))
-          );
-          if (typeof this.onSelectBlock === 'function') {
-            this.onSelectBlock(idx);
-          }
-          return;
-        }
-
-        if (mx >= this.logicalWidth - 190 && my <= 150 * sy) {
-          if (typeof this.onTogglePlay === 'function') {
-            this.onTogglePlay();
-          }
-        }
-      };
-
-      this.canvas.style.cursor = 'pointer';
-      this.canvas.addEventListener('click', this._onCanvasClick);
-      this.start();
-    }
-
-    _buildBannerCaches() {
-      const w = this.logicalWidth;
-      const h = this.logicalHeight;
-      const keys = Object.keys(GENRE_THEMES);
-      for (let i = 0; i < keys.length; i++) {
-        const key = keys[i];
-        const theme = GENRE_THEMES[key];
-        const grad = this.ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, theme.bg1);
-        grad.addColorStop(0.55, theme.bg2);
-        grad.addColorStop(1, theme.bg3);
-        this._bgCache[key] = grad;
-        this._glowSprites[key] = createGlowSprite(140, theme.primary + '66', theme.secondary + '22');
-      }
-    }
-
-    attachAnalyser(analyserNode) {
-      this.analyser = analyserNode;
-      if (analyserNode) {
-        this._freqData = new Uint8Array(analyserNode.frequencyBinCount);
-      }
-    }
-
-    triggerStaticGlitch(durationMs = 240) {
-      this._staticUntil = performance.now() + durationMs;
-    }
-
-    updateState(patch = {}) {
-      this.state = { ...this.state, ...patch };
-    }
-
-    start() {
-      if (this.rafId) return;
-      const loop = (now) => {
-        this.rafId = requestAnimationFrame(loop);
-        if (!this.isVisible) return;
-        const t = (now - this.startTime) * 0.001;
-        this.render(t, now);
-      };
-      this.rafId = requestAnimationFrame(loop);
-    }
-
-    destroy() {
-      if (this.rafId) cancelAnimationFrame(this.rafId);
-      if (this._observer) this._observer.disconnect();
-      this.canvas.removeEventListener('click', this._onCanvasClick);
-    }
-
-    _getAudioEnergy(t) {
-      if (!this.state.isPlaying) {
-        return { bass: 0.12, bands: this._idleBands };
-      }
-
-      if (this.analyser && this._freqData) {
-        this.analyser.getByteFrequencyData(this._freqData);
-        let bassSum = 0;
-        for (let i = 0; i < 6; i++) bassSum += this._freqData[i];
-        const bass = bassSum / (6 * 255);
-
-        if (bass > 0.02) {
-          const step = Math.max(1, Math.floor(this._freqData.length / 24));
-          for (let b = 0; b < 12; b++) {
-            this._bands[b] = this._freqData[b * step] / 255;
-          }
-          return { bass, bands: this._bands };
-        }
-      }
-
-      // Síntesis multi-armónica para streams externos sin acceso CORS al AnalyserNode
-      const kick = Math.pow(Math.max(0, Math.sin(t * 4.7)), 3);
-      const snare = Math.pow(Math.max(0, Math.sin(t * 7.3 + 1.1)), 2);
-      const bass = 0.22 + 0.55 * kick + 0.18 * snare;
-      for (let i = 0; i < 12; i++) {
-        const wave = 0.5 * Math.abs(Math.sin(t * 6.4 + i * 0.75)) +
-          0.35 * Math.abs(Math.cos(t * 11.1 - i * 0.45)) +
-          0.15 * kick;
-        this._bands[i] = Math.min(1, 0.14 + wave * 0.78);
-      }
-      return { bass, bands: this._bands };
-    }
-
-    _drawFittedText(ctx, text, x, y, maxWidth, ellipsis = true) {
-      if (ctx.measureText(text).width <= maxWidth) {
-        ctx.fillText(text, x, y);
-        return;
-      }
-      if (!ellipsis) {
-        ctx.fillText(text, x, y, maxWidth);
-        return;
-      }
-      let trimmed = text;
-      while (trimmed.length > 3 && ctx.measureText(trimmed + '…').width > maxWidth) {
-        trimmed = trimmed.slice(0, -1);
-      }
-      ctx.fillText(trimmed + '…', x, y);
-    }
-
-    _drawMarqueeText(ctx, text, x, y, maxWidth, t) {
-      const fullW = ctx.measureText(text).width;
-      if (fullW <= maxWidth) {
-        ctx.fillText(text, x, y);
-        return;
-      }
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x, y - 16, maxWidth, 24);
-      ctx.clip();
-      const travel = fullW + 48;
-      const offset = (t * 36) % travel;
-      ctx.fillText(text, x - offset, y);
-      ctx.fillText(text, x - offset + travel, y);
-      ctx.restore();
-    }
-
-    render(t, now) {
-      const ctx = this.ctx;
-      const w = this.logicalWidth;
-      const h = this.logicalHeight;
-      const sy = h / 235;
-      const st = this.state;
-      const genreKey = GENRE_THEMES[st.genre] ? st.genre : 'perreo';
-      const theme = GENRE_THEMES[genreKey];
-      const energy = this._getAudioEnergy(t);
-
-      ctx.save();
-      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-
-      ctx.fillStyle = this._bgCache[genreKey];
-      ctx.fillRect(0, 0, w, h);
-
-      this._drawGenreArtwork(ctx, w, sy, genreKey, theme, t, st.isPlaying, energy);
-
-      const livePulse = st.isPlaying ? (0.55 + 0.45 * Math.sin(t * 5)) : 0.4;
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-      roundedRectPath(ctx, 18, 16 * sy, 152, 26, 13);
-      ctx.fill();
-
-      ctx.fillStyle = st.isPlaying ? '#ef4444' : '#94a3b8';
-      ctx.globalAlpha = st.isPlaying ? livePulse : 1;
-      ctx.beginPath();
-      ctx.arc(33, 16 * sy + 13, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`${st.isPlaying ? 'EN VIVO' : 'EN ESPERA'} • ${st.freq}`, 44, 16 * sy + 17);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-      roundedRectPath(ctx, 180, 16 * sy, 214, 26, 13);
-      ctx.fill();
-      ctx.fillStyle = theme.highlight;
-      ctx.font = 'bold 10px Plus Jakarta Sans, sans-serif';
-      this._drawFittedText(ctx, theme.badgeText, 192, 16 * sy + 17, 192);
-
-      const leftMaxW = w - 220;
-      const titleUpper = st.name.toUpperCase();
-      ctx.font = '800 30px Cinzel, serif';
-      ctx.globalAlpha = 0.35;
-      ctx.fillStyle = theme.primary;
-      this._drawFittedText(ctx, titleUpper, 21, 83 * sy, leftMaxW);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#ffffff';
-      this._drawFittedText(ctx, titleUpper, 20, 82 * sy, leftMaxW);
-
-      ctx.fillStyle = '#f1f5f9';
-      ctx.font = 'italic 500 13.5px Plus Jakarta Sans, sans-serif';
-      this._drawFittedText(ctx, `«${st.slogan}»`, 20, 106 * sy, leftMaxW);
-
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
-      ctx.strokeStyle = theme.secondary;
-      ctx.lineWidth = 1.2;
-      roundedRectPath(ctx, 20, 118 * sy, 224, 26, 13);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = 'bold 11.5px Plus Jakarta Sans, sans-serif';
-      ctx.fillText(`🎙️ Presentada por: ${st.presenter}`, 32, 118 * sy + 17);
-
-      const dockY = 156 * sy;
-      const dockH = Math.max(60, h - dockY - 15 * sy);
-      ctx.fillStyle = 'rgba(6, 8, 20, 0.82)';
-      roundedRectPath(ctx, 18, dockY, w - 36, dockH, 14);
-      ctx.fill();
-
-      const isTalk = st.blockType === 'intermedio';
-      ctx.fillStyle = isTalk ? '#fde047' : theme.primary;
-      ctx.font = 'bold 10.5px Plus Jakarta Sans, sans-serif';
-      ctx.fillText(
-        isTalk ? '🎙️ INTERMEDIO DE LOCUCIÓN (CORTINA ACTIVA)' : '🎵 CANCIÓN AL AIRE',
-        30,
-        dockY + 19
-      );
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 13px Plus Jakarta Sans, sans-serif';
-      this._drawMarqueeText(ctx, st.nowPlayingTitle, 30, dockY + 38, w - 135, t);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = 'bold 11px monospace';
-      ctx.fillText(`${formatTimeMMSS(st.elapsedSec)} / ${formatTimeMMSS(st.durationSec)}`, w - 30, dockY + 19);
-      ctx.textAlign = 'left';
-
-      const barX = 30;
-      const barY = dockY + dockH - 16;
-      const totalBarW = w - 60;
-      const gap = 4;
-      const segW = (totalBarW - gap * (st.totalBlocks - 1)) / st.totalBlocks;
-      const blockProgress = st.durationSec > 0 ? Math.min(1, st.elapsedSec / st.durationSec) : 0;
-
-      for (let b = 0; b < st.totalBlocks; b++) {
-        const sx = barX + b * (segW + gap);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-        roundedRectPath(ctx, sx, barY, segW, 6, 3);
-        ctx.fill();
-
-        if (b < st.blockIndex) {
-          ctx.fillStyle = theme.secondary;
-          roundedRectPath(ctx, sx, barY, segW, 6, 3);
-          ctx.fill();
-        } else if (b === st.blockIndex) {
-          ctx.fillStyle = theme.highlight;
-          roundedRectPath(ctx, sx, barY, Math.max(4, segW * blockProgress), 6, 3);
-          ctx.fill();
-        }
-      }
-
-      if (now < this._staticUntil) {
-        this._drawStaticOverlay(ctx, w, h);
-      }
-
-      ctx.strokeStyle = theme.primary;
-      ctx.lineWidth = 1.5;
-      roundedRectPath(ctx, 1, 1, w - 2, h - 2, 18);
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    _drawStaticOverlay(ctx, w, h) {
-      ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-      for (let i = 0; i < 18; i++) {
-        const sy = this._rng() * h;
-        const sh = 2 + this._rng() * 6;
-        ctx.fillRect(0, sy, w, sh);
-      }
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-      ctx.fillRect(0, this._rng() * h, w, 10);
-      ctx.restore();
-    }
-
-    _drawGenreArtwork(ctx, w, sy, genreKey, theme, t, isPlaying, energy) {
-      const cx = w - 115;
-      const cy = 84 * sy;
-      const beat = energy.bass;
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.drawImage(this._glowSprites[genreKey], cx - 70, cy - 70, 140, 140);
-      ctx.globalCompositeOperation = 'source-over';
-
-      if (genreKey === 'perreo') {
-        for (let r = 1; r <= 3; r++) {
-          ctx.strokeStyle = r % 2 === 0 ? theme.secondary : theme.primary;
-          ctx.globalAlpha = 0.22 + beat * 0.45;
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 20 + r * 13 + beat * 12, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-        for (let i = 0; i < 12; i++) {
-          const val = energy.bands[i] || 0.15;
-          const bh = 8 + val * 48;
-          ctx.fillStyle = i % 2 === 0 ? theme.primary : theme.secondary;
-          ctx.fillRect(cx - 54 + i * 9, cy + 28 - bh, 6, bh);
-        }
-      } else if (genreKey === 'pop') {
-        ctx.translate(cx, cy);
-        ctx.rotate(isPlaying ? t * (1.2 + beat * 0.6) : 0.3);
-        ctx.fillStyle = '#090d1e';
-        ctx.beginPath();
-        ctx.arc(0, 0, 50 + beat * 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = theme.primary;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-        ctx.beginPath();
-        ctx.arc(0, 0, 35, 0, Math.PI * 1.2);
-        ctx.stroke();
-
-        ctx.fillStyle = theme.secondary;
-        ctx.beginPath();
-        ctx.arc(0, 0, 18, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(0, 0, 4, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (genreKey === 'merengue') {
-        for (let i = 0; i < 10; i++) {
-          const ang = (Math.PI * 2 * i) / 10 + t * 0.6;
-          const bandVal = energy.bands[i % energy.bands.length] || 0.2;
-          const len = 20 + bandVal * 26;
-          ctx.strokeStyle = i % 2 === 0 ? '#fbbf24' : '#fb923c';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(ang) * 16, cy + Math.sin(ang) * 16);
-          ctx.lineTo(cx + Math.cos(ang) * (16 + len), cy + Math.sin(ang) * (16 + len));
-          ctx.stroke();
-        }
-      } else {
-        ctx.strokeStyle = '#fde68a';
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        ctx.arc(cx - 18, cy, 17 + beat * 6, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(cx + 18, cy, 17 + beat * 6, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.restore();
     }
   }
 
@@ -3003,9 +3153,14 @@
   };
 
   const _mountedStages = new Set();
+  const _soundEngine = new ProceduralSoundEngine();
 
   global.AnimeArtEngine = {
-    version: '5.2.0',
+    version: '6.0.0',
+    sound: _soundEngine,
+    createSoundEngine() {
+      return new ProceduralSoundEngine();
+    },
     invalidateCaches() {
       _mountedStages.forEach((stage) => {
         if (stage && typeof stage.invalidateCaches === 'function') {
@@ -3019,17 +3174,17 @@
       const preset = config.preset ? (SCENE_PRESETS[config.preset] || {}) : {};
       const stage = new SceneRenderer(el, { ...preset, ...config });
       _mountedStages.add(stage);
+
+      if (config.autoBindSound !== false) {
+        _soundEngine.bindStage(stage);
+      }
+
       const origDestroy = stage.destroy.bind(stage);
       stage.destroy = () => {
         _mountedStages.delete(stage);
         origDestroy();
       };
       return stage;
-    },
-    mountBanner(canvasOrId, options = {}) {
-      const el = typeof canvasOrId === 'string' ? document.getElementById(canvasOrId) : canvasOrId;
-      if (!el) return null;
-      return new RadioBannerRenderer(el, options);
     },
     presets: SCENE_PRESETS
   };

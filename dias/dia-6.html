@@ -185,6 +185,7 @@
       width: 100%;
       height: auto;
       aspect-ratio: 680 / 235;
+      cursor: pointer;
     }
 
     .radio-tuner-controls {
@@ -638,7 +639,7 @@
 </head>
 <body>
 
-  <audio id="dayBgMusic" src="../assets/audio/autocine.mp3" loop preload="auto"></audio>
+  <audio id="dayBgMusic" preload="none"></audio>
 
   <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música nocturna">
     <div class="sound-waves">
@@ -715,7 +716,7 @@
         </div>
 
         <div class="radio-block-preview-bar" id="radioBlockPreviewBar">
-          💡 Tip: Toca el vinilo/espectro de la derecha para pausar o toca cualquiera de los <strong>9 bloques</strong> inferiores para ver la programación.
+          💡 Tip: Toca el vinilo de la derecha para pausar o toca cualquiera de los <strong>9 bloques</strong> inferiores para saltar de pista.
         </div>
       </div>
 
@@ -875,13 +876,12 @@
   <script defer src="../js/story-vault.js"></script>
   <script defer src="../js/coupons-panel.js"></script>
   <script defer src="../js/itadori-feedback.js"></script>
-  <script src="../js/anime-art-engine.js?v=5.2.0"></script>
-  <script defer src="../js/radio-engine.js"></script>
+  <script src="../js/anime-art-engine.js?v=6.0.0"></script>
+  <script src="../js/radio-engine.js"></script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       // ================= REFERENCIAS DOM =================
-      const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
       const secDashboard = document.getElementById('secDashboard');
 
@@ -948,122 +948,71 @@
         refreshSummaryBox();
       }
 
-      // ================= AUDIO DE FONDO + EFECTOS WEB AUDIO =================
-      let isBgPlaying = false;
-      let userPausedBg = false;
-      let fallbackStep = 0;
+      // ================= MOTOR DE AUDIO VIRTUAL (AnimeArtEngine.sound) =================
+      const soundEngine = window.AnimeArtEngine ? AnimeArtEngine.sound : null;
+      let virtualAudioStarted = false;
+      let userPausedAmbient = false;
       let liveRadio = null;
-      let radioBanner = null;
       let artStage = null;
       let lanternRafId = null;
 
-      dayBgMusic.addEventListener('error', () => {
-        if (fallbackStep === 0) {
-          fallbackStep = 1;
-          dayBgMusic.src = '../assets/audio/dreamon.mp3';
-          dayBgMusic.load();
-        } else if (fallbackStep === 1) {
-          fallbackStep = 2;
-          dayBgMusic.src = '../assets/audio/permitame.mp3';
-          dayBgMusic.load();
-        } else if (fallbackStep === 2) {
-          fallbackStep = 3;
-          dayBgMusic.src = '../assets/audio/hipnotizame.mp3';
-          dayBgMusic.load();
-        }
-      });
+      function resumeAmbientMusic() {
+        if (!soundEngine || userPausedAmbient || soundEngine.muted) return;
+        if (liveRadio && liveRadio.isPlaying) return;
+        const mood = (artStage && artStage.config && artStage.config.palette) || 'drive_in_sunset';
+        const env = (artStage && artStage.config && artStage.config.environment) || 'drive_in';
+        soundEngine.startMusic(mood);
+        soundEngine.setAmbience(env);
+        if (audioToggle) audioToggle.classList.add('playing');
+      }
 
-      function startDayMusic(e) {
+      function ensureVirtualAudio(e) {
         if (e) {
-          if (audioToggle.contains(e.target)) return;
+          if (audioToggle && audioToggle.contains(e.target)) return;
           if (secDashboard && secDashboard.contains(e.target)) return;
         }
-        if (liveRadio && liveRadio.isPlaying) return;
-        if (isBgPlaying || userPausedBg) return;
-
-        dayBgMusic.volume = 0.52;
-        dayBgMusic.play().then(() => {
-          if ((liveRadio && liveRadio.isPlaying) || userPausedBg) {
-            dayBgMusic.pause();
-            isBgPlaying = false;
-            audioToggle.classList.remove('playing');
-            return;
-          }
-          isBgPlaying = true;
-          audioToggle.classList.add('playing');
-        }).catch(() => {});
-      }
-
-      document.addEventListener('click', startDayMusic);
-      document.addEventListener('touchstart', startDayMusic, { passive: true });
-
-      audioToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (isBgPlaying) {
-          dayBgMusic.pause();
-          userPausedBg = true;
-          isBgPlaying = false;
-          audioToggle.classList.remove('playing');
-        } else {
-          if (liveRadio && liveRadio.isPlaying) {
-            liveRadio.pause();
-          }
-          userPausedBg = false;
-          startDayMusic();
+        if (!soundEngine) return;
+        soundEngine.init();
+        if (!virtualAudioStarted) {
+          virtualAudioStarted = true;
+          resumeAmbientMusic();
         }
-      });
-
-      let sfxAudioCtx = null;
-      function playSoftSfx(type) {
-        try {
-          if (!sfxAudioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) sfxAudioCtx = new Ctx();
-          }
-          if (!sfxAudioCtx) return;
-          if (sfxAudioCtx.state === 'suspended') sfxAudioCtx.resume();
-          const now = sfxAudioCtx.currentTime;
-
-          const osc = sfxAudioCtx.createOscillator();
-          const gain = sfxAudioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(sfxAudioCtx.destination);
-
-          if (type === 'radio') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(620, now);
-            osc.frequency.exponentialRampToValueAtTime(980, now + 0.08);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-            osc.start(now);
-            osc.stop(now + 0.1);
-          } else if (type === 'chime') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(784, now);
-            osc.frequency.setValueAtTime(1046.5, now + 0.08);
-            gain.gain.setValueAtTime(0.14, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-            osc.start(now);
-            osc.stop(now + 0.3);
-          } else if (type === 'spark') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(520 + Math.random() * 260, now);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-            osc.start(now);
-            osc.stop(now + 0.055);
-          } else if (type === 'tick') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(480, now);
-            gain.gain.setValueAtTime(0.035, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
-            osc.start(now);
-            osc.stop(now + 0.03);
-          }
-        } catch (e) {}
       }
 
-      // ================= SECCIÓN 1: RADIO FM EN VIVO & SINTONIZACIÓN =================
+      document.addEventListener('pointerdown', ensureVirtualAudio, { passive: true });
+      document.addEventListener('keydown', ensureVirtualAudio, { passive: true });
+
+      if (audioToggle && soundEngine) {
+        audioToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          soundEngine.init();
+          virtualAudioStarted = true;
+          const isMuted = soundEngine.toggleMute();
+          userPausedAmbient = isMuted;
+          audioToggle.classList.toggle('playing', !isMuted);
+
+          if (!isMuted) {
+            if (liveRadio && liveRadio.isPlaying) {
+              liveRadio.pause();
+            }
+            resumeAmbientMusic();
+            soundEngine.playSFX('sparkle');
+          } else {
+            soundEngine.stopMusic();
+            soundEngine.stopAmbience();
+          }
+        });
+      }
+
+      function playSoftSfx(type) {
+        if (!soundEngine) return;
+        if (type === 'chime') soundEngine.playSFX('hearts');
+        else if (type === 'radio') soundEngine.playSFX('choice');
+        else if (type === 'spark') soundEngine.playSFX('sparkle');
+        else soundEngine.playSFX('next');
+      }
+
+      // ================= SECCIÓN 1: RADIO FM EN VIVO & COMBO DE SNACKS =================
       const STATION_FALLBACKS = [
         '88.9 FM • Manu FM',
         '95.5 FM • UniMusic',
@@ -1071,39 +1020,7 @@
         '104.5 FM • Infinito'
       ];
 
-      let radioAudioCtx = null;
-      let radioAnalyser = null;
-      const connectedAudioEls = new WeakSet();
-
-      function ensureAudioAnalyser(audioEl) {
-        if (!audioEl || !radioBanner) return;
-        if (window.location.protocol === 'file:') return;
-        if (radioBanner.analyser || typeof radioBanner.attachAnalyser !== 'function') return;
-
-        try {
-          if (!radioAudioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            radioAudioCtx = new Ctx();
-          }
-          if (radioAudioCtx.state === 'suspended') {
-            radioAudioCtx.resume();
-          }
-          if (!radioAnalyser) {
-            radioAnalyser = radioAudioCtx.createAnalyser();
-            radioAnalyser.fftSize = 128;
-            radioAnalyser.connect(radioAudioCtx.destination);
-          }
-          if (!connectedAudioEls.has(audioEl)) {
-            const source = radioAudioCtx.createMediaElementSource(audioEl);
-            source.connect(radioAnalyser);
-            connectedAudioEls.add(audioEl);
-          }
-          radioBanner.attachAnalyser(radioAnalyser);
-        } catch (e) {}
-      }
-
-      function syncRadioUI(station, live, playing) {
+      function syncRadioUI(station, playing) {
         radioPowerBtn.textContent = playing ? '⏸️ Pausar Cabina en Vivo' : '📻 Encender Radio en Vivo';
         radioPowerBtn.classList.toggle('rose', playing);
         radioPowerBtn.classList.toggle('gold', !playing);
@@ -1113,55 +1030,21 @@
           fmDialRange.value = stIdx;
           stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === stIdx));
           day6State.stationIndex = stIdx;
-          day6State.station = station.freq && station.name ? `${station.freq} • ${station.name}` : STATION_FALLBACKS[stIdx];
+          day6State.station = station.freq && station.name
+            ? `${station.freq} • ${station.name}`
+            : STATION_FALLBACKS[stIdx];
         }
 
         if (playing) {
-          dayBgMusic.pause();
-          isBgPlaying = false;
-          audioToggle.classList.remove('playing');
-
-          if (liveRadio) {
-            const activeAudio = liveRadio.audio || liveRadio.audioEl || liveRadio.player;
-            if (activeAudio instanceof HTMLMediaElement) {
-              ensureAudioAnalyser(activeAudio);
-            }
+          // Silencia temporalmente la música ambiental para que no se cruce con la radio FM
+          if (soundEngine) {
+            soundEngine.stopMusic();
+            soundEngine.stopAmbience();
           }
+          if (audioToggle) audioToggle.classList.remove('playing');
+        } else if (virtualAudioStarted && !userPausedAmbient) {
+          resumeAmbientMusic();
         }
-      }
-
-      function toggleRadioPlayback() {
-        if (!liveRadio) return;
-        try {
-          if (typeof liveRadio.togglePlay === 'function') {
-            liveRadio.togglePlay();
-          } else if (liveRadio.isPlaying && typeof liveRadio.pause === 'function') {
-            liveRadio.pause();
-          } else if (typeof liveRadio.play === 'function') {
-            liveRadio.play();
-          }
-        } catch (e) {}
-
-        if (liveRadio.isPlaying) {
-          const activeAudio = liveRadio.audio || liveRadio.audioEl || liveRadio.player;
-          if (activeAudio instanceof HTMLMediaElement) {
-            ensureAudioAnalyser(activeAudio);
-          }
-        } else if (!userPausedBg) {
-          startDayMusic();
-        }
-      }
-
-      function jumpToProgramBlock(blockIndex) {
-        if (!liveRadio) return;
-        try {
-          if (typeof liveRadio.jumpToBlock === 'function') {
-            liveRadio.jumpToBlock(blockIndex);
-          } else if (typeof liveRadio.selectBlock === 'function') {
-            liveRadio.selectBlock(blockIndex);
-          }
-        } catch (e) {}
-        playSoftSfx('tick');
       }
 
       try {
@@ -1170,31 +1053,22 @@
             basePath: '../assets/audio/radio',
             defaultStationIndex: day6State.stationIndex || 0,
             onUpdate: (st, live, playing) => {
-              syncRadioUI(st, live, playing);
+              syncRadioUI(st, playing);
+              persistDay6();
             },
             onBlockPreview: (st, blk, idx) => {
-              const label = blk.type === 'intermedio' ? '🎙️ Intermedio' : '🎵 Canción';
-              radioBlockPreviewBar.innerHTML = `<strong>Bloque ${idx + 1}/9 (${st.name}):</strong> ${label} — <em>${blk.title}</em>`;
-              playSoftSfx('tick');
+              const icon = blk.type === 'intermedio' ? '🎙️' : '🎵';
+              radioBlockPreviewBar.innerHTML = `${icon} <strong>Bloque ${idx + 1}/9 (${st.name}):</strong> ${blk.title}`;
             }
           });
-          if (typeof liveRadio.attachBanner === 'function') {
-            liveRadio.attachBanner('liveRadioBannerCanvas');
-          }
-          radioBanner = liveRadio.banner || liveRadio.bannerRenderer || null;
+
+          const radioBanner = liveRadio.attachBanner('liveRadioBannerCanvas');
           if (radioBanner) {
-            if (!radioBanner.onTogglePlay) {
-              radioBanner.onTogglePlay = () => toggleRadioPlayback();
-            }
-            if (!radioBanner.onSelectBlock) {
-              radioBanner.onSelectBlock = (blockIndex) => jumpToProgramBlock(blockIndex);
-            }
+            radioBanner.onTogglePlay = () => liveRadio.togglePlay();
+            radioBanner.onSelectBlock = (idx) => liveRadio.jumpToBlock(idx);
           }
-        } else if (window.AnimeArtEngine) {
-          radioBanner = AnimeArtEngine.mountBanner('liveRadioBannerCanvas', {
-            onTogglePlay: () => toggleRadioPlayback(),
-            onSelectBlock: (blockIndex) => jumpToProgramBlock(blockIndex)
-          });
+
+          liveRadio.tuneStation(day6State.stationIndex || 0, false);
         }
       } catch (err) {
         console.warn('Error inicializando cabina de radio:', err);
@@ -1204,55 +1078,21 @@
         const safeIdx = Math.max(0, Math.min(3, Number.isNaN(idx) ? 0 : idx));
         fmDialRange.value = safeIdx;
         stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === safeIdx));
-
         day6State.stationIndex = safeIdx;
         day6State.station = STATION_FALLBACKS[safeIdx];
 
-        if (autoPlay) {
-          playSoftSfx('radio');
-          if (radioBanner && typeof radioBanner.triggerStaticGlitch === 'function') {
-            radioBanner.triggerStaticGlitch(250);
-          }
-        }
-
         if (liveRadio) {
-          try {
-            if (typeof liveRadio.tuneStation === 'function') {
-              liveRadio.tuneStation(safeIdx, autoPlay);
-            } else if (typeof liveRadio.setStation === 'function') {
-              liveRadio.setStation(safeIdx, autoPlay);
-            }
-
-            if (autoPlay && !liveRadio.isPlaying && typeof liveRadio.play === 'function') {
-              liveRadio.play();
-            }
-
-            const st = typeof liveRadio.getCurrentStation === 'function'
-              ? liveRadio.getCurrentStation()
-              : (liveRadio.currentStation || (Array.isArray(liveRadio.stations) ? liveRadio.stations[safeIdx] : null));
-
-            if (st && st.freq && st.name) {
-              day6State.station = `${st.freq} • ${st.name}`;
-            }
-            syncRadioUI(st, true, Boolean(liveRadio.isPlaying));
-          } catch (e) {
-            console.warn('Error al sintonizar emisora:', e);
-          }
+          liveRadio.tuneStation(safeIdx, autoPlay);
         }
         persistDay6();
       }
 
-      selectStation(day6State.stationIndex || 0, false);
-
       radioPowerBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        toggleRadioPlayback();
+        if (liveRadio) liveRadio.togglePlay();
       });
 
       fmDialRange.addEventListener('input', () => {
-        selectStation(parseInt(fmDialRange.value, 10), true);
-      });
-      fmDialRange.addEventListener('change', () => {
         selectStation(parseInt(fmDialRange.value, 10), true);
       });
 
@@ -1288,7 +1128,7 @@
       });
       updateComboPreview();
 
-      // ================= SECCIÓN 2: NOVELA GRÁFICA EPISODIO 2 (ANIMEARTENGINE v4.0) =================
+      // ================= SECCIÓN 2: NOVELA GRÁFICA EPISODIO 2 (LIP-SYNC + VOZ VIRTUAL) =================
       let currentPreset = 'drive_in_screen';
       try {
         if (window.AnimeArtEngine && typeof AnimeArtEngine.mount === 'function') {
@@ -1317,12 +1157,20 @@
             ...preset,
             ...extra
           }, { transition: true, duration: 480 });
+
+          if (soundEngine && virtualAudioStarted && !(liveRadio && liveRadio.isPlaying) && !userPausedAmbient) {
+            if (artStage.config.environment) soundEngine.setAmbience(artStage.config.environment);
+            if (artStage.config.palette) soundEngine.startMusic(artStage.config.palette);
+          }
         } catch (e) {}
       }
 
       function applyDialogueBeat(beat) {
         if (!artStage) return;
         try {
+          if (beat.speaker && typeof artStage.setSpeaker === 'function') {
+            artStage.setSpeaker(beat.speaker);
+          }
           if (beat.expression && typeof artStage.setExpression === 'function') {
             artStage.setExpression(beat.expression);
           }
@@ -1520,7 +1368,7 @@
       let ep2AwaitingChoice = false;
       let ep2DynamicReply = null;
 
-      function typeEp2Text(text, isNarrator) {
+      function typeEp2Text(text, isNarrator, speakerName) {
         clearInterval(ep2TypingTimer);
         ep2FullText = text;
         ep2IsTyping = true;
@@ -1531,14 +1379,22 @@
         let i = 0;
         ep2TypingTimer = setInterval(() => {
           i += 1;
+          const currentChar = text.charAt(i - 1);
           vnTextBody.textContent = text.slice(0, i);
-          if (i % 4 === 0) playSoftSfx('tick');
+
+          if (soundEngine) {
+            soundEngine.speakCharacter(speakerName, currentChar);
+          }
+
           if (i >= text.length) {
             clearInterval(ep2TypingTimer);
             ep2IsTyping = false;
+            if (artStage && typeof artStage.stopSpeech === 'function') {
+              artStage.stopSpeech();
+            }
             vnTapHint.textContent = ep2AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
           }
-        }, 17);
+        }, 24);
       }
 
       function renderEp2Scene() {
@@ -1564,6 +1420,7 @@
           currentPreset = sc.preset;
           goToLocation(sc.preset, {
             bokeh: true,
+            speaker: active.speaker,
             expression: activeExpr,
             closeness: closenessVal
           });
@@ -1572,6 +1429,7 @@
           }
         } else {
           applyDialogueBeat({
+            speaker: active.speaker,
             expression: activeExpr,
             closeness: closenessVal,
             emote: activeEmote
@@ -1589,7 +1447,7 @@
             btn.textContent = ch.label;
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
-              startDayMusic();
+              ensureVirtualAudio();
               ep2Connection = Math.min(200, ep2Connection + ch.bonus);
               ep2AwaitingChoice = false;
               vnNextBtn.disabled = false;
@@ -1617,7 +1475,7 @@
         vnPrevBtn.disabled = ep2Idx === 0 && !ep2DynamicReply;
         vnNextBtn.textContent = ep2Idx === total - 1 ? '🔄 Volver a ver Ep. 2' : 'Siguiente escena ▶';
 
-        typeEp2Text(active.text, active.role === 'narrador');
+        typeEp2Text(active.text, active.role === 'narrador', active.speaker);
 
         if (ep2Idx === total - 1 && !day6State.ep2Completed) {
           day6State.ep2Completed = true;
@@ -1627,10 +1485,13 @@
       }
 
       function advanceEp2() {
-        startDayMusic();
+        ensureVirtualAudio();
         if (ep2IsTyping) {
           clearInterval(ep2TypingTimer);
           ep2IsTyping = false;
+          if (artStage && typeof artStage.stopSpeech === 'function') {
+            artStage.stopSpeech();
+          }
           vnTextBody.textContent = ep2FullText;
           vnTapHint.textContent = ep2AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
           return;
@@ -1640,7 +1501,7 @@
 
         if (ep2Idx < VN_EPISODE_2.length - 1) {
           ep2Idx += 1;
-          playSoftSfx('radio');
+          playSoftSfx('next');
           renderEp2Scene();
         } else {
           ep2Idx = 0;
@@ -1651,7 +1512,7 @@
       vnDialogueArea.addEventListener('click', advanceEp2);
       vnNextBtn.addEventListener('click', advanceEp2);
       vnPrevBtn.addEventListener('click', () => {
-        startDayMusic();
+        ensureVirtualAudio();
         if (ep2DynamicReply) {
           ep2DynamicReply = null;
           renderEp2Scene();
@@ -1717,7 +1578,7 @@
 
       document.querySelectorAll('.lantern-swatch').forEach(sw => {
         sw.addEventListener('click', () => {
-          startDayMusic();
+          ensureVirtualAudio();
           document.querySelectorAll('.lantern-swatch').forEach(s => s.classList.remove('active'));
           sw.classList.add('active');
           selectedLanternColor = sw.dataset.color;
@@ -1785,7 +1646,7 @@
 
       igniteHoldBtn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        startDayMusic();
+        ensureVirtualAudio();
         isHoldingIgnite = true;
       });
       window.addEventListener('pointerup', () => {
@@ -1793,7 +1654,7 @@
       });
 
       lanternCanvas.addEventListener('pointerdown', (e) => {
-        startDayMusic();
+        ensureVirtualAudio();
         const rect = lanternCanvas.getBoundingClientRect();
         const mx = ((e.clientX - rect.left) / rect.width) * L_WIDTH;
         const my = ((e.clientY - rect.top) / rect.height) * L_HEIGHT;
@@ -1833,7 +1694,7 @@
 
         if (isHoldingIgnite) {
           igniteCharge = Math.min(100, igniteCharge + 135 * dt);
-          if (Math.random() < 0.4) playSoftSfx('spark');
+          if (Math.random() < 0.25) playSoftSfx('spark');
           igniteSparks.push({
             x: L_WIDTH / 2 + (Math.random() - 0.5) * 24,
             y: L_HEIGHT - 55,
@@ -1954,7 +1815,7 @@
       refreshSummaryBox();
 
       document.getElementById('sendDay6Btn').addEventListener('click', async (e) => {
-        startDayMusic();
+        ensureVirtualAudio();
         const btn = e.currentTarget;
         const fb = document.getElementById('day6SaveFeedback');
         btn.disabled = true;
@@ -1983,13 +1844,17 @@
 
       // ================= LIMPIEZA DE INSTANCIAS Y MEMORIA =================
       function cleanupDay6Engines() {
+        if (liveRadio && typeof liveRadio.destroy === 'function') {
+          liveRadio.destroy();
+          liveRadio = null;
+        }
+        if (soundEngine) {
+          soundEngine.stopMusic();
+          soundEngine.stopAmbience();
+        }
         if (artStage && typeof artStage.destroy === 'function') {
           artStage.destroy();
           artStage = null;
-        }
-        if (radioBanner && typeof radioBanner.destroy === 'function') {
-          radioBanner.destroy();
-          radioBanner = null;
         }
         if (lanternRafId) {
           cancelAnimationFrame(lanternRafId);
