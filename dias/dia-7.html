@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Día 7 • Noche de Velitas & Capítulo 3 | Para Manu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050816;
+      --bg-card: rgba(14, 18, 42, 0.82);
+      --bg-card-solid: #0f1430;
+      --border-gold: rgba(251, 191, 36, 0.34);
+      --border-soft: rgba(148, 163, 184, 0.18);
+      --gold: #fbbf24;
+      --gold-light: #fde68a;
+      --rose: #fb7185;
+      --sky: #38bdf8;
+      --violet: #c084fc;
+      --emerald: #34d399;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #17153b 0%, #090d24 48%, #040611 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Fondo de estrellas sutiles */
+    .starfield-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(253, 230, 138, 0.55), transparent),
+        radial-gradient(1px 1px at 28% 42%, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(1.8px 1.8px at 64% 14%, rgba(251, 191, 36, 0.5), transparent),
+        radial-gradient(1px 1px at 82% 35%, rgba(192, 132, 252, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 45% 76%, rgba(56, 189, 248, 0.4), transparent),
+        radial-gradient(1.2px 1.2px at 88% 82%, rgba(253, 230, 138, 0.45), transparent);
+    }
+
+    /* Barra superior fija */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(6, 9, 26, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(30, 41, 59, 0.55);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .day-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(251, 113, 133, 0.18));
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .sound-toggle {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .sound-toggle.active {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.2);
+    }
+
+    /* Contenedor principal */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 16px 12px 6px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fffbeb 0%, #fde68a 45%, #fbbf24 80%, #fb7185 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Tarjetas de sección */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 22px 55px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+      font-weight: 700;
+      color: #fffbeb;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .counter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    /* Canvas interactivos */
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      background: #040714;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    canvas.interactive-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .canvas-hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(9, 13, 34, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.14));
+      color: #fffbeb;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action:hover {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.38), rgba(245, 158, 11, 0.24));
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(251, 191, 36, 0.22);
+    }
+
+    .btn-action.primary {
+      background: linear-gradient(135deg, #f59e0b, #fb7185);
+      border-color: transparent;
+      color: #090d24;
+      font-weight: 800;
+    }
+
+    .btn-action.primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 10px 26px rgba(251, 113, 133, 0.32);
+    }
+
+    .btn-action.secondary {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .btn-action.secondary:hover {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    /* Grid de las 7 velitas / deseos */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .wish-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(9, 13, 34, 0.68);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wish-card.lit {
+      border-color: var(--candle-color, var(--gold));
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.9));
+      box-shadow: 0 8px 24px rgba(251, 191, 36, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .wish-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .wish-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--candle-color, var(--gold));
+    }
+
+    .wish-status {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .wish-card.lit .wish-status {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .wish-text {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    .wish-card.lit .wish-text {
+      color: var(--text-main);
+      font-style: normal;
+    }
+
+    /* ================= NOVELA VISUAL CAPÍTULO 3 ================= */
+    .vn-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vn-dialogue-box {
+      background: linear-gradient(180deg, rgba(11, 15, 38, 0.96), rgba(7, 10, 26, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 18px;
+      padding: 18px 20px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .vn-speaker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vn-speaker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .vn-speaker-tag.manu {
+      background: rgba(251, 113, 133, 0.2);
+      color: #fecdd3;
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+
+    .vn-speaker-tag.narrator {
+      background: rgba(192, 132, 252, 0.18);
+      color: #e9d5ff;
+      border-color: rgba(192, 132, 252, 0.4);
+    }
+
+    .vn-scene-counter {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .vn-text {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #f8fafc;
+      min-height: 54px;
+    }
+
+    .vn-choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .vn-choice-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 13px;
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      background: rgba(30, 27, 75, 0.65);
+      color: #fffbeb;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vn-choice-btn:hover {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .vn-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ================= PIZARRA CHISPITA MARIPOSA ================= */
+    .sparkler-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.18);
+      border-color: #ffffff;
+      box-shadow: 0 0 14px currentColor;
+    }
+
+    .constellation-msg {
+      margin-top: 12px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.16), rgba(251, 191, 36, 0.14));
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      color: #f3e8ff;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .constellation-msg.visible {
+      display: block;
+      animation: fadeUp 0.4s ease;
+    }
+
+    /* ================= POSTAL FINAL & CIERRE ================= */
+    .postcard-preview-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .postcard-preview-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .postcard-canvas-box {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      background: #070a1c;
+    }
+
+    #postcardCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .handwritten-note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      line-height: 1.35;
+      color: var(--gold-light);
+      margin: 12px 0 18px;
+    }
+
+    .completion-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .completion-banner.visible {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield-bg"></div>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <a href="../index.html" class="nav-btn">← Calendario</a>
+    <div class="topbar-center">
+      <span class="day-pill">🕯️ Día 7 • 7 de Diciembre</span>
+    </div>
+    <button id="btnSoundToggle" class="nav-btn sound-toggle" type="button">
+      🔇 Activar Sonido Vivo
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-kicker">✨ Especial Noche de Velitas • Sin audios externos, 100% magia en vivo</div>
+      <h1>El Ritual de las 7 Luces</h1>
+      <p>
+        Hoy no hace falta radio ni grabaciones: el fuego, las chispas y las estrellas hablan por nosotros.
+        Enciende las 7 velitas del mirador, vive el <strong>Capítulo 3</strong> de nuestra historia y guarda tu postal de esta noche.
+      </p>
+    </section>
+
+    <!-- ACTO 1: RITUAL INTERACTIVO DE LAS 7 VELITAS -->
+    <section class="section-card" id="secVelitas">
+      <div class="section-header">
+        <div>
+          <div class="section-badge">🕯️ Acto I • Física de Llama & Viento</div>
+          <h2 class="section-title">Enciende las 7 Velitas de esta Noche</h2>
+          <p class="section-sub">Arrastra la <strong>chispita mariposa</strong> sobre cada mecha. Si mueves rápido el cursor, sentirás cómo el viento inclina las llamas.</p>
+        </div>
+        <div class="counter-pill" id="candlesCounter">0 / 7 Velitas Encendidas</div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="velitasCanvas" class="interactive-canvas" width="900" height="420"></canvas>
+        <div class="canvas-hint-bar">
+          <span id="velitasStatusText">✨ Toca o mueve la chispita hacia la primera vela para encenderla.</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-action secondary" id="btnLightAll">✨ Encender todas</button>
+            <button type="button" class="btn-action secondary" id="btnResetCandles">↺ Reiniciar velas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wishes-grid" id="wishesGrid"></div>
+    </section>
+
+    <!-- ACTO 2: CAPÍTULO 3 DE LA HISTORIA -->
+    <section class="section-card" id="secCapitulo3">
+      <div class="section-header">
+        <div>
+          <div class="section-badge">📖 Acto II • Historia Interactiva</div>
+          <h2 class="section-title">Capítulo 3: Donde Nacen las Luces</h2>
+          <p class="section-sub">Continuación directa tras la noche del autocine • 12 escenas y 3 decisiones que moldean tu recuerdo.</p>
+        </div>
+        <div class="counter-pill" id="vnProgressPill">Escena 1 / 12</div>
+      </div>
+
+      <div class="vn-wrapper">
+        <div class="canvas-frame">
+          <canvas id="vnCanvas" class="interactive-canvas" width="900" height="390"></canvas>
+        </div>
+
+        <div class="vn-dialogue-box">
+          <div class="vn-speaker-row">
+            <span class="vn-speaker-tag" id="vnSpeakerTag">Narrador</span>
+            <span class="vn-scene-counter" id="vnMoodLabel">✨ Mirador • 7 de Diciembre</span>
+          </div>
+
+          <div class="vn-text" id="vnDialogueText"></div>
+
+          <div class="vn-choices" id="vnChoicesContainer"></div>
+
+          <div class="vn-controls">
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-action secondary" id="btnVnPrev">← Anterior</button>
+              <button type="button" class="btn-action secondary" id="btnVnRestart">↺ Reiniciar Cap. 3</button>
+            </div>
+            <button type="button" class="btn-action primary" id="btnVnNext">Siguiente escena →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTO 3: PIZARRA NOCTURNA CON CHISPITA MARIPOSA -->
+    <section class="section-card" id="secSparkler">
+      <div class="section-header">
+        <div>
+          <div class="section-badge">🎇 Acto III • Larga Exposición Nocturna</div>
+          <h2 class="section-title">Dibuja en el Cielo con Chispita Mariposa</h2>
+          <p class="section-sub">Traza tu firma, un corazón o activa la <strong>Constelación Secreta (∞)</strong> uniendo las estrellas numeradas.</p>
+        </div>
+      </div>
+
+      <div class="sparkler-toolbar">
+        <div class="color-swatches" id="sparklerSwatches">
+          <button type="button" class="swatch-btn active" data-color="#fbbf24" style="background:#fbbf24; color:#fbbf24;" title="Oro Velitas"></button>
+          <button type="button" class="swatch-btn" data-color="#fb7185" style="background:#fb7185; color:#fb7185;" title="Rosa Estelar"></button>
+          <button type="button" class="swatch-btn" data-color="#38bdf8" style="background:#38bdf8; color:#38bdf8;" title="Cian Infinito"></button>
+          <button type="button" class="swatch-btn" data-color="#c084fc" style="background:#c084fc; color:#c084fc;" title="Violeta Cósmico"></button>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-action" id="btnConstellationMode">🌌 Constelación Secreta (∞)</button>
+          <button type="button" class="btn-action secondary" id="btnClearSparkler">🧹 Limpiar cielo</button>
+          <button type="button" class="btn-action secondary" id="btnSaveSparkler">📸 Guardar trazo</button>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="sparklerCanvas" class="interactive-canvas" width="900" height="360"></canvas>
+      </div>
+
+      <div class="constellation-msg" id="constellationMsg">
+        ✨ <strong>¡Constelación del Infinito revelada!</strong> — “Entre millones de luces encendidas esta noche, mi favorita siempre va a ser la forma en que iluminas cada día desde que llegaste. Feliz Noche de Velitas, Manu.”
+      </div>
+    </section>
+
+    <!-- ACTO 4: POSTAL OFICIAL DEL DÍA 7 Y GUARDADO -->
+    <section class="section-card" id="secPostal">
+      <div class="section-header">
+        <div>
+          <div class="section-badge">💌 Recuerdo Oficial • Día 7</div>
+          <h2 class="section-title">Tu Postal de Noche de Velitas</h2>
+          <p class="section-sub">Se actualiza automáticamente con tus velitas encendidas y las decisiones que tomaste en el Capítulo 3.</p>
+        </div>
+      </div>
+
+      <div class="postcard-preview-wrap">
+        <div class="postcard-canvas-box">
+          <canvas id="postcardCanvas" width="720" height="900"></canvas>
+        </div>
+
+        <div>
+          <h3 style="font-family:'Cinzel',serif; font-size:1.35rem; color:#fde68a;">Para Manu, en esta noche de luces</h3>
+          <p class="handwritten-note">
+            “Que cada velita que encendimos hoy se convierta en un motivo más para sonreír juntos este diciembre y todo el año que viene.”
+          </p>
+          <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:18px;">
+            Descarga tu postal personalizada de este <strong>7 de diciembre</strong> o marca el día como completado para desbloquear el siguiente capítulo del calendario.
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" class="btn-action primary" id="btnDownloadPostcard">⬇️ Descargar Postal del Día 7 (PNG)</button>
+            <button type="button" class="btn-action" id="btnCompleteDay7">✅ Guardar Progreso y Completar Día 7</button>
+            <div style="display:flex; gap:10px; margin-top:4px;">
+              <a href="dia-6.html" class="btn-action secondary" style="flex:1; text-decoration:none;">← Día 6</a>
+              <a href="../index.html" class="btn-action secondary" style="flex:1; text-decoration:none;">🏠 Calendario</a>
+            </div>
+          </div>
+
+          <div class="completion-banner" id="completionBanner">
+            🎉 ¡Día 7 guardado en tu calendario! Nos vemos mañana en el Día 8 con una nueva sorpresa.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Carga opcional de AnimeArtEngine si existe en el proyecto -->
+  <script src="../js/anime-art-engine.js" defer></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ================= 1. MOTOR DE SONIDO PROCEDURAL WEB AUDIO (CERO MP3) =================
+      class VelitasSoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.enabled = false;
+          this.ambientTimer = null;
+          this.masterGain = null;
+          this.lastCrackle = 0;
+        }
+
+        enable() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = 0.75;
+            this.masterGain.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          this.enabled = true;
+          this._startAmbientPad();
+          return true;
+        }
+
+        disable() {
+          this.enabled = false;
+          if (this.ambientTimer) {
+            clearInterval(this.ambientTimer);
+            this.ambientTimer = null;
+          }
+        }
+
+        toggle() {
+          if (this.enabled) {
+            this.disable();
+            return false;
+          }
+          return this.enable();
+        }
+
+        playIgniteChime(candleIndex = 0) {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          // Escala Lidia ascendente mágica para las 7 velas
+          const notes = [523.25, 587.33, 659.25, 739.99, 783.99, 880.00, 1046.50];
+          const baseFreq = notes[candleIndex % notes.length];
+
+          // Soplo cálido de llama encendiéndose
+          const bufLen = Math.floor(this.ctx.sampleRate * 0.18);
+          const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufLen) * Math.PI);
+          }
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buf;
+          const lp = this.ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 650;
+          const ng = this.ctx.createGain();
+          ng.gain.setValueAtTime(0.18, now);
+          ng.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          noise.connect(lp);
+          lp.connect(ng);
+          ng.connect(this.masterGain);
+          noise.start(now);
+
+          // Campana cristalina doble
+          [baseFreq, baseFreq * 1.5].forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(f, now + idx * 0.04);
+
+            g.gain.setValueAtTime(0.0001, now + idx * 0.04);
+            g.gain.linearRampToValueAtTime(idx === 0 ? 0.22 : 0.09, now + idx * 0.04 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 1.15);
+
+            osc.connect(g);
+            g.connect(this.masterGain);
+            osc.start(now + idx * 0.04);
+            osc.stop(now + 1.2);
+          });
+        }
+
+        playSparkleCrackle() {
+          if (!this.enabled || !this.ctx) return;
+          const nowMs = performance.now();
+          if (nowMs - this.lastCrackle < 55) return;
+          this.lastCrackle = nowMs;
+
+          const now = this.ctx.currentTime;
+          const len = Math.floor(this.ctx.sampleRate * 0.028);
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() > 0.65 ? (Math.random() * 2 - 1) : 0) * Math.exp(-i / (len * 0.4));
+          }
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 3400;
+
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.11, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(this.masterGain);
+          src.start(now);
+        }
+
+        playGrandFinale() {
+          if (!this.enabled || !this.ctx) return;
+          const arpeggio = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51];
+          arpeggio.forEach((freq, i) => {
+            setTimeout(() => {
+              if (!this.enabled || !this.ctx) return;
+              const now = this.ctx.currentTime;
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              g.gain.setValueAtTime(0.001, now);
+              g.gain.linearRampToValueAtTime(0.18, now + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
+              osc.connect(g);
+              g.connect(this.masterGain);
+              osc.start(now);
+              osc.stop(now + 1.45);
+            }, i * 110);
+          });
+        }
+
+        _startAmbientPad() {
+          if (this.ambientTimer) clearInterval(this.ambientTimer);
+          const chords = [
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [164.81, 196.00, 246.94, 293.66], // Em7
+            [146.83, 174.61, 220.00, 261.63], // Dm7
+            [130.81, 196.00, 246.94, 329.63]  // Cmaj7
+          ];
+          let idx = 0;
+          const playChord = () => {
+            if (!this.enabled || !this.ctx) return;
+            const now = this.ctx.currentTime;
+            chords[idx % chords.length].forEach((freq) => {
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.032, now + 1.1);
+              g.gain.exponentialRampToValueAtTime(0.0005, now + 4.2);
+              osc.connect(g);
+              g.connect(this.masterGain);
+              osc.start(now);
+              osc.stop(now + 4.3);
+            });
+            idx++;
+          };
+          playChord();
+          this.ambientTimer = setInterval(playChord, 4200);
+        }
+      }
+
+      const soundEngine = new VelitasSoundEngine();
+      const btnSoundToggle = document.getElementById('btnSoundToggle');
+      btnSoundToggle.addEventListener('click', () => {
+        const isOn = soundEngine.toggle();
+        btnSoundToggle.classList.toggle('active', isOn);
+        btnSoundToggle.textContent = isOn ? '🔊 Sonido Vivo: ON' : '🔇 Activar Sonido Vivo';
+        if (isOn) soundEngine.playIgniteChime(2);
+      });
+
+      // ================= 2. ACTO I: RITUAL DE LAS 7 VELITAS (FÍSICA EN CANVAS) =================
+      const CANDLES_DATA = [
+        {
+          id: 1,
+          label: 'Velita 01 • Gratitud',
+          color: '#fbbf24',
+          bodyTop: '#fde68a',
+          bodyBot: '#d97706',
+          wish: 'Por haber coincidido y convertir días normales en mis recuerdos favoritos.'
+        },
+        {
+          id: 2,
+          label: 'Velita 02 • Risas',
+          color: '#fb7185',
+          bodyTop: '#fecdd3',
+          bodyBot: '#e11d48',
+          wish: 'Por todas esas risas espontáneas que arreglan cualquier semana pesada.'
+        },
+        {
+          id: 3,
+          label: 'Velita 03 • Calma',
+          color: '#38bdf8',
+          bodyTop: '#bae6fd',
+          bodyBot: '#0284c7',
+          wish: 'Por la paz que se siente cuando hablamos sin prisa mirando la noche.'
+        },
+        {
+          id: 4,
+          label: 'Velita 04 • Aventuras',
+          color: '#34d399',
+          bodyTop: '#a7f3d0',
+          bodyBot: '#059669',
+          wish: 'Por los planes improvisados, las rutas nocturnas y todo lo que nos falta explorar.'
+        },
+        {
+          id: 5,
+          label: 'Velita 05 • Infinito',
+          color: '#c084fc',
+          bodyTop: '#e9d5ff',
+          bodyBot: '#7e22ce',
+          wish: 'Porque ni el infinito alcanza para medir lo especial que eres para mí.'
+        },
+        {
+          id: 6,
+          label: 'Velita 06 • Sueños',
+          color: '#f97316',
+          bodyTop: '#fed7aa',
+          bodyBot: '#c2410c',
+          wish: 'Por cada meta que te propongas este año: aquí estaré celebrando cada logro tuyo.'
+        },
+        {
+          id: 7,
+          label: 'Velita 07 • Nosotros',
+          color: '#f8fafc',
+          bodyTop: '#ffffff',
+          bodyBot: '#cbd5e1',
+          wish: 'Por seguir escribiendo esta historia capítulo a capítulo, siempre juntos.'
+        }
+      ];
+
+      const velitasCanvas = document.getElementById('velitasCanvas');
+      const vCtx = velitasCanvas.getContext('2d');
+      const wishesGrid = document.getElementById('wishesGrid');
+      const candlesCounter = document.getElementById('candlesCounter');
+      const velitasStatusText = document.getElementById('velitasStatusText');
+
+      const VW = 900;
+      const VH = 420;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      velitasCanvas.width = VW * dpr;
+      velitasCanvas.height = VH * dpr;
+
+      const candleObjs = CANDLES_DATA.map((c, idx) => ({
+        ...c,
+        x: 130 + idx * 106,
+        baseY: 345,
+        height: 82 + (idx % 2 === 0 ? 12 : 0),
+        lit: false,
+        heat: 0,
+        flameScale: 0,
+        waxMelt: 0
+      }));
+
+      const pointer = { x: 110, y: 155, prevX: 110, prevY: 155, vx: 0, active: false };
+      let windAngle = 0;
+      const sparks = [];
+      const finaleFireworks = [];
+      let finaleTriggered = false;
+
+      // Render tarjetas de deseos
+      function renderWishesCards() {
+        wishesGrid.innerHTML = '';
+        candleObjs.forEach((c) => {
+          const card = document.createElement('div');
+          card.className = 'wish-card' + (c.lit ? ' lit' : '');
+          card.style.setProperty('--candle-color', c.color);
+          card.innerHTML = `
+            <div class="wish-card-top">
+              <span class="wish-num">${c.label}</span>
+              <span class="wish-status">${c.lit ? '🔥 Encendida' : '🕯️ Apagada'}</span>
+            </div>
+            <p class="wish-text">${c.lit ? c.wish : 'Acerca la chispita mariposa a esta vela para revelar su deseo...'}</p>
+          `;
+          wishesGrid.appendChild(card);
+        });
+
+        const litCount = candleObjs.filter(c => c.lit).length;
+        candlesCounter.textContent = `${litCount} / 7 Velitas Encendidas`;
+        if (litCount === 7) {
+          velitasStatusText.innerHTML = '🎆 <strong>¡Las 7 velitas están encendidas!</strong> Mira el cielo del mirador y continúa abajo con el Capítulo 3.';
+        } else if (litCount > 0) {
+          velitasStatusText.textContent = `✨ ¡Llevas ${litCount} de 7! Sigue llevando la chispita a las velas restantes.`;
+        }
+        renderPostcard();
+      }
+
+      function igniteCandle(c, index) {
+        if (c.lit) return;
+        c.lit = true;
+        c.flameScale = 1;
+        soundEngine.playIgniteChime(index);
+
+        // Estallido de chispas doradas al encender
+        for (let i = 0; i < 28; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.2 + Math.random() * 3.8;
+          sparks.push({
+            x: c.x,
+            y: c.baseY - c.height - 12,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.5,
+            life: 1,
+            decay: 0.02 + Math.random() * 0.02,
+            color: i % 2 === 0 ? '#fde68a' : c.color,
+            size: 2.2 + Math.random() * 2.2
+          });
+        }
+
+        renderWishesCards();
+
+        if (candleObjs.every(item => item.lit) && !finaleTriggered) {
+          finaleTriggered = true;
+          soundEngine.playGrandFinale();
+          launchFireworksBurst();
+        }
+      }
+
+      function launchFireworksBurst() {
+        const colors = ['#fbbf24', '#fb7185', '#38bdf8', '#c084fc', '#34d399'];
+        for (let b = 0; b < 5; b++) {
+          setTimeout(() => {
+            const fx = 160 + Math.random() * 580;
+            const fy = 75 + Math.random() * 110;
+            const col = colors[b % colors.length];
+            for (let p = 0; p < 42; p++) {
+              const a = (p / 42) * Math.PI * 2;
+              const s = 1.5 + Math.random() * 3.6;
+              finaleFireworks.push({
+                x: fx,
+                y: fy,
+                vx: Math.cos(a) * s,
+                vy: Math.sin(a) * s,
+                life: 1,
+                decay: 0.014 + Math.random() * 0.012,
+                color: col
+              });
+            }
+          }, b * 360);
+        }
+      }
+
+      function updatePointerCoords(e, canvasEl, targetObj) {
+        const rect = canvasEl.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * VW;
+        const ny = ((e.clientY - rect.top) / rect.height) * VH;
+        targetObj.vx = nx - targetObj.x;
+        targetObj.x = nx;
+        targetObj.y = ny;
+      }
+
+      velitasCanvas.addEventListener('pointerdown', (e) => {
+        pointer.active = true;
+        updatePointerCoords(e, velitasCanvas, pointer);
+        soundEngine.playSparkleCrackle();
+      });
+
+      velitasCanvas.addEventListener('pointermove', (e) => {
+        updatePointerCoords(e, velitasCanvas, pointer);
+        if (pointer.active || Math.abs(pointer.vx) > 0.5) {
+          soundEngine.playSparkleCrackle();
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        pointer.active = false;
+      });
+
+      document.getElementById('btnLightAll').addEventListener('click', () => {
+        candleObjs.forEach((c, idx) => {
+          setTimeout(() => igniteCandle(c, idx), idx * 180);
+        });
+      });
+
+      document.getElementById('btnResetCandles').addEventListener('click', () => {
+        candleObjs.forEach(c => {
+          c.lit = false;
+          c.heat = 0;
+          c.flameScale = 0;
+          c.waxMelt = 0;
+        });
+        finaleTriggered = false;
+        velitasStatusText.textContent = '✨ Velas reiniciadas. Acerca la chispita para encenderlas de nuevo.';
+        renderWishesCards();
+      });
+
+      // Bucle de animación del Canvas de Velitas
+      const bgStars = Array.from({ length: 55 }, () => ({
+        x: Math.random() * VW,
+        y: Math.random() * 250,
+        r: 0.7 + Math.random() * 1.5,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      const valleyLights = Array.from({ length: 70 }, () => ({
+        x: 30 + Math.random() * 840,
+        y: 255 + Math.random() * 68,
+        c: Math.random() > 0.35 ? '#fbbf24' : '#fb7185',
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function renderVelitasFrame(now) {
+        requestAnimationFrame(renderVelitasFrame);
+        vCtx.save();
+        vCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Cielo nocturno
+        const sky = vCtx.createLinearGradient(0, 0, 0, VH);
+        sky.addColorStop(0, '#040717');
+        sky.addColorStop(0.6, '#0d1233');
+        sky.addColorStop(1, '#1a1033');
+        vCtx.fillStyle = sky;
+        vCtx.fillRect(0, 0, VW, VH);
+
+        // Estrellas parpadeando
+        bgStars.forEach(s => {
+          const alpha = 0.35 + 0.55 * Math.sin(now * 0.003 + s.phase);
+          vCtx.fillStyle = `rgba(255, 251, 235, ${alpha.toFixed(2)})`;
+          vCtx.beginPath();
+          vCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          vCtx.fill();
+        });
+
+        // Silueta de montañas lejanas y luces de velitas en el valle
+        vCtx.fillStyle = '#06091c';
+        vCtx.beginPath();
+        vCtx.moveTo(0, 270);
+        vCtx.quadraticCurveTo(220, 225, 460, 260);
+        vCtx.quadraticCurveTo(700, 290, VW, 240);
+        vCtx.lineTo(VW, VH);
+        vCtx.lineTo(0, VH);
+        vCtx.closePath();
+        vCtx.fill();
+
+        valleyLights.forEach(l => {
+          const a = 0.25 + 0.65 * Math.abs(Math.sin(now * 0.0025 + l.phase));
+          vCtx.globalAlpha = a;
+          vCtx.fillStyle = l.c;
+          vCtx.beginPath();
+          vCtx.arc(l.x, l.y, 1.6, 0, Math.PI * 2);
+          vCtx.fill();
+        });
+        vCtx.globalAlpha = 1;
+
+        // Muro / repisa del mirador donde van las 7 velas
+        const ledgeGrad = vCtx.createLinearGradient(0, 330, 0, VH);
+        ledgeGrad.addColorStop(0, '#1e1b4b');
+        ledgeGrad.addColorStop(0.25, '#0f172a');
+        ledgeGrad.addColorStop(1, '#050816');
+        vCtx.fillStyle = ledgeGrad;
+        vCtx.fillRect(0, 335, VW, VH - 335);
+
+        vCtx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+        vCtx.lineWidth = 2;
+        vCtx.beginPath();
+        vCtx.moveTo(0, 335);
+        vCtx.lineTo(VW, 335);
+        vCtx.stroke();
+
+        // Actualizar viento por movimiento del puntero
+        const targetWind = Math.max(-0.48, Math.min(0.48, pointer.vx * 0.022));
+        windAngle += (targetWind - windAngle) * 0.14;
+        pointer.vx *= 0.85;
+
+        // Chispas constantes de la chispita mariposa en la punta del cursor
+        for (let i = 0; i < 3; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 0.6 + Math.random() * 2.4;
+          sparks.push({
+            x: pointer.x,
+            y: pointer.y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.5,
+            life: 1,
+            decay: 0.04 + Math.random() * 0.03,
+            color: i === 0 ? '#ffffff' : '#fbbf24',
+            size: 1.8 + Math.random() * 1.6
+          });
+        }
+
+        // Dibujar las 7 velas y comprobar proximidad de la chispita
+        candleObjs.forEach((c, idx) => {
+          const topY = c.baseY - c.height + c.waxMelt;
+          const wickX = c.x;
+          const wickY = topY - 10;
+
+          // Comprobar si la chispita toca la mecha
+          const dist = Math.hypot(pointer.x - wickX, pointer.y - wickY);
+          if (!c.lit && dist < 34) {
+            c.heat += 0.09;
+            if (c.heat >= 1) {
+              igniteCandle(c, idx);
+            }
+          } else if (!c.lit) {
+            c.heat = Math.max(0, c.heat - 0.03);
+          }
+
+          if (c.lit) {
+            c.waxMelt = Math.min(14, c.waxMelt + 0.0025);
+            // Halo de luz cálida en modo lighter
+            vCtx.save();
+            vCtx.globalCompositeOperation = 'lighter';
+            const glowRadius = 95 + Math.sin(now * 0.012 + idx) * 8;
+            const rad = vCtx.createRadialGradient(wickX, wickY - 10, 4, wickX, wickY - 10, glowRadius);
+            rad.addColorStop(0, 'rgba(253, 230, 138, 0.42)');
+            rad.addColorStop(0.45, 'rgba(251, 191, 36, 0.16)');
+            rad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            vCtx.fillStyle = rad;
+            vCtx.beginPath();
+            vCtx.arc(wickX, wickY - 10, glowRadius, 0, Math.PI * 2);
+            vCtx.fill();
+            vCtx.restore();
+          }
+
+          // Platillo metálico base
+          vCtx.fillStyle = '#334155';
+          vCtx.beginPath();
+          vCtx.ellipse(c.x, c.baseY + 2, 24, 6, 0, 0, Math.PI * 2);
+          vCtx.fill();
+
+          // Cuerpo de la vela
+          const bodyGrad = vCtx.createLinearGradient(c.x - 14, topY, c.x + 14, c.baseY);
+          bodyGrad.addColorStop(0, c.bodyTop);
+          bodyGrad.addColorStop(1, c.bodyBot);
+          vCtx.fillStyle = bodyGrad;
+          vCtx.beginPath();
+          vCtx.roundRect(c.x - 13, topY, 26, c.baseY - topY, [6, 6, 2, 2]);
+          vCtx.fill();
+
+          // Mecha
+          vCtx.strokeStyle = c.lit ? '#fb923c' : '#1e293b';
+          vCtx.lineWidth = 2.4;
+          vCtx.beginPath();
+          vCtx.moveTo(c.x, topY);
+          vCtx.lineTo(c.x, wickY);
+          vCtx.stroke();
+
+          // Indicador de precalentamiento si está por prenderse
+          if (!c.lit && c.heat > 0.05) {
+            vCtx.fillStyle = `rgba(251, 191, 36, ${c.heat * 0.85})`;
+            vCtx.beginPath();
+            vCtx.arc(wickX, wickY, 6 * c.heat, 0, Math.PI * 2);
+            vCtx.fill();
+          }
+
+          // Llama animada con física de viento
+          if (c.lit) {
+            const flicker = Math.sin(now * 0.018 + idx * 1.7) * 0.12;
+            const sway = windAngle + Math.sin(now * 0.009 + idx) * 0.07;
+
+            vCtx.save();
+            vCtx.translate(wickX, wickY);
+            vCtx.rotate(sway);
+            vCtx.scale(1, 1 + flicker);
+
+            // Llama exterior
+            const fGrad = vCtx.createLinearGradient(0, 4, 0, -34);
+            fGrad.addColorStop(0, '#ea580c');
+            fGrad.addColorStop(0.55, '#fbbf24');
+            fGrad.addColorStop(1, '#fffbeb');
+            vCtx.fillStyle = fGrad;
+            vCtx.beginPath();
+            vCtx.moveTo(0, 3);
+            vCtx.bezierCurveTo(-11, -6, -8, -22, 0, -34);
+            vCtx.bezierCurveTo(8, -22, 11, -6, 0, 3);
+            vCtx.fill();
+
+            // Núcleo azul/blanco
+            vCtx.fillStyle = '#ffffff';
+            vCtx.beginPath();
+            vCtx.ellipse(0, -7, 3.2, 7.5, 0, 0, Math.PI * 2);
+            vCtx.fill();
+            vCtx.restore();
+          }
+
+          // Número debajo de cada vela
+          vCtx.fillStyle = c.lit ? '#fde68a' : '#94a3b8';
+          vCtx.font = '700 11px Plus Jakarta Sans, sans-serif';
+          vCtx.textAlign = 'center';
+          vCtx.fillText(`0${c.id}`, c.x, c.baseY + 22);
+        });
+
+        // Actualizar y dibujar chispas
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.09; // gravedad
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          vCtx.globalAlpha = p.life;
+          vCtx.fillStyle = p.color;
+          vCtx.beginPath();
+          vCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+          vCtx.fill();
+        }
+
+        // Fuegos artificiales al completar las 7 velitas
+        for (let i = finaleFireworks.length - 1; i >= 0; i--) {
+          const f = finaleFireworks[i];
+          f.x += f.vx;
+          f.y += f.vy;
+          f.vy += 0.04;
+          f.vx *= 0.98;
+          f.life -= f.decay;
+          if (f.life <= 0) {
+            finaleFireworks.splice(i, 1);
+            continue;
+          }
+          vCtx.globalAlpha = f.life;
+          vCtx.fillStyle = f.color;
+          vCtx.beginPath();
+          vCtx.arc(f.x, f.y, 2.5, 0, Math.PI * 2);
+          vCtx.fill();
+        }
+        vCtx.globalAlpha = 1;
+
+        // Varita de la chispita mariposa en el puntero
+        vCtx.strokeStyle = '#94a3b8';
+        vCtx.lineWidth = 2.5;
+        vCtx.beginPath();
+        vCtx.moveTo(pointer.x, pointer.y);
+        vCtx.lineTo(pointer.x - 28, pointer.y + 42);
+        vCtx.stroke();
+
+        // Núcleo incandescente de la chispita
+        vCtx.save();
+        vCtx.globalCompositeOperation = 'lighter';
+        const spGrad = vCtx.createRadialGradient(pointer.x, pointer.y, 1, pointer.x, pointer.y, 24);
+        spGrad.addColorStop(0, '#ffffff');
+        spGrad.addColorStop(0.4, 'rgba(253, 230, 138, 0.85)');
+        spGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        vCtx.fillStyle = spGrad;
+        vCtx.beginPath();
+        vCtx.arc(pointer.x, pointer.y, 24, 0, Math.PI * 2);
+        vCtx.fill();
+        vCtx.restore();
+
+        vCtx.restore();
+      }
+
+      renderWishesCards();
+      requestAnimationFrame(renderVelitasFrame);
+
+      // ================= 3. ACTO II: NOVELA VISUAL CAPÍTULO 3 =================
+      const CHAPTER_3_SCENES = [
+        {
+          speaker: 'Narrador',
+          type: 'narrator',
+          mood: '🌃 7 de Diciembre • 7:45 PM',
+          bgMode: 'sunset_mirador',
+          pedroExpr: 'smile',
+          manuExpr: 'happy',
+          text: 'Después de la función de autocine de ayer, llega por fin la noche del 7 de diciembre. El aire huele a pólvora dulce, brisa fresca de montaña y víspera de Navidad.'
+        },
+        {
+          speaker: 'Pedro',
+          type: 'pedro',
+          mood: '🕯️ Preparando la sorpresa',
+          bgMode: 'sunset_mirador',
+          pedroExpr: 'warm',
+          manuExpr: 'curious',
+          text: '“Hoy dejé la radio apagada a propósito, Manu. Quería que la música de esta noche fueran las luces de abajo y lo que vamos a encender aquí arriba.”'
+        },
+        {
+          speaker: 'Manu',
+          type: 'manu',
+          mood: '✨ Mirando las cajas de velitas',
+          bgMode: 'sunset_mirador',
+          pedroExpr: 'smile',
+          manuExpr: 'happy',
+          text: '“¿Trajiste velitas de colores y chispitas mariposa? Mira el valle, apenas están empezando a prender las primeras en las calles.”'
+        },
+        {
+          speaker: 'Narrador',
+          type: 'narrator',
+          mood: '⚡ Apagón repentino en el sector',
+          bgMode: 'blackout_stars',
+          pedroExpr: 'surprised',
+          manuExpr: 'surprised',
+          text: 'De repente, un parpadeo en los postes deja toda la colina en penumbra. En cuestión de segundos, las luces artificiales desaparecen y el cielo estrellado cae sobre ustedes.'
+        },
+        {
+          speaker: 'Decisión 1 • El instante en la oscuridad',
+          type: 'narrator',
+          mood: '💫 Elige cómo iluminar el momento',
+          bgMode: 'blackout_stars',
+          pedroExpr: 'warm',
+          manuExpr: 'happy',
+          text: 'Con toda la ciudad a oscuras y miles de velitas encendiéndose poco a poco en las ventanas lejanas, ¿qué hacen primero?',
+          choices: [
+            {
+              label: '🕯️ Encender la primera velita juntos pidiendo un deseo en secreto',
+              tag: 'Primer deseo en secreto',
+              reply: 'Pedro acerca el fósforo y ambos protegen la primera llama con las manos. La luz dorada ilumina sus rostros mientras el deseo queda guardado entre los dos.'
+            },
+            {
+              label: '🎇 Prender una chispita mariposa para romper la oscuridad',
+              tag: 'Chispita en la penumbra',
+              reply: 'Una lluvia de chispas doradas estalla en medio de la noche oscura, arrancándoles una sonrisa inmediata mientras iluminan el balcón.'
+            },
+            {
+              label: '🌌 Mirar hacia arriba y buscar su constelación antes de prender nada',
+              tag: 'Mirando las estrellas',
+              reply: 'Sin postes encendidos, las estrellas brillan el doble. Señalan el cielo en silencio antes de encender la primera llama de la noche.'
+            }
+          ]
+        },
+        {
+          speaker: 'Manu',
+          type: 'manu',
+          mood: '🕯️ A la luz de las velas',
+          bgMode: 'candle_glow',
+          pedroExpr: 'warm',
+          manuExpr: 'warm',
+          text: '“Creo que este apagón fue el mejor regalo de la noche... se siente como si el tiempo se hubiera detenido solo para nosotros dos.”'
+        },
+        {
+          speaker: 'Pedro',
+          type: 'pedro',
+          mood: '💛 Confesión de Noche de Velitas',
+          bgMode: 'candle_glow',
+          pedroExpr: 'warm',
+          manuExpr: 'happy',
+          text: '“En Colombia cada velita se enciende por algo que agradeces o sueñas. Si tuvieras que elegir qué es lo que más atesoras de nosotros hasta hoy, ¿qué dirías?”',
+          choices: [
+            {
+              label: '✨ Nuestras charlas eternas y escapadas sin mirar el reloj',
+              tag: 'Charlas sin reloj',
+              reply: 'Pedro sonríe con complicidad: “Entonces prometo que nunca nos van a faltar noches así, sin prisa y con todo por contarnos.”'
+            },
+            {
+              label: '🎵 Cada risa, canción y detalle simple que se volvió favorito',
+              tag: 'Detalles favoritos',
+              reply: '“Lo mejor es que lo más simple contigo siempre termina convirtiéndose en mi parte favorita del día”, responde Pedro.'
+            },
+            {
+              label: '🚀 Todo lo que apenas estamos empezando a construir juntos',
+              tag: 'Todo por vivir',
+              reply: '“Esa es mi velita favorita: la de todas las páginas que todavía nos quedan por escribir”, dice Pedro.'
+            }
+          ]
+        },
+        {
+          speaker: 'Narrador',
+          type: 'narrator',
+          mood: '🔥 Siete llamas bailando con la brisa',
+          bgMode: 'candle_glow',
+          pedroExpr: 'smile',
+          manuExpr: 'happy',
+          text: 'Una a una, las siete velas quedan alineadas sobre el muro. La brisa nocturna hace bailar las llamas mientras miles de puntos dorados titilan en todo el horizonte.'
+        },
+        {
+          speaker: 'Manu',
+          type: 'manu',
+          mood: '🎇 Última chispita de la noche',
+          bgMode: 'sparkler_night',
+          pedroExpr: 'happy',
+          manuExpr: 'happy',
+          text: '“Todavía queda una chispita mariposa en la caja. Dicen que lo que dibujas en el aire la noche del 7 se cumple antes de que acabe el año siguiente.”'
+        },
+        {
+          speaker: 'Pedro',
+          type: 'pedro',
+          mood: '∞ El cierre del Capítulo 3',
+          bgMode: 'sparkler_night',
+          pedroExpr: 'warm',
+          manuExpr: 'warm',
+          text: '“Tómala tú. ¿Cómo cerramos esta Noche de Velitas antes de que vuelvan las luces de la ciudad?”',
+          choices: [
+            {
+              label: '∞ Dibujar un infinito en el aire mirando las luces del valle',
+              tag: 'Infinito en el aire',
+              reply: 'El trazo luminoso del infinito queda suspendido un segundo en sus pupilas antes de desvanecerse entre chispas doradas.'
+            },
+            {
+              label: '🤝 Hacer una promesa silenciosa con las manos cerca del calor de las velas',
+              tag: 'Promesa silenciosa',
+              reply: 'No hacen falta palabras: la mirada lo dice todo mientras el calor de las siete velas acompaña el cierre de la noche.'
+            },
+            {
+              label: '🕯️ Guardar la última vela encendida como señal para el Día 8',
+              tag: 'Señal para el Día 8',
+              reply: '“Trato hecho”, dice Pedro. “Mientras esa llama siga viva, mañana continúa la siguiente parte de nuestra historia.”'
+            }
+          ]
+        },
+        {
+          speaker: 'Manu',
+          type: 'manu',
+          mood: '💖 Feliz Noche de Velitas',
+          bgMode: 'candle_glow',
+          pedroExpr: 'warm',
+          manuExpr: 'warm',
+          text: '“Feliz Noche de Velitas, Pedro. Esta noche no la cambio por nada en el mundo.”'
+        },
+        {
+          speaker: 'Narrador',
+          type: 'narrator',
+          mood: '✨ Fin del Capítulo 3 • Continuará en el Día 8',
+          bgMode: 'candle_glow',
+          pedroExpr: 'warm',
+          manuExpr: 'warm',
+          text: 'Cuando la energía regresa al mirador, las siete velitas siguen brillando con fuerza. Un capítulo más queda guardado en su memoria... y el Día 8 ya espera en el horizonte.'
+        }
+      ];
+
+      const vnCanvas = document.getElementById('vnCanvas');
+      const vnCtx = vnCanvas.getContext('2d');
+      const VNW = 900;
+      const VNH = 390;
+      vnCanvas.width = VNW * dpr;
+      vnCanvas.height = VNH * dpr;
+
+      const vnSpeakerTag = document.getElementById('vnSpeakerTag');
+      const vnMoodLabel = document.getElementById('vnMoodLabel');
+      const vnDialogueText = document.getElementById('vnDialogueText');
+      const vnChoicesContainer = document.getElementById('vnChoicesContainer');
+      const vnProgressPill = document.getElementById('vnProgressPill');
+      const btnVnNext = document.getElementById('btnVnNext');
+      const btnVnPrev = document.getElementById('btnVnPrev');
+      const btnVnRestart = document.getElementById('btnVnRestart');
+
+      let currentSceneIdx = 0;
+      let displayedText = '';
+      let targetDialogue = '';
+      let typewriterTimer = null;
+      let isTyping = false;
+      const selectedChoices = {}; // { sceneIdx: { label, tag, reply } }
+
+      function startTypewriter(fullText) {
+        if (typewriterTimer) clearInterval(typewriterTimer);
+        targetDialogue = fullText;
+        displayedText = '';
+        isTyping = true;
+        vnDialogueText.textContent = '';
+        let charIdx = 0;
+
+        typewriterTimer = setInterval(() => {
+          charIdx++;
+          displayedText = targetDialogue.slice(0, charIdx);
+          vnDialogueText.textContent = displayedText;
+          if (charIdx >= targetDialogue.length) {
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+            isTyping = false;
+          }
+        }, 20);
+      }
+
+      function renderVnScene() {
+        const sc = CHAPTER_3_SCENES[currentSceneIdx];
+        vnProgressPill.textContent = `Escena ${currentSceneIdx + 1} / ${CHAPTER_3_SCENES.length}`;
+        vnMoodLabel.textContent = sc.mood;
+
+        vnSpeakerTag.className = 'vn-speaker-tag ' + sc.type;
+        vnSpeakerTag.textContent = sc.speaker === 'Pedro'
+          ? '🎙️ Pedro'
+          : (sc.speaker === 'Manu' ? '💖 Manu' : `✨ ${sc.speaker}`);
+
+        vnChoicesContainer.innerHTML = '';
+        const chosen = selectedChoices[currentSceneIdx];
+
+        if (sc.choices && !chosen) {
+          startTypewriter(sc.text);
+          btnVnNext.disabled = true;
+          btnVnNext.style.opacity = '0.45';
+          sc.choices.forEach((ch) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vn-choice-btn';
+            btn.textContent = ch.label;
+            btn.addEventListener('click', () => {
+              selectedChoices[currentSceneIdx] = ch;
+              soundEngine.playIgniteChime(currentSceneIdx % 7);
+              renderVnScene();
+              renderPostcard();
+            });
+            vnChoicesContainer.appendChild(btn);
+          });
+        } else if (sc.choices && chosen) {
+          startTypewriter(`${chosen.reply}`);
+          btnVnNext.disabled = false;
+          btnVnNext.style.opacity = '1';
+          const badge = document.createElement('div');
+          badge.style.cssText = 'font-size:0.84rem; color:#fde68a; font-weight:700; padding:6px 10px; background:rgba(251,191,36,0.12); border-radius:10px;';
+          badge.textContent = `✓ Elegiste: ${chosen.label}`;
+          vnChoicesContainer.appendChild(badge);
+        } else {
+          startTypewriter(sc.text);
+          btnVnNext.disabled = false;
+          btnVnNext.style.opacity = '1';
+        }
+
+        btnVnPrev.disabled = currentSceneIdx === 0;
+        btnVnPrev.style.opacity = currentSceneIdx === 0 ? '0.45' : '1';
+        btnVnNext.textContent = currentSceneIdx === CHAPTER_3_SCENES.length - 1
+          ? '✨ Ir a tu Postal ↓'
+          : 'Siguiente escena →';
+      }
+
+      btnVnNext.addEventListener('click', () => {
+        if (isTyping) {
+          clearInterval(typewriterTimer);
+          isTyping = false;
+          vnDialogueText.textContent = targetDialogue;
+          return;
+        }
+        const sc = CHAPTER_3_SCENES[currentSceneIdx];
+        if (sc.choices && !selectedChoices[currentSceneIdx]) return;
+
+        if (currentSceneIdx < CHAPTER_3_SCENES.length - 1) {
+          currentSceneIdx++;
+          renderVnScene();
+        } else {
+          document.getElementById('secPostal').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      btnVnPrev.addEventListener('click', () => {
+        if (currentSceneIdx > 0) {
+          currentSceneIdx--;
+          renderVnScene();
+        }
+      });
+
+      btnVnRestart.addEventListener('click', () => {
+        currentSceneIdx = 0;
+        Object.keys(selectedChoices).forEach(k => delete selectedChoices[k]);
+        renderVnScene();
+        renderPostcard();
+      });
+
+      // Dibujo estilizado tipo Anime de Pedro y Manu en el escenario del Capítulo 3
+      function drawAnimeCharacter(ctx, x, y, opts) {
+        const { isManu, expr, speaking, now, warmLight } = opts;
+        const bob = Math.sin(now * 0.0025 + (isManu ? 1.4 : 0)) * 3;
+        const blink = Math.sin(now * 0.003 + (isManu ? 2.1 : 0.4)) > 0.96;
+
+        ctx.save();
+        ctx.translate(x, y + bob);
+
+        // Aura cálida de vela
+        if (warmLight) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const aura = ctx.createRadialGradient(0, -40, 10, 0, -40, 145);
+          aura.addColorStop(0, isManu ? 'rgba(251, 113, 133, 0.22)' : 'rgba(251, 191, 36, 0.20)');
+          aura.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(0, -40, 145, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Cabello trasero (Manu)
+        if (isManu) {
+          ctx.fillStyle = '#291720';
+          ctx.beginPath();
+          ctx.roundRect(-48, -98, 96, 155, [44, 44, 24, 24]);
+          ctx.fill();
+        }
+
+        // Hombros / atuendo
+        ctx.fillStyle = isManu ? '#be123c' : '#1e293b';
+        ctx.beginPath();
+        ctx.roundRect(-54, 14, 108, 120, [36, 36, 0, 0]);
+        ctx.fill();
+
+        // Detalle cuello
+        ctx.fillStyle = isManu ? '#fda4af' : '#fbbf24';
+        ctx.beginPath();
+        ctx.moveTo(-18, 14);
+        ctx.lineTo(0, 38);
+        ctx.lineTo(18, 14);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cuello
+        ctx.fillStyle = '#f5d0b5';
+        ctx.fillRect(-12, -6, 24, 24);
+
+        // Rostro anime
+        ctx.fillStyle = '#fde2cc';
+        ctx.beginPath();
+        ctx.moveTo(-36, -64);
+        ctx.quadraticCurveTo(-38, -16, 0, -2);
+        ctx.quadraticCurveTo(38, -16, 36, -64);
+        ctx.quadraticCurveTo(36, -98, 0, -98);
+        ctx.quadraticCurveTo(-36, -98, -36, -64);
+        ctx.fill();
+
+        // Rubor suave a la luz de las velas
+        if (warmLight) {
+          ctx.fillStyle = 'rgba(251, 113, 133, 0.28)';
+          ctx.beginPath();
+          ctx.ellipse(-20, -34, 8, 4.5, 0, 0, Math.PI * 2);
+          ctx.ellipse(20, -34, 8, 4.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Ojos expresivos
+        const eyeY = -48;
+        [-16, 16].forEach((ex) => {
+          if (blink) {
+            ctx.strokeStyle = '#1e1b4b';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(ex - 7, eyeY);
+            ctx.quadraticCurveTo(ex, eyeY + 4, ex + 7, eyeY);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = '#1e1b4b';
+            ctx.beginPath();
+            ctx.ellipse(ex, eyeY, 6, 7.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Brillo estelar en los ojos
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ex - 2, eyeY - 2.5, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            if (warmLight) {
+              ctx.fillStyle = '#fde68a';
+              ctx.beginPath();
+              ctx.arc(ex + 2, eyeY + 2, 1.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        });
+
+        // Cejas
+        ctx.strokeStyle = '#291720';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-23, -60);
+        ctx.lineTo(-10, expr === 'surprised' ? -63 : -59);
+        ctx.moveTo(10, expr === 'surprised' ? -63 : -59);
+        ctx.lineTo(23, -60);
+        ctx.stroke();
+
+        // Boca con lip-sync cuando habla
+        const mouthOpen = speaking ? Math.abs(Math.sin(now * 0.025)) * 5.5 : 0;
+        ctx.strokeStyle = '#be123c';
+        ctx.fillStyle = '#fb7185';
+        ctx.lineWidth = 2.2;
+        if (mouthOpen > 1.2) {
+          ctx.beginPath();
+          ctx.ellipse(0, -21, 5.5, mouthOpen, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, -24, 7, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        }
+
+        // Flequillo / cabello frontal
+        ctx.fillStyle = isManu ? '#3b1d2a' : '#18181b';
+        ctx.beginPath();
+        ctx.moveTo(-40, -60);
+        ctx.quadraticCurveTo(-36, -106, 0, -106);
+        ctx.quadraticCurveTo(36, -106, 40, -60);
+        ctx.lineTo(24, -74);
+        ctx.lineTo(8, -62);
+        ctx.lineTo(-6, -76);
+        ctx.lineTo(-22, -62);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function renderVnFrame(now) {
+        requestAnimationFrame(renderVnFrame);
+        const sc = CHAPTER_3_SCENES[currentSceneIdx];
+        vnCtx.save();
+        vnCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Fondo según momento de la escena
+        const bg = vnCtx.createLinearGradient(0, 0, 0, VNH);
+        if (sc.bgMode === 'sunset_mirador') {
+          bg.addColorStop(0, '#0f172a');
+          bg.addColorStop(0.55, '#311042');
+          bg.addColorStop(1, '#7c2d12');
+        } else if (sc.bgMode === 'blackout_stars') {
+          bg.addColorStop(0, '#02040d');
+          bg.addColorStop(0.7, '#090d24');
+          bg.addColorStop(1, '#111827');
+        } else {
+          bg.addColorStop(0, '#090b1e');
+          bg.addColorStop(0.6, '#1e1338');
+          bg.addColorStop(1, '#451a03');
+        }
+        vnCtx.fillStyle = bg;
+        vnCtx.fillRect(0, 0, VNW, VNH);
+
+        // Estrellas
+        bgStars.slice(0, 38).forEach((s, i) => {
+          const a = (sc.bgMode === 'blackout_stars' ? 0.65 : 0.35) + 0.35 * Math.sin(now * 0.004 + i);
+          vnCtx.fillStyle = `rgba(255, 251, 235, ${a.toFixed(2)})`;
+          vnCtx.beginPath();
+          vnCtx.arc(s.x, s.y * 0.75, s.r, 0, Math.PI * 2);
+          vnCtx.fill();
+        });
+
+        // Horizonte del valle
+        vnCtx.fillStyle = '#050816';
+        vnCtx.beginPath();
+        vnCtx.moveTo(0, 265);
+        vnCtx.quadraticCurveTo(450, 235, VNW, 270);
+        vnCtx.lineTo(VNW, VNH);
+        vnCtx.lineTo(0, VNH);
+        vnCtx.closePath();
+        vnCtx.fill();
+
+        // Luces del valle (apagadas en blackout, encendidas después)
+        if (sc.bgMode !== 'blackout_stars') {
+          valleyLights.slice(0, 45).forEach((l, i) => {
+            vnCtx.fillStyle = i % 2 === 0 ? 'rgba(251,191,36,0.65)' : 'rgba(251,113,133,0.55)';
+            vnCtx.beginPath();
+            vnCtx.arc(l.x, l.y + 18, 1.7, 0, Math.PI * 2);
+            vnCtx.fill();
+          });
+        }
+
+        const isWarm = sc.bgMode === 'candle_glow' || sc.bgMode === 'sparkler_night';
+
+        // Dibujar personajes (Pedro a la izquierda, Manu a la derecha)
+        drawAnimeCharacter(vnCtx, 285, 278, {
+          isManu: false,
+          expr: sc.pedroExpr,
+          speaking: isTyping && sc.type === 'pedro',
+          now,
+          warmLight: isWarm
+        });
+
+        drawAnimeCharacter(vnCtx, 615, 278, {
+          isManu: true,
+          expr: sc.manuExpr,
+          speaking: isTyping && sc.type === 'manu',
+          now,
+          warmLight: isWarm
+        });
+
+        // Velitas encendidas en primer plano cuando la escena tiene luz de vela
+        if (isWarm) {
+          [395, 432, 468, 505].forEach((vx, idx) => {
+            const vy = 365;
+            vnCtx.fillStyle = '#fde68a';
+            vnCtx.fillRect(vx - 5, vy - 24, 10, 24);
+            const flk = Math.sin(now * 0.02 + idx) * 2;
+            vnCtx.fillStyle = '#fbbf24';
+            vnCtx.beginPath();
+            vnCtx.ellipse(vx, vy - 31 + flk * 0.4, 4, 8, 0, 0, Math.PI * 2);
+            vnCtx.fill();
+          });
+        }
+
+        // Chispita en el centro en escenas de sparkler
+        if (sc.bgMode === 'sparkler_night') {
+          const sx = 450 + Math.cos(now * 0.004) * 28;
+          const sy = 210 + Math.sin(now * 0.008) * 14;
+          vnCtx.save();
+          vnCtx.globalCompositeOperation = 'lighter';
+          const sg = vnCtx.createRadialGradient(sx, sy, 2, sx, sy, 48);
+          sg.addColorStop(0, '#ffffff');
+          sg.addColorStop(0.4, 'rgba(251,191,36,0.75)');
+          sg.addColorStop(1, 'rgba(251,191,36,0)');
+          vnCtx.fillStyle = sg;
+          vnCtx.beginPath();
+          vnCtx.arc(sx, sy, 48, 0, Math.PI * 2);
+          vnCtx.fill();
+          vnCtx.restore();
+        }
+
+        vnCtx.restore();
+      }
+
+      renderVnScene();
+      requestAnimationFrame(renderVnFrame);
+
+      // ================= 4. ACTO III: PIZARRA NOCTURNA CON CHISPITA MARIPOSA =================
+      const sparklerCanvas = document.getElementById('sparklerCanvas');
+      const sCtx = sparklerCanvas.getContext('2d');
+      const SW = 900;
+      const SH = 360;
+      sparklerCanvas.width = SW * dpr;
+      sparklerCanvas.height = SH * dpr;
+
+      let sparklerColor = '#fbbf24';
+      let isDrawing = false;
+      let lastPt = null;
+      const strokes = [];
+      const drawSparks = [];
+      let constellationActive = false;
+      let constellationProgress = 0;
+
+      // Puntos formando un símbolo ∞ en el cielo
+      const INFINITY_NODES = [
+        { x: 450, y: 180 },
+        { x: 375, y: 125 },
+        { x: 295, y: 155 },
+        { x: 295, y: 215 },
+        { x: 375, y: 235 },
+        { x: 450, y: 180 },
+        { x: 525, y: 125 },
+        { x: 605, y: 155 },
+        { x: 605, y: 215 },
+        { x: 525, y: 235 },
+        { x: 450, y: 180 }
+      ];
+
+      document.querySelectorAll('#sparklerSwatches .swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#sparklerSwatches .swatch-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          sparklerColor = btn.dataset.color;
+        });
+      });
+
+      document.getElementById('btnConstellationMode').addEventListener('click', () => {
+        constellationActive = !constellationActive;
+        constellationProgress = 0;
+        document.getElementById('constellationMsg').classList.remove('visible');
+        document.getElementById('btnConstellationMode').textContent = constellationActive
+          ? '✨ Uniendo estrellas (∞)...'
+          : '🌌 Constelación Secreta (∞)';
+      });
+
+      document.getElementById('btnClearSparkler').addEventListener('click', () => {
+        strokes.length = 0;
+        constellationProgress = 0;
+        document.getElementById('constellationMsg').classList.remove('visible');
+      });
+
+      document.getElementById('btnSaveSparkler').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'Chispita-Noche-de-Velitas-Manu.png';
+        link.href = sparklerCanvas.toDataURL('image/png');
+        link.click();
+      });
+
+      function getSparklerPos(e) {
+        const rect = sparklerCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * SW,
+          y: ((e.clientY - rect.top) / rect.height) * SH
+        };
+      }
+
+      function addSparklerPoint(pt) {
+        if (lastPt) {
+          strokes.push({ x1: lastPt.x, y1: lastPt.y, x2: pt.x, y2: pt.y, color: sparklerColor });
+        }
+        lastPt = pt;
+        soundEngine.playSparkleCrackle();
+
+        for (let i = 0; i < 4; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const s = 0.8 + Math.random() * 2.6;
+          drawSparks.push({
+            x: pt.x,
+            y: pt.y,
+            vx: Math.cos(a) * s,
+            vy: Math.sin(a) * s,
+            life: 1,
+            color: i === 0 ? '#ffffff' : sparklerColor
+          });
+        }
+
+        // Comprobar progreso si está activa la constelación ∞
+        if (constellationActive && constellationProgress < INFINITY_NODES.length) {
+          const targetNode = INFINITY_NODES[constellationProgress];
+          if (Math.hypot(pt.x - targetNode.x, pt.y - targetNode.y) < 34) {
+            soundEngine.playIgniteChime(constellationProgress % 7);
+            constellationProgress++;
+            if (constellationProgress >= INFINITY_NODES.length) {
+              soundEngine.playGrandFinale();
+              document.getElementById('constellationMsg').classList.add('visible');
+              document.getElementById('btnConstellationMode').textContent = '💖 Constelación ∞ Completada';
+            }
+          }
+        }
+      }
+
+      sparklerCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        lastPt = getSparklerPos(e);
+        addSparklerPoint(lastPt);
+      });
+
+      sparklerCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        addSparklerPoint(getSparklerPos(e));
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDrawing = false;
+        lastPt = null;
+      });
+
+      function renderSparklerFrame(now) {
+        requestAnimationFrame(renderSparklerFrame);
+        sCtx.save();
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const g = sCtx.createLinearGradient(0, 0, 0, SH);
+        g.addColorStop(0, '#030614');
+        g.addColorStop(1, '#110d2e');
+        sCtx.fillStyle = g;
+        sCtx.fillRect(0, 0, SW, SH);
+
+        // Estrellas suaves de fondo
+        bgStars.slice(0, 35).forEach((st, i) => {
+          sCtx.fillStyle = `rgba(255,255,255,${0.25 + 0.3 * Math.sin(now * 0.003 + i)})`;
+          sCtx.beginPath();
+          sCtx.arc(st.x, st.y * 1.3, st.r, 0, Math.PI * 2);
+          sCtx.fill();
+        });
+
+        // Guía de constelación ∞ si está activa
+        if (constellationActive) {
+          for (let i = 0; i < INFINITY_NODES.length; i++) {
+            const n = INFINITY_NODES[i];
+            const done = i < constellationProgress;
+            const isNext = i === constellationProgress;
+
+            if (i > 0 && i <= constellationProgress) {
+              const prev = INFINITY_NODES[i - 1];
+              sCtx.strokeStyle = 'rgba(253, 230, 138, 0.85)';
+              sCtx.lineWidth = 3;
+              sCtx.beginPath();
+              sCtx.moveTo(prev.x, prev.y);
+              sCtx.lineTo(n.x, n.y);
+              sCtx.stroke();
+            }
+
+            sCtx.fillStyle = done ? '#fde68a' : (isNext ? '#fb7185' : 'rgba(148, 163, 184, 0.5)');
+            sCtx.beginPath();
+            sCtx.arc(n.x, n.y, isNext ? 8 + Math.sin(now * 0.01) * 2 : 5, 0, Math.PI * 2);
+            sCtx.fill();
+          }
+        }
+
+        // Trazos luminosos de larga exposición
+        sCtx.lineCap = 'round';
+        strokes.forEach((seg) => {
+          sCtx.strokeStyle = seg.color;
+          sCtx.lineWidth = 6;
+          sCtx.shadowColor = seg.color;
+          sCtx.shadowBlur = 14;
+          sCtx.beginPath();
+          sCtx.moveTo(seg.x1, seg.y1);
+          sCtx.lineTo(seg.x2, seg.y2);
+          sCtx.stroke();
+
+          sCtx.strokeStyle = '#ffffff';
+          sCtx.lineWidth = 2;
+          sCtx.beginPath();
+          sCtx.moveTo(seg.x1, seg.y1);
+          sCtx.lineTo(seg.x2, seg.y2);
+          sCtx.stroke();
+        });
+        sCtx.shadowBlur = 0;
+
+        // Chispas vivas
+        for (let i = drawSparks.length - 1; i >= 0; i--) {
+          const p = drawSparks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.07;
+          p.life -= 0.035;
+          if (p.life <= 0) {
+            drawSparks.splice(i, 1);
+            continue;
+          }
+          sCtx.globalAlpha = p.life;
+          sCtx.fillStyle = p.color;
+          sCtx.beginPath();
+          sCtx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+        sCtx.globalAlpha = 1;
+
+        if (strokes.length === 0 && !constellationActive) {
+          sCtx.fillStyle = 'rgba(203, 213, 225, 0.5)';
+          sCtx.font = '600 14px Plus Jakarta Sans, sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.fillText('✨ Arrastra aquí para escribir o dibujar con luz en el cielo nocturno', SW / 2, SH / 2);
+        }
+
+        sCtx.restore();
+      }
+
+      requestAnimationFrame(renderSparklerFrame);
+
+      // ================= 5. POSTAL OFICIAL EXPORTABLE Y GUARDADO =================
+      const postcardCanvas = document.getElementById('postcardCanvas');
+      const pCtx = postcardCanvas.getContext('2d');
+
+      function renderPostcard() {
+        const W = 720;
+        const H = 900;
+        pCtx.save();
+
+        // Fondo de lujo nocturno
+        const bg = pCtx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#06091a');
+        bg.addColorStop(0.5, '#151238');
+        bg.addColorStop(1, '#230d2e');
+        pCtx.fillStyle = bg;
+        pCtx.fillRect(0, 0, W, H);
+
+        // Marco dorado doble
+        pCtx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+        pCtx.lineWidth = 3;
+        pCtx.strokeRect(26, 26, W - 52, H - 52);
+
+        pCtx.strokeStyle = 'rgba(251, 191, 36, 0.22)';
+        pCtx.lineWidth = 1;
+        pCtx.strokeRect(36, 36, W - 72, H - 72);
+
+        // Encabezado
+        pCtx.fillStyle = '#fbbf24';
+        pCtx.font = '700 16px Plus Jakarta Sans, sans-serif';
+        pCtx.textAlign = 'center';
+        pCtx.fillText('7 DE DICIEMBRE • NOCHE DE VELITAS', W / 2, 86);
+
+        pCtx.fillStyle = '#fffbeb';
+        pCtx.font = '800 38px Cinzel, serif';
+        pCtx.fillText('Donde Nacen las Luces', W / 2, 136);
+
+        pCtx.fillStyle = '#fda4af';
+        pCtx.font = '600 18px Plus Jakarta Sans, sans-serif';
+        pCtx.fillText('Capítulo 3 • Recuerdo Oficial para Manu', W / 2, 170);
+
+        // Ilustración de las 7 velitas en la postal
+        const litCount = candleObjs.filter(c => c.lit).length;
+        candleObjs.forEach((c, idx) => {
+          const cx = 135 + idx * 75;
+          const cy = 355;
+          const h = 72 + (idx % 2 === 0 ? 10 : 0);
+
+          if (c.lit) {
+            const rad = pCtx.createRadialGradient(cx, cy - h - 14, 2, cx, cy - h - 14, 48);
+            rad.addColorStop(0, 'rgba(253, 230, 138, 0.55)');
+            rad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            pCtx.fillStyle = rad;
+            pCtx.beginPath();
+            pCtx.arc(cx, cy - h - 14, 48, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+
+          pCtx.fillStyle = c.bodyTop;
+          pCtx.beginPath();
+          pCtx.roundRect(cx - 11, cy - h, 22, h, 5);
+          pCtx.fill();
+
+          if (c.lit) {
+            pCtx.fillStyle = '#fbbf24';
+            pCtx.beginPath();
+            pCtx.ellipse(cx, cy - h - 14, 6, 13, 0, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.fillStyle = '#ffffff';
+            pCtx.beginPath();
+            pCtx.ellipse(cx, cy - h - 11, 2.5, 6, 0, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+        });
+
+        // Caja de resumen de la noche
+        pCtx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+        pCtx.beginPath();
+        pCtx.roundRect(64, 405, W - 128, 285, 20);
+        pCtx.fill();
+        pCtx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+        pCtx.lineWidth = 1.5;
+        pCtx.stroke();
+
+        pCtx.fillStyle = '#fde68a';
+        pCtx.font = '700 16px Plus Jakarta Sans, sans-serif';
+        pCtx.fillText(`🕯️ Velitas Encendidas: ${litCount} de 7`, W / 2, 448);
+
+        const c1 = selectedChoices[4] ? selectedChoices[4].tag : 'Primer deseo bajo las estrellas';
+        const c2 = selectedChoices[6] ? selectedChoices[6].tag : 'Nuestros momentos favoritos';
+        const c3 = selectedChoices[9] ? selectedChoices[9].tag : 'Infinito en el aire (∞)';
+
+        pCtx.fillStyle = '#e2e8f0';
+        pCtx.font = '500 16px Plus Jakarta Sans, sans-serif';
+        pCtx.fillText(`• Momento en la oscuridad: ${c1}`, W / 2, 495);
+        pCtx.fillText(`• Lo que más atesoramos: ${c2}`, W / 2, 532);
+        pCtx.fillText(`• Cierre de medianoche: ${c3}`, W / 2, 569);
+
+        pCtx.fillStyle = '#fda4af';
+        pCtx.font = 'italic 600 18px Plus Jakarta Sans, sans-serif';
+        pCtx.fillText('“Entre millones de luces encendidas esta noche,', W / 2, 626);
+        pCtx.fillText('mi favorita siempre va a ser la tuya.”', W / 2, 654);
+
+        // Firma final
+        pCtx.fillStyle = '#fbbf24';
+        pCtx.font = '700 26px Caveat, cursive';
+        pCtx.fillText('Con todo mi cariño, Pedro ✨', W / 2, 765);
+
+        pCtx.fillStyle = '#94a3b8';
+        pCtx.font = '600 13px Plus Jakarta Sans, sans-serif';
+        pCtx.fillText('Calendario de Adviento • Día 7 de 24', W / 2, 835);
+
+        pCtx.restore();
+      }
+
+      renderPostcard();
+
+      document.getElementById('btnDownloadPostcard').addEventListener('click', () => {
+        renderPostcard();
+        const link = document.createElement('a');
+        link.download = 'Postal-Dia7-Noche-de-Velitas-Manu.png';
+        link.href = postcardCanvas.toDataURL('image/png');
+        link.click();
+      });
+
+      document.getElementById('btnCompleteDay7').addEventListener('click', () => {
+        try {
+          localStorage.setItem('advent_day_7_completed', 'true');
+          const raw = localStorage.getItem('adventProgress') || localStorage.getItem('calendario_progreso');
+          const parsed = raw ? JSON.parse(raw) : {};
+          parsed.day7 = true;
+          parsed[7] = true;
+          localStorage.setItem('adventProgress', JSON.stringify(parsed));
+          localStorage.setItem('calendario_progreso', JSON.stringify(parsed));
+        } catch (e) {}
+
+        soundEngine.playGrandFinale();
+        const banner = document.getElementById('completionBanner');
+        banner.classList.add('visible');
+      });
+    })();
+  </script>
+</body>
+</html>
