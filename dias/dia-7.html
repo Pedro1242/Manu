@@ -636,7 +636,7 @@
 
     .vn-progress-fill {
       height: 100%;
-      width: 8%;
+      width: 5%;
       background: linear-gradient(90deg, #38bdf8, #f43f5e, #fbbf24);
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -875,9 +875,9 @@
 </head>
 <body>
 
-  <audio id="dayBgMusic" src="../assets/audio/velitas.mp3" loop preload="auto"></audio>
+  <audio id="dayBgMusic" src="../assets/audio/pajaroamarillo.mp3" loop preload="auto"></audio>
 
-  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música de Noche de Velitas">
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Pájaro Amarillo • Noche de Velitas">
     <div class="sound-waves">
       <span></span>
       <span></span>
@@ -1020,13 +1020,13 @@
         </div>
         <h2 class="attr-title">Capítulo 3: "Donde Nacen las Luces"</h2>
         <p class="attr-desc">
-          Continuación de nuestra historia tras la Gran Feria y el autocine. Avanza por las <strong>12 escenas</strong> y toma <strong>3 decisiones</strong> bajo el cielo del 7 de diciembre 💖
+          Continuación de nuestra historia tras la Gran Feria y el autocine. Avanza por las <strong>20 escenas</strong> llenas de momentos felices y toma <strong>4 decisiones</strong> bajo el cielo del 7 de diciembre 💖
         </p>
 
         <div class="vn-theater-shell" id="vnTheaterShell">
           <div class="vn-header-bar">
             <span class="vn-ep-badge">📖 CAPÍTULO 3 • DONDE NACEN LAS LUCES</span>
-            <span class="vn-lap-pill" id="vnScenePill">🕯️ Escena 1 / 12</span>
+            <span class="vn-lap-pill" id="vnScenePill">🕯️ Escena 1 / 20</span>
             <span style="color:#fda4af;" id="vnAffinityPill">💖 Conexión: 100%</span>
           </div>
 
@@ -1094,7 +1094,7 @@
         </div>
 
         <div class="constellation-msg" id="constellationMsg">
-          ✨ <strong>¡Constelación del Infinito revelada!</strong> — “Entre millones de luces encendidas esta noche, mi favorita siempre va a ser la forma en que iluminas cada día desde que llegaste. Feliz Noche de Velitas, Manu ∞.”
+          ✨ <strong>¡Constelación del Infinito revelada!</strong> — “Entre millones de luces encendidas esta noche, mi favorita siempre va a ser la forma en que iluminas cada día desde que llegaste. Feliz Noche de Velitas ∞.”
         </div>
       </section>
 
@@ -1158,7 +1158,7 @@
       }
 
       // ================= ESTADO PERSISTENTE Y VARIABLES COMPARTIDAS =================
-      const DAY7_KEY = 'manu_velitas_dia07_2026_v1';
+      const DAY7_KEY = 'velitas_dia07_2026_v2';
       let day7State = {
         litIds: [],
         vnCompleted: false,
@@ -1174,7 +1174,7 @@
       let vnAffinity = 100;
       const velitasSummaryBox = document.getElementById('velitasSummaryBox');
 
-      // ================= MÚSICA DE FONDO + EFECTOS WEB AUDIO =================
+      // ================= MÚSICA DE FONDO (PÁJARO AMARILLO) + EFECTOS WEB AUDIO =================
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
       let isBgPlaying = false;
@@ -1184,14 +1184,18 @@
       dayBgMusic.addEventListener('error', () => {
         if (fallbackStep === 0) {
           fallbackStep = 1;
-          dayBgMusic.src = '../assets/audio/dreamon.mp3';
+          dayBgMusic.src = '../assets/audio/velitas.mp3';
           dayBgMusic.load();
         } else if (fallbackStep === 1) {
           fallbackStep = 2;
-          dayBgMusic.src = '../assets/audio/permitame.mp3';
+          dayBgMusic.src = '../assets/audio/dreamon.mp3';
           dayBgMusic.load();
         } else if (fallbackStep === 2) {
           fallbackStep = 3;
+          dayBgMusic.src = '../assets/audio/permitame.mp3';
+          dayBgMusic.load();
+        } else if (fallbackStep === 3) {
+          fallbackStep = 4;
           dayBgMusic.src = '../assets/audio/hipnotizame.mp3';
           dayBgMusic.load();
         }
@@ -1890,12 +1894,22 @@
         {
           art: 'mirador_dusk', mood: 'smile', zoom: 1.03,
           speaker: 'Él', role: 'el', caption: 'Sin Prisas',
-          text: '«Hoy dejé la radio apagada a propósito, Manu. Quería que la música de esta noche fueran las luces de abajo y cada velita que vamos a encender aquí arriba.»'
+          text: '«Hoy dejé la radio apagada a propósito. Quería que la música de esta noche fueran las luces de abajo y cada velita que vamos a encender aquí arriba.»'
         },
         {
           art: 'mirador_dusk', mood: 'awe', zoom: 1.0,
           speaker: 'Ella', role: 'ella', caption: 'Primeras Luces',
           text: '«¿Trajiste velitas de colores y chispitas mariposa? Mira el valle, apenas están empezando a prender las primeras en las ventanas.»'
+        },
+        {
+          art: 'mirador_dusk', mood: 'laugh', zoom: 1.04,
+          speaker: 'Él', role: 'el', caption: 'Preparando el Ritual',
+          text: '«Traje toda una caja de colores, fósforos resistentes al viento y algo dulce para compartir mientras cuidamos que no se apague ni una sola llama.»'
+        },
+        {
+          art: 'mirador_dusk', mood: 'laugh', zoom: 1.05,
+          speaker: 'Ella', role: 'ella', caption: 'Risas en la Colina',
+          text: '«A ver quién logra encender las suyas primero sin que la brisa nos gane. Si se me apaga una, me toca pedir doble deseo.»'
         },
         {
           art: 'blackout_stars', mood: 'awe', zoom: 1.02,
@@ -1908,7 +1922,7 @@
           text: 'Con toda la ciudad a oscuras y miles de velitas encendiéndose poco a poco a lo lejos, ¿qué hacen primero?',
           choices: [
             {
-              label: '🕯️ Encender la primera velita juntos pidiendo un deseo en secreto',
+              label: '🕯️ Encender la primera velita juntos cubriendo la llama con las manos',
               tag: 'Primer deseo bajo las estrellas',
               replySpeaker: 'Él',
               replyRole: 'el',
@@ -1917,11 +1931,11 @@
               bonus: 15
             },
             {
-              label: '🎇 Prender una chispita mariposa para romper la oscuridad',
+              label: '🎇 Prender una chispita mariposa para iluminar nuestras sonrisas',
               tag: 'Chispita en la penumbra',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyMood: 'smile',
+              replyMood: 'laugh',
               replyText: '«Con esa sonrisa tuya y una chispita en la mano, no hace falta que regrese la luz en toda la noche.»',
               bonus: 20
             }
@@ -1931,6 +1945,16 @@
           art: 'candle_glow', mood: 'shy', zoom: 1.04,
           speaker: 'Ella', role: 'ella', caption: 'A la Luz de las Velas',
           text: '«Creo que este apagón fue el mejor regalo de la noche... se siente como si el tiempo se hubiera detenido solo para nosotros dos.»'
+        },
+        {
+          art: 'candle_glow', mood: 'smile', zoom: 1.06,
+          speaker: 'Él', role: 'el', caption: 'Miradas Cómplices',
+          text: '«Mira cómo se refleja la luz dorada de las velas. No cambiaría este rincón del mirador por ningún otro lugar del mundo.»'
+        },
+        {
+          art: 'candle_glow', mood: 'laugh', zoom: 1.05,
+          speaker: 'Ella', role: 'ella', caption: 'Dos Llamas Juntas',
+          text: '«Pongamos estas dos pegaditas: una por todo lo que ya nos hemos reído juntos, y la otra por todos los planes que todavía nos quedan por inventar.»'
         },
         {
           art: 'candle_glow', mood: 'smile', zoom: 1.06,
@@ -1963,13 +1987,48 @@
           text: 'Una a una, las siete velas quedan alineadas sobre el muro del mirador. La brisa nocturna hace bailar las llamas mientras miles de puntos dorados titilan en todo el horizonte.'
         },
         {
+          art: 'sparkler_night', mood: 'laugh', zoom: 1.04,
+          speaker: 'Ella', role: 'ella', caption: 'Bailando con Chispitas',
+          text: '«¡Toma esta otra chispita! Vamos a encenderlas al mismo tiempo y ver quién hace los círculos de luz más grandes en el aire.»'
+        },
+        {
+          art: 'sparkler_night', mood: 'laugh', zoom: 1.06,
+          speaker: 'Él', role: 'el', caption: 'Estrellas en las Manos',
+          text: '«Entre el viento de la colina y tus vueltas, parece que estuviéramos rodeados de luciérnagas doradas. Qué felicidad verte disfrutar así.»'
+        },
+        {
+          art: 'sparkler_night', mood: 'smile', zoom: 1.05,
+          speaker: 'Narrador', role: 'narrador', caption: 'Decisión 03 • Instante Dorado',
+          text: 'Con las dos chispitas chisporroteando y el cielo despejado sobre ustedes, ¿cómo disfrutan este instante?',
+          choices: [
+            {
+              label: '💛 Dibujar juntos un corazón gigante en el aire antes de que se apague la luz',
+              tag: 'Corazón de chispitas',
+              replySpeaker: 'Ella',
+              replyRole: 'ella',
+              replyMood: 'laugh',
+              replyText: '«¡Quedó perfecto! Cada uno dibujó su mitad justo a tiempo antes de la última chispa.»',
+              bonus: 20
+            },
+            {
+              label: '📸 Quedarnos un segundo en silencio contemplando el valle iluminado',
+              tag: 'Mirador en calma',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyMood: 'smile',
+              replyText: '«Esta imagen se me queda guardada en la memoria para siempre. Qué paz estar aquí contigo.»',
+              bonus: 20
+            }
+          ]
+        },
+        {
           art: 'sparkler_night', mood: 'awe', zoom: 1.04,
           speaker: 'Ella', role: 'ella', caption: 'Última Chispita',
-          text: '«Todavía queda una chispita mariposa en la caja. Dicen que lo que dibujas en el aire la noche del 7 se cumple antes de que acabe el año siguiente.»'
+          text: '«Todavía queda una última chispita mariposa en la caja. Dicen que lo que dibujas en el aire la noche del 7 se cumple antes de que acabe el año siguiente.»'
         },
         {
           art: 'pinky_promise', mood: 'promise', zoom: 1.05,
-          speaker: 'Él', role: 'el', caption: 'Decisión 03 • Promesa del 7',
+          speaker: 'Él', role: 'el', caption: 'Decisión 04 • Promesa del 7',
           text: '«Tómala tú. ¿Cómo cerramos esta Noche de Velitas antes de que vuelvan las luces de la ciudad?»',
           choices: [
             {
@@ -1978,7 +2037,7 @@
               replySpeaker: 'Ambos',
               replyRole: 'ambos',
               replyMood: 'promise',
-              replyText: '«Promesa sellada: que esta historia siga sumando capítulos dentro y fuera de esta pantalla.»',
+              replyText: '«Promesa sellada: que esta historia siga sumando capítulos felices dentro y fuera de esta pantalla.»',
               bonus: 25
             },
             {
@@ -1998,9 +2057,14 @@
           text: '«Feliz Noche de Velitas, Pedro. Esta noche no la cambio por nada en el mundo.»'
         },
         {
+          art: 'candle_glow', mood: 'smile', zoom: 1.05,
+          speaker: 'Él', role: 'el', caption: 'Siempre Juntos',
+          text: '«Y esto apenas empieza. Mientras sigamos compartiendo momentos así, cada día va a tener su propia luz especial.»'
+        },
+        {
           art: 'cliffhanger', mood: 'promise', zoom: 1.0,
           speaker: 'Narrador', role: 'narrador', caption: '✨ Fin del Capítulo 3',
-          text: 'FIN DEL CAPÍTULO 3: «DONDE NACEN LAS LUCES». Cuando regresa la energía al mirador, nuestras 7 velitas siguen brillando con fuerza. Continuará en el Día 8 💖'
+          text: 'FIN DEL CAPÍTULO 3: «DONDE NACEN LAS LUCES». Cuando regresa la energía al mirador, nuestras 7 velitas siguen brillando con fuerza bajo las estrellas. Continuará en el Día 8 💖'
         }
       ];
 
@@ -2153,46 +2217,57 @@
         const eyeY = 1;
         const eyeH = Math.max(0.7, 4.8 * (1 - blink));
 
-        ctx.fillStyle = '#f8fafc';
-        ctx.beginPath();
-        ctx.ellipse(eyeX, eyeY, 5.6, eyeH, 0, 0, Math.PI * 2);
-        ctx.fill();
+        if (mood === 'laugh') {
+          ctx.strokeStyle = isMale ? '#1e293b' : '#2e1065';
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(eyeX, eyeY + 2, 5.2, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.ellipse(eyeX, eyeY, 5.6, eyeH, 0, 0, Math.PI * 2);
+          ctx.fill();
 
-        if (blink < 0.75) {
-          const irisGrad = ctx.createRadialGradient(eyeX, eyeY - 1, 1, eyeX, eyeY, 4.6);
-          if (isMale) {
-            irisGrad.addColorStop(0, '#e0f2fe');
-            irisGrad.addColorStop(0.45, '#38bdf8');
-            irisGrad.addColorStop(1, '#0369a1');
-          } else {
-            irisGrad.addColorStop(0, '#fef9c3');
-            irisGrad.addColorStop(0.5, '#f59e0b');
-            irisGrad.addColorStop(1, '#92400e');
+          if (blink < 0.75) {
+            const irisGrad = ctx.createRadialGradient(eyeX, eyeY - 1, 1, eyeX, eyeY, 4.6);
+            if (isMale) {
+              irisGrad.addColorStop(0, '#e0f2fe');
+              irisGrad.addColorStop(0.45, '#38bdf8');
+              irisGrad.addColorStop(1, '#0369a1');
+            } else {
+              irisGrad.addColorStop(0, '#fef9c3');
+              irisGrad.addColorStop(0.5, '#f59e0b');
+              irisGrad.addColorStop(1, '#92400e');
+            }
+            ctx.fillStyle = irisGrad;
+            ctx.beginPath();
+            ctx.arc(eyeX + facing * 0.6, eyeY, Math.min(3.8, eyeH * 0.9), 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#090d16';
+            ctx.beginPath();
+            ctx.arc(eyeX + facing * 0.7, eyeY, Math.min(1.6, eyeH * 0.45), 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(eyeX + facing * 1.8, eyeY - 1.4, 1.15, 0, Math.PI * 2);
+            ctx.fill();
           }
-          ctx.fillStyle = irisGrad;
-          ctx.beginPath();
-          ctx.arc(eyeX + facing * 0.6, eyeY, Math.min(3.8, eyeH * 0.9), 0, Math.PI * 2);
-          ctx.fill();
 
-          ctx.fillStyle = '#090d16';
+          ctx.strokeStyle = isMale ? '#334155' : '#1e1035';
+          ctx.lineWidth = 2.1;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(eyeX + facing * 0.7, eyeY, Math.min(1.6, eyeH * 0.45), 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(eyeX + facing * 1.8, eyeY - 1.4, 1.15, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.arc(eyeX, eyeY + 0.5, 5.8, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
         }
 
-        ctx.strokeStyle = isMale ? '#334155' : '#1e1035';
-        ctx.lineWidth = 2.1;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(eyeX, eyeY + 0.5, 5.8, Math.PI * 1.12, Math.PI * 1.88);
-        ctx.stroke();
-
-        const effectiveBlush = mood === 'shy' || mood === 'promise' ? Math.max(0.7, blushLevel) : blushLevel * 0.65;
+        const effectiveBlush = mood === 'shy' || mood === 'promise' || mood === 'laugh'
+          ? Math.max(0.72, blushLevel)
+          : blushLevel * 0.65;
         if (effectiveBlush > 0.12) {
           ctx.fillStyle = `rgba(244, 63, 94, ${effectiveBlush * 0.42})`;
           ctx.beginPath();
@@ -2205,7 +2280,13 @@
         ctx.strokeStyle = '#9f4a54';
         ctx.fillStyle = '#fb7185';
         ctx.lineWidth = 1.7;
-        if (isSpeaking && Math.sin(time * 24) > 0) {
+        if (mood === 'laugh') {
+          ctx.beginPath();
+          ctx.arc(mouthX, mouthY - 1.5, 4.8, 0.08 * Math.PI, 0.92 * Math.PI);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (isSpeaking && Math.sin(time * 24) > 0) {
           ctx.beginPath();
           ctx.ellipse(mouthX, mouthY, 3.2, 2.2, 0, 0, Math.PI * 2);
           ctx.fill();
@@ -2272,7 +2353,7 @@
         const scene = VN_EPISODE_3[vnSceneIdx];
         const activeRole = vnDynamicReply ? vnDynamicReply.role : scene.role;
         const activeMood = (vnDynamicReply && vnDynamicReply.replyMood) || scene.mood || 'calm';
-        const blushLevel = Math.min(1, (vnAffinity - 90) / 55);
+        const blushLevel = Math.min(1, (vnAffinity - 90) / 70);
 
         if (vnFrameTick >= vnNextBlinkTime) {
           const elapsed = vnFrameTick - vnNextBlinkTime;
@@ -2437,16 +2518,20 @@
           }
 
           if (scene.art === 'sparkler_night') {
-            const sx = 340 + Math.cos(t * 2.5) * 24;
-            const sy = 148 + Math.sin(t * 5) * 12;
-            const sg = ctx.createRadialGradient(sx, sy, 2, sx, sy, 46);
-            sg.addColorStop(0, '#ffffff');
-            sg.addColorStop(0.4, 'rgba(251,191,36,0.85)');
-            sg.addColorStop(1, 'transparent');
-            ctx.fillStyle = sg;
-            ctx.beginPath();
-            ctx.arc(sx, sy, 46, 0, Math.PI * 2);
-            ctx.fill();
+            const sparks = [
+              { sx: 315 + Math.cos(t * 2.5) * 18, sy: 146 + Math.sin(t * 5) * 10 },
+              { sx: 365 - Math.cos(t * 2.5) * 18, sy: 152 - Math.sin(t * 5) * 10 }
+            ];
+            sparks.forEach(sp => {
+              const sg = ctx.createRadialGradient(sp.sx, sp.sy, 2, sp.sx, sp.sy, 40);
+              sg.addColorStop(0, '#ffffff');
+              sg.addColorStop(0.4, 'rgba(251,191,36,0.85)');
+              sg.addColorStop(1, 'transparent');
+              ctx.fillStyle = sg;
+              ctx.beginPath();
+              ctx.arc(sp.sx, sp.sy, 40, 0, Math.PI * 2);
+              ctx.fill();
+            });
           }
         }
 
@@ -2548,7 +2633,7 @@
         vnSpeakerTag.textContent = activeData.speaker;
         vnSpeakerTag.className = `vn-speaker-tag ${activeData.role}`;
 
-        if (vnSceneIdx >= 8 || (day7State.vnCompleted && vnSceneIdx === total - 1)) {
+        if (vnSceneIdx >= 14 || (day7State.vnCompleted && vnSceneIdx === total - 1)) {
           vnKeepsakeBar.classList.add('visible');
         } else {
           vnKeepsakeBar.classList.remove('visible');
@@ -2570,7 +2655,7 @@
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
               startDayMusic();
-              vnAffinity = Math.min(150, vnAffinity + ch.bonus);
+              vnAffinity = Math.min(185, vnAffinity + ch.bonus);
               vnAwaitingChoice = false;
               vnNextBtn.disabled = false;
               vnDynamicReply = {
@@ -2582,6 +2667,8 @@
               if (!day7State.vnChoicesMade.includes(ch.tag)) {
                 day7State.vnChoicesMade.push(ch.tag);
                 saveDay7State();
+              } else {
+                updateSummaryAndHud();
               }
               playVelitasSfx('romance_chord');
               spawnVnHeartBurst(340, 155, 18);
@@ -2701,7 +2788,7 @@
 
       document.getElementById('btnSaveSparkler').addEventListener('click', () => {
         const link = document.createElement('a');
-        link.download = 'chispita-noche-velitas-manu.png';
+        link.download = 'chispita-noche-velitas-dia7.png';
         link.href = sparklerCanvas.toDataURL('image/png');
         link.click();
       });
