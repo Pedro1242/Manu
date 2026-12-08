@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>8 de Diciembre • Cuando Abre los Ojos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    :root {
+      --dawn-gold: #fbbf24;
+      --dawn-amber: #f59e0b;
+      --dawn-rose: #fda4af;
+      --dawn-coral: #fb7185;
+      --dawn-sky: #7dd3fc;
+      --dawn-card-bg: linear-gradient(165deg, rgba(14, 16, 42, 0.94), rgba(38, 22, 52, 0.96));
+    }
+
+    /* ================= FONDO TRANSICIÓN NOCHE -> AMANECER CÁLIDO ================= */
+    .dawn-sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 82% 28%, rgba(251, 191, 36, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 52% 82%, rgba(251, 113, 133, 0.22) 0%, transparent 54%),
+        linear-gradient(180deg, #070b1f 0%, #19224a 42%, #3a2349 74%, #24132d 100%);
+      transition: filter 0.8s ease;
+    }
+
+    .dawn-sky-backdrop::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 18%, rgba(254, 240, 138, 0.14) 0%, transparent 45%),
+        linear-gradient(125deg, rgba(254, 243, 199, 0.08) 0%, transparent 46%);
+    }
+
+    #cursedCanvas {
+      opacity: 0.26;
+    }
+
+    main.day-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= TARJETAS DE ACTOS ================= */
+    .dawn-section-card {
+      max-width: 820px;
+      margin: 0 auto 30px;
+      padding: 22px 16px 24px;
+      border-radius: 28px;
+      background: var(--dawn-card-bg);
+      border: 1.5px solid rgba(125, 211, 252, 0.34);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .dawn-section-card.gold-border {
+      border-color: rgba(251, 191, 36, 0.48);
+    }
+
+    .dawn-section-card.rose-border {
+      border-color: rgba(253, 164, 175, 0.46);
+    }
+
+    .sec-pill {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(125, 211, 252, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      color: #bae6fd;
+      margin-bottom: 8px;
+    }
+
+    .sec-pill.gold {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.44);
+      color: #fde68a;
+    }
+
+    .sec-pill.rose {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: rgba(253, 164, 175, 0.44);
+      color: #fecdd3;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.8vw, 1.82rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .sec-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 18px;
+      line-height: 1.58;
+      text-align: center;
+    }
+
+    .action-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #7dd3fc;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.32));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.38);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .action-btn.gold {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.36), rgba(251, 113, 133, 0.36));
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.26);
+    }
+
+    .action-btn.rose {
+      border-color: #fb7185;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.38), rgba(168, 85, 247, 0.36));
+    }
+
+    .action-btn.subtle {
+      border-color: rgba(148, 163, 184, 0.36);
+      background: rgba(15, 23, 42, 0.72);
+      box-shadow: none;
+    }
+
+    /* ================= ACTO 01: ATRAPA LOS FRAGMENTOS DEL SUEÑO ================= */
+    .dream-hud-bar {
+      max-width: 680px;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(8, 12, 30, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .dream-hud-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fde68a;
+    }
+
+    .dream-hud-pill.sky {
+      color: #bae6fd;
+    }
+
+    .dream-hud-pill.rose {
+      color: #fecdd3;
+    }
+
+    .dream-canvas-wrap {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.44);
+      background: #080c22;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .dream-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 680 / 360;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .dream-start-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(7, 10, 28, 0.72);
+      backdrop-filter: blur(5px);
+      transition: opacity 0.35s ease;
+    }
+
+    .dream-start-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .dream-overlay-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #fef3c7;
+    }
+
+    .dream-overlay-sub {
+      max-width: 440px;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .dream-controls-row {
+      max-width: 680px;
+      margin: 12px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dream-feedback-line {
+      font-size: 0.84rem;
+      color: #fde68a;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .dream-cards-grid {
+      max-width: 680px;
+      margin: 16px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .dream-fragment-card {
+      padding: 12px 11px;
+      border-radius: 16px;
+      background: rgba(8, 11, 28, 0.78);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      text-align: left;
+      transition: all 0.35s ease;
+    }
+
+    .dream-fragment-card.unlocked {
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.14), rgba(125, 211, 252, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.52);
+      box-shadow: 0 8px 22px rgba(251, 191, 36, 0.12);
+    }
+
+    .frag-card-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .frag-card-icon {
+      font-size: 1.2rem;
+    }
+
+    .frag-card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .dream-fragment-card:not(.unlocked) .frag-card-title {
+      color: #94a3b8;
+    }
+
+    .frag-card-text {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .dream-fragment-card:not(.unlocked) .frag-card-text {
+      color: #64748b;
+      font-style: italic;
+    }
+
+    /* ================= ACTO 02: NOVELA GRÁFICA CAPÍTULO 4 ================= */
+    .cinema-screen-frame {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #090c20 0%, #1c1234 100%);
+      border: 2px solid rgba(251, 191, 36, 0.46);
+      overflow: hidden;
+    }
+
+    .cinema-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: rgba(6, 9, 22, 0.94);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .vn-progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .vn-progress-fill {
+      height: 100%;
+      width: 6.25%;
+      background: linear-gradient(90deg, #7dd3fc, #fda4af, #fbbf24);
+      transition: width 0.35s ease;
+    }
+
+    .cinema-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #070a1b;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cinema-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 680 / 330;
+      touch-action: pan-y;
+    }
+
+    .scene-location-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(6, 9, 24, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .vn-dialogue-area {
+      padding: 16px 18px 18px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .vn-speaker-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .vn-speaker-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+    }
+
+    .vn-speaker-badge.ella {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: rgba(251, 113, 133, 0.55);
+      color: #fda4af;
+    }
+
+    .vn-speaker-badge.narrador {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .vn-speaker-badge.ambos {
+      background: rgba(168, 85, 247, 0.24);
+      border-color: rgba(192, 132, 252, 0.55);
+      color: #e9d5ff;
+    }
+
+    .vn-text-body {
+      font-size: 0.96rem;
+      color: #f8fafc;
+      line-height: 1.65;
+      min-height: 70px;
+    }
+
+    .vn-text-body.narrador-style {
+      font-style: italic;
+      color: #fef3c7;
+    }
+
+    .vn-choices-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .vn-choice-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(253, 164, 175, 0.48);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.20), rgba(88, 28, 135, 0.32));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .vn-choice-opt:hover,
+    .vn-choice-opt:active {
+      transform: translateX(4px);
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 63, 94, 0.34));
+    }
+
+    .cinema-footer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px 14px;
+      background: rgba(6, 8, 20, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ================= ACTO 03: CABINA MATUTINA (CERO INVASIVA) ================= */
+    .cabina-dual-grid {
+      max-width: 740px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .cabina-path-box {
+      padding: 18px 16px;
+      border-radius: 22px;
+      background: rgba(8, 11, 28, 0.88);
+      border: 1.5px solid rgba(125, 211, 252, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cabina-path-box.zero-mic {
+      border-color: rgba(251, 191, 36, 0.34);
+    }
+
+    .cabina-path-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cabina-path-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .cabina-path-box.zero-mic .cabina-path-tag {
+      color: #fde68a;
+    }
+
+    .cabina-opt-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+
+    .cabina-path-desc {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .mic-wave-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #050816;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+    }
+
+    .mic-wave-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 320 / 92;
+    }
+
+    .mic-timer-badge {
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(5, 8, 22, 0.86);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .mic-notice-box {
+      display: none;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(125, 211, 252, 0.12);
+      border: 1px dashed rgba(125, 211, 252, 0.42);
+      color: #bae6fd;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .mic-notice-box.visible {
+      display: block;
+    }
+
+    .mic-preview-zone {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(16, 22, 48, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .mic-preview-zone.visible {
+      display: flex;
+    }
+
+    .mic-preview-zone audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    .mic-mini-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mic-mini-actions .action-btn {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+    }
+
+    .quick-signals-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-signal-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(19, 15, 38, 0.88);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .quick-signal-btn:hover {
+      transform: translateX(3px);
+      border-color: #fbbf24;
+    }
+
+    .quick-signal-btn.selected {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(251, 113, 133, 0.26));
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.2);
+    }
+
+    .cabina-note-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(251, 191, 36, 0.34);
+      background: rgba(14, 12, 34, 0.9);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      box-sizing: border-box;
+    }
+
+    .cabina-note-input:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+
+    .cabina-feedback-banner {
+      max-width: 740px;
+      margin: 14px auto 0;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(10, 16, 38, 0.9);
+      border: 1px dashed rgba(125, 211, 252, 0.38);
+      text-align: center;
+      font-size: 0.84rem;
+      color: #bae6fd;
+      min-height: 22px;
+    }
+
+    @media (max-width: 720px) {
+      .dream-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cabina-dual-grid {
+        grid-template-columns: 1fr;
+      }
+      .dawn-section-card {
+        padding: 18px 12px 20px;
+      }
+      .vn-dialogue-area {
+        padding: 14px 14px 16px;
+      }
+      .vn-text-body {
+        font-size: 0.92rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .dream-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="dayBgMusic" loop preload="none"></audio>
+
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música matutina">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <div class="dawn-sky-backdrop" aria-hidden="true"></div>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">☀️</div>
+    <div class="floating-icon icon-2">✨</div>
+    <div class="floating-icon icon-3">🎙️</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Satoru Gojo"
+        />
+      </div>
+      <span class="day-eyebrow">08 de Diciembre • Día 08</span>
+      <h1 class="day-title">Cuando Abre los Ojos</h1>
+      <p class="day-intro-lead">
+        Las luces de la feria, el autocine y las siete velitas empiezan a disolverse con el sol de la mañana. Atrapa los recuerdos del sueño, descubre el giro del Capítulo 4 y toma el micrófono si te provoca ☀️🎙️
+      </p>
+    </header>
+
+    <!-- ACTO 01: MINIJUEGO CANVAS — ATRAPA LOS FRAGMENTOS DEL SUEÑO -->
+    <section class="dawn-section-card" id="actDreamCatcher">
+      <div style="text-align:center;">
+        <span class="sec-pill">Acto 01 • Despertar en el Infinito</span>
+      </div>
+      <h2 class="sec-title">Atrapa los Fragmentos del Sueño</h2>
+      <p class="sec-desc">
+        Toca las <strong>6 burbujas doradas</strong> de nuestras noches anteriores antes de que se disipen con la luz del día, esquivando las alarmas grises y rojas de la rutina.
+      </p>
+
+      <div class="dream-hud-bar">
+        <span class="dream-hud-pill" id="dreamCountHud">✨ Fragmentos: 0 / 6</span>
+        <span class="dream-hud-pill sky" id="dreamTimerHud">⏱️ Tiempo: 45s</span>
+        <span class="dream-hud-pill rose" id="dreamStatusHud">Listo para despertar</span>
+      </div>
+
+      <div class="dream-canvas-wrap">
+        <canvas id="dreamCatcherCanvas" width="680" height="360"></canvas>
+        <div class="dream-start-overlay" id="dreamStartOverlay">
+          <h3 class="dream-overlay-title" id="dreamOverlayTitle">7:58 AM • Los recuerdos flotan en el aire</h3>
+          <p class="dream-overlay-sub" id="dreamOverlaySub">
+            Atrapa los 6 fragmentos luminosos (🎡, 🚗, 📻, 🕯️, 🎇, ∞) y evita tocar las alarmas de la rutina.
+          </p>
+          <button type="button" class="action-btn gold" id="dreamStartBtn">✨ Empezar a atrapar</button>
+        </div>
+      </div>
+
+      <div class="dream-controls-row">
+        <span class="dream-feedback-line" id="dreamFeedbackLine">Toca «Empezar a atrapar» para capturar los recuerdos del sueño.</span>
+        <button type="button" class="action-btn subtle" id="dreamResetBtn">🔄 Jugar otra vez</button>
+      </div>
+
+      <div class="dream-cards-grid" id="dreamCardsGrid"></div>
+    </section>
+
+    <!-- ACTO 02: NOVELA GRÁFICA — CAPÍTULO 4: "CUANDO ABRE LOS OJOS" -->
+    <section class="dawn-section-card gold-border" id="actChapter4">
+      <div style="text-align:center;">
+        <span class="sec-pill gold">Acto 02 • Novela Gráfica • Capítulo 4</span>
+      </div>
+      <h2 class="sec-title">Capítulo 4: "Cuando Abre los Ojos"</h2>
+      <p class="sec-desc">
+        El amanecer revela qué pasó realmente con la feria, el autocine y el mirador. Toca los diálogos para avanzar, mueve el cursor o el dedo sobre la escena y elige cómo responder 💖
+      </p>
+
+      <div class="cinema-screen-frame">
+        <div class="cinema-topbar">
+          <span style="color:#fde68a;">☀️ CAPÍTULO 4 • MUNDO REAL</span>
+          <span style="color:#bae6fd;" id="vnSceneCounter">Escena 1 / 16</span>
+          <span style="color:#fecdd3;" id="vnConnectionScore">💖 Conexión: 120%</span>
+        </div>
+
+        <div class="vn-progress-track">
+          <div class="vn-progress-fill" id="vnCap4Progress"></div>
+        </div>
+
+        <div class="cinema-canvas-wrap">
+          <canvas id="vnCap4Canvas" width="680" height="330"></canvas>
+          <div class="scene-location-badge" id="vnLocationTag">7:58 AM • Entre dos mundos</div>
+        </div>
+
+        <div class="vn-dialogue-area" id="vnDialogueArea">
+          <div class="vn-speaker-line">
+            <span class="vn-speaker-badge narrador" id="vnSpeakerBadge">Narrador</span>
+            <span style="font-size:0.74rem; color:#94a3b8;" id="vnTapHint">Toca para continuar ▸</span>
+          </div>
+          <div class="vn-text-body narrador-style" id="vnTextBody"></div>
+          <div class="vn-choices-stack" id="vnChoicesStack"></div>
+        </div>
+
+        <div class="cinema-footer-controls">
+          <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
+          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal recuerdo en PNG">📸 Postal Día 8</button>
+          <button type="button" class="action-btn gold" id="vnNextBtn">Siguiente escena ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTO 03: CABINA MATUTINA (CERO INVASIVA) -->
+    <section class="dawn-section-card rose-border" id="actCabinaMatutina">
+      <div style="text-align:center;">
+        <span class="sec-pill rose">Acto 03 • Cabina Abierta • Cero Presión</span>
+      </div>
+      <h2 class="sec-title">Cabina Matutina: Nota de Voz o Señal Rápida</h2>
+      <p class="sec-desc">
+        En el Día 6 fui <strong>PedroDJ</strong> en la radio; hoy te cedo la cabina a ti, pero <strong>100 % a tu ritmo</strong>: graba una nota de voz cortita si quieres o mándame una señal en un solo clic.
+      </p>
+
+      <div class="cabina-dual-grid">
+        <!-- CAMINO A: MICRÓFONO OPCIONAL -->
+        <div class="cabina-path-box">
+          <div>
+            <div class="cabina-path-head">
+              <span class="cabina-path-tag">🎙️ Camino A • Modo Micrófono</span>
+              <span class="cabina-opt-badge">100 % Opcional</span>
+            </div>
+            <p class="cabina-path-desc" style="margin-top:6px;">
+              Graba un saludo rápido (máx. 15s) viendo tu onda de voz en vivo. Si no estás en el lugar o prefieres no usar mic, usa el Camino B sin problema.
+            </p>
+          </div>
+
+          <div class="mic-wave-wrap">
+            <canvas id="micWaveCanvas" width="320" height="92"></canvas>
+            <span class="mic-timer-badge" id="micTimerBadge">00:00 / 00:15</span>
+          </div>
+
+          <div class="mic-notice-box" id="micNoticeBox"></div>
+
+          <button type="button" class="action-btn rose" id="micRecordBtn">
+            🎙️ Grabar nota de voz (máx. 15s)
+          </button>
+
+          <div class="mic-preview-zone" id="micPreviewZone">
+            <audio id="micPlaybackAudio" controls preload="metadata"></audio>
+            <div class="mic-mini-actions">
+              <button type="button" class="action-btn subtle" id="micRetryBtn">🔄 Repetir</button>
+              <button type="button" class="action-btn subtle" id="micDownloadBtn">⬇️ Descargar</button>
+              <button type="button" class="action-btn gold" id="micSaveBtn">📡 Registrar nota</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CAMINO B: CERO MICRÓFONO (1-CLIC) -->
+        <div class="cabina-path-box zero-mic">
+          <div>
+            <div class="cabina-path-head">
+              <span class="cabina-path-tag">☀️ Camino B • Cero Micrófono</span>
+              <span class="cabina-opt-badge">1-Clic</span>
+            </div>
+            <p class="cabina-path-desc" style="margin-top:6px;">
+              Toca cualquiera de estas señales rápidas o escribe un mensaje corto para contarme cómo despertaste hoy:
+            </p>
+          </div>
+
+          <div class="quick-signals-col" id="quickSignalsCol">
+            <button type="button" class="quick-signal-btn" data-signal="🎙️ Hoy paso el mic, pero ya desperté">
+              🎙️ Hoy paso el mic, pero ya desperté
+            </button>
+            <button type="button" class="quick-signal-btn" data-signal="☀️ Me encantó el giro del sueño">
+              ☀️ Me encantó el giro del sueño
+            </button>
+            <button type="button" class="quick-signal-btn" data-signal="✨ Hagamos real ese plan">
+              ✨ Hagamos real ese plan
+            </button>
+          </div>
+
+          <div>
+            <input
+              type="text"
+              id="cabinaShortNote"
+              class="cabina-note-input"
+              maxlength="220"
+              placeholder="Nota corta opcional (ej. qué escena fue tu favorita)..."
+            />
+            <button type="button" class="action-btn gold" id="cabinaSendNoteBtn" style="width:100%; margin-top:8px;">
+              📡 Enviar señal matutina
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cabina-feedback-banner" id="cabinaSaveFeedback">
+        Puedes dejar una nota de voz, elegir un botón rápido o simplemente seguir abajo ✨
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA FINAL DEL DÍA 8 -->
+    <div id="dailyQuestionBox" data-day-id="dia-8"></div>
+  </main>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+  <script defer src="../js/anime-art-engine.js?v=6.1.0"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (document.body.classList.contains('is-under-construction')) return;
+
+      // ================= UTILIDADES HIDPI & STORAGE =================
+      const ENGINE_DPR = Math.min(window.devicePixelRatio || 1, 2);
+      function setupHiDPICanvas(canvas, logicalW, logicalH) {
+        canvas.width = Math.round(logicalW * ENGINE_DPR);
+        canvas.height = Math.round(logicalH * ENGINE_DPR);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        return ctx;
+      }
+
+      const DAY8_KEY = 'manu_dia08_amanecer_2026_v1';
+      let day8State = {
+        caughtIds: [],
+        cap4Completed: false,
+        cap4Choices: [],
+        quickSignal: '',
+        cabinaNote: '',
+        voiceRecordedSec: 0
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(DAY8_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          day8State = { ...day8State, ...saved };
+        }
+      } catch (e) {}
+
+      function persistDay8() {
+        try {
+          localStorage.setItem(DAY8_KEY, JSON.stringify(day8State));
+        } catch (e) {}
+      }
+
+      // ================= AUDIO DE FONDO + MUTE SINCRONIZADO =================
+      const dayBgMusic = document.getElementById('dayBgMusic');
+      const audioToggle = document.getElementById('audioToggle');
+      const micRecordBtn = document.getElementById('micRecordBtn');
+      const soundEngine = window.AnimeArtEngine ? AnimeArtEngine.sound : null;
+
+      let isBgPlaying = false;
+      let userPausedBg = false;
+      let wantBgPlay = false;
+      let isRecording = false;
+
+      const AUDIO_TRACKS = [
+        '../assets/audio/dia8.mp3',
+        '../assets/audio/dreamon.mp3',
+        '../assets/audio/pajaroamarillo.mp3'
+      ];
+      let audioTrackIdx = 0;
+
+      dayBgMusic.addEventListener('error', () => {
+        if (audioTrackIdx + 1 < AUDIO_TRACKS.length) {
+          audioTrackIdx += 1;
+          dayBgMusic.src = AUDIO_TRACKS[audioTrackIdx];
+          dayBgMusic.load();
+          if (wantBgPlay && !userPausedBg && !isRecording) {
+            dayBgMusic.volume = 0.56;
+            dayBgMusic.play().then(() => {
+              if (isRecording) {
+                dayBgMusic.pause();
+                return;
+              }
+              isBgPlaying = true;
+              audioToggle.classList.add('playing');
+            }).catch(() => {});
+          }
+        }
+      });
+
+      dayBgMusic.src = AUDIO_TRACKS[0];
+      dayBgMusic.load();
+
+      function startDayMusic(e) {
+        if (e && audioToggle && audioToggle.contains(e.target)) return;
+        if (e && micRecordBtn && micRecordBtn.contains(e.target)) return;
+        if (isBgPlaying || userPausedBg || isRecording) return;
+        wantBgPlay = true;
+        if (soundEngine && soundEngine.voiceGain) {
+          soundEngine.voiceGain.gain.value = 0.16;
+        }
+        dayBgMusic.volume = 0.56;
+        dayBgMusic.play().then(() => {
+          if (isRecording) {
+            dayBgMusic.pause();
+            return;
+          }
+          isBgPlaying = true;
+          audioToggle.classList.add('playing');
+        }).catch(() => {});
+      }
+
+      document.addEventListener('click', startDayMusic);
+      document.addEventListener('touchstart', startDayMusic, { passive: true });
+
+      audioToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isBgPlaying) {
+          dayBgMusic.pause();
+          userPausedBg = true;
+          wantBgPlay = false;
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
+          if (soundEngine) soundEngine.setMuted(true);
+        } else {
+          userPausedBg = false;
+          if (soundEngine) soundEngine.setMuted(false);
+          startDayMusic();
+        }
+      });
+
+      // Efectos suaves Web Audio para el minijuego
+      let dreamAudioCtx = null;
+      function playDreamTone(kind, stepIdx = 0) {
+        if (userPausedBg) return;
+        try {
+          if (!dreamAudioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) dreamAudioCtx = new Ctx();
+          }
+          if (!dreamAudioCtx) return;
+          if (dreamAudioCtx.state === 'suspended') dreamAudioCtx.resume().catch(() => {});
+
+          const now = dreamAudioCtx.currentTime;
+          if (kind === 'catch') {
+            const roots = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00];
+            const root = roots[stepIdx % roots.length];
+            [root, root * 1.25, root * 1.5].forEach((freq, idx) => {
+              const osc = dreamAudioCtx.createOscillator();
+              const g = dreamAudioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+              g.gain.setValueAtTime(0.0001, now + idx * 0.045);
+              g.gain.linearRampToValueAtTime(0.11, now + idx * 0.045 + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 0.42);
+              osc.connect(g);
+              g.connect(dreamAudioCtx.destination);
+              osc.start(now + idx * 0.045);
+              osc.stop(now + idx * 0.045 + 0.44);
+            });
+          } else if (kind === 'alarm') {
+            const osc = dreamAudioCtx.createOscillator();
+            const g = dreamAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(135, now + 0.18);
+            g.gain.setValueAtTime(0.12, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+            osc.connect(g);
+            g.connect(dreamAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.21);
+          } else if (kind === 'win') {
+            [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((freq, idx) => {
+              const osc = dreamAudioCtx.createOscillator();
+              const g = dreamAudioCtx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+              g.gain.setValueAtTime(0.0001, now + idx * 0.07);
+              g.gain.linearRampToValueAtTime(0.12, now + idx * 0.07 + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.6);
+              osc.connect(g);
+              g.connect(dreamAudioCtx.destination);
+              osc.start(now + idx * 0.07);
+              osc.stop(now + idx * 0.07 + 0.62);
+            });
+          }
+        } catch (e) {}
+      }
+
+      // ================= ACTO 01: ATRAPA LOS FRAGMENTOS DEL SUEÑO =================
+      const DREAM_FRAGMENTS = [
+        {
+          id: 'feria',
+          emoji: '🎡',
+          label: 'Feria',
+          title: 'La Gran Rueda Nocturna',
+          text: 'Las luces de la feria girando en lo alto se mezclan ahora con el primer rayo de sol.'
+        },
+        {
+          id: 'autocine',
+          emoji: '🚗',
+          label: 'Autocine',
+          title: 'Primera Fila en el Autocine',
+          text: 'El tablero iluminado del carro se desvanece, pero el recuerdo de vernos frente a la pantalla sigue intacto.'
+        },
+        {
+          id: 'radio',
+          emoji: '📻',
+          label: 'Radio FM',
+          title: 'Cabina de Radio FM',
+          text: 'La voz de PedroDJ en la madrugada se vuelve el eco del primer «buenos días» en el mundo real.'
+        },
+        {
+          id: 'velitas',
+          emoji: '🕯️',
+          label: '7 Velitas',
+          title: 'Las 7 Velitas del Mirador',
+          text: 'Cada llama titilando rápido en la colina anuncia el paso del sueño a la mañana real.'
+        },
+        {
+          id: 'chispita',
+          emoji: '🎇',
+          label: 'Chispita',
+          title: 'Chispita Mariposa',
+          text: 'Todavía queda el rastro dorado de esas chispas en el aire mientras abre los ojos.'
+        },
+        {
+          id: 'infinito',
+          emoji: '∞',
+          label: 'Infinito',
+          title: 'El Sello del Infinito',
+          text: 'Lo único que no pertenece solo al sueño: sigue vivo aquí, despierto y contigo.'
+        }
+      ];
+
+      const ALARM_VARIANTS = [
+        { emoji: '⏰', label: 'Alarma' },
+        { emoji: '📅', label: 'Rutina' },
+        { emoji: '🔔', label: 'Reloj' }
+      ];
+
+      const dreamCanvas = document.getElementById('dreamCatcherCanvas');
+      const DREAM_W = 680;
+      const DREAM_H = 360;
+      const dCtx = setupHiDPICanvas(dreamCanvas, DREAM_W, DREAM_H);
+
+      const dreamCountHud = document.getElementById('dreamCountHud');
+      const dreamTimerHud = document.getElementById('dreamTimerHud');
+      const dreamStatusHud = document.getElementById('dreamStatusHud');
+      const dreamStartOverlay = document.getElementById('dreamStartOverlay');
+      const dreamOverlayTitle = document.getElementById('dreamOverlayTitle');
+      const dreamOverlaySub = document.getElementById('dreamOverlaySub');
+      const dreamStartBtn = document.getElementById('dreamStartBtn');
+      const dreamResetBtn = document.getElementById('dreamResetBtn');
+      const dreamFeedbackLine = document.getElementById('dreamFeedbackLine');
+      const dreamCardsGrid = document.getElementById('dreamCardsGrid');
+
+      let dreamPlaying = false;
+      let dreamTimeLeft = 45;
+      let dreamSecondAcc = 0;
+      let dreamBubbles = [];
+      let dreamSparks = [];
+      let dreamShakeFrames = 0;
+      let dreamVisible = true;
+      let dreamRafId = null;
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          dreamVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        obs.observe(dreamCanvas);
+      }
+
+      function renderDreamCards() {
+        const caughtSet = new Set(day8State.caughtIds);
+        dreamCountHud.textContent = `✨ Fragmentos: ${caughtSet.size} / 6`;
+
+        dreamCardsGrid.innerHTML = DREAM_FRAGMENTS.map((frag) => {
+          const unlocked = caughtSet.has(frag.id);
+          return `
+            <article class="dream-fragment-card ${unlocked ? 'unlocked' : ''}">
+              <div class="frag-card-head">
+                <span class="frag-card-icon">${unlocked ? frag.emoji : '🔒'}</span>
+                <span class="frag-card-title">${unlocked ? frag.title : `Recuerdo: ${frag.label}`}</span>
+              </div>
+              <p class="frag-card-text">
+                ${unlocked ? frag.text : 'Atrapa esta burbuja dorada en el canvas para revelar su transición.'}
+              </p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function spawnDreamBubbles(resetAllCaught = false) {
+        if (resetAllCaught) {
+          day8State.caughtIds = [];
+          persistDay8();
+        }
+
+        const caughtSet = new Set(day8State.caughtIds);
+        const remaining = DREAM_FRAGMENTS.filter((f) => !caughtSet.has(f.id));
+        const pool = remaining.length > 0 ? remaining : DREAM_FRAGMENTS;
+
+        dreamBubbles = [];
+        pool.forEach((frag, idx) => {
+          dreamBubbles.push({
+            kind: 'memory',
+            frag,
+            x: 68 + ((idx * 105 + Math.random() * 40) % (DREAM_W - 136)),
+            y: DREAM_H + 30 + idx * 52,
+            r: 28,
+            vy: -(48 + Math.random() * 24),
+            phase: Math.random() * Math.PI * 2,
+            swayAmp: 18 + Math.random() * 14
+          });
+        });
+
+        for (let i = 0; i < 4; i++) {
+          const al = ALARM_VARIANTS[i % ALARM_VARIANTS.length];
+          dreamBubbles.push({
+            kind: 'alarm',
+            emoji: al.emoji,
+            label: al.label,
+            x: 76 + ((i * 155 + Math.random() * 50) % (DREAM_W - 152)),
+            y: DREAM_H + 45 + i * 74,
+            r: 23,
+            vy: -(62 + Math.random() * 28),
+            phase: Math.random() * Math.PI * 2,
+            swayAmp: 22 + Math.random() * 14
+          });
+        }
+      }
+
+      function startDreamRound(forceFresh = false) {
+        startDayMusic();
+        const allCaughtBefore = day8State.caughtIds.length >= DREAM_FRAGMENTS.length;
+        spawnDreamBubbles(forceFresh || allCaughtBefore);
+        renderDreamCards();
+
+        dreamTimeLeft = 45;
+        dreamSecondAcc = 0;
+        dreamPlaying = true;
+        dreamTimerHud.textContent = `⏱️ Tiempo: ${dreamTimeLeft}s`;
+        dreamStatusHud.textContent = 'En el aire ☀️';
+        dreamStartOverlay.classList.add('hidden');
+        dreamFeedbackLine.textContent = '¡Toca las burbujas doradas y esquiva las alarmas de la rutina!';
+      }
+
+      function emitDreamBurst(x, y, color, count = 16) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+          const spd = 65 + Math.random() * 120;
+          dreamSparks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            alpha: 1,
+            color,
+            r: 2 + Math.random() * 2.5
+          });
+        }
+      }
+
+      dreamCanvas.addEventListener('pointerdown', (e) => {
+        if (!dreamPlaying) return;
+        startDayMusic();
+
+        const rect = dreamCanvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * DREAM_W;
+        const my = ((e.clientY - rect.top) / rect.height) * DREAM_H;
+
+        for (let i = dreamBubbles.length - 1; i >= 0; i--) {
+          const b = dreamBubbles[i];
+          if (Math.hypot(mx - b.x, my - b.y) <= b.r + 11) {
+            if (b.kind === 'memory') {
+              if (!day8State.caughtIds.includes(b.frag.id)) {
+                day8State.caughtIds.push(b.frag.id);
+                persistDay8();
+              }
+              renderDreamCards();
+              emitDreamBurst(b.x, b.y, '#fde047', 20);
+              playDreamTone('catch', day8State.caughtIds.length - 1);
+              dreamBubbles.splice(i, 1);
+
+              const caughtCount = day8State.caughtIds.length;
+              dreamFeedbackLine.textContent = `✨ Atrapaste «${b.frag.title}» (${caughtCount}/6)`;
+
+              if (caughtCount >= DREAM_FRAGMENTS.length) {
+                dreamPlaying = false;
+                dreamStatusHud.textContent = '¡6/6 Despierta! ☀️';
+                dreamFeedbackLine.textContent = '☀️ ¡Atrapaste los 6 fragmentos del sueño! Ahora abre los ojos en el Capítulo 4.';
+                playDreamTone('win');
+                if (window.emitCursedWave) {
+                  window.emitCursedWave(e.clientX, e.clientY, 32);
+                }
+                dreamOverlayTitle.textContent = '☀️ ¡Recuerdos del sueño a salvo!';
+                dreamOverlaySub.textContent = 'Los 6 fragmentos ya están guardados abajo. Puedes bajar al Capítulo 4 o jugar otra ronda.';
+                dreamStartBtn.textContent = '🔄 Jugar otra ronda';
+                dreamStartOverlay.classList.remove('hidden');
+              }
+            } else {
+              // Alarma de la rutina: resta 4 segundos y dispersa las burbujas cercanas
+              dreamTimeLeft = Math.max(0, dreamTimeLeft - 4);
+              dreamTimerHud.textContent = `⏱️ Tiempo: ${dreamTimeLeft}s`;
+              dreamShakeFrames = 12;
+              playDreamTone('alarm');
+              emitDreamBurst(b.x, b.y, '#fb7185', 14);
+              dreamFeedbackLine.textContent = `⏰ ¡Cuidado con la ${b.label.toLowerCase()}! (-4s y dispersó burbujas)`;
+
+              b.y = DREAM_H + 50;
+              b.x = 70 + Math.random() * (DREAM_W - 140);
+              dreamBubbles.forEach((other) => {
+                if (other === b) return;
+                const dx = other.x - mx;
+                other.x = Math.max(42, Math.min(DREAM_W - 42, other.x + (dx >= 0 ? 48 : -48)));
+              });
+            }
+            return;
+          }
+        }
+      });
+
+      dreamStartBtn.addEventListener('click', () => startDreamRound(false));
+      dreamResetBtn.addEventListener('click', () => startDreamRound(true));
+
+      // Si ya estaban los 6 fragmentos capturados previamente, mostrar estado listo
+      renderDreamCards();
+      if (day8State.caughtIds.length >= DREAM_FRAGMENTS.length) {
+        dreamStatusHud.textContent = '¡6/6 Completado! ☀️';
+        dreamOverlayTitle.textContent = '☀️ ¡Ya atrapaste los 6 fragmentos!';
+        dreamOverlaySub.textContent = 'Tus 6 recuerdos del sueño siguen revelados aquí abajo. Si quieres, puedes volver a jugar.';
+        dreamStartBtn.textContent = '🔄 Jugar otra ronda';
+        dreamFeedbackLine.textContent = '☀️ Todos los fragmentos del sueño ya están desbloqueados.';
+      }
+
+      let lastDreamNow = performance.now();
+      function renderDreamLoop(now = performance.now()) {
+        dreamRafId = requestAnimationFrame(renderDreamLoop);
+        const dt = Math.min(Math.max((now - lastDreamNow) * 0.001, 0), 0.05);
+        lastDreamNow = now;
+        if (!dreamVisible) return;
+
+        if (dreamPlaying) {
+          dreamSecondAcc += dt;
+          if (dreamSecondAcc >= 1) {
+            dreamSecondAcc -= 1;
+            dreamTimeLeft = Math.max(0, dreamTimeLeft - 1);
+            dreamTimerHud.textContent = `⏱️ Tiempo: ${dreamTimeLeft}s`;
+            if (dreamTimeLeft <= 0 && day8State.caughtIds.length < DREAM_FRAGMENTS.length) {
+              dreamPlaying = false;
+              dreamStatusHud.textContent = 'Sonó el despertador ⏰';
+              dreamFeedbackLine.textContent = `⏰ Se acabó el tiempo de la ronda, pero conservas ${day8State.caughtIds.length}/6 fragmentos. ¡Intenta atrapar los que faltan!`;
+              dreamOverlayTitle.textContent = '⏰ ¡Sonó la alarma de las 8:00 AM!';
+              dreamOverlaySub.textContent = `Conservas tus ${day8State.caughtIds.length} fragmentos atrapados. Pulsa abajo para atrapar los restantes.`;
+              dreamStartBtn.textContent = '✨ Continuar atrapando';
+              dreamStartOverlay.classList.remove('hidden');
+            }
+          }
+        }
+
+        const t = now * 0.001;
+        dCtx.save();
+        dCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+
+        if (dreamShakeFrames > 0) {
+          dreamShakeFrames -= 1;
+          dCtx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
+        }
+
+        // Fondo de cielo en transición del sueño al amanecer
+        const bgGrad = dCtx.createLinearGradient(0, 0, 0, DREAM_H);
+        const progressRatio = day8State.caughtIds.length / DREAM_FRAGMENTS.length;
+        bgGrad.addColorStop(0, progressRatio > 0.6 ? '#172954' : '#090d26');
+        bgGrad.addColorStop(0.58, progressRatio > 0.6 ? '#463765' : '#251a48');
+        bgGrad.addColorStop(1, progressRatio > 0.6 ? '#9a495c' : '#572848');
+        dCtx.fillStyle = bgGrad;
+        dCtx.fillRect(0, 0, DREAM_W, DREAM_H);
+
+        // Rayo suave de sol naciente arriba a la derecha
+        const sunGlow = dCtx.createRadialGradient(DREAM_W * 0.84, 52, 8, DREAM_W * 0.84, 52, 230);
+        sunGlow.addColorStop(0, 'rgba(254, 240, 138, 0.35)');
+        sunGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        dCtx.fillStyle = sunGlow;
+        dCtx.fillRect(0, 0, DREAM_W, DREAM_H);
+
+        // Estrellas suaves disolviéndose
+        for (let s = 0; s < 34; s++) {
+          const sx = (s * 83 + 21) % DREAM_W;
+          const sy = (s * 43 + 17) % (DREAM_H * 0.72);
+          dCtx.globalAlpha = 0.25 + 0.45 * Math.abs(Math.sin(t * 1.8 + s));
+          dCtx.fillStyle = s % 3 === 0 ? '#fde68a' : '#e0f2fe';
+          dCtx.beginPath();
+          dCtx.arc(sx, sy, (s % 2) + 0.9, 0, Math.PI * 2);
+          dCtx.fill();
+        }
+        dCtx.globalAlpha = 1;
+
+        // Burbujas flotantes
+        for (let i = 0; i < dreamBubbles.length; i++) {
+          const b = dreamBubbles[i];
+          if (dreamPlaying) {
+            b.y += b.vy * dt;
+            b.phase += 1.9 * dt;
+            b.x += Math.sin(b.phase) * b.swayAmp * dt;
+            b.x = Math.max(b.r + 12, Math.min(DREAM_W - b.r - 12, b.x));
+            if (b.y < -b.r - 18) {
+              b.y = DREAM_H + b.r + 22;
+              b.x = 58 + Math.random() * (DREAM_W - 116);
+            }
+          }
+
+          dCtx.save();
+          dCtx.translate(b.x, b.y);
+          if (b.kind === 'memory') {
+            const halo = dCtx.createRadialGradient(0, 0, 4, 0, 0, b.r * 1.5);
+            halo.addColorStop(0, 'rgba(254, 240, 138, 0.52)');
+            halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            dCtx.fillStyle = halo;
+            dCtx.beginPath();
+            dCtx.arc(0, 0, b.r * 1.5, 0, Math.PI * 2);
+            dCtx.fill();
+
+            dCtx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+            dCtx.strokeStyle = '#fde68a';
+            dCtx.lineWidth = 2.2;
+            dCtx.beginPath();
+            dCtx.arc(0, 0, b.r, 0, Math.PI * 2);
+            dCtx.fill();
+            dCtx.stroke();
+
+            dCtx.font = '20px sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.textBaseline = 'middle';
+            dCtx.fillStyle = '#ffffff';
+            dCtx.fillText(b.frag.emoji, 0, -2);
+
+            dCtx.font = '700 9px "Plus Jakarta Sans", sans-serif';
+            dCtx.fillStyle = '#fef3c7';
+            dCtx.fillText(b.frag.label, 0, 16);
+          } else {
+            dCtx.fillStyle = 'rgba(100, 116, 139, 0.36)';
+            dCtx.strokeStyle = '#fb7185';
+            dCtx.lineWidth = 1.8;
+            dCtx.beginPath();
+            dCtx.arc(0, 0, b.r, 0, Math.PI * 2);
+            dCtx.fill();
+            dCtx.stroke();
+
+            dCtx.font = '17px sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.textBaseline = 'middle';
+            dCtx.fillStyle = '#fecdd3';
+            dCtx.fillText(b.emoji, 0, -2);
+
+            dCtx.font = '700 8px "Plus Jakarta Sans", sans-serif';
+            dCtx.fillStyle = '#fda4af';
+            dCtx.fillText(b.label, 0, 14);
+          }
+          dCtx.restore();
+        }
+
+        // Chispas
+        for (let i = dreamSparks.length - 1; i >= 0; i--) {
+          const sp = dreamSparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.alpha -= 1.6 * dt;
+          if (sp.alpha <= 0) {
+            dreamSparks.splice(i, 1);
+            continue;
+          }
+          dCtx.globalAlpha = sp.alpha;
+          dCtx.fillStyle = sp.color;
+          dCtx.beginPath();
+          dCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          dCtx.fill();
+        }
+        dCtx.globalAlpha = 1;
+        dCtx.restore();
+      }
+      dreamRafId = requestAnimationFrame(renderDreamLoop);
+
+      // ================= ACTO 02: NOVELA GRÁFICA CAPÍTULO 4 (AnimeArtEngine) =================
+      const vnCap4Canvas = document.getElementById('vnCap4Canvas');
+      const vnSceneCounter = document.getElementById('vnSceneCounter');
+      const vnConnectionScore = document.getElementById('vnConnectionScore');
+      const vnCap4Progress = document.getElementById('vnCap4Progress');
+      const vnLocationTag = document.getElementById('vnLocationTag');
+      const vnDialogueArea = document.getElementById('vnDialogueArea');
+      const vnSpeakerBadge = document.getElementById('vnSpeakerBadge');
+      const vnTapHint = document.getElementById('vnTapHint');
+      const vnTextBody = document.getElementById('vnTextBody');
+      const vnChoicesStack = document.getElementById('vnChoicesStack');
+      const vnPrevBtn = document.getElementById('vnPrevBtn');
+      const vnNextBtn = document.getElementById('vnNextBtn');
+      const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
+
+      let artStage = null;
+      let currentPreset = 'dream_fade';
+
+      try {
+        if (window.AnimeArtEngine && typeof AnimeArtEngine.mount === 'function') {
+          artStage = AnimeArtEngine.mount('vnCap4Canvas', {
+            preset: currentPreset,
+            width: 680,
+            height: 330,
+            seed: 20261208,
+            bokeh: true,
+            closeness: 0.25
+          });
+        }
+      } catch (err) {
+        console.warn('Error montando AnimeArtEngine en Día 8:', err);
+      }
+
+      if (soundEngine && soundEngine.voiceGain && soundEngine.ctx) {
+        soundEngine.voiceGain.gain.value = 0.16;
+      }
+
+      function goToScenePreset(presetName, extra = {}) {
+        if (!artStage || !window.AnimeArtEngine || typeof artStage.setScene !== 'function') return;
+        try {
+          const preset = (AnimeArtEngine.presets && AnimeArtEngine.presets[presetName]) || {};
+          artStage.setScene({
+            fairyLights: false,
+            fireworks: false,
+            constellation: false,
+            holdingHands: false,
+            solo: null,
+            dreamEcho: false,
+            phoneMode: null,
+            ...preset,
+            ...extra
+          }, { transition: true, duration: 480 });
+        } catch (e) {}
+      }
+
+      function applyDialogueBeat(beat) {
+        if (!artStage) return;
+        try {
+          if (beat.speaker && typeof artStage.setSpeaker === 'function') {
+            artStage.setSpeaker(beat.speaker);
+          }
+          if (beat.expression && typeof artStage.setExpression === 'function') {
+            artStage.setExpression(beat.expression);
+          }
+          if (typeof beat.closeness === 'number' && typeof artStage.setCloseness === 'function') {
+            artStage.setCloseness(beat.closeness);
+          }
+          if (beat.solo !== undefined || beat.phoneMode !== undefined || beat.dreamEcho !== undefined) {
+            artStage.setScene({
+              solo: beat.solo !== undefined ? beat.solo : null,
+              phoneMode: beat.phoneMode !== undefined ? beat.phoneMode : null,
+              dreamEcho: beat.dreamEcho !== undefined ? beat.dreamEcho : false
+            }, { transition: false });
+          }
+          if (beat.emote && typeof artStage.triggerEmote === 'function') {
+            artStage.triggerEmote(beat.emote, 2600);
+          }
+        } catch (e) {}
+      }
+
+      const VN_EPISODE_4 = [
+        {
+          preset: 'dream_fade',
+          expression: 'tender',
+          emote: 'sparkles',
+          closeness: 0.35,
+          location: '7:58 AM • Entre dos mundos',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Las siete velitas del mirador comienzan a titilar cada vez más rápido. El cielo estrellado se disuelve en destellos dorados y el sonido del viento se transforma poco a poco en el tic-tac de un reloj.»'
+        },
+        {
+          preset: 'bedroom_morning',
+          solo: 'female',
+          expression: 'surprised',
+          emote: null,
+          closeness: 0.25,
+          location: '8:00 AM • Mundo Real',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Un rayo de sol atraviesa la cortina. Al abrir los ojos, no hay colina, ni farolitos, ni el tablero de un auto estacionado frente a una pantalla gigante… solo el techo de su habitación y el silencio tibio de la mañana.»'
+        },
+        {
+          preset: 'bedroom_morning',
+          solo: 'female',
+          expression: 'surprised',
+          emote: 'sparkles',
+          closeness: 0.28,
+          location: 'Despertando',
+          speaker: 'Ella', role: 'ella',
+          text: '«¿Qué…? Todavía siento el olor a chispita mariposa en las manos. ¿De verdad la feria, la radio en vivo y las siete velitas en el mirador fueron un sueño?»'
+        },
+        {
+          preset: 'phone_glow',
+          solo: 'female',
+          phoneMode: 'message',
+          expression: 'tender',
+          emote: 'sparkles',
+          closeness: 0.30,
+          location: 'Pantalla Iluminada',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Sobre la mesa de noche, la pantalla del celular se enciende con una notificación silenciosa. Aunque el sueño terminó, hay un mensaje esperando justo ahí.»'
+        },
+        {
+          preset: 'phone_glow',
+          solo: null,
+          phoneMode: 'message',
+          expression: 'smile',
+          emote: 'hearts',
+          closeness: 0.36,
+          location: 'Mensaje de Buenos Días',
+          speaker: 'Él', role: 'el',
+          text: '«“Buenos días. No sé qué soñaste anoche, pero yo me desperté con la sensación rarísima de haber estado contigo mirando luces desde una colina. Qué curioso cómo incluso dormido te busco.”»'
+        },
+        {
+          preset: 'dream_echo',
+          solo: null,
+          dreamEcho: true,
+          expression: 'blush',
+          emote: 'shy',
+          closeness: 0.42,
+          location: 'Decisión 01 • Primera Reacción',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'Al leer ese mensaje recién despierta, con los recuerdos del sueño todavía frescos en la mente, ¿qué es lo primero que piensa?',
+          choices: [
+            {
+              label: '💭 Sonreír mirando el techo: "Definitivamente estábamos en el mismo sueño"',
+              tag: 'Sonrió pensando que compartieron el mismo sueño',
+              replySpeaker: 'Ella',
+              replyRole: 'ella',
+              replyText: '«Es demasiada coincidencia… se sintió tan real que hasta recuerdo exactamente cómo sonaba tu voz cuando se fue la luz.»',
+              replyExpression: 'blush',
+              replyEmote: 'hearts',
+              bonus: 20
+            },
+            {
+              label: '📱 Escribirle de inmediato antes de que se le olviden los detalles',
+              tag: 'Le escribió de inmediato al despertar',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«“Sabía que ibas a sonreír al leerlo. Guarda cada detalle, porque lo mejor apenas empieza.”»',
+              replyExpression: 'playful',
+              replyEmote: 'sparkles',
+              bonus: 20
+            }
+          ]
+        },
+        {
+          preset: 'dream_echo',
+          solo: null,
+          dreamEcho: true,
+          expression: 'tender',
+          emote: 'hearts',
+          closeness: 0.50,
+          location: 'La Verdad Detrás del Sueño',
+          speaker: 'Él', role: 'el',
+          text: '«“¿Sabes qué es lo mejor de despertar y ver que todo eso pasó dentro de mi cabeza? Que la feria era inventada y el autocine también… pero las ganas de verte feliz y hacerte reír así son 100 % reales.”»'
+        },
+        {
+          preset: 'bedroom_morning',
+          solo: 'female',
+          expression: 'blush',
+          emote: 'hearts',
+          closeness: 0.54,
+          location: 'Corazón Acelerado',
+          speaker: 'Ella', role: 'ella',
+          text: '«Siempre encuentra la forma de darle la vuelta a todo. Un segundo estaba en un mundo de fantasía y al siguiente me hace sentir que lo más especial está justo aquí, en la vida real.»'
+        },
+        {
+          preset: 'dream_echo',
+          solo: null,
+          dreamEcho: true,
+          expression: 'smile',
+          emote: 'sparkles',
+          closeness: 0.60,
+          location: 'Decisión 02 • Del Sueño a la Realidad',
+          speaker: 'Él', role: 'el',
+          text: '«“Si pudieras sacar una sola escena de ese sueño y traerla tal cual al mundo real esta semana, ¿cuál elegirías?”»',
+          choices: [
+            {
+              label: '🎡 La vuelta en la rueda de la fortuna viendo toda la ciudad desde arriba',
+              tag: 'Eligió traer la rueda de la fortuna al mundo real',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«“Anotado. Sin necesidad de energía maldita ni efectos especiales: tú, yo y la mejor vista de la noche.”»',
+              replyExpression: 'smile',
+              replyEmote: 'sparkles',
+              bonus: 20
+            },
+            {
+              label: '🕯️ Encender velitas o chispitas juntos sin mirar el reloj',
+              tag: 'Eligió encender velitas o chispitas juntos',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«“Trato hecho. Porque las mejores luces no son las de diciembre, sino las que se encienden cuando estamos juntos.”»',
+              replyExpression: 'tender',
+              replyEmote: 'hearts',
+              bonus: 20
+            }
+          ]
+        },
+        {
+          preset: 'phone_glow',
+          solo: 'female',
+          phoneMode: 'mic',
+          expression: 'smile',
+          emote: 'music',
+          closeness: 0.62,
+          location: 'De Locutor a Oyente',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«En el sueño, él había tomado el micrófono de una estación nocturna para dedicarle canciones. Ahora, en el mundo real, la pantalla muestra un ícono de micrófono esperando su respuesta.»'
+        },
+        {
+          preset: 'bedroom_morning',
+          solo: 'female',
+          expression: 'tender',
+          emote: 'hearts',
+          closeness: 0.66,
+          location: 'Turno al Aire',
+          speaker: 'Ella', role: 'ella',
+          text: '«Esta vez no hay cabina de radio ni efectos de sonido… solo yo, mi voz recién despierta y ganas de decirle que este calendario se está convirtiendo en mi parte favorita del día.»'
+        },
+        {
+          preset: 'dream_echo',
+          solo: null,
+          dreamEcho: true,
+          expression: 'tender',
+          emote: 'hearts',
+          closeness: 0.74,
+          location: 'Decisión 03 • Promesa Despierta',
+          speaker: 'Él', role: 'el',
+          text: '«“En los sueños todo es fácil porque uno controla el guion. En la vida real hay días ocupados, carreras y relojes… pero aun así, aquí estoy eligiendo coincidir contigo cada día.”»',
+          choices: [
+            {
+              label: '💖 "Y yo elijo seguir leyendo cada capítulo contigo, dormida o despierta"',
+              tag: 'Eligió seguir leyendo cada capítulo juntos',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«“Entonces no importa en qué universo estemos: siempre voy a encontrar el camino de vuelta hacia ti.”»',
+              replyExpression: 'blush',
+              replyEmote: 'hearts',
+              bonus: 25
+            },
+            {
+              label: '∞ "Ni el mundo real ni el Infinito van a frenar lo que estamos construyendo"',
+              tag: 'Selló la certeza más fuerte que cualquier hechizo',
+              replySpeaker: 'Ambos',
+              replyRole: 'ambos',
+              replyText: '«Esa certeza se siente más fuerte que cualquier hechizo.»',
+              replyExpression: 'tender',
+              replyEmote: 'sparkles',
+              bonus: 25
+            }
+          ]
+        },
+        {
+          preset: 'real_world_promise',
+          solo: null,
+          expression: 'smile',
+          emote: 'sparkles',
+          closeness: 0.78,
+          location: 'Luz de la Mañana',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«La habitación ya está completamente iluminada. El sueño de la feria, el autocine y el mirador queda guardado como un tesoro secreto entre los dos, mientras el día real apenas comienza.»'
+        },
+        {
+          preset: 'real_world_promise',
+          solo: null,
+          expression: 'playful',
+          emote: 'music',
+          closeness: 0.82,
+          location: 'Decisión 04 • Cierre del Capítulo 4',
+          speaker: 'Él', role: 'el',
+          text: '«“Hoy te toca a ti dejar tu huella en este capítulo. ¿Cómo sellamos este regreso a la realidad?”»',
+          choices: [
+            {
+              label: '🎙️ Dejarle una señal / nota de voz en la cabina matutina de abajo',
+              tag: 'Encendió el micrófono en la cabina matutina',
+              replySpeaker: 'Ella',
+              replyRole: 'ella',
+              replyText: '«“Listo, micrófono encendido. Ahora te toca escucharme a mí.”»',
+              replyExpression: 'playful',
+              replyEmote: 'music',
+              bonus: 20
+            },
+            {
+              label: '💌 Guardar este recuerdo y seguir desbloqueando la historia hasta el 24',
+              tag: 'Guardó el recuerdo rumbo al 24 de diciembre',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«“Cada día que pasa nos acerca más al capítulo final del 24 de diciembre.”»',
+              replyExpression: 'tender',
+              replyEmote: 'hearts',
+              bonus: 20
+            }
+          ]
+        },
+        {
+          preset: 'real_world_promise',
+          solo: null,
+          expression: 'blush',
+          emote: 'hearts',
+          closeness: 0.86,
+          location: 'Sonrisa Real',
+          speaker: 'Ella', role: 'ella',
+          text: '«No necesito volver a cerrar los ojos para sentir esa magia. Basta con saber que estás al otro lado.»'
+        },
+        {
+          preset: 'cliffhanger_real',
+          solo: null,
+          expression: 'tender',
+          emote: 'sparkles',
+          closeness: 0.90,
+          location: '✨ Fin del Capítulo 4',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«FIN DEL CAPÍTULO 4: “CUANDO ABRE LOS OJOS”. El sueño quedó atrás, pero nuestra historia en el mundo real apenas está tomando impulso. Continuará en el Día 9 💖»'
+        }
+      ];
+
+      let cap4Idx = 0;
+      let cap4Connection = 120;
+      let cap4TypingTimer = null;
+      let cap4IsTyping = false;
+      let cap4FullText = '';
+      let cap4AwaitingChoice = false;
+      let cap4DynamicReply = null;
+
+      function typeCap4Text(text, isNarrator, speakerName) {
+        clearInterval(cap4TypingTimer);
+        cap4FullText = text;
+        cap4IsTyping = true;
+        vnTextBody.textContent = '';
+        vnTextBody.className = 'vn-text-body' + (isNarrator ? ' narrador-style' : '');
+        vnTapHint.textContent = 'Toca para completar ▸';
+
+        let i = 0;
+        cap4TypingTimer = setInterval(() => {
+          i += 1;
+          const ch = text.charAt(i - 1);
+          vnTextBody.textContent = text.slice(0, i);
+
+          if (soundEngine) {
+            soundEngine.speakCharacter(speakerName, ch);
+          }
+
+          if (i >= text.length) {
+            clearInterval(cap4TypingTimer);
+            cap4IsTyping = false;
+            if (artStage && typeof artStage.stopSpeech === 'function') {
+              artStage.stopSpeech();
+            }
+            vnTapHint.textContent = cap4AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          }
+        }, 22);
+      }
+
+      function renderCap4Scene() {
+        const total = VN_EPISODE_4.length;
+        const sc = VN_EPISODE_4[cap4Idx];
+        const active = cap4DynamicReply || sc;
+
+        vnSceneCounter.textContent = `Escena ${cap4Idx + 1} / ${total}`;
+        vnConnectionScore.textContent = `💖 Conexión: ${cap4Connection}%`;
+        vnCap4Progress.style.width = `${Math.round(((cap4Idx + 1) / total) * 100)}%`;
+        vnLocationTag.textContent = sc.location;
+
+        vnSpeakerBadge.textContent = active.speaker;
+        vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
+
+        const baseCloseness = typeof sc.closeness === 'number' ? sc.closeness : 0.3;
+        const activeExpr = active.expression || sc.expression || 'smile';
+        const activeEmote = active.emote !== undefined ? active.emote : sc.emote;
+        const activeSolo = sc.solo !== undefined ? sc.solo : null;
+        const activePhone = sc.phoneMode !== undefined ? sc.phoneMode : null;
+        const activeEcho = Boolean(sc.dreamEcho);
+
+        if (sc.preset !== currentPreset) {
+          currentPreset = sc.preset;
+          goToScenePreset(sc.preset, {
+            bokeh: true,
+            speaker: active.speaker,
+            expression: activeExpr,
+            closeness: baseCloseness,
+            solo: activeSolo,
+            phoneMode: activePhone,
+            dreamEcho: activeEcho
+          });
+          if (activeEmote && artStage && typeof artStage.triggerEmote === 'function') {
+            artStage.triggerEmote(activeEmote, 2600);
+          }
+        } else {
+          applyDialogueBeat({
+            speaker: active.speaker,
+            expression: activeExpr,
+            closeness: baseCloseness,
+            emote: activeEmote,
+            solo: activeSolo,
+            phoneMode: activePhone,
+            dreamEcho: activeEcho
+          });
+        }
+
+        vnChoicesStack.innerHTML = '';
+        if (!cap4DynamicReply && sc.choices && sc.choices.length) {
+          cap4AwaitingChoice = true;
+          vnNextBtn.disabled = true;
+          sc.choices.forEach((ch) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vn-choice-opt';
+            btn.textContent = ch.label;
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              startDayMusic();
+              cap4Connection = Math.min(220, cap4Connection + ch.bonus);
+              cap4AwaitingChoice = false;
+              vnNextBtn.disabled = false;
+              cap4DynamicReply = {
+                speaker: ch.replySpeaker,
+                role: ch.replyRole,
+                text: ch.replyText,
+                expression: ch.replyExpression,
+                emote: ch.replyEmote
+              };
+              if (!day8State.cap4Choices.includes(ch.tag)) {
+                day8State.cap4Choices.push(ch.tag);
+                persistDay8();
+              }
+              if (soundEngine) soundEngine.playSFX('choice');
+              renderCap4Scene();
+            });
+            vnChoicesStack.appendChild(btn);
+          });
+        } else {
+          cap4AwaitingChoice = false;
+          vnNextBtn.disabled = false;
+        }
+
+        vnPrevBtn.disabled = cap4Idx === 0 && !cap4DynamicReply;
+        vnNextBtn.textContent = cap4Idx === total - 1 ? '🔄 Volver a ver Cap. 4' : 'Siguiente escena ▶';
+
+        typeCap4Text(active.text, active.role === 'narrador', active.speaker);
+
+        if (cap4Idx === total - 1 && !day8State.cap4Completed) {
+          day8State.cap4Completed = true;
+          persistDay8();
+          if (soundEngine) soundEngine.playSFX('hearts');
+        }
+      }
+
+      function advanceCap4() {
+        startDayMusic();
+        if (cap4IsTyping) {
+          clearInterval(cap4TypingTimer);
+          cap4IsTyping = false;
+          if (artStage && typeof artStage.stopSpeech === 'function') {
+            artStage.stopSpeech();
+          }
+          vnTextBody.textContent = cap4FullText;
+          vnTapHint.textContent = cap4AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          return;
+        }
+        if (cap4AwaitingChoice) return;
+        if (cap4DynamicReply) cap4DynamicReply = null;
+
+        if (cap4Idx < VN_EPISODE_4.length - 1) {
+          cap4Idx += 1;
+          if (soundEngine) soundEngine.playSFX('next');
+          renderCap4Scene();
+        } else {
+          cap4Idx = 0;
+          renderCap4Scene();
+        }
+      }
+
+      vnDialogueArea.addEventListener('click', advanceCap4);
+      vnNextBtn.addEventListener('click', advanceCap4);
+      vnPrevBtn.addEventListener('click', () => {
+        startDayMusic();
+        if (cap4DynamicReply) {
+          cap4DynamicReply = null;
+          renderCap4Scene();
+          return;
+        }
+        if (cap4Idx > 0) {
+          cap4Idx -= 1;
+          renderCap4Scene();
+        }
+      });
+
+      vnSnapshotBtn.addEventListener('click', () => {
+        const dataUrl = (artStage && typeof artStage.exportSnapshot === 'function')
+          ? artStage.exportSnapshot(`Día 8 • Cuando Abre los Ojos • Conexión ${cap4Connection}%`)
+          : vnCap4Canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `dia-8-cuando-abre-los-ojos-escena-${cap4Idx + 1}.png`;
+        a.click();
+        if (soundEngine) soundEngine.playSFX('hearts');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') advanceCap4();
+      });
+
+      renderCap4Scene();
+
+      // ================= ACTO 03: CABINA MATUTINA (CERO INVASIVA) =================
+      const micWaveCanvas = document.getElementById('micWaveCanvas');
+      const MIC_W = 320;
+      const MIC_H = 92;
+      const mCtx = setupHiDPICanvas(micWaveCanvas, MIC_W, MIC_H);
+
+      const micTimerBadge = document.getElementById('micTimerBadge');
+      const micNoticeBox = document.getElementById('micNoticeBox');
+      const micPreviewZone = document.getElementById('micPreviewZone');
+      const micPlaybackAudio = document.getElementById('micPlaybackAudio');
+      const micRetryBtn = document.getElementById('micRetryBtn');
+      const micDownloadBtn = document.getElementById('micDownloadBtn');
+      const micSaveBtn = document.getElementById('micSaveBtn');
+
+      const quickSignalsCol = document.getElementById('quickSignalsCol');
+      const cabinaShortNote = document.getElementById('cabinaShortNote');
+      const cabinaSendNoteBtn = document.getElementById('cabinaSendNoteBtn');
+      const cabinaSaveFeedback = document.getElementById('cabinaSaveFeedback');
+
+      const MAX_RECORD_SEC = 15;
+      let mediaRecorder = null;
+      let micStream = null;
+      let micAudioCtx = null;
+      let micAnalyser = null;
+      let micFreqData = null;
+      let recordedChunks = [];
+      let recordedBlob = null;
+      let recordedBlobUrl = '';
+      let recordedExt = 'webm';
+      let recordElapsedSec = 0;
+      let recordTickTimer = null;
+      let pausedBgForMic = false;
+      let waveRafId = null;
+
+      function formatSec(sec) {
+        const s = Math.min(MAX_RECORD_SEC, Math.max(0, Math.floor(sec)));
+        return `00:${String(s).padStart(2, '0')}`;
+      }
+
+      function showMicNotice(msg) {
+        micNoticeBox.textContent = msg;
+        micNoticeBox.classList.add('visible');
+      }
+
+      function clearMicNotice() {
+        micNoticeBox.classList.remove('visible');
+      }
+
+      function stopMicHardware() {
+        clearInterval(recordTickTimer);
+        recordTickTimer = null;
+        if (micStream) {
+          micStream.getTracks().forEach((tr) => tr.stop());
+          micStream = null;
+        }
+        if (micAudioCtx) {
+          micAudioCtx.close().catch(() => {});
+          micAudioCtx = null;
+        }
+        micAnalyser = null;
+        micFreqData = null;
+        isRecording = false;
+        micRecordBtn.classList.remove('gold');
+        micRecordBtn.classList.add('rose');
+        micRecordBtn.textContent = '🎙️ Grabar nota de voz (máx. 15s)';
+
+        if (pausedBgForMic && !userPausedBg) {
+          pausedBgForMic = false;
+          startDayMusic();
+        }
+      }
+
+      function pickSupportedMimeType() {
+        if (!window.MediaRecorder || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+        const candidates = [
+          'audio/webm;codecs=opus',
+          'audio/webm',
+          'audio/ogg;codecs=opus',
+          'audio/mp4'
+        ];
+        return candidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+      }
+
+      async function saveCabinaEntry(summaryParts, statusLabel) {
+        const summary = summaryParts.filter(Boolean).join(' | ');
+        cabinaSaveFeedback.textContent = 'Guardando señal de tu Cabina Matutina...';
+
+        const ok = typeof saveDayAnswer === 'function'
+          ? await saveDayAnswer('dia-8-cabina', 'Cabina Matutina (Día 8)', summary)
+          : false;
+
+        cabinaSaveFeedback.textContent = ok
+          ? `${statusLabel} ✓`
+          : 'Guardado en este dispositivo ✓ (sin conexión se sincronizará después).';
+
+        if (window.emitCursedWave) {
+          window.emitCursedWave(window.innerWidth / 2, window.innerHeight * 0.65, 22);
+        }
+      }
+
+      function buildCabinaSummary(extraVoiceNote = '') {
+        const parts = [];
+        if (day8State.quickSignal) parts.push(`Señal: ${day8State.quickSignal}`);
+        if (day8State.cabinaNote) parts.push(`Nota: «${day8State.cabinaNote}»`);
+        if (extraVoiceNote) parts.push(extraVoiceNote);
+        else if (day8State.voiceRecordedSec > 0) parts.push(`Nota de voz grabada (${day8State.voiceRecordedSec}s)`);
+        return parts;
+      }
+
+      micRecordBtn.addEventListener('click', async () => {
+        if (isRecording) {
+          if (mediaRecorder && mediaRecorder.state === 'recording') {
+            mediaRecorder.stop();
+          }
+          return;
+        }
+
+        clearMicNotice();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+          showMicNotice('Tu navegador actual no permite grabar audio aquí. No pasa nada: usa las señales rápidas del Camino B ☀️');
+          return;
+        }
+
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (err) {
+          showMicNotice('Sin micrófono o permiso rechazado — todo bien 💙 Puedes enviarme tu señal en 1 clic desde el Camino B sin grabar nada.');
+          return;
+        }
+
+        // Pausa temporalmente la música de fondo para no contaminar la nota de voz
+        if (isBgPlaying) {
+          dayBgMusic.pause();
+          isBgPlaying = false;
+          pausedBgForMic = true;
+          audioToggle.classList.remove('playing');
+        }
+
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            micAudioCtx = new AudioCtx();
+            const srcNode = micAudioCtx.createMediaStreamSource(micStream);
+            micAnalyser = micAudioCtx.createAnalyser();
+            micAnalyser.fftSize = 64;
+            micFreqData = new Uint8Array(micAnalyser.frequencyBinCount);
+            srcNode.connect(micAnalyser);
+          }
+
+          const mime = pickSupportedMimeType();
+          recordedExt = mime.includes('ogg') ? 'ogg' : (mime.includes('mp4') ? 'm4a' : 'webm');
+          mediaRecorder = mime ? new MediaRecorder(micStream, { mimeType: mime }) : new MediaRecorder(micStream);
+          recordedChunks = [];
+
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            const finalSec = Math.max(1, recordElapsedSec);
+            stopMicHardware();
+
+            if (recordedChunks.length > 0) {
+              recordedBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+              if (recordedBlobUrl) URL.revokeObjectURL(recordedBlobUrl);
+              recordedBlobUrl = URL.createObjectURL(recordedBlob);
+              micPlaybackAudio.src = recordedBlobUrl;
+              micPreviewZone.classList.add('visible');
+
+              day8State.voiceRecordedSec = finalSec;
+              persistDay8();
+              cabinaSaveFeedback.textContent = `🎙️ Nota grabada (${finalSec}s). Puedes escucharla, descargarla o registrarla abajo.`;
+            }
+          };
+
+          isRecording = true;
+          recordElapsedSec = 0;
+          micTimerBadge.textContent = `${formatSec(0)} / 00:${MAX_RECORD_SEC}`;
+          micRecordBtn.classList.remove('rose');
+          micRecordBtn.classList.add('gold');
+          micRecordBtn.textContent = `⏹️ Detener (${MAX_RECORD_SEC}s)`;
+          micPreviewZone.classList.remove('visible');
+
+          mediaRecorder.start(200);
+          recordTickTimer = setInterval(() => {
+            recordElapsedSec += 1;
+            const rem = MAX_RECORD_SEC - recordElapsedSec;
+            micTimerBadge.textContent = `${formatSec(recordElapsedSec)} / 00:${MAX_RECORD_SEC}`;
+            if (rem > 0) {
+              micRecordBtn.textContent = `⏹️ Detener (${rem}s)`;
+            } else if (mediaRecorder && mediaRecorder.state === 'recording') {
+              mediaRecorder.stop();
+            }
+          }, 1000);
+        } catch (err) {
+          stopMicHardware();
+          showMicNotice('No pudimos iniciar la consola de grabación, pero las señales rápidas del Camino B funcionan perfecto ☀️');
+        }
+      });
+
+      micPlaybackAudio.addEventListener('play', () => {
+        if (isBgPlaying) {
+          dayBgMusic.pause();
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
+        }
+      });
+
+      micRetryBtn.addEventListener('click', () => {
+        micPreviewZone.classList.remove('visible');
+        recordedBlob = null;
+        micTimerBadge.textContent = '00:00 / 00:15';
+        cabinaSaveFeedback.textContent = 'Lista para grabar de nuevo o usar el Camino B ✨';
+      });
+
+      micDownloadBtn.addEventListener('click', () => {
+        if (!recordedBlobUrl) return;
+        const a = document.createElement('a');
+        a.href = recordedBlobUrl;
+        a.download = `nota-cabina-dia-8-manu.${recordedExt}`;
+        a.click();
+      });
+
+      micSaveBtn.addEventListener('click', async () => {
+        micSaveBtn.disabled = true;
+        const dur = day8State.voiceRecordedSec || Math.max(1, recordElapsedSec);
+        await saveCabinaEntry(
+          buildCabinaSummary(`Grabó nota de voz en Cabina Matutina (${dur}s)`),
+          `🎙️ Nota de voz de ${dur}s registrada en tu historial`
+        );
+        micSaveBtn.disabled = false;
+      });
+
+      // Camino B: 1-clic y texto corto opcional
+      function syncQuickButtonsUI() {
+        quickSignalsCol.querySelectorAll('.quick-signal-btn').forEach((btn) => {
+          btn.classList.toggle('selected', btn.dataset.signal === day8State.quickSignal);
+        });
+      }
+
+      if (day8State.cabinaNote) {
+        cabinaShortNote.value = day8State.cabinaNote;
+      }
+      syncQuickButtonsUI();
+
+      quickSignalsCol.querySelectorAll('.quick-signal-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          startDayMusic();
+          day8State.quickSignal = btn.dataset.signal;
+          day8State.cabinaNote = (cabinaShortNote.value || '').trim();
+          persistDay8();
+          syncQuickButtonsUI();
+          if (soundEngine) soundEngine.playSFX('choice');
+          await saveCabinaEntry(
+            buildCabinaSummary(),
+            `📡 Señal «${day8State.quickSignal}» enviada a Pedro`
+          );
+        });
+      });
+
+      cabinaSendNoteBtn.addEventListener('click', async () => {
+        startDayMusic();
+        const note = (cabinaShortNote.value || '').trim();
+        if (!note && !day8State.quickSignal && !day8State.voiceRecordedSec) {
+          cabinaSaveFeedback.textContent = 'Elige una de las señales rápidas o escribe unas palabritas primero ✨';
+          cabinaShortNote.focus();
+          return;
+        }
+        day8State.cabinaNote = note;
+        persistDay8();
+        cabinaSendNoteBtn.disabled = true;
+        await saveCabinaEntry(
+          buildCabinaSummary(),
+          '💌 Tu señal matutina quedó guardada para Pedro'
+        );
+        cabinaSendNoteBtn.disabled = false;
+      });
+
+      // Animación de onda en Canvas para la cabina
+      function renderMicWaveLoop(now = performance.now()) {
+        waveRafId = requestAnimationFrame(renderMicWaveLoop);
+        mCtx.save();
+        mCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        mCtx.clearRect(0, 0, MIC_W, MIC_H);
+
+        const bg = mCtx.createLinearGradient(0, 0, MIC_W, 0);
+        bg.addColorStop(0, '#050816');
+        bg.addColorStop(1, '#14122d');
+        mCtx.fillStyle = bg;
+        mCtx.fillRect(0, 0, MIC_W, MIC_H);
+
+        const barCount = 26;
+        const gap = 3;
+        const barW = (MIC_W - 28 - gap * (barCount - 1)) / barCount;
+        const t = now * 0.004;
+
+        if (isRecording && micAnalyser && micFreqData) {
+          micAnalyser.getByteFrequencyData(micFreqData);
+        }
+
+        for (let i = 0; i < barCount; i++) {
+          let level = 0.12 + 0.08 * Math.sin(t + i * 0.45);
+          if (isRecording && micFreqData) {
+            const bin = micFreqData[i % micFreqData.length] || 0;
+            level = Math.max(0.14, bin / 255);
+          }
+          const hBar = Math.max(6, level * (MIC_H - 22));
+          const x = 14 + i * (barW + gap);
+          const y = (MIC_H - hBar) * 0.5;
+          mCtx.fillStyle = isRecording
+            ? (i % 2 === 0 ? '#fb7185' : '#fbbf24')
+            : 'rgba(125, 211, 252, 0.42)';
+          mCtx.fillRect(x, y, barW, hBar);
+        }
+        mCtx.restore();
+      }
+      waveRafId = requestAnimationFrame(renderMicWaveLoop);
+
+      // Limpieza al salir
+      function cleanupDay8() {
+        stopMicHardware();
+        if (recordedBlobUrl) {
+          URL.revokeObjectURL(recordedBlobUrl);
+          recordedBlobUrl = '';
+        }
+        if (artStage && typeof artStage.destroy === 'function') {
+          artStage.destroy();
+          artStage = null;
+        }
+        if (dreamRafId) {
+          cancelAnimationFrame(dreamRafId);
+          dreamRafId = null;
+        }
+        if (waveRafId) {
+          cancelAnimationFrame(waveRafId);
+          waveRafId = null;
+        }
+      }
+
+      window.addEventListener('pagehide', cleanupDay8);
+      window.addEventListener('beforeunload', cleanupDay8);
+    });
+  </script>
+</body>
+</html>

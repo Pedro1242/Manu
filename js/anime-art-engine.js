@@ -123,6 +123,48 @@
       ambientTint: 'rgba(52, 211, 153, 0.11)',
       cloudColor: 'rgba(52, 211, 153, 0.08)',
       beamColor: 'rgba(110, 231, 183, 0.07)'
+    },
+    dream_fade: {
+      skyTop: '#080920',
+      skyMid: '#281748',
+      skyBottom: '#783252',
+      accent: '#fbbf24',
+      warm: '#fde047',
+      rimLeft: '#93c5fd',
+      rimRight: '#fda4af',
+      haze: 'rgba(251, 191, 36, 0.24)',
+      hazeWarm: 'rgba(251, 113, 133, 0.22)',
+      ambientTint: 'rgba(251, 191, 36, 0.10)',
+      cloudColor: 'rgba(253, 224, 71, 0.08)',
+      beamColor: 'rgba(253, 230, 138, 0.11)'
+    },
+    morning_sunlight: {
+      skyTop: '#1d3c6e',
+      skyMid: '#4f7ea8',
+      skyBottom: '#f2b89b',
+      accent: '#fbbf24',
+      warm: '#fde68a',
+      rimLeft: '#fde68a',
+      rimRight: '#fecdd3',
+      haze: 'rgba(253, 230, 138, 0.24)',
+      hazeWarm: 'rgba(251, 113, 133, 0.20)',
+      ambientTint: 'rgba(251, 191, 36, 0.08)',
+      cloudColor: 'rgba(255, 237, 213, 0.14)',
+      beamColor: 'rgba(254, 249, 195, 0.18)'
+    },
+    phone_dawn: {
+      skyTop: '#0b122b',
+      skyMid: '#1f254d',
+      skyBottom: '#533457',
+      accent: '#38bdf8',
+      warm: '#fbbf24',
+      rimLeft: '#7dd3fc',
+      rimRight: '#fda4af',
+      haze: 'rgba(56, 189, 248, 0.24)',
+      hazeWarm: 'rgba(251, 191, 36, 0.20)',
+      ambientTint: 'rgba(56, 189, 248, 0.08)',
+      cloudColor: 'rgba(186, 230, 253, 0.09)',
+      beamColor: 'rgba(253, 230, 138, 0.12)'
     }
   };
 
@@ -295,6 +337,24 @@
           [146.83, 220.00, 261.63, 329.63], // Dm9
           [164.81, 246.94, 293.66, 392.00], // Em7
           [174.61, 220.00, 261.63, 329.63]  // Fmaj7
+        ],
+        dream_fade: [
+          [196.00, 246.94, 293.66, 369.99],
+          [174.61, 220.00, 261.63, 329.63],
+          [164.81, 196.00, 246.94, 329.63],
+          [130.81, 196.00, 246.94, 329.63]
+        ],
+        morning_sunlight: [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [196.00, 246.94, 293.66, 392.00]  // G6
+        ],
+        phone_dawn: [
+          [174.61, 220.00, 261.63, 329.63],
+          [196.00, 246.94, 293.66, 349.23],
+          [220.00, 261.63, 329.63, 392.00],
+          [164.81, 196.00, 246.94, 329.63]
         ]
       };
 
@@ -392,6 +452,11 @@
         filter.frequency.value = 320;
         filter.Q.value = 1.8;
         envGain.gain.value = 0.25;
+      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
+        // Ambiente cálido y sereno de habitación al amanecer
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+        envGain.gain.value = 0.22;
       } else {
         // Brisa nocturna junto al lago o mirador (city_lake / mountain_overlook)
         filter.type = 'bandpass';
@@ -479,6 +544,11 @@
         baseFreq = 285 + (Math.random() - 0.5) * 34 + aperture * 24;
         formantFreq = 1280;
         osc.type = 'sine';
+      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
+        // Ambiente cálido y sereno de habitación al amanecer
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+        envGain.gain.value = 0.22;
       } else {
         // Narrador: toque suave tipo máquina/papel
         baseFreq = 420 + (Math.random() - 0.5) * 30;
@@ -569,6 +639,11 @@
         g.connect(this.sfxGain);
         osc.start(now);
         osc.stop(now + 0.12);
+      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
+        // Ambiente cálido y sereno de habitación al amanecer
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+        envGain.gain.value = 0.22;
       } else {
         // 'sparkle' al tocar la escena
         const notes = [880, 1174.66, 1318.51];
@@ -670,6 +745,9 @@
         holdingHands: false,
         bokeh: true,
         interactiveTap: true,
+        solo: null,
+        dreamEcho: false,
+        phoneMode: null,
         seed: 20261206,
         customOverlay: null,
         ...initialConfig
@@ -1024,7 +1102,8 @@
       ectx.clearRect(0, 0, w + this._envPadX * 2, h + this._envPadY * 2);
       ectx.translate(this._envPadX, this._envPadY);
 
-      if (env !== 'cafe_window') {
+      const isIndoor = env === 'cafe_window' || env === 'bedroom_morning' || env === 'phone_glow';
+      if (!isIndoor) {
         ectx.fillStyle = 'rgba(15, 12, 36, 0.78)';
         ectx.beginPath();
         ectx.moveTo(-24, h + 12);
@@ -1118,6 +1197,11 @@
         this._speech.speaker = 'female';
       } else if (s === 'narrator' || s === 'narrador') {
         this._speech.speaker = 'narrator';
+      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
+        // Ambiente cálido y sereno de habitación al amanecer
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+        envGain.gain.value = 0.22;
       } else {
         this._speech.speaker = null;
       }
@@ -1135,6 +1219,11 @@
         this._speech.targetFemale = clamped;
         this._speech.targetMale = 0;
         this._speech.decayTimer = 0.16;
+      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
+        // Ambiente cálido y sereno de habitación al amanecer
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+        envGain.gain.value = 0.22;
       } else {
         this._speech.targetMale = 0;
         this._speech.targetFemale = 0;
@@ -1396,7 +1485,12 @@
         } else if (r < 0.7) {
           this._saccadeOffset.x = 0.35;
           this._saccadeOffset.y = -0.08;
-        } else {
+        } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
+        // Ambiente cálido y sereno de habitación al amanecer
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+        envGain.gain.value = 0.22;
+      } else {
           this._saccadeOffset.x = 0;
           this._saccadeOffset.y = 0;
         }
@@ -1415,6 +1509,11 @@
             life: 1.0
           };
         }
+      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
+        // Ambiente cálido y sereno de habitación al amanecer
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+        envGain.gain.value = 0.22;
       } else {
         this._shootingStar.x += this._shootingStar.vx * dt;
         this._shootingStar.y += this._shootingStar.vy * dt;
@@ -1481,8 +1580,12 @@
         ctx.restore();
       }
 
+      const isIndoorEnv = this.config.environment === 'cafe_window' ||
+        this.config.environment === 'bedroom_morning' ||
+        this.config.environment === 'phone_glow';
+
       // Haces de luz volumétricos descendiendo desde la luna / cielo
-      if (this.config.environment !== 'cafe_window') {
+      if (!isIndoorEnv) {
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
         ctx.fillStyle = this._cachedGradients.beamGrad;
@@ -1496,9 +1599,10 @@
         ctx.restore();
       }
 
+      const starOpacityScale = this.config.environment === 'dream_fade' ? 0.55 : 1;
       for (let i = 0; i < this.stars.length; i++) {
         const s = this.stars[i];
-        ctx.globalAlpha = 0.25 + 0.75 * Math.abs(Math.sin(t * s.speed + s.phase));
+        ctx.globalAlpha = (0.25 + 0.75 * Math.abs(Math.sin(t * s.speed + s.phase))) * starOpacityScale;
         ctx.fillStyle = s.tint;
         ctx.beginPath();
         ctx.arc(s.x + ox, s.y + oy, s.r, 0, Math.PI * 2);
@@ -1507,7 +1611,7 @@
       ctx.globalAlpha = 1;
 
       // Nubes nocturnas translúcidas con deriva suave
-      if (this.config.environment !== 'cafe_window') {
+      if (!isIndoorEnv) {
         ctx.save();
         ctx.fillStyle = pal.cloudColor;
         for (let i = 0; i < this.clouds.length; i++) {
@@ -1585,7 +1689,8 @@
     _drawEnvironment(ctx, w, h, pal, t, ox, oy) {
       const env = this.config.environment;
 
-      if (env !== 'cafe_window') {
+      const isIndoor = env === 'cafe_window' || env === 'bedroom_morning' || env === 'phone_glow';
+      if (!isIndoor) {
         ctx.drawImage(
           this._envLayer,
           ox - this._envPadX,
@@ -1732,6 +1837,205 @@
         ctx.fillRect(0, h * 0.78, w, h * 0.22);
         ctx.fillStyle = '#f59e0b';
         ctx.fillRect(0, h * 0.78, w, 2);
+      } else if (env === 'dream_fade') {
+        // Siete velitas del mirador disolviéndose en el alba dorada
+        const hillY = h * 0.78 + oy;
+        ctx.fillStyle = '#120b26';
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        ctx.lineTo(0, hillY + 12);
+        ctx.quadraticCurveTo(w * 0.5, hillY - 26, w, hillY + 10);
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+
+        for (let c = 0; c < 7; c++) {
+          const cx = w * (0.29 + c * 0.07) + ox * 0.8;
+          const cy = hillY - 4 + Math.abs(c - 3) * 3.5;
+          const flicker = 0.55 + 0.45 * Math.sin(t * 13 + c * 1.9);
+          ctx.fillStyle = '#fef3c7';
+          ctx.fillRect(cx - 2.5, cy - 11, 5, 11);
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = flicker;
+          ctx.drawImage(this._sprites.gold, cx - 18, cy - 30, 36, 36);
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.ellipse(cx, cy - 15, 2.6, 5.5 * flicker, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (env === 'bedroom_morning' || env === 'phone_glow') {
+        const isPhoneMode = env === 'phone_glow';
+        // Pared tibia de habitación real (luminosa de mañana o penumbra de pre-amanecer)
+        const wallGrad = ctx.createLinearGradient(0, 0, 0, h);
+        if (isPhoneMode) {
+          wallGrad.addColorStop(0, '#141733');
+          wallGrad.addColorStop(0.6, '#231e42');
+          wallGrad.addColorStop(1, '#2b1b36');
+        } else {
+          wallGrad.addColorStop(0, '#2a3358');
+          wallGrad.addColorStop(0.55, '#4b3b5c');
+          wallGrad.addColorStop(1, '#5d374c');
+        }
+        ctx.fillStyle = wallGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ventana matutina a la izquierda/centro con cielo real del amanecer
+        const winX = 48 + ox * 0.45;
+        const winY = 26 + oy * 0.35;
+        const winW = 210;
+        const winH = 196;
+
+        ctx.save();
+        roundedRectPath(ctx, winX, winY, winW, winH, 12);
+        ctx.clip();
+
+        const skyWinGrad = ctx.createLinearGradient(winX, winY, winX, winY + winH);
+        if (isPhoneMode) {
+          skyWinGrad.addColorStop(0, '#101b3f');
+          skyWinGrad.addColorStop(0.65, '#3b2c63');
+          skyWinGrad.addColorStop(1, '#b4536b');
+        } else {
+          skyWinGrad.addColorStop(0, '#38bdf8');
+          skyWinGrad.addColorStop(0.55, '#bae6fd');
+          skyWinGrad.addColorStop(1, '#fed7aa');
+        }
+        ctx.fillStyle = skyWinGrad;
+        ctx.fillRect(winX, winY, winW, winH);
+
+        // Sol naciente fuera de la ventana
+        const sunX = winX + winW * 0.68;
+        const sunY = winY + winH * (isPhoneMode ? 0.84 : 0.64);
+        ctx.fillStyle = isPhoneMode ? 'rgba(253, 186, 116, 0.78)' : '#fef9c3';
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, isPhoneMode ? 22 : 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Nubes suaves de mañana
+        ctx.fillStyle = isPhoneMode ? 'rgba(253, 186, 116, 0.24)' : 'rgba(255, 255, 255, 0.45)';
+        const cloudDrift = (t * 6) % (winW + 80);
+        ctx.beginPath();
+        ctx.ellipse(winX - 30 + cloudDrift, winY + 58, 44, 12, 0, 0, Math.PI * 2);
+        ctx.ellipse(winX + 90 - cloudDrift * 0.5, winY + 92, 36, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cruceta del marco de la ventana
+        ctx.strokeStyle = isPhoneMode ? 'rgba(226, 232, 240, 0.28)' : 'rgba(255, 255, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(winX + winW * 0.5, winY);
+        ctx.lineTo(winX + winW * 0.5, winY + winH);
+        ctx.moveTo(winX, winY + winH * 0.52);
+        ctx.lineTo(winX + winW, winY + winH * 0.52);
+        ctx.stroke();
+        ctx.restore();
+
+        // Marco exterior de ventana
+        ctx.strokeStyle = isPhoneMode ? '#334155' : '#cbd5e1';
+        ctx.lineWidth = 4;
+        roundedRectPath(ctx, winX, winY, winW, winH, 12);
+        ctx.stroke();
+
+        // Cortinas translúcidas ondulando con la brisa de la mañana
+        const curtainSway = Math.sin(t * 1.45) * 6;
+        ctx.fillStyle = isPhoneMode ? 'rgba(203, 213, 225, 0.24)' : 'rgba(255, 247, 237, 0.48)';
+        ctx.beginPath();
+        ctx.moveTo(winX - 6, winY - 4);
+        ctx.lineTo(winX + 44, winY - 4);
+        ctx.quadraticCurveTo(winX + 34 + curtainSway, winY + winH * 0.5, winX + 52 + curtainSway * 1.3, winY + winH + 14);
+        ctx.lineTo(winX - 10, winY + winH + 14);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(winX + winW + 6, winY - 4);
+        ctx.lineTo(winX + winW - 44, winY - 4);
+        ctx.quadraticCurveTo(winX + winW - 34 - curtainSway * 0.7, winY + winH * 0.5, winX + winW - 50 - curtainSway, winY + winH + 14);
+        ctx.lineTo(winX + winW + 10, winY + winH + 14);
+        ctx.closePath();
+        ctx.fill();
+
+        // Haz diagonal de sol entrando a la habitación
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const sunRay = ctx.createLinearGradient(winX + 20, winY + 20, w * 0.78, h);
+        sunRay.addColorStop(0, isPhoneMode ? 'rgba(251, 191, 36, 0.14)' : 'rgba(254, 243, 199, 0.34)');
+        sunRay.addColorStop(1, 'rgba(254, 243, 199, 0)');
+        ctx.fillStyle = sunRay;
+        ctx.beginPath();
+        ctx.moveTo(winX + 18, winY + 18);
+        ctx.lineTo(winX + winW - 12, winY + 18);
+        ctx.lineTo(w * 0.88, h);
+        ctx.lineTo(w * 0.26, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Mesa de noche a la derecha + detalles del mundo real
+        const tableX = w - 156 + ox * 0.5;
+        const tableY = h * 0.76 + oy * 0.3;
+        ctx.fillStyle = isPhoneMode ? '#1b142c' : '#3a2232';
+        roundedRectPath(ctx, tableX, tableY, 134, h - tableY + 12, 10);
+        ctx.fill();
+        ctx.fillStyle = isPhoneMode ? '#fbbf24' : '#f59e0b';
+        ctx.fillRect(tableX, tableY, 134, 2);
+
+        // Reloj despertador digital sutil (8:00)
+        ctx.fillStyle = '#090d1c';
+        roundedRectPath(ctx, tableX + 76, tableY - 22, 44, 22, 5);
+        ctx.fill();
+        ctx.fillStyle = isPhoneMode ? '#fda4af' : '#fde68a';
+        ctx.font = 'bold 10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(isPhoneMode ? '08:00' : '08:01', tableX + 98, tableY - 7);
+
+        // Celular iluminado sobre la mesa de noche
+        if (isPhoneMode) {
+          const px = tableX + 20;
+          const py = tableY - 46;
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          const screenPulse = 0.65 + 0.35 * Math.sin(t * 3.4);
+          ctx.globalAlpha = screenPulse;
+          ctx.drawImage(this._sprites.accent, px - 30, py - 24, 96, 96);
+          ctx.restore();
+
+          ctx.fillStyle = '#0f172a';
+          roundedRectPath(ctx, px, py, 32, 46, 6);
+          ctx.fill();
+          ctx.strokeStyle = '#7dd3fc';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.fillStyle = this.config.phoneMode === 'mic' ? '#fb7185' : '#38bdf8';
+          roundedRectPath(ctx, px + 3, py + 4, 26, 36, 4);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.fillText(this.config.phoneMode === 'mic' ? '🎙' : '✉', px + 16, py + 26);
+        }
+      }
+
+      if (this.config.dreamEcho) {
+        // Burbujas tenues de eco del sueño flotando suavemente
+        const glyphs = ['🎡', '🚗', '📻', '🕯️', '∞'];
+        ctx.save();
+        for (let i = 0; i < glyphs.length; i++) {
+          const bx = w * (0.14 + i * 0.18) + Math.sin(t * 0.9 + i) * 14 + ox * 0.7;
+          const by = 64 + (i % 2) * 38 + Math.cos(t * 1.1 + i * 1.3) * 10;
+          ctx.globalAlpha = 0.24 + 0.1 * Math.sin(t * 2 + i);
+          ctx.drawImage(this._sprites.gold, bx - 22, by - 22, 44, 44);
+          ctx.globalAlpha = 0.42;
+          ctx.font = '15px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#fef3c7';
+          ctx.fillText(glyphs[i], bx, by);
+        }
+        ctx.restore();
       }
     }
 
@@ -1804,12 +2108,15 @@
     // 1. PRIMER PLANO ANIME CON LIP-SYNC Y ACTUACIÓN DE HABLANTE (v6.0.0)
     // =========================================================================
     _drawAnimeCloseupCouple(ctx, w, h, pal, t, breath, ox, oy) {
+      const soloFemale = this.config.solo === 'female';
       const closeShift = (this.config.closeness || 0) * 26;
-      const maleTalking = this._speech.mouthMale > 0.06 || this._speech.speaker === 'male';
+      const maleTalking = !soloFemale && (this._speech.mouthMale > 0.06 || this._speech.speaker === 'male');
       const femaleTalking = this._speech.mouthFemale > 0.06 || this._speech.speaker === 'female';
 
       const leftX = w * 0.335 + closeShift + (maleTalking ? 3.5 : 0) + ox;
-      const rightX = w * 0.665 - closeShift - (femaleTalking ? 3.5 : 0) + ox;
+      const rightX = soloFemale
+        ? w * 0.61 + ox
+        : w * 0.665 - closeShift - (femaleTalking ? 3.5 : 0) + ox;
       const baseY = h * 0.56 + breath + oy;
       const bottomExt = Math.max(138, h - baseY + 28);
       const expr = this.config.expression;
@@ -1824,73 +2131,79 @@
       // Resplandores ambientales (el hablante activo brilla un poco más)
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      ctx.globalAlpha = maleTalking ? 1.0 : 0.72;
-      ctx.translate(leftX, baseY - 12);
-      ctx.fillStyle = this._cachedGradients.glowL;
-      ctx.fillRect(-160, -160, 320, 320);
+      if (!soloFemale) {
+        ctx.globalAlpha = maleTalking ? 1.0 : 0.72;
+        ctx.translate(leftX, baseY - 12);
+        ctx.fillStyle = this._cachedGradients.glowL;
+        ctx.fillRect(-160, -160, 320, 320);
+        ctx.translate(rightX - leftX, 0);
+      } else {
+        ctx.translate(rightX, baseY - 12);
+      }
 
       ctx.globalAlpha = femaleTalking ? 1.0 : 0.72;
-      ctx.translate(rightX - leftX, 0);
       ctx.fillStyle = this._cachedGradients.glowR;
       ctx.fillRect(-160, -160, 320, 320);
       ctx.restore();
 
       // ==================== 1. ÉL (Izquierda, mirando hacia Ella) ====================
-      ctx.save();
-      ctx.translate(leftX, baseY);
+      if (!soloFemale) {
+        ctx.save();
+        ctx.translate(leftX, baseY);
 
-      this._drawMaleBust(ctx, pal.rimLeft, pal.ambientTint, bottomExt);
+        this._drawMaleBust(ctx, pal.rimLeft, pal.ambientTint, bottomExt);
 
-      ctx.fillStyle = '#edd1c2';
-      ctx.strokeStyle = '#8c584c';
-      ctx.lineWidth = 1.35;
-      ctx.beginPath();
-      ctx.moveTo(-10.5, 19);
-      ctx.lineTo(-11.5, 47);
-      ctx.lineTo(11.5, 47);
-      ctx.lineTo(10.5, 19);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+        ctx.fillStyle = '#edd1c2';
+        ctx.strokeStyle = '#8c584c';
+        ctx.lineWidth = 1.35;
+        ctx.beginPath();
+        ctx.moveTo(-10.5, 19);
+        ctx.lineTo(-11.5, 47);
+        ctx.lineTo(11.5, 47);
+        ctx.lineTo(10.5, 19);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
 
-      ctx.fillStyle = '#cfa391';
-      ctx.beginPath();
-      ctx.moveTo(-10.5, 21);
-      ctx.quadraticCurveTo(1, 33, 10.5, 22);
-      ctx.lineTo(10.5, 19);
-      ctx.lineTo(-10.5, 19);
-      ctx.closePath();
-      ctx.fill();
+        ctx.fillStyle = '#cfa391';
+        ctx.beginPath();
+        ctx.moveTo(-10.5, 21);
+        ctx.quadraticCurveTo(1, 33, 10.5, 22);
+        ctx.lineTo(10.5, 19);
+        ctx.lineTo(-10.5, 19);
+        ctx.closePath();
+        ctx.fill();
 
-      ctx.save();
-      ctx.translate(0, headLagL);
-      ctx.rotate(headTiltL);
+        ctx.save();
+        ctx.translate(0, headLagL);
+        ctx.rotate(headTiltL);
 
-      ctx.fillStyle = '#8c9cb0';
-      ctx.strokeStyle = '#475569';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(-31, -30);
-      ctx.quadraticCurveTo(-36, 0, -23, 22);
-      ctx.lineTo(-9, 21);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+        ctx.fillStyle = '#8c9cb0';
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-31, -30);
+        ctx.quadraticCurveTo(-36, 0, -23, 22);
+        ctx.lineTo(-9, 21);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
 
-      this._drawAnimeCharacterHead(ctx, {
-        headSprite: this._headSprites.male,
-        dir: 1,
-        isFemale: false,
-        lineart: '#7c4a3e',
-        hairBase: '#dce4ee',
-        hairLine: '#475569',
-        irisGrad: this._cachedGradients.irisBlue,
-        mouthOpen: this._speech.mouthMale,
-        expr,
-        t
-      });
-      ctx.restore();
-      ctx.restore();
+        this._drawAnimeCharacterHead(ctx, {
+          headSprite: this._headSprites.male,
+          dir: 1,
+          isFemale: false,
+          lineart: '#7c4a3e',
+          hairBase: '#dce4ee',
+          hairLine: '#475569',
+          irisGrad: this._cachedGradients.irisBlue,
+          mouthOpen: this._speech.mouthMale,
+          expr,
+          t
+        });
+        ctx.restore();
+        ctx.restore();
+      }
 
       // ==================== 2. ELLA (Derecha, mirando hacia Él) ====================
       ctx.save();
@@ -2190,6 +2503,11 @@
         ctx.beginPath();
         ctx.arc(mouthX, mouthY - 2.6, 5.2, 0.22 * Math.PI, 0.78 * Math.PI);
         ctx.stroke();
+      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
+        // Ambiente cálido y sereno de habitación al amanecer
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+        envGain.gain.value = 0.22;
       } else {
         ctx.beginPath();
         ctx.arc(mouthX, mouthY - 3.0, 6.0, 0.18 * Math.PI, 0.82 * Math.PI);
@@ -3007,7 +3325,12 @@
           ctx.ellipse(0, 0, p.r + 2, p.r * 0.6, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
-        } else {
+        } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
+        // Ambiente cálido y sereno de habitación al amanecer
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+        envGain.gain.value = 0.22;
+      } else {
           ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.2 + p.phase));
           const sprite = p.warm ? this._sprites.warm : this._sprites.accent;
           const sz = p.r * 4.2;
@@ -3149,6 +3472,79 @@
       subject: 'couple_closeup',
       particles: 'fireflies',
       fairyLights: true
+    },
+    dream_fade: {
+      palette: 'dream_fade',
+      environment: 'dream_fade',
+      subject: 'couple_back_view',
+      particles: 'fireflies',
+      moon: false,
+      milkyWay: false,
+      holdingHands: true,
+      solo: null,
+      dreamEcho: false,
+      phoneMode: null
+    },
+    bedroom_morning: {
+      palette: 'morning_sunlight',
+      environment: 'bedroom_morning',
+      subject: 'couple_closeup',
+      particles: 'fireflies',
+      moon: false,
+      milkyWay: false,
+      blush: true,
+      solo: 'female',
+      dreamEcho: false,
+      phoneMode: null
+    },
+    phone_glow: {
+      palette: 'phone_dawn',
+      environment: 'phone_glow',
+      subject: 'couple_closeup',
+      particles: 'fireflies',
+      moon: false,
+      milkyWay: false,
+      blush: true,
+      solo: null,
+      dreamEcho: false,
+      phoneMode: 'message'
+    },
+    dream_echo: {
+      palette: 'dream_fade',
+      environment: 'bedroom_morning',
+      subject: 'couple_closeup',
+      particles: 'fireflies',
+      moon: false,
+      milkyWay: false,
+      blush: true,
+      solo: null,
+      dreamEcho: true,
+      phoneMode: null
+    },
+    real_world_promise: {
+      palette: 'morning_sunlight',
+      environment: 'bedroom_morning',
+      subject: 'couple_closeup',
+      particles: 'petals',
+      moon: false,
+      milkyWay: false,
+      fairyLights: true,
+      blush: true,
+      solo: null,
+      dreamEcho: false,
+      phoneMode: null
+    },
+    cliffhanger_real: {
+      palette: 'morning_sunlight',
+      environment: 'bedroom_morning',
+      subject: 'hands_promise',
+      particles: 'fireflies',
+      moon: false,
+      milkyWay: false,
+      fairyLights: true,
+      solo: null,
+      dreamEcho: false,
+      phoneMode: null
     }
   };
 
@@ -3156,7 +3552,7 @@
   const _soundEngine = new ProceduralSoundEngine();
 
   global.AnimeArtEngine = {
-    version: '6.0.0',
+    version: '6.1.0',
     sound: _soundEngine,
     createSoundEngine() {
       return new ProceduralSoundEngine();
