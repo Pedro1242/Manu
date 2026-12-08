@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>10 de Diciembre • Lo que Queda al Otro Lado del Cristal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    :root {
+      --rain-cyan: #7dd3fc;
+      --rail-amber: #fbbf24;
+      --crimson-tail: #fb7185;
+      --dusk-card-bg: linear-gradient(168deg, rgba(6, 9, 22, 0.97), rgba(18, 12, 28, 0.98));
+    }
+
+    .dusk-rain-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.13) 0%, transparent 46%),
+        radial-gradient(circle at 84% 26%, rgba(244, 63, 94, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(15, 23, 42, 0.45) 0%, transparent 58%),
+        linear-gradient(180deg, #03050e 0%, #090e21 48%, #130f22 80%, #050711 100%);
+    }
+
+    #cursedCanvas {
+      opacity: 0.22;
+    }
+
+    main.day-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+
+    .drama-section-card {
+      max-width: 820px;
+      margin: 0 auto 30px;
+      padding: 22px 16px 24px;
+      border-radius: 28px;
+      background: var(--dusk-card-bg);
+      border: 1.5px solid rgba(251, 113, 133, 0.36);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .sec-pill {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      color: #fecdd3;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.8vw, 1.84rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .sec-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 18px;
+      line-height: 1.58;
+      text-align: center;
+    }
+
+    .action-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #7dd3fc;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.28));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.34);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.gold {
+      border-color: #fb7185;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.30), rgba(56, 189, 248, 0.26));
+      box-shadow: 0 0 20px rgba(244, 63, 94, 0.24);
+    }
+
+    .action-btn.subtle {
+      border-color: rgba(148, 163, 184, 0.36);
+      background: rgba(15, 23, 42, 0.82);
+      box-shadow: none;
+    }
+
+    .cinema-screen-frame {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #040714 0%, #100c1e 100%);
+      border: 2px solid rgba(251, 113, 133, 0.42);
+      overflow: hidden;
+    }
+
+    .cinema-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: rgba(3, 6, 16, 0.96);
+      border-bottom: 1px solid rgba(251, 113, 133, 0.26);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .vn-progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .vn-progress-fill {
+      height: 100%;
+      width: 6.25%;
+      background: linear-gradient(90deg, #38bdf8, #fb7185, #fbbf24);
+      transition: width 0.35s ease;
+    }
+
+    .cinema-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #030612;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cinema-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 680 / 340;
+      touch-action: pan-y;
+    }
+
+    .scene-location-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(3, 6, 18, 0.90);
+      border: 1px solid rgba(251, 113, 133, 0.44);
+      color: #fecdd3;
+      font-size: 0.72rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .vn-dialogue-area {
+      padding: 16px 18px 18px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .vn-speaker-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .vn-speaker-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+    }
+
+    .vn-speaker-badge.reflejo {
+      background: rgba(190, 18, 60, 0.28);
+      border-color: rgba(251, 113, 133, 0.62);
+      color: #fda4af;
+    }
+
+    .vn-speaker-badge.narrador {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+    }
+
+    .vn-text-body {
+      font-size: 0.96rem;
+      color: #f8fafc;
+      line-height: 1.66;
+      min-height: 74px;
+    }
+
+    .vn-text-body.narrador-style {
+      font-style: italic;
+      color: #e2e8f0;
+    }
+
+    .vn-text-body.reflejo-style {
+      color: #fecdd3;
+    }
+
+    .vn-choices-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .vn-choice-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(251, 113, 133, 0.45);
+      background: linear-gradient(135deg, rgba(76, 5, 25, 0.34), rgba(15, 23, 42, 0.55));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .vn-choice-opt:hover,
+    .vn-choice-opt:active {
+      transform: translateX(4px);
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.30), rgba(56, 189, 248, 0.22));
+    }
+
+    .cinema-footer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px 14px;
+      background: rgba(3, 6, 16, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 720px) {
+      .drama-section-card {
+        padding: 18px 12px 20px;
+      }
+      .vn-dialogue-area {
+        padding: 14px 14px 16px;
+      }
+      .vn-text-body {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="dayBgMusic" loop preload="none"></audio>
+
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música dramática">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <div class="dusk-rain-backdrop" aria-hidden="true"></div>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">🌧️</div>
+    <div class="floating-icon icon-2">🚆</div>
+    <div class="floating-icon icon-3">💔</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Satoru Gojo"
+        />
+      </div>
+      <span class="day-eyebrow">10 de Diciembre • Día 10 • Clímax</span>
+      <h1 class="day-title">Lo que Queda al Otro Lado del Cristal</h1>
+      <p class="day-intro-lead">
+        Al caer la tarde después de la tormenta, el mundo soñado y la calle mojada chocan en el mismo andén. Sin ferias ni excusas: solo un tren a punto de pasar y una decisión que deja cicatriz 🌧️🚆
+      </p>
+    </header>
+
+    <!-- NOVELA GRÁFICA CAPÍTULO 6 (120FPS ANIMATED FINALE) -->
+    <section class="drama-section-card" id="actChapter6">
+      <div style="text-align:center;">
+        <span class="sec-pill">Novela Gráfica 120fps • Capítulo 6 • Cierre Dramático</span>
+      </div>
+      <h2 class="sec-title">Capítulo 6: "Lo que Queda al Otro Lado del Cristal"</h2>
+      <p class="sec-desc">
+        Toca los diálogos para avanzar. Tus decisiones en los últimos compases cambian el desenlace del capítulo ⚡
+      </p>
+
+      <div class="cinema-screen-frame">
+        <div class="cinema-topbar">
+          <span style="color:#fda4af;">🚆 CAPÍTULO 6 • SIN RED DE SEGURIDAD</span>
+          <span style="color:#cbd5e1;" id="vnSceneCounter">Escena 1 / 16</span>
+          <span style="color:#7dd3fc;" id="vnPulseHud">💓 Pulso: 118 BPM</span>
+        </div>
+
+        <div class="vn-progress-track">
+          <div class="vn-progress-fill" id="vnCap6Progress"></div>
+        </div>
+
+        <div class="cinema-canvas-wrap">
+          <canvas id="vnCap6Canvas" width="680" height="340"></canvas>
+          <div class="scene-location-badge" id="vnLocationTag">06:18 PM • Calle Mojada</div>
+        </div>
+
+        <div class="vn-dialogue-area" id="vnDialogueArea">
+          <div class="vn-speaker-line">
+            <span class="vn-speaker-badge narrador" id="vnSpeakerBadge">Narrador</span>
+            <span style="font-size:0.74rem; color:#94a3b8;" id="vnTapHint">Toca para continuar ▸</span>
+          </div>
+          <div class="vn-text-body narrador-style" id="vnTextBody"></div>
+          <div class="vn-choices-stack" id="vnChoicesStack"></div>
+        </div>
+
+        <div class="cinema-footer-controls">
+          <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
+          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal del Capítulo 6 en PNG">📸 Postal Día 10</button>
+          <button type="button" class="action-btn gold" id="vnNextBtn">Siguiente escena ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA FINAL DEL DÍA 10 -->
+    <div id="dailyQuestionBox" data-day-id="dia-10"></div>
+  </main>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+  <script defer src="../js/anime-art-engine.js?v=6.1.0"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (document.body.classList.contains('is-under-construction')) return;
+
+      // ================= HIDPI & STORAGE =================
+      const ENGINE_DPR = Math.min(window.devicePixelRatio || 1, 2);
+      function setupHiDPICanvas(canvas, logicalW, logicalH) {
+        canvas.width = Math.round(logicalW * ENGINE_DPR);
+        canvas.height = Math.round(logicalH * ENGINE_DPR);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        return ctx;
+      }
+
+      const DAY10_KEY = 'manu_dia10_cristal_2026_v1';
+      let day10State = {
+        cap6Completed: false,
+        cap6Choices: [],
+        endingPath: 'sent' // 'sent' | 'deleted'
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(DAY10_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          day10State = { ...day10State, ...saved };
+        }
+      } catch (e) {}
+
+      function persistDay10() {
+        try {
+          localStorage.setItem(DAY10_KEY, JSON.stringify(day10State));
+        } catch (e) {}
+      }
+
+      function triggerBrowserDownload(url, filename) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      // ================= AUDIO DE FONDO + SONIDO DE TREN / LLUVIA =================
+      const dayBgMusic = document.getElementById('dayBgMusic');
+      const audioToggle = document.getElementById('audioToggle');
+      const soundEngine = window.AnimeArtEngine ? AnimeArtEngine.sound : null;
+
+      let isBgPlaying = false;
+      let userPausedBg = false;
+      let wantBgPlay = false;
+
+      const AUDIO_TRACKS = [
+        '../assets/audio/dia10.mp3',
+        '../assets/audio/dia9.mp3',
+        '../assets/audio/dreamon.mp3'
+      ];
+      let audioTrackIdx = 0;
+
+      dayBgMusic.addEventListener('error', () => {
+        if (audioTrackIdx + 1 < AUDIO_TRACKS.length) {
+          audioTrackIdx += 1;
+          dayBgMusic.src = AUDIO_TRACKS[audioTrackIdx];
+          dayBgMusic.load();
+          if (wantBgPlay && !userPausedBg) {
+            dayBgMusic.volume = 0.56;
+            dayBgMusic.play().then(() => {
+              isBgPlaying = true;
+              audioToggle.classList.add('playing');
+            }).catch(() => {});
+          }
+        }
+      });
+
+      dayBgMusic.src = AUDIO_TRACKS[0];
+      dayBgMusic.load();
+
+      function startDayMusic(e) {
+        if (e && audioToggle && audioToggle.contains(e.target)) return;
+        if (isBgPlaying || userPausedBg) return;
+        wantBgPlay = true;
+        if (soundEngine && soundEngine.voiceGain) {
+          soundEngine.voiceGain.gain.value = 0.16;
+        }
+        dayBgMusic.volume = 0.56;
+        dayBgMusic.play().then(() => {
+          isBgPlaying = true;
+          audioToggle.classList.add('playing');
+        }).catch(() => {});
+      }
+
+      document.addEventListener('click', startDayMusic);
+      document.addEventListener('touchstart', startDayMusic, { passive: true });
+
+      audioToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isBgPlaying) {
+          dayBgMusic.pause();
+          userPausedBg = true;
+          wantBgPlay = false;
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
+          if (soundEngine) soundEngine.setMuted(true);
+        } else {
+          userPausedBg = false;
+          if (soundEngine) soundEngine.setMuted(false);
+          startDayMusic();
+        }
+      });
+
+      let trainAudioCtx = null;
+      function playTrainPassSound() {
+        if (userPausedBg) return;
+        try {
+          if (!trainAudioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) trainAudioCtx = new Ctx();
+          }
+          if (!trainAudioCtx) return;
+          if (trainAudioCtx.state === 'suspended') trainAudioCtx.resume().catch(() => {});
+
+          const now = trainAudioCtx.currentTime;
+          const dur = 1.6;
+          const sr = trainAudioCtx.sampleRate;
+          const buf = trainAudioCtx.createBuffer(1, sr * dur, sr);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            const env = Math.sin((i / data.length) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+
+          const src = trainAudioCtx.createBufferSource();
+          src.buffer = buf;
+
+          const filter = trainAudioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(180, now);
+          filter.frequency.exponentialRampToValueAtTime(420, now + 0.75);
+          filter.frequency.exponentialRampToValueAtTime(120, now + dur);
+
+          const gain = trainAudioCtx.createGain();
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.65);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(trainAudioCtx.destination);
+          src.start(now);
+        } catch (e) {}
+      }
+
+      // ================= MOTOR DE ANIMACIÓN 120FPS — CAPÍTULO 6 =================
+      const vnCap6Canvas = document.getElementById('vnCap6Canvas');
+      const VN_W = 680;
+      const VN_H = 340;
+      const vnCtx = setupHiDPICanvas(vnCap6Canvas, VN_W, VN_H);
+
+      const vnSceneCounter = document.getElementById('vnSceneCounter');
+      const vnPulseHud = document.getElementById('vnPulseHud');
+      const vnCap6Progress = document.getElementById('vnCap6Progress');
+      const vnLocationTag = document.getElementById('vnLocationTag');
+      const vnDialogueArea = document.getElementById('vnDialogueArea');
+      const vnSpeakerBadge = document.getElementById('vnSpeakerBadge');
+      const vnTapHint = document.getElementById('vnTapHint');
+      const vnTextBody = document.getElementById('vnTextBody');
+      const vnChoicesStack = document.getElementById('vnChoicesStack');
+      const vnPrevBtn = document.getElementById('vnPrevBtn');
+      const vnNextBtn = document.getElementById('vnNextBtn');
+      const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
+
+      const anim = {
+        time: 0,
+        pointerX: 0,
+        pointerY: 0,
+        targetPointerX: 0,
+        targetPointerY: 0,
+        camZoom: 1.0,
+        targetZoom: 1.0,
+        shake: 0,
+        blinkTimer: 2.0,
+        blinkAmount: 0,
+        fadeAlpha: 0,
+        trainX: -980,
+        trainSpeed: 0,
+        rain: Array.from({ length: 75 }, (_, i) => ({
+          x: (i * 47) % VN_W,
+          y: (i * 61) % VN_H,
+          len: 12 + (i % 5) * 4,
+          spd: 290 + (i % 4) * 55,
+          layer: i % 3
+        }))
+      };
+
+      vnCap6Canvas.addEventListener('pointermove', (e) => {
+        const rect = vnCap6Canvas.getBoundingClientRect();
+        anim.targetPointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        anim.targetPointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      });
+      vnCap6Canvas.addEventListener('pointerleave', () => {
+        anim.targetPointerX = 0;
+        anim.targetPointerY = 0;
+      });
+
+      function rRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawMaleDusk(ctx, cx, cy, scale, expr, speaking, lookX, lookY, t, blink, windBoost = 1) {
+        const breath = Math.sin(t * 2.6) * 1.8;
+        const hairWind = Math.sin(t * 4.5) * 4.5 * windBoost;
+        ctx.save();
+        ctx.translate(cx, cy + breath);
+        ctx.scale(scale, scale);
+
+        // Abrigo oscuro húmedo con cuello levantado
+        ctx.fillStyle = '#090d1a';
+        ctx.strokeStyle = '#020617';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(-66, 134);
+        ctx.bezierCurveTo(-62, 64, -48, 36, -26, 28);
+        ctx.lineTo(26, 28);
+        ctx.bezierCurveTo(48, 36, 62, 64, 66, 134);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Luz fría de farola / tren en el borde
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.52)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-60, 118);
+        ctx.bezierCurveTo(-56, 62, -46, 38, -25, 30);
+        ctx.stroke();
+
+        // Cuello
+        ctx.fillStyle = '#c49886';
+        ctx.fillRect(-9, 10, 18, 20);
+
+        // Cabeza
+        ctx.fillStyle = '#64748b';
+        ctx.beginPath();
+        ctx.arc(0, -14, 30, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#dfbaaa';
+        ctx.strokeStyle = '#5c3a30';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-26, -24);
+        ctx.bezierCurveTo(-27, -6, -22, 10, -8, 18);
+        ctx.quadraticCurveTo(4, 24, 12, 22);
+        ctx.quadraticCurveTo(22, 18, 25, 6);
+        ctx.bezierCurveTo(28, -6, 27, -20, 24, -28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Ojos
+        [[-7, -5], [13, -5]].forEach(([ex, ey], idx) => {
+          const erx = idx === 0 ? 4.6 : 5.4;
+          const baseEry = expr === 'shock' ? 5.8 : (expr === 'bitter' ? 3.8 : 4.4);
+          const ery = Math.max(0.6, baseEry * (1 - blink));
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, erx, ery, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (blink < 0.75) {
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath();
+            ctx.arc(ex + lookX, ey + lookY, ery * 0.62, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#090d1a';
+            ctx.beginPath();
+            ctx.arc(ex + lookX, ey + lookY, ery * 0.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ex + lookX + 1.1, ey + lookY - 1.2, 1.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Cejas tensas
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 1.9;
+          ctx.beginPath();
+          if (expr === 'tense' || expr === 'grim') {
+            ctx.moveTo(ex - erx, ey - baseEry - (idx === 0 ? 3.4 : 1.0));
+            ctx.lineTo(ex + erx, ey - baseEry - (idx === 0 ? 1.0 : 3.4));
+          } else {
+            ctx.moveTo(ex - erx, ey - baseEry - 2.4);
+            ctx.lineTo(ex + erx, ey - baseEry - 2.4);
+          }
+          ctx.stroke();
+        });
+
+        // Boca
+        ctx.strokeStyle = '#5c3a30';
+        ctx.lineWidth = 1.6;
+        const mOpen = speaking ? (0.35 + 0.65 * Math.abs(Math.sin(t * 16))) : 0;
+        if (mOpen > 0.2) {
+          ctx.fillStyle = '#7f1d1d';
+          ctx.beginPath();
+          ctx.ellipse(5, 11.5, 3.2, 1.3 + mOpen * 1.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (expr === 'bitter') {
+          ctx.beginPath();
+          ctx.moveTo(0, 12.2);
+          ctx.quadraticCurveTo(6, 10.6, 12, 12.4);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(0, 12);
+          ctx.lineTo(10, 11.8);
+          ctx.stroke();
+        }
+
+        // Cabello plateado agitado por la ráfaga del tren
+        ctx.fillStyle = '#cbd5e1';
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-29, -12);
+        ctx.bezierCurveTo(-32, -38, -14, -52, 4, -51);
+        ctx.bezierCurveTo(22, -50, 31, -35, 28, -12);
+        ctx.lineTo(20 + hairWind * 0.5, -18);
+        ctx.lineTo(13 + hairWind * 0.35, -10);
+        ctx.lineTo(5, -20);
+        ctx.lineTo(-3 - hairWind * 0.35, -9);
+        ctx.lineTo(-12, -19);
+        ctx.lineTo(-21 - hairWind * 0.5, -10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // Silueta distante de Ella al otro lado del andén (real, sin brillo dorado)
+      function drawDistantEllaPlatform(ctx, cx, cy, scale, t) {
+        const hairSway = Math.sin(t * 3.8) * 3.5;
+        ctx.save();
+        ctx.translate(cx, cy + Math.sin(t * 2.2) * 1.2);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = '#090d1a';
+        ctx.beginPath();
+        ctx.moveTo(-22, -22);
+        ctx.bezierCurveTo(-30, 15, -28 + hairSway, 58, -18 + hairSway, 95);
+        ctx.lineTo(20 + hairSway, 95);
+        ctx.bezierCurveTo(28 + hairSway, 56, 26, 15, 20, -22);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.moveTo(-36, 120);
+        ctx.bezierCurveTo(-32, 54, -24, 34, -14, 28);
+        ctx.lineTo(14, 28);
+        ctx.bezierCurveTo(24, 34, 32, 54, 36, 120);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#d8b4a4';
+        ctx.beginPath();
+        ctx.arc(0, -4, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pequeño brillo frío de su teléfono en la mano
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.7)';
+        ctx.fillRect(-16, 48, 8, 12);
+
+        ctx.restore();
+      }
+
+      function drawRainLayers(ctx, t, intensity = 1) {
+        ctx.strokeStyle = `rgba(186, 230, 253, ${0.26 * intensity})`;
+        for (let i = 0; i < anim.rain.length; i++) {
+          const r = anim.rain[i];
+          ctx.lineWidth = r.layer === 2 ? 1.5 : 1.0;
+          ctx.beginPath();
+          ctx.moveTo(r.x, r.y);
+          ctx.lineTo(r.x - 4 - r.layer, r.y + r.len);
+          ctx.stroke();
+        }
+      }
+
+      function renderChapter6Frame(sc, active, isSpeaking, dt) {
+        const t = anim.time;
+        const px = anim.pointerX;
+        const py = anim.pointerY;
+
+        vnCtx.save();
+        vnCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+
+        vnCtx.translate(VN_W * 0.5, VN_H * 0.5);
+        vnCtx.scale(anim.camZoom, anim.camZoom);
+        vnCtx.translate(-VN_W * 0.5, -VN_H * 0.5);
+
+        if (anim.shake > 0.2) {
+          vnCtx.translate((Math.random() - 0.5) * anim.shake, (Math.random() - 0.5) * anim.shake);
+          anim.shake *= Math.pow(0.05, dt);
+        }
+
+        vnCtx.clearRect(-20, -20, VN_W + 40, VN_H + 40);
+
+        const art = sc.art;
+        const expr = active.expr || sc.expr || 'tense';
+
+        if (art === 'rain_dusk_street') {
+          // 1. Calle mojada al anochecer con reflejos neón y lluvia en movimiento
+          const sky = vnCtx.createLinearGradient(0, 0, 0, VN_H);
+          sky.addColorStop(0, '#040712');
+          sky.addColorStop(0.58, '#0f172a');
+          sky.addColorStop(1, '#070b18');
+          vnCtx.fillStyle = sky;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Farola parpadeando suavemente a la izquierda
+          const lampPulse = 0.8 + 0.2 * Math.sin(t * 9);
+          const lampGlow = vnCtx.createRadialGradient(115 - px * 10, 62, 6, 115 - px * 10, 62, 165);
+          lampGlow.addColorStop(0, `rgba(125, 211, 252, ${0.26 * lampPulse})`);
+          lampGlow.addColorStop(1, 'rgba(125, 211, 252, 0)');
+          vnCtx.fillStyle = lampGlow;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Asfalto mojado con reflejos verticales ondulantes
+          vnCtx.fillStyle = '#060a16';
+          vnCtx.fillRect(0, 248, VN_W, 92);
+          for (let r = 0; r < 14; r++) {
+            const rx = 40 + r * 48 + Math.sin(t * 3 + r) * 4;
+            vnCtx.fillStyle = r % 3 === 0 ? 'rgba(251, 113, 133, 0.16)' : 'rgba(56, 189, 248, 0.14)';
+            vnCtx.fillRect(rx, 256 + (r % 3) * 14, 24, 3);
+          }
+
+          drawMaleDusk(vnCtx, 310 + px * 6, 204, 1.03, expr, isSpeaking, 1.4, 0.3, t, anim.blinkAmount, 1.2);
+          drawRainLayers(vnCtx, t, 1.1);
+        } else if (art === 'platform_sighting') {
+          // 2. Andén de estación: Él en primer plano, Ella al otro lado de las vías bajo lluvia
+          vnCtx.fillStyle = '#040712';
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Marquesina del andén opuesto con luces frías
+          vnCtx.fillStyle = '#0d1428';
+          vnCtx.fillRect(360 - px * 12, 56, 290, 12);
+          [410, 505, 600].forEach((lx) => {
+            const cone = vnCtx.createLinearGradient(lx - px * 12, 68, lx - px * 12, 250);
+            cone.addColorStop(0, 'rgba(186, 230, 253, 0.18)');
+            cone.addColorStop(1, 'rgba(186, 230, 253, 0)');
+            vnCtx.fillStyle = cone;
+            vnCtx.beginPath();
+            vnCtx.moveTo(lx - 14 - px * 12, 68);
+            vnCtx.lineTo(lx + 14 - px * 12, 68);
+            vnCtx.lineTo(lx + 54 - px * 12, 250);
+            vnCtx.lineTo(lx - 54 - px * 12, 250);
+            vnCtx.closePath();
+            vnCtx.fill();
+          });
+
+          // Ella al otro lado de las vías
+          drawDistantEllaPlatform(vnCtx, 515 - px * 10, 178, 0.82, t);
+
+          // Vías férreas en medio
+          vnCtx.fillStyle = '#02040a';
+          vnCtx.fillRect(0, 252, VN_W, 88);
+          vnCtx.strokeStyle = '#334155';
+          vnCtx.lineWidth = 2;
+          vnCtx.beginPath();
+          vnCtx.moveTo(0, 272);
+          vnCtx.lineTo(VN_W, 272);
+          vnCtx.moveTo(0, 294);
+          vnCtx.lineTo(VN_W, 294);
+          vnCtx.stroke();
+
+          // Él en el borde del andén cercano
+          drawMaleDusk(vnCtx, 185 + px * 6, 204, 1.06, expr, isSpeaking, 2.5, -0.2, t, anim.blinkAmount, 1.1);
+          drawRainLayers(vnCtx, t, 1.0);
+        } else if (art === 'glass_reflection') {
+          // 3. Mampara de cristal mojado separando ambos mundos + faro de tren acercándose
+          vnCtx.fillStyle = '#040713';
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Faro lejano del tren pulsando en la oscuridad del túnel
+          const headGlow = 0.25 + 0.25 * Math.sin(t * 8);
+          const trainLight = vnCtx.createRadialGradient(540, 175, 4, 540, 175, 160);
+          trainLight.addColorStop(0, `rgba(254, 240, 138, ${headGlow + 0.35})`);
+          trainLight.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          vnCtx.fillStyle = trainLight;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          drawDistantEllaPlatform(vnCtx, 495 - px * 8, 182, 0.86, t);
+
+          // Cristal divisor vertical con gotas resbalando
+          vnCtx.fillStyle = 'rgba(125, 211, 252, 0.08)';
+          vnCtx.fillRect(338, 0, 8, VN_H);
+          vnCtx.strokeStyle = 'rgba(186, 230, 253, 0.42)';
+          vnCtx.lineWidth = 2;
+          vnCtx.beginPath();
+          vnCtx.moveTo(342, 0);
+          vnCtx.lineTo(342, VN_H);
+          vnCtx.stroke();
+
+          drawMaleDusk(vnCtx, 195 + px * 5, 204, 1.08, expr, isSpeaking, 2.4, 0, t, anim.blinkAmount, 1.2);
+          drawRainLayers(vnCtx, t, 1.2);
+        } else if (art === 'phone_rain_decision') {
+          // 4. Teléfono bajo la lluvia: mensaje escrito vs reclamos entrantes
+          vnCtx.fillStyle = '#030612';
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          drawMaleDusk(vnCtx, 195 + px * 5, 204, 1.06, expr, isSpeaking, 2.1, 0.5, t, anim.blinkAmount, 1.1);
+
+          // Smartphone iluminado
+          vnCtx.fillStyle = '#1e293b';
+          rRect(vnCtx, 382, 42, 172, 258, 22);
+          vnCtx.fill();
+          vnCtx.fillStyle = '#070b1a';
+          rRect(vnCtx, 391, 54, 154, 234, 16);
+          vnCtx.fill();
+
+          vnCtx.font = '700 10px monospace';
+          vnCtx.textAlign = 'left';
+          vnCtx.fillStyle = '#fda4af';
+          vnCtx.fillText('18:46 • TREN EN 30 SEG', 403, 76);
+
+          // Mensaje listo para enviar
+          vnCtx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+          rRect(vnCtx, 401, 142, 134, 88, 12);
+          vnCtx.fill();
+          vnCtx.strokeStyle = '#38bdf8';
+          vnCtx.lineWidth = 1.4;
+          rRect(vnCtx, 401, 142, 134, 88, 12);
+          vnCtx.stroke();
+
+          vnCtx.font = '600 9.5px sans-serif';
+          vnCtx.fillStyle = '#f8fafc';
+          vnCtx.fillText('"No quiero seguir', 409, 164);
+          vnCtx.fillText('inventándote en mi', 409, 180);
+          vnCtx.fillText('cabeza. Si tienes', 409, 196);
+          vnCtx.fillText('cinco minutos, dime."', 409, 212);
+
+          // Botón enviar pulsando
+          const btnGlow = 0.65 + 0.35 * Math.sin(t * 6);
+          vnCtx.fillStyle = `rgba(244, 63, 94, ${btnGlow})`;
+          rRect(vnCtx, 401, 242, 134, 30, 9);
+          vnCtx.fill();
+          vnCtx.font = '700 10px sans-serif';
+          vnCtx.textAlign = 'center';
+          vnCtx.fillStyle = '#ffffff';
+          vnCtx.fillText('ENVIAR AHORA ➤', 468, 261);
+
+          drawRainLayers(vnCtx, t, 1.15);
+        } else if (art === 'train_passing_strobe') {
+          // 5. CLÍMAX CINÉTICO 120FPS: EL TREN CRUZA A TODA VELOCIDAD ENTRE AMBOS
+          vnCtx.fillStyle = '#03050e';
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Tren cruzando horizontalmente con ventanas iluminadas
+          const tx = anim.trainX;
+          vnCtx.fillStyle = '#0f172a';
+          vnCtx.fillRect(tx, 74, 920, 178);
+          vnCtx.fillStyle = '#38bdf8';
+          vnCtx.fillRect(tx, 162, 920, 6);
+
+          for (let w = 0; w < 11; w++) {
+            const wx = tx + 34 + w * 82;
+            vnCtx.fillStyle = 'rgba(254, 243, 199, 0.85)';
+            rRect(vnCtx, wx, 96, 56, 48, 6);
+            vnCtx.fill();
+
+            // Haz de luz proyectado desde cada ventana del tren
+            vnCtx.fillStyle = 'rgba(253, 224, 71, 0.08)';
+            vnCtx.beginPath();
+            vnCtx.moveTo(wx, 144);
+            vnCtx.lineTo(wx + 56, 144);
+            vnCtx.lineTo(wx + 80, VN_H);
+            vnCtx.lineTo(wx - 24, VN_H);
+            vnCtx.closePath();
+            vnCtx.fill();
+          }
+
+          // Él en primer plano golpeado por la ráfaga de aire del tren
+          drawMaleDusk(vnCtx, 230, 208, 1.12, 'shock', isSpeaking, 2.2, -0.2, t, anim.blinkAmount, 2.4);
+          drawRainLayers(vnCtx, t, 1.4);
+        } else {
+          // 6. final_empty_platform: EL TREN SE VA, EL ANDÉN OPUESTO ESTÁ VACÍO (FINAL DRAMÁTICO)
+          const isSent = day10State.endingPath === 'sent';
+          const bg = vnCtx.createLinearGradient(0, 0, 0, VN_H);
+          bg.addColorStop(0, '#02040b');
+          bg.addColorStop(0.6, '#0a0f22');
+          bg.addColorStop(1, '#050814');
+          vnCtx.fillStyle = bg;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Andén opuesto completamente vacío bajo la luz fría
+          vnCtx.fillStyle = '#0d1428';
+          vnCtx.fillRect(365 - px * 10, 58, 285, 10);
+          const emptyCone = vnCtx.createLinearGradient(505, 68, 505, 250);
+          emptyCone.addColorStop(0, 'rgba(125, 211, 252, 0.16)');
+          emptyCone.addColorStop(1, 'rgba(125, 211, 252, 0)');
+          vnCtx.fillStyle = emptyCone;
+          vnCtx.beginPath();
+          vnCtx.moveTo(485, 68);
+          vnCtx.lineTo(525, 68);
+          vnCtx.lineTo(575, 250);
+          vnCtx.lineTo(435, 250);
+          vnCtx.closePath();
+          vnCtx.fill();
+
+          // Luces rojas traseras del tren alejándose en la niebla
+          const tailGlow = vnCtx.createRadialGradient(625, 195, 2, 625, 195, 75);
+          tailGlow.addColorStop(0, 'rgba(244, 63, 94, 0.55)');
+          tailGlow.addColorStop(1, 'rgba(244, 63, 94, 0)');
+          vnCtx.fillStyle = tailGlow;
+          vnCtx.fillRect(520, 120, 160, 140);
+
+          // Vías mojadas
+          vnCtx.fillStyle = '#02040a';
+          vnCtx.fillRect(0, 252, VN_W, 88);
+
+          // Él solo en el andén con el teléfono en la mano
+          drawMaleDusk(vnCtx, 210 + px * 5, 204, 1.06, isSent ? 'tense' : 'bitter', isSpeaking, 2.0, 0.4, t, anim.blinkAmount, 1.0);
+
+          // Indicador sutil en esquina inferior derecha del estado final del teléfono
+          vnCtx.fillStyle = 'rgba(9, 14, 33, 0.9)';
+          rRect(vnCtx, 430, 274, 224, 42, 10);
+          vnCtx.fill();
+          vnCtx.strokeStyle = isSent ? '#38bdf8' : '#fb7185';
+          vnCtx.lineWidth = 1.3;
+          rRect(vnCtx, 430, 274, 224, 42, 10);
+          vnCtx.stroke();
+
+          vnCtx.font = '700 10px monospace';
+          vnCtx.textAlign = 'left';
+          vnCtx.fillStyle = isSent ? '#7dd3fc' : '#fda4af';
+          vnCtx.fillText(isSent ? '✓ ENVIADO • 18:47 (SIN LEER)' : '✕ BORRADOR ELIMINADO • 18:47', 442, 299);
+
+          drawRainLayers(vnCtx, t, 1.25);
+        }
+
+        if (anim.fadeAlpha > 0.01) {
+          vnCtx.fillStyle = `rgba(3, 5, 14, ${anim.fadeAlpha})`;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+          anim.fadeAlpha = Math.max(0, anim.fadeAlpha - dt * 2.8);
+        }
+
+        vnCtx.restore();
+      }
+
+      const VN_EPISODE_6 = [
+        {
+          art: 'rain_dusk_street',
+          expr: 'tense',
+          zoom: 1.0,
+          pulse: 112,
+          location: '10 Dic • 06:18 PM • Calle Mojada',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«El aguacero de la madrugada dejó la ciudad empapada y gris. Lleva cuarenta y ocho horas sosteniendo el trabajo a pulso, pero por dentro sigue arrastrando el corte seco de aquella feria que se rompió en su cuarto.»'
+        },
+        {
+          art: 'rain_dusk_street',
+          expr: 'bitter',
+          zoom: 1.04,
+          pulse: 116,
+          location: 'Sin Refugio',
+          speaker: 'Él', role: 'el',
+          text: '«Dos días diciéndome que ya se me pasó, que solo fue cansancio… y basta que caiga la tarde para volver a buscarla entre la gente como un idiota.»'
+        },
+        {
+          art: 'platform_sighting',
+          expr: 'shock',
+          zoom: 1.03,
+          pulse: 134,
+          location: '06:34 PM • Estación Central',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Al cruzar hacia el andén cubierto, se detiene en seco. Al otro lado de las vías, bajo la luz blanca de la marquesina y sin ninguna música de fondo, está Ella mirando la pantalla de su teléfono.»'
+        },
+        {
+          art: 'platform_sighting',
+          expr: 'tense',
+          zoom: 1.06,
+          pulse: 140,
+          location: 'Distancia Real',
+          speaker: 'Él', role: 'el',
+          text: '«No hay rueda gigante, ni farolitos, ni nadie escribiéndonos el diálogo. Está a veinte metros… y entre ese andén y este hay más distancia que en todo el sueño junto.»'
+        },
+        {
+          art: 'glass_reflection',
+          expr: 'tense',
+          zoom: 1.08,
+          pulse: 144,
+          location: '06:38 PM • Mampara de Cristal',
+          speaker: 'Reflejo', role: 'reflejo',
+          text: '«“Mírala bien. No es la versión que te sonreía en tu cabeza: tiene prisa, tiene su propia vida y está a un tren de irse. Si te quedas callado hoy, todo lo que viviste estos diez días habrá sido solo miedo disfrazado.”»'
+        },
+        {
+          art: 'glass_reflection',
+          expr: 'bitter',
+          zoom: 1.07,
+          pulse: 146,
+          location: 'Decisión 01 • El Muro',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'El túnel empieza a vibrar con el anuncio del próximo tren. Ella guarda su teléfono en el abrigo y da un paso hacia la línea amarilla. ¿Qué hace Él?',
+          choices: [
+            {
+              label: '📱 Sacar el teléfono con los dedos helados antes de que entre el tren al andén',
+              tag: 'Sacó el teléfono dispuesto a romper el silencio',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Si vuelvo a irme sin hacer nada, esta noche no voy a poder ni mirarme en el vidrio.»',
+              replyExpr: 'tense',
+              pulseDelta: 12
+            },
+            {
+              label: '🧊 Aferrarse a la baranda sabiendo que cualquier palabra puede arruinarlo todo',
+              tag: 'Dudó ante el riesgo de romper la poca calma que quedaba',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«¿Y si cruzar esa línea es precisamente lo que termina de romper lo poco que existe entre los dos?»',
+              replyExpr: 'bitter',
+              pulseDelta: 8
+            }
+          ]
+        },
+        {
+          art: 'phone_rain_decision',
+          expr: 'tense',
+          zoom: 1.06,
+          pulse: 152,
+          location: '06:45 PM • 30 Segundos',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Las gotas golpean la pantalla mientras escribe sin adornos, sin metáforas de ferias ni de estrellas: solo cuatro líneas directas pidiéndole hablar en el mundo real.»'
+        },
+        {
+          art: 'phone_rain_decision',
+          expr: 'bitter',
+          zoom: 1.08,
+          pulse: 156,
+          location: 'Sin Garantías',
+          speaker: 'Reflejo', role: 'reflejo',
+          text: '«“Si pulsas enviar, ya no puedes esconderte detrás de la fantasía. Puede dejarte en visto, puede decirte que no… o puede responder. Pero se acabó el refugio.”»'
+        },
+        {
+          art: 'train_passing_strobe',
+          expr: 'shock',
+          zoom: 1.05,
+          triggerTrain: true,
+          pulse: 168,
+          location: '06:46 PM • El Tren Cruza',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«El convoy entra rugiendo entre ambos andenes. Una ráfaga helada le azota el rostro mientras las ventanas iluminadas cortan la visión de Ella en destellos intermitentes.»'
+        },
+        {
+          art: 'train_passing_strobe',
+          expr: 'tense',
+          zoom: 1.08,
+          pulse: 172,
+          location: 'Decisión Final • El Último Segundo',
+          speaker: 'Él', role: 'el',
+          text: 'Con el estruendo del tren sacudiendo el suelo y el pulgar sobre la pantalla mojada, toma la decisión definitiva:',
+          choices: [
+            {
+              label: '➤ Pulsar ENVIAR antes de que pase el último vagón, aunque no sepa si habrá respuesta',
+              tag: 'Envió el mensaje real sin garantía de respuesta',
+              endingPath: 'sent',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Ya está. Si duele, que duela por algo que sí ocurrió de verdad.»',
+              replyExpr: 'tense',
+              pulseDelta: 10
+            },
+            {
+              label: '✕ Borrar el mensaje de golpe y apagar la pantalla mientras el tren se lleva su oportunidad',
+              tag: 'Borró el mensaje y eligió el silencio definitivo',
+              endingPath: 'deleted',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Mejor así. Algunas historias solo sobreviven si nadie intenta sacarlas del sueño.»',
+              replyExpr: 'bitter',
+              pulseDelta: -18
+            }
+          ]
+        },
+        {
+          art: 'final_empty_platform',
+          expr: 'shock',
+          zoom: 1.02,
+          pulse: 148,
+          location: '06:47 PM • Andén Vacío',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«El último vagón desaparece en la boca oscura del túnel. El aire vuelve a quedarse quieto… y al mirar hacia el andén de enfrente, bajo la luz blanca y la lluvia, ya no hay nadie.»'
+        },
+        {
+          art: 'final_empty_platform',
+          expr: 'tense',
+          zoom: 1.05,
+          pulse: 136,
+          location: '06:49 PM • La Pantalla',
+          speaker: 'Narrador', role: 'narrador',
+          dynamicByEnding: true,
+          textSent: '«En su mano, la pantalla ilumina el abrigo mojado con dos marcas grises: “Enviado • 18:47”. Ningún icono escribiendo. Ningún milagro inmediato. Solo la verdad puesta sobre la mesa por primera vez.»',
+          textDeleted: '«En su mano, la pantalla negra solo refleja la farola húmeda del techo. No queda ningún borrador, ningún rastro enviado y ninguna excusa para volver a mirar hacia el otro andén.»'
+        },
+        {
+          art: 'final_empty_platform',
+          expr: 'bitter',
+          zoom: 1.06,
+          pulse: 128,
+          location: 'Últimas Palabras',
+          speaker: 'Él', role: 'el',
+          dynamicByEnding: true,
+          textSent: '«“No sé si vas a leerlo hoy o nunca. Pero al menos dejé de hablarle a un fantasma.”»',
+          textDeleted: '«“Tenía razón la sombra: cuando se apaga la luz, cada quien vuelve solo a su lado de la ciudad.”»'
+        },
+        {
+          art: 'final_empty_platform',
+          expr: 'tense',
+          zoom: 1.04,
+          pulse: 120,
+          location: '07:04 PM • Lluvia Constante',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Se sube el cuello del abrigo y da media vuelta hacia la salida de la estación. Afuera sigue lloviendo sobre Villavicencio, y por primera vez en diez noches no intenta cerrar los ojos para escapar de ello.»'
+        },
+        {
+          art: 'final_empty_platform',
+          expr: 'tense',
+          zoom: 1.02,
+          pulse: 115,
+          location: '∞ Epílogo',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Porque incluso cuando el sueño termina y el tren se aleja en la niebla, queda una pregunta suspendida en la lluvia que ninguna madrugada puede borrar: ¿qué pasa cuando dos mundos por fin se cruzan despiertos?»'
+        },
+        {
+          art: 'final_empty_platform',
+          expr: 'tense',
+          zoom: 1.0,
+          pulse: 112,
+          location: '⚡ Fin del Capítulo 6',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«FIN DEL CAPÍTULO 6: “LO QUE QUEDA AL OTRO LADO DEL CRISTAL”. El telón cae bajo la lluvia del 10 de diciembre, con el corazón abierto y el desenlace escrito en tiempo real ⚡∞»'
+        }
+      ];
+
+      let cap6Idx = 0;
+      let cap6Pulse = 112;
+      let cap6TypingTimer = null;
+      let cap6IsTyping = false;
+      let cap6FullText = '';
+      let cap6AwaitingChoice = false;
+      let cap6DynamicReply = null;
+      let vnVisible = true;
+      let vnRafId = null;
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          vnVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        obs.observe(vnCap6Canvas);
+      }
+
+      // Bucle maestro a 120fps
+      let lastTime = performance.now();
+      function renderVnLoop(now = performance.now()) {
+        vnRafId = requestAnimationFrame(renderVnLoop);
+        const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05);
+        lastTime = now;
+        if (!vnVisible) return;
+
+        anim.time += dt;
+
+        // Movimiento del tren a alta velocidad cuando está activo
+        if (anim.trainSpeed > 0) {
+          anim.trainX += anim.trainSpeed * dt;
+          if (anim.trainX > VN_W + 120) {
+            anim.trainX = -980;
+          }
+        }
+
+        // Lluvia continua
+        for (let i = 0; i < anim.rain.length; i++) {
+          const r = anim.rain[i];
+          r.x -= (90 + r.layer * 35) * dt;
+          r.y += r.spd * dt;
+          if (r.y > VN_H + 10) {
+            r.y = -15;
+            r.x = Math.random() * (VN_W + 80);
+          }
+          if (r.x < -20) r.x += VN_W + 40;
+        }
+
+        const lerp = 1 - Math.exp(-8 * dt);
+        anim.pointerX += (anim.targetPointerX - anim.pointerX) * lerp;
+        anim.pointerY += (anim.targetPointerY - anim.pointerY) * lerp;
+        anim.camZoom += (anim.targetZoom - anim.camZoom) * lerp;
+
+        anim.blinkTimer -= dt;
+        if (anim.blinkTimer <= 0) {
+          anim.blinkAmount = Math.min(1, anim.blinkAmount + dt * 14);
+          if (anim.blinkAmount >= 1) anim.blinkTimer = 2.4 + Math.random() * 2.2;
+        } else if (anim.blinkAmount > 0) {
+          anim.blinkAmount = Math.max(0, anim.blinkAmount - dt * 12);
+        }
+
+        const sc = VN_EPISODE_6[cap6Idx];
+        const active = cap6DynamicReply || sc;
+        const isSpeaking = cap6IsTyping && active.role !== 'narrador';
+        renderChapter6Frame(sc, active, isSpeaking, dt);
+      }
+      vnRafId = requestAnimationFrame(renderVnLoop);
+
+      function typeCap6Text(text, role, speakerName) {
+        clearInterval(cap6TypingTimer);
+        cap6FullText = text;
+        cap6IsTyping = true;
+        vnTextBody.textContent = '';
+        vnTextBody.className = 'vn-text-body'
+          + (role === 'narrador' ? ' narrador-style' : '')
+          + (role === 'reflejo' ? ' reflejo-style' : '');
+        vnTapHint.textContent = 'Toca para completar ▸';
+
+        let i = 0;
+        cap6TypingTimer = setInterval(() => {
+          i += 1;
+          const ch = text.charAt(i - 1);
+          vnTextBody.textContent = text.slice(0, i);
+
+          if (soundEngine) {
+            const voiceWho = role === 'reflejo' ? 'Él' : speakerName;
+            soundEngine.speakCharacter(voiceWho, ch);
+          }
+
+          if (i >= text.length) {
+            clearInterval(cap6TypingTimer);
+            cap6IsTyping = false;
+            vnTapHint.textContent = cap6AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          }
+        }, 21);
+      }
+
+      function renderCap6Scene() {
+        const total = VN_EPISODE_6.length;
+        const sc = VN_EPISODE_6[cap6Idx];
+        const active = cap6DynamicReply || sc;
+
+        vnSceneCounter.textContent = `Escena ${cap6Idx + 1} / ${total}`;
+        vnPulseHud.textContent = `💓 Pulso: ${cap6Pulse} BPM`;
+        vnCap6Progress.style.width = `${Math.round(((cap6Idx + 1) / total) * 100)}%`;
+        vnLocationTag.textContent = sc.location;
+
+        vnSpeakerBadge.textContent = active.speaker;
+        vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
+
+        anim.targetZoom = sc.zoom || 1.0;
+        if (!cap6DynamicReply) {
+          anim.fadeAlpha = 0.42;
+          if (sc.triggerTrain) {
+            anim.trainX = -920;
+            anim.trainSpeed = 1350;
+            anim.shake = 10;
+            playTrainPassSound();
+          } else if (sc.art !== 'train_passing_strobe') {
+            anim.trainSpeed = 0;
+          }
+        }
+
+        vnChoicesStack.innerHTML = '';
+        if (!cap6DynamicReply && sc.choices && sc.choices.length) {
+          cap6AwaitingChoice = true;
+          vnNextBtn.disabled = true;
+          sc.choices.forEach((ch) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vn-choice-opt';
+            btn.textContent = ch.label;
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              startDayMusic();
+              cap6Pulse = Math.max(85, Math.min(185, cap6Pulse + (ch.pulseDelta || 0)));
+              if (ch.endingPath) {
+                day10State.endingPath = ch.endingPath;
+              }
+              cap6AwaitingChoice = false;
+              vnNextBtn.disabled = false;
+              cap6DynamicReply = {
+                speaker: ch.replySpeaker,
+                role: ch.replyRole,
+                text: ch.replyText,
+                expr: ch.replyExpr
+              };
+              if (!day10State.cap6Choices.includes(ch.tag)) {
+                day10State.cap6Choices.push(ch.tag);
+              }
+              persistDay10();
+              if (soundEngine) soundEngine.playSFX('choice');
+              renderCap6Scene();
+            });
+            vnChoicesStack.appendChild(btn);
+          });
+        } else {
+          cap6AwaitingChoice = false;
+          vnNextBtn.disabled = false;
+        }
+
+        vnPrevBtn.disabled = cap6Idx === 0 && !cap6DynamicReply;
+        vnNextBtn.textContent = cap6Idx === total - 1 ? '🔄 Volver a ver Cap. 6' : 'Siguiente escena ▶';
+
+        let resolvedText = active.text;
+        if (!cap6DynamicReply && sc.dynamicByEnding) {
+          resolvedText = day10State.endingPath === 'deleted' ? sc.textDeleted : sc.textSent;
+        }
+
+        typeCap6Text(resolvedText, active.role, active.speaker);
+
+        if (cap6Idx === total - 1 && !day10State.cap6Completed) {
+          day10State.cap6Completed = true;
+          persistDay10();
+        }
+      }
+
+      function advanceCap6() {
+        startDayMusic();
+        if (cap6IsTyping) {
+          clearInterval(cap6TypingTimer);
+          cap6IsTyping = false;
+          vnTextBody.textContent = cap6FullText;
+          vnTapHint.textContent = cap6AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          return;
+        }
+        if (cap6AwaitingChoice) return;
+        if (cap6DynamicReply) cap6DynamicReply = null;
+
+        if (cap6Idx < VN_EPISODE_6.length - 1) {
+          cap6Idx += 1;
+          if (soundEngine) soundEngine.playSFX('next');
+          renderCap6Scene();
+        } else {
+          cap6Idx = 0;
+          cap6Pulse = 112;
+          renderCap6Scene();
+        }
+      }
+
+      vnDialogueArea.addEventListener('click', advanceCap6);
+      vnNextBtn.addEventListener('click', advanceCap6);
+      vnPrevBtn.addEventListener('click', () => {
+        startDayMusic();
+        if (cap6DynamicReply) {
+          cap6DynamicReply = null;
+          renderCap6Scene();
+          return;
+        }
+        if (cap6Idx > 0) {
+          cap6Idx -= 1;
+          renderCap6Scene();
+        }
+      });
+
+      vnSnapshotBtn.addEventListener('click', () => {
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = vnCap6Canvas.width;
+        exportCanvas.height = vnCap6Canvas.height;
+        const eCtx = exportCanvas.getContext('2d');
+        eCtx.drawImage(vnCap6Canvas, 0, 0);
+        eCtx.fillStyle = 'rgba(3, 5, 14, 0.78)';
+        eCtx.fillRect(0, exportCanvas.height - 34, exportCanvas.width, 34);
+        eCtx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+        eCtx.fillStyle = '#fecdd3';
+        eCtx.textAlign = 'right';
+        eCtx.fillText(`Día 10 • Lo que Queda al Otro Lado del Cristal • Escena ${cap6Idx + 1}/16`, exportCanvas.width - 18, exportCanvas.height - 12);
+
+        triggerBrowserDownload(exportCanvas.toDataURL('image/png'), `dia-10-otro-lado-del-cristal-escena-${cap6Idx + 1}.png`);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') advanceCap6();
+      });
+
+      renderCap6Scene();
+
+      window.addEventListener('pagehide', () => {
+        if (vnRafId) cancelAnimationFrame(vnRafId);
+      });
+    });
+  </script>
+</body>
+</html>
