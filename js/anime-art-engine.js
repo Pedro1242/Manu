@@ -125,46 +125,46 @@
       beamColor: 'rgba(110, 231, 183, 0.07)'
     },
     dream_fade: {
-      skyTop: '#080920',
-      skyMid: '#281748',
-      skyBottom: '#783252',
+      skyTop: '#06081a',
+      skyMid: '#1f133d',
+      skyBottom: '#5a2244',
       accent: '#fbbf24',
       warm: '#fde047',
       rimLeft: '#93c5fd',
       rimRight: '#fda4af',
-      haze: 'rgba(251, 191, 36, 0.24)',
-      hazeWarm: 'rgba(251, 113, 133, 0.22)',
-      ambientTint: 'rgba(251, 191, 36, 0.10)',
-      cloudColor: 'rgba(253, 224, 71, 0.08)',
-      beamColor: 'rgba(253, 230, 138, 0.11)'
+      haze: 'rgba(251, 191, 36, 0.16)',
+      hazeWarm: 'rgba(251, 113, 133, 0.16)',
+      ambientTint: 'rgba(251, 191, 36, 0.08)',
+      cloudColor: 'rgba(253, 224, 71, 0.06)',
+      beamColor: 'rgba(253, 230, 138, 0.09)'
     },
     morning_sunlight: {
-      skyTop: '#1d3c6e',
-      skyMid: '#4f7ea8',
-      skyBottom: '#f2b89b',
+      skyTop: '#10254a',
+      skyMid: '#2f5282',
+      skyBottom: '#8c5362',
       accent: '#fbbf24',
       warm: '#fde68a',
       rimLeft: '#fde68a',
       rimRight: '#fecdd3',
-      haze: 'rgba(253, 230, 138, 0.24)',
-      hazeWarm: 'rgba(251, 113, 133, 0.20)',
-      ambientTint: 'rgba(251, 191, 36, 0.08)',
-      cloudColor: 'rgba(255, 237, 213, 0.14)',
-      beamColor: 'rgba(254, 249, 195, 0.18)'
+      haze: 'rgba(253, 230, 138, 0.18)',
+      hazeWarm: 'rgba(251, 113, 133, 0.16)',
+      ambientTint: 'rgba(251, 191, 36, 0.07)',
+      cloudColor: 'rgba(255, 237, 213, 0.10)',
+      beamColor: 'rgba(254, 249, 195, 0.12)'
     },
     phone_dawn: {
-      skyTop: '#0b122b',
-      skyMid: '#1f254d',
-      skyBottom: '#533457',
+      skyTop: '#080e24',
+      skyMid: '#181e42',
+      skyBottom: '#3c2445',
       accent: '#38bdf8',
       warm: '#fbbf24',
       rimLeft: '#7dd3fc',
       rimRight: '#fda4af',
-      haze: 'rgba(56, 189, 248, 0.24)',
-      hazeWarm: 'rgba(251, 191, 36, 0.20)',
-      ambientTint: 'rgba(56, 189, 248, 0.08)',
-      cloudColor: 'rgba(186, 230, 253, 0.09)',
-      beamColor: 'rgba(253, 230, 138, 0.12)'
+      haze: 'rgba(56, 189, 248, 0.18)',
+      hazeWarm: 'rgba(251, 191, 36, 0.16)',
+      ambientTint: 'rgba(56, 189, 248, 0.07)',
+      cloudColor: 'rgba(186, 230, 253, 0.07)',
+      beamColor: 'rgba(253, 230, 138, 0.09)'
     }
   };
 
@@ -544,11 +544,6 @@
         baseFreq = 285 + (Math.random() - 0.5) * 34 + aperture * 24;
         formantFreq = 1280;
         osc.type = 'sine';
-      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
-        // Ambiente cálido y sereno de habitación al amanecer
-        filter.type = 'lowpass';
-        filter.frequency.value = 360;
-        envGain.gain.value = 0.22;
       } else {
         // Narrador: toque suave tipo máquina/papel
         baseFreq = 420 + (Math.random() - 0.5) * 30;
@@ -639,11 +634,6 @@
         g.connect(this.sfxGain);
         osc.start(now);
         osc.stop(now + 0.12);
-      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
-        // Ambiente cálido y sereno de habitación al amanecer
-        filter.type = 'lowpass';
-        filter.frequency.value = 360;
-        envGain.gain.value = 0.22;
       } else {
         // 'sparkle' al tocar la escena
         const notes = [880, 1174.66, 1318.51];
@@ -1197,11 +1187,6 @@
         this._speech.speaker = 'female';
       } else if (s === 'narrator' || s === 'narrador') {
         this._speech.speaker = 'narrator';
-      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
-        // Ambiente cálido y sereno de habitación al amanecer
-        filter.type = 'lowpass';
-        filter.frequency.value = 360;
-        envGain.gain.value = 0.22;
       } else {
         this._speech.speaker = null;
       }
@@ -1219,11 +1204,6 @@
         this._speech.targetFemale = clamped;
         this._speech.targetMale = 0;
         this._speech.decayTimer = 0.16;
-      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
-        // Ambiente cálido y sereno de habitación al amanecer
-        filter.type = 'lowpass';
-        filter.frequency.value = 360;
-        envGain.gain.value = 0.22;
       } else {
         this._speech.targetMale = 0;
         this._speech.targetFemale = 0;
@@ -1242,8 +1222,14 @@
 
       const useFade = options.transition !== false;
       if (useFade && this.canvas.width > 0) {
+        this._prevFrameCtx.save();
+        this._prevFrameCtx.setTransform(1, 0, 0, 1, 0, 0);
+        this._prevFrameCtx.globalCompositeOperation = 'source-over';
+        this._prevFrameCtx.globalAlpha = 1;
+        this._prevFrameCtx.filter = 'none';
         this._prevFrameCtx.clearRect(0, 0, this._prevFrameCanvas.width, this._prevFrameCanvas.height);
         this._prevFrameCtx.drawImage(this.canvas, 0, 0);
+        this._prevFrameCtx.restore();
         this._transitionAlpha = 1;
         this._transitionStart = performance.now();
         this._transitionDuration = options.duration || 420;
@@ -1485,12 +1471,7 @@
         } else if (r < 0.7) {
           this._saccadeOffset.x = 0.35;
           this._saccadeOffset.y = -0.08;
-        } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
-        // Ambiente cálido y sereno de habitación al amanecer
-        filter.type = 'lowpass';
-        filter.frequency.value = 360;
-        envGain.gain.value = 0.22;
-      } else {
+        } else {
           this._saccadeOffset.x = 0;
           this._saccadeOffset.y = 0;
         }
@@ -1509,11 +1490,6 @@
             life: 1.0
           };
         }
-      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
-        // Ambiente cálido y sereno de habitación al amanecer
-        filter.type = 'lowpass';
-        filter.frequency.value = 360;
-        envGain.gain.value = 0.22;
       } else {
         this._shootingStar.x += this._shootingStar.vx * dt;
         this._shootingStar.y += this._shootingStar.vy * dt;
@@ -1534,37 +1510,51 @@
 
       ctx.save();
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.filter = 'none';
+      ctx.shadowBlur = 0;
+      ctx.clearRect(0, 0, w, h);
 
-      this._drawSky(ctx, w, h, pal, t, dt, px * 4, py * 2.5);
-      this._drawEnvironment(ctx, w, h, pal, t, px * 8, py * 3);
+      try {
+        this._drawSky(ctx, w, h, pal, t, dt, px * 4, py * 2.5);
+        this._drawEnvironment(ctx, w, h, pal, t, px * 8, py * 3);
 
-      if (this.config.fireworks) this._drawFireworks(ctx, w, h, t);
-      if (this.config.fairyLights) this._drawFairyLights(ctx, w, t, px * 10);
+        if (this.config.fireworks) this._drawFireworks(ctx, w, h, t);
+        if (this.config.fairyLights) this._drawFairyLights(ctx, w, t, px * 10);
 
-      this._drawSubject(ctx, w, h, pal, t, px * 12, py * 4);
+        this._drawSubject(ctx, w, h, pal, t, px * 12, py * 4);
 
-      this._drawParticles(ctx, w, h, t, dt, px * 16);
-      this._drawForeground(ctx, w, h, t, dt, px * 18);
-      if (this.config.bokeh) this._drawBokeh(ctx, w, h, t, dt, px * 22);
-      if (this._tapBursts.length > 0) this._drawTapBursts(ctx, dt);
+        this._drawParticles(ctx, w, h, t, dt, px * 16);
+        this._drawForeground(ctx, w, h, t, dt, px * 18);
+        if (this.config.bokeh) this._drawBokeh(ctx, w, h, t, dt, px * 22);
+        if (this._tapBursts.length > 0) this._drawTapBursts(ctx, dt);
 
-      if (typeof this.config.customOverlay === 'function') {
-        this.config.customOverlay(ctx, w, h, t, pal);
-      }
-
-      if (this._transitionAlpha > 0) {
-        const elapsed = now - this._transitionStart;
-        this._transitionAlpha = Math.max(0, 1 - elapsed / this._transitionDuration);
-        if (this._transitionAlpha > 0) {
-          ctx.save();
-          ctx.globalAlpha = this._transitionAlpha;
-          ctx.drawImage(this._prevFrameCanvas, 0, 0, w, h);
-          ctx.restore();
+        if (typeof this.config.customOverlay === 'function') {
+          this.config.customOverlay(ctx, w, h, t, pal);
         }
-      }
 
-      this._drawPostProcessing(ctx, w, h);
-      ctx.restore();
+        if (this._transitionAlpha > 0) {
+          const elapsed = now - this._transitionStart;
+          this._transitionAlpha = Math.max(0, 1 - elapsed / this._transitionDuration);
+          if (this._transitionAlpha > 0) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.filter = 'none';
+            ctx.globalAlpha = this._transitionAlpha;
+            ctx.drawImage(this._prevFrameCanvas, 0, 0, w, h);
+            ctx.restore();
+          }
+        }
+
+        this._drawPostProcessing(ctx, w, h);
+      } finally {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.filter = 'none';
+        ctx.shadowBlur = 0;
+        ctx.restore();
+      }
     }
 
     _drawSky(ctx, w, h, pal, t, dt, ox, oy) {
@@ -1839,6 +1829,11 @@
         ctx.fillRect(0, h * 0.78, w, 2);
       } else if (env === 'dream_fade') {
         // Siete velitas del mirador disolviéndose en el alba dorada
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.filter = 'none';
+
         const hillY = h * 0.78 + oy;
         ctx.fillStyle = '#120b26';
         ctx.beginPath();
@@ -1857,26 +1852,33 @@
           ctx.fillRect(cx - 2.5, cy - 11, 5, 11);
           ctx.save();
           ctx.globalCompositeOperation = 'screen';
-          ctx.globalAlpha = flicker;
+          ctx.globalAlpha = 0.22 * flicker;
           ctx.drawImage(this._sprites.gold, cx - 18, cy - 30, 36, 36);
-          ctx.fillStyle = '#fde047';
+          ctx.globalAlpha = 0.75 * flicker;
+          ctx.fillStyle = '#fbbf24';
           ctx.beginPath();
-          ctx.ellipse(cx, cy - 15, 2.6, 5.5 * flicker, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx, cy - 15, 2.5, 5.2 * flicker, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
+        ctx.restore();
       } else if (env === 'bedroom_morning' || env === 'phone_glow') {
         const isPhoneMode = env === 'phone_glow';
-        // Pared tibia de habitación real (luminosa de mañana o penumbra de pre-amanecer)
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.filter = 'none';
+
+        // Pared tibia de habitación real (contraste oscuro/cálido para realzar los personajes)
         const wallGrad = ctx.createLinearGradient(0, 0, 0, h);
         if (isPhoneMode) {
-          wallGrad.addColorStop(0, '#141733');
-          wallGrad.addColorStop(0.6, '#231e42');
-          wallGrad.addColorStop(1, '#2b1b36');
+          wallGrad.addColorStop(0, '#0f132b');
+          wallGrad.addColorStop(0.6, '#1c1838');
+          wallGrad.addColorStop(1, '#241630');
         } else {
-          wallGrad.addColorStop(0, '#2a3358');
-          wallGrad.addColorStop(0.55, '#4b3b5c');
-          wallGrad.addColorStop(1, '#5d374c');
+          wallGrad.addColorStop(0, '#1c2342');
+          wallGrad.addColorStop(0.55, '#34294a');
+          wallGrad.addColorStop(1, '#45263d');
         }
         ctx.fillStyle = wallGrad;
         ctx.fillRect(0, 0, w, h);
@@ -1893,13 +1895,13 @@
 
         const skyWinGrad = ctx.createLinearGradient(winX, winY, winX, winY + winH);
         if (isPhoneMode) {
-          skyWinGrad.addColorStop(0, '#101b3f');
-          skyWinGrad.addColorStop(0.65, '#3b2c63');
-          skyWinGrad.addColorStop(1, '#b4536b');
+          skyWinGrad.addColorStop(0, '#0e1738');
+          skyWinGrad.addColorStop(0.65, '#312357');
+          skyWinGrad.addColorStop(1, '#8c3d55');
         } else {
-          skyWinGrad.addColorStop(0, '#38bdf8');
-          skyWinGrad.addColorStop(0.55, '#bae6fd');
-          skyWinGrad.addColorStop(1, '#fed7aa');
+          skyWinGrad.addColorStop(0, '#1e4d8c');
+          skyWinGrad.addColorStop(0.55, '#5b9bd5');
+          skyWinGrad.addColorStop(1, '#e8a586');
         }
         ctx.fillStyle = skyWinGrad;
         ctx.fillRect(winX, winY, winW, winH);
@@ -1907,13 +1909,13 @@
         // Sol naciente fuera de la ventana
         const sunX = winX + winW * 0.68;
         const sunY = winY + winH * (isPhoneMode ? 0.84 : 0.64);
-        ctx.fillStyle = isPhoneMode ? 'rgba(253, 186, 116, 0.78)' : '#fef9c3';
+        ctx.fillStyle = isPhoneMode ? 'rgba(253, 186, 116, 0.55)' : 'rgba(254, 243, 199, 0.82)';
         ctx.beginPath();
-        ctx.arc(sunX, sunY, isPhoneMode ? 22 : 28, 0, Math.PI * 2);
+        ctx.arc(sunX, sunY, isPhoneMode ? 20 : 25, 0, Math.PI * 2);
         ctx.fill();
 
-        // Nubes suaves de mañana
-        ctx.fillStyle = isPhoneMode ? 'rgba(253, 186, 116, 0.24)' : 'rgba(255, 255, 255, 0.45)';
+        // Nubes suaves de mañana (opacidad controlada <= 0.22)
+        ctx.fillStyle = isPhoneMode ? 'rgba(253, 186, 116, 0.16)' : 'rgba(255, 255, 255, 0.22)';
         const cloudDrift = (t * 6) % (winW + 80);
         ctx.beginPath();
         ctx.ellipse(winX - 30 + cloudDrift, winY + 58, 44, 12, 0, 0, Math.PI * 2);
@@ -1921,7 +1923,7 @@
         ctx.fill();
 
         // Cruceta del marco de la ventana
-        ctx.strokeStyle = isPhoneMode ? 'rgba(226, 232, 240, 0.28)' : 'rgba(255, 255, 255, 0.55)';
+        ctx.strokeStyle = isPhoneMode ? 'rgba(226, 232, 240, 0.24)' : 'rgba(255, 255, 255, 0.36)';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(winX + winW * 0.5, winY);
@@ -1932,14 +1934,14 @@
         ctx.restore();
 
         // Marco exterior de ventana
-        ctx.strokeStyle = isPhoneMode ? '#334155' : '#cbd5e1';
+        ctx.strokeStyle = isPhoneMode ? '#334155' : '#94a3b8';
         ctx.lineWidth = 4;
         roundedRectPath(ctx, winX, winY, winW, winH, 12);
         ctx.stroke();
 
-        // Cortinas translúcidas ondulando con la brisa de la mañana
+        // Cortinas translúcidas ondulando con la brisa de la mañana (<= 0.22)
         const curtainSway = Math.sin(t * 1.45) * 6;
-        ctx.fillStyle = isPhoneMode ? 'rgba(203, 213, 225, 0.24)' : 'rgba(255, 247, 237, 0.48)';
+        ctx.fillStyle = isPhoneMode ? 'rgba(148, 163, 184, 0.16)' : 'rgba(255, 247, 237, 0.22)';
         ctx.beginPath();
         ctx.moveTo(winX - 6, winY - 4);
         ctx.lineTo(winX + 44, winY - 4);
@@ -1956,11 +1958,11 @@
         ctx.closePath();
         ctx.fill();
 
-        // Haz diagonal de sol entrando a la habitación
+        // Haz diagonal de sol entrando a la habitación (alpha <= 0.18)
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
         const sunRay = ctx.createLinearGradient(winX + 20, winY + 20, w * 0.78, h);
-        sunRay.addColorStop(0, isPhoneMode ? 'rgba(251, 191, 36, 0.14)' : 'rgba(254, 243, 199, 0.34)');
+        sunRay.addColorStop(0, isPhoneMode ? 'rgba(251, 191, 36, 0.10)' : 'rgba(254, 243, 199, 0.18)');
         sunRay.addColorStop(1, 'rgba(254, 243, 199, 0)');
         ctx.fillStyle = sunRay;
         ctx.beginPath();
@@ -1975,7 +1977,7 @@
         // Mesa de noche a la derecha + detalles del mundo real
         const tableX = w - 156 + ox * 0.5;
         const tableY = h * 0.76 + oy * 0.3;
-        ctx.fillStyle = isPhoneMode ? '#1b142c' : '#3a2232';
+        ctx.fillStyle = isPhoneMode ? '#1b142c' : '#2d1a29';
         roundedRectPath(ctx, tableX, tableY, 134, h - tableY + 12, 10);
         ctx.fill();
         ctx.fillStyle = isPhoneMode ? '#fbbf24' : '#f59e0b';
@@ -1996,7 +1998,7 @@
           const py = tableY - 46;
           ctx.save();
           ctx.globalCompositeOperation = 'screen';
-          const screenPulse = 0.65 + 0.35 * Math.sin(t * 3.4);
+          const screenPulse = 0.16 + 0.06 * Math.sin(t * 3.4);
           ctx.globalAlpha = screenPulse;
           ctx.drawImage(this._sprites.accent, px - 30, py - 24, 96, 96);
           ctx.restore();
@@ -2017,18 +2019,21 @@
           ctx.font = 'bold 13px sans-serif';
           ctx.fillText(this.config.phoneMode === 'mic' ? '🎙' : '✉', px + 16, py + 26);
         }
+        ctx.restore();
       }
 
       if (this.config.dreamEcho) {
-        // Burbujas tenues de eco del sueño flotando suavemente
+        // Burbujas tenues de eco del sueño flotando suavemente (opacidad controlada)
         const glyphs = ['🎡', '🚗', '📻', '🕯️', '∞'];
         ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.filter = 'none';
         for (let i = 0; i < glyphs.length; i++) {
           const bx = w * (0.14 + i * 0.18) + Math.sin(t * 0.9 + i) * 14 + ox * 0.7;
           const by = 64 + (i % 2) * 38 + Math.cos(t * 1.1 + i * 1.3) * 10;
-          ctx.globalAlpha = 0.24 + 0.1 * Math.sin(t * 2 + i);
+          ctx.globalAlpha = 0.16 + 0.05 * Math.sin(t * 2 + i);
           ctx.drawImage(this._sprites.gold, bx - 22, by - 22, 44, 44);
-          ctx.globalAlpha = 0.42;
+          ctx.globalAlpha = 0.58;
           ctx.font = '15px sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -2503,11 +2508,6 @@
         ctx.beginPath();
         ctx.arc(mouthX, mouthY - 2.6, 5.2, 0.22 * Math.PI, 0.78 * Math.PI);
         ctx.stroke();
-      } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
-        // Ambiente cálido y sereno de habitación al amanecer
-        filter.type = 'lowpass';
-        filter.frequency.value = 360;
-        envGain.gain.value = 0.22;
       } else {
         ctx.beginPath();
         ctx.arc(mouthX, mouthY - 3.0, 6.0, 0.18 * Math.PI, 0.82 * Math.PI);
@@ -3148,6 +3148,7 @@
 
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = this.config.environment === 'bedroom_morning' ? 0.22 : 1;
       ctx.drawImage(this._sprites.gold, cx - 140 * pulse, cy - 150 * pulse, 280 * pulse, 280 * pulse);
       ctx.restore();
 
@@ -3325,13 +3326,8 @@
           ctx.ellipse(0, 0, p.r + 2, p.r * 0.6, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
-        } else if (environment === 'bedroom_morning' || environment === 'phone_glow') {
-        // Ambiente cálido y sereno de habitación al amanecer
-        filter.type = 'lowpass';
-        filter.frequency.value = 360;
-        envGain.gain.value = 0.22;
-      } else {
-          ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.2 + p.phase));
+        } else {
+          ctx.globalAlpha = 0.22 + 0.35 * Math.abs(Math.sin(t * 2.2 + p.phase));
           const sprite = p.warm ? this._sprites.warm : this._sprites.accent;
           const sz = p.r * 4.2;
           ctx.drawImage(sprite, drawX - sz * 0.5, p.y - sz * 0.5, sz, sz);
