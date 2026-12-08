@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>9 de Diciembre • Ecos en la Tormenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    :root {
+      --storm-cyan: #7dd3fc;
+      --storm-blue: #38bdf8;
+      --shadow-crimson: #fb7185;
+      --shadow-deep: #be123c;
+      --hope-gold: #fbbf24;
+      --storm-card-bg: linear-gradient(168deg, rgba(8, 12, 28, 0.96), rgba(22, 14, 36, 0.97));
+    }
+
+    /* ================= FONDO TORMENTA ELÉCTRICA & SOLEDAD ================= */
+    .storm-sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 80% 24%, rgba(190, 18, 60, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(30, 41, 59, 0.35) 0%, transparent 58%),
+        linear-gradient(180deg, #030612 0%, #0a1026 44%, #141129 78%, #070914 100%);
+    }
+
+    #cursedCanvas {
+      opacity: 0.24;
+    }
+
+    main.day-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= TARJETA DE HISTORIETA ================= */
+    .storm-section-card {
+      max-width: 820px;
+      margin: 0 auto 30px;
+      padding: 22px 16px 24px;
+      border-radius: 28px;
+      background: var(--storm-card-bg);
+      border: 1.5px solid rgba(125, 211, 252, 0.34);
+      box-shadow: 0 24px 58px rgba(0, 0, 0, 0.85);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .sec-pill {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      color: #bae6fd;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.8vw, 1.82rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .sec-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 18px;
+      line-height: 1.58;
+      text-align: center;
+    }
+
+    .action-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #7dd3fc;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(99, 102, 241, 0.30));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.36);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.gold {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.32), rgba(56, 189, 248, 0.30));
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.24);
+    }
+
+    .action-btn.subtle {
+      border-color: rgba(148, 163, 184, 0.36);
+      background: rgba(15, 23, 42, 0.78);
+      box-shadow: none;
+    }
+
+    /* ================= MARCO DE NOVELA GRÁFICA CAPÍTULO 5 ================= */
+    .cinema-screen-frame {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #050817 0%, #120d24 100%);
+      border: 2px solid rgba(125, 211, 252, 0.42);
+      overflow: hidden;
+    }
+
+    .cinema-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: rgba(4, 7, 18, 0.95);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.24);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .vn-progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .vn-progress-fill {
+      height: 100%;
+      width: 6.25%;
+      background: linear-gradient(90deg, #38bdf8, #fb7185, #fbbf24);
+      transition: width 0.35s ease;
+    }
+
+    .cinema-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #040714;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cinema-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 680 / 330;
+      touch-action: pan-y;
+    }
+
+    .scene-location-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(4, 7, 20, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      color: #bae6fd;
+      font-size: 0.72rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .vn-dialogue-area {
+      padding: 16px 18px 18px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .vn-speaker-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .vn-speaker-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      color: #7dd3fc;
+    }
+
+    .vn-speaker-badge.sombra {
+      background: rgba(190, 18, 60, 0.28);
+      border-color: rgba(251, 113, 133, 0.62);
+      color: #fda4af;
+      box-shadow: 0 0 14px rgba(190, 18, 60, 0.35);
+    }
+
+    .vn-speaker-badge.ella {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: rgba(251, 113, 133, 0.55);
+      color: #fecdd3;
+    }
+
+    .vn-speaker-badge.narrador {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.44);
+      color: #fde68a;
+    }
+
+    .vn-text-body {
+      font-size: 0.96rem;
+      color: #f8fafc;
+      line-height: 1.66;
+      min-height: 72px;
+    }
+
+    .vn-text-body.narrador-style {
+      font-style: italic;
+      color: #e2e8f0;
+    }
+
+    .vn-text-body.sombra-style {
+      color: #fecdd3;
+      text-shadow: 0 0 12px rgba(225, 29, 72, 0.28);
+    }
+
+    .vn-choices-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .vn-choice-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(125, 211, 252, 0.44);
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.28), rgba(76, 5, 25, 0.32));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .vn-choice-opt:hover,
+    .vn-choice-opt:active {
+      transform: translateX(4px);
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(251, 191, 36, 0.26));
+    }
+
+    .cinema-footer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px 14px;
+      background: rgba(4, 7, 18, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 720px) {
+      .storm-section-card {
+        padding: 18px 12px 20px;
+      }
+      .vn-dialogue-area {
+        padding: 14px 14px 16px;
+      }
+      .vn-text-body {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="dayBgMusic" loop preload="none"></audio>
+
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música de tormenta">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <div class="storm-sky-backdrop" aria-hidden="true"></div>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">⛈️</div>
+    <div class="floating-icon icon-2">⚡</div>
+    <div class="floating-icon icon-3">🕯️</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Satoru Gojo"
+        />
+      </div>
+      <span class="day-eyebrow">09 de Diciembre • Día 09</span>
+      <h1 class="day-title">Ecos en la Tormenta</h1>
+      <p class="day-intro-lead">
+        Un trueno rompe el silencio de la madrugada. Al despertar en su habitación vacía bajo la lluvia, descubre que todo había sido un sueño… y una sombra oscura desde lo alto intenta convencerlo de que siempre estará solo ⛈️🕯️
+      </p>
+    </header>
+
+    <!-- LA HISTORIETA — CAPÍTULO 5: "ECOS EN LA TORMENTA" -->
+    <section class="storm-section-card" id="actChapter5">
+      <div style="text-align:center;">
+        <span class="sec-pill">Novela Gráfica • Capítulo 5</span>
+      </div>
+      <h2 class="sec-title">Capítulo 5: "Ecos en la Tormenta"</h2>
+      <p class="sec-desc">
+        Toca los diálogos para avanzar entre los relámpagos, escucha lo que susurra la sombra en la oscuridad y elige cómo responder ⚡
+      </p>
+
+      <div class="cinema-screen-frame">
+        <div class="cinema-topbar">
+          <span style="color:#7dd3fc;">⛈️ CAPÍTULO 5 • REALIDAD Y SOMBRA</span>
+          <span style="color:#cbd5e1;" id="vnSceneCounter">Escena 1 / 16</span>
+          <span style="color:#fde68a;" id="vnWillpowerScore">🕯️ Luz interior: 100%</span>
+        </div>
+
+        <div class="vn-progress-track">
+          <div class="vn-progress-fill" id="vnCap5Progress"></div>
+        </div>
+
+        <div class="cinema-canvas-wrap">
+          <canvas id="vnCap5Canvas" width="680" height="330"></canvas>
+          <div class="scene-location-badge" id="vnLocationTag">3:14 AM • Eco del sueño</div>
+        </div>
+
+        <div class="vn-dialogue-area" id="vnDialogueArea">
+          <div class="vn-speaker-line">
+            <span class="vn-speaker-badge narrador" id="vnSpeakerBadge">Narrador</span>
+            <span style="font-size:0.74rem; color:#94a3b8;" id="vnTapHint">Toca para continuar ▸</span>
+          </div>
+          <div class="vn-text-body narrador-style" id="vnTextBody"></div>
+          <div class="vn-choices-stack" id="vnChoicesStack"></div>
+        </div>
+
+        <div class="cinema-footer-controls">
+          <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
+          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal del Capítulo 5 en PNG">📸 Postal Día 9</button>
+          <button type="button" class="action-btn gold" id="vnNextBtn">Siguiente escena ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA FINAL DEL DÍA 9 -->
+    <div id="dailyQuestionBox" data-day-id="dia-9"></div>
+  </main>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+  <script defer src="../js/anime-art-engine.js?v=6.1.0"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (document.body.classList.contains('is-under-construction')) return;
+
+      const DAY9_KEY = 'manu_dia09_tormenta_2026_v1';
+      let day9State = {
+        cap5Completed: false,
+        cap5Choices: []
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(DAY9_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          day9State = { ...day9State, ...saved };
+        }
+      } catch (e) {}
+
+      function persistDay9() {
+        try {
+          localStorage.setItem(DAY9_KEY, JSON.stringify(day9State));
+        } catch (e) {}
+      }
+
+      // ================= AUDIO DE FONDO + TRUENOS SINTETIZADOS =================
+      const dayBgMusic = document.getElementById('dayBgMusic');
+      const audioToggle = document.getElementById('audioToggle');
+      const soundEngine = window.AnimeArtEngine ? AnimeArtEngine.sound : null;
+
+      let isBgPlaying = false;
+      let userPausedBg = false;
+      let wantBgPlay = false;
+
+      const AUDIO_TRACKS = [
+        '../assets/audio/dia9.mp3',
+        '../assets/audio/dreamon.mp3',
+        '../assets/audio/pajaroamarillo.mp3'
+      ];
+      let audioTrackIdx = 0;
+
+      dayBgMusic.addEventListener('error', () => {
+        if (audioTrackIdx + 1 < AUDIO_TRACKS.length) {
+          audioTrackIdx += 1;
+          dayBgMusic.src = AUDIO_TRACKS[audioTrackIdx];
+          dayBgMusic.load();
+          if (wantBgPlay && !userPausedBg) {
+            dayBgMusic.volume = 0.54;
+            dayBgMusic.play().then(() => {
+              isBgPlaying = true;
+              audioToggle.classList.add('playing');
+            }).catch(() => {});
+          }
+        }
+      });
+
+      dayBgMusic.src = AUDIO_TRACKS[0];
+      dayBgMusic.load();
+
+      function startDayMusic(e) {
+        if (e && audioToggle && audioToggle.contains(e.target)) return;
+        if (isBgPlaying || userPausedBg) return;
+        wantBgPlay = true;
+        if (soundEngine) {
+          soundEngine.setAmbience('drive_in'); // Sonido suave de lluvia
+          if (soundEngine.voiceGain) soundEngine.voiceGain.gain.value = 0.16;
+        }
+        dayBgMusic.volume = 0.54;
+        dayBgMusic.play().then(() => {
+          isBgPlaying = true;
+          audioToggle.classList.add('playing');
+        }).catch(() => {});
+      }
+
+      document.addEventListener('click', startDayMusic);
+      document.addEventListener('touchstart', startDayMusic, { passive: true });
+
+      audioToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isBgPlaying) {
+          dayBgMusic.pause();
+          userPausedBg = true;
+          wantBgPlay = false;
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
+          if (soundEngine) soundEngine.setMuted(true);
+        } else {
+          userPausedBg = false;
+          if (soundEngine) soundEngine.setMuted(false);
+          startDayMusic();
+        }
+      });
+
+      // Trueno grave en Web Audio API para momentos de impacto
+      let stormAudioCtx = null;
+      function playThunderRumble() {
+        if (userPausedBg) return;
+        try {
+          if (!stormAudioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) stormAudioCtx = new Ctx();
+          }
+          if (!stormAudioCtx) return;
+          if (stormAudioCtx.state === 'suspended') stormAudioCtx.resume().catch(() => {});
+
+          const now = stormAudioCtx.currentTime;
+          const dur = 1.35;
+          const sr = stormAudioCtx.sampleRate;
+          const buf = stormAudioCtx.createBuffer(1, sr * dur, sr);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sr * 0.45));
+          }
+
+          const src = stormAudioCtx.createBufferSource();
+          src.buffer = buf;
+
+          const filter = stormAudioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(240, now);
+          filter.frequency.exponentialRampToValueAtTime(75, now + dur);
+
+          const gain = stormAudioCtx.createGain();
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.28, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(stormAudioCtx.destination);
+          src.start(now);
+        } catch (e) {}
+      }
+
+      // ================= ESCENOGRAFÍA DE TORMENTA, HABITACIÓN SOLITARIA Y SOMBRA =================
+      const visualMood = {
+        mode: 'dream_memory',     // 'dream_memory' | 'storm_room' | 'flashback_echo'
+        shadowLevel: 0,           // 0..1 intensidad de la sombra arriba
+        shadowSpeaking: false,
+        maleExpression: 'sad',    // 'sad' | 'shock' | 'determined' | 'tender'
+        hopeSpark: 0.15,          // 0..1 luz cálida que resiste la oscuridad
+        lightningPulse: 0         // 0..1 destello de relámpago
+      };
+
+      const rainStreaks = Array.from({ length: 42 }, (_, i) => ({
+        x: (i * 37) % 240,
+        y: (i * 53) % 210,
+        len: 12 + (i % 5) * 4,
+        spd: 210 + (i % 4) * 45
+      }));
+
+      function roundedBox(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawStormBedroomOverlay(ctx, w, h, t) {
+        if (visualMood.mode === 'dream_memory') {
+          // Velo onírico sutil sobre la escena de recuerdo antes del trueno
+          ctx.save();
+          ctx.globalCompositeOperation = 'source-over';
+          const dreamVignette = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.22, w * 0.5, h * 0.5, w * 0.62);
+          dreamVignette.addColorStop(0, 'rgba(251, 191, 36, 0.04)');
+          dreamVignette.addColorStop(1, 'rgba(15, 23, 42, 0.52)');
+          ctx.fillStyle = dreamVignette;
+          ctx.fillRect(0, 0, w, h);
+
+          if (visualMood.lightningPulse > 0.02) {
+            ctx.fillStyle = `rgba(186, 230, 253, ${visualMood.lightningPulse * 0.34})`;
+            ctx.fillRect(0, 0, w, h);
+            visualMood.lightningPulse *= 0.88;
+          }
+          ctx.restore();
+          return;
+        }
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.filter = 'none';
+
+        // 1. Habitación fría y solitaria de madrugada
+        const roomGrad = ctx.createLinearGradient(0, 0, 0, h);
+        roomGrad.addColorStop(0, '#040713');
+        roomGrad.addColorStop(0.55, '#0b1226');
+        roomGrad.addColorStop(1, '#10152b');
+        ctx.fillStyle = roomGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Relámpago periódico o disparado por escena
+        const autoFlash = Math.sin(t * 1.7) > 0.985 ? 0.26 : 0;
+        const flashAmt = Math.min(0.36, Math.max(visualMood.lightningPulse, autoFlash));
+        if (visualMood.lightningPulse > 0.01) {
+          visualMood.lightningPulse *= 0.9;
+        }
+
+        // 2. Ventana alta a la izquierda con tormenta eléctrica y lluvia diagonal
+        const winX = 44;
+        const winY = 26;
+        const winW = 205;
+        const winH = 190;
+
+        ctx.save();
+        roundedBox(ctx, winX, winY, winW, winH, 10);
+        ctx.clip();
+
+        const stormSky = ctx.createLinearGradient(winX, winY, winX, winY + winH);
+        stormSky.addColorStop(0, flashAmt > 0.08 ? '#1e3a5f' : '#060b1c');
+        stormSky.addColorStop(1, flashAmt > 0.08 ? '#38bdf8' : '#0f1b38');
+        ctx.fillStyle = stormSky;
+        ctx.fillRect(winX, winY, winW, winH);
+
+        // Rayo ramificado en el cielo de la ventana
+        if (flashAmt > 0.06) {
+          ctx.strokeStyle = `rgba(224, 242, 254, ${Math.min(0.95, flashAmt * 2.6)})`;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(winX + 128, winY + 4);
+          ctx.lineTo(winX + 108, winY + 54);
+          ctx.lineTo(winX + 132, winY + 62);
+          ctx.lineTo(winX + 96, winY + 128);
+          ctx.stroke();
+
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(winX + 108, winY + 54);
+          ctx.lineTo(winX + 82, winY + 86);
+          ctx.stroke();
+        }
+
+        // Gotas de lluvia cayendo en diagonal detrás del cristal
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.36)';
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < rainStreaks.length; i++) {
+          const r = rainStreaks[i];
+          const rx = winX + ((r.x + t * 55) % winW);
+          const ry = winY + ((r.y + t * r.spd) % winH);
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 4, ry + r.len);
+          ctx.stroke();
+        }
+
+        // Marco interior de la ventana
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(winX + winW * 0.5, winY);
+        ctx.lineTo(winX + winW * 0.5, winY + winH);
+        ctx.moveTo(winX, winY + winH * 0.52);
+        ctx.lineTo(winX + winW, winY + winH * 0.52);
+        ctx.stroke();
+        ctx.restore();
+
+        // Borde exterior de la ventana
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 4;
+        roundedBox(ctx, winX, winY, winW, winH, 10);
+        ctx.stroke();
+
+        // Haz frío de tormenta entrando al cuarto
+        const coldBeam = ctx.createLinearGradient(winX + 20, winY + 20, w * 0.65, h);
+        coldBeam.addColorStop(0, `rgba(125, 211, 252, ${0.07 + flashAmt * 0.32})`);
+        coldBeam.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        ctx.fillStyle = coldBeam;
+        ctx.beginPath();
+        ctx.moveTo(winX + 12, winY + 12);
+        ctx.lineTo(winX + winW - 8, winY + 12);
+        ctx.lineTo(w * 0.72, h);
+        ctx.lineTo(w * 0.14, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Ecos fantasma del flashback si la escena lo activa (recuerdos borrosos de la feria/velitas)
+        if (visualMood.mode === 'flashback_echo') {
+          const glyphs = ['🎡', '🕯️', '∞'];
+          for (let g = 0; g < glyphs.length; g++) {
+            const gx = w * (0.64 + g * 0.11);
+            const gy = 95 + (g % 2) * 34 + Math.sin(t * 1.5 + g) * 6;
+            ctx.globalAlpha = 0.22 + 0.08 * Math.sin(t * 2 + g);
+            ctx.font = '20px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#fde68a';
+            ctx.fillText(glyphs[g], gx, gy);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // 3. Cama y habitación vacía (soledad del cuarto)
+        ctx.fillStyle = '#090e1f';
+        ctx.fillRect(0, h * 0.76, w, h * 0.24);
+        ctx.fillStyle = '#16203a';
+        roundedBox(ctx, 130, h * 0.74, 340, 86, 18);
+        ctx.fill();
+
+        // 4. ÉL sentado solo en su habitación mirando hacia arriba / adelante
+        const breath = Math.sin(t * 2.4) * 1.6;
+        const maleX = w * 0.44;
+        const maleY = h * 0.63 + breath;
+        const mouthOpen = (artStage && artStage._speech) ? artStage._speech.mouthMale : 0;
+
+        ctx.save();
+        ctx.translate(maleX, maleY);
+
+        // Torso (camiseta/sudadera oscura en la penumbra)
+        ctx.fillStyle = '#111827';
+        ctx.strokeStyle = '#030712';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-58, 120);
+        ctx.bezierCurveTo(-56, 62, -46, 38, -26, 32);
+        ctx.lineTo(26, 32);
+        ctx.bezierCurveTo(46, 38, 56, 62, 58, 120);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Luz de borde azul frío de la tormenta sobre su hombro izquierdo
+        ctx.strokeStyle = `rgba(125, 211, 252, ${0.35 + flashAmt * 0.9})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-54, 108);
+        ctx.bezierCurveTo(-52, 60, -44, 39, -24, 33);
+        ctx.stroke();
+
+        // Cuello
+        ctx.fillStyle = '#cfa999';
+        ctx.fillRect(-9, 12, 18, 22);
+
+        // Cabeza anime 3/4 mirando ligeramente hacia la sombra arriba a la derecha
+        ctx.save();
+        ctx.translate(0, Math.sin(t * 2.0) * 1.1);
+        ctx.rotate(visualMood.shadowLevel > 0.3 ? -0.05 : 0.02);
+
+        // Cabello trasero
+        ctx.fillStyle = '#64748b';
+        ctx.beginPath();
+        ctx.arc(0, -14, 30, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rostro
+        ctx.fillStyle = '#e7c6b6';
+        ctx.strokeStyle = '#6b4238';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-26, -24);
+        ctx.bezierCurveTo(-27, -6, -22, 10, -8, 18);
+        ctx.quadraticCurveTo(4, 24, 12, 22);
+        ctx.quadraticCurveTo(22, 18, 25, 6);
+        ctx.bezierCurveTo(28, -6, 27, -20, 24, -28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Ojos expresivos (mirando hacia la sombra o hacia la luz)
+        const expr = visualMood.maleExpression;
+        const lookUpY = visualMood.shadowLevel > 0.35 ? -1.4 : 0.3;
+        [[-7, -5], [13, -5]].forEach(([ex, ey], idx) => {
+          const erx = idx === 0 ? 4.6 : 5.4;
+          const ery = expr === 'shock' ? 5.6 : 4.5;
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, erx, ery, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = expr === 'determined' ? '#38bdf8' : '#0284c7';
+          ctx.beginPath();
+          ctx.arc(ex + 1.2, ey + lookUpY, ery * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#090d1a';
+          ctx.beginPath();
+          ctx.arc(ex + 1.3, ey + lookUpY, ery * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ex + 2.3, ey + lookUpY - 1.4, 1.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Cejas
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          if (expr === 'sad') {
+            ctx.moveTo(ex - erx, ey - ery - (idx === 0 ? 1 : 3));
+            ctx.lineTo(ex + erx, ey - ery - (idx === 0 ? 3 : 1));
+          } else if (expr === 'determined') {
+            ctx.moveTo(ex - erx, ey - ery - (idx === 0 ? 3 : 1));
+            ctx.lineTo(ex + erx, ey - ery - (idx === 0 ? 1 : 3));
+          } else {
+            ctx.moveTo(ex - erx, ey - ery - 3);
+            ctx.lineTo(ex + erx, ey - ery - 3);
+          }
+          ctx.stroke();
+        });
+
+        // Boca con Lip-Sync
+        ctx.strokeStyle = '#6b4238';
+        ctx.lineWidth = 1.5;
+        if (mouthOpen > 0.14) {
+          ctx.fillStyle = '#881337';
+          ctx.beginPath();
+          ctx.ellipse(5, 11, 2.5 + mouthOpen * 2, 1.2 + mouthOpen * 2.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          if (expr === 'determined' || expr === 'tender') {
+            ctx.arc(5, 9, 4.5, 0.15 * Math.PI, 0.85 * Math.PI);
+          } else {
+            ctx.moveTo(1, 12);
+            ctx.quadraticCurveTo(5, 10, 10, 12.5);
+          }
+          ctx.stroke();
+        }
+
+        // Flequillo plateado
+        ctx.fillStyle = '#cbd5e1';
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-29, -12);
+        ctx.bezierCurveTo(-32, -38, -14, -52, 4, -51);
+        ctx.bezierCurveTo(22, -50, 31, -35, 28, -12);
+        ctx.lineTo(20, -18);
+        ctx.lineTo(13, -10);
+        ctx.lineTo(5, -20);
+        ctx.lineTo(-3, -9);
+        ctx.lineTo(-12, -19);
+        ctx.lineTo(-21, -10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+        ctx.restore();
+
+        // 5. LA SOMBRA MALA ACECHANDO DESDE ARRIBA ("esa voz de arriba con forma de sombra mala")
+        if (visualMood.shadowLevel > 0.05) {
+          const sAlpha = Math.min(0.94, visualMood.shadowLevel);
+          const pulse = visualMood.shadowSpeaking ? (1 + 0.08 * Math.sin(t * 14)) : (1 + 0.03 * Math.sin(t * 3));
+          const sx = w * 0.72;
+          const sy = 68;
+
+          ctx.save();
+          ctx.globalAlpha = sAlpha;
+
+          // Aura oscura y carmesí en el techo/esquina superior
+          const darkAura = ctx.createRadialGradient(sx, sy, 12, sx, sy, 185 * pulse);
+          darkAura.addColorStop(0, 'rgba(3, 2, 10, 0.96)');
+          darkAura.addColorStop(0.55, 'rgba(76, 5, 25, 0.55)');
+          darkAura.addColorStop(1, 'rgba(3, 2, 10, 0)');
+          ctx.fillStyle = darkAura;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 185 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Silueta encorvada y tentáculos de sombra bajando desde arriba
+          ctx.fillStyle = '#05030d';
+          ctx.strokeStyle = visualMood.shadowSpeaking ? '#fb7185' : '#881337';
+          ctx.lineWidth = visualMood.shadowSpeaking ? 2.0 : 1.2;
+
+          ctx.beginPath();
+          ctx.moveTo(sx - 95, -10);
+          ctx.quadraticCurveTo(sx - 75, 65, sx - 32, 96);
+          // Garra/tendril izquierdo hacia Él
+          ctx.quadraticCurveTo(sx - 85, 118, sx - 125 + Math.sin(t * 2.5) * 8, 148);
+          ctx.quadraticCurveTo(sx - 72, 128, sx - 18, 112);
+          // Cuerpo central de la sombra
+          ctx.quadraticCurveTo(sx + 10, 132, sx + 38, 114);
+          // Garra/tendril derecho
+          ctx.quadraticCurveTo(sx + 68, 144, sx + 92 + Math.cos(t * 2.2) * 7, 168);
+          ctx.quadraticCurveTo(sx + 78, 120, sx + 64, 86);
+          ctx.quadraticCurveTo(sx + 96, 42, sx + 115, -10);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Ojos rasgados y brillantes de la Sombra mirando hacia Él
+          const eyeGlow = visualMood.shadowSpeaking ? 1 : 0.72;
+          ctx.fillStyle = `rgba(251, 113, 133, ${eyeGlow})`;
+          ctx.beginPath();
+          ctx.moveTo(sx - 24, 72);
+          ctx.lineTo(sx - 8, 79);
+          ctx.lineTo(sx - 21, 82);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(sx + 16, 72);
+          ctx.lineTo(sx + 0, 79);
+          ctx.lineTo(sx + 13, 82);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        // 6. Chispa cálida interior (el recuerdo real de Ella que resiste la tormenta)
+        if (visualMood.hopeSpark > 0.05) {
+          const hx = w * 0.24;
+          const hy = h * 0.69;
+          const rGlow = 36 + visualMood.hopeSpark * 48;
+          const sparkGrad = ctx.createRadialGradient(hx, hy, 2, hx, hy, rGlow);
+          sparkGrad.addColorStop(0, `rgba(254, 240, 138, ${0.42 * visualMood.hopeSpark})`);
+          sparkGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = sparkGrad;
+          ctx.beginPath();
+          ctx.arc(hx, hy, rGlow, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(253, 224, 71, ${0.65 * visualMood.hopeSpark})`;
+          ctx.font = 'bold 16px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('∞', hx, hy + 5);
+        }
+
+        // Destello final de relámpago controlado (<= 0.34)
+        if (flashAmt > 0.02) {
+          ctx.fillStyle = `rgba(224, 242, 254, ${flashAmt * 0.85})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        ctx.restore();
+      }
+
+      // ================= NOVELA GRÁFICA CAPÍTULO 5 =================
+      const vnCap5Canvas = document.getElementById('vnCap5Canvas');
+      const vnSceneCounter = document.getElementById('vnSceneCounter');
+      const vnWillpowerScore = document.getElementById('vnWillpowerScore');
+      const vnCap5Progress = document.getElementById('vnCap5Progress');
+      const vnLocationTag = document.getElementById('vnLocationTag');
+      const vnDialogueArea = document.getElementById('vnDialogueArea');
+      const vnSpeakerBadge = document.getElementById('vnSpeakerBadge');
+      const vnTapHint = document.getElementById('vnTapHint');
+      const vnTextBody = document.getElementById('vnTextBody');
+      const vnChoicesStack = document.getElementById('vnChoicesStack');
+      const vnPrevBtn = document.getElementById('vnPrevBtn');
+      const vnNextBtn = document.getElementById('vnNextBtn');
+      const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
+
+      let artStage = null;
+      let currentPreset = 'couple_closeup';
+
+      try {
+        if (window.AnimeArtEngine && typeof AnimeArtEngine.mount === 'function') {
+          artStage = AnimeArtEngine.mount('vnCap5Canvas', {
+            preset: 'couple_closeup',
+            width: 680,
+            height: 330,
+            seed: 20261209,
+            bokeh: true,
+            closeness: 0.45,
+            customOverlay: drawStormBedroomOverlay
+          });
+        }
+      } catch (err) {
+        console.warn('Error montando AnimeArtEngine en Día 9:', err);
+      }
+
+      function applySceneVisuals(sc, activeRole) {
+        visualMood.mode = sc.moodMode || 'storm_room';
+        visualMood.shadowLevel = typeof sc.shadowLevel === 'number' ? sc.shadowLevel : 0;
+        visualMood.shadowSpeaking = activeRole === 'sombra';
+        visualMood.maleExpression = sc.maleExpression || 'sad';
+        visualMood.hopeSpark = typeof sc.hopeSpark === 'number' ? sc.hopeSpark : 0.15;
+
+        if (sc.triggerThunder) {
+          visualMood.lightningPulse = 0.36;
+          playThunderRumble();
+        }
+
+        if (!artStage || !window.AnimeArtEngine) return;
+        const targetPreset = sc.preset || 'couple_closeup';
+        const targetSubject = sc.moodMode === 'dream_memory' ? 'couple_closeup' : 'solo_male_storm';
+
+        if (targetPreset !== currentPreset || artStage.config.subject !== targetSubject) {
+          currentPreset = targetPreset;
+          const base = (AnimeArtEngine.presets && AnimeArtEngine.presets[targetPreset]) || {};
+          artStage.setScene({
+            ...base,
+            subject: targetSubject,
+            fairyLights: Boolean(sc.fairyLights),
+            fireworks: false,
+            constellation: false,
+            solo: null,
+            dreamEcho: false,
+            phoneMode: null,
+            customOverlay: drawStormBedroomOverlay
+          }, { transition: true, duration: 420 });
+        }
+
+        if (sc.expression && typeof artStage.setExpression === 'function') {
+          artStage.setExpression(sc.expression);
+        }
+      }
+
+      const VN_EPISODE_5 = [
+        {
+          moodMode: 'dream_memory',
+          preset: 'couple_closeup',
+          fairyLights: true,
+          expression: 'smile',
+          shadowLevel: 0,
+          hopeSpark: 0,
+          location: '3:14 AM • Último Eco del Sueño',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Todavía resonaban en su mente las luces cálidas de la feria, la radio nocturna y esa mañana luminosa donde creyó que todo ya estaba junto a ella…»'
+        },
+        {
+          moodMode: 'dream_memory',
+          preset: 'couple_closeup',
+          fairyLights: true,
+          expression: 'surprised',
+          triggerThunder: true,
+          shadowLevel: 0,
+          hopeSpark: 0,
+          location: '¡CRACK! • Relámpago',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«De repente, un relámpago blanco parte el cielo en dos. El sonido ensordecedor de un trueno sacude las ventanas y hace trizas el escenario dorado en mil pedazos.»'
+        },
+        {
+          moodMode: 'storm_room',
+          preset: 'star_observatory',
+          maleExpression: 'shock',
+          triggerThunder: true,
+          shadowLevel: 0.15,
+          hopeSpark: 0.08,
+          location: '3:15 AM • Habitación Real',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Él abre los ojos de golpe, respirando agitadamente. No hay mirador, ni velitas encendidas, ni sol de mañana… solo el golpeteo helado de la lluvia contra el vidrio y cuatro paredes en penumbra.»'
+        },
+        {
+          moodMode: 'storm_room',
+          preset: 'star_observatory',
+          maleExpression: 'sad',
+          shadowLevel: 0.25,
+          hopeSpark: 0.08,
+          location: 'Silencio y Lluvia',
+          speaker: 'Él', role: 'el',
+          text: '«¿Todo fue un sueño…? La feria, el autocine, incluso el despertar de ayer… todo pasó únicamente dentro de mi cabeza mientras dormía.»'
+        },
+        {
+          moodMode: 'storm_room',
+          preset: 'star_observatory',
+          maleExpression: 'sad',
+          shadowLevel: 0.55,
+          hopeSpark: 0.05,
+          location: 'Penumbra en lo Alto',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Mira alrededor de su cuarto vacío. El frío de la madrugada se cuela por la ventana y, en lo alto del techo, las sombras empiezan a reunirse formando una silueta oscura y pesada.»'
+        },
+        {
+          moodMode: 'storm_room',
+          preset: 'star_observatory',
+          maleExpression: 'shock',
+          shadowLevel: 0.92,
+          hopeSpark: 0.04,
+          location: 'La Voz de Arriba',
+          speaker: 'Sombra', role: 'sombra',
+          text: '«“Por fin abriste los ojos de verdad. Mira tu habitación: no hay nadie a tu lado. Siempre inventas mundos bonitos para no aceptar que estás solo.”»'
+        },
+        {
+          moodMode: 'storm_room',
+          preset: 'star_observatory',
+          maleExpression: 'sad',
+          shadowLevel: 0.88,
+          hopeSpark: 0.10,
+          location: 'Decisión 01 • Frente a la Soledad',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'La voz oscura desde arriba retumba junto con la tormenta, intentando convencerlo de que todo su esfuerzo es inútil. ¿Cómo reacciona Él?',
+          choices: [
+            {
+              label: '🌧️ Apretarse el pecho en silencio y aceptar que duele despertar solo',
+              tag: 'Reconoció en silencio lo duro que es despertar solo',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«No voy a mentirme: despertar en este cuarto vacío después de soñar tan bonito pega fuerte…»',
+              bonus: 15
+            },
+            {
+              label: '⚡ Alzar la mirada hacia la sombra sin bajar la cabeza',
+              tag: 'Alzó la mirada sin dejarse intimidar por la sombra',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Podrás llenar este cuarto de oscuridad, pero no vas a borrar lo que sentí en cada uno de esos sueños.»',
+              bonus: 25
+            }
+          ]
+        },
+        {
+          moodMode: 'storm_room',
+          preset: 'star_observatory',
+          maleExpression: 'sad',
+          shadowLevel: 0.95,
+          hopeSpark: 0.06,
+          location: 'Susurro Oscuro',
+          speaker: 'Sombra', role: 'sombra',
+          text: '«“¿De qué te sirve recordar algo que no ocurrió? Cuando pase la lluvia seguirás en el mismo lugar, hablando solo con tus propios pensamientos.”»'
+        },
+        {
+          moodMode: 'flashback_echo',
+          preset: 'star_observatory',
+          maleExpression: 'tender',
+          triggerThunder: true,
+          shadowLevel: 0.65,
+          hopeSpark: 0.32,
+          location: 'Flashback • Destello en la Memoria',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Otro relámpago ilumina el cuarto por un segundo. En ese destello vuelven a brillar los recuerdos reales: su risa, el 8 de agosto, cada detalle que ha ido guardando para ella.»'
+        },
+        {
+          moodMode: 'flashback_echo',
+          preset: 'star_observatory',
+          maleExpression: 'determined',
+          shadowLevel: 0.72,
+          hopeSpark: 0.42,
+          location: 'Decisión 02 • Sueño vs. Verdad',
+          speaker: 'Él', role: 'el',
+          text: 'Mirando esos destellos dorados que sobreviven en medio de la tormenta, ¿qué le responde a la Sombra?',
+          choices: [
+            {
+              label: '🕯️ "Los escenarios fueron sueños, pero lo que siento por ella es completamente real"',
+              tag: 'Defendió que lo que siente por ella es real',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«La feria y las velitas nacieron en mi mente, sí… pero nacieron porque ella existe y me importa de verdad.»',
+              bonus: 25
+            },
+            {
+              label: '∞ "Aunque hoy esté en este cuarto solo, cada capítulo que escribo va hacia ella"',
+              tag: 'Reafirmó que cada capítulo va hacia ella',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«No necesito que el mundo mágico sea real para saber que quiero verla sonreír en este.»',
+              bonus: 25
+            }
+          ]
+        },
+        {
+          moodMode: 'storm_room',
+          preset: 'star_observatory',
+          maleExpression: 'determined',
+          shadowLevel: 0.82,
+          hopeSpark: 0.48,
+          location: 'El Último Intento de la Sombra',
+          speaker: 'Sombra', role: 'sombra',
+          text: '«“¿Y si ella ni siquiera imagina todo lo que piensas cuando se apaga la luz? Ríndete antes de que el silencio te pese más.”»'
+        },
+        {
+          moodMode: 'flashback_echo',
+          preset: 'star_observatory',
+          maleExpression: 'tender',
+          shadowLevel: 0.48,
+          hopeSpark: 0.68,
+          location: 'Una Luz que No se Apaga',
+          speaker: 'Él', role: 'el',
+          text: '«“No lo hago esperando que me salve de la tormenta… lo hago porque quererla bien me recuerda quién soy incluso en mis noches más frías.”»'
+        },
+        {
+          moodMode: 'flashback_echo',
+          preset: 'star_observatory',
+          maleExpression: 'determined',
+          shadowLevel: 0.35,
+          hopeSpark: 0.80,
+          location: 'Decisión 03 • Contra la Soledad',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'A medida que pronuncia esas palabras, la silueta oscura en el techo empieza a perder fuerza. ¿Qué decisión toma Él antes de volver a cerrar los ojos?',
+          choices: [
+            {
+              label: '✍️ Seguir construyendo este calendario día tras día hasta el 24 de diciembre',
+              tag: 'Decidió seguir construyendo el calendario hasta el 24',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Aunque me toque cruzar diez tormentas más, voy a llegar hasta el último día con el corazón entero.»',
+              bonus: 25
+            },
+            {
+              label: '💙 Guardar este momento difícil como prueba de que nada lo detiene',
+              tag: 'Convirtió la noche difícil en fuerza',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Si pude resistir esta noche solo, nada va a apagar lo que estoy construyendo.»',
+              bonus: 25
+            }
+          ]
+        },
+        {
+          moodMode: 'flashback_echo',
+          preset: 'star_observatory',
+          maleExpression: 'tender',
+          shadowLevel: 0.14,
+          hopeSpark: 0.90,
+          location: '3:42 AM • La Tormenta Cede',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Los truenos se alejan hacia el horizonte y la lluvia se vuelve una llovizna tranquila. La sombra de arriba se disuelve en los rincones, derrotada por una pequeña luz dorada que sigue encendida.»'
+        },
+        {
+          moodMode: 'flashback_echo',
+          preset: 'star_observatory',
+          maleExpression: 'tender',
+          shadowLevel: 0.06,
+          hopeSpark: 1.0,
+          location: 'Decisión 04 • Promesa en la Madrugada',
+          speaker: 'Él', role: 'el',
+          text: 'Antes de que termine la noche del 9 de diciembre, ¿qué pensamiento deja guardado para cuando ella lea este capítulo?',
+          choices: [
+            {
+              label: '🌟 "Incluso cuando la realidad se pone oscura, pensar en ti vuelve a encender la luz"',
+              tag: 'Dejó el mensaje de que pensar en ella enciende la luz',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Porque hay personas que iluminan incluso sin estar físicamente en la habitación.»',
+              bonus: 20
+            },
+            {
+              label: '∞ "Ninguna sombra puede contra algo que nace con sinceridad"',
+              tag: 'Selló que ninguna sombra vence la sinceridad',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«La tormenta ya pasó… y seguimos aquí, un día más cerca.»',
+              bonus: 20
+            }
+          ]
+        },
+        {
+          moodMode: 'flashback_echo',
+          preset: 'star_observatory',
+          maleExpression: 'tender',
+          shadowLevel: 0,
+          hopeSpark: 1.0,
+          location: '✨ Fin del Capítulo 5',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«FIN DEL CAPÍTULO 5: “ECOS EN LA TORMENTA”. La habitación sigue en silencio, pero ya no se siente vacía: una chispa real sobrevivió a la oscuridad. Continuará en el Día 10 🕯️»'
+        }
+      ];
+
+      let cap5Idx = 0;
+      let cap5Willpower = 100;
+      let cap5TypingTimer = null;
+      let cap5IsTyping = false;
+      let cap5FullText = '';
+      let cap5AwaitingChoice = false;
+      let cap5DynamicReply = null;
+
+      function triggerBrowserDownload(url, filename) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      function typeCap5Text(text, role, speakerName) {
+        clearInterval(cap5TypingTimer);
+        cap5FullText = text;
+        cap5IsTyping = true;
+        vnTextBody.textContent = '';
+        vnTextBody.className = 'vn-text-body'
+          + (role === 'narrador' ? ' narrador-style' : '')
+          + (role === 'sombra' ? ' sombra-style' : '');
+        vnTapHint.textContent = 'Toca para completar ▸';
+
+        let i = 0;
+        cap5TypingTimer = setInterval(() => {
+          i += 1;
+          const ch = text.charAt(i - 1);
+          vnTextBody.textContent = text.slice(0, i);
+
+          if (soundEngine) {
+            const voiceWho = role === 'sombra' ? 'Él' : speakerName;
+            soundEngine.speakCharacter(voiceWho, ch);
+          }
+
+          if (i >= text.length) {
+            clearInterval(cap5TypingTimer);
+            cap5IsTyping = false;
+            if (artStage && typeof artStage.stopSpeech === 'function') {
+              artStage.stopSpeech();
+            }
+            vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          }
+        }, 22);
+      }
+
+      function renderCap5Scene() {
+        const total = VN_EPISODE_5.length;
+        const sc = VN_EPISODE_5[cap5Idx];
+        const active = cap5DynamicReply || sc;
+
+        vnSceneCounter.textContent = `Escena ${cap5Idx + 1} / ${total}`;
+        vnWillpowerScore.textContent = `🕯️ Luz interior: ${cap5Willpower}%`;
+        vnCap5Progress.style.width = `${Math.round(((cap5Idx + 1) / total) * 100)}%`;
+        vnLocationTag.textContent = sc.location;
+
+        vnSpeakerBadge.textContent = active.speaker;
+        vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
+
+        applySceneVisuals(sc, active.role);
+
+        vnChoicesStack.innerHTML = '';
+        if (!cap5DynamicReply && sc.choices && sc.choices.length) {
+          cap5AwaitingChoice = true;
+          vnNextBtn.disabled = true;
+          sc.choices.forEach((ch) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vn-choice-opt';
+            btn.textContent = ch.label;
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              startDayMusic();
+              cap5Willpower = Math.min(200, cap5Willpower + ch.bonus);
+              cap5AwaitingChoice = false;
+              vnNextBtn.disabled = false;
+              cap5DynamicReply = {
+                speaker: ch.replySpeaker,
+                role: ch.replyRole,
+                text: ch.replyText
+              };
+              if (!day9State.cap5Choices.includes(ch.tag)) {
+                day9State.cap5Choices.push(ch.tag);
+                persistDay9();
+              }
+              if (soundEngine) soundEngine.playSFX('choice');
+              renderCap5Scene();
+            });
+            vnChoicesStack.appendChild(btn);
+          });
+        } else {
+          cap5AwaitingChoice = false;
+          vnNextBtn.disabled = false;
+        }
+
+        vnPrevBtn.disabled = cap5Idx === 0 && !cap5DynamicReply;
+        vnNextBtn.textContent = cap5Idx === total - 1 ? '🔄 Volver a ver Cap. 5' : 'Siguiente escena ▶';
+
+        typeCap5Text(active.text, active.role, active.speaker);
+
+        if (cap5Idx === total - 1 && !day9State.cap5Completed) {
+          day9State.cap5Completed = true;
+          persistDay9();
+          if (soundEngine) soundEngine.playSFX('hearts');
+        }
+      }
+
+      function advanceCap5() {
+        startDayMusic();
+        if (cap5IsTyping) {
+          clearInterval(cap5TypingTimer);
+          cap5IsTyping = false;
+          if (artStage && typeof artStage.stopSpeech === 'function') {
+            artStage.stopSpeech();
+          }
+          vnTextBody.textContent = cap5FullText;
+          vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          return;
+        }
+        if (cap5AwaitingChoice) return;
+        if (cap5DynamicReply) cap5DynamicReply = null;
+
+        if (cap5Idx < VN_EPISODE_5.length - 1) {
+          cap5Idx += 1;
+          if (soundEngine) soundEngine.playSFX('next');
+          renderCap5Scene();
+        } else {
+          cap5Idx = 0;
+          renderCap5Scene();
+        }
+      }
+
+      vnDialogueArea.addEventListener('click', advanceCap5);
+      vnNextBtn.addEventListener('click', advanceCap5);
+      vnPrevBtn.addEventListener('click', () => {
+        startDayMusic();
+        if (cap5DynamicReply) {
+          cap5DynamicReply = null;
+          renderCap5Scene();
+          return;
+        }
+        if (cap5Idx > 0) {
+          cap5Idx -= 1;
+          renderCap5Scene();
+        }
+      });
+
+      vnSnapshotBtn.addEventListener('click', () => {
+        const dataUrl = (artStage && typeof artStage.exportSnapshot === 'function')
+          ? artStage.exportSnapshot(`Día 9 • Ecos en la Tormenta • Luz interior ${cap5Willpower}%`)
+          : vnCap5Canvas.toDataURL('image/png');
+        triggerBrowserDownload(dataUrl, `dia-9-ecos-en-la-tormenta-escena-${cap5Idx + 1}.png`);
+        if (soundEngine) soundEngine.playSFX('hearts');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') advanceCap5();
+      });
+
+      renderCap5Scene();
+
+      window.addEventListener('pagehide', () => {
+        if (artStage && typeof artStage.destroy === 'function') {
+          artStage.destroy();
+          artStage = null;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
