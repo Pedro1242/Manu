@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>9 de Diciembre • Ecos en la Tormenta</title>
+  <title>09 de Diciembre • Cuando Cae la Tormenta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -21,14 +21,12 @@
 
     :root {
       --storm-cyan: #7dd3fc;
-      --storm-blue: #38bdf8;
-      --shadow-crimson: #fb7185;
-      --shadow-deep: #be123c;
-      --hope-gold: #fbbf24;
-      --storm-card-bg: linear-gradient(168deg, rgba(7, 11, 26, 0.96), rgba(20, 13, 34, 0.97));
+      --storm-electric: #38bdf8;
+      --storm-amber: #fbbf24;
+      --storm-crimson: #fb7185;
+      --storm-card-bg: linear-gradient(166deg, rgba(6, 10, 24, 0.97), rgba(16, 14, 32, 0.98));
     }
 
-    /* ================= FONDO TORMENTA ELÉCTRICA & SOLEDAD ================= */
     .storm-sky-backdrop {
       position: fixed;
       inset: 0;
@@ -36,9 +34,9 @@
       pointer-events: none;
       background:
         radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 46%),
-        radial-gradient(circle at 80% 24%, rgba(190, 18, 60, 0.16) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(30, 41, 59, 0.36) 0%, transparent 58%),
-        linear-gradient(180deg, #030612 0%, #0a1026 44%, #141129 78%, #070914 100%);
+        radial-gradient(circle at 80% 24%, rgba(99, 102, 241, 0.13) 0%, transparent 48%),
+        radial-gradient(circle at 50% 86%, rgba(244, 63, 94, 0.11) 0%, transparent 56%),
+        linear-gradient(180deg, #030612 0%, #0a1024 48%, #121228 80%, #050814 100%);
     }
 
     #cursedCanvas {
@@ -50,17 +48,20 @@
       z-index: 2;
     }
 
-    /* ================= TARJETA DE HISTORIETA ================= */
     .storm-section-card {
       max-width: 820px;
       margin: 0 auto 30px;
       padding: 22px 16px 24px;
       border-radius: 28px;
       background: var(--storm-card-bg);
-      border: 1.5px solid rgba(125, 211, 252, 0.32);
+      border: 1.5px solid rgba(125, 211, 252, 0.34);
       box-shadow: 0 24px 58px rgba(0, 0, 0, 0.86);
       box-sizing: border-box;
       position: relative;
+    }
+
+    .storm-section-card.crimson-border {
+      border-color: rgba(251, 113, 133, 0.38);
     }
 
     .sec-pill {
@@ -72,14 +73,20 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(125, 211, 252, 0.36);
+      border: 1px solid rgba(125, 211, 252, 0.38);
       color: #bae6fd;
       margin-bottom: 8px;
     }
 
+    .sec-pill.crimson {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(251, 113, 133, 0.42);
+      color: #fecdd3;
+    }
+
     .sec-title {
       font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2.8vw, 1.82rem);
+      font-size: clamp(1.3rem, 2.8vw, 1.84rem);
       color: #ffffff;
       margin-bottom: 6px;
       text-align: center;
@@ -98,21 +105,21 @@
       padding: 11px 18px;
       border-radius: 999px;
       border: 1.5px solid #7dd3fc;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.28));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(99, 102, 241, 0.30));
       color: #ffffff;
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
       user-select: none;
       touch-action: manipulation;
     }
 
     .action-btn:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 0 24px rgba(125, 211, 252, 0.34);
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.36);
     }
 
     .action-btn:active:not(:disabled) {
@@ -120,29 +127,29 @@
     }
 
     .action-btn:disabled {
-      opacity: 0.45;
+      opacity: 0.46;
       cursor: not-allowed;
     }
 
-    .action-btn.gold {
-      border-color: #fbbf24;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(56, 189, 248, 0.28));
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+    .action-btn.electric {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.30), rgba(244, 63, 94, 0.24));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.24);
     }
 
     .action-btn.subtle {
       border-color: rgba(148, 163, 184, 0.36);
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.82);
       box-shadow: none;
     }
 
-    /* ================= MARCO DE NOVELA GRÁFICA CAPÍTULO 5 ================= */
+    /* ================= ACTO 01: NOVELA GRÁFICA CAPÍTULO 5 (120FPS) ================= */
     .cinema-screen-frame {
       max-width: 720px;
       margin: 0 auto;
       border-radius: 24px;
-      background: linear-gradient(180deg, #050817 0%, #120d24 100%);
-      border: 2px solid rgba(125, 211, 252, 0.4);
+      background: linear-gradient(180deg, #040714 0%, #0f1328 100%);
+      border: 2px solid rgba(125, 211, 252, 0.42);
       overflow: hidden;
     }
 
@@ -153,7 +160,7 @@
       align-items: center;
       gap: 8px;
       padding: 11px 16px;
-      background: rgba(4, 7, 18, 0.96);
+      background: rgba(3, 6, 18, 0.96);
       border-bottom: 1px solid rgba(125, 211, 252, 0.24);
       font-size: 0.78rem;
       font-weight: 700;
@@ -168,14 +175,14 @@
     .vn-progress-fill {
       height: 100%;
       width: 6.25%;
-      background: linear-gradient(90deg, #38bdf8, #fb7185, #fbbf24);
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #fb7185);
       transition: width 0.35s ease;
     }
 
     .cinema-canvas-wrap {
       position: relative;
       width: 100%;
-      background: #040714;
+      background: #030612;
       border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -183,7 +190,7 @@
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 680 / 330;
+      aspect-ratio: 680 / 340;
       touch-action: pan-y;
     }
 
@@ -193,12 +200,17 @@
       right: 12px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(4, 7, 20, 0.88);
-      border: 1px solid rgba(125, 211, 252, 0.4);
+      background: rgba(3, 6, 18, 0.90);
+      border: 1px solid rgba(125, 211, 252, 0.44);
       color: #bae6fd;
       font-size: 0.72rem;
       font-weight: 600;
       pointer-events: none;
+    }
+
+    .scene-location-badge.shadow-mode {
+      border-color: rgba(251, 113, 133, 0.48);
+      color: #fecdd3;
     }
 
     .vn-dialogue-area {
@@ -228,11 +240,10 @@
       color: #7dd3fc;
     }
 
-    .vn-speaker-badge.sombra {
+    .vn-speaker-badge.reflejo {
       background: rgba(190, 18, 60, 0.28);
       border-color: rgba(251, 113, 133, 0.62);
       color: #fda4af;
-      box-shadow: 0 0 14px rgba(190, 18, 60, 0.35);
     }
 
     .vn-speaker-badge.narrador {
@@ -245,7 +256,7 @@
       font-size: 0.96rem;
       color: #f8fafc;
       line-height: 1.66;
-      min-height: 72px;
+      min-height: 74px;
     }
 
     .vn-text-body.narrador-style {
@@ -253,9 +264,8 @@
       color: #e2e8f0;
     }
 
-    .vn-text-body.sombra-style {
+    .vn-text-body.reflejo-style {
       color: #fecdd3;
-      text-shadow: 0 0 12px rgba(225, 29, 72, 0.28);
     }
 
     .vn-choices-stack {
@@ -270,8 +280,8 @@
       text-align: left;
       padding: 12px 15px;
       border-radius: 16px;
-      border: 1.5px solid rgba(125, 211, 252, 0.42);
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.26), rgba(76, 5, 25, 0.30));
+      border: 1.5px solid rgba(125, 211, 252, 0.44);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.65), rgba(30, 41, 59, 0.48));
       color: #ffffff;
       font-family: inherit;
       font-size: 0.88rem;
@@ -283,8 +293,8 @@
     .vn-choice-opt:hover,
     .vn-choice-opt:active {
       transform: translateX(4px);
-      border-color: #fbbf24;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(251, 191, 36, 0.22));
+      border-color: #fb7185;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(244, 63, 94, 0.22));
     }
 
     .cinema-footer-controls {
@@ -294,11 +304,170 @@
       align-items: center;
       gap: 8px;
       padding: 12px 16px 14px;
-      background: rgba(4, 7, 18, 0.95);
+      background: rgba(3, 6, 18, 0.96);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* ================= ACTO 02: ESTABILIZA LA SEÑAL EN EL APAGÓN ================= */
+    .surge-hud-bar {
+      max-width: 680px;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(6, 10, 26, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .surge-hud-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #bae6fd;
+    }
+
+    .surge-hud-pill.amber {
+      color: #fde68a;
+    }
+
+    .surge-hud-pill.crimson {
+      color: #fecdd3;
+    }
+
+    .surge-canvas-wrap {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(125, 211, 252, 0.38);
+      background: #040714;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .surge-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 680 / 320;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .surge-start-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(4, 7, 20, 0.78);
+      backdrop-filter: blur(5px);
+      transition: opacity 0.35s ease;
+    }
+
+    .surge-start-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .surge-overlay-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #e0f2fe;
+    }
+
+    .surge-overlay-sub {
+      max-width: 450px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .surge-controls-row {
+      max-width: 680px;
+      margin: 12px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .surge-feedback-line {
+      font-size: 0.84rem;
+      color: #bae6fd;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .storm-logs-grid {
+      max-width: 680px;
+      margin: 16px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .storm-log-card {
+      padding: 12px 11px;
+      border-radius: 16px;
+      background: rgba(6, 10, 26, 0.85);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      text-align: left;
+      transition: all 0.35s ease;
+    }
+
+    .storm-log-card.unlocked {
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.14), rgba(244, 63, 94, 0.10));
+      border: 1px solid rgba(125, 211, 252, 0.48);
+    }
+
+    .log-card-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .log-card-icon {
+      font-size: 1.15rem;
+    }
+
+    .log-card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+
+    .storm-log-card:not(.unlocked) .log-card-title {
+      color: #94a3b8;
+    }
+
+    .log-card-text {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .storm-log-card:not(.unlocked) .log-card-text {
+      color: #64748b;
+      font-style: italic;
+    }
+
     @media (max-width: 720px) {
+      .storm-logs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .storm-section-card {
         padding: 18px 12px 20px;
       }
@@ -307,6 +476,12 @@
       }
       .vn-text-body {
         font-size: 0.92rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .storm-logs-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -330,7 +505,7 @@
   <div class="ambient-layer" aria-hidden="true">
     <div class="floating-icon icon-1">⛈️</div>
     <div class="floating-icon icon-2">⚡</div>
-    <div class="floating-icon icon-3">🌧️</div>
+    <div class="floating-icon icon-3">🪞</div>
     <div class="floating-icon icon-4">∞</div>
   </div>
 
@@ -347,28 +522,28 @@
           alt="Satoru Gojo"
         />
       </div>
-      <span class="day-eyebrow">09 de Diciembre • Día 09</span>
-      <h1 class="day-title">Ecos en la Tormenta</h1>
+      <span class="day-eyebrow">09 de Diciembre • Día 09 • La Tormenta</span>
+      <h1 class="day-title">Cuando Cae la Tormenta</h1>
       <p class="day-intro-lead">
-        A las tres de la madrugada, un relámpago corta el último rastro del sueño y lo deja a solas en un cuarto frío, con los pendientes sobre la mesa y una sombra en el techo dispuesta a cobrarle cada duda ⛈️⚡
+        Las nubes negras que cerraron la mañana del Día 8 descargan todo su peso sobre la ciudad. Entre apagones, líneas de emergencia y su propio reflejo en el cristal mojado, ya no queda dónde esconderse ⛈️⚡
       </p>
     </header>
 
-    <!-- LA HISTORIETA — CAPÍTULO 5: "ECOS EN LA TORMENTA" -->
+    <!-- ACTO 01: NOVELA GRÁFICA — CAPÍTULO 5: "CUANDO CAE LA TORMENTA" (120FPS) -->
     <section class="storm-section-card" id="actChapter5">
       <div style="text-align:center;">
-        <span class="sec-pill">Novela Gráfica • Capítulo 5</span>
+        <span class="sec-pill">Acto 01 • Novela Gráfica 120fps • Capítulo 5</span>
       </div>
-      <h2 class="sec-title">Capítulo 5: "Ecos en la Tormenta"</h2>
+      <h2 class="sec-title">Capítulo 5: "Cuando Cae la Tormenta"</h2>
       <p class="sec-desc">
-        Toca los diálogos para recorrer los 8 encuadres de la madrugada, escucha lo que dice la sombra desde el techo y decide cómo responde Él ⚡
+        Del aguacero que parte la tarde al cara a cara con su propia sombra en el vidrio. Toca los diálogos para avanzar ⚡
       </p>
 
       <div class="cinema-screen-frame">
         <div class="cinema-topbar">
-          <span style="color:#7dd3fc;">⛈️ CAPÍTULO 5 • REALIDAD Y SOMBRA</span>
+          <span style="color:#7dd3fc;" id="vnArcLabel">⛈️ TORMENTA • DÍA 9</span>
           <span style="color:#cbd5e1;" id="vnSceneCounter">Escena 1 / 16</span>
-          <span style="color:#fde68a;" id="vnWillpowerScore">⚡ Temple: 100%</span>
+          <span style="color:#fda4af;" id="vnTensionHud">⚡ Tensión: 20%</span>
         </div>
 
         <div class="vn-progress-track">
@@ -376,8 +551,8 @@
         </div>
 
         <div class="cinema-canvas-wrap">
-          <canvas id="vnCap5Canvas" width="680" height="330"></canvas>
-          <div class="scene-location-badge" id="vnLocationTag">03:14 AM • Grieta en el sueño</div>
+          <canvas id="vnCap5Canvas" width="680" height="340"></canvas>
+          <div class="scene-location-badge" id="vnLocationTag">09 Dic • 02:15 PM • Ventanal</div>
         </div>
 
         <div class="vn-dialogue-area" id="vnDialogueArea">
@@ -392,9 +567,44 @@
         <div class="cinema-footer-controls">
           <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
           <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal del Capítulo 5 en PNG">📸 Postal Día 9</button>
-          <button type="button" class="action-btn gold" id="vnNextBtn">Siguiente escena ▶</button>
+          <button type="button" class="action-btn electric" id="vnNextBtn">Siguiente escena ▶</button>
         </div>
       </div>
+    </section>
+
+    <!-- ACTO 02: SOSTÉN LA SEÑAL EN EL APAGÓN -->
+    <section class="storm-section-card crimson-border" id="actStormHold">
+      <div style="text-align:center;">
+        <span class="sec-pill crimson">Acto 02 • Pulso en el Apagón</span>
+      </div>
+      <h2 class="sec-title">Sostén la Línea Bajo la Tormenta</h2>
+      <p class="sec-desc">
+        Toca los <strong>6 nodos críticos</strong> antes de que las descargas eléctricas tumben el sistema, evitando las sobrecargas rojas.
+      </p>
+
+      <div class="surge-hud-bar">
+        <span class="surge-hud-pill" id="surgeCountHud">⚡ Nodos: 0 / 6</span>
+        <span class="surge-hud-pill amber" id="surgeTimerHud">⏱️ Tiempo: 45s</span>
+        <span class="surge-hud-pill crimson" id="surgeStatusHud">En espera</span>
+      </div>
+
+      <div class="surge-canvas-wrap">
+        <canvas id="stormSurgeCanvas" width="680" height="320"></canvas>
+        <div class="surge-start-overlay" id="surgeStartOverlay">
+          <h3 class="surge-overlay-title" id="surgeOverlayTitle">09:35 PM • Descarga sobre la red</h3>
+          <p class="surge-overlay-sub" id="surgeOverlaySub">
+            Estabiliza los 6 nodos (🌧️, 🕯️, 💻, 🪞, 📱, ∞) mientras sostienes el sistema a pulso durante la madrugada.
+          </p>
+          <button type="button" class="action-btn electric" id="surgeStartBtn">⚡ Estabilizar línea</button>
+        </div>
+      </div>
+
+      <div class="surge-controls-row">
+        <span class="surge-feedback-line" id="surgeFeedbackLine">Pulsa «Estabilizar línea» para desbloquear los registros de la tormenta.</span>
+        <button type="button" class="action-btn subtle" id="surgeResetBtn">🔄 Reiniciar</button>
+      </div>
+
+      <div class="storm-logs-grid" id="stormLogsGrid"></div>
     </section>
 
     <!-- CUPONERA OFICIAL -->
@@ -424,8 +634,9 @@
         return ctx;
       }
 
-      const DAY9_KEY = 'manu_dia09_tormenta_2026_v3';
+      const DAY9_KEY = 'manu_dia09_tormenta_2026_v1';
       let day9State = {
+        stabilizedIds: [],
         cap5Completed: false,
         cap5Choices: []
       };
@@ -452,7 +663,7 @@
         a.remove();
       }
 
-      // ================= AUDIO DE FONDO + TRUENOS SINTETIZADOS =================
+      // ================= AUDIO DE FONDO + TRUENOS / DESCARGAS SINTETIZADOS =================
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
       const soundEngine = window.AnimeArtEngine ? AnimeArtEngine.sound : null;
@@ -463,8 +674,8 @@
 
       const AUDIO_TRACKS = [
         '../assets/audio/dia9.mp3',
-        '../assets/audio/dreamon.mp3',
-        '../assets/audio/pajaroamarillo.mp3'
+        '../assets/audio/dia8.mp3',
+        '../assets/audio/dreamon.mp3'
       ];
       let audioTrackIdx = 0;
 
@@ -474,7 +685,7 @@
           dayBgMusic.src = AUDIO_TRACKS[audioTrackIdx];
           dayBgMusic.load();
           if (wantBgPlay && !userPausedBg) {
-            dayBgMusic.volume = 0.54;
+            dayBgMusic.volume = 0.56;
             dayBgMusic.play().then(() => {
               isBgPlaying = true;
               audioToggle.classList.add('playing');
@@ -493,7 +704,7 @@
         if (soundEngine && soundEngine.voiceGain) {
           soundEngine.voiceGain.gain.value = 0.16;
         }
-        dayBgMusic.volume = 0.54;
+        dayBgMusic.volume = 0.56;
         dayBgMusic.play().then(() => {
           isBgPlaying = true;
           audioToggle.classList.add('playing');
@@ -520,7 +731,7 @@
       });
 
       let stormAudioCtx = null;
-      function playThunderRumble() {
+      function playStormSfx(type, stepIdx = 0) {
         if (userPausedBg) return;
         try {
           if (!stormAudioCtx) {
@@ -529,44 +740,74 @@
           }
           if (!stormAudioCtx) return;
           if (stormAudioCtx.state === 'suspended') stormAudioCtx.resume().catch(() => {});
-
           const now = stormAudioCtx.currentTime;
-          const dur = 1.35;
-          const sr = stormAudioCtx.sampleRate;
-          const buf = stormAudioCtx.createBuffer(1, sr * dur, sr);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < data.length; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sr * 0.45));
+
+          if (type === 'thunder') {
+            const dur = 1.2;
+            const sr = stormAudioCtx.sampleRate;
+            const buf = stormAudioCtx.createBuffer(1, sr * dur, sr);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < data.length; i++) {
+              const env = Math.exp(-i / (sr * 0.42));
+              data[i] = (Math.random() * 2 - 1) * env;
+            }
+            const src = stormAudioCtx.createBufferSource();
+            src.buffer = buf;
+
+            const filter = stormAudioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(260, now);
+            filter.frequency.exponentialRampToValueAtTime(65, now + dur);
+
+            const gain = stormAudioCtx.createGain();
+            gain.gain.setValueAtTime(0.28, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(stormAudioCtx.destination);
+            src.start(now);
+          } else if (type === 'stabilize') {
+            const notes = [440, 493.88, 554.37, 587.33, 659.25, 739.99];
+            const f = notes[stepIdx % notes.length];
+            [f, f * 1.5].forEach((freq, idx) => {
+              const osc = stormAudioCtx.createOscillator();
+              const g = stormAudioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.04);
+              g.gain.setValueAtTime(0.0001, now + idx * 0.04);
+              g.gain.linearRampToValueAtTime(0.09, now + idx * 0.04 + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.04 + 0.34);
+              osc.connect(g);
+              g.connect(stormAudioCtx.destination);
+              osc.start(now + idx * 0.04);
+              osc.stop(now + idx * 0.04 + 0.36);
+            });
+          } else if (type === 'overload') {
+            const osc = stormAudioCtx.createOscillator();
+            const g = stormAudioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(92, now + 0.22);
+            g.gain.setValueAtTime(0.12, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+            osc.connect(g);
+            g.connect(stormAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.25);
           }
-
-          const src = stormAudioCtx.createBufferSource();
-          src.buffer = buf;
-
-          const filter = stormAudioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(240, now);
-          filter.frequency.exponentialRampToValueAtTime(75, now + dur);
-
-          const gain = stormAudioCtx.createGain();
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.28, now + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-          src.connect(filter);
-          filter.connect(gain);
-          gain.connect(stormAudioCtx.destination);
-          src.start(now);
         } catch (e) {}
       }
 
-      // ================= NOVELA GRÁFICA CAPÍTULO 5 (8 ENCUADRES DISTINTOS) =================
+      // ================= ACTO 01: MOTOR DE ANIMACIÓN 120FPS — CAPÍTULO 5 =================
       const vnCap5Canvas = document.getElementById('vnCap5Canvas');
       const VN_W = 680;
-      const VN_H = 330;
+      const VN_H = 340;
       const vnCtx = setupHiDPICanvas(vnCap5Canvas, VN_W, VN_H);
 
+      const vnArcLabel = document.getElementById('vnArcLabel');
       const vnSceneCounter = document.getElementById('vnSceneCounter');
-      const vnWillpowerScore = document.getElementById('vnWillpowerScore');
+      const vnTensionHud = document.getElementById('vnTensionHud');
       const vnCap5Progress = document.getElementById('vnCap5Progress');
       const vnLocationTag = document.getElementById('vnLocationTag');
       const vnDialogueArea = document.getElementById('vnDialogueArea');
@@ -578,15 +819,55 @@
       const vnNextBtn = document.getElementById('vnNextBtn');
       const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
 
-      let lightningPulse = 0;
-      let cameraShake = 0;
+      const anim = {
+        time: 0,
+        pointerX: 0,
+        pointerY: 0,
+        targetPointerX: 0,
+        targetPointerY: 0,
+        camZoom: 1.0,
+        targetZoom: 1.0,
+        shake: 0,
+        blinkTimer: 2.1,
+        blinkAmount: 0,
+        fadeAlpha: 0,
+        lightningFlash: 0,
+        lightningTimer: 3.4,
+        boltPoints: [],
+        rain: Array.from({ length: 82 }, (_, i) => ({
+          x: (i * 43) % VN_W,
+          y: (i * 59) % VN_H,
+          len: 13 + (i % 5) * 4,
+          spd: 320 + (i % 4) * 60,
+          layer: i % 3
+        }))
+      };
 
-      const rainStreaks = Array.from({ length: 48 }, (_, i) => ({
-        x: (i * 41) % VN_W,
-        y: (i * 59) % VN_H,
-        len: 12 + (i % 5) * 4,
-        spd: 230 + (i % 4) * 50
-      }));
+      vnCap5Canvas.addEventListener('pointermove', (e) => {
+        const rect = vnCap5Canvas.getBoundingClientRect();
+        anim.targetPointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        anim.targetPointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      });
+      vnCap5Canvas.addEventListener('pointerleave', () => {
+        anim.targetPointerX = 0;
+        anim.targetPointerY = 0;
+      });
+
+      function triggerLightning(withSound = false) {
+        anim.lightningFlash = 0.92;
+        anim.shake = Math.max(anim.shake, 7);
+        const startX = 140 + Math.random() * 400;
+        let cx = startX;
+        let cy = 0;
+        const pts = [{ x: cx, y: cy }];
+        while (cy < 210) {
+          cy += 22 + Math.random() * 24;
+          cx += (Math.random() - 0.5) * 44;
+          pts.push({ x: cx, y: cy });
+        }
+        anim.boltPoints = pts;
+        if (withSound) playStormSfx('thunder');
+      }
 
       function rRect(ctx, x, y, w, h, r) {
         const rad = Math.min(r, w / 2, h / 2);
@@ -599,14 +880,16 @@
         ctx.closePath();
       }
 
-      // Personaje masculino solo (expresiones: 'shock' | 'grim' | 'dry' | 'focus' | 'steady')
-      function drawSoloMale(ctx, cx, cy, scale, expr, speaking, lookUp, t) {
+      // Dibujo animado de Él en plena tormenta
+      function drawMaleStorm(ctx, cx, cy, scale, expr, speaking, lookX, lookY, t, blink, rimColor = 'rgba(125, 211, 252, 0.55)') {
+        const breath = Math.sin(t * 2.5) * 1.9;
+        const hairSway = Math.sin(t * 3.4 + 0.3) * 3.1;
         ctx.save();
-        ctx.translate(cx, cy + Math.sin(t * 2.3) * 1.3);
+        ctx.translate(cx, cy + breath);
         ctx.scale(scale, scale);
 
-        // Chaqueta oscura
-        ctx.fillStyle = '#0f172a';
+        // Sudadera / chaqueta oscura
+        ctx.fillStyle = '#0a0f1f';
         ctx.strokeStyle = '#020617';
         ctx.lineWidth = 1.8;
         ctx.beginPath();
@@ -618,8 +901,8 @@
         ctx.fill();
         ctx.stroke();
 
-        // Camiseta interior gris
-        ctx.fillStyle = '#334155';
+        // Camiseta interior
+        ctx.fillStyle = '#1e293b';
         ctx.beginPath();
         ctx.moveTo(-16, 32);
         ctx.lineTo(16, 32);
@@ -628,8 +911,8 @@
         ctx.closePath();
         ctx.fill();
 
-        // Luz fría de tormenta en el hombro
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.48)';
+        // Luz de relámpago / monitor en el borde
+        ctx.strokeStyle = rimColor;
         ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.moveTo(-58, 116);
@@ -637,11 +920,8 @@
         ctx.stroke();
 
         // Cuello
-        ctx.fillStyle = '#c89e8c';
+        ctx.fillStyle = '#c49886';
         ctx.fillRect(-9, 12, 18, 22);
-
-        ctx.save();
-        if (lookUp) ctx.rotate(-0.07);
 
         // Cabeza
         ctx.fillStyle = '#64748b';
@@ -649,7 +929,7 @@
         ctx.arc(0, -14, 30, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#e2beae';
+        ctx.fillStyle = '#dfbaaa';
         ctx.strokeStyle = '#5c3a30';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -662,44 +942,53 @@
         ctx.fill();
         ctx.stroke();
 
+        // Ojeras de desvelo acumulado
+        ctx.strokeStyle = 'rgba(71, 85, 105, 0.50)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(-6, -1, 5.2, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(14, -1, 5.8, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
         // Ojos
-        const pupilDy = lookUp ? -1.5 : 0.2;
         [[-7, -5], [13, -5]].forEach(([ex, ey], idx) => {
           const erx = idx === 0 ? 4.6 : 5.4;
-          const ery = expr === 'shock' ? 5.7 : (expr === 'dry' ? 3.8 : 4.4);
+          const baseEry = expr === 'shock' ? 5.7 : (expr === 'bitter' ? 3.8 : 4.4);
+          const ery = Math.max(0.6, baseEry * (1 - blink));
+
           ctx.fillStyle = '#f8fafc';
           ctx.beginPath();
           ctx.ellipse(ex, ey, erx, ery, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = expr === 'focus' || expr === 'steady' ? '#38bdf8' : '#0284c7';
-          ctx.beginPath();
-          ctx.arc(ex + 1.2, ey + pupilDy, ery * 0.62, 0, Math.PI * 2);
-          ctx.fill();
+          if (blink < 0.75) {
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath();
+            ctx.arc(ex + lookX, ey + lookY, ery * 0.62, 0, Math.PI * 2);
+            ctx.fill();
 
-          ctx.fillStyle = '#090d1a';
-          ctx.beginPath();
-          ctx.arc(ex + 1.3, ey + pupilDy, ery * 0.3, 0, Math.PI * 2);
-          ctx.fill();
+            ctx.fillStyle = '#090d1a';
+            ctx.beginPath();
+            ctx.arc(ex + lookX, ey + lookY, ery * 0.3, 0, Math.PI * 2);
+            ctx.fill();
 
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(ex + 2.3, ey + pupilDy - 1.3, 1.2, 0, Math.PI * 2);
-          ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ex + lookX + 1.1, ey + lookY - 1.2, 1.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
 
-          // Cejas
           ctx.strokeStyle = '#1e293b';
           ctx.lineWidth = 1.9;
           ctx.beginPath();
-          if (expr === 'grim' || expr === 'focus') {
-            ctx.moveTo(ex - erx, ey - ery - (idx === 0 ? 3.2 : 1.0));
-            ctx.lineTo(ex + erx, ey - ery - (idx === 0 ? 1.0 : 3.2));
-          } else if (expr === 'dry') {
-            ctx.moveTo(ex - erx, ey - ery - 1.8);
-            ctx.lineTo(ex + erx, ey - ery - 2.6);
+          if (expr === 'grim' || expr === 'focus' || expr === 'tense') {
+            ctx.moveTo(ex - erx, ey - baseEry - (idx === 0 ? 3.2 : 1.0));
+            ctx.lineTo(ex + erx, ey - baseEry - (idx === 0 ? 1.0 : 3.2));
           } else {
-            ctx.moveTo(ex - erx, ey - ery - 3.2);
-            ctx.lineTo(ex + erx, ey - ery - 3.2);
+            ctx.moveTo(ex - erx, ey - baseEry - 2.4);
+            ctx.lineTo(ex + erx, ey - baseEry - 2.4);
           }
           ctx.stroke();
         });
@@ -707,22 +996,22 @@
         // Boca
         ctx.strokeStyle = '#5c3a30';
         ctx.lineWidth = 1.6;
-        const mOpen = speaking ? (0.4 + 0.6 * Math.abs(Math.sin(t * 16))) : 0;
+        const mOpen = speaking ? (0.35 + 0.65 * Math.abs(Math.sin(t * 16))) : 0;
         if (mOpen > 0.2) {
           ctx.fillStyle = '#7f1d1d';
           ctx.beginPath();
           ctx.ellipse(5, 11.5, 3.2, 1.3 + mOpen * 1.8, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
-        } else if (expr === 'dry' || expr === 'steady') {
+        } else if (expr === 'bitter') {
           ctx.beginPath();
-          ctx.moveTo(0, 12);
-          ctx.quadraticCurveTo(6, 12.2, 12, 9.8);
+          ctx.moveTo(0, 12.2);
+          ctx.quadraticCurveTo(6, 10.6, 12, 12.4);
           ctx.stroke();
         } else {
           ctx.beginPath();
           ctx.moveTo(0, 12);
-          ctx.lineTo(10, 11.6);
+          ctx.lineTo(10, 11.7);
           ctx.stroke();
         }
 
@@ -734,334 +1023,297 @@
         ctx.moveTo(-29, -12);
         ctx.bezierCurveTo(-32, -38, -14, -52, 4, -51);
         ctx.bezierCurveTo(22, -50, 31, -35, 28, -12);
-        ctx.lineTo(20, -18);
-        ctx.lineTo(13, -10);
+        ctx.lineTo(20 + hairSway * 0.4, -18);
+        ctx.lineTo(13 + hairSway * 0.3, -10);
         ctx.lineTo(5, -20);
-        ctx.lineTo(-3, -9);
+        ctx.lineTo(-3 - hairSway * 0.3, -9);
         ctx.lineTo(-12, -19);
-        ctx.lineTo(-21, -10);
+        ctx.lineTo(-21 - hairSway * 0.4, -10);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
         ctx.restore();
-        ctx.restore();
       }
 
-      // Sombra en el techo (densidad 0..1, speaking bool)
-      function drawCeilingShadow(ctx, sx, sy, scale, density, speaking, t) {
-        if (density <= 0.03) return;
-        const pulse = speaking ? (1 + 0.08 * Math.sin(t * 15)) : (1 + 0.03 * Math.sin(t * 3));
+      // Silueta oscura de "Reflejo" en el cristal de la ventana
+      function drawShadowReflection(ctx, cx, cy, scale, speaking, t, blink) {
+        const floatY = Math.sin(t * 2.2) * 2.2;
         ctx.save();
-        ctx.translate(sx, sy);
-        ctx.scale(scale, scale);
-        ctx.globalAlpha = Math.min(0.96, density);
+        ctx.translate(cx, cy + floatY);
+        ctx.scale(-scale, scale); // Mirando en espejo hacia Él
 
-        const darkAura = ctx.createRadialGradient(0, 0, 10, 0, 0, 185 * pulse);
-        darkAura.addColorStop(0, 'rgba(3, 2, 10, 0.96)');
-        darkAura.addColorStop(0.55, 'rgba(76, 5, 25, 0.56)');
-        darkAura.addColorStop(1, 'rgba(3, 2, 10, 0)');
-        ctx.fillStyle = darkAura;
+        // Aura carmesí tenue
+        const aura = ctx.createRadialGradient(0, 10, 10, 0, 10, 115);
+        aura.addColorStop(0, 'rgba(244, 63, 94, 0.24)');
+        aura.addColorStop(1, 'rgba(244, 63, 94, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(-120, -100, 240, 240);
+
+        // Silueta translúcida
+        ctx.globalAlpha = 0.84;
+        ctx.fillStyle = '#090614';
+        ctx.strokeStyle = 'rgba(251, 113, 133, 0.55)';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.arc(0, 0, 185 * pulse, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#05030d';
-        ctx.strokeStyle = speaking ? '#fb7185' : '#881337';
-        ctx.lineWidth = speaking ? 2.1 : 1.2;
-
-        ctx.beginPath();
-        ctx.moveTo(-98, -75);
-        ctx.quadraticCurveTo(-76, 5, -32, 34);
-        ctx.quadraticCurveTo(-88, 56, -128 + Math.sin(t * 2.6) * 8, 88);
-        ctx.quadraticCurveTo(-72, 66, -18, 50);
-        ctx.quadraticCurveTo(10, 72, 38, 52);
-        ctx.quadraticCurveTo(70, 84, 96 + Math.cos(t * 2.3) * 7, 108);
-        ctx.quadraticCurveTo(78, 58, 64, 24);
-        ctx.quadraticCurveTo(96, -20, 118, -75);
+        ctx.moveTo(-58, 128);
+        ctx.bezierCurveTo(-54, 62, -44, 38, -24, 32);
+        ctx.lineTo(24, 32);
+        ctx.bezierCurveTo(44, 38, 54, 62, 58, 128);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Ojos afilados carmesí
-        const eyeGlow = speaking ? 1 : 0.72;
-        ctx.fillStyle = `rgba(251, 113, 133, ${eyeGlow})`;
+        // Cabeza y cabello en sombra con contorno carmesí
         ctx.beginPath();
-        ctx.moveTo(-24, 10);
-        ctx.lineTo(-8, 17);
-        ctx.lineTo(-21, 20);
-        ctx.closePath();
+        ctx.arc(0, -14, 28, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
 
-        ctx.beginPath();
-        ctx.moveTo(16, 10);
-        ctx.lineTo(0, 17);
-        ctx.lineTo(13, 20);
-        ctx.closePath();
-        ctx.fill();
+        // Ojos encendidos en carmesí/cian en el reflejo
+        [[-7, -5], [13, -5]].forEach(([ex, ey]) => {
+          const ery = Math.max(0.6, 3.8 * (1 - blink));
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, 4.4, ery, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Boca al hablar
+        if (speaking) {
+          ctx.fillStyle = '#fda4af';
+          ctx.beginPath();
+          ctx.ellipse(4, 11, 3.2, 1.5 + Math.abs(Math.sin(t * 17)) * 2, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         ctx.restore();
       }
 
-      // 8 ENCUADRES VISUALES COMPLETAMENTE DISTINTOS PARA EL CAPÍTULO 5
-      function renderStormArtboard(artType, expr, speaking, shadowDensity, t) {
+      function drawStormRain(ctx, intensity = 1) {
+        ctx.strokeStyle = `rgba(186, 230, 253, ${0.28 * intensity})`;
+        for (let i = 0; i < anim.rain.length; i++) {
+          const r = anim.rain[i];
+          ctx.lineWidth = r.layer === 2 ? 1.5 : 1.0;
+          ctx.beginPath();
+          ctx.moveTo(r.x, r.y);
+          ctx.lineTo(r.x - 5 - r.layer, r.y + r.len);
+          ctx.stroke();
+        }
+      }
+
+      function drawLightningOverlay(ctx) {
+        if (anim.lightningFlash <= 0.01) return;
+        ctx.save();
+        ctx.fillStyle = `rgba(224, 242, 254, ${anim.lightningFlash * 0.28})`;
+        ctx.fillRect(0, 0, VN_W, VN_H);
+
+        if (anim.boltPoints.length > 1) {
+          ctx.strokeStyle = `rgba(224, 242, 254, ${anim.lightningFlash})`;
+          ctx.lineWidth = 2.6;
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.moveTo(anim.boltPoints[0].x, anim.boltPoints[0].y);
+          for (let i = 1; i < anim.boltPoints.length; i++) {
+            ctx.lineTo(anim.boltPoints[i].x, anim.boltPoints[i].y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function renderChapter5Frame(sc, active, isSpeaking, dt) {
+        const t = anim.time;
+        const px = anim.pointerX;
+        const py = anim.pointerY;
+
         vnCtx.save();
         vnCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
 
-        if (cameraShake > 0.2) {
-          vnCtx.translate((Math.random() - 0.5) * cameraShake, (Math.random() - 0.5) * cameraShake);
-          cameraShake *= 0.86;
+        vnCtx.translate(VN_W * 0.5, VN_H * 0.5);
+        vnCtx.scale(anim.camZoom, anim.camZoom);
+        vnCtx.translate(-VN_W * 0.5, -VN_H * 0.5);
+
+        if (anim.shake > 0.2) {
+          vnCtx.translate((Math.random() - 0.5) * anim.shake, (Math.random() - 0.5) * anim.shake);
+          anim.shake *= Math.pow(0.05, dt);
         }
 
-        vnCtx.clearRect(0, 0, VN_W, VN_H);
+        vnCtx.clearRect(-20, -20, VN_W + 40, VN_H + 40);
 
-        const autoFlash = Math.sin(t * 1.9) > 0.986 ? 0.26 : 0;
-        const flashAmt = Math.min(0.45, Math.max(lightningPulse, autoFlash));
-        if (lightningPulse > 0.01) lightningPulse *= 0.88;
+        const art = sc.art;
+        const expr = active.expr || sc.expr || 'tense';
 
-        if (artType === 'dream_rift') {
-          // 1. Grieta en el sueño: eco de la feria y frecuencia FM quebrándose por un rayo
-          const g = vnCtx.createLinearGradient(0, 0, VN_W, VN_H);
-          g.addColorStop(0, '#131738');
-          g.addColorStop(0.5, '#1e1636');
-          g.addColorStop(1, '#060919');
-          vnCtx.fillStyle = g;
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Rueda en penumbra a la izquierda
-          vnCtx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
-          vnCtx.lineWidth = 2.2;
-          vnCtx.beginPath();
-          vnCtx.arc(175, 172, 86, 0, Math.PI * 2);
-          vnCtx.stroke();
-          for (let k = 0; k < 10; k++) {
-            const a = (Math.PI * 2 * k) / 10 + t * 0.22;
-            vnCtx.beginPath();
-            vnCtx.moveTo(175, 172);
-            vnCtx.lineTo(175 + Math.cos(a) * 86, 172 + Math.sin(a) * 86);
-            vnCtx.stroke();
-          }
-
-          // Onda de radio FM a la derecha
-          vnCtx.strokeStyle = 'rgba(125, 211, 252, 0.34)';
-          vnCtx.lineWidth = 2;
-          vnCtx.beginPath();
-          for (let x = 385; x <= 620; x += 6) {
-            const y = 170 + Math.sin(x * 0.08 + t * 5) * 22;
-            if (x === 385) vnCtx.moveTo(x, y);
-            else vnCtx.lineTo(x, y);
-          }
-          vnCtx.stroke();
-
-          // Rayo central partiendo el sueño
-          vnCtx.strokeStyle = '#e0f2fe';
-          vnCtx.lineWidth = 3;
-          vnCtx.beginPath();
-          vnCtx.moveTo(348, 0);
-          vnCtx.lineTo(324, 92);
-          vnCtx.lineTo(366, 152);
-          vnCtx.lineTo(312, 238);
-          vnCtx.lineTo(352, VN_H);
-          vnCtx.stroke();
-        } else if (artType === 'lightning_wake') {
-          // 2. Despertar brusco a las 03:14 AM con ventana de lluvia detrás
-          const bg = vnCtx.createLinearGradient(0, 0, 0, VN_H);
-          bg.addColorStop(0, '#030612');
-          bg.addColorStop(1, '#0c1428');
-          vnCtx.fillStyle = bg;
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Ventana con tormenta a la izquierda
-          vnCtx.save();
-          rRect(vnCtx, 42, 24, 215, 192, 10);
-          vnCtx.clip();
-          vnCtx.fillStyle = flashAmt > 0.08 ? '#1d4ed8' : '#060c1f';
-          vnCtx.fillRect(42, 24, 215, 192);
-          if (flashAmt > 0.06) {
-            vnCtx.strokeStyle = '#e0f2fe';
-            vnCtx.lineWidth = 2.4;
-            vnCtx.beginPath();
-            vnCtx.moveTo(165, 26);
-            vnCtx.lineTo(142, 82);
-            vnCtx.lineTo(170, 96);
-            vnCtx.lineTo(132, 165);
-            vnCtx.stroke();
-          }
-          vnCtx.strokeStyle = 'rgba(186, 230, 253, 0.36)';
-          vnCtx.lineWidth = 1.2;
-          for (let i = 0; i < 24; i++) {
-            const r = rainStreaks[i];
-            const rx = 42 + ((r.x + t * 55) % 215);
-            const ry = 24 + ((r.y + t * r.spd) % 192);
-            vnCtx.beginPath();
-            vnCtx.moveTo(rx, ry);
-            vnCtx.lineTo(rx - 4, ry + r.len);
-            vnCtx.stroke();
-          }
-          vnCtx.restore();
-          vnCtx.strokeStyle = '#1e293b';
-          vnCtx.lineWidth = 4;
-          rRect(vnCtx, 42, 24, 215, 192, 10);
-          vnCtx.stroke();
-
-          // Cama + reloj 03:14 AM
-          vnCtx.fillStyle = '#111827';
-          rRect(vnCtx, 175, 224, 340, 88, 16);
-          vnCtx.fill();
-
-          vnCtx.fillStyle = '#020617';
-          vnCtx.fillRect(536, 196, 86, 26);
-          vnCtx.font = '700 13px monospace';
-          vnCtx.textAlign = 'center';
-          vnCtx.fillStyle = '#38bdf8';
-          vnCtx.fillText('03:14 AM', 579, 213);
-
-          drawSoloMale(vnCtx, 360, 200, 1.02, expr, speaking, false, t);
-        } else if (artType === 'ceiling_shadow') {
-          // 3. Contrapicado: Él mirando hacia el rincón oscuro del techo donde nace la sombra
-          const bg = vnCtx.createLinearGradient(0, 0, VN_W, VN_H);
-          bg.addColorStop(0, '#050816');
-          bg.addColorStop(1, '#120718');
-          vnCtx.fillStyle = bg;
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Vigas diagonales del techo dando perspectiva
-          vnCtx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
-          vnCtx.lineWidth = 3;
-          vnCtx.beginPath();
-          vnCtx.moveTo(0, 68);
-          vnCtx.lineTo(VN_W, 18);
-          vnCtx.moveTo(0, 145);
-          vnCtx.lineTo(VN_W, 88);
-          vnCtx.stroke();
-
-          drawSoloMale(vnCtx, 235, 214, 1.06, expr, speaking, true, t);
-          drawCeilingShadow(vnCtx, 495, 82, 1.08, shadowDensity, speaking, t);
-        } else if (artType === 'shadow_confrontation') {
-          // 4. Plano dividido de confrontación: Él (frío azul) vs Sombra (carmesí)
-          vnCtx.fillStyle = '#060c1f';
-          vnCtx.fillRect(0, 0, VN_W * 0.52, VN_H);
-          vnCtx.fillStyle = '#120514';
-          vnCtx.fillRect(VN_W * 0.52, 0, VN_W * 0.48, VN_H);
-
-          // Línea diagonal de fractura entre ambos
-          vnCtx.strokeStyle = 'rgba(251, 113, 133, 0.45)';
-          vnCtx.lineWidth = 2;
-          vnCtx.beginPath();
-          vnCtx.moveTo(VN_W * 0.54, 0);
-          vnCtx.lineTo(VN_W * 0.48, VN_H);
-          vnCtx.stroke();
-
-          drawSoloMale(vnCtx, 195, 202, 1.08, expr, speaking, true, t);
-          drawCeilingShadow(vnCtx, 505, 112, 1.15, shadowDensity, speaking, t);
-        } else if (artType === 'lightning_flashback') {
-          // 5. Relámpago iluminando el escritorio real + símbolo ∞ tenue en el vidrio
-          vnCtx.fillStyle = '#050918';
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Ventana derecha con el símbolo ∞ grabado en el vaho
-          vnCtx.fillStyle = flashAmt > 0.08 ? '#1e3a8a' : '#091126';
-          rRect(vnCtx, 420, 28, 216, 176, 12);
-          vnCtx.fill();
-          vnCtx.strokeStyle = '#334155';
-          vnCtx.lineWidth = 3;
-          rRect(vnCtx, 420, 28, 216, 176, 12);
-          vnCtx.stroke();
-
-          vnCtx.font = '700 44px monospace';
-          vnCtx.textAlign = 'center';
-          vnCtx.fillStyle = `rgba(186, 230, 253, ${0.26 + flashAmt * 0.9})`;
-          vnCtx.fillText('∞', 528, 126);
-
-          // Escritorio con carpetas reales abajo
-          vnCtx.fillStyle = '#0f172a';
-          vnCtx.fillRect(365, 244, 290, 86);
-          vnCtx.fillStyle = '#334155';
-          vnCtx.fillRect(395, 230, 84, 14);
-          vnCtx.fillStyle = '#475569';
-          vnCtx.fillRect(403, 218, 72, 12);
-
-          drawSoloMale(vnCtx, 215, 200, 1.05, expr, speaking, false, t);
-          drawCeilingShadow(vnCtx, 535, 58, 0.72, shadowDensity, speaking, t);
-        } else if (artType === 'standing_defiance') {
-          // 6. Él de pie en el centro, la sombra retrocede fragmentada en las esquinas
-          const bg = vnCtx.createRadialGradient(VN_W * 0.44, VN_H * 0.55, 20, VN_W * 0.44, VN_H * 0.55, 340);
-          bg.addColorStop(0, '#0f1c3a');
-          bg.addColorStop(1, '#040712');
-          vnCtx.fillStyle = bg;
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          drawSoloMale(vnCtx, 300, 198, 1.08, expr, speaking, true, t);
-          drawCeilingShadow(vnCtx, 555, 62, 0.82, shadowDensity, speaking, t);
-        } else if (artType === 'storm_window_wide') {
-          // 7. Plano abierto frente al ventanal panorámico mirando la ciudad lluviosa
+        if (art === 'storm_window') {
+          // Ventanal azotado por la tormenta sobre Villavicencio
           const sky = vnCtx.createLinearGradient(0, 0, 0, VN_H);
-          sky.addColorStop(0, '#070d1f');
-          sky.addColorStop(0.65, '#132240');
-          sky.addColorStop(1, '#091022');
+          sky.addColorStop(0, '#040816');
+          sky.addColorStop(0.55, '#0f172a');
+          sky.addColorStop(1, '#080c1c');
           vnCtx.fillStyle = sky;
           vnCtx.fillRect(0, 0, VN_W, VN_H);
 
-          // Edificios de la ciudad bajo llovizna
-          const towers = [
-            [36, 150, 66, 180], [112, 118, 54, 212], [176, 162, 72, 168],
-            [444, 125, 64, 205], [518, 102, 76, 228], [604, 148, 58, 182]
+          // Edificios oscuros bajo nubes de tormenta
+          const buildings = [
+            [36, 140, 72, 200], [118, 108, 60, 232], [188, 155, 76, 185],
+            [420, 120, 68, 220], [498, 96, 82, 244], [590, 145, 66, 195]
           ];
-          vnCtx.fillStyle = '#050914';
-          towers.forEach(([bx, by, bw, bh]) => {
-            vnCtx.fillRect(bx, by, bw, bh);
+          vnCtx.fillStyle = '#03060f';
+          buildings.forEach(([bx, by, bw, bh]) => {
+            vnCtx.fillRect(bx - px * 7, by, bw, bh);
           });
 
-          // Lluvia tenue
-          vnCtx.strokeStyle = 'rgba(125, 211, 252, 0.25)';
-          vnCtx.lineWidth = 1.1;
-          for (let i = 0; i < 30; i++) {
-            const r = rainStreaks[i];
-            const rx = (r.x + t * 40) % VN_W;
-            const ry = (r.y + t * (r.spd * 0.7)) % VN_H;
-            vnCtx.beginPath();
-            vnCtx.moveTo(rx, ry);
-            vnCtx.lineTo(rx - 3, ry + 10);
-            vnCtx.stroke();
-          }
+          drawLightningOverlay(vnCtx);
+          drawStormRain(vnCtx, 1.35);
 
+          // Marco del ventanal
           vnCtx.strokeStyle = '#1e293b';
           vnCtx.lineWidth = 6;
-          vnCtx.strokeRect(20, 14, VN_W - 40, VN_H - 28);
+          vnCtx.strokeRect(20, 12, VN_W - 40, VN_H - 24);
 
-          drawSoloMale(vnCtx, 340, 202, 1.02, expr, speaking, false, t);
-          drawCeilingShadow(vnCtx, 590, 46, 0.55, shadowDensity, false, t);
-        } else {
-          // 8. dawn_aftermath: 04:02 AM, cuarto en calma y limpio antes del amanecer
-          const g = vnCtx.createLinearGradient(0, 0, 0, VN_H);
-          g.addColorStop(0, '#070d1e');
-          g.addColorStop(1, '#111b33');
-          vnCtx.fillStyle = g;
+          drawMaleStorm(vnCtx, 330 + px * 5, 204, 1.04, expr, isSpeaking, 1.2, 0.2, t, anim.blinkAmount);
+        } else if (art === 'mirror_shadow') {
+          // Cara a cara con "Reflejo" en el cristal empapado durante el apagón
+          vnCtx.fillStyle = '#030612';
           vnCtx.fillRect(0, 0, VN_W, VN_H);
 
-          // Primera claridad azul pálido en la ventana
-          vnCtx.fillStyle = '#16284c';
-          rRect(vnCtx, 48, 30, 190, 175, 10);
-          vnCtx.fill();
-          vnCtx.strokeStyle = '#334155';
-          vnCtx.lineWidth = 3;
-          rRect(vnCtx, 48, 30, 190, 175, 10);
+          drawLightningOverlay(vnCtx);
+          drawStormRain(vnCtx, 1.1);
+
+          // Cristal divisor diagonal / vertical
+          vnCtx.fillStyle = 'rgba(125, 211, 252, 0.06)';
+          vnCtx.fillRect(348, 0, 6, VN_H);
+          vnCtx.strokeStyle = 'rgba(186, 230, 253, 0.36)';
+          vnCtx.lineWidth = 2;
+          vnCtx.beginPath();
+          vnCtx.moveTo(351, 0);
+          vnCtx.lineTo(351, VN_H);
           vnCtx.stroke();
 
-          // Reloj marcando 04:02 AM
-          vnCtx.fillStyle = '#020617';
-          vnCtx.fillRect(532, 198, 92, 26);
-          vnCtx.font = '700 13px monospace';
-          vnCtx.textAlign = 'center';
-          vnCtx.fillStyle = '#bae6fd';
-          vnCtx.fillText('04:02 AM', 578, 215);
+          // Él a la izquierda, su Reflejo (la sombra) a la derecha
+          drawMaleStorm(vnCtx, 210 + px * 5, 204, 1.05, expr, isSpeaking && active.role === 'el', 2.4, 0, t, anim.blinkAmount);
+          drawShadowReflection(vnCtx, 475 - px * 6, 204, 1.02, isSpeaking && active.role === 'reflejo', t, anim.blinkAmount);
+        } else if (art === 'phone_glow_dark') {
+          // Teléfono iluminado en el cuarto a oscuras durante el apagón
+          vnCtx.fillStyle = '#030510';
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
 
-          drawSoloMale(vnCtx, 340, 200, 1.04, expr, speaking, false, t);
+          const glow = vnCtx.createRadialGradient(465, 170, 10, 465, 170, 225);
+          glow.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+          glow.addColorStop(1, 'rgba(3, 5, 16, 0)');
+          vnCtx.fillStyle = glow;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          drawMaleStorm(vnCtx, 200 + px * 5, 204, 1.05, expr, isSpeaking, 2.2, 0.4, t, anim.blinkAmount);
+
+          // Smartphone
+          vnCtx.fillStyle = '#1e293b';
+          rRect(vnCtx, 382, 42, 170, 258, 22);
+          vnCtx.fill();
+          vnCtx.fillStyle = '#070b1a';
+          rRect(vnCtx, 391, 54, 152, 234, 16);
+          vnCtx.fill();
+
+          vnCtx.font = '700 10px monospace';
+          vnCtx.textAlign = 'left';
+          vnCtx.fillStyle = '#7dd3fc';
+          vnCtx.fillText('19:12 • BATERÍA 28% • SIN LUZ', 402, 76);
+
+          vnCtx.fillStyle = 'rgba(244, 63, 94, 0.14)';
+          rRect(vnCtx, 401, 104, 132, 46, 10);
+          vnCtx.fill();
+          vnCtx.font = '600 9.5px sans-serif';
+          vnCtx.fillStyle = '#fda4af';
+          vnCtx.fillText('32h sin mensajes nuevos', 410, 124);
+          vnCtx.fillStyle = '#94a3b8';
+          vnCtx.fillText('Último borrador eliminado', 410, 140);
+
+          vnCtx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+          rRect(vnCtx, 401, 170, 132, 76, 12);
+          vnCtx.fill();
+          vnCtx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
+          vnCtx.lineWidth = 1.2;
+          rRect(vnCtx, 401, 170, 132, 76, 12);
+          vnCtx.stroke();
+
+          vnCtx.fillStyle = '#e0f2fe';
+          vnCtx.fillText('¿Sigues huyendo en', 410, 194);
+          vnCtx.fillText('tu cabeza o vas a', 410, 211);
+          vnCtx.fillText('afrontar la calle?', 410, 228);
+        } else if (art === 'server_rain_desk') {
+          // Escritorio iluminado solo por el UPS y la terminal en plena tormenta nocturna
+          vnCtx.fillStyle = '#030611';
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          drawLightningOverlay(vnCtx);
+
+          drawMaleStorm(vnCtx, 212 + px * 5, 204, 1.05, expr, isSpeaking, 2.0, 0.3, t, anim.blinkAmount);
+
+          // Escritorio
+          vnCtx.fillStyle = '#0f172a';
+          vnCtx.fillRect(0, 274, VN_W, 66);
+          vnCtx.strokeStyle = '#38bdf8';
+          vnCtx.lineWidth = 1.5;
+          vnCtx.beginPath();
+          vnCtx.moveTo(0, 274);
+          vnCtx.lineTo(VN_W, 274);
+          vnCtx.stroke();
+
+          // Monitor / Portátil con métricas en tiempo real
+          vnCtx.fillStyle = '#1e293b';
+          rRect(vnCtx, 342, 148, 186, 122, 10);
+          vnCtx.fill();
+          vnCtx.fillStyle = '#070b19';
+          vnCtx.fillRect(351, 157, 168, 102);
+
+          vnCtx.font = '700 10px monospace';
+          vnCtx.textAlign = 'left';
+          vnCtx.fillStyle = '#38bdf8';
+          vnCtx.fillText('UPS ACTIVO • NODO VILLAVO', 362, 178);
+
+          // Onda de latido del servidor
+          vnCtx.strokeStyle = '#fb7185';
+          vnCtx.lineWidth = 1.6;
+          vnCtx.beginPath();
+          for (let sx = 0; sx < 144; sx += 4) {
+            const sy = 206 + Math.sin(t * 9 + sx * 0.14) * 8;
+            if (sx === 0) vnCtx.moveTo(362 + sx, sy);
+            else vnCtx.lineTo(362 + sx, sy);
+          }
+          vnCtx.stroke();
+
+          vnCtx.fillStyle = '#cbd5e1';
+          vnCtx.fillText('SOSTENIENDO SERVICIO: 38H', 362, 236);
+          vnCtx.fillStyle = '#fde68a';
+          vnCtx.fillText('TORMENTA EXTERNA: SEVERA', 362, 251);
+        } else {
+          // city_storm_night: 11:50 PM — El aguacero empapando la ciudad hacia el Día 10
+          const bg = vnCtx.createLinearGradient(0, 0, 0, VN_H);
+          bg.addColorStop(0, '#02050f');
+          bg.addColorStop(0.58, '#0b1328');
+          bg.addColorStop(1, '#050814');
+          vnCtx.fillStyle = bg;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Luces borrosas de la ciudad mojada abajo
+          for (let l = 0; l < 16; l++) {
+            const lx = 32 + l * 42 - px * 8;
+            const ly = 248 + (l % 4) * 18;
+            vnCtx.fillStyle = l % 3 === 0 ? 'rgba(251, 113, 133, 0.25)' : 'rgba(56, 189, 248, 0.24)';
+            vnCtx.beginPath();
+            vnCtx.arc(lx, ly, 6 + (l % 3) * 3, 0, Math.PI * 2);
+            vnCtx.fill();
+          }
+
+          drawStormRain(vnCtx, 1.5);
+          drawMaleStorm(vnCtx, 340 + px * 5, 204, 1.03, expr, isSpeaking, 0.8, 0.3, t, anim.blinkAmount);
         }
 
-        if (flashAmt > 0.02) {
-          vnCtx.fillStyle = `rgba(224, 242, 254, ${flashAmt * 0.78})`;
+        if (anim.fadeAlpha > 0.01) {
+          vnCtx.fillStyle = `rgba(3, 6, 18, ${anim.fadeAlpha})`;
           vnCtx.fillRect(0, 0, VN_W, VN_H);
+          anim.fadeAlpha = Math.max(0, anim.fadeAlpha - dt * 2.8);
         }
 
         vnCtx.restore();
@@ -1069,219 +1321,220 @@
 
       const VN_EPISODE_5 = [
         {
-          art: 'dream_rift',
+          art: 'storm_window',
+          expr: 'tense',
+          zoom: 1.0,
+          triggerLightning: true,
+          arcLabel: '⛈️ TORMENTA • DÍA 9',
+          location: '09 Dic • 02:15 PM • Ventanal',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Las nubes negras que asomaron al amanecer del Día 8 terminan de partirse sobre Villavicencio. Un trueno seco hace vibrar el vidrio mientras Él lleva horas encadenado al teclado sin levantar la vista.»'
+        },
+        {
+          art: 'storm_window',
+          expr: 'bitter',
+          zoom: 1.04,
+          arcLabel: '⛈️ TORMENTA • DÍA 9',
+          location: 'Sin Pausa',
+          speaker: 'Él', role: 'el',
+          text: '«Si no paro de resolver fallos, no tengo tiempo de pensar en la feria, ni en el borrador que borré ayer, ni en lo estúpido que fue quedarme dormido.»'
+        },
+        {
+          art: 'server_rain_desk',
           expr: 'shock',
-          shadowDensity: 0,
-          location: '03:13 AM • Grieta en el Sueño',
+          zoom: 1.05,
+          triggerLightning: true,
+          arcLabel: '⚡ APAGÓN • 04:40 PM',
+          location: '04:40 PM • Corte Eléctrico',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Agotado tras un día entero apagando incendios a contrarreloj, su mente vuelve a abrir por un segundo aquel paisaje de luces altas y frecuencia nocturna… hasta que un relámpago blanco parte la oscuridad en dos.»'
+          text: '«Un relámpago cae cerca del sector y la luz del cuarto se apaga de golpe. Solo quedan el pitido del respaldo de batería y el resplandor azul del monitor recortando su rostro en la penumbra.»'
         },
         {
-          art: 'lightning_wake',
-          expr: 'shock',
-          shadowDensity: 0,
-          triggerThunder: true,
-          location: '¡CRACK! • 03:14 AM',
+          art: 'mirror_shadow',
+          expr: 'tense',
+          zoom: 1.03,
+          shadowBadge: true,
+          arcLabel: '🪞 LA SOMBRA EN EL VIDRIO',
+          location: '04:43 PM • Reflejo',
           speaker: 'Narrador', role: 'narrador',
-          text: '«El estallido del trueno hace vibrar el marco de la ventana. Abre los ojos de golpe en la penumbra: no hay feria, ni tablero encendido, ni nadie al otro lado de la cama; solo lluvia diagonal golpeando el vidrio.»'
+          text: '«Al volver la mirada hacia el ventanal empapado, el relámpago ilumina su propia silueta devuelta por el cristal oscuro. Pero esa figura al otro lado del vidrio no parece cansada: lo observa con una frialdad quirúrgica.»'
         },
         {
-          art: 'lightning_wake',
-          expr: 'dry',
-          shadowDensity: 0.15,
-          location: 'Inventario de Madrugada',
-          speaker: 'Él', role: 'el',
-          text: '«Tres y cuarto de la mañana. Ocho noches construyendo mundos enteros dormido y basta un trueno para devolverme al mismo cuarto frío, con el reloj corriendo y las mismas carpetas esperando sobre la mesa.»'
+          art: 'mirror_shadow',
+          expr: 'tense',
+          zoom: 1.06,
+          shadowBadge: true,
+          arcLabel: '🪞 LA SOMBRA EN EL VIDRIO',
+          location: 'Voz Interior',
+          speaker: 'Reflejo', role: 'reflejo',
+          text: '«“Deja de mentirte con tanto código y tanta emergencia. No estás trabajando para salvar el sistema: estás trabajando para no admitir que una mujer que ni siquiera estaba ahí te desarmó por completo.”»'
         },
         {
-          art: 'ceiling_shadow',
+          art: 'mirror_shadow',
           expr: 'grim',
-          shadowDensity: 0.65,
-          location: 'Penumbra en el Techo',
+          zoom: 1.07,
+          shadowBadge: true,
+          arcLabel: '⚡ TENSIÓN • DECISIÓN 01',
+          location: 'Decisión 01 • Cara a Cara',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Se pasa una mano por la cara y alza la vista hacia el rincón superior. En el silencio pesado entre trueno y trueno, las sombras del techo se condensan hasta formar una silueta afilada que lo observa desde arriba.»'
-        },
-        {
-          art: 'ceiling_shadow',
-          expr: 'grim',
-          shadowDensity: 0.94,
-          location: 'La Voz de Arriba',
-          speaker: 'Sombra', role: 'sombra',
-          text: '«“Por fin te quitaste la venda. Mira alrededor: pendientes sin cerrar, deudas de tiempo, silencio. Te inventas luces y estaciones de radio porque no soportas admitir que siempre terminas solo en este cuarto.”»'
-        },
-        {
-          art: 'shadow_confrontation',
-          expr: 'dry',
-          shadowDensity: 0.92,
-          location: 'Decisión 01 • El Golpe',
-          speaker: 'Narrador', role: 'narrador',
-          text: 'La voz apunta directo a su cansancio y al desorden real de su vida, usando la tormenta para amplificar cada duda. ¿Cómo reacciona Él?',
+          text: 'La lluvia golpea el vidrio entre Él y su propio reflejo. ¿Cómo le responde a esa voz?',
           choices: [
             {
-              label: '🌧️ Sostener la mirada en la oscuridad sin negar el peso real de la habitación',
-              tag: 'Aceptó el peso de la noche sin victimizarse',
-              replySpeaker: 'Él',
-              replyRole: 'el',
-              replyText: '«No voy a fingir que este cuarto no pesa. El caos de afuera es real y la soledad también… pero no eres tú quien va a dictarme qué vale la pena.»',
-              replyExpr: 'focus',
-              bonus: 20
+              label: '🧊 «Fue solo cansancio acumulado. Mañana ni me voy a acordar de ese sueño.»',
+              tag: 'Intentó negar el impacto del sueño frente a su reflejo',
+              replySpeaker: 'Reflejo',
+              replyRole: 'reflejo',
+              replyText: '«“Qué mal mientes cuando no tienes café encima. Nadie borra un mensaje tres veces por simple cansancio.”»',
+              replyExpr: 'grim',
+              tensionDelta: 25
             },
             {
-              label: '⚡ Soltar una media sonrisa irónica mirando directo al techo',
-              tag: 'Respondió a la sombra con ironía fría',
-              replySpeaker: 'Él',
-              replyRole: 'el',
-              replyText: '«Tienes buena puntería para señalar el desastre, pero llegas tarde. Ya sabía exactamente cómo estaba mi vida antes de cerrar los ojos.»',
-              replyExpr: 'dry',
-              bonus: 25
+              label: '⚡ «Sí, me descolocó. Pero inventarme historias en mi cabeza no cambia nada afuera.»',
+              tag: 'Reconoció que le afectó pero admitió que la fantasía no basta',
+              replySpeaker: 'Reflejo',
+              replyRole: 'reflejo',
+              replyText: '«“Al menos ya no te escondes. Ahora dime qué vas a hacer cuando se apague la pantalla y tengas que salir a la calle.”»',
+              replyExpr: 'tense',
+              tensionDelta: 15
             }
           ]
         },
         {
-          art: 'shadow_confrontation',
+          art: 'phone_glow_dark',
           expr: 'grim',
-          shadowDensity: 0.96,
-          location: 'Cinismo desde lo Alto',
-          speaker: 'Sombra', role: 'sombra',
-          text: '«“¿Y de qué te sirve saberlo? Cada quien carga con sus propias batallas. Mientras tú peleas contra el reloj en esta habitación, nadie va a cruzar esa puerta a rescatarte.”»'
+          zoom: 1.05,
+          arcLabel: '📱 EN LA OSCURIDAD',
+          location: '07:12 PM • Sin Luz',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Cae la noche sin que vuelva la energía. En el silencio del cuarto, el teléfono vibra sobre la madera: son solo alertas automáticas, pero su pulgar vuelve a abrir el chat vacío de Ella.»'
         },
         {
-          art: 'lightning_flashback',
+          art: 'phone_glow_dark',
+          expr: 'bitter',
+          zoom: 1.07,
+          arcLabel: '📱 EN LA OSCURIDAD',
+          location: 'Sin Filtros',
+          speaker: 'Él', role: 'el',
+          text: '«Es absurdo. En mi cabeza ya habíamos hablado hasta de cómo suena la lluvia de madrugada… y en el mundo real ni siquiera sé dónde está ahora mismo.»'
+        },
+        {
+          art: 'mirror_shadow',
+          expr: 'tense',
+          zoom: 1.06,
+          shadowBadge: true,
+          arcLabel: '🪞 ADVERTENCIA',
+          location: '07:18 PM • El Cristal',
+          speaker: 'Reflejo', role: 'reflejo',
+          text: '«“Recuérdalo bien: cuando se apaga la luz, cada quien vuelve solo a su lado de la ciudad. Si algún día la tienes enfrente bajo la lluvia, no habrá ninguna feria salvándote el silencio.”»'
+        },
+        {
+          art: 'phone_glow_dark',
           expr: 'focus',
-          shadowDensity: 0.62,
-          triggerThunder: true,
-          location: 'Destello • Sin Adornos',
+          zoom: 1.06,
+          arcLabel: '⚡ TENSIÓN • DECISIÓN 02',
+          location: 'Decisión 02 • La Pantalla',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Otro relámpago ilumina el escritorio por una fracción de segundo. En ese destello no aparece ninguna fantasía, sino memoria limpia: su carácter firme, su risa sin filtros, lo que existe fuera de cualquier sueño.»'
-        },
-        {
-          art: 'lightning_flashback',
-          expr: 'focus',
-          shadowDensity: 0.68,
-          location: 'Decisión 02 • Ilusión vs. Realidad',
-          speaker: 'Él', role: 'el',
-          text: 'Con la lluvia golpeando el cristal a su espalda, responde sin levantar la voz:',
+          text: 'La batería del teléfono baja al 28% mientras el aguacero arrecia afuera. ¿Qué hace con ese impulso de escribirle en medio del apagón?',
           choices: [
             {
-              label: '♟️ "Nunca pedí que nadie me rescatara; admirar a alguien real no es buscar un salvavidas"',
-              tag: 'Dejó claro que no busca ser rescatado',
+              label: '🔒 Guardar el teléfono lejos: no va a escribirle desde la oscuridad ni desde la ansiedad',
+              tag: 'Decidió no escribirle impulsivamente durante el apagón',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Los escenarios fueron inventos de mi cabeza, sí. Pero respetar la fuerza de alguien de verdad no tiene nada que ver con pedir ayuda.»',
+              replyText: '«Si alguna vez le digo algo, será cara a cara o a plena luz, no escondido en un apagón.»',
               replyExpr: 'focus',
-              bonus: 25
+              tensionDelta: 15
             },
             {
-              label: '⚡ "Que la feria fuera falsa no vuelve mentira el eje que me devuelve pensar en ella"',
-              tag: 'Separó la fantasía del eje real que conserva',
+              label: '✍️ Dejar una nota breve en su propio bloc para no volver a maquillarse la verdad',
+              tag: 'Anotó la verdad sin filtros para no volver a idealizar',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Puedo aceptar que todo ese decorado no existió. Lo que no voy a negar es que me recuerda quién soy cuando todo alrededor es ruido.»',
-              replyExpr: 'steady',
-              bonus: 25
+              replyText: '«“No busques refugio en lo que no ha pasado. Si la quieres cerca, atrévete a hablarle en el mundo real.”»',
+              replyExpr: 'tense',
+              tensionDelta: 20
             }
           ]
         },
         {
-          art: 'standing_defiance',
+          art: 'server_rain_desk',
+          expr: 'focus',
+          zoom: 1.04,
+          triggerLightning: true,
+          arcLabel: '🔥 PULSO EN EL APAGÓN',
+          location: '09:35 PM • Guardia Nocturna',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«A las nueve y media regresa la electricidad con un chispazo seco, seguida de una cascada de alertas críticas. Durante horas sostiene el sistema a pulso mientras el trueno sacude los techos de toda la ciudad.»'
+        },
+        {
+          art: 'server_rain_desk',
           expr: 'grim',
-          shadowDensity: 0.78,
-          location: 'Última Estocada',
-          speaker: 'Sombra', role: 'sombra',
-          text: '«“Palabras elegantes para disfrazar el cansancio. En tres horas volverán las mismas llamadas, la misma presión y el mismo silencio cuando se apague la luz.”»'
-        },
-        {
-          art: 'standing_defiance',
-          expr: 'focus',
-          shadowDensity: 0.42,
-          location: 'Sin Retroceder',
+          zoom: 1.06,
+          arcLabel: '🔥 PULSO EN EL APAGÓN',
+          location: 'Sin Descanso',
           speaker: 'Él', role: 'el',
-          text: '«“Exacto. En tres horas volverán los mismos problemas… y voy a estar de pie resolviéndolos como siempre. La diferencia es que sé exactamente qué clase de persona merece que uno dé su mejor versión.”»'
+          text: '«Treinta y ocho horas sin soltar el timón. Al menos aquí adentro, si algo se cae, sé exactamente qué comando lo levanta.»'
         },
         {
-          art: 'storm_window_wide',
-          expr: 'steady',
-          shadowDensity: 0.25,
-          location: 'Decisión 03 • Frente al Ventanal',
+          art: 'server_rain_desk',
+          expr: 'tense',
+          zoom: 1.05,
+          arcLabel: '⚡ TENSIÓN • DECISIÓN 03',
+          location: 'Decisión 03 • Madrugada',
           speaker: 'Narrador', role: 'narrador',
-          text: 'Al hablar sin retroceder un milímetro, la masa oscura del techo se adelgaza como humo contra el aire frío. ¿Qué hace Él a continuación?',
+          text: 'La tormenta entra en su fase más pesada pasada la medianoche. ¿Cómo atraviesa el tramo final de la noche?',
           choices: [
             {
-              label: '🌧️ Acercarse al ventanal y mirar la ciudad bajo el aguacero con cabeza fría',
-              tag: 'Se acercó al ventanal para mirar la tormenta despierto',
+              label: '⚡ Terminar de blindar cada servidor antes de cerrar los ojos aunque le arda la vista',
+              tag: 'Blindó todo el sistema a pulso durante la madrugada',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«No hace falta volver a dormirse para escapar. Prefiero mirar la tormenta despierto.»',
-              replyExpr: 'steady',
-              bonus: 25
+              replyText: '«Que llueva todo lo que quiera. Mañana nadie me va a volver a pillar dormido.»',
+              replyExpr: 'focus',
+              tensionDelta: 20
             },
             {
-              label: '🧭 Repasar en silencio sus prioridades antes de que empiece el ruido del día',
-              tag: 'Repasó sus prioridades antes del amanecer',
+              label: '🌧️ Apagar las luces del escritorio y escuchar el aguacero golpear el cristal en silencio',
+              tag: 'Se quedó escuchando el aguacero en silencio hasta la madrugada',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Cuando sabes qué importa y qué es puro ruido, ni la peor madrugada te desacomoda.»',
-              replyExpr: 'focus',
-              bonus: 25
+              replyText: '«Ya no queda nada de aquella feria. Solo agua cayendo sobre el asfalto.»',
+              replyExpr: 'bitter',
+              tensionDelta: 25
             }
           ]
         },
         {
-          art: 'storm_window_wide',
-          expr: 'steady',
-          shadowDensity: 0.08,
-          location: '03:52 AM • Tregua',
+          art: 'city_storm_night',
+          expr: 'tense',
+          zoom: 1.03,
+          arcLabel: '🌧️ AGUACERO DE MADRUGADA',
+          location: '11:50 PM • Ciudad Empapada',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Los truenos se alejan hacia los cerros y el aguacero cede a una llovizna fina. La sombra se repliega hacia las esquinas del techo, reducida otra vez a simple oscuridad.»'
+          text: '«El aguacero se vuelve continuo, pesado y frío, empapando cada calle y cada andén de Villavicencio durante toda la madrugada. La tormenta limpió cualquier rastro de fantasía que quedara flotando.»'
         },
         {
-          art: 'dawn_aftermath',
-          expr: 'steady',
-          shadowDensity: 0,
-          location: 'Decisión 04 • Lo que Queda en Pie',
+          art: 'city_storm_night',
+          expr: 'tense',
+          zoom: 1.05,
+          arcLabel: '🌧️ AGUACERO DE MADRUGADA',
+          location: 'Víspera del Cruce',
           speaker: 'Él', role: 'el',
-          text: 'Antes de que termine la madrugada del 9 de diciembre, ¿qué conclusión guarda para sí mismo?',
-          choices: [
-            {
-              label: '⚡ "Si algo sigue intacto después de quitarle toda la fantasía, entonces sí vale la pena"',
-              tag: 'Concluyó que lo real sobrevive sin fantasía',
-              replySpeaker: 'Él',
-              replyRole: 'el',
-              replyText: '«La tormenta ya bajó la guardia. Mañana seguimos.»',
-              replyExpr: 'steady',
-              bonus: 20
-            },
-            {
-              label: '∞ "No necesito un escenario perfecto para saber hacia dónde camino"',
-              tag: 'Reafirmó su rumbo sin necesitar un escenario perfecto',
-              replySpeaker: 'Él',
-              replyRole: 'el',
-              replyText: '«Este cuarto sigue igual, pero la cabeza está despejada. Con eso alcanza.»',
-              replyExpr: 'focus',
-              bonus: 20
-            }
-          ]
+          text: '«Mañana salgo a esa calle mojada. Y si vuelvo a verla al otro lado, se acabaron las excusas.»'
         },
         {
-          art: 'dawn_aftermath',
-          expr: 'steady',
-          shadowDensity: 0,
-          location: '04:02 AM • Silencio Limpio',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«El reloj marca las 04:02 AM. La habitación sigue fría y los pendientes siguen sobre la mesa, pero la voz de arriba ya no gobierna el silencio.»'
-        },
-        {
-          art: 'dawn_aftermath',
-          expr: 'steady',
-          shadowDensity: 0,
+          art: 'city_storm_night',
+          expr: 'tense',
+          zoom: 1.04,
+          arcLabel: '⚡ FIN DEL CAPÍTULO 5',
           location: '⚡ Fin del Capítulo 5',
           speaker: 'Narrador', role: 'narrador',
-          text: '«FIN DEL CAPÍTULO 5: “ECOS EN LA TORMENTA”. Atravesó la noche más cruda sin negar la realidad ni soltar lo que de verdad importa. Continuará en el Día 10 ⚡»'
+          text: '«FIN DEL CAPÍTULO 5: “CUANDO CAE LA TORMENTA”. El aguacero empapa la ciudad durante toda la madrugada, dejando el cristal listo para el cruce inevitable del Día 10 🌧️⚡»'
         }
       ];
 
       let cap5Idx = 0;
-      let cap5Willpower = 100;
+      let cap5Tension = 20;
       let cap5TypingTimer = null;
       let cap5IsTyping = false;
       let cap5FullText = '';
@@ -1291,20 +1544,64 @@
       let vnRafId = null;
 
       if ('IntersectionObserver' in window) {
-        const obs = new IntersectionObserver((entries) => {
+        const vnObs = new IntersectionObserver((entries) => {
           vnVisible = entries[0].isIntersecting;
         }, { threshold: 0.05 });
-        obs.observe(vnCap5Canvas);
+        vnObs.observe(vnCap5Canvas);
       }
 
+      // Bucle maestro a 120fps con delta-time
+      let lastVnTime = performance.now();
       function renderVnLoop(now = performance.now()) {
         vnRafId = requestAnimationFrame(renderVnLoop);
+        const dt = Math.min(Math.max((now - lastVnTime) / 1000, 0.001), 0.05);
+        lastVnTime = now;
         if (!vnVisible) return;
+
+        anim.time += dt;
+
+        // Relámpagos periódicos ambientales en escenas de tormenta
+        anim.lightningTimer -= dt;
+        if (anim.lightningTimer <= 0) {
+          const curArt = VN_EPISODE_5[cap5Idx]?.art;
+          if (curArt === 'storm_window' || curArt === 'mirror_shadow' || curArt === 'server_rain_desk') {
+            triggerLightning(false);
+          }
+          anim.lightningTimer = 4.2 + Math.random() * 4.5;
+        }
+        if (anim.lightningFlash > 0) {
+          anim.lightningFlash = Math.max(0, anim.lightningFlash - dt * 3.4);
+        }
+
+        // Lluvia continua
+        for (let i = 0; i < anim.rain.length; i++) {
+          const r = anim.rain[i];
+          r.x -= (95 + r.layer * 38) * dt;
+          r.y += r.spd * dt;
+          if (r.y > VN_H + 10) {
+            r.y = -15;
+            r.x = Math.random() * (VN_W + 80);
+          }
+          if (r.x < -20) r.x += VN_W + 40;
+        }
+
+        const lerp = 1 - Math.exp(-8 * dt);
+        anim.pointerX += (anim.targetPointerX - anim.pointerX) * lerp;
+        anim.pointerY += (anim.targetPointerY - anim.pointerY) * lerp;
+        anim.camZoom += (anim.targetZoom - anim.camZoom) * lerp;
+
+        anim.blinkTimer -= dt;
+        if (anim.blinkTimer <= 0) {
+          anim.blinkAmount = Math.min(1, anim.blinkAmount + dt * 14);
+          if (anim.blinkAmount >= 1) anim.blinkTimer = 2.5 + Math.random() * 2.2;
+        } else if (anim.blinkAmount > 0) {
+          anim.blinkAmount = Math.max(0, anim.blinkAmount - dt * 12);
+        }
+
         const sc = VN_EPISODE_5[cap5Idx];
         const active = cap5DynamicReply || sc;
-        const activeExpr = active.expr || sc.expr || 'grim';
-        const isSpeaking = cap5IsTyping && active.role === 'el';
-        renderStormArtboard(sc.art, activeExpr, isSpeaking, sc.shadowDensity || 0, now * 0.001);
+        const isSpeaking = cap5IsTyping && active.role !== 'narrador';
+        renderChapter5Frame(sc, active, isSpeaking, dt);
       }
       vnRafId = requestAnimationFrame(renderVnLoop);
 
@@ -1315,7 +1612,7 @@
         vnTextBody.textContent = '';
         vnTextBody.className = 'vn-text-body'
           + (role === 'narrador' ? ' narrador-style' : '')
-          + (role === 'sombra' ? ' sombra-style' : '');
+          + (role === 'reflejo' ? ' reflejo-style' : '');
         vnTapHint.textContent = 'Toca para completar ▸';
 
         let i = 0;
@@ -1325,7 +1622,7 @@
           vnTextBody.textContent = text.slice(0, i);
 
           if (soundEngine) {
-            const voiceWho = role === 'sombra' ? 'Él' : speakerName;
+            const voiceWho = role === 'reflejo' ? 'Él' : speakerName;
             soundEngine.speakCharacter(voiceWho, ch);
           }
 
@@ -1334,7 +1631,7 @@
             cap5IsTyping = false;
             vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
           }
-        }, 22);
+        }, 21);
       }
 
       function renderCap5Scene() {
@@ -1342,18 +1639,22 @@
         const sc = VN_EPISODE_5[cap5Idx];
         const active = cap5DynamicReply || sc;
 
+        vnArcLabel.textContent = sc.arcLabel || '⛈️ CAPÍTULO 5';
         vnSceneCounter.textContent = `Escena ${cap5Idx + 1} / ${total}`;
-        vnWillpowerScore.textContent = `⚡ Temple: ${cap5Willpower}%`;
+        vnTensionHud.textContent = `⚡ Tensión: ${Math.min(100, cap5Tension)}%`;
         vnCap5Progress.style.width = `${Math.round(((cap5Idx + 1) / total) * 100)}%`;
         vnLocationTag.textContent = sc.location;
+        vnLocationTag.className = 'scene-location-badge' + (sc.shadowBadge ? ' shadow-mode' : '');
 
         vnSpeakerBadge.textContent = active.speaker;
         vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
 
-        if (!cap5DynamicReply && sc.triggerThunder) {
-          lightningPulse = 0.42;
-          cameraShake = 6;
-          playThunderRumble();
+        anim.targetZoom = sc.zoom || 1.0;
+        if (!cap5DynamicReply) {
+          anim.fadeAlpha = 0.42;
+          if (sc.triggerLightning) {
+            triggerLightning(true);
+          }
         }
 
         vnChoicesStack.innerHTML = '';
@@ -1368,7 +1669,7 @@
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
               startDayMusic();
-              cap5Willpower = Math.min(200, cap5Willpower + ch.bonus);
+              cap5Tension = Math.min(100, cap5Tension + (ch.tensionDelta || 15));
               cap5AwaitingChoice = false;
               vnNextBtn.disabled = false;
               cap5DynamicReply = {
@@ -1399,7 +1700,6 @@
         if (cap5Idx === total - 1 && !day9State.cap5Completed) {
           day9State.cap5Completed = true;
           persistDay9();
-          if (soundEngine) soundEngine.playSFX('hearts');
         }
       }
 
@@ -1421,6 +1721,7 @@
           renderCap5Scene();
         } else {
           cap5Idx = 0;
+          cap5Tension = 20;
           renderCap5Scene();
         }
       }
@@ -1446,15 +1747,14 @@
         exportCanvas.height = vnCap5Canvas.height;
         const eCtx = exportCanvas.getContext('2d');
         eCtx.drawImage(vnCap5Canvas, 0, 0);
-        eCtx.fillStyle = 'rgba(4, 7, 19, 0.74)';
+        eCtx.fillStyle = 'rgba(3, 6, 18, 0.78)';
         eCtx.fillRect(0, exportCanvas.height - 34, exportCanvas.width, 34);
         eCtx.font = '700 16px "Plus Jakarta Sans", sans-serif';
         eCtx.fillStyle = '#bae6fd';
         eCtx.textAlign = 'right';
-        eCtx.fillText(`Día 9 • Ecos en la Tormenta • Escena ${cap5Idx + 1}/16`, exportCanvas.width - 18, exportCanvas.height - 12);
+        eCtx.fillText(`Día 9 • Cuando Cae la Tormenta • Escena ${cap5Idx + 1}/16`, exportCanvas.width - 18, exportCanvas.height - 12);
 
-        triggerBrowserDownload(exportCanvas.toDataURL('image/png'), `dia-9-ecos-en-la-tormenta-escena-${cap5Idx + 1}.png`);
-        if (soundEngine) soundEngine.playSFX('hearts');
+        triggerBrowserDownload(exportCanvas.toDataURL('image/png'), `dia-9-cuando-cae-la-tormenta-escena-${cap5Idx + 1}.png`);
       });
 
       document.addEventListener('keydown', (e) => {
@@ -1465,15 +1765,330 @@
 
       renderCap5Scene();
 
-      function cleanupDay9() {
-        if (vnRafId) {
-          cancelAnimationFrame(vnRafId);
-          vnRafId = null;
+      // ================= ACTO 02: SOSTÉN LA LÍNEA BAJO LA TORMENTA =================
+      const STORM_NODES = [
+        { id: 'aguacero', emoji: '🌧️', label: 'Aguacero', title: '02:15 PM • Primer Frente', text: 'El cielo se cierra sobre Villavicencio y borra cualquier rastro de la feria.' },
+        { id: 'apagon', emoji: '🕯️', label: 'Apagón', title: '04:40 PM • Luz de Respaldo', text: 'A oscuras con el UPS pitando, ya no hay ruido externo que lo distraiga.' },
+        { id: 'reflejo', emoji: '🪞', label: 'Reflejo', title: '04:43 PM • La Sombra', text: 'Su propio reflejo en el vidrio le recuerda que cada quien vuelve solo a su ciudad.' },
+        { id: 'bateria', emoji: '📱', label: '28% Batería', title: '07:12 PM • Sin Excusas', text: 'Decide no escribirle desde la ansiedad del apagón: si habla, será despierto.' },
+        { id: 'pulso', emoji: '💻', label: 'Guardia 38h', title: '09:35 PM • Línea Sostenida', text: 'Levanta el sistema a pulso en medio de los truenos sin volver a fallar.' },
+        { id: 'madrugada', emoji: '∞', label: 'Madrugada', title: '11:50 PM • Víspera del Día 10', text: 'La lluvia deja el asfalto listo para el cruce inevitable en el andén.' }
+      ];
+
+      const SURGE_HAZARDS = [
+        { emoji: '⚡', label: 'Descarga' },
+        { emoji: '⚠️', label: 'Caída' },
+        { emoji: '🔥', label: 'Pico' }
+      ];
+
+      const surgeCanvas = document.getElementById('stormSurgeCanvas');
+      const SURGE_W = 680;
+      const SURGE_H = 320;
+      const sCtx = setupHiDPICanvas(surgeCanvas, SURGE_W, SURGE_H);
+
+      const surgeCountHud = document.getElementById('surgeCountHud');
+      const surgeTimerHud = document.getElementById('surgeTimerHud');
+      const surgeStatusHud = document.getElementById('surgeStatusHud');
+      const surgeStartOverlay = document.getElementById('surgeStartOverlay');
+      const surgeOverlayTitle = document.getElementById('surgeOverlayTitle');
+      const surgeOverlaySub = document.getElementById('surgeOverlaySub');
+      const surgeStartBtn = document.getElementById('surgeStartBtn');
+      const surgeResetBtn = document.getElementById('surgeResetBtn');
+      const surgeFeedbackLine = document.getElementById('surgeFeedbackLine');
+      const stormLogsGrid = document.getElementById('stormLogsGrid');
+
+      let surgePlaying = false;
+      let surgeTimeLeft = 45;
+      let surgeSecondAcc = 0;
+      let surgeOrbs = [];
+      let surgeSparks = [];
+      let surgeShakeFrames = 0;
+      let surgeVisible = true;
+      let surgeRafId = null;
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          surgeVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        obs.observe(surgeCanvas);
+      }
+
+      function renderStormLogs() {
+        const doneSet = new Set(day9State.stabilizedIds);
+        surgeCountHud.textContent = `⚡ Nodos: ${doneSet.size} / 6`;
+
+        stormLogsGrid.innerHTML = STORM_NODES.map((node) => {
+          const unlocked = doneSet.has(node.id);
+          return `
+            <article class="storm-log-card ${unlocked ? 'unlocked' : ''}">
+              <div class="log-card-head">
+                <span class="log-card-icon">${unlocked ? node.emoji : '🔒'}</span>
+                <span class="log-card-title">${unlocked ? node.title : `Nodo: ${node.label}`}</span>
+              </div>
+              <p class="log-card-text">
+                ${unlocked ? node.text : 'Estabiliza este nodo antes de que la tormenta corte la señal.'}
+              </p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function spawnSurgeOrbs(resetAll = false) {
+        if (resetAll) {
+          day9State.stabilizedIds = [];
+          persistDay9();
+        }
+        const doneSet = new Set(day9State.stabilizedIds);
+        const remaining = STORM_NODES.filter((n) => !doneSet.has(n.id));
+        const pool = remaining.length > 0 ? remaining : STORM_NODES;
+
+        surgeOrbs = [];
+        pool.forEach((node, idx) => {
+          surgeOrbs.push({
+            kind: 'node',
+            node,
+            x: 72 + ((idx * 108 + Math.random() * 36) % (SURGE_W - 144)),
+            y: 56 + ((idx * 48) % (SURGE_H - 112)),
+            r: 28,
+            vx: (idx % 2 === 0 ? 1 : -1) * (46 + Math.random() * 24),
+            vy: (idx % 3 === 0 ? 1 : -1) * (36 + Math.random() * 22),
+            pulse: Math.random() * Math.PI * 2
+          });
+        });
+
+        for (let i = 0; i < 4; i++) {
+          const hz = SURGE_HAZARDS[i % SURGE_HAZARDS.length];
+          surgeOrbs.push({
+            kind: 'hazard',
+            emoji: hz.emoji,
+            label: hz.label,
+            x: 84 + ((i * 150 + Math.random() * 44) % (SURGE_W - 168)),
+            y: 64 + ((i * 62) % (SURGE_H - 128)),
+            r: 23,
+            vx: (i % 2 === 0 ? -1 : 1) * (64 + Math.random() * 28),
+            vy: (i % 2 === 0 ? 1 : -1) * (54 + Math.random() * 24),
+            pulse: Math.random() * Math.PI * 2
+          });
         }
       }
 
-      window.addEventListener('pagehide', cleanupDay9);
-      window.addEventListener('beforeunload', cleanupDay9);
+      function startSurgeRound(forceFresh = false) {
+        startDayMusic();
+        const allDoneBefore = day9State.stabilizedIds.length >= STORM_NODES.length;
+        spawnSurgeOrbs(forceFresh || allDoneBefore);
+        renderStormLogs();
+
+        surgeTimeLeft = 45;
+        surgeSecondAcc = 0;
+        surgePlaying = true;
+        surgeTimerHud.textContent = `⏱️ Tiempo: ${surgeTimeLeft}s`;
+        surgeStatusHud.textContent = 'Sosteniendo línea ⚡';
+        surgeStartOverlay.classList.add('hidden');
+        surgeFeedbackLine.textContent = 'Toca los nodos cian para estabilizarlos y evita las sobrecargas rojas.';
+      }
+
+      function emitSurgeBurst(x, y, color, count = 16) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+          const spd = 65 + Math.random() * 120;
+          surgeSparks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            alpha: 1,
+            color,
+            r: 2 + Math.random() * 2.4
+          });
+        }
+      }
+
+      surgeCanvas.addEventListener('pointerdown', (e) => {
+        if (!surgePlaying) return;
+        startDayMusic();
+
+        const rect = surgeCanvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * SURGE_W;
+        const my = ((e.clientY - rect.top) / rect.height) * SURGE_H;
+
+        for (let i = surgeOrbs.length - 1; i >= 0; i--) {
+          const b = surgeOrbs[i];
+          if (Math.hypot(mx - b.x, my - b.y) <= b.r + 11) {
+            if (b.kind === 'node') {
+              if (!day9State.stabilizedIds.includes(b.node.id)) {
+                day9State.stabilizedIds.push(b.node.id);
+                persistDay9();
+              }
+              renderStormLogs();
+              emitSurgeBurst(b.x, b.y, '#38bdf8', 20);
+              playStormSfx('stabilize', day9State.stabilizedIds.length - 1);
+              surgeOrbs.splice(i, 1);
+
+              const count = day9State.stabilizedIds.length;
+              surgeFeedbackLine.textContent = `⚡ Nodo estabilizado: «${b.node.title}» (${count}/6)`;
+
+              if (count >= STORM_NODES.length) {
+                surgePlaying = false;
+                surgeStatusHud.textContent = '6/6 Estables ✓';
+                surgeFeedbackLine.textContent = '✓ Línea estabilizada durante toda la tormenta del Día 9.';
+                surgeOverlayTitle.textContent = '✓ Sistema sostenido a pulso';
+                surgeOverlaySub.textContent = 'Los 6 registros de la tormenta quedaron desbloqueados abajo.';
+                surgeStartBtn.textContent = '🔄 Repetir guardia';
+                surgeStartOverlay.classList.remove('hidden');
+              }
+            } else {
+              surgeTimeLeft = Math.max(0, surgeTimeLeft - 4);
+              surgeTimerHud.textContent = `⏱️ Tiempo: ${surgeTimeLeft}s`;
+              surgeShakeFrames = 12;
+              playStormSfx('overload');
+              emitSurgeBurst(b.x, b.y, '#fb7185', 14);
+              surgeFeedbackLine.textContent = `⚠️ Sobrecarga (${b.label}): -4s`;
+
+              b.x = 70 + Math.random() * (SURGE_W - 140);
+              b.y = 55 + Math.random() * (SURGE_H - 110);
+            }
+            return;
+          }
+        }
+      });
+
+      surgeStartBtn.addEventListener('click', () => startSurgeRound(false));
+      surgeResetBtn.addEventListener('click', () => startSurgeRound(true));
+      renderStormLogs();
+
+      let lastSurgeNow = performance.now();
+      function renderSurgeLoop(now = performance.now()) {
+        surgeRafId = requestAnimationFrame(renderSurgeLoop);
+        const dt = Math.min(Math.max((now - lastSurgeNow) / 1000, 0.001), 0.05);
+        lastSurgeNow = now;
+        if (!surgeVisible) return;
+
+        if (surgePlaying) {
+          surgeSecondAcc += dt;
+          if (surgeSecondAcc >= 1) {
+            surgeSecondAcc -= 1;
+            surgeTimeLeft = Math.max(0, surgeTimeLeft - 1);
+            surgeTimerHud.textContent = `⏱️ Tiempo: ${surgeTimeLeft}s`;
+            if (surgeTimeLeft <= 0 && day9State.stabilizedIds.length < STORM_NODES.length) {
+              surgePlaying = false;
+              surgeStatusHud.textContent = 'Corte de red ⚡';
+              surgeOverlayTitle.textContent = '⚡ Descarga en la línea';
+              surgeOverlaySub.textContent = `Estabilizaste ${day9State.stabilizedIds.length}/6 nodos.`;
+              surgeStartBtn.textContent = '⚡ Continuar estabilizando';
+              surgeStartOverlay.classList.remove('hidden');
+            }
+          }
+        }
+
+        sCtx.save();
+        sCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+
+        if (surgeShakeFrames > 0) {
+          surgeShakeFrames -= 1;
+          sCtx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
+        }
+
+        const bgGrad = sCtx.createLinearGradient(0, 0, 0, SURGE_H);
+        bgGrad.addColorStop(0, '#040816');
+        bgGrad.addColorStop(0.55, '#0c152e');
+        bgGrad.addColorStop(1, '#14132b');
+        sCtx.fillStyle = bgGrad;
+        sCtx.fillRect(0, 0, SURGE_W, SURGE_H);
+
+        // Rejilla sutil de radar/red
+        sCtx.strokeStyle = 'rgba(56, 189, 248, 0.07)';
+        sCtx.lineWidth = 1;
+        for (let gx = 40; gx < SURGE_W; gx += 48) {
+          sCtx.beginPath();
+          sCtx.moveTo(gx, 0);
+          sCtx.lineTo(gx, SURGE_H);
+          sCtx.stroke();
+        }
+        for (let gy = 40; gy < SURGE_H; gy += 48) {
+          sCtx.beginPath();
+          sCtx.moveTo(0, gy);
+          sCtx.lineTo(SURGE_W, gy);
+          sCtx.stroke();
+        }
+
+        for (let i = 0; i < surgeOrbs.length; i++) {
+          const b = surgeOrbs[i];
+          if (surgePlaying) {
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            b.pulse += 3.2 * dt;
+            if (b.x < b.r + 14 || b.x > SURGE_W - b.r - 14) b.vx *= -1;
+            if (b.y < b.r + 14 || b.y > SURGE_H - b.r - 14) b.vy *= -1;
+            b.x = Math.max(b.r + 14, Math.min(SURGE_W - b.r - 14, b.x));
+            b.y = Math.max(b.r + 14, Math.min(SURGE_H - b.r - 14, b.y));
+          }
+
+          sCtx.save();
+          sCtx.translate(b.x, b.y);
+          if (b.kind === 'node') {
+            sCtx.fillStyle = 'rgba(56, 189, 248, 0.18)';
+            sCtx.strokeStyle = '#7dd3fc';
+            sCtx.lineWidth = 2.0;
+            sCtx.beginPath();
+            sCtx.arc(0, 0, b.r, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.stroke();
+
+            sCtx.font = '19px sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.textBaseline = 'middle';
+            sCtx.fillStyle = '#ffffff';
+            sCtx.fillText(b.node.emoji, 0, -2);
+
+            sCtx.font = '700 8.5px "Plus Jakarta Sans", sans-serif';
+            sCtx.fillStyle = '#e0f2fe';
+            sCtx.fillText(b.node.label, 0, 16);
+          } else {
+            sCtx.fillStyle = 'rgba(159, 18, 57, 0.34)';
+            sCtx.strokeStyle = '#fb7185';
+            sCtx.lineWidth = 1.8;
+            sCtx.beginPath();
+            sCtx.arc(0, 0, b.r, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.stroke();
+
+            sCtx.font = '17px sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.textBaseline = 'middle';
+            sCtx.fillStyle = '#fecdd3';
+            sCtx.fillText(b.emoji, 0, -2);
+
+            sCtx.font = '700 8px "Plus Jakarta Sans", sans-serif';
+            sCtx.fillStyle = '#fda4af';
+            sCtx.fillText(b.label, 0, 14);
+          }
+          sCtx.restore();
+        }
+
+        for (let i = surgeSparks.length - 1; i >= 0; i--) {
+          const sp = surgeSparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.alpha -= 1.6 * dt;
+          if (sp.alpha <= 0) {
+            surgeSparks.splice(i, 1);
+            continue;
+          }
+          sCtx.globalAlpha = sp.alpha;
+          sCtx.fillStyle = sp.color;
+          sCtx.beginPath();
+          sCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+        sCtx.globalAlpha = 1;
+        sCtx.restore();
+      }
+      surgeRafId = requestAnimationFrame(renderSurgeLoop);
+
+      window.addEventListener('pagehide', () => {
+        if (vnRafId) cancelAnimationFrame(vnRafId);
+        if (surgeRafId) cancelAnimationFrame(surgeRafId);
+      });
     });
   </script>
 </body>
