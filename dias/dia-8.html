@@ -28,27 +28,16 @@
       --dawn-card-bg: linear-gradient(165deg, rgba(10, 14, 34, 0.95), rgba(24, 20, 44, 0.97));
     }
 
-    /* ================= FONDO TRANSICIÓN SUEÑO -> REALIDAD FRÍA ================= */
     .dawn-sky-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.16) 0%, transparent 48%),
-        radial-gradient(circle at 82% 28%, rgba(148, 163, 184, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 82% 28%, rgba(148, 163, 184, 0.14) 0%, transparent 48%),
         radial-gradient(circle at 52% 82%, rgba(30, 41, 59, 0.34) 0%, transparent 56%),
         linear-gradient(180deg, #050817 0%, #111834 44%, #1e1b36 76%, #0b0e1f 100%);
-      transition: filter 0.8s ease;
-    }
-
-    .dawn-sky-backdrop::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 70% 18%, rgba(186, 230, 253, 0.09) 0%, transparent 45%),
-        linear-gradient(125deg, rgba(226, 232, 240, 0.05) 0%, transparent 46%);
     }
 
     #cursedCanvas {
@@ -60,7 +49,6 @@
       z-index: 2;
     }
 
-    /* ================= TARJETAS DE ACTOS ================= */
     .dawn-section-card {
       max-width: 820px;
       margin: 0 auto 30px;
@@ -420,22 +408,10 @@
       color: #7dd3fc;
     }
 
-    .vn-speaker-badge.ella {
-      background: rgba(244, 63, 94, 0.2);
-      border-color: rgba(251, 113, 133, 0.5);
-      color: #fda4af;
-    }
-
     .vn-speaker-badge.narrador {
       background: rgba(251, 191, 36, 0.16);
       border-color: rgba(251, 191, 36, 0.42);
       color: #fde68a;
-    }
-
-    .vn-speaker-badge.ambos {
-      background: rgba(148, 163, 184, 0.22);
-      border-color: rgba(203, 213, 225, 0.48);
-      color: #e2e8f0;
     }
 
     .vn-text-body {
@@ -750,7 +726,7 @@
       <span class="day-eyebrow">08 de Diciembre • Día 08</span>
       <h1 class="day-title">Cuando Abre los Ojos</h1>
       <p class="day-intro-lead">
-        El pitido del reloj corta en seco la feria, la radio nocturna y las siete velitas del mirador. Rescata los últimos fragmentos antes de que se disipen, descubre qué encuentra Él al despertar en su habitación vacía y deja tu señal si quieres ⏰🌫️
+        El pitido del reloj corta en seco la feria, la radio nocturna y las siete velitas del mirador. Rescata los últimos fragmentos antes de que se disipen, sigue la mañana real de Él en su cuarto vacío y deja tu señal si te provoca ⏰🌫️
       </p>
     </header>
 
@@ -796,7 +772,7 @@
       </div>
       <h2 class="sec-title">Capítulo 4: "Cuando Abre los Ojos"</h2>
       <p class="sec-desc">
-        El despertar revela que la feria, el autocine y el mirador ocurrieron dentro de su cabeza mientras dormía en un cuarto vacío. Toca los diálogos para avanzar y decide cómo encara la realidad ⚡
+        El despertar lo devuelve solo a un cuarto frío, con una entrega caída y mensajes urgentes encima. Toca los diálogos para recorrer su mañana escena por escena ⚡
       </p>
 
       <div class="cinema-screen-frame">
@@ -843,7 +819,6 @@
       </p>
 
       <div class="cabina-dual-grid">
-        <!-- CAMINO A: MICRÓFONO OPCIONAL -->
         <div class="cabina-path-box">
           <div>
             <div class="cabina-path-head">
@@ -876,7 +851,6 @@
           </div>
         </div>
 
-        <!-- CAMINO B: CERO MICRÓFONO (1-CLIC) -->
         <div class="cabina-path-box zero-mic">
           <div>
             <div class="cabina-path-head">
@@ -947,7 +921,7 @@
         return ctx;
       }
 
-      const DAY8_KEY = 'manu_dia08_amanecer_2026_v2';
+      const DAY8_KEY = 'manu_dia08_amanecer_2026_v3';
       let day8State = {
         caughtIds: [],
         cap4Completed: false,
@@ -1057,7 +1031,6 @@
         }
       });
 
-      // Efectos suaves Web Audio para el minijuego
       let dreamAudioCtx = null;
       function playDreamTone(kind, stepIdx = 0) {
         if (userPausedBg) return;
@@ -1144,21 +1117,21 @@
           emoji: '🕯️',
           label: '7 Velitas',
           title: 'Siete Llamas en el Mirador',
-          text: 'Titilan rápido como un letrero a punto de apagarse antes de que el reloj marque las 06:42 AM.'
+          text: 'Titilan rápido como un tubo fluorescente a punto de fundirse antes de marcar las 06:42 AM.'
         },
         {
           id: 'chispita',
           emoji: '🎇',
           label: 'Chispita',
           title: 'Rastro en la Retina',
-          text: 'Un último destello dorado sobrevive apenas un segundo en la oscuridad antes de abrir los ojos.'
+          text: 'Un último destello sobrevive apenas un segundo en la oscuridad antes de abrir los ojos.'
         },
         {
           id: 'infinito',
           emoji: '∞',
           label: 'Infinito',
           title: 'La Única Huella',
-          text: 'Todo el escenario era una ilusión de su mente, salvo la calma extraña que dejó ese recuerdo.'
+          text: 'Todo el escenario era una ilusión de su mente, salvo la lucidez seca que dejó al despertar.'
         }
       ];
 
@@ -1502,88 +1475,12 @@
       }
       dreamRafId = requestAnimationFrame(renderDreamLoop);
 
-      // ================= CAPA ATMOSFÉRICA DE CUARTO FRÍO Y PENDIENTES (ÉL SOLO) =================
-      const roomAtmosphere = {
-        coldRoom: false,
-        clutterLevel: 0,
-        stormCloud: false
-      };
-
-      function drawColdRealityOverlay(ctx, w, h, t) {
-        if (!roomAtmosphere.coldRoom) return;
-        ctx.save();
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.filter = 'none';
-
-        // Tinte frío y sombrío sobre la habitación (mata la calidez excesiva)
-        const coldWash = ctx.createLinearGradient(0, 0, 0, h);
-        coldWash.addColorStop(0, 'rgba(4, 9, 24, 0.56)');
-        coldWash.addColorStop(0.6, 'rgba(15, 23, 42, 0.44)');
-        coldWash.addColorStop(1, 'rgba(3, 7, 18, 0.72)');
-        ctx.fillStyle = coldWash;
-        ctx.fillRect(0, 0, w, h);
-
-        // Persiana con luz gris de mañana nublada a la izquierda
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.08)';
-        for (let b = 0; b < 6; b++) {
-          ctx.fillRect(28, 34 + b * 22, 136, 9);
-        }
-
-        // Reloj digital 06:42 AM en la penumbra
-        ctx.fillStyle = 'rgba(2, 6, 23, 0.85)';
-        ctx.fillRect(36, h - 62, 86, 28);
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(36, h - 62, 86, 28);
-        ctx.font = '700 13px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillText('06:42 AM', 79, h - 43);
-
-        // Pila de pendientes / caos cotidiano en la esquina derecha
-        if (roomAtmosphere.clutterLevel > 0) {
-          const baseX = w - 165;
-          const baseY = h - 78;
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(baseX - 10, baseY + 38, 165, 42);
-
-          // Hojas y carpetas apiladas
-          ctx.fillStyle = '#334155';
-          ctx.fillRect(baseX + 8, baseY + 26, 54, 12);
-          ctx.fillStyle = '#475569';
-          ctx.fillRect(baseX + 14, baseY + 16, 48, 10);
-          ctx.fillStyle = '#64748b';
-          ctx.fillRect(baseX + 10, baseY + 8, 44, 8);
-
-          // Taza fría
-          ctx.fillStyle = '#1e293b';
-          ctx.fillRect(baseX + 82, baseY + 18, 22, 20);
-
-          // Notificaciones pendientes parpadeando suavemente
-          const pulse = 0.55 + 0.45 * Math.sin(t * 3.2);
-          ctx.fillStyle = `rgba(244, 63, 94, ${0.22 * pulse})`;
-          ctx.beginPath();
-          ctx.arc(baseX + 128, baseY + 14, 14, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.font = '700 10px monospace';
-          ctx.fillStyle = '#fda4af';
-          ctx.fillText('9+ PEND.', baseX + 128, baseY - 4);
-        }
-
-        // Nubes densas anunciando tormenta en el cierre
-        if (roomAtmosphere.stormCloud) {
-          const stormTint = ctx.createLinearGradient(0, 0, 0, h * 0.45);
-          stormTint.addColorStop(0, 'rgba(2, 6, 23, 0.65)');
-          stormTint.addColorStop(1, 'rgba(2, 6, 23, 0)');
-          ctx.fillStyle = stormTint;
-          ctx.fillRect(0, 0, w, h * 0.45);
-        }
-
-        ctx.restore();
-      }
-
-      // ================= ACTO 02: NOVELA GRÁFICA CAPÍTULO 4 (AnimeArtEngine) =================
+      // ================= ACTO 02: NOVELA GRÁFICA CAPÍTULO 4 (7 ESCENARIOS ÚNICOS) =================
       const vnCap4Canvas = document.getElementById('vnCap4Canvas');
+      const VN_W = 680;
+      const VN_H = 330;
+      const vnCtx = setupHiDPICanvas(vnCap4Canvas, VN_W, VN_H);
+
       const vnSceneCounter = document.getElementById('vnSceneCounter');
       const vnConnectionScore = document.getElementById('vnConnectionScore');
       const vnCap4Progress = document.getElementById('vnCap4Progress');
@@ -1597,359 +1494,677 @@
       const vnNextBtn = document.getElementById('vnNextBtn');
       const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
 
-      let artStage = null;
-      let currentPreset = 'dream_fade';
-
-      try {
-        if (window.AnimeArtEngine && typeof AnimeArtEngine.mount === 'function') {
-          artStage = AnimeArtEngine.mount('vnCap4Canvas', {
-            preset: currentPreset,
-            width: 680,
-            height: 330,
-            seed: 20261208,
-            bokeh: true,
-            closeness: 0.25,
-            customOverlay: drawColdRealityOverlay
-          });
-        }
-      } catch (err) {
-        console.warn('Error montando AnimeArtEngine en Día 8:', err);
-      }
-
       if (soundEngine && soundEngine.voiceGain && soundEngine.ctx) {
         soundEngine.voiceGain.gain.value = 0.16;
       }
 
-      function goToScenePreset(presetName, extra = {}) {
-        if (!artStage || !window.AnimeArtEngine || typeof artStage.setScene !== 'function') return;
-        try {
-          const preset = (AnimeArtEngine.presets && AnimeArtEngine.presets[presetName]) || {};
-          artStage.setScene({
-            fairyLights: false,
-            fireworks: false,
-            constellation: false,
-            holdingHands: false,
-            solo: null,
-            dreamEcho: false,
-            phoneMode: null,
-            customOverlay: drawColdRealityOverlay,
-            ...preset,
-            ...extra
-          }, { transition: true, duration: 480 });
-        } catch (e) {}
+      function rRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
       }
 
-      function applyDialogueBeat(beat) {
-        if (!artStage) return;
-        try {
-          if (beat.speaker && typeof artStage.setSpeaker === 'function') {
-            artStage.setSpeaker(beat.speaker);
+      // Personaje masculino solo (expresiones: 'shock' | 'grim' | 'dry' | 'focus' | 'memory')
+      function drawSoloMale(ctx, cx, cy, scale, expr, speaking, t) {
+        ctx.save();
+        ctx.translate(cx, cy + Math.sin(t * 2.3) * 1.4);
+        ctx.scale(scale, scale);
+
+        // Chaqueta / camiseta oscura
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#020617';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(-64, 130);
+        ctx.bezierCurveTo(-60, 64, -48, 38, -26, 32);
+        ctx.lineTo(26, 32);
+        ctx.bezierCurveTo(48, 38, 60, 64, 64, 130);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Camiseta interior gris oscura
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.moveTo(-16, 32);
+        ctx.lineTo(16, 32);
+        ctx.lineTo(12, 110);
+        ctx.lineTo(-12, 110);
+        ctx.closePath();
+        ctx.fill();
+
+        // Luz de borde azul frío en el hombro izquierdo
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-58, 115);
+        ctx.bezierCurveTo(-55, 62, -46, 40, -25, 34);
+        ctx.stroke();
+
+        // Cuello
+        ctx.fillStyle = '#c89e8c';
+        ctx.fillRect(-9, 12, 18, 22);
+
+        // Cabeza
+        ctx.fillStyle = '#64748b';
+        ctx.beginPath();
+        ctx.arc(0, -14, 30, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#e2beae';
+        ctx.strokeStyle = '#5c3a30';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-26, -24);
+        ctx.bezierCurveTo(-27, -6, -22, 10, -8, 18);
+        ctx.quadraticCurveTo(4, 24, 12, 22);
+        ctx.quadraticCurveTo(22, 18, 25, 6);
+        ctx.bezierCurveTo(28, -6, 27, -20, 24, -28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Ojeras sutiles por falta de sueño
+        ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(-6, -1, 5.2, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(14, -1, 5.8, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        // Ojos
+        [[-7, -5], [13, -5]].forEach(([ex, ey], idx) => {
+          const erx = idx === 0 ? 4.6 : 5.4;
+          const ery = expr === 'shock' ? 5.6 : (expr === 'dry' ? 3.8 : 4.4);
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, erx, ery, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#0284c7';
+          ctx.beginPath();
+          ctx.arc(ex + 1.1, ey + 0.2, ery * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#090d1a';
+          ctx.beginPath();
+          ctx.arc(ex + 1.2, ey + 0.2, ery * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ex + 2.2, ey - 1.2, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Cejas marcadas
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 1.9;
+          ctx.beginPath();
+          if (expr === 'grim' || expr === 'focus') {
+            ctx.moveTo(ex - erx, ey - ery - (idx === 0 ? 3.2 : 1.0));
+            ctx.lineTo(ex + erx, ey - ery - (idx === 0 ? 1.0 : 3.2));
+          } else if (expr === 'dry') {
+            ctx.moveTo(ex - erx, ey - ery - 1.8);
+            ctx.lineTo(ex + erx, ey - ery - 2.6);
+          } else {
+            ctx.moveTo(ex - erx, ey - ery - 3.2);
+            ctx.lineTo(ex + erx, ey - ery - 3.2);
           }
-          if (beat.expression && typeof artStage.setExpression === 'function') {
-            artStage.setExpression(beat.expression);
+          ctx.stroke();
+        });
+
+        // Boca (nunca sonrisa boba: seria, media mueca irónica o hablando)
+        ctx.strokeStyle = '#5c3a30';
+        ctx.lineWidth = 1.6;
+        const mOpen = speaking ? (0.4 + 0.6 * Math.abs(Math.sin(t * 16))) : 0;
+        if (mOpen > 0.2) {
+          ctx.fillStyle = '#7f1d1d';
+          ctx.beginPath();
+          ctx.ellipse(5, 11.5, 3.2, 1.3 + mOpen * 1.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (expr === 'dry') {
+          ctx.beginPath();
+          ctx.moveTo(0, 12);
+          ctx.quadraticCurveTo(6, 12.2, 12, 9.8);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(0, 12);
+          ctx.lineTo(10, 11.6);
+          ctx.stroke();
+        }
+
+        // Cabello plateado desordenado
+        ctx.fillStyle = '#cbd5e1';
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-29, -12);
+        ctx.bezierCurveTo(-32, -38, -14, -52, 4, -51);
+        ctx.bezierCurveTo(22, -50, 31, -35, 28, -12);
+        ctx.lineTo(20, -18);
+        ctx.lineTo(13, -10);
+        ctx.lineTo(5, -20);
+        ctx.lineTo(-3, -9);
+        ctx.lineTo(-12, -19);
+        ctx.lineTo(-21, -10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // 7 COMPOSICIONES VISUALES COMPLETAMENTE DISTINTAS
+      function renderArtboard(artType, expr, speaking, t) {
+        vnCtx.save();
+        vnCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        vnCtx.clearRect(0, 0, VN_W, VN_H);
+
+        if (artType === 'dream_fracture') {
+          // 1. El sueño de la rueda y las 7 luces resquebrajándose con frío
+          const g = vnCtx.createLinearGradient(0, 0, VN_W, VN_H);
+          g.addColorStop(0, '#1e1b4b');
+          g.addColorStop(0.5, '#311042');
+          g.addColorStop(1, '#090d22');
+          vnCtx.fillStyle = g;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Silueta de la rueda de la fortuna desvaneciéndose a la izquierda
+          vnCtx.strokeStyle = 'rgba(251, 191, 36, 0.34)';
+          vnCtx.lineWidth = 2.5;
+          vnCtx.beginPath();
+          vnCtx.arc(195, 165, 92, 0, Math.PI * 2);
+          vnCtx.stroke();
+          for (let k = 0; k < 12; k++) {
+            const a = (Math.PI * 2 * k) / 12 + t * 0.25;
+            vnCtx.beginPath();
+            vnCtx.moveTo(195, 165);
+            vnCtx.lineTo(195 + Math.cos(a) * 92, 165 + Math.sin(a) * 92);
+            vnCtx.stroke();
           }
-          if (typeof beat.closeness === 'number' && typeof artStage.setCloseness === 'function') {
-            artStage.setCloseness(beat.closeness);
+
+          // 7 velitas parpadeando en la colina
+          for (let c = 0; c < 7; c++) {
+            const cx = 360 + c * 36;
+            const cy = 225 - (c % 2) * 10;
+            const flick = 0.4 + 0.6 * Math.abs(Math.sin(t * 11 + c * 2));
+            vnCtx.fillStyle = `rgba(253, 224, 71, ${flick})`;
+            vnCtx.beginPath();
+            vnCtx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+            vnCtx.fill();
           }
-          if (beat.solo !== undefined || beat.phoneMode !== undefined || beat.dreamEcho !== undefined) {
-            artStage.setScene({
-              solo: beat.solo !== undefined ? beat.solo : null,
-              phoneMode: beat.phoneMode !== undefined ? beat.phoneMode : null,
-              dreamEcho: beat.dreamEcho !== undefined ? beat.dreamEcho : false,
-              customOverlay: drawColdRealityOverlay
-            }, { transition: false });
+
+          // Grietas blancas/azules partiendo la pantalla en dos
+          vnCtx.strokeStyle = '#bae6fd';
+          vnCtx.lineWidth = 2.6;
+          vnCtx.beginPath();
+          vnCtx.moveTo(340, 0);
+          vnCtx.lineTo(318, 95);
+          vnCtx.lineTo(362, 165);
+          vnCtx.lineTo(305, 248);
+          vnCtx.lineTo(345, VN_H);
+          vnCtx.stroke();
+
+          vnCtx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+          vnCtx.lineWidth = 1.4;
+          vnCtx.beginPath();
+          vnCtx.moveTo(318, 95);
+          vnCtx.lineTo(235, 140);
+          vnCtx.moveTo(362, 165);
+          vnCtx.lineTo(465, 130);
+          vnCtx.stroke();
+        } else if (artType === 'empty_bed') {
+          // 2. Cuarto oscuro y vacío: ÉL solo sentado al borde de la cama deshecha
+          const g = vnCtx.createLinearGradient(0, 0, 0, VN_H);
+          g.addColorStop(0, '#040713');
+          g.addColorStop(0.65, '#0b1224');
+          g.addColorStop(1, '#111827');
+          vnCtx.fillStyle = g;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Puerta entreabierta al fondo dejando pasar una rendija fría
+          vnCtx.fillStyle = '#020617';
+          vnCtx.fillRect(72, 42, 92, 198);
+          vnCtx.fillStyle = 'rgba(125, 211, 252, 0.16)';
+          vnCtx.fillRect(156, 42, 8, 198);
+
+          // Cama ancha y vacía ocupando el centro-izquierda (mitad vacía remarcada)
+          vnCtx.fillStyle = '#1e293b';
+          rRect(vnCtx, 135, 212, 390, 92, 16);
+          vnCtx.fill();
+          // Almohada intacta al lado izquierdo (nadie durmió ahí)
+          vnCtx.fillStyle = '#334155';
+          rRect(vnCtx, 162, 198, 86, 24, 10);
+          vnCtx.fill();
+
+          // Mesita de noche con reloj 06:42 AM en rojo/cian
+          vnCtx.fillStyle = '#090e1c';
+          vnCtx.fillRect(542, 206, 94, 98);
+          vnCtx.fillStyle = '#020617';
+          vnCtx.fillRect(552, 180, 74, 24);
+          vnCtx.font = '700 13px monospace';
+          vnCtx.textAlign = 'center';
+          vnCtx.fillStyle = '#fb7185';
+          vnCtx.fillText('06:42 AM', 589, 196);
+
+          // Él sentado solo en el borde derecho de la cama
+          drawSoloMale(vnCtx, 388, 196, 1.02, expr, speaking, t);
+        } else if (artType === 'chaotic_desk') {
+          // 3. Escritorio saturado de trabajo: laptop con alertas rojas, carpetas, cables y taza fría
+          const g = vnCtx.createLinearGradient(0, 0, 0, VN_H);
+          g.addColorStop(0, '#050816');
+          g.addColorStop(1, '#0f172a');
+          vnCtx.fillStyle = g;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Él frente al escritorio a la izquierda
+          drawSoloMale(vnCtx, 215, 198, 1.04, expr, speaking, t);
+
+          // Superficie del escritorio
+          vnCtx.fillStyle = '#111827';
+          vnCtx.fillRect(0, 266, VN_W, 64);
+          vnCtx.strokeStyle = '#334155';
+          vnCtx.lineWidth = 2;
+          vnCtx.beginPath();
+          vnCtx.moveTo(0, 266);
+          vnCtx.lineTo(VN_W, 266);
+          vnCtx.stroke();
+
+          // Laptop abierta iluminando la escena con alertas críticas
+          vnCtx.fillStyle = '#1e293b';
+          rRect(vnCtx, 345, 148, 178, 114, 10);
+          vnCtx.fill();
+          vnCtx.fillStyle = '#090d1e';
+          vnCtx.fillRect(354, 157, 160, 94);
+
+          // Barras de error / entregas vencidas en pantalla
+          vnCtx.fillStyle = 'rgba(244, 63, 94, 0.25)';
+          vnCtx.fillRect(364, 166, 140, 20);
+          vnCtx.font = '700 10px monospace';
+          vnCtx.textAlign = 'left';
+          vnCtx.fillStyle = '#fda4af';
+          vnCtx.fillText('! BUILD FAILED • 08:30', 370, 180);
+
+          vnCtx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+          vnCtx.fillRect(364, 193, 120, 14);
+          vnCtx.fillRect(364, 213, 134, 14);
+          vnCtx.fillStyle = '#94a3b8';
+          vnCtx.fillText('14 PENDIENTES SIN CERRAR', 370, 241);
+
+          // Pila de carpetas y taza fría a la derecha
+          vnCtx.fillStyle = '#334155';
+          vnCtx.fillRect(548, 250, 82, 16);
+          vnCtx.fillStyle = '#475569';
+          vnCtx.fillRect(554, 236, 74, 14);
+          vnCtx.fillStyle = '#64748b';
+          vnCtx.fillRect(550, 224, 68, 12);
+
+          vnCtx.fillStyle = '#1e293b';
+          vnCtx.fillRect(556, 194, 24, 30);
+          vnCtx.strokeStyle = '#475569';
+          vnCtx.strokeRect(556, 194, 24, 30);
+        } else if (artType === 'mirror_flicker') {
+          // 4. Plano cerrado en el espejo del baño bajo luz fría fluorescente
+          vnCtx.fillStyle = '#060a18';
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Tubo fluorescente arriba
+          const flick = Math.sin(t * 23) > 0.92 ? 0.35 : 0.85;
+          vnCtx.fillStyle = `rgba(224, 242, 254, ${flick})`;
+          rRect(vnCtx, 205, 16, 270, 10, 5);
+          vnCtx.fill();
+
+          // Marco del espejo
+          vnCtx.fillStyle = '#0d152a';
+          rRect(vnCtx, 185, 38, 310, 268, 16);
+          vnCtx.fill();
+          vnCtx.strokeStyle = '#334155';
+          vnCtx.lineWidth = 4;
+          rRect(vnCtx, 185, 38, 310, 268, 16);
+          vnCtx.stroke();
+
+          // Reflejo en primer plano
+          vnCtx.save();
+          rRect(vnCtx, 189, 42, 302, 260, 14);
+          vnCtx.clip();
+          drawSoloMale(vnCtx, 340, 212, 1.24, expr, speaking, t);
+
+          // Brillo diagonal del cristal del espejo
+          vnCtx.fillStyle = 'rgba(186, 230, 253, 0.06)';
+          vnCtx.beginPath();
+          vnCtx.moveTo(210, 42);
+          vnCtx.lineTo(275, 42);
+          vnCtx.lineTo(215, 302);
+          vnCtx.lineTo(189, 302);
+          vnCtx.closePath();
+          vnCtx.fill();
+          vnCtx.restore();
+        } else if (artType === 'phone_flood') {
+          // 5. Primer plano del celular iluminando la oscuridad con notificaciones urgentes
+          vnCtx.fillStyle = '#040713';
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Halo azul frío desde el teléfono
+          const glow = vnCtx.createRadialGradient(455, 165, 15, 455, 165, 220);
+          glow.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+          glow.addColorStop(1, 'rgba(4, 7, 19, 0)');
+          vnCtx.fillStyle = glow;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Él a la izquierda mirando la pantalla
+          drawSoloMale(vnCtx, 200, 198, 1.04, expr, speaking, t);
+
+          // Smartphone grande a la derecha
+          vnCtx.fillStyle = '#1e293b';
+          rRect(vnCtx, 382, 42, 164, 252, 22);
+          vnCtx.fill();
+          vnCtx.fillStyle = '#090e21';
+          rRect(vnCtx, 391, 54, 146, 228, 16);
+          vnCtx.fill();
+
+          // Tarjetas de notificaciones apiladas
+          const cards = [
+            { y: 74, border: '#fb7185', title: '3 LLAMADAS PERDIDAS', sub: 'Hace 12 min' },
+            { y: 128, border: '#fbbf24', title: 'ENTREGA CRÍTICA 08:30', sub: 'Sin confirmar' },
+            { y: 182, border: '#38bdf8', title: 'CORREO SIN LEER (7)', sub: 'Prioridad alta' }
+          ];
+          cards.forEach((c) => {
+            vnCtx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+            rRect(vnCtx, 401, c.y, 126, 44, 9);
+            vnCtx.fill();
+            vnCtx.strokeStyle = c.border;
+            vnCtx.lineWidth = 1.3;
+            rRect(vnCtx, 401, c.y, 126, 44, 9);
+            vnCtx.stroke();
+
+            vnCtx.font = '700 9px monospace';
+            vnCtx.textAlign = 'left';
+            vnCtx.fillStyle = c.border;
+            vnCtx.fillText(c.title, 409, c.y + 18);
+            vnCtx.fillStyle = '#94a3b8';
+            vnCtx.fillText(c.sub, 409, c.y + 33);
+          });
+
+          // Pequeño símbolo ∞ tenue en la barra inferior del teléfono
+          vnCtx.font = '700 13px monospace';
+          vnCtx.textAlign = 'center';
+          vnCtx.fillStyle = 'rgba(186, 230, 253, 0.55)';
+          vnCtx.fillText('∞', 464, 262);
+        } else if (artType === 'city_window') {
+          // 6. Ventana amplia con ciudad gris y nubes de tormenta acercándose
+          const sky = vnCtx.createLinearGradient(0, 0, 0, VN_H);
+          sky.addColorStop(0, '#090e1f');
+          sky.addColorStop(0.55, '#1e293b');
+          sky.addColorStop(1, '#0f172a');
+          vnCtx.fillStyle = sky;
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Edificios grises al fondo
+          const buildings = [
+            [40, 140, 68, 190], [118, 110, 56, 220], [184, 155, 74, 175],
+            [430, 120, 66, 210], [506, 95, 78, 235], [594, 145, 62, 185]
+          ];
+          vnCtx.fillStyle = '#070b17';
+          buildings.forEach(([bx, by, bw, bh]) => {
+            vnCtx.fillRect(bx, by, bw, bh);
+            vnCtx.fillStyle = 'rgba(148, 163, 184, 0.14)';
+            vnCtx.fillRect(bx + 12, by + 18, 10, 10);
+            vnCtx.fillRect(bx + 34, by + 42, 10, 10);
+            vnCtx.fillStyle = '#070b17';
+          });
+
+          // Nubes densas oscuras arriba
+          vnCtx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+          vnCtx.beginPath();
+          vnCtx.arc(160, 35, 95, 0, Math.PI * 2);
+          vnCtx.arc(320, 25, 115, 0, Math.PI * 2);
+          vnCtx.arc(490, 38, 100, 0, Math.PI * 2);
+          vnCtx.fill();
+
+          // Marco de ventanal
+          vnCtx.strokeStyle = '#1e293b';
+          vnCtx.lineWidth = 6;
+          vnCtx.strokeRect(24, 16, VN_W - 48, VN_H - 32);
+
+          // Él de pie frente al ventanal
+          drawSoloMale(vnCtx, 340, 202, 1.0, expr, speaking, t);
+        } else {
+          // 7. door_storm: Puerta de salida hacia el pasillo oscuro y primeras gotas de lluvia
+          vnCtx.fillStyle = '#050814';
+          vnCtx.fillRect(0, 0, VN_W, VN_H);
+
+          // Marco de puerta a la derecha
+          vnCtx.fillStyle = '#0d1326';
+          vnCtx.fillRect(420, 26, 195, 294);
+          vnCtx.strokeStyle = '#334155';
+          vnCtx.lineWidth = 4;
+          vnCtx.strokeRect(420, 26, 195, 294);
+
+          // Picaporte metálico frío
+          vnCtx.fillStyle = '#94a3b8';
+          rRect(vnCtx, 438, 178, 28, 8, 4);
+          vnCtx.fill();
+
+          // Ventanuco lateral con primeras gotas de lluvia diagonal
+          vnCtx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+          vnCtx.lineWidth = 1.3;
+          for (let r = 0; r < 14; r++) {
+            const rx = 56 + ((r * 23 + t * 40) % 130);
+            const ry = 48 + ((r * 31 + t * 180) % 190);
+            vnCtx.beginPath();
+            vnCtx.moveTo(rx, ry);
+            vnCtx.lineTo(rx - 4, ry + 12);
+            vnCtx.stroke();
           }
-          if (beat.emote && typeof artStage.triggerEmote === 'function') {
-            artStage.triggerEmote(beat.emote, 2200);
-          }
-        } catch (e) {}
+
+          // Él listo para salir
+          drawSoloMale(vnCtx, 305, 198, 1.04, expr, speaking, t);
+        }
+
+        vnCtx.restore();
       }
 
       const VN_EPISODE_4 = [
         {
-          preset: 'dream_fade',
-          coldRoom: false,
-          clutterLevel: 0,
-          expression: 'tender',
-          emote: null,
-          closeness: 0.30,
-          location: '06:41 AM • El Último Segundo',
+          art: 'dream_fracture',
+          expr: 'shock',
+          location: '06:41 AM • Fractura',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Las siete velitas del mirador no se apagan con elegancia: titilan como un tubo fluorescente a punto de fundirse. El aire tibio de la feria se rompe con estática y el horizonte entero se pliega sobre sí mismo.»'
+          text: '«Las siete luces del mirador no se apagan con suavidad: parpadean como un tubo fluorescente a punto de fundirse. Un chasquido de estática corta el aire y el horizonte entero se resquebraja como vidrio templado.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'surprised',
-          emote: null,
-          closeness: 0.25,
-          location: '06:42 AM • Habitación Real',
+          art: 'empty_bed',
+          expr: 'shock',
+          location: '06:42 AM • Habitación Vacía',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Un pitido seco de alarma corta la madrugada. Él abre los ojos de golpe. No hay colina, ni farolitos, ni cabina de radio… solo un techo agrietado, el frío entrando por debajo de la puerta y una habitación completamente vacía.»'
+          text: '«El pitido seco de la alarma le clava los ojos en el techo. No hay colina, ni feria, ni nadie al otro lado de la cama: solo sábanas revueltas, una almohada intacta y el aire helado entrando por la rendija de la puerta.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.28,
-          location: 'Inventario del Caos',
+          art: 'chaotic_desk',
+          expr: 'grim',
+          location: '06:44 AM • Incendio en Pantalla',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Se sienta al borde de la cama y pasa una mano por su rostro. Frente a él, el escritorio sigue igual que anoche: apuntes sin cerrar, plazos encima, una taza de café frío y la pila de problemas que nunca se toman descanso.»'
+          text: '«Se levanta sin perder un segundo y enciende la portátil. La pantalla le devuelve una alerta roja en letras secas: el sistema principal cayó durante la madrugada y la entrega límite vence a las 08:30.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'playful',
-          emote: null,
-          closeness: 0.30,
-          location: 'Contraste Seco',
+          art: 'chaotic_desk',
+          expr: 'dry',
+          location: 'Humor Seco',
           speaker: 'Él', role: 'el',
-          text: '«Siete noches armando ferias, autocines y frecuencias piratas… y bastó un reloj barato para devolverme al mismo cuarto de siempre. Mi cabeza tiene un sentido del humor bastante cruel.»'
+          text: '«Excelente. Siete noches armando ferias y estaciones de radio mientras dormía, y me despierto con el servidor caído, tres carpetas sin cerrar y café frío de ayer. Qué buen sentido del timing.»'
         },
         {
-          preset: 'phone_glow',
-          solo: 'male',
-          phoneMode: 'message',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.32,
-          location: '06:45 AM • Ruido Exterior',
+          art: 'phone_flood',
+          expr: 'grim',
+          location: '06:47 AM • Ruido Entrante',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Sobre la mesa, la pantalla del celular vibra tres veces seguidas. No es ninguna señal mágica: son correos urgentes, pendientes acumulados y recordatorios de todo lo que tiene que resolver solo antes del mediodía.»'
+          text: '«Sobre el escritorio, el teléfono vibra contra la madera: tres llamadas perdidas, siete correos marcados como urgentes y recordatorios de compromisos que nadie más va a resolver por él.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.34,
-          location: 'Decisión 01 • Primera Reacción',
+          art: 'empty_bed',
+          expr: 'dry',
+          location: 'Decisión 01 • Primer Movimiento',
           speaker: 'Narrador', role: 'narrador',
-          text: 'El contraste entre la calma de ese sueño y el peso real de su cuarto cae de golpe. ¿Cómo reacciona Él?',
+          text: 'El contraste entre la calma de ese sueño y el desastre real que tiene delante es brutal. ¿Cuál es su primer movimiento?',
           choices: [
             {
-              label: '☕ Soltar una risa seca, apagar la alarma y ponerse de pie sin dramatizar',
-              tag: 'Encaró el despertar con ironía seca y compostura',
+              label: '☕ Apagar la alarma de un golpe, tomar el café frío y abrir la terminal sin quejarse',
+              tag: 'Abrió la terminal de inmediato sin perder tiempo en quejas',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Una rueda de la fortuna anoche y tres incendios que apagar antes de las nueve. Al menos no me aburro.»',
-              replyExpression: 'playful',
-              replyEmote: null,
+              replyText: '«Menos mal que en el sueño descansé algo, porque de aquí a las nueve no voy a tener ni cinco minutos de tregua.»',
+              replyExpr: 'focus',
               bonus: 20
             },
             {
-              label: '🧭 Quedarse un minuto en silencio analizando por qué ese recuerdo sigue tan nítido',
-              tag: 'Observó en silencio la nitidez del recuerdo',
+              label: '🧭 Quedarse diez segundos en silencio separando lo que fue sueño de lo que sí existe',
+              tag: 'Separó con cabeza fría el sueño de los hechos reales',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Todo el escenario era inventado, sí… pero la manera en que ella reía en medio del ruido se sintió demasiado exacta.»',
-              replyExpression: 'tender',
-              replyEmote: null,
+              replyText: '«Las luces y la rueda fueron inventos míos… pero esa sensación de no estar peleando contra todo el mundo no me la inventé de la nada.»',
+              replyExpr: 'memory',
               bonus: 20
             }
           ]
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'tender',
-          emote: null,
-          closeness: 0.36,
-          location: 'El Punto Ciego',
+          art: 'mirror_flicker',
+          expr: 'grim',
+          location: '06:55 AM • Agua Fría',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Camina hacia la ventana. Afuera la ciudad despierta gris y acelerada. Él no intenta volver a dormirse ni se queda lamentando el vacío del cuarto; simplemente observa esa única pieza que no encaja con el resto de su rutina.»'
+          text: '«Se lava la cara con agua helada y se mira un instante en el espejo bajo la luz parpadeante. Tiene ojeras marcadas y la mandíbula tensa, pero ni un rastro de lástima por sí mismo.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.38,
-          location: 'Sin Adornos',
+          art: 'mirror_flicker',
+          expr: 'focus',
+          location: 'Sin Filtros',
           speaker: 'Él', role: 'el',
-          text: '«Cuando todo alrededor es cálculo, fricción y resolver cosas por cuenta propia, uno aprende a desconfiar de lo fácil. Por eso molesta un poco admitir que pensar en ella es lo único que no pesa.»'
+          text: '«Cuando llevas tanto tiempo resolviendo cada golpe por tu cuenta, te acostumbras a vivir en guardia. Lo incómodo de despertar así es notar que, por unas horas, bajé la guardia con alguien.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.40,
-          location: 'Decisión 02 • Qué Hacer con el Recuerdo',
+          art: 'chaotic_desk',
+          expr: 'focus',
+          location: 'Decisión 02 • Bajo Presión',
           speaker: 'Narrador', role: 'narrador',
-          text: 'Con el escritorio lleno de trabajo y la mañana encima, ¿qué decide hacer con esa sensación antes de empezar su jornada?',
+          text: 'El reloj avanza rápido y la lista de problemas sobre la mesa no admite distracciones. ¿Cómo encara la siguiente hora?',
           choices: [
             {
-              label: '🔒 Guardarla bajo llave como un punto de calma donde el ruido diario no entra',
-              tag: 'Guardó el recuerdo como un punto de calma privado',
+              label: '⚡ Aislar el fallo crítico primero y cortar cada línea de código que sobra',
+              tag: 'Atacó el fallo crítico con precisión quirúrgica',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«No hace falta exagerarlo ni convertirlo en discurso. Basta con saber que sigue ahí.»',
-              replyExpression: 'tender',
-              replyEmote: null,
+              replyText: '«Un problema a la vez. El pánico solo sirve para romper lo que todavía funciona.»',
+              replyExpr: 'focus',
               bonus: 20
             },
             {
-              label: '⚡ Usar esa claridad mental para ordenar el desastre de la mesa y avanzar',
-              tag: 'Convirtió esa lucidez en impulso para ordenar su día',
+              label: '🔒 Guardar ese recuerdo en segundo plano como un punto fijo mientras resuelve el caos',
+              tag: 'Usó ese recuerdo como punto fijo sin distraerse',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Si la cabeza alcanza para construir mundos enteros mientras duermo, alcanza de sobra para domar este día.»',
-              replyExpression: 'playful',
-              replyEmote: null,
+              replyText: '«No hace falta darle vueltas ahora. Saber que hay algo limpio fuera de este desorden alcanza.»',
+              replyExpr: 'dry',
               bonus: 20
             }
           ]
         },
         {
-          preset: 'phone_glow',
-          solo: 'male',
-          phoneMode: 'message',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.40,
-          location: '07:10 AM • Fricción Cotidiana',
+          art: 'phone_flood',
+          expr: 'focus',
+          location: '07:28 AM • Cero Ruido',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Vuelve a mirar el teléfono. La pantalla refleja su rostro serio en la penumbra del cuarto. Abre la lista de pendientes y empieza a tachar el primero sin pedir ayuda a nadie.»'
+          text: '«Silencia las notificaciones no esenciales, responde con tres líneas secas el correo más urgente y vuelve a sumergirse en la pantalla hasta que el indicador rojo pasa a verde.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'playful',
-          emote: null,
-          closeness: 0.42,
-          location: 'Reglas Distintas',
+          art: 'chaotic_desk',
+          expr: 'dry',
+          location: 'Primera Victoria',
           speaker: 'Él', role: 'el',
-          text: '«Dormido uno controla el clima, las luces y hasta la frecuencia de la radio. Aquí afuera todo viene sin guion, con prisa y cobrando intereses.»'
+          text: '«Listo. Un incendio menos antes de salir de casa. Lástima que los problemas personales no se arreglen reiniciando un servicio.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.44,
-          location: 'Decisión 03 • Temple Frente al Caos',
+          art: 'city_window',
+          expr: 'grim',
+          location: 'Decisión 03 • Frente al Horizonte',
           speaker: 'Narrador', role: 'narrador',
-          text: 'El día exige respuestas rápidas y la soledad del cuarto no va a desaparecer por arte de magia. ¿Cuál es su postura?',
+          text: 'Antes de tomar su chaqueta, se acerca al ventanal. Una masa de nubes negras cubre el norte de la ciudad y el viento empieza a golpear los vidrios. ¿Qué piensa al mirar afuera?',
           choices: [
             {
-              label: '♟️ Cabeza fría: leer el tablero completo antes de dar el primer paso',
-              tag: 'Eligió la cabeza fría frente a los problemas',
+              label: '⛈️ "Este clima tiene toda la pinta de reventar en tormenta esta madrugada"',
+              tag: 'Advirtió la tormenta que se formaba sobre la ciudad',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«El ruido solo intimida a quien reacciona sin mirar.»',
-              replyExpression: 'serious',
-              replyEmote: null,
+              replyText: '«Día pesado, cielo cerrado y cero margen de error. Va a ser una jornada larga.»',
+              replyExpr: 'grim',
               bonus: 25
             },
             {
-              label: '🔥 Ir de frente contra cada problema sin bajar el ritmo ni buscar excusas',
-              tag: 'Decidió enfrentar cada problema de frente',
+              label: '♟️ "Mientras uno tenga claro qué vale la pena, el ruido de afuera pesa la mitad"',
+              tag: 'Mantuvo claridad sobre lo que realmente importa',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Que venga la jornada completa. Ya veremos quién se cansa primero.»',
-              replyExpression: 'playful',
-              replyEmote: null,
+              replyText: '«Pueden caer veinte pendientes más hoy; ninguno cambia lo esencial.»',
+              replyExpr: 'focus',
               bonus: 25
             }
           ]
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          stormCloud: true,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.44,
-          location: 'Horizonte Nublado',
+          art: 'city_window',
+          expr: 'focus',
+          location: '07:50 AM • Nubes Bajas',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Toma su chaqueta del respaldo de la silla. Antes de girar el picaporte, echa un último vistazo por la ventana: una masa de nubes oscuras empieza a cubrir la ciudad desde el norte.»'
+          text: '«El cielo sobre los edificios ya parece de noche. Guarda su teléfono en el bolsillo de la chaqueta, sabiendo que lo más difícil de hoy no será el trabajo de la mañana, sino el silencio cuando regrese a ese cuarto.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          stormCloud: true,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.46,
-          location: 'Decisión 04 • Antes de Salir',
+          art: 'door_storm',
+          expr: 'dry',
+          location: 'Decisión 04 • En el Umbral',
           speaker: 'Él', role: 'el',
-          text: 'El aire huele a lluvia próxima y la noche promete ser larga. ¿Con qué pensamiento cierra la puerta?',
+          text: 'Con la mano en el picaporte y las primeras gotas golpeando el cristal detrás de él, cierra la escena:',
           choices: [
             {
-              label: '⛈️ "La mañana es fácil de llevar; la verdadera prueba empieza cuando cae la noche"',
-              tag: 'Advirtió que la verdadera prueba llegaría de noche',
+              label: '🚪 "A salir y resolver lo que toca; la cuenta pendiente con la noche queda para después"',
+              tag: 'Salió a resolver el día dejando la noche pendiente',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Cuando se apaga todo el ruido es cuando cada quien demuestra de qué está hecho.»',
-              replyExpression: 'serious',
-              replyEmote: null,
+              replyText: '«Primero se cumple afuera. Luego veremos qué trae la madrugada.»',
+              replyExpr: 'focus',
               bonus: 20
             },
             {
-              label: '∞ "Hay certezas que ni el peor día logra desgastar"',
-              tag: 'Mantuvo intacta su certeza frente al mal clima',
+              label: '∞ "Por más frío que esté este cuarto, hay cosas que no se quedan en un simple sueño"',
+              tag: 'Reafirmó que lo esencial sobrevive al despertar',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Pueden cambiar las horas y el clima, pero lo que es firme no se mueve.»',
-              replyExpression: 'tender',
-              replyEmote: null,
+              replyText: '«El escenario desapareció, sí… pero la huella sigue intacta.»',
+              replyExpr: 'memory',
               bonus: 20
             }
           ]
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          stormCloud: true,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.46,
-          location: 'Puerta Cerrada',
+          art: 'door_storm',
+          expr: 'grim',
+          location: '07:55 AM • Puerta Cerrada',
           speaker: 'Narrador', role: 'narrador',
-          text: '«El cerrojo hace clic. La habitación queda otra vez en silencio, esperando su regreso cuando la tormenta de la madrugada ponga a prueba si lo que sintió en el sueño resiste la oscuridad.»'
+          text: '«El cerrojo hace clic. La habitación queda vacía bajo la penumbra, esperando su regreso cuando la tormenta eléctrica de la madrugada ponga a prueba todo lo que hoy decidió callar.»'
         },
         {
-          preset: 'bedroom_morning',
-          solo: 'male',
-          coldRoom: true,
-          clutterLevel: 1,
-          stormCloud: true,
-          expression: 'serious',
-          emote: null,
-          closeness: 0.48,
+          art: 'door_storm',
+          expr: 'grim',
           location: '⚡ Fin del Capítulo 4',
           speaker: 'Narrador', role: 'narrador',
-          text: '«FIN DEL CAPÍTULO 4: “CUANDO ABRE LOS OJOS”. Despertó solo, rodeado de pendientes y sin rastro de aquel mundo luminoso… mientras el cielo gris sobre la ciudad anuncia la tormenta del Día 9 ⚡»'
+          text: '«FIN DEL CAPÍTULO 4: “CUANDO ABRE LOS OJOS”. Despertó solo en medio de un día lleno de incendios reales, sin rastro del mundo luminoso… mientras la tormenta del Día 9 empieza a formarse sobre la ciudad ⚡»'
         }
       ];
 
@@ -1960,6 +2175,26 @@
       let cap4FullText = '';
       let cap4AwaitingChoice = false;
       let cap4DynamicReply = null;
+      let vnVisible = true;
+      let vnRafId = null;
+
+      if ('IntersectionObserver' in window) {
+        const vnObs = new IntersectionObserver((entries) => {
+          vnVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        vnObs.observe(vnCap4Canvas);
+      }
+
+      function renderVnLoop(now = performance.now()) {
+        vnRafId = requestAnimationFrame(renderVnLoop);
+        if (!vnVisible) return;
+        const sc = VN_EPISODE_4[cap4Idx];
+        const active = cap4DynamicReply || sc;
+        const activeExpr = active.expr || sc.expr || 'grim';
+        const isSpeaking = cap4IsTyping && active.role !== 'narrador';
+        renderArtboard(sc.art, activeExpr, isSpeaking, now * 0.001);
+      }
+      vnRafId = requestAnimationFrame(renderVnLoop);
 
       function typeCap4Text(text, isNarrator, speakerName) {
         clearInterval(cap4TypingTimer);
@@ -1982,9 +2217,6 @@
           if (i >= text.length) {
             clearInterval(cap4TypingTimer);
             cap4IsTyping = false;
-            if (artStage && typeof artStage.stopSpeech === 'function') {
-              artStage.stopSpeech();
-            }
             vnTapHint.textContent = cap4AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
           }
         }, 22);
@@ -1995,10 +2227,6 @@
         const sc = VN_EPISODE_4[cap4Idx];
         const active = cap4DynamicReply || sc;
 
-        roomAtmosphere.coldRoom = Boolean(sc.coldRoom);
-        roomAtmosphere.clutterLevel = sc.clutterLevel || 0;
-        roomAtmosphere.stormCloud = Boolean(sc.stormCloud);
-
         vnSceneCounter.textContent = `Escena ${cap4Idx + 1} / ${total}`;
         vnConnectionScore.textContent = `🧭 Lucidez: ${cap4Connection}%`;
         vnCap4Progress.style.width = `${Math.round(((cap4Idx + 1) / total) * 100)}%`;
@@ -2006,39 +2234,6 @@
 
         vnSpeakerBadge.textContent = active.speaker;
         vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
-
-        const baseCloseness = typeof sc.closeness === 'number' ? sc.closeness : 0.3;
-        const activeExpr = active.expression || sc.expression || 'serious';
-        const activeEmote = active.emote !== undefined ? active.emote : sc.emote;
-        const activeSolo = sc.solo !== undefined ? sc.solo : null;
-        const activePhone = sc.phoneMode !== undefined ? sc.phoneMode : null;
-        const activeEcho = Boolean(sc.dreamEcho);
-
-        if (sc.preset !== currentPreset) {
-          currentPreset = sc.preset;
-          goToScenePreset(sc.preset, {
-            bokeh: !sc.coldRoom,
-            speaker: active.speaker,
-            expression: activeExpr,
-            closeness: baseCloseness,
-            solo: activeSolo,
-            phoneMode: activePhone,
-            dreamEcho: activeEcho
-          });
-          if (activeEmote && artStage && typeof artStage.triggerEmote === 'function') {
-            artStage.triggerEmote(activeEmote, 2200);
-          }
-        } else {
-          applyDialogueBeat({
-            speaker: active.speaker,
-            expression: activeExpr,
-            closeness: baseCloseness,
-            emote: activeEmote,
-            solo: activeSolo,
-            phoneMode: activePhone,
-            dreamEcho: activeEcho
-          });
-        }
 
         vnChoicesStack.innerHTML = '';
         if (!cap4DynamicReply && sc.choices && sc.choices.length) {
@@ -2059,8 +2254,7 @@
                 speaker: ch.replySpeaker,
                 role: ch.replyRole,
                 text: ch.replyText,
-                expression: ch.replyExpression,
-                emote: ch.replyEmote
+                expr: ch.replyExpr
               };
               if (!day8State.cap4Choices.includes(ch.tag)) {
                 day8State.cap4Choices.push(ch.tag);
@@ -2093,9 +2287,6 @@
         if (cap4IsTyping) {
           clearInterval(cap4TypingTimer);
           cap4IsTyping = false;
-          if (artStage && typeof artStage.stopSpeech === 'function') {
-            artStage.stopSpeech();
-          }
           vnTextBody.textContent = cap4FullText;
           vnTapHint.textContent = cap4AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
           return;
@@ -2129,10 +2320,19 @@
       });
 
       vnSnapshotBtn.addEventListener('click', () => {
-        const dataUrl = (artStage && typeof artStage.exportSnapshot === 'function')
-          ? artStage.exportSnapshot(`Día 8 • Cuando Abre los Ojos • Lucidez ${cap4Connection}%`)
-          : vnCap4Canvas.toDataURL('image/png');
-        triggerBrowserDownload(dataUrl, `dia-8-cuando-abre-los-ojos-escena-${cap4Idx + 1}.png`);
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = vnCap4Canvas.width;
+        exportCanvas.height = vnCap4Canvas.height;
+        const eCtx = exportCanvas.getContext('2d');
+        eCtx.drawImage(vnCap4Canvas, 0, 0);
+        eCtx.fillStyle = 'rgba(4, 7, 19, 0.72)';
+        eCtx.fillRect(0, exportCanvas.height - 34, exportCanvas.width, 34);
+        eCtx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+        eCtx.fillStyle = '#bae6fd';
+        eCtx.textAlign = 'right';
+        eCtx.fillText(`Día 8 • Cuando Abre los Ojos • Escena ${cap4Idx + 1}/16`, exportCanvas.width - 18, exportCanvas.height - 12);
+
+        triggerBrowserDownload(exportCanvas.toDataURL('image/png'), `dia-8-cuando-abre-los-ojos-escena-${cap4Idx + 1}.png`);
         if (soundEngine) soundEngine.playSFX('hearts');
       });
 
@@ -2462,9 +2662,9 @@
           URL.revokeObjectURL(recordedBlobUrl);
           recordedBlobUrl = '';
         }
-        if (artStage && typeof artStage.destroy === 'function') {
-          artStage.destroy();
-          artStage = null;
+        if (vnRafId) {
+          cancelAnimationFrame(vnRafId);
+          vnRafId = null;
         }
         if (dreamRafId) {
           cancelAnimationFrame(dreamRafId);
