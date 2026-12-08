@@ -25,20 +25,20 @@
       --dawn-rose: #fda4af;
       --dawn-coral: #fb7185;
       --dawn-sky: #7dd3fc;
-      --dawn-card-bg: linear-gradient(165deg, rgba(14, 16, 42, 0.94), rgba(38, 22, 52, 0.96));
+      --dawn-card-bg: linear-gradient(165deg, rgba(10, 14, 34, 0.95), rgba(24, 20, 44, 0.97));
     }
 
-    /* ================= FONDO TRANSICIÓN NOCHE -> AMANECER CÁLIDO ================= */
+    /* ================= FONDO TRANSICIÓN SUEÑO -> REALIDAD FRÍA ================= */
     .dawn-sky-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.20) 0%, transparent 48%),
-        radial-gradient(circle at 82% 28%, rgba(251, 191, 36, 0.22) 0%, transparent 48%),
-        radial-gradient(circle at 52% 82%, rgba(251, 113, 133, 0.22) 0%, transparent 54%),
-        linear-gradient(180deg, #070b1f 0%, #19224a 42%, #3a2349 74%, #24132d 100%);
+        radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 82% 28%, rgba(148, 163, 184, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 52% 82%, rgba(30, 41, 59, 0.34) 0%, transparent 56%),
+        linear-gradient(180deg, #050817 0%, #111834 44%, #1e1b36 76%, #0b0e1f 100%);
       transition: filter 0.8s ease;
     }
 
@@ -47,12 +47,12 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 70% 18%, rgba(254, 240, 138, 0.14) 0%, transparent 45%),
-        linear-gradient(125deg, rgba(254, 243, 199, 0.08) 0%, transparent 46%);
+        radial-gradient(ellipse at 70% 18%, rgba(186, 230, 253, 0.09) 0%, transparent 45%),
+        linear-gradient(125deg, rgba(226, 232, 240, 0.05) 0%, transparent 46%);
     }
 
     #cursedCanvas {
-      opacity: 0.26;
+      opacity: 0.22;
     }
 
     main.day-wrapper {
@@ -67,18 +67,18 @@
       padding: 22px 16px 24px;
       border-radius: 28px;
       background: var(--dawn-card-bg);
-      border: 1.5px solid rgba(125, 211, 252, 0.34);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+      border: 1.5px solid rgba(125, 211, 252, 0.32);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.82);
       box-sizing: border-box;
       position: relative;
     }
 
     .dawn-section-card.gold-border {
-      border-color: rgba(251, 191, 36, 0.48);
+      border-color: rgba(125, 211, 252, 0.44);
     }
 
     .dawn-section-card.rose-border {
-      border-color: rgba(253, 164, 175, 0.46);
+      border-color: rgba(148, 163, 184, 0.38);
     }
 
     .sec-pill {
@@ -96,15 +96,15 @@
     }
 
     .sec-pill.gold {
-      background: rgba(251, 191, 36, 0.16);
-      border-color: rgba(251, 191, 36, 0.44);
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.4);
       color: #fde68a;
     }
 
     .sec-pill.rose {
-      background: rgba(251, 113, 133, 0.16);
-      border-color: rgba(253, 164, 175, 0.44);
-      color: #fecdd3;
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.38);
+      color: #e2e8f0;
     }
 
     .sec-title {
@@ -128,21 +128,21 @@
       padding: 11px 18px;
       border-radius: 999px;
       border: 1.5px solid #7dd3fc;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.32));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(99, 102, 241, 0.30));
       color: #ffffff;
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
       user-select: none;
       touch-action: manipulation;
     }
 
     .action-btn:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 0 24px rgba(125, 211, 252, 0.38);
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.36);
     }
 
     .action-btn:active:not(:disabled) {
@@ -156,22 +156,22 @@
 
     .action-btn.gold {
       border-color: #fbbf24;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.36), rgba(251, 113, 133, 0.36));
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.26);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.30), rgba(56, 189, 248, 0.30));
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.22);
     }
 
     .action-btn.rose {
       border-color: #fb7185;
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.38), rgba(168, 85, 247, 0.36));
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.32), rgba(71, 85, 105, 0.36));
     }
 
     .action-btn.subtle {
       border-color: rgba(148, 163, 184, 0.36);
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       box-shadow: none;
     }
 
-    /* ================= ACTO 01: ATRAPA LOS FRAGMENTOS DEL SUEÑO ================= */
+    /* ================= ACTO 01: FRAGMENTOS ANTES DE DESPERTAR ================= */
     .dream-hud-bar {
       max-width: 680px;
       margin: 0 auto 12px;
@@ -182,8 +182,8 @@
       gap: 8px;
       padding: 10px 14px;
       border-radius: 16px;
-      background: rgba(8, 12, 30, 0.88);
-      border: 1px solid rgba(251, 191, 36, 0.32);
+      background: rgba(8, 12, 30, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.3);
       font-size: 0.82rem;
       font-weight: 700;
     }
@@ -209,9 +209,9 @@
       margin: 0 auto;
       border-radius: 22px;
       overflow: hidden;
-      border: 2px solid rgba(251, 191, 36, 0.44);
+      border: 2px solid rgba(125, 211, 252, 0.38);
       background: #080c22;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
     }
 
     .dream-canvas-wrap canvas {
@@ -233,7 +233,7 @@
       gap: 12px;
       padding: 20px;
       text-align: center;
-      background: rgba(7, 10, 28, 0.72);
+      background: rgba(6, 9, 24, 0.76);
       backdrop-filter: blur(5px);
       transition: opacity 0.35s ease;
     }
@@ -246,13 +246,13 @@
     .dream-overlay-title {
       font-family: var(--font-display);
       font-size: 1.2rem;
-      color: #fef3c7;
+      color: #e0f2fe;
     }
 
     .dream-overlay-sub {
       max-width: 440px;
       font-size: 0.86rem;
-      color: #e2e8f0;
+      color: #cbd5e1;
       line-height: 1.5;
     }
 
@@ -268,7 +268,7 @@
 
     .dream-feedback-line {
       font-size: 0.84rem;
-      color: #fde68a;
+      color: #bae6fd;
       font-weight: 600;
       min-height: 20px;
     }
@@ -284,16 +284,16 @@
     .dream-fragment-card {
       padding: 12px 11px;
       border-radius: 16px;
-      background: rgba(8, 11, 28, 0.78);
+      background: rgba(8, 11, 28, 0.82);
       border: 1px dashed rgba(148, 163, 184, 0.28);
       text-align: left;
       transition: all 0.35s ease;
     }
 
     .dream-fragment-card.unlocked {
-      background: linear-gradient(155deg, rgba(251, 191, 36, 0.14), rgba(125, 211, 252, 0.12));
-      border: 1px solid rgba(251, 191, 36, 0.52);
-      box-shadow: 0 8px 22px rgba(251, 191, 36, 0.12);
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.14), rgba(251, 191, 36, 0.10));
+      border: 1px solid rgba(125, 211, 252, 0.48);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.35);
     }
 
     .frag-card-head {
@@ -310,7 +310,7 @@
     .frag-card-title {
       font-size: 0.8rem;
       font-weight: 700;
-      color: #fde68a;
+      color: #bae6fd;
     }
 
     .dream-fragment-card:not(.unlocked) .frag-card-title {
@@ -333,8 +333,8 @@
       max-width: 720px;
       margin: 0 auto;
       border-radius: 24px;
-      background: linear-gradient(180deg, #090c20 0%, #1c1234 100%);
-      border: 2px solid rgba(251, 191, 36, 0.46);
+      background: linear-gradient(180deg, #06091a 0%, #14172e 100%);
+      border: 2px solid rgba(125, 211, 252, 0.42);
       overflow: hidden;
     }
 
@@ -345,8 +345,8 @@
       align-items: center;
       gap: 8px;
       padding: 11px 16px;
-      background: rgba(6, 9, 22, 0.94);
-      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+      background: rgba(5, 8, 20, 0.95);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.24);
       font-size: 0.78rem;
       font-weight: 700;
     }
@@ -360,14 +360,14 @@
     .vn-progress-fill {
       height: 100%;
       width: 6.25%;
-      background: linear-gradient(90deg, #7dd3fc, #fda4af, #fbbf24);
+      background: linear-gradient(90deg, #7dd3fc, #94a3b8, #fbbf24);
       transition: width 0.35s ease;
     }
 
     .cinema-canvas-wrap {
       position: relative;
       width: 100%;
-      background: #070a1b;
+      background: #060919;
       border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -385,9 +385,9 @@
       right: 12px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(6, 9, 24, 0.86);
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      color: #fde68a;
+      background: rgba(5, 8, 22, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #bae6fd;
       font-size: 0.72rem;
       font-weight: 600;
       pointer-events: none;
@@ -421,33 +421,33 @@
     }
 
     .vn-speaker-badge.ella {
-      background: rgba(244, 63, 94, 0.22);
-      border-color: rgba(251, 113, 133, 0.55);
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(251, 113, 133, 0.5);
       color: #fda4af;
     }
 
     .vn-speaker-badge.narrador {
-      background: rgba(251, 191, 36, 0.18);
-      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
       color: #fde68a;
     }
 
     .vn-speaker-badge.ambos {
-      background: rgba(168, 85, 247, 0.24);
-      border-color: rgba(192, 132, 252, 0.55);
-      color: #e9d5ff;
+      background: rgba(148, 163, 184, 0.22);
+      border-color: rgba(203, 213, 225, 0.48);
+      color: #e2e8f0;
     }
 
     .vn-text-body {
       font-size: 0.96rem;
       color: #f8fafc;
-      line-height: 1.65;
+      line-height: 1.66;
       min-height: 70px;
     }
 
     .vn-text-body.narrador-style {
       font-style: italic;
-      color: #fef3c7;
+      color: #e2e8f0;
     }
 
     .vn-choices-stack {
@@ -462,8 +462,8 @@
       text-align: left;
       padding: 12px 15px;
       border-radius: 16px;
-      border: 1.5px solid rgba(253, 164, 175, 0.48);
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.20), rgba(88, 28, 135, 0.32));
+      border: 1.5px solid rgba(125, 211, 252, 0.42);
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.26), rgba(30, 41, 59, 0.42));
       color: #ffffff;
       font-family: inherit;
       font-size: 0.88rem;
@@ -476,7 +476,7 @@
     .vn-choice-opt:active {
       transform: translateX(4px);
       border-color: #fbbf24;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 63, 94, 0.34));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(251, 191, 36, 0.22));
     }
 
     .cinema-footer-controls {
@@ -486,7 +486,7 @@
       align-items: center;
       gap: 8px;
       padding: 12px 16px 14px;
-      background: rgba(6, 8, 20, 0.9);
+      background: rgba(5, 8, 20, 0.94);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -504,7 +504,7 @@
       padding: 18px 16px;
       border-radius: 22px;
       background: rgba(8, 11, 28, 0.88);
-      border: 1.5px solid rgba(125, 211, 252, 0.28);
+      border: 1.5px solid rgba(125, 211, 252, 0.26);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -512,7 +512,7 @@
     }
 
     .cabina-path-box.zero-mic {
-      border-color: rgba(251, 191, 36, 0.34);
+      border-color: rgba(148, 163, 184, 0.34);
     }
 
     .cabina-path-head {
@@ -600,7 +600,7 @@
       padding: 10px;
       border-radius: 14px;
       background: rgba(16, 22, 48, 0.85);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      border: 1px solid rgba(125, 211, 252, 0.35);
     }
 
     .mic-preview-zone.visible {
@@ -635,8 +635,8 @@
       text-align: left;
       padding: 11px 13px;
       border-radius: 14px;
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      background: rgba(19, 15, 38, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 20, 42, 0.88);
       color: #f8fafc;
       font-family: inherit;
       font-size: 0.83rem;
@@ -647,21 +647,21 @@
 
     .quick-signal-btn:hover {
       transform: translateX(3px);
-      border-color: #fbbf24;
+      border-color: #7dd3fc;
     }
 
     .quick-signal-btn.selected {
       border-color: #fbbf24;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(251, 113, 133, 0.26));
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.2);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(251, 191, 36, 0.20));
+      box-shadow: 0 0 16px rgba(125, 211, 252, 0.18);
     }
 
     .cabina-note-input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 14px;
-      border: 1.5px solid rgba(251, 191, 36, 0.34);
-      background: rgba(14, 12, 34, 0.9);
+      border: 1.5px solid rgba(148, 163, 184, 0.34);
+      background: rgba(12, 16, 36, 0.92);
       color: #ffffff;
       font-family: inherit;
       font-size: 0.84rem;
@@ -670,7 +670,7 @@
 
     .cabina-note-input:focus {
       outline: none;
-      border-color: #fbbf24;
+      border-color: #7dd3fc;
     }
 
     .cabina-feedback-banner {
@@ -679,7 +679,7 @@
       padding: 11px 14px;
       border-radius: 14px;
       background: rgba(10, 16, 38, 0.9);
-      border: 1px dashed rgba(125, 211, 252, 0.38);
+      border: 1px dashed rgba(125, 211, 252, 0.36);
       text-align: center;
       font-size: 0.84rem;
       color: #bae6fd;
@@ -715,7 +715,7 @@
 
   <audio id="dayBgMusic" loop preload="none"></audio>
 
-  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música matutina">
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música ambiental">
     <div class="sound-waves">
       <span></span>
       <span></span>
@@ -728,8 +728,8 @@
   <div class="dawn-sky-backdrop" aria-hidden="true"></div>
 
   <div class="ambient-layer" aria-hidden="true">
-    <div class="floating-icon icon-1">☀️</div>
-    <div class="floating-icon icon-2">✨</div>
+    <div class="floating-icon icon-1">⏰</div>
+    <div class="floating-icon icon-2">🌫️</div>
     <div class="floating-icon icon-3">🎙️</div>
     <div class="floating-icon icon-4">∞</div>
   </div>
@@ -750,39 +750,39 @@
       <span class="day-eyebrow">08 de Diciembre • Día 08</span>
       <h1 class="day-title">Cuando Abre los Ojos</h1>
       <p class="day-intro-lead">
-        Las luces de la feria, el autocine y las siete velitas empiezan a disolverse con el sol de la mañana. Atrapa los recuerdos del sueño, descubre el giro del Capítulo 4 y toma el micrófono si te provoca ☀️🎙️
+        El pitido del reloj corta en seco la feria, la radio nocturna y las siete velitas del mirador. Rescata los últimos fragmentos antes de que se disipen, descubre qué encuentra Él al despertar en su habitación vacía y deja tu señal si quieres ⏰🌫️
       </p>
     </header>
 
-    <!-- ACTO 01: MINIJUEGO CANVAS — ATRAPA LOS FRAGMENTOS DEL SUEÑO -->
+    <!-- ACTO 01: ATRAPA LOS FRAGMENTOS ANTES DE DESPERTAR -->
     <section class="dawn-section-card" id="actDreamCatcher">
       <div style="text-align:center;">
-        <span class="sec-pill">Acto 01 • Despertar en el Infinito</span>
+        <span class="sec-pill">Acto 01 • Umbral del Despertar</span>
       </div>
-      <h2 class="sec-title">Atrapa los Fragmentos del Sueño</h2>
+      <h2 class="sec-title">Rescata los Fragmentos del Sueño</h2>
       <p class="sec-desc">
-        Toca las <strong>6 burbujas doradas</strong> de nuestras noches anteriores antes de que se disipen con la luz del día, esquivando las alarmas grises y rojas de la rutina.
+        Toca las <strong>6 burbujas luminosas</strong> antes de que la alarma de las 06:42 AM borre el escenario por completo, esquivando las alarmas y pendientes de la rutina.
       </p>
 
       <div class="dream-hud-bar">
         <span class="dream-hud-pill" id="dreamCountHud">✨ Fragmentos: 0 / 6</span>
         <span class="dream-hud-pill sky" id="dreamTimerHud">⏱️ Tiempo: 45s</span>
-        <span class="dream-hud-pill rose" id="dreamStatusHud">Listo para despertar</span>
+        <span class="dream-hud-pill rose" id="dreamStatusHud">En el umbral</span>
       </div>
 
       <div class="dream-canvas-wrap">
         <canvas id="dreamCatcherCanvas" width="680" height="360"></canvas>
         <div class="dream-start-overlay" id="dreamStartOverlay">
-          <h3 class="dream-overlay-title" id="dreamOverlayTitle">7:58 AM • Los recuerdos flotan en el aire</h3>
+          <h3 class="dream-overlay-title" id="dreamOverlayTitle">06:41 AM • El escenario empieza a fracturarse</h3>
           <p class="dream-overlay-sub" id="dreamOverlaySub">
-            Atrapa los 6 fragmentos luminosos (🎡, 🚗, 📻, 🕯️, 🎇, ∞) y evita tocar las alarmas de la rutina.
+            Atrapa los 6 fragmentos (🎡, 🚗, 📻, 🕯️, 🎇, ∞) antes de que suene el reloj y evita tocar las alarmas.
           </p>
-          <button type="button" class="action-btn gold" id="dreamStartBtn">✨ Empezar a atrapar</button>
+          <button type="button" class="action-btn gold" id="dreamStartBtn">✨ Empezar a rescatar</button>
         </div>
       </div>
 
       <div class="dream-controls-row">
-        <span class="dream-feedback-line" id="dreamFeedbackLine">Toca «Empezar a atrapar» para capturar los recuerdos del sueño.</span>
+        <span class="dream-feedback-line" id="dreamFeedbackLine">Toca «Empezar a rescatar» para conservar los fragmentos antes del reloj.</span>
         <button type="button" class="action-btn subtle" id="dreamResetBtn">🔄 Jugar otra vez</button>
       </div>
 
@@ -796,14 +796,14 @@
       </div>
       <h2 class="sec-title">Capítulo 4: "Cuando Abre los Ojos"</h2>
       <p class="sec-desc">
-        El amanecer revela qué pasó realmente con la feria, el autocine y el mirador. Toca los diálogos para avanzar, mueve el cursor o el dedo sobre la escena y elige cómo responder 💖
+        El despertar revela que la feria, el autocine y el mirador ocurrieron dentro de su cabeza mientras dormía en un cuarto vacío. Toca los diálogos para avanzar y decide cómo encara la realidad ⚡
       </p>
 
       <div class="cinema-screen-frame">
         <div class="cinema-topbar">
-          <span style="color:#fde68a;">☀️ CAPÍTULO 4 • MUNDO REAL</span>
+          <span style="color:#fde68a;">⏰ CAPÍTULO 4 • REALIDAD CRUDA</span>
           <span style="color:#bae6fd;" id="vnSceneCounter">Escena 1 / 16</span>
-          <span style="color:#fecdd3;" id="vnConnectionScore">💖 Conexión: 120%</span>
+          <span style="color:#e2e8f0;" id="vnConnectionScore">🧭 Lucidez: 100%</span>
         </div>
 
         <div class="vn-progress-track">
@@ -812,7 +812,7 @@
 
         <div class="cinema-canvas-wrap">
           <canvas id="vnCap4Canvas" width="680" height="330"></canvas>
-          <div class="scene-location-badge" id="vnLocationTag">7:58 AM • Entre dos mundos</div>
+          <div class="scene-location-badge" id="vnLocationTag">06:41 AM • Ruptura</div>
         </div>
 
         <div class="vn-dialogue-area" id="vnDialogueArea">
@@ -826,20 +826,20 @@
 
         <div class="cinema-footer-controls">
           <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
-          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal recuerdo en PNG">📸 Postal Día 8</button>
+          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal del Capítulo 4 en PNG">📸 Postal Día 8</button>
           <button type="button" class="action-btn gold" id="vnNextBtn">Siguiente escena ▶</button>
         </div>
       </div>
     </section>
 
-    <!-- ACTO 03: CABINA MATUTINA (CERO INVASIVA) -->
+    <!-- ACTO 03: CABINA ABIERTA (CERO INVASIVA) -->
     <section class="dawn-section-card rose-border" id="actCabinaMatutina">
       <div style="text-align:center;">
-        <span class="sec-pill rose">Acto 03 • Cabina Abierta • Cero Presión</span>
+        <span class="sec-pill rose">Acto 03 • Cabina Abierta • Sin Presión</span>
       </div>
       <h2 class="sec-title">Cabina Matutina: Nota de Voz o Señal Rápida</h2>
       <p class="sec-desc">
-        En el Día 6 fui <strong>PedroDJ</strong> en la radio; hoy te cedo la cabina a ti, pero <strong>100 % a tu ritmo</strong>: graba una nota de voz cortita si quieres o mándame una señal en un solo clic.
+        Después de la radio nocturna del Día 6, la cabina queda abierta a tu ritmo: graba un audio breve si te provoca o manda una señal en un solo clic.
       </p>
 
       <div class="cabina-dual-grid">
@@ -851,7 +851,7 @@
               <span class="cabina-opt-badge">100 % Opcional</span>
             </div>
             <p class="cabina-path-desc" style="margin-top:6px;">
-              Graba un saludo rápido (máx. 15s) viendo tu onda de voz en vivo. Si no estás en el lugar o prefieres no usar mic, usa el Camino B sin problema.
+              Graba un comentario rápido (máx. 15s) viendo tu onda en vivo. Si prefieres no usar el micrófono, tienes el Camino B al lado.
             </p>
           </div>
 
@@ -880,23 +880,23 @@
         <div class="cabina-path-box zero-mic">
           <div>
             <div class="cabina-path-head">
-              <span class="cabina-path-tag">☀️ Camino B • Cero Micrófono</span>
+              <span class="cabina-path-tag">⚡ Camino B • Cero Micrófono</span>
               <span class="cabina-opt-badge">1-Clic</span>
             </div>
             <p class="cabina-path-desc" style="margin-top:6px;">
-              Toca cualquiera de estas señales rápidas o escribe un mensaje corto para contarme cómo despertaste hoy:
+              Elige una señal rápida o deja una línea corta sobre el giro del capítulo:
             </p>
           </div>
 
           <div class="quick-signals-col" id="quickSignalsCol">
-            <button type="button" class="quick-signal-btn" data-signal="🎙️ Hoy paso el mic, pero ya desperté">
-              🎙️ Hoy paso el mic, pero ya desperté
+            <button type="button" class="quick-signal-btn" data-signal="🎙️ Hoy paso del mic, pero ya leí el capítulo">
+              🎙️ Hoy paso del mic, pero ya leí el capítulo
             </button>
-            <button type="button" class="quick-signal-btn" data-signal="☀️ Me encantó el giro del sueño">
-              ☀️ Me encantó el giro del sueño
+            <button type="button" class="quick-signal-btn" data-signal="⚡ Ese despertar en el cuarto vacío pegó distinto">
+              ⚡ Ese despertar en el cuarto vacío pegó distinto
             </button>
-            <button type="button" class="quick-signal-btn" data-signal="✨ Hagamos real ese plan">
-              ✨ Hagamos real ese plan
+            <button type="button" class="quick-signal-btn" data-signal="☕ Sobreviviendo al caos de la mañana">
+              ☕ Sobreviviendo al caos de la mañana
             </button>
           </div>
 
@@ -906,17 +906,17 @@
               id="cabinaShortNote"
               class="cabina-note-input"
               maxlength="220"
-              placeholder="Nota corta opcional (ej. qué escena fue tu favorita)..."
+              placeholder="Comentario corto opcional..."
             />
             <button type="button" class="action-btn gold" id="cabinaSendNoteBtn" style="width:100%; margin-top:8px;">
-              📡 Enviar señal matutina
+              📡 Enviar señal
             </button>
           </div>
         </div>
       </div>
 
       <div class="cabina-feedback-banner" id="cabinaSaveFeedback">
-        Puedes dejar una nota de voz, elegir un botón rápido o simplemente seguir abajo ✨
+        Puedes dejar una nota de voz, pulsar un botón rápido o continuar abajo ⚡
       </div>
     </section>
 
@@ -947,7 +947,7 @@
         return ctx;
       }
 
-      const DAY8_KEY = 'manu_dia08_amanecer_2026_v1';
+      const DAY8_KEY = 'manu_dia08_amanecer_2026_v2';
       let day8State = {
         caughtIds: [],
         cap4Completed: false,
@@ -968,6 +968,15 @@
         try {
           localStorage.setItem(DAY8_KEY, JSON.stringify(day8State));
         } catch (e) {}
+      }
+
+      function triggerBrowserDownload(url, filename) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
       }
 
       // ================= AUDIO DE FONDO + MUTE SINCRONIZADO =================
@@ -1107,56 +1116,56 @@
         } catch (e) {}
       }
 
-      // ================= ACTO 01: ATRAPA LOS FRAGMENTOS DEL SUEÑO =================
+      // ================= ACTO 01: RESCATA LOS FRAGMENTOS DEL SUEÑO =================
       const DREAM_FRAGMENTS = [
         {
           id: 'feria',
           emoji: '🎡',
           label: 'Feria',
-          title: 'La Gran Rueda Nocturna',
-          text: 'Las luces de la feria girando en lo alto se mezclan ahora con el primer rayo de sol.'
+          title: 'La Rueda en lo Alto',
+          text: 'Las luces de la feria girando en silencio se cortan de golpe con el primer pitido del despertador.'
         },
         {
           id: 'autocine',
           emoji: '🚗',
           label: 'Autocine',
-          title: 'Primera Fila en el Autocine',
-          text: 'El tablero iluminado del carro se desvanece, pero el recuerdo de vernos frente a la pantalla sigue intacto.'
+          title: 'Primera Fila Apagada',
+          text: 'El brillo azul del tablero se desvanece y da paso a la penumbra fría de una habitación vacía.'
         },
         {
           id: 'radio',
           emoji: '📻',
           label: 'Radio FM',
-          title: 'Cabina de Radio FM',
-          text: 'La voz de PedroDJ en la madrugada se vuelve el eco del primer «buenos días» en el mundo real.'
+          title: 'Estática Nocturna',
+          text: 'La frecuencia de madrugada se disuelve en el ruido gris del tráfico detrás de la ventana.'
         },
         {
           id: 'velitas',
           emoji: '🕯️',
           label: '7 Velitas',
-          title: 'Las 7 Velitas del Mirador',
-          text: 'Cada llama titilando rápido en la colina anuncia el paso del sueño a la mañana real.'
+          title: 'Siete Llamas en el Mirador',
+          text: 'Titilan rápido como un letrero a punto de apagarse antes de que el reloj marque las 06:42 AM.'
         },
         {
           id: 'chispita',
           emoji: '🎇',
           label: 'Chispita',
-          title: 'Chispita Mariposa',
-          text: 'Todavía queda el rastro dorado de esas chispas en el aire mientras abre los ojos.'
+          title: 'Rastro en la Retina',
+          text: 'Un último destello dorado sobrevive apenas un segundo en la oscuridad antes de abrir los ojos.'
         },
         {
           id: 'infinito',
           emoji: '∞',
           label: 'Infinito',
-          title: 'El Sello del Infinito',
-          text: 'Lo único que no pertenece solo al sueño: sigue vivo aquí, despierto y contigo.'
+          title: 'La Única Huella',
+          text: 'Todo el escenario era una ilusión de su mente, salvo la calma extraña que dejó ese recuerdo.'
         }
       ];
 
       const ALARM_VARIANTS = [
         { emoji: '⏰', label: 'Alarma' },
-        { emoji: '📅', label: 'Rutina' },
-        { emoji: '🔔', label: 'Reloj' }
+        { emoji: '📋', label: 'Pendiente' },
+        { emoji: '🔔', label: 'Rutina' }
       ];
 
       const dreamCanvas = document.getElementById('dreamCatcherCanvas');
@@ -1201,10 +1210,10 @@
             <article class="dream-fragment-card ${unlocked ? 'unlocked' : ''}">
               <div class="frag-card-head">
                 <span class="frag-card-icon">${unlocked ? frag.emoji : '🔒'}</span>
-                <span class="frag-card-title">${unlocked ? frag.title : `Recuerdo: ${frag.label}`}</span>
+                <span class="frag-card-title">${unlocked ? frag.title : `Fragmento: ${frag.label}`}</span>
               </div>
               <p class="frag-card-text">
-                ${unlocked ? frag.text : 'Atrapa esta burbuja dorada en el canvas para revelar su transición.'}
+                ${unlocked ? frag.text : 'Rescata esta burbuja en el canvas antes de que el reloj borre el sueño.'}
               </p>
             </article>
           `;
@@ -1261,9 +1270,9 @@
         dreamSecondAcc = 0;
         dreamPlaying = true;
         dreamTimerHud.textContent = `⏱️ Tiempo: ${dreamTimeLeft}s`;
-        dreamStatusHud.textContent = 'En el aire ☀️';
+        dreamStatusHud.textContent = 'En el umbral ⏰';
         dreamStartOverlay.classList.add('hidden');
-        dreamFeedbackLine.textContent = '¡Toca las burbujas doradas y esquiva las alarmas de la rutina!';
+        dreamFeedbackLine.textContent = 'Rescata las burbujas luminosas y esquiva las alarmas y pendientes.';
       }
 
       function emitDreamBurst(x, y, color, count = 16) {
@@ -1299,34 +1308,33 @@
                 persistDay8();
               }
               renderDreamCards();
-              emitDreamBurst(b.x, b.y, '#fde047', 20);
+              emitDreamBurst(b.x, b.y, '#7dd3fc', 20);
               playDreamTone('catch', day8State.caughtIds.length - 1);
               dreamBubbles.splice(i, 1);
 
               const caughtCount = day8State.caughtIds.length;
-              dreamFeedbackLine.textContent = `✨ Atrapaste «${b.frag.title}» (${caughtCount}/6)`;
+              dreamFeedbackLine.textContent = `✨ Fragmento rescatado: «${b.frag.title}» (${caughtCount}/6)`;
 
               if (caughtCount >= DREAM_FRAGMENTS.length) {
                 dreamPlaying = false;
-                dreamStatusHud.textContent = '¡6/6 Despierta! ☀️';
-                dreamFeedbackLine.textContent = '☀️ ¡Atrapaste los 6 fragmentos del sueño! Ahora abre los ojos en el Capítulo 4.';
+                dreamStatusHud.textContent = '6/6 Rescatados ⚡';
+                dreamFeedbackLine.textContent = '⚡ Los 6 fragmentos quedaron intactos antes de que sonara el reloj. Baja al Capítulo 4.';
                 playDreamTone('win');
                 if (window.emitCursedWave) {
-                  window.emitCursedWave(e.clientX, e.clientY, 32);
+                  window.emitCursedWave(e.clientX, e.clientY, 28);
                 }
-                dreamOverlayTitle.textContent = '☀️ ¡Recuerdos del sueño a salvo!';
-                dreamOverlaySub.textContent = 'Los 6 fragmentos ya están guardados abajo. Puedes bajar al Capítulo 4 o jugar otra ronda.';
+                dreamOverlayTitle.textContent = '⚡ Fragmentos a salvo antes de despertar';
+                dreamOverlaySub.textContent = 'Los 6 registros del sueño quedaron guardados abajo. Continúa en el Capítulo 4.';
                 dreamStartBtn.textContent = '🔄 Jugar otra ronda';
                 dreamStartOverlay.classList.remove('hidden');
               }
             } else {
-              // Alarma de la rutina: resta 4 segundos y dispersa las burbujas cercanas
               dreamTimeLeft = Math.max(0, dreamTimeLeft - 4);
               dreamTimerHud.textContent = `⏱️ Tiempo: ${dreamTimeLeft}s`;
               dreamShakeFrames = 12;
               playDreamTone('alarm');
               emitDreamBurst(b.x, b.y, '#fb7185', 14);
-              dreamFeedbackLine.textContent = `⏰ ¡Cuidado con la ${b.label.toLowerCase()}! (-4s y dispersó burbujas)`;
+              dreamFeedbackLine.textContent = `⏰ Golpe de rutina (${b.label.toLowerCase()}): -4s`;
 
               b.y = DREAM_H + 50;
               b.x = 70 + Math.random() * (DREAM_W - 140);
@@ -1344,14 +1352,13 @@
       dreamStartBtn.addEventListener('click', () => startDreamRound(false));
       dreamResetBtn.addEventListener('click', () => startDreamRound(true));
 
-      // Si ya estaban los 6 fragmentos capturados previamente, mostrar estado listo
       renderDreamCards();
       if (day8State.caughtIds.length >= DREAM_FRAGMENTS.length) {
-        dreamStatusHud.textContent = '¡6/6 Completado! ☀️';
-        dreamOverlayTitle.textContent = '☀️ ¡Ya atrapaste los 6 fragmentos!';
-        dreamOverlaySub.textContent = 'Tus 6 recuerdos del sueño siguen revelados aquí abajo. Si quieres, puedes volver a jugar.';
+        dreamStatusHud.textContent = '6/6 Completado ⚡';
+        dreamOverlayTitle.textContent = '⚡ Fragmentos ya rescatados';
+        dreamOverlaySub.textContent = 'Los 6 registros del sueño están desbloqueados abajo.';
         dreamStartBtn.textContent = '🔄 Jugar otra ronda';
-        dreamFeedbackLine.textContent = '☀️ Todos los fragmentos del sueño ya están desbloqueados.';
+        dreamFeedbackLine.textContent = '⚡ Los 6 fragmentos están guardados.';
       }
 
       let lastDreamNow = performance.now();
@@ -1369,11 +1376,11 @@
             dreamTimerHud.textContent = `⏱️ Tiempo: ${dreamTimeLeft}s`;
             if (dreamTimeLeft <= 0 && day8State.caughtIds.length < DREAM_FRAGMENTS.length) {
               dreamPlaying = false;
-              dreamStatusHud.textContent = 'Sonó el despertador ⏰';
-              dreamFeedbackLine.textContent = `⏰ Se acabó el tiempo de la ronda, pero conservas ${day8State.caughtIds.length}/6 fragmentos. ¡Intenta atrapar los que faltan!`;
-              dreamOverlayTitle.textContent = '⏰ ¡Sonó la alarma de las 8:00 AM!';
-              dreamOverlaySub.textContent = `Conservas tus ${day8State.caughtIds.length} fragmentos atrapados. Pulsa abajo para atrapar los restantes.`;
-              dreamStartBtn.textContent = '✨ Continuar atrapando';
+              dreamStatusHud.textContent = '06:42 AM ⏰';
+              dreamFeedbackLine.textContent = `⏰ Sonó el despertador con ${day8State.caughtIds.length}/6 fragmentos. Pulsa para rescatar los que faltan.`;
+              dreamOverlayTitle.textContent = '⏰ 06:42 AM • Sonó la alarma';
+              dreamOverlaySub.textContent = `Conservas ${day8State.caughtIds.length} fragmentos. Puedes completar los restantes o bajar al Capítulo 4.`;
+              dreamStartBtn.textContent = '✨ Continuar rescatando';
               dreamStartOverlay.classList.remove('hidden');
             }
           }
@@ -1388,35 +1395,30 @@
           dCtx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
         }
 
-        // Fondo de cielo en transición del sueño al amanecer
         const bgGrad = dCtx.createLinearGradient(0, 0, 0, DREAM_H);
-        const progressRatio = day8State.caughtIds.length / DREAM_FRAGMENTS.length;
-        bgGrad.addColorStop(0, progressRatio > 0.6 ? '#172954' : '#090d26');
-        bgGrad.addColorStop(0.58, progressRatio > 0.6 ? '#463765' : '#251a48');
-        bgGrad.addColorStop(1, progressRatio > 0.6 ? '#9a495c' : '#572848');
+        bgGrad.addColorStop(0, '#060a1c');
+        bgGrad.addColorStop(0.58, '#131b3a');
+        bgGrad.addColorStop(1, '#1e2444');
         dCtx.fillStyle = bgGrad;
         dCtx.fillRect(0, 0, DREAM_W, DREAM_H);
 
-        // Rayo suave de sol naciente arriba a la derecha
-        const sunGlow = dCtx.createRadialGradient(DREAM_W * 0.84, 52, 8, DREAM_W * 0.84, 52, 230);
-        sunGlow.addColorStop(0, 'rgba(254, 240, 138, 0.35)');
-        sunGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
-        dCtx.fillStyle = sunGlow;
+        const coldGlow = dCtx.createRadialGradient(DREAM_W * 0.84, 52, 8, DREAM_W * 0.84, 52, 230);
+        coldGlow.addColorStop(0, 'rgba(125, 211, 252, 0.24)');
+        coldGlow.addColorStop(1, 'rgba(125, 211, 252, 0)');
+        dCtx.fillStyle = coldGlow;
         dCtx.fillRect(0, 0, DREAM_W, DREAM_H);
 
-        // Estrellas suaves disolviéndose
         for (let s = 0; s < 34; s++) {
           const sx = (s * 83 + 21) % DREAM_W;
           const sy = (s * 43 + 17) % (DREAM_H * 0.72);
-          dCtx.globalAlpha = 0.25 + 0.45 * Math.abs(Math.sin(t * 1.8 + s));
-          dCtx.fillStyle = s % 3 === 0 ? '#fde68a' : '#e0f2fe';
+          dCtx.globalAlpha = 0.2 + 0.4 * Math.abs(Math.sin(t * 1.8 + s));
+          dCtx.fillStyle = s % 3 === 0 ? '#bae6fd' : '#94a3b8';
           dCtx.beginPath();
-          dCtx.arc(sx, sy, (s % 2) + 0.9, 0, Math.PI * 2);
+          dCtx.arc(sx, sy, (s % 2) + 0.8, 0, Math.PI * 2);
           dCtx.fill();
         }
         dCtx.globalAlpha = 1;
 
-        // Burbujas flotantes
         for (let i = 0; i < dreamBubbles.length; i++) {
           const b = dreamBubbles[i];
           if (dreamPlaying) {
@@ -1434,16 +1436,16 @@
           dCtx.translate(b.x, b.y);
           if (b.kind === 'memory') {
             const halo = dCtx.createRadialGradient(0, 0, 4, 0, 0, b.r * 1.5);
-            halo.addColorStop(0, 'rgba(254, 240, 138, 0.52)');
-            halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            halo.addColorStop(0, 'rgba(125, 211, 252, 0.42)');
+            halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
             dCtx.fillStyle = halo;
             dCtx.beginPath();
             dCtx.arc(0, 0, b.r * 1.5, 0, Math.PI * 2);
             dCtx.fill();
 
-            dCtx.fillStyle = 'rgba(251, 191, 36, 0.22)';
-            dCtx.strokeStyle = '#fde68a';
-            dCtx.lineWidth = 2.2;
+            dCtx.fillStyle = 'rgba(56, 189, 248, 0.2)';
+            dCtx.strokeStyle = '#bae6fd';
+            dCtx.lineWidth = 2.0;
             dCtx.beginPath();
             dCtx.arc(0, 0, b.r, 0, Math.PI * 2);
             dCtx.fill();
@@ -1456,10 +1458,10 @@
             dCtx.fillText(b.frag.emoji, 0, -2);
 
             dCtx.font = '700 9px "Plus Jakarta Sans", sans-serif';
-            dCtx.fillStyle = '#fef3c7';
+            dCtx.fillStyle = '#e0f2fe';
             dCtx.fillText(b.frag.label, 0, 16);
           } else {
-            dCtx.fillStyle = 'rgba(100, 116, 139, 0.36)';
+            dCtx.fillStyle = 'rgba(71, 85, 105, 0.42)';
             dCtx.strokeStyle = '#fb7185';
             dCtx.lineWidth = 1.8;
             dCtx.beginPath();
@@ -1480,7 +1482,6 @@
           dCtx.restore();
         }
 
-        // Chispas
         for (let i = dreamSparks.length - 1; i >= 0; i--) {
           const sp = dreamSparks[i];
           sp.x += sp.vx * dt;
@@ -1500,6 +1501,86 @@
         dCtx.restore();
       }
       dreamRafId = requestAnimationFrame(renderDreamLoop);
+
+      // ================= CAPA ATMOSFÉRICA DE CUARTO FRÍO Y PENDIENTES (ÉL SOLO) =================
+      const roomAtmosphere = {
+        coldRoom: false,
+        clutterLevel: 0,
+        stormCloud: false
+      };
+
+      function drawColdRealityOverlay(ctx, w, h, t) {
+        if (!roomAtmosphere.coldRoom) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.filter = 'none';
+
+        // Tinte frío y sombrío sobre la habitación (mata la calidez excesiva)
+        const coldWash = ctx.createLinearGradient(0, 0, 0, h);
+        coldWash.addColorStop(0, 'rgba(4, 9, 24, 0.56)');
+        coldWash.addColorStop(0.6, 'rgba(15, 23, 42, 0.44)');
+        coldWash.addColorStop(1, 'rgba(3, 7, 18, 0.72)');
+        ctx.fillStyle = coldWash;
+        ctx.fillRect(0, 0, w, h);
+
+        // Persiana con luz gris de mañana nublada a la izquierda
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.08)';
+        for (let b = 0; b < 6; b++) {
+          ctx.fillRect(28, 34 + b * 22, 136, 9);
+        }
+
+        // Reloj digital 06:42 AM en la penumbra
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.85)';
+        ctx.fillRect(36, h - 62, 86, 28);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(36, h - 62, 86, 28);
+        ctx.font = '700 13px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('06:42 AM', 79, h - 43);
+
+        // Pila de pendientes / caos cotidiano en la esquina derecha
+        if (roomAtmosphere.clutterLevel > 0) {
+          const baseX = w - 165;
+          const baseY = h - 78;
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(baseX - 10, baseY + 38, 165, 42);
+
+          // Hojas y carpetas apiladas
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(baseX + 8, baseY + 26, 54, 12);
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(baseX + 14, baseY + 16, 48, 10);
+          ctx.fillStyle = '#64748b';
+          ctx.fillRect(baseX + 10, baseY + 8, 44, 8);
+
+          // Taza fría
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(baseX + 82, baseY + 18, 22, 20);
+
+          // Notificaciones pendientes parpadeando suavemente
+          const pulse = 0.55 + 0.45 * Math.sin(t * 3.2);
+          ctx.fillStyle = `rgba(244, 63, 94, ${0.22 * pulse})`;
+          ctx.beginPath();
+          ctx.arc(baseX + 128, baseY + 14, 14, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '700 10px monospace';
+          ctx.fillStyle = '#fda4af';
+          ctx.fillText('9+ PEND.', baseX + 128, baseY - 4);
+        }
+
+        // Nubes densas anunciando tormenta en el cierre
+        if (roomAtmosphere.stormCloud) {
+          const stormTint = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+          stormTint.addColorStop(0, 'rgba(2, 6, 23, 0.65)');
+          stormTint.addColorStop(1, 'rgba(2, 6, 23, 0)');
+          ctx.fillStyle = stormTint;
+          ctx.fillRect(0, 0, w, h * 0.45);
+        }
+
+        ctx.restore();
+      }
 
       // ================= ACTO 02: NOVELA GRÁFICA CAPÍTULO 4 (AnimeArtEngine) =================
       const vnCap4Canvas = document.getElementById('vnCap4Canvas');
@@ -1527,7 +1608,8 @@
             height: 330,
             seed: 20261208,
             bokeh: true,
-            closeness: 0.25
+            closeness: 0.25,
+            customOverlay: drawColdRealityOverlay
           });
         }
       } catch (err) {
@@ -1550,6 +1632,7 @@
             solo: null,
             dreamEcho: false,
             phoneMode: null,
+            customOverlay: drawColdRealityOverlay,
             ...preset,
             ...extra
           }, { transition: true, duration: 480 });
@@ -1572,11 +1655,12 @@
             artStage.setScene({
               solo: beat.solo !== undefined ? beat.solo : null,
               phoneMode: beat.phoneMode !== undefined ? beat.phoneMode : null,
-              dreamEcho: beat.dreamEcho !== undefined ? beat.dreamEcho : false
+              dreamEcho: beat.dreamEcho !== undefined ? beat.dreamEcho : false,
+              customOverlay: drawColdRealityOverlay
             }, { transition: false });
           }
           if (beat.emote && typeof artStage.triggerEmote === 'function') {
-            artStage.triggerEmote(beat.emote, 2600);
+            artStage.triggerEmote(beat.emote, 2200);
           }
         } catch (e) {}
       }
@@ -1584,262 +1668,293 @@
       const VN_EPISODE_4 = [
         {
           preset: 'dream_fade',
+          coldRoom: false,
+          clutterLevel: 0,
           expression: 'tender',
-          emote: 'sparkles',
-          closeness: 0.35,
-          location: '7:58 AM • Entre dos mundos',
+          emote: null,
+          closeness: 0.30,
+          location: '06:41 AM • El Último Segundo',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Las siete velitas del mirador comienzan a titilar cada vez más rápido. El cielo estrellado se disuelve en destellos dorados y el sonido del viento se transforma poco a poco en el tic-tac de un reloj.»'
+          text: '«Las siete velitas del mirador no se apagan con elegancia: titilan como un tubo fluorescente a punto de fundirse. El aire tibio de la feria se rompe con estática y el horizonte entero se pliega sobre sí mismo.»'
         },
         {
           preset: 'bedroom_morning',
-          solo: 'female',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
           expression: 'surprised',
           emote: null,
           closeness: 0.25,
-          location: '8:00 AM • Mundo Real',
+          location: '06:42 AM • Habitación Real',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Un rayo de sol atraviesa la cortina. Al abrir los ojos, no hay colina, ni farolitos, ni el tablero de un auto estacionado frente a una pantalla gigante… solo el techo de su habitación y el silencio tibio de la mañana.»'
+          text: '«Un pitido seco de alarma corta la madrugada. Él abre los ojos de golpe. No hay colina, ni farolitos, ni cabina de radio… solo un techo agrietado, el frío entrando por debajo de la puerta y una habitación completamente vacía.»'
         },
         {
           preset: 'bedroom_morning',
-          solo: 'female',
-          expression: 'surprised',
-          emote: 'sparkles',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          expression: 'serious',
+          emote: null,
           closeness: 0.28,
-          location: 'Despertando',
-          speaker: 'Ella', role: 'ella',
-          text: '«¿Qué…? Todavía siento el olor a chispita mariposa en las manos. ¿De verdad la feria, la radio en vivo y las siete velitas en el mirador fueron un sueño?»'
-        },
-        {
-          preset: 'phone_glow',
-          solo: 'female',
-          phoneMode: 'message',
-          expression: 'tender',
-          emote: 'sparkles',
-          closeness: 0.30,
-          location: 'Pantalla Iluminada',
+          location: 'Inventario del Caos',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Sobre la mesa de noche, la pantalla del celular se enciende con una notificación silenciosa. Aunque el sueño terminó, hay un mensaje esperando justo ahí.»'
+          text: '«Se sienta al borde de la cama y pasa una mano por su rostro. Frente a él, el escritorio sigue igual que anoche: apuntes sin cerrar, plazos encima, una taza de café frío y la pila de problemas que nunca se toman descanso.»'
+        },
+        {
+          preset: 'bedroom_morning',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          expression: 'playful',
+          emote: null,
+          closeness: 0.30,
+          location: 'Contraste Seco',
+          speaker: 'Él', role: 'el',
+          text: '«Siete noches armando ferias, autocines y frecuencias piratas… y bastó un reloj barato para devolverme al mismo cuarto de siempre. Mi cabeza tiene un sentido del humor bastante cruel.»'
         },
         {
           preset: 'phone_glow',
-          solo: null,
+          solo: 'male',
           phoneMode: 'message',
-          expression: 'smile',
-          emote: 'hearts',
-          closeness: 0.36,
-          location: 'Mensaje de Buenos Días',
-          speaker: 'Él', role: 'el',
-          text: '«“Buenos días. No sé qué soñaste anoche, pero yo me desperté con la sensación rarísima de haber estado contigo mirando luces desde una colina. Qué curioso cómo incluso dormido te busco.”»'
+          coldRoom: true,
+          clutterLevel: 1,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.32,
+          location: '06:45 AM • Ruido Exterior',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Sobre la mesa, la pantalla del celular vibra tres veces seguidas. No es ninguna señal mágica: son correos urgentes, pendientes acumulados y recordatorios de todo lo que tiene que resolver solo antes del mediodía.»'
         },
         {
-          preset: 'dream_echo',
-          solo: null,
-          dreamEcho: true,
-          expression: 'blush',
-          emote: 'shy',
-          closeness: 0.42,
+          preset: 'bedroom_morning',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.34,
           location: 'Decisión 01 • Primera Reacción',
           speaker: 'Narrador', role: 'narrador',
-          text: 'Al leer ese mensaje recién despierta, con los recuerdos del sueño todavía frescos en la mente, ¿qué es lo primero que piensa?',
+          text: 'El contraste entre la calma de ese sueño y el peso real de su cuarto cae de golpe. ¿Cómo reacciona Él?',
           choices: [
             {
-              label: '💭 Sonreír mirando el techo: "Definitivamente estábamos en el mismo sueño"',
-              tag: 'Sonrió pensando que compartieron el mismo sueño',
-              replySpeaker: 'Ella',
-              replyRole: 'ella',
-              replyText: '«Es demasiada coincidencia… se sintió tan real que hasta recuerdo exactamente cómo sonaba tu voz cuando se fue la luz.»',
-              replyExpression: 'blush',
-              replyEmote: 'hearts',
+              label: '☕ Soltar una risa seca, apagar la alarma y ponerse de pie sin dramatizar',
+              tag: 'Encaró el despertar con ironía seca y compostura',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Una rueda de la fortuna anoche y tres incendios que apagar antes de las nueve. Al menos no me aburro.»',
+              replyExpression: 'playful',
+              replyEmote: null,
               bonus: 20
             },
             {
-              label: '📱 Escribirle de inmediato antes de que se le olviden los detalles',
-              tag: 'Le escribió de inmediato al despertar',
+              label: '🧭 Quedarse un minuto en silencio analizando por qué ese recuerdo sigue tan nítido',
+              tag: 'Observó en silencio la nitidez del recuerdo',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«“Sabía que ibas a sonreír al leerlo. Guarda cada detalle, porque lo mejor apenas empieza.”»',
-              replyExpression: 'playful',
-              replyEmote: 'sparkles',
+              replyText: '«Todo el escenario era inventado, sí… pero la manera en que ella reía en medio del ruido se sintió demasiado exacta.»',
+              replyExpression: 'tender',
+              replyEmote: null,
               bonus: 20
             }
           ]
         },
         {
-          preset: 'dream_echo',
-          solo: null,
-          dreamEcho: true,
+          preset: 'bedroom_morning',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
           expression: 'tender',
-          emote: 'hearts',
-          closeness: 0.50,
-          location: 'La Verdad Detrás del Sueño',
-          speaker: 'Él', role: 'el',
-          text: '«“¿Sabes qué es lo mejor de despertar y ver que todo eso pasó dentro de mi cabeza? Que la feria era inventada y el autocine también… pero las ganas de verte feliz y hacerte reír así son 100 % reales.”»'
+          emote: null,
+          closeness: 0.36,
+          location: 'El Punto Ciego',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Camina hacia la ventana. Afuera la ciudad despierta gris y acelerada. Él no intenta volver a dormirse ni se queda lamentando el vacío del cuarto; simplemente observa esa única pieza que no encaja con el resto de su rutina.»'
         },
         {
           preset: 'bedroom_morning',
-          solo: 'female',
-          expression: 'blush',
-          emote: 'hearts',
-          closeness: 0.54,
-          location: 'Corazón Acelerado',
-          speaker: 'Ella', role: 'ella',
-          text: '«Siempre encuentra la forma de darle la vuelta a todo. Un segundo estaba en un mundo de fantasía y al siguiente me hace sentir que lo más especial está justo aquí, en la vida real.»'
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.38,
+          location: 'Sin Adornos',
+          speaker: 'Él', role: 'el',
+          text: '«Cuando todo alrededor es cálculo, fricción y resolver cosas por cuenta propia, uno aprende a desconfiar de lo fácil. Por eso molesta un poco admitir que pensar en ella es lo único que no pesa.»'
         },
         {
-          preset: 'dream_echo',
-          solo: null,
-          dreamEcho: true,
-          expression: 'smile',
-          emote: 'sparkles',
-          closeness: 0.60,
-          location: 'Decisión 02 • Del Sueño a la Realidad',
-          speaker: 'Él', role: 'el',
-          text: '«“Si pudieras sacar una sola escena de ese sueño y traerla tal cual al mundo real esta semana, ¿cuál elegirías?”»',
+          preset: 'bedroom_morning',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.40,
+          location: 'Decisión 02 • Qué Hacer con el Recuerdo',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'Con el escritorio lleno de trabajo y la mañana encima, ¿qué decide hacer con esa sensación antes de empezar su jornada?',
           choices: [
             {
-              label: '🎡 La vuelta en la rueda de la fortuna viendo toda la ciudad desde arriba',
-              tag: 'Eligió traer la rueda de la fortuna al mundo real',
+              label: '🔒 Guardarla bajo llave como un punto de calma donde el ruido diario no entra',
+              tag: 'Guardó el recuerdo como un punto de calma privado',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«“Anotado. Sin necesidad de energía maldita ni efectos especiales: tú, yo y la mejor vista de la noche.”»',
-              replyExpression: 'smile',
-              replyEmote: 'sparkles',
+              replyText: '«No hace falta exagerarlo ni convertirlo en discurso. Basta con saber que sigue ahí.»',
+              replyExpression: 'tender',
+              replyEmote: null,
               bonus: 20
             },
             {
-              label: '🕯️ Encender velitas o chispitas juntos sin mirar el reloj',
-              tag: 'Eligió encender velitas o chispitas juntos',
+              label: '⚡ Usar esa claridad mental para ordenar el desastre de la mesa y avanzar',
+              tag: 'Convirtió esa lucidez en impulso para ordenar su día',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«“Trato hecho. Porque las mejores luces no son las de diciembre, sino las que se encienden cuando estamos juntos.”»',
-              replyExpression: 'tender',
-              replyEmote: 'hearts',
+              replyText: '«Si la cabeza alcanza para construir mundos enteros mientras duermo, alcanza de sobra para domar este día.»',
+              replyExpression: 'playful',
+              replyEmote: null,
               bonus: 20
             }
           ]
         },
         {
           preset: 'phone_glow',
-          solo: 'female',
-          phoneMode: 'mic',
-          expression: 'smile',
-          emote: 'music',
-          closeness: 0.62,
-          location: 'De Locutor a Oyente',
+          solo: 'male',
+          phoneMode: 'message',
+          coldRoom: true,
+          clutterLevel: 1,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.40,
+          location: '07:10 AM • Fricción Cotidiana',
           speaker: 'Narrador', role: 'narrador',
-          text: '«En el sueño, él había tomado el micrófono de una estación nocturna para dedicarle canciones. Ahora, en el mundo real, la pantalla muestra un ícono de micrófono esperando su respuesta.»'
+          text: '«Vuelve a mirar el teléfono. La pantalla refleja su rostro serio en la penumbra del cuarto. Abre la lista de pendientes y empieza a tachar el primero sin pedir ayuda a nadie.»'
         },
         {
           preset: 'bedroom_morning',
-          solo: 'female',
-          expression: 'tender',
-          emote: 'hearts',
-          closeness: 0.66,
-          location: 'Turno al Aire',
-          speaker: 'Ella', role: 'ella',
-          text: '«Esta vez no hay cabina de radio ni efectos de sonido… solo yo, mi voz recién despierta y ganas de decirle que este calendario se está convirtiendo en mi parte favorita del día.»'
-        },
-        {
-          preset: 'dream_echo',
-          solo: null,
-          dreamEcho: true,
-          expression: 'tender',
-          emote: 'hearts',
-          closeness: 0.74,
-          location: 'Decisión 03 • Promesa Despierta',
-          speaker: 'Él', role: 'el',
-          text: '«“En los sueños todo es fácil porque uno controla el guion. En la vida real hay días ocupados, carreras y relojes… pero aun así, aquí estoy eligiendo coincidir contigo cada día.”»',
-          choices: [
-            {
-              label: '💖 "Y yo elijo seguir leyendo cada capítulo contigo, dormida o despierta"',
-              tag: 'Eligió seguir leyendo cada capítulo juntos',
-              replySpeaker: 'Él',
-              replyRole: 'el',
-              replyText: '«“Entonces no importa en qué universo estemos: siempre voy a encontrar el camino de vuelta hacia ti.”»',
-              replyExpression: 'blush',
-              replyEmote: 'hearts',
-              bonus: 25
-            },
-            {
-              label: '∞ "Ni el mundo real ni el Infinito van a frenar lo que estamos construyendo"',
-              tag: 'Selló la certeza más fuerte que cualquier hechizo',
-              replySpeaker: 'Ambos',
-              replyRole: 'ambos',
-              replyText: '«Esa certeza se siente más fuerte que cualquier hechizo.»',
-              replyExpression: 'tender',
-              replyEmote: 'sparkles',
-              bonus: 25
-            }
-          ]
-        },
-        {
-          preset: 'real_world_promise',
-          solo: null,
-          expression: 'smile',
-          emote: 'sparkles',
-          closeness: 0.78,
-          location: 'Luz de la Mañana',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«La habitación ya está completamente iluminada. El sueño de la feria, el autocine y el mirador queda guardado como un tesoro secreto entre los dos, mientras el día real apenas comienza.»'
-        },
-        {
-          preset: 'real_world_promise',
-          solo: null,
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
           expression: 'playful',
-          emote: 'music',
-          closeness: 0.82,
-          location: 'Decisión 04 • Cierre del Capítulo 4',
+          emote: null,
+          closeness: 0.42,
+          location: 'Reglas Distintas',
           speaker: 'Él', role: 'el',
-          text: '«“Hoy te toca a ti dejar tu huella en este capítulo. ¿Cómo sellamos este regreso a la realidad?”»',
+          text: '«Dormido uno controla el clima, las luces y hasta la frecuencia de la radio. Aquí afuera todo viene sin guion, con prisa y cobrando intereses.»'
+        },
+        {
+          preset: 'bedroom_morning',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.44,
+          location: 'Decisión 03 • Temple Frente al Caos',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'El día exige respuestas rápidas y la soledad del cuarto no va a desaparecer por arte de magia. ¿Cuál es su postura?',
           choices: [
             {
-              label: '🎙️ Dejarle una señal / nota de voz en la cabina matutina de abajo',
-              tag: 'Encendió el micrófono en la cabina matutina',
-              replySpeaker: 'Ella',
-              replyRole: 'ella',
-              replyText: '«“Listo, micrófono encendido. Ahora te toca escucharme a mí.”»',
+              label: '♟️ Cabeza fría: leer el tablero completo antes de dar el primer paso',
+              tag: 'Eligió la cabeza fría frente a los problemas',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«El ruido solo intimida a quien reacciona sin mirar.»',
+              replyExpression: 'serious',
+              replyEmote: null,
+              bonus: 25
+            },
+            {
+              label: '🔥 Ir de frente contra cada problema sin bajar el ritmo ni buscar excusas',
+              tag: 'Decidió enfrentar cada problema de frente',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Que venga la jornada completa. Ya veremos quién se cansa primero.»',
               replyExpression: 'playful',
-              replyEmote: 'music',
+              replyEmote: null,
+              bonus: 25
+            }
+          ]
+        },
+        {
+          preset: 'bedroom_morning',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          stormCloud: true,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.44,
+          location: 'Horizonte Nublado',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«Toma su chaqueta del respaldo de la silla. Antes de girar el picaporte, echa un último vistazo por la ventana: una masa de nubes oscuras empieza a cubrir la ciudad desde el norte.»'
+        },
+        {
+          preset: 'bedroom_morning',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          stormCloud: true,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.46,
+          location: 'Decisión 04 • Antes de Salir',
+          speaker: 'Él', role: 'el',
+          text: 'El aire huele a lluvia próxima y la noche promete ser larga. ¿Con qué pensamiento cierra la puerta?',
+          choices: [
+            {
+              label: '⛈️ "La mañana es fácil de llevar; la verdadera prueba empieza cuando cae la noche"',
+              tag: 'Advirtió que la verdadera prueba llegaría de noche',
+              replySpeaker: 'Él',
+              replyRole: 'el',
+              replyText: '«Cuando se apaga todo el ruido es cuando cada quien demuestra de qué está hecho.»',
+              replyExpression: 'serious',
+              replyEmote: null,
               bonus: 20
             },
             {
-              label: '💌 Guardar este recuerdo y seguir desbloqueando la historia hasta el 24',
-              tag: 'Guardó el recuerdo rumbo al 24 de diciembre',
+              label: '∞ "Hay certezas que ni el peor día logra desgastar"',
+              tag: 'Mantuvo intacta su certeza frente al mal clima',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«“Cada día que pasa nos acerca más al capítulo final del 24 de diciembre.”»',
+              replyText: '«Pueden cambiar las horas y el clima, pero lo que es firme no se mueve.»',
               replyExpression: 'tender',
-              replyEmote: 'hearts',
+              replyEmote: null,
               bonus: 20
             }
           ]
         },
         {
-          preset: 'real_world_promise',
-          solo: null,
-          expression: 'blush',
-          emote: 'hearts',
-          closeness: 0.86,
-          location: 'Sonrisa Real',
-          speaker: 'Ella', role: 'ella',
-          text: '«No necesito volver a cerrar los ojos para sentir esa magia. Basta con saber que estás al otro lado.»'
+          preset: 'bedroom_morning',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          stormCloud: true,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.46,
+          location: 'Puerta Cerrada',
+          speaker: 'Narrador', role: 'narrador',
+          text: '«El cerrojo hace clic. La habitación queda otra vez en silencio, esperando su regreso cuando la tormenta de la madrugada ponga a prueba si lo que sintió en el sueño resiste la oscuridad.»'
         },
         {
-          preset: 'cliffhanger_real',
-          solo: null,
-          expression: 'tender',
-          emote: 'sparkles',
-          closeness: 0.90,
-          location: '✨ Fin del Capítulo 4',
+          preset: 'bedroom_morning',
+          solo: 'male',
+          coldRoom: true,
+          clutterLevel: 1,
+          stormCloud: true,
+          expression: 'serious',
+          emote: null,
+          closeness: 0.48,
+          location: '⚡ Fin del Capítulo 4',
           speaker: 'Narrador', role: 'narrador',
-          text: '«FIN DEL CAPÍTULO 4: “CUANDO ABRE LOS OJOS”. El sueño quedó atrás, pero nuestra historia en el mundo real apenas está tomando impulso. Continuará en el Día 9 💖»'
+          text: '«FIN DEL CAPÍTULO 4: “CUANDO ABRE LOS OJOS”. Despertó solo, rodeado de pendientes y sin rastro de aquel mundo luminoso… mientras el cielo gris sobre la ciudad anuncia la tormenta del Día 9 ⚡»'
         }
       ];
 
       let cap4Idx = 0;
-      let cap4Connection = 120;
+      let cap4Connection = 100;
       let cap4TypingTimer = null;
       let cap4IsTyping = false;
       let cap4FullText = '';
@@ -1880,8 +1995,12 @@
         const sc = VN_EPISODE_4[cap4Idx];
         const active = cap4DynamicReply || sc;
 
+        roomAtmosphere.coldRoom = Boolean(sc.coldRoom);
+        roomAtmosphere.clutterLevel = sc.clutterLevel || 0;
+        roomAtmosphere.stormCloud = Boolean(sc.stormCloud);
+
         vnSceneCounter.textContent = `Escena ${cap4Idx + 1} / ${total}`;
-        vnConnectionScore.textContent = `💖 Conexión: ${cap4Connection}%`;
+        vnConnectionScore.textContent = `🧭 Lucidez: ${cap4Connection}%`;
         vnCap4Progress.style.width = `${Math.round(((cap4Idx + 1) / total) * 100)}%`;
         vnLocationTag.textContent = sc.location;
 
@@ -1889,7 +2008,7 @@
         vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
 
         const baseCloseness = typeof sc.closeness === 'number' ? sc.closeness : 0.3;
-        const activeExpr = active.expression || sc.expression || 'smile';
+        const activeExpr = active.expression || sc.expression || 'serious';
         const activeEmote = active.emote !== undefined ? active.emote : sc.emote;
         const activeSolo = sc.solo !== undefined ? sc.solo : null;
         const activePhone = sc.phoneMode !== undefined ? sc.phoneMode : null;
@@ -1898,7 +2017,7 @@
         if (sc.preset !== currentPreset) {
           currentPreset = sc.preset;
           goToScenePreset(sc.preset, {
-            bokeh: true,
+            bokeh: !sc.coldRoom,
             speaker: active.speaker,
             expression: activeExpr,
             closeness: baseCloseness,
@@ -1907,7 +2026,7 @@
             dreamEcho: activeEcho
           });
           if (activeEmote && artStage && typeof artStage.triggerEmote === 'function') {
-            artStage.triggerEmote(activeEmote, 2600);
+            artStage.triggerEmote(activeEmote, 2200);
           }
         } else {
           applyDialogueBeat({
@@ -1933,7 +2052,7 @@
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
               startDayMusic();
-              cap4Connection = Math.min(220, cap4Connection + ch.bonus);
+              cap4Connection = Math.min(200, cap4Connection + ch.bonus);
               cap4AwaitingChoice = false;
               vnNextBtn.disabled = false;
               cap4DynamicReply = {
@@ -2011,12 +2130,9 @@
 
       vnSnapshotBtn.addEventListener('click', () => {
         const dataUrl = (artStage && typeof artStage.exportSnapshot === 'function')
-          ? artStage.exportSnapshot(`Día 8 • Cuando Abre los Ojos • Conexión ${cap4Connection}%`)
+          ? artStage.exportSnapshot(`Día 8 • Cuando Abre los Ojos • Lucidez ${cap4Connection}%`)
           : vnCap4Canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = `dia-8-cuando-abre-los-ojos-escena-${cap4Idx + 1}.png`;
-        a.click();
+        triggerBrowserDownload(dataUrl, `dia-8-cuando-abre-los-ojos-escena-${cap4Idx + 1}.png`);
         if (soundEngine) soundEngine.playSFX('hearts');
       });
 
@@ -2113,7 +2229,7 @@
 
       async function saveCabinaEntry(summaryParts, statusLabel) {
         const summary = summaryParts.filter(Boolean).join(' | ');
-        cabinaSaveFeedback.textContent = 'Guardando señal de tu Cabina Matutina...';
+        cabinaSaveFeedback.textContent = 'Guardando señal...';
 
         const ok = typeof saveDayAnswer === 'function'
           ? await saveDayAnswer('dia-8-cabina', 'Cabina Matutina (Día 8)', summary)
@@ -2121,7 +2237,7 @@
 
         cabinaSaveFeedback.textContent = ok
           ? `${statusLabel} ✓`
-          : 'Guardado en este dispositivo ✓ (sin conexión se sincronizará después).';
+          : 'Guardado en este dispositivo ✓ (se sincronizará cuando haya conexión).';
 
         if (window.emitCursedWave) {
           window.emitCursedWave(window.innerWidth / 2, window.innerHeight * 0.65, 22);
@@ -2147,18 +2263,17 @@
 
         clearMicNotice();
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
-          showMicNotice('Tu navegador actual no permite grabar audio aquí. No pasa nada: usa las señales rápidas del Camino B ☀️');
+          showMicNotice('Este navegador no permite grabar audio aquí. Puedes usar las señales rápidas del Camino B sin problema ⚡');
           return;
         }
 
         try {
           micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         } catch (err) {
-          showMicNotice('Sin micrófono o permiso rechazado — todo bien 💙 Puedes enviarme tu señal en 1 clic desde el Camino B sin grabar nada.');
+          showMicNotice('Sin micrófono o permiso rechazado — todo bien. Puedes usar el Camino B en 1 clic sin grabar nada.');
           return;
         }
 
-        // Pausa temporalmente la música de fondo para no contaminar la nota de voz
         if (isBgPlaying) {
           dayBgMusic.pause();
           isBgPlaying = false;
@@ -2224,7 +2339,7 @@
           }, 1000);
         } catch (err) {
           stopMicHardware();
-          showMicNotice('No pudimos iniciar la consola de grabación, pero las señales rápidas del Camino B funcionan perfecto ☀️');
+          showMicNotice('No pudimos iniciar la grabación, pero las señales rápidas del Camino B funcionan perfecto ⚡');
         }
       });
 
@@ -2240,15 +2355,12 @@
         micPreviewZone.classList.remove('visible');
         recordedBlob = null;
         micTimerBadge.textContent = '00:00 / 00:15';
-        cabinaSaveFeedback.textContent = 'Lista para grabar de nuevo o usar el Camino B ✨';
+        cabinaSaveFeedback.textContent = 'Lista para grabar de nuevo o usar el Camino B ⚡';
       });
 
       micDownloadBtn.addEventListener('click', () => {
         if (!recordedBlobUrl) return;
-        const a = document.createElement('a');
-        a.href = recordedBlobUrl;
-        a.download = `nota-cabina-dia-8-manu.${recordedExt}`;
-        a.click();
+        triggerBrowserDownload(recordedBlobUrl, `nota-cabina-dia-8.${recordedExt}`);
       });
 
       micSaveBtn.addEventListener('click', async () => {
@@ -2256,12 +2368,11 @@
         const dur = day8State.voiceRecordedSec || Math.max(1, recordElapsedSec);
         await saveCabinaEntry(
           buildCabinaSummary(`Grabó nota de voz en Cabina Matutina (${dur}s)`),
-          `🎙️ Nota de voz de ${dur}s registrada en tu historial`
+          `🎙️ Nota de voz de ${dur}s registrada`
         );
         micSaveBtn.disabled = false;
       });
 
-      // Camino B: 1-clic y texto corto opcional
       function syncQuickButtonsUI() {
         quickSignalsCol.querySelectorAll('.quick-signal-btn').forEach((btn) => {
           btn.classList.toggle('selected', btn.dataset.signal === day8State.quickSignal);
@@ -2283,7 +2394,7 @@
           if (soundEngine) soundEngine.playSFX('choice');
           await saveCabinaEntry(
             buildCabinaSummary(),
-            `📡 Señal «${day8State.quickSignal}» enviada a Pedro`
+            `📡 Señal «${day8State.quickSignal}» registrada`
           );
         });
       });
@@ -2292,7 +2403,7 @@
         startDayMusic();
         const note = (cabinaShortNote.value || '').trim();
         if (!note && !day8State.quickSignal && !day8State.voiceRecordedSec) {
-          cabinaSaveFeedback.textContent = 'Elige una de las señales rápidas o escribe unas palabritas primero ✨';
+          cabinaSaveFeedback.textContent = 'Elige una señal rápida o escribe una línea primero ⚡';
           cabinaShortNote.focus();
           return;
         }
@@ -2301,12 +2412,11 @@
         cabinaSendNoteBtn.disabled = true;
         await saveCabinaEntry(
           buildCabinaSummary(),
-          '💌 Tu señal matutina quedó guardada para Pedro'
+          '📡 Señal registrada'
         );
         cabinaSendNoteBtn.disabled = false;
       });
 
-      // Animación de onda en Canvas para la cabina
       function renderMicWaveLoop(now = performance.now()) {
         waveRafId = requestAnimationFrame(renderMicWaveLoop);
         mCtx.save();
@@ -2346,7 +2456,6 @@
       }
       waveRafId = requestAnimationFrame(renderMicWaveLoop);
 
-      // Limpieza al salir
       function cleanupDay8() {
         stopMicHardware();
         if (recordedBlobUrl) {
