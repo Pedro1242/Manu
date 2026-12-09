@@ -24,23 +24,80 @@
       --grinch-neon: #4ade80;
       --grinch-crimson: #fb7185;
       --whoville-gold: #fbbf24;
-      --grinch-card-bg: linear-gradient(166deg, rgba(4, 14, 12, 0.97), rgba(10, 22, 20, 0.98));
+      --frost-cyan: #7dd3fc;
+      --card-surface: linear-gradient(166deg, rgba(6, 14, 15, 0.96), rgba(13, 22, 28, 0.98));
     }
 
-    .grinch-sky-backdrop {
+    /* ================= FONDOS DINÁMICOS MULTICAPA POR ZONA DE SCROLL ================= */
+    .dynamic-sky-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.95s ease;
+    }
+
+    .dynamic-sky-layer.active {
+      opacity: 1;
+    }
+
+    /* Escenario 1: Cumbre Helada & Aurora Boreal */
+    .sky-crumpit {
       background:
-        radial-gradient(circle at 20% 15%, rgba(52, 211, 153, 0.16) 0%, transparent 46%),
-        radial-gradient(circle at 82% 22%, rgba(251, 113, 133, 0.12) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(251, 191, 36, 0.11) 0%, transparent 56%),
-        linear-gradient(180deg, #020807 0%, #061613 48%, #0c1d1a 82%, #030908 100%);
+        radial-gradient(circle at 18% 14%, rgba(52, 211, 153, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 84% 22%, rgba(56, 189, 248, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12) 0%, transparent 56%),
+        linear-gradient(180deg, #020807 0%, #061814 48%, #0a221d 84%, #030908 100%);
+    }
+
+    /* Escenario 2: Penumbra Escarchada (Escáner de Excusas) */
+    .sky-frost {
+      background:
+        radial-gradient(circle at 78% 18%, rgba(125, 211, 252, 0.20) 0%, transparent 46%),
+        radial-gradient(circle at 20% 72%, rgba(99, 102, 241, 0.16) 0%, transparent 50%),
+        linear-gradient(180deg, #040916 0%, #0b162c 50%, #101b33 85%, #050914 100%);
+    }
+
+    /* Escenario 3: Luz de Vela & Cristal Empañado */
+    .sky-candle {
+      background:
+        radial-gradient(circle at 26% 24%, rgba(251, 191, 36, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 78% 74%, rgba(244, 63, 94, 0.18) 0%, transparent 50%),
+        linear-gradient(180deg, #11080e 0%, #1f1019 48%, #26141d 84%, #0d060a 100%);
+    }
+
+    /* Escenario 4: Mirador de Villa Quién Iluminado */
+    .sky-whoville {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 20% 80%, rgba(52, 211, 153, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 82% 76%, rgba(251, 113, 133, 0.18) 0%, transparent 48%),
+        linear-gradient(180deg, #090d16 0%, #121b22 48%, #18221e 85%, #070b10 100%);
+    }
+
+    /* Indicador flotante de atmósfera actual */
+    .atmosphere-pill-hud {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 25;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(4, 12, 14, 0.86);
+      border: 1px solid rgba(74, 222, 128, 0.36);
+      color: #d1fae5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.4s ease, color 0.4s ease;
     }
 
     #cursedCanvas {
-      opacity: 0.24;
+      opacity: 0.22;
     }
 
     main.day-wrapper {
@@ -48,19 +105,86 @@
       z-index: 2;
     }
 
-    .grinch-section-card {
-      max-width: 820px;
-      margin: 0 auto 30px;
-      padding: 22px 16px 24px;
-      border-radius: 28px;
-      background: var(--grinch-card-bg);
-      border: 1.5px solid rgba(52, 211, 153, 0.36);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
-      box-sizing: border-box;
-      position: relative;
+    /* ================= HERO CON SPRITE DEL GRINCH INTERACTIVO ================= */
+    .hero-sprites-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
-    .grinch-section-card.crimson-border {
+    .grinch-hero-sprite-box {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 45%, rgba(52, 211, 153, 0.24), rgba(4, 14, 12, 0.85));
+      border: 1.5px solid rgba(74, 222, 128, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(52, 211, 153, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.3s ease;
+      overflow: visible;
+    }
+
+    .grinch-hero-sprite-box:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: #fbbf24;
+    }
+
+    .grinch-hero-sprite-box img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+      transition: transform 0.25s ease;
+    }
+
+    .grinch-hero-quip {
+      position: absolute;
+      top: -14px;
+      right: -18px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #064e3b;
+      border: 1px solid #4ade80;
+      color: #ecfdf5;
+      font-size: 0.66rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ================= TARJETAS BASE DE SECCIÓN ================= */
+    .grinch-section-card {
+      max-width: 830px;
+      margin: 0 auto 32px;
+      padding: 24px 18px 26px;
+      border-radius: 28px;
+      background: var(--card-surface);
+      border: 1.5px solid rgba(52, 211, 153, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.86);
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grinch-section-card.frost-theme {
+      background: linear-gradient(166deg, rgba(7, 15, 32, 0.96), rgba(14, 24, 48, 0.98));
+      border-color: rgba(125, 211, 252, 0.38);
+    }
+
+    .grinch-section-card.candle-theme {
+      background: linear-gradient(166deg, rgba(24, 11, 18, 0.96), rgba(34, 16, 26, 0.98));
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+
+    .grinch-section-card.pact-theme {
+      background: linear-gradient(166deg, rgba(8, 20, 18, 0.97), rgba(18, 26, 24, 0.98));
       border-color: rgba(251, 113, 133, 0.42);
     }
 
@@ -76,6 +200,18 @@
       border: 1px solid rgba(74, 222, 128, 0.40);
       color: #a7f3d0;
       margin-bottom: 8px;
+    }
+
+    .sec-pill.frost {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(125, 211, 252, 0.42);
+      color: #bae6fd;
+    }
+
+    .sec-pill.gold {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.44);
+      color: #fde68a;
     }
 
     .sec-pill.crimson {
@@ -94,7 +230,7 @@
 
     .sec-desc {
       font-size: 0.9rem;
-      color: #d1fae5;
+      color: #cbd5e1;
       max-width: 630px;
       margin: 0 auto 18px;
       line-height: 1.58;
@@ -112,14 +248,14 @@
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.22);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.20);
       user-select: none;
       touch-action: manipulation;
     }
 
     .action-btn:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 0 26px rgba(74, 222, 128, 0.40);
+      box-shadow: 0 0 26px rgba(74, 222, 128, 0.38);
     }
 
     .action-btn:active:not(:disabled) {
@@ -133,19 +269,19 @@
 
     .action-btn.festive {
       border-color: #fbbf24;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(251, 191, 36, 0.28));
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.30), rgba(251, 191, 36, 0.28));
       box-shadow: 0 0 20px rgba(251, 191, 36, 0.24);
     }
 
     .action-btn.subtle {
       border-color: rgba(148, 163, 184, 0.36);
-      background: rgba(6, 20, 17, 0.85);
+      background: rgba(6, 18, 20, 0.85);
       box-shadow: none;
     }
 
     /* ================= ACTO 01: NOVELA GRÁFICA 120FPS — CAPÍTULO 5 ================= */
     .cinema-screen-frame {
-      max-width: 720px;
+      max-width: 730px;
       margin: 0 auto;
       border-radius: 24px;
       background: linear-gradient(180deg, #030b09 0%, #091a16 100%);
@@ -324,181 +460,425 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ================= ACTO 02: EL TRINEO DEL GRINCH — RESCATA LOS DESTELLOS ================= */
-    .sleigh-hud-bar {
-      max-width: 680px;
-      margin: 0 auto 12px;
-      display: flex;
-      flex-wrap: wrap;
+    /* ================= ACTO 02: TRADUCTOR DE MODO GRINCH (ESCÁNER DE EXCUSAS) ================= */
+    .decoder-layout {
+      max-width: 730px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: rgba(3, 12, 10, 0.94);
-      border: 1px solid rgba(52, 211, 153, 0.34);
-      font-size: 0.82rem;
+    }
+
+    .decoder-sprite-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px;
+      border-radius: 22px;
+      background: rgba(5, 12, 28, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      text-align: center;
+    }
+
+    .decoder-sprite-panel img {
+      width: 132px;
+      height: 150px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.75));
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .decoder-sprite-caption {
+      margin-top: 8px;
+      font-size: 0.76rem;
       font-weight: 700;
+      color: #bae6fd;
     }
 
-    .sleigh-hud-pill {
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #a7f3d0;
+    .excuses-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .sleigh-hud-pill.gold {
-      color: #fde68a;
+    .excuse-card {
+      position: relative;
+      padding: 13px 15px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(15, 28, 56, 0.90), rgba(10, 20, 42, 0.94));
+      border: 1.5px solid rgba(125, 211, 252, 0.36);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.3s ease, background 0.35s ease;
+      overflow: hidden;
     }
 
-    .sleigh-hud-pill.crimson {
-      color: #fecdd3;
+    .excuse-card:hover {
+      transform: translateX(3px);
+      border-color: #7dd3fc;
     }
 
-    .sleigh-canvas-wrap {
+    .excuse-card.cracked {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(251, 191, 36, 0.14));
+      border-color: rgba(74, 222, 128, 0.56);
+    }
+
+    .excuse-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .excuse-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #7dd3fc;
+    }
+
+    .excuse-card.cracked .excuse-tag {
+      color: #4ade80;
+    }
+
+    .excuse-surface-quote {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .excuse-card.cracked .excuse-surface-quote {
+      text-decoration: line-through;
+      opacity: 0.55;
+      font-size: 0.8rem;
+    }
+
+    .excuse-truth-reveal {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(74, 222, 128, 0.35);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #fef3c7;
+      display: none;
+    }
+
+    .excuse-card.cracked .excuse-truth-reveal {
+      display: block;
+      animation: fadeTruthIn 0.35s ease;
+    }
+
+    @keyframes fadeTruthIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= ACTO 03: EL CRISTAL EMPAÑADO (LIMPIAR CON EL DEDO) ================= */
+    .frost-letter-stage {
       position: relative;
       max-width: 680px;
       margin: 0 auto;
       border-radius: 22px;
       overflow: hidden;
-      border: 2px solid rgba(52, 211, 153, 0.42);
-      background: #020807;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72);
+      border: 2px solid rgba(251, 191, 36, 0.44);
+      background: linear-gradient(155deg, #271712 0%, #1c110e 100%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+      min-height: 330px;
     }
 
-    .sleigh-canvas-wrap canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 680 / 330;
-      cursor: ew-resize;
-      touch-action: none;
+    .hidden-parchment-letter {
+      padding: 24px 22px 26px;
+      color: #fef3c7;
+      position: relative;
+      z-index: 1;
     }
 
-    .sleigh-start-overlay {
+    .letter-date-line {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 10px;
+    }
+
+    .letter-handwritten-body {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.32rem, 3vw, 1.62rem);
+      line-height: 1.48;
+      color: #fffbeb;
+      margin-bottom: 14px;
+    }
+
+    .letter-wax-seal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(251, 191, 36, 0.24);
+    }
+
+    .wax-seal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #fb7185;
+      background: radial-gradient(circle at 35% 35%, #e11d48, #881337);
+      color: #fff1f2;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.42);
+      transition: transform 0.18s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .wax-seal-btn.sealed {
+      border-color: #4ade80;
+      background: linear-gradient(135deg, #065f46, #047857);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.40);
+    }
+
+    #frostWipeCanvas {
       position: absolute;
       inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 20px;
-      text-align: center;
-      background: rgba(2, 10, 8, 0.80);
-      backdrop-filter: blur(5px);
-      transition: opacity 0.35s ease;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
     }
 
-    .sleigh-start-overlay.hidden {
+    #frostWipeCanvas.cleared {
       opacity: 0;
       pointer-events: none;
     }
 
-    .sleigh-overlay-title {
-      font-family: var(--font-display);
-      font-size: 1.24rem;
-      color: #a7f3d0;
+    .sneaky-grinch-corner {
+      position: absolute;
+      right: 10px;
+      bottom: 6px;
+      width: 82px;
+      height: auto;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.8));
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
-    .sleigh-overlay-sub {
-      max-width: 460px;
-      font-size: 0.86rem;
-      color: #d1fae5;
-      line-height: 1.55;
+    .sneaky-grinch-corner.retreated {
+      opacity: 0.25;
+      transform: translateX(24px) scale(0.9);
     }
 
-    .sleigh-controls-row {
+    .frost-toolbar-row {
       max-width: 680px;
       margin: 12px auto 0;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
 
-    .sleigh-feedback-line {
-      font-size: 0.84rem;
-      color: #a7f3d0;
-      font-weight: 600;
-      min-height: 20px;
+    /* ================= ACTO 04: SINTONIZADOR DE MEDIANOCHE (09.12 FM) ================= */
+    .tuner-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(4, 10, 14, 0.90);
+      border: 1.5px solid rgba(52, 211, 153, 0.34);
     }
 
-    .grinch-cards-grid {
-      max-width: 680px;
-      margin: 16px auto 0;
+    .tuner-stations-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .grinch-memory-card {
-      padding: 12px 11px;
-      border-radius: 16px;
-      background: rgba(3, 12, 10, 0.88);
-      border: 1px dashed rgba(148, 163, 184, 0.28);
-      text-align: left;
-      transition: all 0.35s ease;
-    }
-
-    .grinch-memory-card.unlocked {
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.16), rgba(251, 191, 36, 0.12));
-      border: 1px solid rgba(74, 222, 128, 0.50);
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.12);
-    }
-
-    .mem-card-head {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 5px;
-    }
-
-    .mem-card-icon {
-      font-size: 1.15rem;
-    }
-
-    .mem-card-title {
-      font-size: 0.8rem;
+    .station-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: rgba(10, 22, 24, 0.85);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #fde68a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
     }
 
-    .grinch-memory-card:not(.unlocked) .mem-card-title {
-      color: #94a3b8;
+    .station-btn.active {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(251, 191, 36, 0.22));
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.22);
     }
 
-    .mem-card-text {
-      font-size: 0.76rem;
-      line-height: 1.46;
+    #tunerWaveCanvas {
+      display: block;
+      width: 100%;
+      height: 84px;
+      border-radius: 14px;
+      background: #020709;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      margin-bottom: 12px;
+    }
+
+    .tuner-quote-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.10);
+      border-left: 3px solid #4ade80;
+      font-size: 0.92rem;
+      line-height: 1.6;
       color: #ecfdf5;
     }
 
-    .grinch-memory-card:not(.unlocked) .mem-card-text {
-      color: #64748b;
-      font-style: italic;
+    /* ================= ACTO 05: PACTO OFICIAL ANTI-GRINCH FIRMABLE ================= */
+    .pact-grid {
+      max-width: 730px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .clauses-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .clause-toggle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: rgba(5, 14, 13, 0.85);
+      border: 1.5px solid rgba(52, 211, 153, 0.30);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .clause-toggle-item.checked {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(251, 191, 36, 0.14));
+    }
+
+    .clause-check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid #4ade80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #020807;
+      background: transparent;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .clause-toggle-item.checked .clause-check-box {
+      background: #4ade80;
+    }
+
+    .clause-label-text {
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: #f1f5f9;
+    }
+
+    .signature-pad-box {
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(3, 10, 9, 0.92);
+      border: 1.5px dashed rgba(251, 191, 36, 0.45);
+    }
+
+    .signature-pad-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    #manuSignatureCanvas {
+      display: block;
+      width: 100%;
+      height: 110px;
+      border-radius: 12px;
+      background: #071311;
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .pact-mascot-card {
+      padding: 16px 12px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.18), rgba(5, 15, 13, 0.92));
+      border: 1.5px solid rgba(251, 191, 36, 0.38);
+      text-align: center;
+    }
+
+    .pact-mascot-card img {
+      width: 170px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.78));
+    }
+
+    .pact-mascot-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #fde68a;
+      font-weight: 600;
     }
 
     @media (max-width: 720px) {
-      .grinch-cards-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .decoder-layout,
+      .pact-grid {
+        grid-template-columns: 1fr;
+      }
+      .tuner-stations-row {
+        grid-template-columns: 1fr;
       }
       .grinch-section-card {
-        padding: 18px 12px 20px;
+        padding: 18px 13px 22px;
       }
       .vn-dialogue-area {
         padding: 14px 14px 16px;
       }
       .vn-text-body {
         font-size: 0.92rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .grinch-cards-grid {
-        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -517,7 +897,13 @@
 
   <canvas id="cursedCanvas"></canvas>
 
-  <div class="grinch-sky-backdrop" aria-hidden="true"></div>
+  <!-- 4 ATMÓSFERAS VISUALES QUE CAMBIAN AL HACER SCROLL -->
+  <div class="dynamic-sky-layer sky-crumpit active" id="skyLayer1" aria-hidden="true"></div>
+  <div class="dynamic-sky-layer sky-frost" id="skyLayer2" aria-hidden="true"></div>
+  <div class="dynamic-sky-layer sky-candle" id="skyLayer3" aria-hidden="true"></div>
+  <div class="dynamic-sky-layer sky-whoville" id="skyLayer4" aria-hidden="true"></div>
+
+  <div class="atmosphere-pill-hud" id="atmosphereHud">🏔️ Zona 1 • Cumbre de Monte Crumpit</div>
 
   <div class="ambient-layer" aria-hidden="true">
     <div class="floating-icon icon-1">🎄</div>
@@ -531,29 +917,40 @@
       <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
     </div>
 
-    <header class="day-hero-header">
-      <div class="gojo-cameo-arch float-gentle">
-        <img
-          src="../assets/img/mini satoru2.gif"
-          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
-          alt="Satoru Gojo Edición Grinch"
-        />
+    <header class="day-hero-header" data-sky="skyLayer1" data-sky-label="🏔️ Zona 1 • Cumbre de Monte Crumpit">
+      <div class="hero-sprites-stage">
+        <div class="gojo-cameo-arch float-gentle">
+          <img
+            src="../assets/img/mini satoru2.gif"
+            onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+            alt="Satoru Gojo"
+          />
+        </div>
+        <div class="grinch-hero-sprite-box float-gentle" id="heroGrinchBox" title="Tócame si te atreves">
+          <span class="grinch-hero-quip" id="heroGrinchQuip">Modo Cueva: ON</span>
+          <img
+            id="heroGrinchImg"
+            src="../assets/img/grinch2.png"
+            alt="El Grinch"
+          />
+        </div>
       </div>
-      <span class="day-eyebrow">09 de Diciembre • Día 09 • Edición Grinch 🎄💚</span>
+
+      <span class="day-eyebrow">09 de Diciembre • Día 09 • Edición Especial Grinch 🎄💚</span>
       <h1 class="day-title">El Grinch de la Medianoche</h1>
       <p class="day-intro-lead">
-        Tras despertar de la feria del Día 8, Él intenta encerrarse en su propia cueva gruñona para no admitir cuánto le mueve Ella… hasta que la noche le hace crecer el corazón tres tallas antes de la tormenta 🎄⚡
+        Tras despertar de la feria del Día 8, Él intenta esconderse en su cueva gruñona para no admitir cuánto le mueve Ella… hasta que tú misma vas derritiendo su coraza paso a paso antes de cruzaros en el Día 10 🎄⚡
       </p>
     </header>
 
-    <!-- ACTO 01: NOVELA GRÁFICA 120FPS — CAPÍTULO 5: EDICIÓN GRINCH -->
-    <section class="grinch-section-card" id="actChapter5">
+    <!-- ACTO 01: NOVELA GRÁFICA CINEMÁTICA 120FPS — CAPÍTULO 5 -->
+    <section class="grinch-section-card" id="actChapter5" data-sky="skyLayer1" data-sky-label="🏔️ Zona 1 • Cumbre de Monte Crumpit">
       <div style="text-align:center;">
         <span class="sec-pill">Acto 01 • Motor Cinemático 120fps • Capítulo 5</span>
       </div>
       <h2 class="sec-title">Capítulo 5: "Cómo el Grinch Intentó Borrar la Feria"</h2>
       <p class="sec-desc">
-        Aurora boreal, reflejos en tiempo real y el choque entre su coraza gruñona y lo que Ella despierta al otro lado de la ciudad. Toca para avanzar 💚
+        Aurora boreal, reflejos en tiempo real y el choque entre su postura seria y lo que Ella despierta al otro lado de la ciudad. Toca los diálogos para avanzar 💚
       </p>
 
       <div class="cinema-screen-frame">
@@ -589,43 +986,121 @@
       </div>
     </section>
 
-    <!-- ACTO 02: EL TRINEO DEL GRINCH — RESCATA LOS DESTELLOS -->
-    <section class="grinch-section-card crimson-border" id="actGrinchSleigh">
+    <!-- ACTO 02: TRADUCTOR DE MODO GRINCH (ESCÁNER DE EXCUSAS) -->
+    <section class="grinch-section-card frost-theme" id="actExcuseDecoder" data-sky="skyLayer2" data-sky-label="❄️ Zona 2 • Penumbra Escarchada">
       <div style="text-align:center;">
-        <span class="sec-pill crimson">Acto 02 • Trineo del Monte Crumpit</span>
+        <span class="sec-pill frost">Acto 02 • Escáner Anti-Coraza</span>
       </div>
-      <h2 class="sec-title">Devuelve las 6 Luces a la Ciudad</h2>
+      <h2 class="sec-title">Traductor de «Modo Grinch»</h2>
       <p class="sec-desc">
-        Desliza el <strong>Trineo del Grinch</strong> (con el dedo o el cursor) para atrapar los <strong>6 destellos dorados</strong>, iluminar las casas del valle y hacer crecer su corazón hasta <strong>3.0x</strong> sin chocar con los bloques de hielo.
+        Toca cada una de las <strong>5 excusas</strong> que Él usa cuando se pone serio o distante después de la feria para romper la escarcha y leer lo que de verdad pensaba por dentro.
       </p>
 
-      <div class="sleigh-hud-bar">
-        <span class="sleigh-hud-pill" id="sleighCountHud">🎄 Luces: 0 / 6</span>
-        <span class="sleigh-hud-pill gold" id="sleighHeartHud">💚 Corazón: 0.5x</span>
-        <span class="sleigh-hud-pill crimson" id="sleighTimerHud">⏱️ 45s</span>
+      <div class="decoder-layout">
+        <div class="decoder-sprite-panel">
+          <img id="decoderGrinchImg" src="../assets/img/grinch3.png" alt="Grinch con brazos cruzados" />
+          <div class="decoder-sprite-caption" id="decoderStatusText">0 / 5 excusas descifradas</div>
+        </div>
+        <div class="excuses-stack" id="excusesStack"></div>
+      </div>
+    </section>
+
+    <!-- ACTO 03: EL CRISTAL EMPAÑADO — LIMPIA EL VAHO PARA LEER LA CARTA -->
+    <section class="grinch-section-card candle-theme" id="actFrostLetter" data-sky="skyLayer3" data-sky-label="🕯️ Zona 3 • Cristal Empañado">
+      <div style="text-align:center;">
+        <span class="sec-pill gold">Acto 03 • Interacción Táctil en Cristal</span>
+      </div>
+      <h2 class="sec-title">La Carta que Intentó Esconder Bajo el Vaho</h2>
+      <p class="sec-desc">
+        El Grinch empañó el vidrio para que no leyeras lo que escribió después de despertar de la feria. <strong>Desliza tu dedo o cursor sobre el cristal</strong> para limpiarlo y presiona el sello al final.
+      </p>
+
+      <div class="frost-letter-stage" id="frostLetterStage">
+        <div class="hidden-parchment-letter">
+          <div class="letter-date-line">09 de Diciembre • Nota guardada antes de medianoche</div>
+          <p class="letter-handwritten-body">
+            «Manu: hoy intenté hacerme el Grinch todo el día para disimular que lo de la feria me dejó pensando más de la cuenta. Puedo ponerme serio, llenarme de trabajo o hacer chistes ácidos… pero la verdad es que contigo se me cae cualquier armadura. Mañana bajo de esta montaña sin excusas.»
+          </p>
+          <div class="letter-wax-seal-row">
+            <span style="font-size:0.8rem; color:#fde68a;">— De quien ya no sabe fingir indiferencia</span>
+            <button type="button" class="wax-seal-btn" id="waxSealBtn">💮 Sellar carta leída</button>
+          </div>
+        </div>
+
+        <canvas id="frostWipeCanvas"></canvas>
+        <img src="../assets/img/grinch.png" alt="Grinch escabulléndose" class="sneaky-grinch-corner" id="sneakyGrinchImg" />
       </div>
 
-      <div class="sleigh-canvas-wrap">
-        <canvas id="grinchSleighCanvas" width="680" height="330"></canvas>
-        <div class="sleigh-start-overlay" id="sleighStartOverlay">
-          <h3 class="sleigh-overlay-title" id="sleighOverlayTitle">🎄 Operación Monte Crumpit</h3>
-          <p class="sleigh-overlay-sub" id="sleighOverlaySub">
-            Atrapa los 6 recuerdos que el Grinch intentó esconder (🎄, 🧣, 💌, 🎶, ✨, ∞). Cada uno enciende una casa abajo y desbloquea una confesión para Ella.
-          </p>
-          <button type="button" class="action-btn festive" id="sleighStartBtn">🛷 Despegar trineo</button>
+      <div class="frost-toolbar-row">
+        <span style="font-size:0.83rem; color:#fde68a; font-weight:600;" id="frostProgressLabel">Cristal despejado: 0% — Frota la pantalla con tu dedo</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="action-btn subtle" id="clearAllFrostBtn">✨ Despejar todo</button>
+          <button type="button" class="action-btn subtle" id="reFrostBtn">❄️ Volver a empañar</button>
         </div>
       </div>
+    </section>
 
-      <div class="sleigh-controls-row">
-        <span class="sleigh-feedback-line" id="sleighFeedbackLine">Pulsa «Despegar trineo» y desliza horizontalmente sobre la escena.</span>
-        <button type="button" class="action-btn subtle" id="sleighResetBtn">🔄 Reiniciar</button>
+    <!-- ACTO 04: SINTONIZADOR DE MEDIANOCHE (FRECUENCIA 09.12 FM) -->
+    <section class="grinch-section-card" id="actMidnightTuner" data-sky="skyLayer3" data-sky-label="📻 Zona 3 • Frecuencia Nocturna">
+      <div style="text-align:center;">
+        <span class="sec-pill">Acto 04 • Frecuencia 09.12 FM</span>
       </div>
+      <h2 class="sec-title">Sintonizador de Medianoche</h2>
+      <p class="sec-desc">
+        Cambia de frecuencia para escuchar cómo suena la noche desde cada lado de la ciudad antes de que llegue el Día 10.
+      </p>
 
-      <div class="grinch-cards-grid" id="grinchCardsGrid"></div>
+      <div class="tuner-shell">
+        <div class="tuner-stations-row" id="tunerStationsRow">
+          <button type="button" class="station-btn active" data-station="0">98.4 FM • Monte Crumpit</button>
+          <button type="button" class="station-btn" data-station="1">101.2 FM • Lado de Ella</button>
+          <button type="button" class="station-btn" data-station="2">104.9 FM • Rumbo al Día 10</button>
+        </div>
+        <canvas id="tunerWaveCanvas" width="640" height="84"></canvas>
+        <div class="tuner-quote-box" id="tunerQuoteBox">
+          <strong>98.4 FM (Monte Crumpit):</strong> «Dice que solo está revisando pendientes de madrugada, pero lleva veinte minutos mirando la pantalla esperando una notificación tuya.»
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTO 05: PACTO OFICIAL ANTI-GRINCH (FIRMABLE EN PANTALLA) -->
+    <section class="grinch-section-card pact-theme" id="actAntiGrinchPact" data-sky="skyLayer4" data-sky-label="✨ Zona 4 • Mirador de Villa Quién">
+      <div style="text-align:center;">
+        <span class="sec-pill crimson">Acto 05 • Certificado Oficial Firmable</span>
+      </div>
+      <h2 class="sec-title">Pacto Oficial Anti-Grinch</h2>
+      <p class="sec-desc">
+        Activa las cláusulas que quieras imponerle, <strong>firma con tu dedo en el recuadro</strong> y descarga tu certificado oficial para cobrárselo.
+      </p>
+
+      <div class="pact-grid">
+        <div>
+          <div class="clauses-list" id="clausesList"></div>
+
+          <div class="signature-pad-box">
+            <div class="signature-pad-label">
+              <span>✍️ Firma de Manu aquí abajo:</span>
+              <span id="sigStatusBadge" style="color:#4ade80;">Pendiente</span>
+            </div>
+            <canvas id="manuSignatureCanvas" width="440" height="110"></canvas>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-top:10px;">
+              <button type="button" class="action-btn subtle" id="clearSigBtn">🧽 Borrar firma</button>
+              <button type="button" class="action-btn festive" id="downloadPactBtn">📜 Descargar Pacto PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pact-mascot-card">
+          <img src="../assets/img/grinch%20y%20perrito.png" alt="El Grinch sonriendo con Max" />
+          <p class="pact-mascot-note" id="pactMascotNote">
+            «Cuando el corazón crece tres tallas, hasta el Grinch más terco firma sin chistar.»
+          </p>
+        </div>
+      </div>
     </section>
 
     <!-- CUPONERA OFICIAL -->
-    <div id="infinityCouponsPanel"></div>
+    <div id="infinityCouponsPanel" data-sky="skyLayer4" data-sky-label="✨ Zona 4 • Mirador de Villa Quién"></div>
 
     <!-- PREGUNTA FINAL DEL DÍA 9 -->
     <div id="dailyQuestionBox" data-day-id="dia-9"></div>
@@ -641,7 +1116,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       if (document.body.classList.contains('is-under-construction')) return;
 
-      // ================= UTILIDADES HIDPI & STORAGE =================
+      // ================= UTILIDADES HIDPI, PRELOAD DE PNGS & STORAGE =================
       const ENGINE_DPR = Math.min(window.devicePixelRatio || 1, 2);
       function setupHiDPICanvas(canvas, logicalW, logicalH) {
         canvas.width = Math.round(logicalW * ENGINE_DPR);
@@ -651,9 +1126,27 @@
         return ctx;
       }
 
-      const DAY9_KEY = 'manu_dia09_grinch_2026_v2';
+      // Precarga segura de las 4 imágenes PNG del usuario para usarlas tanto en DOM como en Canvas
+      const GRINCH_SPRITES = {};
+      const SPRITE_PATHS = {
+        sneak: '../assets/img/grinch.png',
+        hips: '../assets/img/grinch2.png',
+        crossed: '../assets/img/grinch3.png',
+        dog: '../assets/img/grinch%20y%20perrito.png'
+      };
+      Object.entries(SPRITE_PATHS).forEach(([key, src]) => {
+        const img = new Image();
+        img.src = src;
+        GRINCH_SPRITES[key] = img;
+      });
+
+      const DAY9_KEY = 'manu_dia09_grinch_experience_v3';
       let day9State = {
-        rescuedIds: [],
+        crackedExcuses: [],
+        frostCleared: false,
+        letterSealed: false,
+        activeClauses: [0, 1, 2, 3],
+        pactSigned: false,
         cap5Completed: false,
         cap5Choices: []
       };
@@ -680,7 +1173,58 @@
         a.remove();
       }
 
-      // ================= AUDIO DE FONDO + CAMPANAS NAVIDEÑAS SINTETIZADAS =================
+      // ================= TRANSICIÓN DINÁMICA DE FONDOS AL HACER SCROLL =================
+      const skyLayers = {
+        skyLayer1: document.getElementById('skyLayer1'),
+        skyLayer2: document.getElementById('skyLayer2'),
+        skyLayer3: document.getElementById('skyLayer3'),
+        skyLayer4: document.getElementById('skyLayer4')
+      };
+      const atmosphereHud = document.getElementById('atmosphereHud');
+
+      function activateSkyZone(layerId, labelText) {
+        Object.entries(skyLayers).forEach(([id, el]) => {
+          if (el) el.classList.toggle('active', id === layerId);
+        });
+        if (atmosphereHud && labelText) {
+          atmosphereHud.textContent = labelText;
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        const skyObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const targetSky = entry.target.getAttribute('data-sky');
+              const targetLabel = entry.target.getAttribute('data-sky-label');
+              if (targetSky) activateSkyZone(targetSky, targetLabel);
+            }
+          });
+        }, { threshold: 0.32 });
+
+        document.querySelectorAll('[data-sky]').forEach((sec) => skyObserver.observe(sec));
+      }
+
+      // ================= HERO SPRITE INTERACTIVO =================
+      const heroGrinchBox = document.getElementById('heroGrinchBox');
+      const heroGrinchImg = document.getElementById('heroGrinchImg');
+      const heroGrinchQuip = document.getElementById('heroGrinchQuip');
+      const HERO_STATES = [
+        { src: SPRITE_PATHS.hips, quip: 'Modo Cueva: ON' },
+        { src: SPRITE_PATHS.crossed, quip: '«No soy cursi, ¿ok?»' },
+        { src: SPRITE_PATHS.sneak, quip: 'Escondiendo la carta...' },
+        { src: SPRITE_PATHS.dog, quip: 'Corazón 3.0x 💚' }
+      ];
+      let heroSpriteIdx = 0;
+
+      heroGrinchBox.addEventListener('click', () => {
+        heroSpriteIdx = (heroSpriteIdx + 1) % HERO_STATES.length;
+        heroGrinchImg.src = HERO_STATES[heroSpriteIdx].src;
+        heroGrinchQuip.textContent = HERO_STATES[heroSpriteIdx].quip;
+        playGrinchSfx('chime', heroSpriteIdx);
+      });
+
+      // ================= AUDIO DE FONDO + EFECTOS SINTETIZADOS =================
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
       const soundEngine = window.AnimeArtEngine ? AnimeArtEngine.sound : null;
@@ -760,34 +1304,33 @@
           const now = grinchAudioCtx.currentTime;
 
           if (type === 'chime') {
-            // Campana cristalina estilo trineo / celesta
             const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
             const base = scale[stepIdx % scale.length];
-            [base, base * 1.5, base * 2].forEach((freq, idx) => {
+            [base, base * 1.5].forEach((freq, idx) => {
               const osc = grinchAudioCtx.createOscillator();
               const g = grinchAudioCtx.createGain();
               osc.type = idx === 0 ? 'sine' : 'triangle';
               osc.frequency.setValueAtTime(freq, now + idx * 0.035);
               g.gain.setValueAtTime(0.0001, now + idx * 0.035);
-              g.gain.linearRampToValueAtTime(0.085 / (idx + 1), now + idx * 0.035 + 0.015);
-              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.035 + 0.45);
+              g.gain.linearRampToValueAtTime(0.08, now + idx * 0.035 + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.035 + 0.42);
               osc.connect(g);
               g.connect(grinchAudioCtx.destination);
               osc.start(now + idx * 0.035);
-              osc.stop(now + idx * 0.035 + 0.48);
+              osc.stop(now + idx * 0.035 + 0.45);
             });
-          } else if (type === 'ice') {
+          } else if (type === 'crack') {
             const osc = grinchAudioCtx.createOscillator();
             const g = grinchAudioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(175, now);
-            osc.frequency.exponentialRampToValueAtTime(72, now + 0.24);
-            g.gain.setValueAtTime(0.12, now);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(640, now);
+            osc.frequency.exponentialRampToValueAtTime(190, now + 0.14);
+            g.gain.setValueAtTime(0.11, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
             osc.connect(g);
             g.connect(grinchAudioCtx.destination);
             osc.start(now);
-            osc.stop(now + 0.26);
+            osc.stop(now + 0.17);
           } else if (type === 'heartbeat') {
             [0, 0.14].forEach((offset, idx) => {
               const osc = grinchAudioCtx.createOscillator();
@@ -795,7 +1338,7 @@
               osc.type = 'sine';
               osc.frequency.setValueAtTime(idx === 0 ? 92 : 116, now + offset);
               osc.frequency.exponentialRampToValueAtTime(48, now + offset + 0.12);
-              g.gain.setValueAtTime(0.16, now + offset);
+              g.gain.setValueAtTime(0.15, now + offset);
               g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.13);
               osc.connect(g);
               g.connect(grinchAudioCtx.destination);
@@ -884,7 +1427,6 @@
         ctx.closePath();
       }
 
-      // 1. Aurora Boreal procedural estilo cine anime
       function drawAuroraSky(ctx, t, warmth = 0) {
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
@@ -918,7 +1460,6 @@
         ctx.restore();
       }
 
-      // 2. Estrellas + Luna + Haces volumétricos
       function drawStarsAndMoon(ctx, t, px, moonX = 540, moonY = 66) {
         anim.stars.forEach((st) => {
           const alpha = 0.35 + 0.55 * Math.abs(Math.sin(t * 1.9 + st.phase));
@@ -943,7 +1484,6 @@
         ctx.arc(mx, moonY, 22, 0, Math.PI * 2);
         ctx.fill();
 
-        // Haces volumétricos diagonales
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         const beam = ctx.createLinearGradient(mx, moonY, mx - 240, VN_H);
@@ -960,7 +1500,6 @@
         ctx.restore();
       }
 
-      // 3. Medidor de Corazón Latente integrado en el lienzo
       function drawCanvasHeartGauge(ctx, heartScale, t) {
         const beat = 1 + Math.sin(t * (4 + heartScale * 1.8)) * 0.08 + anim.heartPulse * 0.22;
         const sc = (0.62 + (heartScale - 0.5) * 0.24) * beat;
@@ -970,7 +1509,6 @@
         ctx.save();
         ctx.translate(hx, hy);
 
-        // Aura alrededor del corazón
         const aura = ctx.createRadialGradient(0, 0, 4, 0, 0, 38 * sc);
         aura.addColorStop(0, heartScale >= 2.5 ? 'rgba(251, 191, 36, 0.48)' : 'rgba(52, 211, 153, 0.36)');
         aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
@@ -1002,7 +1540,24 @@
         ctx.fillText(`CORAZÓN ${heartScale.toFixed(1)}x`, hx, hy + 28);
       }
 
-      // 4. Personaje Masculino con Cel-Shading, Bufanda Grinch y Vaho Frío
+      // Renderiza la imagen PNG real del Grinch como compañero/alter-ego dentro de la escena
+      function drawGrinchSpriteInScene(ctx, spriteKey, x, y, maxH, t, alpha = 0.94) {
+        const img = GRINCH_SPRITES[spriteKey];
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+
+        const bob = Math.sin(t * 2.7) * 3;
+        const aspect = img.naturalWidth / img.naturalHeight;
+        const drawH = maxH;
+        const drawW = drawH * aspect;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = 'rgba(52, 211, 153, 0.36)';
+        ctx.shadowBlur = 18;
+        ctx.drawImage(img, x - drawW * 0.5, y - drawH + bob, drawW, drawH);
+        ctx.restore();
+      }
+
       function drawMaleGrinchStyle(ctx, cx, cy, scale, expr, speaking, lookX, lookY, t, blink, mode = 'grinch') {
         const breath = Math.sin(t * 2.6) * 2.0;
         const hairSway = Math.sin(t * 3.5 + 0.4) * 3.4;
@@ -1012,13 +1567,11 @@
         ctx.translate(cx, cy + breath);
         ctx.scale(scale, scale);
 
-        // Sombra de contacto
         ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
         ctx.beginPath();
         ctx.ellipse(0, 130, 56, 10, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Abrigo oscuro con sombreado cel-shaded
         const coatGrad = ctx.createLinearGradient(-50, 32, 50, 132);
         coatGrad.addColorStop(0, '#091512');
         coatGrad.addColorStop(0.6, '#0f241f');
@@ -1035,7 +1588,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Rim-light esmeralda/dorado en el hombro
         ctx.strokeStyle = mode === 'warm' ? 'rgba(251, 191, 36, 0.65)' : 'rgba(74, 222, 128, 0.62)';
         ctx.lineWidth = 2.4;
         ctx.beginPath();
@@ -1043,7 +1595,6 @@
         ctx.bezierCurveTo(-55, 60, -45, 38, -25, 32);
         ctx.stroke();
 
-        // Bufanda temática Grinch (carmesí con franja verde esmeralda)
         ctx.fillStyle = '#e11d48';
         ctx.strokeStyle = '#881337';
         ctx.lineWidth = 1.4;
@@ -1051,7 +1602,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Punta de bufanda ondeando al viento
         ctx.beginPath();
         ctx.moveTo(12, 36);
         ctx.quadraticCurveTo(28 + scarfWave, 54, 22 + scarfWave * 1.3, 82);
@@ -1061,16 +1611,13 @@
         ctx.fill();
         ctx.stroke();
 
-        // Franja verde en la bufanda
         ctx.fillStyle = '#34d399';
         ctx.fillRect(-16, 26, 8, 12);
         ctx.fillRect(6, 26, 8, 12);
 
-        // Cuello
         ctx.fillStyle = '#c59885';
         ctx.fillRect(-9, 10, 18, 16);
 
-        // Cabeza + Cel-shading facial
         ctx.fillStyle = '#64748b';
         ctx.beginPath();
         ctx.arc(0, -15, 30, 0, Math.PI * 2);
@@ -1093,7 +1640,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Ojos anime detallados
         [[-7, -6], [13, -6]].forEach(([ex, ey], idx) => {
           const erx = idx === 0 ? 4.8 : 5.6;
           const baseEry = expr === 'shock' ? 5.8 : (expr === 'grinch' ? 4.0 : 4.6);
@@ -1124,7 +1670,6 @@
             ctx.fill();
           }
 
-          // Cejas expresivas (arqueadas estilo Grinch cuando está gruñón)
           ctx.strokeStyle = '#1e293b';
           ctx.lineWidth = 2.0;
           ctx.beginPath();
@@ -1138,7 +1683,6 @@
           ctx.stroke();
         });
 
-        // Boca
         ctx.strokeStyle = '#5c3a30';
         ctx.lineWidth = 1.6;
         const mOpen = speaking ? (0.35 + 0.65 * Math.abs(Math.sin(t * 16))) : 0;
@@ -1149,7 +1693,6 @@
           ctx.fill();
           ctx.stroke();
         } else if (expr === 'grinch') {
-          // Sonrisa torcida clásica del Grinch
           ctx.beginPath();
           ctx.moveTo(-1, 11.5);
           ctx.quadraticCurveTo(6, 13.0, 14, 8.6);
@@ -1166,7 +1709,6 @@
           ctx.stroke();
         }
 
-        // Cabello plateado con mechones y brillo especular
         ctx.fillStyle = '#cbd5e1';
         ctx.strokeStyle = '#334155';
         ctx.lineWidth = 1.5;
@@ -1184,7 +1726,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Vaho frío al respirar
         const puffPhase = (t * 0.55) % 1;
         if (puffPhase < 0.72) {
           const pxOff = 14 + puffPhase * 34;
@@ -1198,7 +1739,6 @@
         ctx.restore();
       }
 
-      // 5. Retrato de Ella al otro lado de la ciudad (cálido, luminoso, mirando la noche)
       function drawEllaCityPortrait(ctx, cx, cy, scale, speaking, t, blink) {
         const floatY = Math.sin(t * 2.3) * 1.8;
         const hairFlow = Math.sin(t * 3.1) * 3.5;
@@ -1207,7 +1747,6 @@
         ctx.translate(cx, cy + floatY);
         ctx.scale(scale, scale);
 
-        // Halo cálido dorado detrás de Ella
         const warmAura = ctx.createRadialGradient(0, -4, 10, 0, -4, 115);
         warmAura.addColorStop(0, 'rgba(251, 191, 36, 0.28)');
         warmAura.addColorStop(0.6, 'rgba(251, 113, 133, 0.12)');
@@ -1217,7 +1756,6 @@
         ctx.arc(0, -4, 115, 0, Math.PI * 2);
         ctx.fill();
 
-        // Cabello largo oscuro con reflejos cálidos
         ctx.fillStyle = '#18131c';
         ctx.strokeStyle = '#09070c';
         ctx.lineWidth = 1.5;
@@ -1230,7 +1768,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Suéter tejido crema / carmesí suave
         const sweaterGrad = ctx.createLinearGradient(-45, 30, 45, 130);
         sweaterGrad.addColorStop(0, '#9f1239');
         sweaterGrad.addColorStop(1, '#4c0519');
@@ -1244,11 +1781,9 @@
         ctx.fill();
         ctx.stroke();
 
-        // Cuello
         ctx.fillStyle = '#d4a390';
         ctx.fillRect(-8, 10, 16, 20);
 
-        // Rostro cel-shaded cálido
         const faceGrad = ctx.createLinearGradient(-22, -26, 22, 20);
         faceGrad.addColorStop(0, '#f2cfc0');
         faceGrad.addColorStop(1, '#d8a693');
@@ -1264,14 +1799,12 @@
         ctx.fill();
         ctx.stroke();
 
-        // Rubor suave
         ctx.fillStyle = 'rgba(251, 113, 133, 0.24)';
         ctx.beginPath();
         ctx.ellipse(-12, 3, 5.2, 2.8, 0, 0, Math.PI * 2);
         ctx.ellipse(12, 3, 5.2, 2.8, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Ojos expresivos cálidos
         [[-10, -5], [10, -5]].forEach(([ex, ey]) => {
           const ery = Math.max(0.6, 4.9 * (1 - blink));
           ctx.fillStyle = '#fffbeb';
@@ -1302,7 +1835,6 @@
           ctx.stroke();
         });
 
-        // Sonrisa serena
         ctx.strokeStyle = '#7c3f32';
         ctx.lineWidth = 1.5;
         const mOpen = speaking ? (0.3 + 0.65 * Math.abs(Math.sin(t * 15))) : 0;
@@ -1318,7 +1850,6 @@
           ctx.stroke();
         }
 
-        // Flequillo frontal
         ctx.fillStyle = '#18131c';
         ctx.beginPath();
         ctx.moveTo(-26, -14);
@@ -1333,84 +1864,6 @@
         ctx.restore();
       }
 
-      // 6. Reflejo en el espejo con gorro navideño torcido estilo Grinch
-      function drawGrinchMirrorReflejo(ctx, cx, cy, scale, speaking, t, blink) {
-        const floatY = Math.sin(t * 2.1) * 2.2;
-        ctx.save();
-        ctx.translate(cx, cy + floatY);
-        ctx.scale(-scale, scale);
-
-        const aura = ctx.createRadialGradient(0, 6, 8, 0, 6, 110);
-        aura.addColorStop(0, 'rgba(52, 211, 153, 0.26)');
-        aura.addColorStop(0.55, 'rgba(244, 63, 94, 0.14)');
-        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = aura;
-        ctx.beginPath();
-        ctx.arc(0, 6, 110, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.globalAlpha = 0.88;
-        ctx.fillStyle = '#06120f';
-        ctx.strokeStyle = 'rgba(74, 222, 128, 0.58)';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(-58, 128);
-        ctx.bezierCurveTo(-54, 62, -44, 38, -24, 32);
-        ctx.lineTo(24, 32);
-        ctx.bezierCurveTo(44, 38, 54, 62, 58, 128);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, -14, 28, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Gorro navideño torcido sobre la sombra
-        ctx.fillStyle = '#e11d48';
-        ctx.beginPath();
-        ctx.moveTo(-24, -32);
-        ctx.quadraticCurveTo(4, -64, 34, -46);
-        ctx.lineTo(22, -28);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#f8fafc';
-        rRect(ctx, -26, -35, 50, 8, 4);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(36, -45, 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Ojos verde neón Grinch
-        [[-7, -5], [13, -5]].forEach(([ex, ey]) => {
-          const ery = Math.max(0.6, 3.8 * (1 - blink));
-          ctx.fillStyle = '#4ade80';
-          ctx.beginPath();
-          ctx.ellipse(ex, ey, 4.5, ery, 0, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        // Sonrisa pícara del espejo
-        ctx.strokeStyle = '#4ade80';
-        ctx.lineWidth = 1.7;
-        if (speaking) {
-          ctx.fillStyle = '#4ade80';
-          ctx.beginPath();
-          ctx.ellipse(4, 11, 3.4, 1.5 + Math.abs(Math.sin(t * 17)) * 2, 0, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.beginPath();
-          ctx.moveTo(-2, 11);
-          ctx.quadraticCurveTo(6, 13.5, 14, 8);
-          ctx.stroke();
-        }
-
-        ctx.restore();
-      }
-
-      // 7. Nieve + Bokeh + Reflejo de suelo mojado
       function drawSnowAndBokeh(ctx) {
         anim.snow.forEach((s) => {
           if (s.bokeh) {
@@ -1467,7 +1920,6 @@
         const expr = active.expr || sc.expr || 'grinch';
 
         if (art === 'crumpit_overlook') {
-          // Mirador nevado / Monte Crumpit sobre la ciudad iluminada
           const sky = vnCtx.createLinearGradient(0, 0, 0, VN_H);
           sky.addColorStop(0, '#020807');
           sky.addColorStop(0.55, '#071d18');
@@ -1478,7 +1930,6 @@
           drawStarsAndMoon(vnCtx, t, px, 548, 64);
           drawAuroraSky(vnCtx, t, heartScale >= 2.5 ? 1 : 0);
 
-          // Montañas del valle
           vnCtx.fillStyle = '#04100d';
           vnCtx.beginPath();
           vnCtx.moveTo(0, 235);
@@ -1492,7 +1943,6 @@
           vnCtx.closePath();
           vnCtx.fill();
 
-          // Luces cálidas de "Villa Quién" / la ciudad abajo
           for (let i = 0; i < 26; i++) {
             const lx = 30 + i * 25 - px * 9;
             const ly = 228 + (i % 4) * 9;
@@ -1505,14 +1955,12 @@
             vnCtx.fill();
           }
 
-          // Superficie helada con reflejo especular en la parte baja
           const iceFloor = vnCtx.createLinearGradient(0, 266, 0, VN_H);
           iceFloor.addColorStop(0, 'rgba(13, 42, 35, 0.92)');
           iceFloor.addColorStop(1, 'rgba(3, 12, 10, 0.98)');
           vnCtx.fillStyle = iceFloor;
           vnCtx.fillRect(0, 266, VN_W, VN_H - 266);
 
-          // Reflejos ondulados de las luces en el hielo
           for (let r = 0; r < 14; r++) {
             const rx = 50 + r * 44 + Math.sin(t * 2 + r) * 6;
             const ry = 282 + (r % 3) * 16;
@@ -1520,10 +1968,11 @@
             vnCtx.fillRect(rx, ry, 24, 2.2);
           }
 
-          drawMaleGrinchStyle(vnCtx, 330 + px * 5, 200, 1.04, expr, isSpeaking, 1.2, 0.2, t, anim.blinkAmount, heartScale >= 2.5 ? 'warm' : 'grinch');
+          drawMaleGrinchStyle(vnCtx, 285 + px * 5, 200, 1.04, expr, isSpeaking, 1.2, 0.2, t, anim.blinkAmount, heartScale >= 2.5 ? 'warm' : 'grinch');
+          // Sprite PNG real acompañando la escena según el crecimiento del corazón
+          drawGrinchSpriteInScene(vnCtx, heartScale >= 2.5 ? 'dog' : 'hips', 465 - px * 6, 308, 175, t);
           drawSnowAndBokeh(vnCtx);
         } else if (art === 'grinch_mirror') {
-          // Cara a cara con Reflejo (con gorro navideño) en el cristal escarchado
           const bg = vnCtx.createLinearGradient(0, 0, 0, VN_H);
           bg.addColorStop(0, '#030b09');
           bg.addColorStop(1, '#091f1a');
@@ -1532,7 +1981,6 @@
 
           drawAuroraSky(vnCtx, t, 0);
 
-          // Cristal escarchado central
           vnCtx.fillStyle = 'rgba(167, 243, 208, 0.08)';
           vnCtx.fillRect(346, 0, 8, VN_H);
           vnCtx.strokeStyle = 'rgba(74, 222, 128, 0.45)';
@@ -1543,10 +1991,10 @@
           vnCtx.stroke();
 
           drawMaleGrinchStyle(vnCtx, 206 + px * 5, 202, 1.05, expr, isSpeaking && active.role === 'el', 2.4, 0, t, anim.blinkAmount, 'grinch');
-          drawGrinchMirrorReflejo(vnCtx, 478 - px * 6, 202, 1.02, isSpeaking && active.role === 'reflejo', t, anim.blinkAmount);
+          // El Reflejo en el cristal usando el PNG real con brazos cruzados
+          drawGrinchSpriteInScene(vnCtx, 'crossed', 485 - px * 6, 315, 210, t, 0.92);
           drawSnowAndBokeh(vnCtx);
         } else if (art === 'ella_city_lights') {
-          // El otro lado de la ciudad: Ella bajo las luces cálidas de diciembre
           const bg = vnCtx.createLinearGradient(0, 0, 0, VN_H);
           bg.addColorStop(0, '#090b18');
           bg.addColorStop(0.55, '#191426');
@@ -1556,7 +2004,6 @@
 
           drawStarsAndMoon(vnCtx, t, px, 136, 62);
 
-          // Bokeh navideño dorado y carmesí al fondo
           for (let b = 0; b < 18; b++) {
             const bx = 36 + b * 38 - px * 8;
             const by = 185 + (b % 4) * 28;
@@ -1564,13 +2011,12 @@
             vnCtx.fillStyle = b % 2 === 0 ? 'rgba(251, 191, 36, 0.20)' : 'rgba(251, 113, 133, 0.18)';
             vnCtx.beginPath();
             vnCtx.arc(bx, by, rad, 0, Math.PI * 2);
-            ctxBlurRing(vnCtx, bx, by, rad);
+            vnCtx.fill();
           }
 
           drawEllaCityPortrait(vnCtx, 340 + px * 5, 202, 1.05, isSpeaking, t, anim.blinkAmount);
           drawSnowAndBokeh(vnCtx);
         } else {
-          // storm_to_station: La lluvia limpia la coraza del Grinch rumbo al Día 10
           const bg = vnCtx.createLinearGradient(0, 0, 0, VN_H);
           bg.addColorStop(0, '#020708');
           bg.addColorStop(0.55, '#091c1b');
@@ -1580,7 +2026,6 @@
 
           drawAuroraSky(vnCtx, t, 1);
 
-          // Asfalto mojado con reflejos dorados y esmeralda
           vnCtx.fillStyle = '#040c0b';
           vnCtx.fillRect(0, 266, VN_W, VN_H - 266);
           for (let l = 0; l < 16; l++) {
@@ -1589,11 +2034,11 @@
             vnCtx.fillRect(lx, 276 + (l % 3) * 16, 26, 2.5);
           }
 
-          drawMaleGrinchStyle(vnCtx, 340 + px * 5, 200, 1.04, 'warm', isSpeaking, 1.0, 0.2, t, anim.blinkAmount, 'warm');
+          drawMaleGrinchStyle(vnCtx, 290 + px * 5, 200, 1.04, 'warm', isSpeaking, 1.0, 0.2, t, anim.blinkAmount, 'warm');
+          drawGrinchSpriteInScene(vnCtx, 'dog', 475 - px * 6, 308, 178, t);
           drawStormRain(vnCtx);
         }
 
-        // Medidor vivo del corazón del Grinch en esquina superior izquierda
         drawCanvasHeartGauge(vnCtx, heartScale, t);
 
         if (anim.fadeAlpha > 0.01) {
@@ -1603,15 +2048,6 @@
         }
 
         vnCtx.restore();
-      }
-
-      function ctxBlurRing(ctx, x, y, r) {
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(253, 230, 138, 0.22)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(x, y, r * 1.25, 0, Math.PI * 2);
-        ctx.stroke();
       }
 
       const VN_EPISODE_5 = [
@@ -1641,7 +2077,7 @@
           arcLabel: '🪞 EL ESPEJO ESCARCHADO',
           location: '04:45 PM • Reflejo',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Cuando cae la tarde, el cristal helado del ventanal le devuelve su propia silueta… pero con un gorro navideño torcido y una sonrisa burlona que lo conoce demasiado bien.»'
+          text: '«Cuando cae la tarde, el cristal helado del ventanal le devuelve su propia silueta… cruzada de brazos, con una sonrisa burlona que lo conoce demasiado bien.»'
         },
         {
           art: 'grinch_mirror',
@@ -1857,7 +2293,6 @@
           anim.heartPulse = Math.max(0, anim.heartPulse - dt * 2.5);
         }
 
-        // Nieve & Bokeh
         for (let i = 0; i < anim.snow.length; i++) {
           const s = anim.snow[i];
           s.y += s.spdY * dt;
@@ -1870,7 +2305,6 @@
           if (s.x > VN_W + 15) s.x -= VN_W + 30;
         }
 
-        // Lluvia para escenas finales
         for (let i = 0; i < anim.rain.length; i++) {
           const r = anim.rain[i];
           r.x -= (90 + r.layer * 35) * dt;
@@ -1937,7 +2371,6 @@
         const sc = VN_EPISODE_5[cap5Idx];
         const active = cap5DynamicReply || sc;
 
-        // Crecimiento progresivo del corazón si avanza sin elecciones aún
         if (cap5Idx >= 10 && cap5HeartScale < 3.0) {
           cap5HeartScale = 3.0;
           anim.heartPulse = 1.0;
@@ -2067,491 +2500,499 @@
       document.addEventListener('keydown', (e) => {
         const tag = document.activeElement?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        if (e.key === 'ArrowRight' && !sleighPlaying) advanceCap5();
+        if (e.key === 'ArrowRight') advanceCap5();
       });
 
       renderCap5Scene();
 
-      // ================= ACTO 02: EL TRINEO DEL GRINCH — RESCATA LOS 6 DESTELLOS =================
-      const GRINCH_MEMORIES = [
-        { id: 'arbol', emoji: '🎄', label: 'Primera Chispa', title: '1. La Excusa del Grinch', text: '«Dije que no me importaban las luces… hasta que me di cuenta de que solo buscaba las tuyas.»' },
-        { id: 'bufanda', emoji: '🧣', label: 'Abrigo', title: '2. El Frío de la Cueva', text: '«Ni mil bufandas calientan tanto como una sola charla contigo cuando el día pesa.»' },
-        { id: 'carta', emoji: '💌', label: 'Borrador', title: '3. Lo que No Borré', text: '«Puedo hacerme el gruñón con el mundo entero, menos cuando se trata de escribirte.»' },
-        { id: 'musica', emoji: '🎶', label: 'Melodía', title: '4. El Ruido Bonito', text: '«El Grinch odiaba los villancicos, pero yo repetiría tu risa en bucle infinito.»' },
-        { id: 'estrella', emoji: '✨', label: 'Talla ×3', title: '5. Corazón Tres Tallas', text: '«No hizo falta robarme la Navidad: bastó con que aparecieras tú para desarmar mi coraza.»' },
-        { id: 'infinito', emoji: '∞', label: 'Promesa', title: '6. Rumbo al Día 10', text: '«Se acabó esconderse en Monte Crumpit: mañana bajo a la ciudad por ti.» }
+      // ================= ACTO 02: TRADUCTOR DE MODO GRINCH (ESCÁNER DE EXCUSAS) =================
+      const GRINCH_EXCUSES = [
+        {
+          id: 'ex1',
+          excuse: '«Hoy estoy demasiado ocupado resolviendo cosas, cero distracciones.»',
+          truth: 'Traducción real: Llevo horas intentando concentrarme pero cada tres minutos me acuerdo de ti.'
+        },
+        {
+          id: 'ex2',
+          excuse: '«Yo no soy nada cursi, esas cosas de ferias y cuentos no van conmigo.»',
+          truth: 'Traducción real: Contigo se me olvida toda la pose seria y me nace cuidar cada detalle.'
+        },
+        {
+          id: 'ex3',
+          excuse: '«Mejor no escribo todavía para no interrumpir.»',
+          truth: 'Traducción real: Escribí un mensaje largo, lo borré por vértigo y me quedé mirando el chat.'
+        },
+        {
+          id: 'ex4',
+          excuse: '«Fue solo cansancio acumulado de la semana.»',
+          truth: 'Traducción real: No era sueño; era que me descolocó darme cuenta de cuánto me importas.'
+        },
+        {
+          id: 'ex5',
+          excuse: '«Me quedo tranquilo aquí arriba en mi cueva.»',
+          truth: 'Traducción real: Estoy contando las horas para que llegue mañana y volver a verte de frente.'
+        }
       ];
 
-      const ICE_HAZARDS = [
-        { emoji: '🧊', label: 'Escarcha' },
-        { emoji: '⛈️', label: 'Trueno' },
-        { emoji: '🔒', label: 'Coraza' }
+      const excusesStack = document.getElementById('excusesStack');
+      const decoderGrinchImg = document.getElementById('decoderGrinchImg');
+      const decoderStatusText = document.getElementById('decoderStatusText');
+
+      function renderExcuseDecoder() {
+        const crackedSet = new Set(day9State.crackedExcuses);
+        const count = crackedSet.size;
+        decoderStatusText.textContent = `${count} / 5 excusas descifradas`;
+
+        if (count >= 5) {
+          decoderGrinchImg.src = SPRITE_PATHS.dog;
+          decoderStatusText.textContent = '5 / 5 • ¡Coraza derretida por completo!';
+        } else if (count >= 3) {
+          decoderGrinchImg.src = SPRITE_PATHS.hips;
+        } else {
+          decoderGrinchImg.src = SPRITE_PATHS.crossed;
+        }
+
+        excusesStack.innerHTML = GRINCH_EXCUSES.map((item, idx) => {
+          const isCracked = crackedSet.has(item.id);
+          return `
+            <div class="excuse-card ${isCracked ? 'cracked' : ''}" data-excuse-id="${item.id}">
+              <div class="excuse-header-row">
+                <span class="excuse-tag">${isCracked ? '💚 Traducción desbloqueada' : `❄️ Excusa #0${idx + 1} • Toca para romper hielo`}</span>
+                <span>${isCracked ? '✨' : '🧊'}</span>
+              </div>
+              <div class="excuse-surface-quote">${item.excuse}</div>
+              <div class="excuse-truth-reveal">${item.truth}</div>
+            </div>
+          `;
+        }).join('');
+
+        excusesStack.querySelectorAll('.excuse-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            startDayMusic();
+            const id = card.getAttribute('data-excuse-id');
+            if (!day9State.crackedExcuses.includes(id)) {
+              day9State.crackedExcuses.push(id);
+              persistDay9();
+              playGrinchSfx('crack');
+              if (day9State.crackedExcuses.length === 5) {
+                playGrinchSfx('heartbeat');
+              }
+              renderExcuseDecoder();
+            }
+          });
+        });
+      }
+      renderExcuseDecoder();
+
+      // ================= ACTO 03: EL CRISTAL EMPAÑADO (LIMPIAR CON EL DEDO) =================
+      const frostLetterStage = document.getElementById('frostLetterStage');
+      const frostWipeCanvas = document.getElementById('frostWipeCanvas');
+      const frostProgressLabel = document.getElementById('frostProgressLabel');
+      const clearAllFrostBtn = document.getElementById('clearAllFrostBtn');
+      const reFrostBtn = document.getElementById('reFrostBtn');
+      const waxSealBtn = document.getElementById('waxSealBtn');
+      const sneakyGrinchImg = document.getElementById('sneakyGrinchImg');
+
+      let frostCtx = null;
+      let isWipingFrost = false;
+      let frostWipeStrokes = 0;
+
+      function paintFrostLayer() {
+        const rect = frostLetterStage.getBoundingClientRect();
+        const w = Math.max(300, Math.round(rect.width));
+        const h = Math.max(310, Math.round(rect.height));
+        frostWipeCanvas.width = w;
+        frostWipeCanvas.height = h;
+        frostCtx = frostWipeCanvas.getContext('2d');
+
+        // Capa realista de vaho helado + cristales de escarcha
+        const fogGrad = frostCtx.createLinearGradient(0, 0, w, h);
+        fogGrad.addColorStop(0, 'rgba(186, 230, 253, 0.94)');
+        fogGrad.addColorStop(0.5, 'rgba(167, 243, 208, 0.91)');
+        fogGrad.addColorStop(1, 'rgba(148, 163, 184, 0.94)');
+        frostCtx.globalCompositeOperation = 'source-over';
+        frostCtx.fillStyle = fogGrad;
+        frostCtx.fillRect(0, 0, w, h);
+
+        // Textura de cristales de hielo y gotas condensadas
+        for (let i = 0; i < 160; i++) {
+          const gx = (i * 53) % w;
+          const gy = (i * 37) % h;
+          const gr = 6 + (i % 5) * 6;
+          frostCtx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.22)' : 'rgba(15, 23, 42, 0.08)';
+          frostCtx.beginPath();
+          frostCtx.arc(gx, gy, gr, 0, Math.PI * 2);
+          frostCtx.fill();
+        }
+
+        // Mensaje escrito sobre el vaho por el Grinch
+        frostCtx.fillStyle = 'rgba(6, 78, 59, 0.85)';
+        frostCtx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+        frostCtx.textAlign = 'center';
+        frostCtx.fillText('❄️ Cristal empañado por el Grinch ❄️', w * 0.5, h * 0.44);
+        frostCtx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+        frostCtx.fillText('Desliza tu dedo aquí para limpiar el vidrio y leer la carta', w * 0.5, h * 0.54);
+
+        frostWipeStrokes = 0;
+        if (day9State.frostCleared) {
+          frostWipeCanvas.classList.add('cleared');
+          sneakyGrinchImg.classList.add('retreated');
+          frostProgressLabel.textContent = 'Cristal despejado: 100% — Carta descubierta ✨';
+        } else {
+          frostWipeCanvas.classList.remove('cleared');
+          sneakyGrinchImg.classList.remove('retreated');
+          frostProgressLabel.textContent = 'Cristal despejado: 0% — Frota la pantalla con tu dedo';
+        }
+      }
+
+      function wipeFrostAt(clientX, clientY) {
+        if (!frostCtx || frostWipeCanvas.classList.contains('cleared')) return;
+        const rect = frostWipeCanvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * frostWipeCanvas.width;
+        const y = ((clientY - rect.top) / rect.height) * frostWipeCanvas.height;
+
+        frostCtx.save();
+        frostCtx.globalCompositeOperation = 'destination-out';
+        const brush = frostCtx.createRadialGradient(x, y, 6, x, y, 36);
+        brush.addColorStop(0, 'rgba(0, 0, 0, 1)');
+        brush.addColorStop(0.7, 'rgba(0, 0, 0, 0.85)');
+        brush.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        frostCtx.fillStyle = brush;
+        frostCtx.beginPath();
+        frostCtx.arc(x, y, 36, 0, Math.PI * 2);
+        frostCtx.fill();
+        frostCtx.restore();
+
+        frostWipeStrokes += 1;
+        const pct = Math.min(100, Math.round((frostWipeStrokes / 48) * 100));
+        frostProgressLabel.textContent = `Cristal despejado: ${pct}%`;
+
+        if (pct >= 85 && !day9State.frostCleared) {
+          day9State.frostCleared = true;
+          persistDay9();
+          frostWipeCanvas.classList.add('cleared');
+          sneakyGrinchImg.classList.add('retreated');
+          frostProgressLabel.textContent = 'Cristal despejado: 100% — Carta descubierta ✨';
+          playGrinchSfx('chime', 3);
+        }
+      }
+
+      frostWipeCanvas.addEventListener('pointerdown', (e) => {
+        startDayMusic();
+        isWipingFrost = true;
+        wipeFrostAt(e.clientX, e.clientY);
+      });
+      frostWipeCanvas.addEventListener('pointermove', (e) => {
+        if (!isWipingFrost) return;
+        wipeFrostAt(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', () => {
+        isWipingFrost = false;
+      });
+
+      clearAllFrostBtn.addEventListener('click', () => {
+        startDayMusic();
+        day9State.frostCleared = true;
+        persistDay9();
+        frostWipeCanvas.classList.add('cleared');
+        sneakyGrinchImg.classList.add('retreated');
+        frostProgressLabel.textContent = 'Cristal despejado: 100% — Carta descubierta ✨';
+        playGrinchSfx('chime', 4);
+      });
+
+      reFrostBtn.addEventListener('click', () => {
+        day9State.frostCleared = false;
+        persistDay9();
+        paintFrostLayer();
+      });
+
+      function updateWaxSealUI() {
+        if (day9State.letterSealed) {
+          waxSealBtn.classList.add('sealed');
+          waxSealBtn.textContent = '💚 Carta sellada y guardada';
+        } else {
+          waxSealBtn.classList.remove('sealed');
+          waxSealBtn.textContent = '💮 Sellar carta leída';
+        }
+      }
+      updateWaxSealUI();
+
+      waxSealBtn.addEventListener('click', () => {
+        startDayMusic();
+        day9State.letterSealed = true;
+        persistDay9();
+        updateWaxSealUI();
+        playGrinchSfx('heartbeat');
+      });
+
+      paintFrostLayer();
+
+      // ================= ACTO 04: SINTONIZADOR DE MEDIANOCHE (09.12 FM) =================
+      const STATIONS_DATA = [
+        {
+          color: '#4ade80',
+          freq: 2.2,
+          html: '<strong>98.4 FM (Monte Crumpit):</strong> «Dice que solo está revisando pendientes de madrugada, pero lleva veinte minutos mirando la pantalla esperando una notificación tuya.»'
+        },
+        {
+          color: '#fbbf24',
+          freq: 3.4,
+          html: '<strong>101.2 FM (Lado de Ella):</strong> «Aunque se ponga su disfraz gruñón, se le nota a kilómetros cuando alguien le mueve el piso de verdad.»'
+        },
+        {
+          color: '#fb7185',
+          freq: 4.6,
+          html: '<strong>104.9 FM (Rumbo al Día 10):</strong> «Cuando amanezca después de esta lluvia, ya no habrá montaña ni excusa que se interponga entre los dos.»'
+        }
       ];
 
-      const sleighCanvas = document.getElementById('grinchSleighCanvas');
-      const SL_W = 680;
-      const SL_H = 330;
-      const slCtx = setupHiDPICanvas(sleighCanvas, SL_W, SL_H);
-
-      const sleighCountHud = document.getElementById('sleighCountHud');
-      const sleighHeartHud = document.getElementById('sleighHeartHud');
-      const sleighTimerHud = document.getElementById('sleighTimerHud');
-      const sleighStartOverlay = document.getElementById('sleighStartOverlay');
-      const sleighOverlayTitle = document.getElementById('sleighOverlayTitle');
-      const sleighOverlaySub = document.getElementById('sleighOverlaySub');
-      const sleighStartBtn = document.getElementById('sleighStartBtn');
-      const sleighResetBtn = document.getElementById('sleighResetBtn');
-      const sleighFeedbackLine = document.getElementById('sleighFeedbackLine');
-      const grinchCardsGrid = document.getElementById('grinchCardsGrid');
-
-      let sleighPlaying = false;
-      let sleighTimeLeft = 45;
-      let sleighSecondAcc = 0;
-      let sleighX = SL_W * 0.5;
-      let sleighTargetX = SL_W * 0.5;
-      const sleighY = 238;
-      let fallingItems = [];
-      let sleighSparks = [];
-      let sleighTrail = [];
-      let spawnCooldown = 0;
-      let sleighShake = 0;
-      let sleighVisible = true;
-      let sleighRafId = null;
+      const tunerStationsRow = document.getElementById('tunerStationsRow');
+      const tunerQuoteBox = document.getElementById('tunerQuoteBox');
+      const tunerWaveCanvas = document.getElementById('tunerWaveCanvas');
+      const tCtx = setupHiDPICanvas(tunerWaveCanvas, 640, 84);
+      let activeStationIdx = 0;
+      let tunerVisible = true;
+      let tunerRafId = null;
 
       if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver((entries) => {
-          sleighVisible = entries[0].isIntersecting;
+          tunerVisible = entries[0].isIntersecting;
         }, { threshold: 0.05 });
-        obs.observe(sleighCanvas);
+        obs.observe(tunerWaveCanvas);
       }
 
-      function getSleighHeartMultiplier() {
-        return +(0.5 + (day9State.rescuedIds.length / GRINCH_MEMORIES.length) * 2.5).toFixed(1);
-      }
-
-      function renderGrinchCards() {
-        const doneSet = new Set(day9State.rescuedIds);
-        const mult = getSleighHeartMultiplier();
-        sleighCountHud.textContent = `🎄 Luces: ${doneSet.size} / 6`;
-        sleighHeartHud.textContent = `${mult >= 2.5 ? '❤️' : '💚'} Corazón: ${mult.toFixed(1)}x`;
-
-        grinchCardsGrid.innerHTML = GRINCH_MEMORIES.map((mem) => {
-          const unlocked = doneSet.has(mem.id);
-          return `
-            <article class="grinch-memory-card ${unlocked ? 'unlocked' : ''}">
-              <div class="mem-card-head">
-                <span class="mem-card-icon">${unlocked ? mem.emoji : '🔒'}</span>
-                <span class="mem-card-title">${unlocked ? mem.title : `Destello: ${mem.label}`}</span>
-              </div>
-              <p class="mem-card-text">
-                ${unlocked ? mem.text : 'Atrapa este destello dorado con el trineo para encender su casa en el valle.'}
-              </p>
-            </article>
-          `;
-        }).join('');
-      }
-
-      function spawnFallingWave() {
-        const doneSet = new Set(day9State.rescuedIds);
-        const remaining = GRINCH_MEMORIES.filter((m) => !doneSet.has(m.id));
-        const pool = remaining.length > 0 ? remaining : GRINCH_MEMORIES;
-
-        // Asegurar que siempre haya un recuerdo rescatable cayendo
-        const hasMemoryInAir = fallingItems.some((it) => it.kind === 'memory');
-        if (!hasMemoryInAir) {
-          const mem = pool[Math.floor(Math.random() * pool.length)];
-          fallingItems.push({
-            kind: 'memory',
-            mem,
-            x: 56 + Math.random() * (SL_W - 112),
-            y: -26,
-            r: 22,
-            vy: 118 + Math.random() * 38,
-            swayPhase: Math.random() * Math.PI * 2
-          });
-        } else {
-          const hz = ICE_HAZARDS[Math.floor(Math.random() * ICE_HAZARDS.length)];
-          fallingItems.push({
-            kind: 'hazard',
-            emoji: hz.emoji,
-            label: hz.label,
-            x: 56 + Math.random() * (SL_W - 112),
-            y: -26,
-            r: 20,
-            vy: 145 + Math.random() * 48,
-            swayPhase: Math.random() * Math.PI * 2
-          });
-        }
-      }
-
-      function startSleighGame(forceFresh = false) {
-        startDayMusic();
-        if (forceFresh || day9State.rescuedIds.length >= GRINCH_MEMORIES.length) {
-          day9State.rescuedIds = [];
-          persistDay9();
-        }
-        renderGrinchCards();
-
-        fallingItems = [];
-        sleighSparks = [];
-        sleighTrail = [];
-        sleighTimeLeft = 45;
-        sleighSecondAcc = 0;
-        spawnCooldown = 0.1;
-        sleighPlaying = true;
-        sleighTimerHud.textContent = `⏱️ ${sleighTimeLeft}s`;
-        sleighStartOverlay.classList.add('hidden');
-        sleighFeedbackLine.textContent = 'Desliza el trineo para atrapar los 6 destellos dorados y esquivar el hielo.';
-      }
-
-      function updateSleighPointer(clientX) {
-        const rect = sleighCanvas.getBoundingClientRect();
-        const relX = ((clientX - rect.left) / rect.width) * SL_W;
-        sleighTargetX = Math.max(46, Math.min(SL_W - 46, relX));
-      }
-
-      sleighCanvas.addEventListener('pointerdown', (e) => {
-        if (!sleighPlaying) return;
-        startDayMusic();
-        updateSleighPointer(e.clientX);
-      });
-      sleighCanvas.addEventListener('pointermove', (e) => {
-        if (!sleighPlaying) return;
-        updateSleighPointer(e.clientX);
+      tunerStationsRow.querySelectorAll('.station-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          startDayMusic();
+          activeStationIdx = Number(btn.getAttribute('data-station')) || 0;
+          tunerStationsRow.querySelectorAll('.station-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const st = STATIONS_DATA[activeStationIdx];
+          tunerQuoteBox.style.borderLeftColor = st.color;
+          tunerQuoteBox.innerHTML = st.html;
+          playGrinchSfx('chime', activeStationIdx + 1);
+        });
       });
 
-      document.addEventListener('keydown', (e) => {
-        if (!sleighPlaying) return;
-        if (e.key === 'ArrowLeft') sleighTargetX = Math.max(46, sleighTargetX - 38);
-        if (e.key === 'ArrowRight') sleighTargetX = Math.min(SL_W - 46, sleighTargetX + 38);
-      });
-
-      function emitSleighBurst(x, y, color, count = 18) {
-        for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
-          const spd = 65 + Math.random() * 125;
-          sleighSparks.push({
-            x,
-            y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            alpha: 1,
-            color,
-            r: 2 + Math.random() * 2.5
-          });
-        }
-      }
-
-      sleighStartBtn.addEventListener('click', () => startSleighGame(false));
-      sleighResetBtn.addEventListener('click', () => startSleighGame(true));
-      renderGrinchCards();
-
-      // Dibujo del Trineo del Grinch en el Canvas
-      function drawGrinchSleigh(ctx, x, y, tilt, t) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(tilt);
-
-        // Aura mágica bajo los patines
-        const underGlow = ctx.createRadialGradient(0, 12, 4, 0, 12, 46);
-        underGlow.addColorStop(0, 'rgba(74, 222, 128, 0.42)');
-        underGlow.addColorStop(1, 'rgba(74, 222, 128, 0)');
-        ctx.fillStyle = underGlow;
-        ctx.beginPath();
-        ctx.arc(0, 12, 46, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Patines dorados del trineo
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        ctx.moveTo(-34, 14);
-        ctx.lineTo(28, 14);
-        ctx.quadraticCurveTo(40, 14, 42, 4);
-        ctx.stroke();
-
-        // Cuerpo carmesí del trineo con borde dorado
-        const bodyGrad = ctx.createLinearGradient(0, -14, 0, 12);
-        bodyGrad.addColorStop(0, '#f43f5e');
-        bodyGrad.addColorStop(1, '#881337');
-        ctx.fillStyle = bodyGrad;
-        ctx.strokeStyle = '#fde68a';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(-30, -10);
-        ctx.quadraticCurveTo(-28, 10, -10, 10);
-        ctx.lineTo(22, 10);
-        ctx.quadraticCurveTo(34, 10, 32, -4);
-        ctx.lineTo(14, -4);
-        ctx.quadraticCurveTo(4, 4, -12, -10);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Silueta del piloto con gorro verde/rojo y bufanda
-        ctx.fillStyle = '#064e3b';
-        ctx.beginPath();
-        ctx.arc(-8, -14, 8, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#e11d48';
-        ctx.beginPath();
-        ctx.moveTo(-15, -18);
-        ctx.lineTo(-2, -18);
-        ctx.lineTo(-18 - Math.sin(t * 8) * 3, -30);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(-18 - Math.sin(t * 8) * 3, -30, 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
-      }
-
-      let lastSleighNow = performance.now();
-      function renderSleighLoop(now = performance.now()) {
-        sleighRafId = requestAnimationFrame(renderSleighLoop);
-        const dt = Math.min(Math.max((now - lastSleighNow) / 1000, 0.001), 0.05);
-        lastSleighNow = now;
-        if (!sleighVisible) return;
-
+      function renderTunerLoop(now = performance.now()) {
+        tunerRafId = requestAnimationFrame(renderTunerLoop);
+        if (!tunerVisible) return;
         const t = now * 0.001;
+        const st = STATIONS_DATA[activeStationIdx];
 
-        if (sleighPlaying) {
-          sleighSecondAcc += dt;
-          if (sleighSecondAcc >= 1) {
-            sleighSecondAcc -= 1;
-            sleighTimeLeft = Math.max(0, sleighTimeLeft - 1);
-            sleighTimerHud.textContent = `⏱️ ${sleighTimeLeft}s`;
-            if (sleighTimeLeft <= 0 && day9State.rescuedIds.length < GRINCH_MEMORIES.length) {
-              sleighPlaying = false;
-              sleighOverlayTitle.textContent = '❄️ Se congeló el reloj';
-              sleighOverlaySub.textContent = `Rescataste ${day9State.rescuedIds.length}/6 destellos. ¡Sigue para encender todo el valle!`;
-              sleighStartBtn.textContent = '🛷 Continuar vuelo';
-              sleighStartOverlay.classList.remove('hidden');
-            }
+        tCtx.save();
+        tCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        tCtx.fillStyle = '#020709';
+        tCtx.fillRect(0, 0, 640, 84);
+
+        // Línea base
+        tCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        tCtx.lineWidth = 1;
+        tCtx.beginPath();
+        tCtx.moveTo(0, 42);
+        tCtx.lineTo(640, 42);
+        tCtx.stroke();
+
+        // Dos ondas armonizadas (Él y Ella sintonizando)
+        [0, 1].forEach((waveIdx) => {
+          tCtx.strokeStyle = waveIdx === 0 ? st.color : 'rgba(255, 255, 255, 0.35)';
+          tCtx.lineWidth = waveIdx === 0 ? 2.4 : 1.3;
+          tCtx.beginPath();
+          for (let x = 0; x <= 640; x += 6) {
+            const env = Math.sin((x / 640) * Math.PI);
+            const y = 42 + Math.sin(x * 0.025 * st.freq + t * (4 + waveIdx * 1.6)) * (24 * env);
+            if (x === 0) tCtx.moveTo(x, y);
+            else tCtx.lineTo(x, y);
           }
-
-          spawnCooldown -= dt;
-          if (spawnCooldown <= 0) {
-            spawnFallingWave();
-            spawnCooldown = 0.85;
-          }
-        }
-
-        // Suavizado 120fps del trineo
-        const prevX = sleighX;
-        sleighX += (sleighTargetX - sleighX) * (1 - Math.exp(-16 * dt));
-        const vxSleigh = (sleighX - prevX) / dt;
-        const tilt = Math.max(-0.24, Math.min(0.24, vxSleigh * 0.00035));
-
-        if (sleighPlaying && Math.abs(vxSleigh) > 15) {
-          sleighTrail.push({ x: sleighX, y: sleighY + 12, alpha: 0.85, r: 3.5 });
-        }
-
-        slCtx.save();
-        slCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
-
-        if (sleighShake > 0.2) {
-          slCtx.translate((Math.random() - 0.5) * sleighShake, (Math.random() - 0.5) * sleighShake);
-          sleighShake *= Math.pow(0.04, dt);
-        }
-
-        // Cielo nocturno + Aurora
-        const bgGrad = slCtx.createLinearGradient(0, 0, 0, SL_H);
-        bgGrad.addColorStop(0, '#020807');
-        bgGrad.addColorStop(0.62, '#071d18');
-        bgGrad.addColorStop(1, '#0c2720');
-        slCtx.fillStyle = bgGrad;
-        slCtx.fillRect(0, 0, SL_W, SL_H);
-
-        drawAuroraSky(slCtx, t, day9State.rescuedIds.length >= 5 ? 1 : 0);
-
-        // Nieve suave de fondo
-        anim.snow.slice(0, 28).forEach((s) => {
-          slCtx.fillStyle = 'rgba(236, 253, 245, 0.55)';
-          slCtx.beginPath();
-          slCtx.arc(s.x, (s.y * 0.95) % SL_H, s.r * 0.85, 0, Math.PI * 2);
-          slCtx.fill();
+          tCtx.stroke();
         });
 
-        // Las 6 casas de Villa Quién en el valle inferior (se iluminan una por una)
-        const rescuedCount = day9State.rescuedIds.length;
-        slCtx.fillStyle = '#030d0b';
-        slCtx.fillRect(0, 282, SL_W, SL_H - 282);
-
-        for (let h = 0; h < 6; h++) {
-          const hx = 68 + h * 102;
-          const hy = 258 - (h % 2) * 8;
-          const hw = 54;
-          const hh = 26 + (h % 2) * 8;
-          const lit = h < rescuedCount;
-
-          // Cuerpo de la casa
-          slCtx.fillStyle = lit ? '#132a24' : '#05120f';
-          slCtx.strokeStyle = lit ? 'rgba(251, 191, 36, 0.55)' : 'rgba(52, 211, 153, 0.16)';
-          slCtx.lineWidth = 1.2;
-          slCtx.fillRect(hx, hy, hw, hh);
-          slCtx.strokeRect(hx, hy, hw, hh);
-
-          // Techo nevado
-          slCtx.fillStyle = lit ? '#e11d48' : '#091c17';
-          slCtx.beginPath();
-          slCtx.moveTo(hx - 5, hy);
-          slCtx.lineTo(hx + hw * 0.5, hy - 16);
-          slCtx.lineTo(hx + hw + 5, hy);
-          slCtx.closePath();
-          slCtx.fill();
-
-          // Ventanas encendidas
-          slCtx.fillStyle = lit ? '#fbbf24' : '#0a1f1a';
-          slCtx.fillRect(hx + 10, hy + 7, 11, 11);
-          slCtx.fillRect(hx + 32, hy + 7, 11, 11);
-
-          if (lit) {
-            const winGlow = slCtx.createRadialGradient(hx + hw * 0.5, hy + 10, 2, hx + hw * 0.5, hy + 10, 42);
-            winGlow.addColorStop(0, 'rgba(251, 191, 36, 0.28)');
-            winGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
-            slCtx.fillStyle = winGlow;
-            slCtx.beginPath();
-            slCtx.arc(hx + hw * 0.5, hy + 10, 42, 0, Math.PI * 2);
-            slCtx.fill();
-          }
-        }
-
-        // Estela mágica del trineo
-        for (let i = sleighTrail.length - 1; i >= 0; i--) {
-          const tr = sleighTrail[i];
-          tr.alpha -= 1.8 * dt;
-          if (tr.alpha <= 0) {
-            sleighTrail.splice(i, 1);
-            continue;
-          }
-          slCtx.fillStyle = `rgba(74, 222, 128, ${tr.alpha * 0.5})`;
-          slCtx.beginPath();
-          slCtx.arc(tr.x, tr.y, tr.r * tr.alpha, 0, Math.PI * 2);
-          slCtx.fill();
-        }
-
-        // Ítems cayendo
-        for (let i = fallingItems.length - 1; i >= 0; i--) {
-          const it = fallingItems[i];
-          if (sleighPlaying) {
-            it.y += it.vy * dt;
-            it.x += Math.sin(t * 3 + it.swayPhase) * 28 * dt;
-          }
-
-          // Colisión con el trineo
-          if (sleighPlaying && Math.abs(it.x - sleighX) < 38 && Math.abs(it.y - sleighY) < 26) {
-            if (it.kind === 'memory') {
-              if (!day9State.rescuedIds.includes(it.mem.id)) {
-                day9State.rescuedIds.push(it.mem.id);
-                persistDay9();
-              }
-              renderGrinchCards();
-              emitSleighBurst(it.x, it.y, '#fbbf24', 22);
-              playGrinchSfx('chime', day9State.rescuedIds.length - 1);
-              fallingItems.splice(i, 1);
-
-              const count = day9State.rescuedIds.length;
-              sleighFeedbackLine.textContent = `✨ ¡Luz rescatada! «${it.mem.title}» (${count}/6 — Corazón ${getSleighHeartMultiplier().toFixed(1)}x)`;
-
-              if (count >= GRINCH_MEMORIES.length) {
-                sleighPlaying = false;
-                sleighFeedbackLine.textContent = '❤️ ¡Corazón 3.0x! Todas las luces de la ciudad volvieron a encenderse.';
-                sleighOverlayTitle.textContent = '❤️ ¡El corazón del Grinch creció 3 tallas!';
-                sleighOverlaySub.textContent = 'Encendiste las 6 casas del valle y desbloqueaste todas las confesiones para Ella.';
-                sleighStartBtn.textContent = '🔄 Volver a volar';
-                sleighStartOverlay.classList.remove('hidden');
-              }
-            } else {
-              sleighTimeLeft = Math.max(0, sleighTimeLeft - 3);
-              sleighTimerHud.textContent = `⏱️ ${sleighTimeLeft}s`;
-              sleighShake = 9;
-              emitSleighBurst(it.x, it.y, '#fb7185', 15);
-              playGrinchSfx('ice');
-              sleighFeedbackLine.textContent = `🧊 Choque con ${it.label}: -3s`;
-              fallingItems.splice(i, 1);
-            }
-            continue;
-          }
-
-          if (it.y > SL_H + 30) {
-            fallingItems.splice(i, 1);
-            continue;
-          }
-
-          slCtx.save();
-          slCtx.translate(it.x, it.y);
-          if (it.kind === 'memory') {
-            const glow = slCtx.createRadialGradient(0, 0, 2, 0, 0, 28);
-            glow.addColorStop(0, 'rgba(251, 191, 36, 0.45)');
-            glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
-            slCtx.fillStyle = glow;
-            slCtx.beginPath();
-            slCtx.arc(0, 0, 28, 0, Math.PI * 2);
-            slCtx.fill();
-
-            slCtx.fillStyle = 'rgba(251, 191, 36, 0.22)';
-            slCtx.strokeStyle = '#fde68a';
-            slCtx.lineWidth = 1.8;
-            slCtx.beginPath();
-            slCtx.arc(0, 0, it.r, 0, Math.PI * 2);
-            slCtx.fill();
-            slCtx.stroke();
-
-            slCtx.font = '18px sans-serif';
-            slCtx.textAlign = 'center';
-            slCtx.textBaseline = 'middle';
-            slCtx.fillStyle = '#ffffff';
-            slCtx.fillText(it.mem.emoji, 0, 1);
-          } else {
-            slCtx.fillStyle = 'rgba(159, 18, 57, 0.34)';
-            slCtx.strokeStyle = '#fb7185';
-            slCtx.lineWidth = 1.6;
-            slCtx.beginPath();
-            slCtx.arc(0, 0, it.r, 0, Math.PI * 2);
-            slCtx.fill();
-            slCtx.stroke();
-
-            slCtx.font = '16px sans-serif';
-            slCtx.textAlign = 'center';
-            slCtx.textBaseline = 'middle';
-            slCtx.fillStyle = '#fecdd3';
-            slCtx.fillText(it.emoji, 0, 1);
-          }
-          slCtx.restore();
-        }
-
-        // Dibujar trineo
-        drawGrinchSleigh(slCtx, sleighX, sleighY, tilt, t);
-
-        // Partículas de impacto
-        for (let i = sleighSparks.length - 1; i >= 0; i--) {
-          const sp = sleighSparks[i];
-          sp.x += sp.vx * dt;
-          sp.y += sp.vy * dt;
-          sp.alpha -= 1.6 * dt;
-          if (sp.alpha <= 0) {
-            sleighSparks.splice(i, 1);
-            continue;
-          }
-          slCtx.globalAlpha = sp.alpha;
-          slCtx.fillStyle = sp.color;
-          slCtx.beginPath();
-          slCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-          slCtx.fill();
-        }
-        slCtx.globalAlpha = 1;
-        slCtx.restore();
+        tCtx.restore();
       }
-      sleighRafId = requestAnimationFrame(renderSleighLoop);
+      tunerRafId = requestAnimationFrame(renderTunerLoop);
+
+      // ================= ACTO 05: PACTO OFICIAL ANTI-GRINCH FIRMABLE =================
+      const PACT_CLAUSES = [
+        'Cláusula 01: Prohibido encerrarse en «modo cueva» sin avisar antes cómo va su día.',
+        'Cláusula 02: Manu conserva el derecho vitalicio a desarmar su cara seria con un solo mensaje.',
+        'Cláusula 03: Obligación oficial de bajar de Monte Crumpit y aparecer sin excusas en el Día 10.',
+        'Cláusula 04: Cero sarcasmo defensivo cuando en realidad lo que quiere es pasar tiempo juntos.'
+      ];
+
+      const clausesList = document.getElementById('clausesList');
+      const manuSignatureCanvas = document.getElementById('manuSignatureCanvas');
+      const sigCtx = setupHiDPICanvas(manuSignatureCanvas, 440, 110);
+      const sigStatusBadge = document.getElementById('sigStatusBadge');
+      const clearSigBtn = document.getElementById('clearSigBtn');
+      const downloadPactBtn = document.getElementById('downloadPactBtn');
+      const pactMascotNote = document.getElementById('pactMascotNote');
+
+      function renderClauses() {
+        const activeSet = new Set(day9State.activeClauses);
+        clausesList.innerHTML = PACT_CLAUSES.map((txt, idx) => {
+          const checked = activeSet.has(idx);
+          return `
+            <div class="clause-toggle-item ${checked ? 'checked' : ''}" data-clause-idx="${idx}">
+              <div class="clause-check-box">${checked ? '✓' : ''}</div>
+              <div class="clause-label-text">${txt}</div>
+            </div>
+          `;
+        }).join('');
+
+        clausesList.querySelectorAll('.clause-toggle-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            const idx = Number(el.getAttribute('data-clause-idx'));
+            const set = new Set(day9State.activeClauses);
+            if (set.has(idx)) set.delete(idx);
+            else set.add(idx);
+            day9State.activeClauses = Array.from(set).sort();
+            persistDay9();
+            playGrinchSfx('chime', idx);
+            renderClauses();
+          });
+        });
+      }
+      renderClauses();
+
+      function resetSignaturePad() {
+        sigCtx.save();
+        sigCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        sigCtx.fillStyle = '#071311';
+        sigCtx.fillRect(0, 0, 440, 110);
+
+        sigCtx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
+        sigCtx.lineWidth = 1;
+        sigCtx.setLineDash([4, 4]);
+        sigCtx.beginPath();
+        sigCtx.moveTo(24, 84);
+        sigCtx.lineTo(416, 84);
+        sigCtx.stroke();
+        sigCtx.setLineDash([]);
+        sigCtx.restore();
+
+        sigStatusBadge.textContent = 'Pendiente';
+        day9State.pactSigned = false;
+        persistDay9();
+      }
+      resetSignaturePad();
+
+      let isSigning = false;
+      let lastSigPt = null;
+
+      function getSigCoords(e) {
+        const rect = manuSignatureCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * 440,
+          y: ((e.clientY - rect.top) / rect.height) * 110
+        };
+      }
+
+      manuSignatureCanvas.addEventListener('pointerdown', (e) => {
+        startDayMusic();
+        isSigning = true;
+        lastSigPt = getSigCoords(e);
+      });
+
+      manuSignatureCanvas.addEventListener('pointermove', (e) => {
+        if (!isSigning || !lastSigPt) return;
+        const pt = getSigCoords(e);
+        sigCtx.save();
+        sigCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        sigCtx.strokeStyle = '#fde68a';
+        sigCtx.lineWidth = 2.6;
+        sigCtx.lineCap = 'round';
+        sigCtx.lineJoin = 'round';
+        sigCtx.beginPath();
+        sigCtx.moveTo(lastSigPt.x, lastSigPt.y);
+        sigCtx.lineTo(pt.x, pt.y);
+        sigCtx.stroke();
+        sigCtx.restore();
+        lastSigPt = pt;
+
+        if (!day9State.pactSigned) {
+          day9State.pactSigned = true;
+          persistDay9();
+          sigStatusBadge.textContent = 'Firmado por Manu ✓';
+          pactMascotNote.textContent = '«¡Pacto sellado! Ya no tiene escapatoria para el Día 10 💚🎄»';
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        isSigning = false;
+        lastSigPt = null;
+      });
+
+      clearSigBtn.addEventListener('click', resetSignaturePad);
+
+      downloadPactBtn.addEventListener('click', () => {
+        const cert = document.createElement('canvas');
+        cert.width = 960;
+        cert.height = 600;
+        const cCtx = cert.getContext('2d');
+
+        // Fondo elegante del certificado
+        const bg = cCtx.createLinearGradient(0, 0, 960, 600);
+        bg.addColorStop(0, '#04120f');
+        bg.addColorStop(0.5, '#0b221c');
+        bg.addColorStop(1, '#121822');
+        cCtx.fillStyle = bg;
+        cCtx.fillRect(0, 0, 960, 600);
+
+        cCtx.strokeStyle = '#fbbf24';
+        cCtx.lineWidth = 4;
+        cCtx.strokeRect(22, 22, 916, 556);
+
+        cCtx.fillStyle = '#4ade80';
+        cCtx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+        cCtx.textAlign = 'left';
+        cCtx.fillText('09 DE DICIEMBRE • EDICIÓN ESPECIAL GRINCH', 54, 68);
+
+        cCtx.fillStyle = '#ffffff';
+        cCtx.font = '800 34px "Cinzel", serif';
+        cCtx.fillText('PACTO OFICIAL ANTI-GRINCH', 54, 112);
+
+        // Dibujar PNG de Grinch y perrito a la derecha
+        const dogImg = GRINCH_SPRITES.dog;
+        if (dogImg && dogImg.complete && dogImg.naturalWidth > 0) {
+          const aspect = dogImg.naturalWidth / dogImg.naturalHeight;
+          const dh = 290;
+          const dw = dh * aspect;
+          cCtx.drawImage(dogImg, 905 - dw, 145, dw, dh);
+        }
+
+        // Cláusulas activas
+        cCtx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+        cCtx.fillStyle = '#ecfdf5';
+        let yCursor = 168;
+        day9State.activeClauses.forEach((idx) => {
+          const line = `✓ ${PACT_CLAUSES[idx]}`;
+          cCtx.fillText(line.slice(0, 66), 54, yCursor);
+          if (line.length > 66) {
+            yCursor += 24;
+            cCtx.fillText('   ' + line.slice(66), 54, yCursor);
+          }
+          yCursor += 38;
+        });
+
+        // Recuadro con la firma de Manu
+        cCtx.fillStyle = '#071311';
+        cCtx.fillRect(54, 420, 440, 110);
+        cCtx.strokeStyle = '#4ade80';
+        cCtx.lineWidth = 2;
+        cCtx.strokeRect(54, 420, 440, 110);
+        cCtx.drawImage(manuSignatureCanvas, 54, 420, 440, 110);
+
+        cCtx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+        cCtx.fillStyle = '#fde68a';
+        cCtx.fillText('Firma Oficial de Manu • Válido para el Día 10 y el resto del año', 54, 554);
+
+        triggerBrowserDownload(cert.toDataURL('image/png'), 'pacto-oficial-anti-grinch-manu-dia9.png');
+        playGrinchSfx('chime', 5);
+      });
 
       window.addEventListener('pagehide', () => {
         if (vnRafId) cancelAnimationFrame(vnRafId);
-        if (sleighRafId) cancelAnimationFrame(sleighRafId);
+        if (tunerRafId) cancelAnimationFrame(tunerRafId);
       });
     });
   </script>
