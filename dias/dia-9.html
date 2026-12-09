@@ -42,7 +42,6 @@
       opacity: 1;
     }
 
-    /* Escenario 1: Cumbre Helada & Aurora Boreal */
     .sky-crumpit {
       background:
         radial-gradient(circle at 18% 14%, rgba(52, 211, 153, 0.22) 0%, transparent 46%),
@@ -51,7 +50,6 @@
         linear-gradient(180deg, #020807 0%, #061814 48%, #0a221d 84%, #030908 100%);
     }
 
-    /* Escenario 2: Penumbra Escarchada (Escáner de Excusas) */
     .sky-frost {
       background:
         radial-gradient(circle at 78% 18%, rgba(125, 211, 252, 0.20) 0%, transparent 46%),
@@ -59,7 +57,6 @@
         linear-gradient(180deg, #040916 0%, #0b162c 50%, #101b33 85%, #050914 100%);
     }
 
-    /* Escenario 3: Luz de Vela & Cristal Empañado */
     .sky-candle {
       background:
         radial-gradient(circle at 26% 24%, rgba(251, 191, 36, 0.18) 0%, transparent 46%),
@@ -67,7 +64,6 @@
         linear-gradient(180deg, #11080e 0%, #1f1019 48%, #26141d 84%, #0d060a 100%);
     }
 
-    /* Escenario 4: Mirador de Villa Quién Iluminado */
     .sky-whoville {
       background:
         radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.22) 0%, transparent 48%),
@@ -76,24 +72,37 @@
         linear-gradient(180deg, #090d16 0%, #121b22 48%, #18221e 85%, #070b10 100%);
     }
 
-    /* Indicador flotante de atmósfera actual */
+    /* HUD flotante de atmósfera y progreso global de deshielo */
     .atmosphere-pill-hud {
       position: fixed;
-      bottom: 16px;
-      left: 16px;
+      bottom: 14px;
+      left: 14px;
       z-index: 25;
-      padding: 6px 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(4, 12, 14, 0.86);
-      border: 1px solid rgba(74, 222, 128, 0.36);
+      background: rgba(4, 12, 14, 0.88);
+      border: 1px solid rgba(74, 222, 128, 0.38);
       color: #d1fae5;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       backdrop-filter: blur(8px);
       pointer-events: none;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.4s ease, color 0.4s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.58);
+      max-width: calc(100vw - 88px);
+    }
+
+    .hud-thaw-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #fde68a;
+      font-weight: 800;
     }
 
     #cursedCanvas {
@@ -188,6 +197,11 @@
       border-color: rgba(251, 113, 133, 0.42);
     }
 
+    .grinch-section-card.sleigh-theme {
+      background: linear-gradient(166deg, rgba(10, 18, 28, 0.97), rgba(19, 26, 36, 0.99));
+      border-color: rgba(251, 191, 36, 0.46);
+    }
+
     .sec-pill {
       display: inline-block;
       padding: 4px 13px;
@@ -238,16 +252,16 @@
     }
 
     .action-btn {
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
       border: 1.5px solid #4ade80;
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(244, 63, 94, 0.24));
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
       box-shadow: 0 0 18px rgba(52, 211, 153, 0.20);
       user-select: none;
       touch-action: manipulation;
@@ -277,6 +291,12 @@
       border-color: rgba(148, 163, 184, 0.36);
       background: rgba(6, 18, 20, 0.85);
       box-shadow: none;
+    }
+
+    .action-btn.active-toggle {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.24);
+      color: #fef3c7;
     }
 
     /* ================= ACTO 01: NOVELA GRÁFICA 120FPS — CAPÍTULO 5 ================= */
@@ -359,7 +379,7 @@
       padding: 16px 18px 18px;
       cursor: pointer;
       user-select: none;
-      touch-action: manipulation;
+      touch-action: pan-y;
     }
 
     .vn-speaker-line {
@@ -465,7 +485,7 @@
       max-width: 730px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: 185px 1fr;
       gap: 16px;
       align-items: center;
     }
@@ -524,6 +544,16 @@
       border-color: rgba(74, 222, 128, 0.56);
     }
 
+    .excuse-card.shatter-pop {
+      animation: shatterBounce 0.38s ease;
+    }
+
+    @keyframes shatterBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+
     .excuse-header-row {
       display: flex;
       justify-content: space-between;
@@ -576,7 +606,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= ACTO 03: EL CRISTAL EMPAÑADO (LIMPIAR CON EL DEDO) ================= */
+    /* ================= ACTO 03: EL CRISTAL EMPAÑADO ================= */
     .frost-letter-stage {
       position: relative;
       max-width: 680px;
@@ -704,6 +734,33 @@
       border: 1.5px solid rgba(52, 211, 153, 0.34);
     }
 
+    .tuner-dial-bar {
+      position: relative;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(251, 191, 36, 0.14), rgba(244, 63, 94, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #94a3b8;
+      overflow: hidden;
+    }
+
+    .tuner-dial-needle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #fbbf24;
+      box-shadow: 0 0 10px #fbbf24;
+      left: 16.6%;
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .tuner-stations-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -735,7 +792,7 @@
     #tunerWaveCanvas {
       display: block;
       width: 100%;
-      height: 84px;
+      height: 88px;
       border-radius: 14px;
       background: #020709;
       border: 1px solid rgba(52, 211, 153, 0.25);
@@ -750,6 +807,15 @@
       font-size: 0.92rem;
       line-height: 1.6;
       color: #ecfdf5;
+      margin-bottom: 12px;
+    }
+
+    .tuner-beacon-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     /* ================= ACTO 05: PACTO OFICIAL ANTI-GRINCH FIRMABLE ================= */
@@ -863,9 +929,117 @@
       font-weight: 600;
     }
 
+    /* ================= ACTO 06: EL TRINEO DE REGRESO AL DÍA 10 ================= */
+    .sleigh-stage-wrap {
+      max-width: 730px;
+      margin: 0 auto;
+    }
+
+    .sleigh-canvas-card {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      background: #040b14;
+      margin-bottom: 14px;
+    }
+
+    #sleighCargoCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 700 / 230;
+    }
+
+    .sleigh-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sleigh-col-box {
+      padding: 13px;
+      border-radius: 18px;
+      background: rgba(5, 13, 22, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+
+    .sleigh-col-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 9px;
+      color: #bae6fd;
+    }
+
+    .sleigh-col-title.gold {
+      color: #fde68a;
+    }
+
+    .cargo-chips-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .cargo-chip-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: rgba(12, 22, 34, 0.85);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cargo-chip-btn.selected-drop {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      text-decoration: line-through;
+    }
+
+    .cargo-chip-btn.selected-pack {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(251, 191, 36, 0.20));
+      color: #fef3c7;
+    }
+
+    .sleigh-wish-box {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(6, 16, 24, 0.90);
+      border: 1.5px solid rgba(251, 191, 36, 0.34);
+    }
+
+    .sleigh-wish-input {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 7px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(74, 222, 128, 0.38);
+      background: #030a10;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .sleigh-wish-input:focus {
+      border-color: #fbbf24;
+    }
+
     @media (max-width: 720px) {
       .decoder-layout,
-      .pact-grid {
+      .pact-grid,
+      .sleigh-columns {
         grid-template-columns: 1fr;
       }
       .tuner-stations-row {
@@ -903,7 +1077,10 @@
   <div class="dynamic-sky-layer sky-candle" id="skyLayer3" aria-hidden="true"></div>
   <div class="dynamic-sky-layer sky-whoville" id="skyLayer4" aria-hidden="true"></div>
 
-  <div class="atmosphere-pill-hud" id="atmosphereHud">🏔️ Zona 1 • Cumbre de Monte Crumpit</div>
+  <div class="atmosphere-pill-hud" id="atmosphereHud">
+    <span id="atmosphereZoneLabel">🏔️ Zona 1 • Monte Crumpit</span>
+    <span class="hud-thaw-badge" id="globalThawBadge">💚 Deshielo: 0%</span>
+  </div>
 
   <div class="ambient-layer" aria-hidden="true">
     <div class="floating-icon icon-1">🎄</div>
@@ -917,7 +1094,7 @@
       <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
     </div>
 
-    <header class="day-hero-header" data-sky="skyLayer1" data-sky-label="🏔️ Zona 1 • Cumbre de Monte Crumpit">
+    <header class="day-hero-header" data-sky="skyLayer1" data-sky-label="🏔️ Zona 1 • Monte Crumpit">
       <div class="hero-sprites-stage">
         <div class="gojo-cameo-arch float-gentle">
           <img
@@ -944,13 +1121,13 @@
     </header>
 
     <!-- ACTO 01: NOVELA GRÁFICA CINEMÁTICA 120FPS — CAPÍTULO 5 -->
-    <section class="grinch-section-card" id="actChapter5" data-sky="skyLayer1" data-sky-label="🏔️ Zona 1 • Cumbre de Monte Crumpit">
+    <section class="grinch-section-card" id="actChapter5" data-sky="skyLayer1" data-sky-label="🏔️ Zona 1 • Monte Crumpit">
       <div style="text-align:center;">
         <span class="sec-pill">Acto 01 • Motor Cinemático 120fps • Capítulo 5</span>
       </div>
       <h2 class="sec-title">Capítulo 5: "Cómo el Grinch Intentó Borrar la Feria"</h2>
       <p class="sec-desc">
-        Aurora boreal, reflejos en tiempo real y el choque entre su postura seria y lo que Ella despierta al otro lado de la ciudad. Toca los diálogos para avanzar 💚
+        Aurora boreal, reflejos en tiempo real y el choque entre su postura seria y lo que Ella despierta al otro lado de la ciudad. Toca o desliza los diálogos para avanzar 💚
       </p>
 
       <div class="cinema-screen-frame">
@@ -980,7 +1157,10 @@
 
         <div class="cinema-footer-controls">
           <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
-          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal Grinch en PNG">📸 Postal Grinch</button>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button type="button" class="action-btn subtle" id="vnAutoBtn" title="Lectura automática">▶ Auto</button>
+            <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal Grinch en PNG">📸 Postal</button>
+          </div>
           <button type="button" class="action-btn festive" id="vnNextBtn">Siguiente escena ▶</button>
         </div>
       </div>
@@ -1000,6 +1180,7 @@
         <div class="decoder-sprite-panel">
           <img id="decoderGrinchImg" src="../assets/img/grinch3.png" alt="Grinch con brazos cruzados" />
           <div class="decoder-sprite-caption" id="decoderStatusText">0 / 5 excusas descifradas</div>
+          <button type="button" class="action-btn subtle" id="resetExcusesBtn" style="margin-top:10px; font-size:0.72rem; padding:6px 11px;">❄️ Congelar de nuevo</button>
         </div>
         <div class="excuses-stack" id="excusesStack"></div>
       </div>
@@ -1047,18 +1228,29 @@
       </div>
       <h2 class="sec-title">Sintonizador de Medianoche</h2>
       <p class="sec-desc">
-        Cambia de frecuencia para escuchar cómo suena la noche desde cada lado de la ciudad antes de que llegue el Día 10.
+        Cambia de frecuencia para escuchar cómo suena la noche desde cada lado de la ciudad y envíale un destello luminoso hasta lo alto de Monte Crumpit.
       </p>
 
       <div class="tuner-shell">
+        <div class="tuner-dial-bar">
+          <span>98.4 FM</span>
+          <span>101.2 FM</span>
+          <span>104.9 FM</span>
+          <div class="tuner-dial-needle" id="tunerDialNeedle"></div>
+        </div>
+
         <div class="tuner-stations-row" id="tunerStationsRow">
           <button type="button" class="station-btn active" data-station="0">98.4 FM • Monte Crumpit</button>
           <button type="button" class="station-btn" data-station="1">101.2 FM • Lado de Ella</button>
           <button type="button" class="station-btn" data-station="2">104.9 FM • Rumbo al Día 10</button>
         </div>
-        <canvas id="tunerWaveCanvas" width="640" height="84"></canvas>
+        <canvas id="tunerWaveCanvas" width="640" height="88"></canvas>
         <div class="tuner-quote-box" id="tunerQuoteBox">
           <strong>98.4 FM (Monte Crumpit):</strong> «Dice que solo está revisando pendientes de madrugada, pero lleva veinte minutos mirando la pantalla esperando una notificación tuya.»
+        </div>
+        <div class="tuner-beacon-row">
+          <span style="font-size:0.78rem; color:#94a3b8;" id="beaconStatusLabel">Señal nocturna en espera</span>
+          <button type="button" class="action-btn festive" id="sendBeaconBtn">✨ Enviar destello a Monte Crumpit</button>
         </div>
       </div>
     </section>
@@ -1099,6 +1291,51 @@
       </div>
     </section>
 
+    <!-- ACTO 06: EL TRINEO DE REGRESO AL DÍA 10 (CÁPSULA DE EQUIPAJE Y PASE DORADO) -->
+    <section class="grinch-section-card sleigh-theme" id="actSleighCargo" data-sky="skyLayer4" data-sky-label="🛷 Zona 4 • Descenso al Día 10">
+      <div style="text-align:center;">
+        <span class="sec-pill gold">Acto 06 • Cápsula de Equipaje hacia el Día 10</span>
+      </div>
+      <h2 class="sec-title">El Trineo de Regreso de Monte Crumpit</h2>
+      <p class="sec-desc">
+        El Grinch ya no sube a esconderse: ahora baja la montaña contigo. Elige <strong>qué excusas se quedan arriba</strong> y <strong>qué recuerdos subes al trineo</strong> para generar tu Pase Dorado hacia el Día 10.
+      </p>
+
+      <div class="sleigh-stage-wrap">
+        <div class="sleigh-canvas-card">
+          <canvas id="sleighCargoCanvas" width="700" height="230"></canvas>
+        </div>
+
+        <div class="sleigh-columns">
+          <div class="sleigh-col-box">
+            <div class="sleigh-col-title">❄️ Dejar arriba en la cueva:</div>
+            <div class="cargo-chips-grid" id="dropCargoList"></div>
+          </div>
+          <div class="sleigh-col-box">
+            <div class="sleigh-col-title gold">🎁 Subir al trineo para el Día 10:</div>
+            <div class="cargo-chips-grid" id="packCargoList"></div>
+          </div>
+        </div>
+
+        <div class="sleigh-wish-box">
+          <label for="day10WishInput" style="font-size:0.8rem; font-weight:700; color:#fde68a;">
+            🌟 Etiqueta especial para el Día 10 (escribe lo que más esperas de mañana):
+          </label>
+          <input
+            type="text"
+            id="day10WishInput"
+            class="sleigh-wish-input"
+            maxlength="90"
+            placeholder="Ej. Vernos sin prisa y seguir riéndonos como en la feria..."
+          />
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:12px;">
+            <span style="font-size:0.78rem; color:#a7f3d0; font-weight:600;" id="sleighLoadStatus">Trineo listo para cargar</span>
+            <button type="button" class="action-btn festive" id="downloadGoldenPassBtn">🎟️ Descargar Pase Dorado Día 10</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CUPONERA OFICIAL -->
     <div id="infinityCouponsPanel" data-sky="skyLayer4" data-sky-label="✨ Zona 4 • Mirador de Villa Quién"></div>
 
@@ -1126,7 +1363,28 @@
         return ctx;
       }
 
-      // Precarga segura de las 4 imágenes PNG del usuario para usarlas tanto en DOM como en Canvas
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = String(text || '').split(' ');
+        let line = '';
+        let currentY = y;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + ' ';
+          if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+            ctx.fillText(line.trim(), x, currentY);
+            line = words[n] + ' ';
+            currentY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line.trim()) {
+          ctx.fillText(line.trim(), x, currentY);
+          currentY += lineHeight;
+        }
+        return currentY;
+      }
+
+      // Precarga segura de las 4 imágenes PNG del usuario
       const GRINCH_SPRITES = {};
       const SPRITE_PATHS = {
         sneak: '../assets/img/grinch.png',
@@ -1140,15 +1398,20 @@
         GRINCH_SPRITES[key] = img;
       });
 
-      const DAY9_KEY = 'manu_dia09_grinch_experience_v3';
+      const DAY9_KEY = 'manu_dia09_grinch_experience_v4';
       let day9State = {
         crackedExcuses: [],
         frostCleared: false,
         letterSealed: false,
+        beaconSentCount: 0,
         activeClauses: [0, 1, 2, 3],
         pactSigned: false,
+        signatureDataUrl: '',
         cap5Completed: false,
-        cap5Choices: []
+        cap5Choices: [],
+        droppedItems: [0, 1],
+        packedItems: [0, 1],
+        day10Wish: ''
       };
 
       try {
@@ -1158,7 +1421,29 @@
         }
       } catch (e) {}
 
+      const globalThawBadge = document.getElementById('globalThawBadge');
+      function updateGlobalThawHUD() {
+        let score = 0;
+        if (day9State.cap5Completed) score += 20;
+        else if (day9State.cap5Choices.length > 0) score += 10;
+
+        score += Math.min(20, day9State.crackedExcuses.length * 4);
+        if (day9State.frostCleared) score += 15;
+        if (day9State.letterSealed) score += 10;
+        if (day9State.beaconSentCount > 0) score += 10;
+        if (day9State.pactSigned) score += 15;
+        if (day9State.packedItems.length >= 3) score += 10;
+
+        const pct = Math.min(100, score);
+        if (globalThawBadge) {
+          globalThawBadge.textContent = pct >= 100
+            ? '❤️ Deshielo: 100% • Corazón 3.0x'
+            : `💚 Deshielo: ${pct}%`;
+        }
+      }
+
       function persistDay9() {
+        updateGlobalThawHUD();
         try {
           localStorage.setItem(DAY9_KEY, JSON.stringify(day9State));
         } catch (e) {}
@@ -1180,14 +1465,14 @@
         skyLayer3: document.getElementById('skyLayer3'),
         skyLayer4: document.getElementById('skyLayer4')
       };
-      const atmosphereHud = document.getElementById('atmosphereHud');
+      const atmosphereZoneLabel = document.getElementById('atmosphereZoneLabel');
 
       function activateSkyZone(layerId, labelText) {
         Object.entries(skyLayers).forEach(([id, el]) => {
           if (el) el.classList.toggle('active', id === layerId);
         });
-        if (atmosphereHud && labelText) {
-          atmosphereHud.textContent = labelText;
+        if (atmosphereZoneLabel && labelText) {
+          atmosphereZoneLabel.textContent = labelText;
         }
       }
 
@@ -1200,7 +1485,7 @@
               if (targetSky) activateSkyZone(targetSky, targetLabel);
             }
           });
-        }, { threshold: 0.32 });
+        }, { threshold: 0.28 });
 
         document.querySelectorAll('[data-sky]').forEach((sec) => skyObserver.observe(sec));
       }
@@ -1224,7 +1509,7 @@
         playGrinchSfx('chime', heroSpriteIdx);
       });
 
-      // ================= AUDIO DE FONDO + EFECTOS SINTETIZADOS =================
+      // ================= AUDIO DE FONDO (grinch.mp3 PRIMERO) + EFECTOS SINTETIZADOS =================
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
       const soundEngine = window.AnimeArtEngine ? AnimeArtEngine.sound : null;
@@ -1234,6 +1519,7 @@
       let wantBgPlay = false;
 
       const AUDIO_TRACKS = [
+        '../assets/audio/grinch.mp3',
         '../assets/audio/dia9.mp3',
         '../assets/audio/dia8.mp3',
         '../assets/audio/dreamon.mp3'
@@ -1345,6 +1631,20 @@
               osc.start(now + offset);
               osc.stop(now + offset + 0.14);
             });
+          } else if (type === 'beacon') {
+            [440, 659.25, 880, 1318.5].forEach((freq, idx) => {
+              const osc = grinchAudioCtx.createOscillator();
+              const g = grinchAudioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+              g.gain.setValueAtTime(0.0001, now + idx * 0.07);
+              g.gain.linearRampToValueAtTime(0.07, now + idx * 0.07 + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.55);
+              osc.connect(g);
+              g.connect(grinchAudioCtx.destination);
+              osc.start(now + idx * 0.07);
+              osc.stop(now + idx * 0.07 + 0.58);
+            });
           }
         } catch (e) {}
       }
@@ -1367,6 +1667,7 @@
       const vnChoicesStack = document.getElementById('vnChoicesStack');
       const vnPrevBtn = document.getElementById('vnPrevBtn');
       const vnNextBtn = document.getElementById('vnNextBtn');
+      const vnAutoBtn = document.getElementById('vnAutoBtn');
       const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
 
       const anim = {
@@ -1540,7 +1841,6 @@
         ctx.fillText(`CORAZÓN ${heartScale.toFixed(1)}x`, hx, hy + 28);
       }
 
-      // Renderiza la imagen PNG real del Grinch como compañero/alter-ego dentro de la escena
       function drawGrinchSpriteInScene(ctx, spriteKey, x, y, maxH, t, alpha = 0.94) {
         const img = GRINCH_SPRITES[spriteKey];
         if (!img || !img.complete || img.naturalWidth === 0) return;
@@ -1969,7 +2269,6 @@
           }
 
           drawMaleGrinchStyle(vnCtx, 285 + px * 5, 200, 1.04, expr, isSpeaking, 1.2, 0.2, t, anim.blinkAmount, heartScale >= 2.5 ? 'warm' : 'grinch');
-          // Sprite PNG real acompañando la escena según el crecimiento del corazón
           drawGrinchSpriteInScene(vnCtx, heartScale >= 2.5 ? 'dog' : 'hips', 465 - px * 6, 308, 175, t);
           drawSnowAndBokeh(vnCtx);
         } else if (art === 'grinch_mirror') {
@@ -1991,7 +2290,6 @@
           vnCtx.stroke();
 
           drawMaleGrinchStyle(vnCtx, 206 + px * 5, 202, 1.05, expr, isSpeaking && active.role === 'el', 2.4, 0, t, anim.blinkAmount, 'grinch');
-          // El Reflejo en el cristal usando el PNG real con brazos cruzados
           drawGrinchSpriteInScene(vnCtx, 'crossed', 485 - px * 6, 315, 210, t, 0.92);
           drawSnowAndBokeh(vnCtx);
         } else if (art === 'ella_city_lights') {
@@ -2267,10 +2565,12 @@
       let cap5Idx = 0;
       let cap5HeartScale = 0.5;
       let cap5TypingTimer = null;
+      let cap5AutoAdvanceTimer = null;
       let cap5IsTyping = false;
       let cap5FullText = '';
       let cap5AwaitingChoice = false;
       let cap5DynamicReply = null;
+      let cap5AutoMode = false;
       let vnVisible = true;
       let vnRafId = null;
 
@@ -2338,6 +2638,7 @@
 
       function typeCap5Text(text, role, speakerName) {
         clearInterval(cap5TypingTimer);
+        clearTimeout(cap5AutoAdvanceTimer);
         cap5FullText = text;
         cap5IsTyping = true;
         vnTextBody.textContent = '';
@@ -2361,7 +2662,10 @@
           if (i >= text.length) {
             clearInterval(cap5TypingTimer);
             cap5IsTyping = false;
-            vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+            vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca o desliza para continuar ▸';
+            if (cap5AutoMode && !cap5AwaitingChoice && cap5Idx < VN_EPISODE_5.length - 1) {
+              cap5AutoAdvanceTimer = setTimeout(advanceCap5, 2200);
+            }
           }
         }, 21);
       }
@@ -2443,13 +2747,31 @@
         }
       }
 
+      function goPrevCap5() {
+        startDayMusic();
+        clearTimeout(cap5AutoAdvanceTimer);
+        if (cap5DynamicReply) {
+          cap5DynamicReply = null;
+          renderCap5Scene();
+          return;
+        }
+        if (cap5Idx > 0) {
+          cap5Idx -= 1;
+          renderCap5Scene();
+        }
+      }
+
       function advanceCap5() {
         startDayMusic();
+        clearTimeout(cap5AutoAdvanceTimer);
         if (cap5IsTyping) {
           clearInterval(cap5TypingTimer);
           cap5IsTyping = false;
           vnTextBody.textContent = cap5FullText;
-          vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca o desliza para continuar ▸';
+          if (cap5AutoMode && !cap5AwaitingChoice && cap5Idx < VN_EPISODE_5.length - 1) {
+            cap5AutoAdvanceTimer = setTimeout(advanceCap5, 2200);
+          }
           return;
         }
         if (cap5AwaitingChoice) return;
@@ -2462,22 +2784,41 @@
         } else {
           cap5Idx = 0;
           cap5HeartScale = 0.5;
+          cap5AutoMode = false;
+          vnAutoBtn.classList.remove('active-toggle');
+          vnAutoBtn.textContent = '▶ Auto';
           renderCap5Scene();
         }
       }
 
+      // Soporte de gestos táctiles (swipe horizontal) en la caja de diálogo
+      let vnTouchStartX = 0;
+      vnDialogueArea.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) vnTouchStartX = e.touches[0].clientX;
+      }, { passive: true });
+
+      vnDialogueArea.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - vnTouchStartX;
+        if (Math.abs(dx) > 48) {
+          if (dx < 0) advanceCap5();
+          else goPrevCap5();
+        }
+      }, { passive: true });
+
       vnDialogueArea.addEventListener('click', advanceCap5);
       vnNextBtn.addEventListener('click', advanceCap5);
-      vnPrevBtn.addEventListener('click', () => {
+      vnPrevBtn.addEventListener('click', goPrevCap5);
+
+      vnAutoBtn.addEventListener('click', () => {
         startDayMusic();
-        if (cap5DynamicReply) {
-          cap5DynamicReply = null;
-          renderCap5Scene();
-          return;
-        }
-        if (cap5Idx > 0) {
-          cap5Idx -= 1;
-          renderCap5Scene();
+        cap5AutoMode = !cap5AutoMode;
+        vnAutoBtn.classList.toggle('active-toggle', cap5AutoMode);
+        vnAutoBtn.textContent = cap5AutoMode ? '⏸ Auto ON' : '▶ Auto';
+        if (cap5AutoMode && !cap5IsTyping && !cap5AwaitingChoice && cap5Idx < VN_EPISODE_5.length - 1) {
+          cap5AutoAdvanceTimer = setTimeout(advanceCap5, 1100);
+        } else {
+          clearTimeout(cap5AutoAdvanceTimer);
         }
       });
 
@@ -2501,6 +2842,7 @@
         const tag = document.activeElement?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         if (e.key === 'ArrowRight') advanceCap5();
+        if (e.key === 'ArrowLeft') goPrevCap5();
       });
 
       renderCap5Scene();
@@ -2537,8 +2879,9 @@
       const excusesStack = document.getElementById('excusesStack');
       const decoderGrinchImg = document.getElementById('decoderGrinchImg');
       const decoderStatusText = document.getElementById('decoderStatusText');
+      const resetExcusesBtn = document.getElementById('resetExcusesBtn');
 
-      function renderExcuseDecoder() {
+      function renderExcuseDecoder(newlyCrackedId = null) {
         const crackedSet = new Set(day9State.crackedExcuses);
         const count = crackedSet.size;
         decoderStatusText.textContent = `${count} / 5 excusas descifradas`;
@@ -2554,8 +2897,9 @@
 
         excusesStack.innerHTML = GRINCH_EXCUSES.map((item, idx) => {
           const isCracked = crackedSet.has(item.id);
+          const popClass = newlyCrackedId === item.id ? 'shatter-pop' : '';
           return `
-            <div class="excuse-card ${isCracked ? 'cracked' : ''}" data-excuse-id="${item.id}">
+            <div class="excuse-card ${isCracked ? 'cracked' : ''} ${popClass}" data-excuse-id="${item.id}">
               <div class="excuse-header-row">
                 <span class="excuse-tag">${isCracked ? '💚 Traducción desbloqueada' : `❄️ Excusa #0${idx + 1} • Toca para romper hielo`}</span>
                 <span>${isCracked ? '✨' : '🧊'}</span>
@@ -2577,14 +2921,20 @@
               if (day9State.crackedExcuses.length === 5) {
                 playGrinchSfx('heartbeat');
               }
-              renderExcuseDecoder();
+              renderExcuseDecoder(id);
             }
           });
         });
       }
+
+      resetExcusesBtn.addEventListener('click', () => {
+        day9State.crackedExcuses = [];
+        persistDay9();
+        renderExcuseDecoder();
+      });
       renderExcuseDecoder();
 
-      // ================= ACTO 03: EL CRISTAL EMPAÑADO (LIMPIAR CON EL DEDO) =================
+      // ================= ACTO 03: EL CRISTAL EMPAÑADO (CON DETECCIÓN REAL DE ÁREA) =================
       const frostLetterStage = document.getElementById('frostLetterStage');
       const frostWipeCanvas = document.getElementById('frostWipeCanvas');
       const frostProgressLabel = document.getElementById('frostProgressLabel');
@@ -2595,7 +2945,23 @@
 
       let frostCtx = null;
       let isWipingFrost = false;
-      let frostWipeStrokes = 0;
+      let frostSampleTick = 0;
+
+      function measureClearedFrostRatio() {
+        if (!frostCtx) return 0;
+        const w = frostWipeCanvas.width;
+        const h = frostWipeCanvas.height;
+        if (w <= 0 || h <= 0) return 0;
+        const data = frostCtx.getImageData(0, 0, w, h).data;
+        let transparentSamples = 0;
+        let totalSamples = 0;
+        // Muestreo rápido cada 24 píxeles
+        for (let i = 3; i < data.length; i += 96) {
+          totalSamples += 1;
+          if (data[i] < 60) transparentSamples += 1;
+        }
+        return totalSamples > 0 ? transparentSamples / totalSamples : 0;
+      }
 
       function paintFrostLayer() {
         const rect = frostLetterStage.getBoundingClientRect();
@@ -2605,7 +2971,6 @@
         frostWipeCanvas.height = h;
         frostCtx = frostWipeCanvas.getContext('2d');
 
-        // Capa realista de vaho helado + cristales de escarcha
         const fogGrad = frostCtx.createLinearGradient(0, 0, w, h);
         fogGrad.addColorStop(0, 'rgba(186, 230, 253, 0.94)');
         fogGrad.addColorStop(0.5, 'rgba(167, 243, 208, 0.91)');
@@ -2614,7 +2979,6 @@
         frostCtx.fillStyle = fogGrad;
         frostCtx.fillRect(0, 0, w, h);
 
-        // Textura de cristales de hielo y gotas condensadas
         for (let i = 0; i < 160; i++) {
           const gx = (i * 53) % w;
           const gy = (i * 37) % h;
@@ -2625,15 +2989,14 @@
           frostCtx.fill();
         }
 
-        // Mensaje escrito sobre el vaho por el Grinch
-        frostCtx.fillStyle = 'rgba(6, 78, 59, 0.85)';
+        frostCtx.fillStyle = 'rgba(6, 78, 59, 0.88)';
         frostCtx.font = '800 18px "Plus Jakarta Sans", sans-serif';
         frostCtx.textAlign = 'center';
         frostCtx.fillText('❄️ Cristal empañado por el Grinch ❄️', w * 0.5, h * 0.44);
         frostCtx.font = '600 13px "Plus Jakarta Sans", sans-serif';
         frostCtx.fillText('Desliza tu dedo aquí para limpiar el vidrio y leer la carta', w * 0.5, h * 0.54);
 
-        frostWipeStrokes = 0;
+        frostSampleTick = 0;
         if (day9State.frostCleared) {
           frostWipeCanvas.classList.add('cleared');
           sneakyGrinchImg.classList.add('retreated');
@@ -2653,27 +3016,30 @@
 
         frostCtx.save();
         frostCtx.globalCompositeOperation = 'destination-out';
-        const brush = frostCtx.createRadialGradient(x, y, 6, x, y, 36);
+        const brush = frostCtx.createRadialGradient(x, y, 8, x, y, 42);
         brush.addColorStop(0, 'rgba(0, 0, 0, 1)');
-        brush.addColorStop(0.7, 'rgba(0, 0, 0, 0.85)');
+        brush.addColorStop(0.7, 'rgba(0, 0, 0, 0.88)');
         brush.addColorStop(1, 'rgba(0, 0, 0, 0)');
         frostCtx.fillStyle = brush;
         frostCtx.beginPath();
-        frostCtx.arc(x, y, 36, 0, Math.PI * 2);
+        frostCtx.arc(x, y, 42, 0, Math.PI * 2);
         frostCtx.fill();
         frostCtx.restore();
 
-        frostWipeStrokes += 1;
-        const pct = Math.min(100, Math.round((frostWipeStrokes / 48) * 100));
-        frostProgressLabel.textContent = `Cristal despejado: ${pct}%`;
+        frostSampleTick += 1;
+        if (frostSampleTick % 6 === 0) {
+          const ratio = measureClearedFrostRatio();
+          const normalizedPct = Math.min(100, Math.round((ratio / 0.58) * 100));
+          frostProgressLabel.textContent = `Cristal despejado: ${normalizedPct}%`;
 
-        if (pct >= 85 && !day9State.frostCleared) {
-          day9State.frostCleared = true;
-          persistDay9();
-          frostWipeCanvas.classList.add('cleared');
-          sneakyGrinchImg.classList.add('retreated');
-          frostProgressLabel.textContent = 'Cristal despejado: 100% — Carta descubierta ✨';
-          playGrinchSfx('chime', 3);
+          if (normalizedPct >= 92 && !day9State.frostCleared) {
+            day9State.frostCleared = true;
+            persistDay9();
+            frostWipeCanvas.classList.add('cleared');
+            sneakyGrinchImg.classList.add('retreated');
+            frostProgressLabel.textContent = 'Cristal despejado: 100% — Carta descubierta ✨';
+            playGrinchSfx('chime', 3);
+          }
         }
       }
 
@@ -2726,33 +3092,52 @@
       });
 
       paintFrostLayer();
+      let frostResizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(frostResizeTimer);
+        frostResizeTimer = setTimeout(() => {
+          if (!day9State.frostCleared) paintFrostLayer();
+        }, 220);
+      });
 
       // ================= ACTO 04: SINTONIZADOR DE MEDIANOCHE (09.12 FM) =================
       const STATIONS_DATA = [
         {
           color: '#4ade80',
           freq: 2.2,
+          needleLeft: '16.6%',
           html: '<strong>98.4 FM (Monte Crumpit):</strong> «Dice que solo está revisando pendientes de madrugada, pero lleva veinte minutos mirando la pantalla esperando una notificación tuya.»'
         },
         {
           color: '#fbbf24',
           freq: 3.4,
+          needleLeft: '50%',
           html: '<strong>101.2 FM (Lado de Ella):</strong> «Aunque se ponga su disfraz gruñón, se le nota a kilómetros cuando alguien le mueve el piso de verdad.»'
         },
         {
           color: '#fb7185',
           freq: 4.6,
+          needleLeft: '83.3%',
           html: '<strong>104.9 FM (Rumbo al Día 10):</strong> «Cuando amanezca después de esta lluvia, ya no habrá montaña ni excusa que se interponga entre los dos.»'
         }
       ];
 
       const tunerStationsRow = document.getElementById('tunerStationsRow');
+      const tunerDialNeedle = document.getElementById('tunerDialNeedle');
       const tunerQuoteBox = document.getElementById('tunerQuoteBox');
       const tunerWaveCanvas = document.getElementById('tunerWaveCanvas');
-      const tCtx = setupHiDPICanvas(tunerWaveCanvas, 640, 84);
+      const sendBeaconBtn = document.getElementById('sendBeaconBtn');
+      const beaconStatusLabel = document.getElementById('beaconStatusLabel');
+      const tCtx = setupHiDPICanvas(tunerWaveCanvas, 640, 88);
+
       let activeStationIdx = 0;
       let tunerVisible = true;
       let tunerRafId = null;
+      let beaconPulse = 0;
+
+      if (day9State.beaconSentCount > 0) {
+        beaconStatusLabel.textContent = `✨ Destellos recibidos en Monte Crumpit: ${day9State.beaconSentCount}`;
+      }
 
       if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver((entries) => {
@@ -2768,10 +3153,20 @@
           tunerStationsRow.querySelectorAll('.station-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           const st = STATIONS_DATA[activeStationIdx];
+          tunerDialNeedle.style.left = st.needleLeft;
           tunerQuoteBox.style.borderLeftColor = st.color;
           tunerQuoteBox.innerHTML = st.html;
           playGrinchSfx('chime', activeStationIdx + 1);
         });
+      });
+
+      sendBeaconBtn.addEventListener('click', () => {
+        startDayMusic();
+        beaconPulse = 1.0;
+        day9State.beaconSentCount += 1;
+        persistDay9();
+        beaconStatusLabel.textContent = `✨ Destellos recibidos en Monte Crumpit: ${day9State.beaconSentCount}`;
+        playGrinchSfx('beacon');
       });
 
       function renderTunerLoop(now = performance.now()) {
@@ -2779,28 +3174,28 @@
         if (!tunerVisible) return;
         const t = now * 0.001;
         const st = STATIONS_DATA[activeStationIdx];
+        if (beaconPulse > 0) beaconPulse = Math.max(0, beaconPulse - 0.025);
 
         tCtx.save();
         tCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
         tCtx.fillStyle = '#020709';
-        tCtx.fillRect(0, 0, 640, 84);
+        tCtx.fillRect(0, 0, 640, 88);
 
-        // Línea base
-        tCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-        tCtx.lineWidth = 1;
-        tCtx.beginPath();
-        tCtx.moveTo(0, 42);
-        tCtx.lineTo(640, 42);
-        tCtx.stroke();
+        // Barras de espectro suaves de fondo
+        for (let b = 0; b < 32; b++) {
+          const bh = 8 + Math.abs(Math.sin(t * 3.5 + b * 0.55)) * (22 + beaconPulse * 28);
+          tCtx.fillStyle = 'rgba(52, 211, 153, 0.14)';
+          tCtx.fillRect(10 + b * 19.6, 44 - bh * 0.5, 11, bh);
+        }
 
-        // Dos ondas armonizadas (Él y Ella sintonizando)
         [0, 1].forEach((waveIdx) => {
           tCtx.strokeStyle = waveIdx === 0 ? st.color : 'rgba(255, 255, 255, 0.35)';
-          tCtx.lineWidth = waveIdx === 0 ? 2.4 : 1.3;
+          tCtx.lineWidth = waveIdx === 0 ? (2.4 + beaconPulse * 1.6) : 1.3;
           tCtx.beginPath();
           for (let x = 0; x <= 640; x += 6) {
             const env = Math.sin((x / 640) * Math.PI);
-            const y = 42 + Math.sin(x * 0.025 * st.freq + t * (4 + waveIdx * 1.6)) * (24 * env);
+            const amp = (24 + beaconPulse * 14) * env;
+            const y = 44 + Math.sin(x * 0.025 * st.freq + t * (4 + waveIdx * 1.6)) * amp;
             if (x === 0) tCtx.moveTo(x, y);
             else tCtx.lineTo(x, y);
           }
@@ -2854,7 +3249,7 @@
       }
       renderClauses();
 
-      function resetSignaturePad() {
+      function drawBaseSignatureBg() {
         sigCtx.save();
         sigCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
         sigCtx.fillStyle = '#071311';
@@ -2869,12 +3264,29 @@
         sigCtx.stroke();
         sigCtx.setLineDash([]);
         sigCtx.restore();
+      }
 
+      function resetSignaturePad() {
+        drawBaseSignatureBg();
         sigStatusBadge.textContent = 'Pendiente';
         day9State.pactSigned = false;
+        day9State.signatureDataUrl = '';
         persistDay9();
       }
-      resetSignaturePad();
+
+      drawBaseSignatureBg();
+      if (day9State.pactSigned && day9State.signatureDataUrl) {
+        const restoredSig = new Image();
+        restoredSig.onload = () => {
+          sigCtx.save();
+          sigCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+          sigCtx.drawImage(restoredSig, 0, 0, 440, 110);
+          sigCtx.restore();
+        };
+        restoredSig.src = day9State.signatureDataUrl;
+        sigStatusBadge.textContent = 'Firmado por Manu ✓';
+        pactMascotNote.textContent = '«¡Pacto sellado! Ya no tiene escapatoria para el Día 10 💚🎄»';
+      }
 
       let isSigning = false;
       let lastSigPt = null;
@@ -2911,15 +3323,20 @@
 
         if (!day9State.pactSigned) {
           day9State.pactSigned = true;
-          persistDay9();
           sigStatusBadge.textContent = 'Firmado por Manu ✓';
           pactMascotNote.textContent = '«¡Pacto sellado! Ya no tiene escapatoria para el Día 10 💚🎄»';
         }
       });
 
       window.addEventListener('pointerup', () => {
-        isSigning = false;
-        lastSigPt = null;
+        if (isSigning) {
+          isSigning = false;
+          lastSigPt = null;
+          try {
+            day9State.signatureDataUrl = manuSignatureCanvas.toDataURL('image/png');
+            persistDay9();
+          } catch (e) {}
+        }
       });
 
       clearSigBtn.addEventListener('click', resetSignaturePad);
@@ -2927,31 +3344,29 @@
       downloadPactBtn.addEventListener('click', () => {
         const cert = document.createElement('canvas');
         cert.width = 960;
-        cert.height = 600;
+        cert.height = 620;
         const cCtx = cert.getContext('2d');
 
-        // Fondo elegante del certificado
-        const bg = cCtx.createLinearGradient(0, 0, 960, 600);
+        const bg = cCtx.createLinearGradient(0, 0, 960, 620);
         bg.addColorStop(0, '#04120f');
         bg.addColorStop(0.5, '#0b221c');
         bg.addColorStop(1, '#121822');
         cCtx.fillStyle = bg;
-        cCtx.fillRect(0, 0, 960, 600);
+        cCtx.fillRect(0, 0, 960, 620);
 
         cCtx.strokeStyle = '#fbbf24';
         cCtx.lineWidth = 4;
-        cCtx.strokeRect(22, 22, 916, 556);
+        cCtx.strokeRect(22, 22, 916, 576);
 
         cCtx.fillStyle = '#4ade80';
         cCtx.font = '800 16px "Plus Jakarta Sans", sans-serif';
         cCtx.textAlign = 'left';
-        cCtx.fillText('09 DE DICIEMBRE • EDICIÓN ESPECIAL GRINCH', 54, 68);
+        cCtx.fillText('09 DE DICIEMBRE • EDICIÓN ESPECIAL GRINCH', 54, 66);
 
         cCtx.fillStyle = '#ffffff';
         cCtx.font = '800 34px "Cinzel", serif';
-        cCtx.fillText('PACTO OFICIAL ANTI-GRINCH', 54, 112);
+        cCtx.fillText('PACTO OFICIAL ANTI-GRINCH', 54, 110);
 
-        // Dibujar PNG de Grinch y perrito a la derecha
         const dogImg = GRINCH_SPRITES.dog;
         if (dogImg && dogImg.complete && dogImg.naturalWidth > 0) {
           const aspect = dogImg.naturalWidth / dogImg.naturalHeight;
@@ -2960,39 +3375,306 @@
           cCtx.drawImage(dogImg, 905 - dw, 145, dw, dh);
         }
 
-        // Cláusulas activas
         cCtx.font = '600 17px "Plus Jakarta Sans", sans-serif';
         cCtx.fillStyle = '#ecfdf5';
-        let yCursor = 168;
+        let yCursor = 162;
         day9State.activeClauses.forEach((idx) => {
-          const line = `✓ ${PACT_CLAUSES[idx]}`;
-          cCtx.fillText(line.slice(0, 66), 54, yCursor);
-          if (line.length > 66) {
-            yCursor += 24;
-            cCtx.fillText('   ' + line.slice(66), 54, yCursor);
-          }
-          yCursor += 38;
+          yCursor = wrapCanvasText(cCtx, `✓ ${PACT_CLAUSES[idx]}`, 54, yCursor, 565, 24) + 12;
         });
 
-        // Recuadro con la firma de Manu
         cCtx.fillStyle = '#071311';
-        cCtx.fillRect(54, 420, 440, 110);
+        cCtx.fillRect(54, 440, 440, 110);
         cCtx.strokeStyle = '#4ade80';
         cCtx.lineWidth = 2;
-        cCtx.strokeRect(54, 420, 440, 110);
-        cCtx.drawImage(manuSignatureCanvas, 54, 420, 440, 110);
+        cCtx.strokeRect(54, 440, 440, 110);
+        cCtx.drawImage(manuSignatureCanvas, 54, 440, 440, 110);
 
         cCtx.font = '700 14px "Plus Jakarta Sans", sans-serif';
         cCtx.fillStyle = '#fde68a';
-        cCtx.fillText('Firma Oficial de Manu • Válido para el Día 10 y el resto del año', 54, 554);
+        cCtx.fillText('Firma Oficial de Manu • Válido para el Día 10 y el resto del año', 54, 574);
 
         triggerBrowserDownload(cert.toDataURL('image/png'), 'pacto-oficial-anti-grinch-manu-dia9.png');
         playGrinchSfx('chime', 5);
       });
 
+      // ================= ACTO 06: EL TRINEO DE REGRESO AL DÍA 10 =================
+      const DROP_ITEMS = [
+        '🧊 El silencio frío después de hablar',
+        '🧤 El «modo serio» para disimular nervios',
+        '🏔️ Encerrarse en la cueva de Monte Crumpit',
+        '⏳ Posponer lo que se siente de verdad'
+      ];
+
+      const PACK_ITEMS = [
+        '🎡 Las risas compartidas en la feria del Día 8',
+        '✨ Mirarse de frente sin máscaras ni filtros',
+        '💚 El corazón tres tallas más grande',
+        '⚡ Toda la emoción por cruzarnos en el Día 10'
+      ];
+
+      const dropCargoList = document.getElementById('dropCargoList');
+      const packCargoList = document.getElementById('packCargoList');
+      const day10WishInput = document.getElementById('day10WishInput');
+      const sleighLoadStatus = document.getElementById('sleighLoadStatus');
+      const downloadGoldenPassBtn = document.getElementById('downloadGoldenPassBtn');
+      const sleighCargoCanvas = document.getElementById('sleighCargoCanvas');
+      const slCtx = setupHiDPICanvas(sleighCargoCanvas, 700, 230);
+
+      let sleighVisible = true;
+      let sleighRafId = null;
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          sleighVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        obs.observe(sleighCargoCanvas);
+      }
+
+      if (day9State.day10Wish) {
+        day10WishInput.value = day9State.day10Wish;
+      }
+
+      day10WishInput.addEventListener('input', () => {
+        day9State.day10Wish = day10WishInput.value;
+        persistDay9();
+      });
+
+      function renderSleighLists() {
+        const dropSet = new Set(day9State.droppedItems);
+        const packSet = new Set(day9State.packedItems);
+
+        dropCargoList.innerHTML = DROP_ITEMS.map((label, idx) => `
+          <button type="button" class="cargo-chip-btn ${dropSet.has(idx) ? 'selected-drop' : ''}" data-drop-idx="${idx}">
+            ${dropSet.has(idx) ? '✓ ' : '+ '}${label}
+          </button>
+        `).join('');
+
+        packCargoList.innerHTML = PACK_ITEMS.map((label, idx) => `
+          <button type="button" class="cargo-chip-btn ${packSet.has(idx) ? 'selected-pack' : ''}" data-pack-idx="${idx}">
+            ${packSet.has(idx) ? '🎁 ' : '+ '}${label}
+          </button>
+        `).join('');
+
+        dropCargoList.querySelectorAll('[data-drop-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            startDayMusic();
+            const idx = Number(btn.getAttribute('data-drop-idx'));
+            const set = new Set(day9State.droppedItems);
+            if (set.has(idx)) set.delete(idx);
+            else set.add(idx);
+            day9State.droppedItems = Array.from(set).sort();
+            persistDay9();
+            playGrinchSfx('crack');
+            renderSleighLists();
+          });
+        });
+
+        packCargoList.querySelectorAll('[data-pack-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            startDayMusic();
+            const idx = Number(btn.getAttribute('data-pack-idx'));
+            const set = new Set(day9State.packedItems);
+            if (set.has(idx)) set.delete(idx);
+            else set.add(idx);
+            day9State.packedItems = Array.from(set).sort();
+            persistDay9();
+            playGrinchSfx('chime', idx + 1);
+            renderSleighLists();
+          });
+        });
+
+        sleighLoadStatus.textContent = `${day9State.packedItems.length} / 4 recuerdos cargados en el trineo`;
+      }
+      renderSleighLists();
+
+      function renderSleighLoop(now = performance.now()) {
+        sleighRafId = requestAnimationFrame(renderSleighLoop);
+        if (!sleighVisible) return;
+        const t = now * 0.001;
+
+        slCtx.save();
+        slCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+
+        const sky = slCtx.createLinearGradient(0, 0, 0, 230);
+        sky.addColorStop(0, '#040a16');
+        sky.addColorStop(0.6, '#0b1c2c');
+        sky.addColorStop(1, '#132433');
+        slCtx.fillStyle = sky;
+        slCtx.fillRect(0, 0, 700, 230);
+
+        // Estrellas suaves
+        for (let s = 0; s < 26; s++) {
+          const sx = (s * 67 + 15) % 700;
+          const sy = (s * 29 + 10) % 120;
+          const al = 0.35 + 0.55 * Math.abs(Math.sin(t * 2 + s));
+          slCtx.fillStyle = `rgba(254, 243, 199, ${al})`;
+          slCtx.beginPath();
+          slCtx.arc(sx, sy, 1.3, 0, Math.PI * 2);
+          slCtx.fill();
+        }
+
+        // Pendiente nevada desde Monte Crumpit hacia Villa Quién
+        slCtx.fillStyle = '#0f2334';
+        slCtx.beginPath();
+        slCtx.moveTo(0, 145);
+        slCtx.quadraticCurveTo(320, 175, 700, 205);
+        slCtx.lineTo(700, 230);
+        slCtx.lineTo(0, 230);
+        slCtx.closePath();
+        slCtx.fill();
+
+        // Luces doradas del destino (Día 10 a la derecha)
+        for (let l = 0; l < 10; l++) {
+          const lx = 540 + l * 15;
+          const ly = 192 + (l % 3) * 6;
+          slCtx.fillStyle = l % 2 === 0 ? 'rgba(251, 191, 36, 0.85)' : 'rgba(74, 222, 128, 0.85)';
+          slCtx.beginPath();
+          slCtx.arc(lx, ly, 2.5, 0, Math.PI * 2);
+          slCtx.fill();
+        }
+
+        // Trineo estilizado con paquetes luminosos según day9State.packedItems.length
+        const sleighX = 210 + day9State.packedItems.length * 46;
+        const sleighY = 152 + day9State.packedItems.length * 7 + Math.sin(t * 3.2) * 2.2;
+
+        slCtx.save();
+        slCtx.translate(sleighX, sleighY);
+        slCtx.rotate(0.08);
+
+        // Patines dorados
+        slCtx.strokeStyle = '#fbbf24';
+        slCtx.lineWidth = 3;
+        slCtx.beginPath();
+        slCtx.moveTo(-58, 22);
+        slCtx.lineTo(52, 22);
+        slCtx.quadraticCurveTo(68, 22, 66, 8);
+        slCtx.stroke();
+
+        // Cuerpo del trineo
+        slCtx.fillStyle = '#9f1239';
+        slCtx.strokeStyle = '#fda4af';
+        slCtx.lineWidth = 1.6;
+        slCtx.beginPath();
+        slCtx.moveTo(-52, 16);
+        slCtx.lineTo(-46, -14);
+        slCtx.lineTo(24, -10);
+        slCtx.quadraticCurveTo(48, -10, 52, 16);
+        slCtx.closePath();
+        slCtx.fill();
+        slCtx.stroke();
+
+        // Regalos luminosos cargados
+        const parcelColors = ['#34d399', '#fbbf24', '#38bdf8', '#fb7185'];
+        for (let p = 0; p < day9State.packedItems.length; p++) {
+          const px = -34 + p * 18;
+          const py = -28 - (p % 2) * 8;
+          slCtx.fillStyle = parcelColors[p % parcelColors.length];
+          slCtx.fillRect(px, py, 16, 15);
+          slCtx.strokeStyle = '#ffffff';
+          slCtx.lineWidth = 1;
+          slCtx.strokeRect(px, py, 16, 15);
+        }
+
+        slCtx.restore();
+
+        // PNG del Grinch y Max listos para bajar
+        const dogImg = GRINCH_SPRITES.dog;
+        if (dogImg && dogImg.complete && dogImg.naturalWidth > 0) {
+          const aspect = dogImg.naturalWidth / dogImg.naturalHeight;
+          const dh = 128;
+          const dw = dh * aspect;
+          slCtx.drawImage(dogImg, sleighX - 115, sleighY - 98, dw, dh);
+        }
+
+        slCtx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+        slCtx.fillStyle = '#fde68a';
+        slCtx.textAlign = 'right';
+        slCtx.fillText('DESTINO: CRUCE DEL DÍA 10 →', 682, 28);
+
+        slCtx.restore();
+      }
+      sleighRafId = requestAnimationFrame(renderSleighLoop);
+
+      downloadGoldenPassBtn.addEventListener('click', () => {
+        const pass = document.createElement('canvas');
+        pass.width = 920;
+        pass.height = 460;
+        const pCtx = pass.getContext('2d');
+
+        const bg = pCtx.createLinearGradient(0, 0, 920, 460);
+        bg.addColorStop(0, '#07111e');
+        bg.addColorStop(0.5, '#112233');
+        bg.addColorStop(1, '#1c1917');
+        pCtx.fillStyle = bg;
+        pCtx.fillRect(0, 0, 920, 460);
+
+        pCtx.strokeStyle = '#fbbf24';
+        pCtx.lineWidth = 4;
+        pCtx.strokeRect(18, 18, 884, 424);
+
+        // Línea punteada tipo boleto
+        pCtx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+        pCtx.setLineDash([6, 6]);
+        pCtx.beginPath();
+        pCtx.moveTo(640, 24);
+        pCtx.lineTo(640, 436);
+        pCtx.stroke();
+        pCtx.setLineDash([]);
+
+        pCtx.fillStyle = '#4ade80';
+        pCtx.font = '800 15px "Plus Jakarta Sans", sans-serif';
+        pCtx.textAlign = 'left';
+        pCtx.fillText('PASE DORADO DE ABORDAJE • 09 → 10 DE DICIEMBRE', 44, 62);
+
+        pCtx.fillStyle = '#ffffff';
+        pCtx.font = '800 30px "Cinzel", serif';
+        pCtx.fillText('EXPRESO MONTE CRUMPIT → DÍA 10', 44, 102);
+
+        pCtx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+        pCtx.fillStyle = '#fde68a';
+        pCtx.fillText('PASAJERA VIP: MANU', 44, 138);
+
+        pCtx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+        pCtx.fillStyle = '#e2e8f0';
+        let yPos = 176;
+        day9State.packedItems.forEach((idx) => {
+          pCtx.fillText(`• ${PACK_ITEMS[idx]}`, 44, yPos);
+          yPos += 28;
+        });
+
+        const wishText = (day9State.day10Wish || '').trim() || '«Bajar de la montaña sin excusas y disfrutar cada minuto juntos.»';
+        pCtx.fillStyle = '#a7f3d0';
+        pCtx.font = 'italic 600 15px "Plus Jakarta Sans", sans-serif';
+        wrapCanvasText(pCtx, `Deseo para mañana: ${wishText}`, 44, 316, 570, 22);
+
+        const dogImg = GRINCH_SPRITES.dog;
+        if (dogImg && dogImg.complete && dogImg.naturalWidth > 0) {
+          const aspect = dogImg.naturalWidth / dogImg.naturalHeight;
+          const dh = 230;
+          const dw = dh * aspect;
+          pCtx.drawImage(dogImg, 780 - dw * 0.5, 95, dw, dh);
+        }
+
+        pCtx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+        pCtx.fillStyle = '#fbbf24';
+        pCtx.textAlign = 'center';
+        pCtx.fillText('CORAZÓN 3.0x VALIDADO', 780, 362);
+        pCtx.fillStyle = '#cbd5e1';
+        pCtx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+        pCtx.fillText('Válido para el reencuentro del Día 10', 780, 386);
+
+        triggerBrowserDownload(pass.toDataURL('image/png'), 'pase-dorado-dia-10-manu.png');
+        playGrinchSfx('beacon');
+      });
+
+      // Inicializar HUD global al cargar
+      updateGlobalThawHUD();
+
       window.addEventListener('pagehide', () => {
+        clearTimeout(cap5AutoAdvanceTimer);
         if (vnRafId) cancelAnimationFrame(vnRafId);
         if (tunerRafId) cancelAnimationFrame(tunerRafId);
+        if (sleighRafId) cancelAnimationFrame(sleighRafId);
       });
     });
   </script>
