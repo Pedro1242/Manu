@@ -45,6 +45,66 @@
       z-index: 2;
     }
 
+    /* ================= WIDGET ITADORI: AL LADO DERECHO Y PLEGABLE AL TOCAR ================= */
+    .itadori-feedback-fab,
+    .itadori-fab,
+    .itadori-trigger,
+    .itadori-floating-btn,
+    [class*="itadori"][class*="fab"],
+    [class*="itadori"][class*="trigger"],
+    [class*="itadori"][class*="btn"]:not([class*="submit"]):not([class*="close"]):not([class*="send"]) {
+      left: auto !important;
+      right: 16px !important;
+      bottom: 84px !important;
+      max-width: 48px !important;
+      width: auto !important;
+      height: 48px !important;
+      padding: 4px !important;
+      border-radius: 999px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0 !important;
+      overflow: hidden !important;
+      transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), padding 0.28s ease, gap 0.28s ease !important;
+      z-index: 30 !important;
+    }
+
+    .itadori-feedback-fab.is-expanded,
+    .itadori-fab.is-expanded,
+    .itadori-trigger.is-expanded,
+    .itadori-floating-btn.is-expanded,
+    [class*="itadori"][class*="fab"].is-expanded,
+    [class*="itadori"][class*="trigger"].is-expanded,
+    [class*="itadori"][class*="btn"].is-expanded {
+      max-width: 265px !important;
+      padding: 5px 14px 5px 6px !important;
+      gap: 8px !important;
+    }
+
+    .itadori-feedback-fab span,
+    .itadori-fab span,
+    .itadori-trigger span,
+    .itadori-floating-btn span,
+    [class*="itadori"][class*="fab"] span,
+    [class*="itadori"][class*="trigger"] span {
+      max-width: 0 !important;
+      opacity: 0 !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+      transition: max-width 0.3s ease, opacity 0.22s ease !important;
+    }
+
+    .itadori-feedback-fab.is-expanded span,
+    .itadori-fab.is-expanded span,
+    .itadori-trigger.is-expanded span,
+    .itadori-floating-btn.is-expanded span,
+    [class*="itadori"][class*="fab"].is-expanded span,
+    [class*="itadori"][class*="trigger"].is-expanded span {
+      max-width: 210px !important;
+      opacity: 1 !important;
+    }
+
     /* ================= HUD FLOTANTE DE TELEMETRÍA ARMÓNICA ================= */
     .rock-session-hud {
       position: fixed;
@@ -288,6 +348,7 @@
     #vinylTurntableCanvas {
       display: block;
       width: 100%;
+      min-height: 250px;
       height: auto;
       aspect-ratio: 340 / 320;
       cursor: grab;
@@ -412,7 +473,7 @@
       color: #fef3c7;
     }
 
-    /* ================= ACTO III: CONSOLA DE ESTUDIO (BANDA GENERATIVA v5) ================= */
+    /* ================= ACTO III: CONSOLA DE ESTUDIO (BANDA GENERATIVA v6) ================= */
     .studio-console-shell {
       max-width: 740px;
       margin: 0 auto;
@@ -678,7 +739,7 @@
 
   <div class="rock-session-hud" id="rockSessionHud">
     <span id="hudActName">🎸 Acto I • Escenario</span>
-    <span class="hud-tag-highlight" id="hudAudioEngineState">DSP v5: En espera</span>
+    <span class="hud-tag-highlight" id="hudAudioEngineState">DSP v6: En espera</span>
   </div>
 
   <div class="ambient-layer" aria-hidden="true">
@@ -701,21 +762,21 @@
           alt="Satoru Gojo"
         />
       </div>
-      <span class="day-eyebrow">10 de Diciembre • Día 10 • Motor DSP Generativo v5.0 🎸⚡</span>
+      <span class="day-eyebrow">10 de Diciembre • Día 10 • Motor Analógico v6.0 🎸⚡</span>
       <h1 class="day-title">Frecuencia de Choque</h1>
       <p class="day-intro-lead">
-        Motor de 10 canales DSP con Pad Polifónico Analógico, Live Overdub Looper de 4 compases, Matriz Estéreo Mid/Side y casete analógico para Manu.
+        Modelado físico cálido de guitarra eléctrica con púa real, gabinete 4×12, tornamesa Gatefold, Looper de 4 compases y casete para Manu.
       </p>
     </header>
 
     <!-- ================= ACTO I: SCROLL-TELLING & CUERDA FÍSICA + LIVE LOOPER ================= -->
     <section class="aaa-act-card" id="actScrollStage" data-act-label="🎸 Acto I • Cuerda & Looper">
       <div style="text-align:center;">
-        <span class="act-eyebrow">Acto I • Resonador Modal & Live Looper</span>
+        <span class="act-eyebrow">Acto I • Cuerda Física & Live Looper</span>
       </div>
       <h2 class="act-heading">La Primera Nota Después de la Lluvia</h2>
       <p class="act-lead">
-        Estira la cuerda para hacer <strong>pitch-bend</strong> o pulsa <strong>Grabar Loop</strong> para registrar tu propio riff de 4 compases sincronizado con la banda virtual.
+        Estira la cuerda para hacer <strong>pitch-bend</strong> o pulsa <strong>Grabar Loop</strong> para registrar tu propio riff de 4 compases sincronizado con la banda.
       </p>
 
       <div class="scroll-lyric-stream" id="scrollLyricStream">
@@ -804,11 +865,11 @@
     <!-- ================= ACTO III: CONSOLA DE ESTUDIO & BANDA GENERATIVA ================= -->
     <section class="aaa-act-card studio-dark" id="actStudioConsole" data-act-label="🎚️ Acto III • Banda Generativa">
       <div style="text-align:center;">
-        <span class="act-eyebrow">Acto III • Pad Polifónico & Mastering Mid/Side</span>
+        <span class="act-eyebrow">Acto III • Consola Analógica & Matriz Mid/Side</span>
       </div>
       <h2 class="act-heading">Consola de Estudio: Banda Virtual en Vivo</h2>
       <p class="act-lead">
-        Enciende la banda para escuchar el nuevo <strong>Pad Polifónico Analógico (CH 4)</strong> junto al arreglo <strong>Verse → Chorus → Solo</strong> y la imagen estéreo <strong>Mid/Side</strong>.
+        Enciende la banda para escuchar el nuevo timbre cálido de <strong>guitarra por gabinete 4×12</strong>, bajo analógico y el <strong>Sub-Pad oscuro (CH 4)</strong>.
       </p>
 
       <div class="studio-console-shell">
@@ -829,7 +890,7 @@
         <div class="faders-bank-grid" id="fadersBankGrid"></div>
 
         <div class="studio-wall-reveal" id="studioWallReveal">
-          <strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube <em>CH 4 • Pad/Armonía</em> para escuchar el sintetizador polifónico sosteniendo los acordes en tiempo real.
+          <strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube cada canal independiente para mezclar lluvia, bajo, guitarra eléctrica y colchón sub-armónico.
         </div>
       </div>
     </section>
@@ -880,6 +941,45 @@
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       if (document.body.classList.contains('is-under-construction')) return;
+
+      // ================= CONTROL DE SUGERENCIA DE ITADORI (DERECHA + PLEGABLE AL TOCAR) =================
+      function initCollapsibleItadoriDock() {
+        const candidates = Array.from(document.querySelectorAll('button, a, div')).filter((el) => {
+          const txt = (el.textContent || '').trim();
+          const idCls = `${el.id || ''} ${el.className || ''}`.toLowerCase();
+          return (
+            txt.includes('Ideas para próximos días') &&
+            (idCls.includes('itadori') || el.offsetHeight < 75)
+          );
+        });
+
+        const fab = candidates[candidates.length - 1];
+        if (!fab || fab.dataset.dockPatched) return;
+        fab.dataset.dockPatched = '1';
+
+        fab.style.setProperty('left', 'auto', 'important');
+        fab.style.setProperty('right', '16px', 'important');
+        fab.style.setProperty('bottom', '84px', 'important');
+        fab.classList.remove('is-expanded');
+
+        // Primer toque despliega el texto; segundo toque abre el modal original
+        fab.addEventListener('click', (e) => {
+          if (!fab.classList.contains('is-expanded')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            fab.classList.add('is-expanded');
+          }
+        }, true);
+
+        document.addEventListener('pointerdown', (e) => {
+          if (!fab.contains(e.target)) {
+            fab.classList.remove('is-expanded');
+          }
+        }, { passive: true });
+      }
+
+      setTimeout(initCollapsibleItadoriDock, 150);
+      setTimeout(initCollapsibleItadoriDock, 800);
 
       const FINAL_SONG_CONFIG = {
         sources: [
@@ -947,7 +1047,7 @@
           isBgPlaying = false;
           audioToggle.classList.remove('playing');
           if (audio) audio.setMuted(true);
-          if (hudAudioEngineState) hudAudioEngineState.textContent = 'DSP v5: Silenciado';
+          if (hudAudioEngineState) hudAudioEngineState.textContent = 'DSP v6: Silenciado';
         } else {
           userPausedAudio = false;
           if (audio) audio.setMuted(false);
@@ -1027,7 +1127,7 @@
         if (audio) {
           audio.setStringBend(0);
           const velocity = Math.min(1.0, Math.max(0.35, Math.abs(pullAmount) / 42));
-          audio.pluckString(stringSim.freq, { velocity, brightness: stringSim.pickupMode === 'bridge' ? 0.66 : 0.44 });
+          audio.pluckString(stringSim.freq, { velocity, brightness: stringSim.pickupMode === 'bridge' ? 0.42 : 0.26 });
         }
       }
 
@@ -1108,7 +1208,8 @@
       strumFullChordBtn.addEventListener('click', () => {
         pluckMasterString(42, 320);
         if (audio) {
-          audio.strumChord([164.81, 246.94, 329.63, 415.30, 493.88], 44, { velocity: 0.88 });
+          // Acorde abierto de guitarra eléctrica real (E2 - B2 - E3 - G3 - B3)
+          audio.strumChord([82.41, 123.47, 164.81, 196.00, 246.94], 46, { velocity: 0.84, brightness: 0.34 });
         }
       });
 
@@ -1139,19 +1240,19 @@
         {
           title: 'Surco 01 • «Intro Bajo Luces de Neón»',
           armAngle: 0.34,
-          chord: [164.81, 246.94, 329.63, 392.00],
-          desc: 'Acorde abierto limpio. El momento exacto en que se abre la puerta y entras al local.'
+          chord: [82.41, 123.47, 164.81, 196.00],
+          desc: 'Acorde cálido en Mi menor novena. El momento exacto en que se abre la puerta y entras al local.'
         },
         {
           title: 'Surco 02 • «Sin Pose de Montaña»',
           armAngle: 0.46,
-          chord: [196.00, 293.66, 369.99, 440.00],
+          chord: [98.00, 146.83, 185.00, 220.00],
           desc: 'Armonía cálida en Sol mayor. Cuando desaparecen las excusas del día anterior.'
         },
         {
           title: 'Surco 03 • «Reprise de Medianoche»',
           armAngle: 0.58,
-          chord: [220.00, 261.63, 329.63, 493.88],
+          chord: [110.00, 130.81, 164.81, 246.94],
           desc: 'Cierre íntimo en La menor novena para conversar sin mirar el reloj.'
         }
       ];
@@ -1186,8 +1287,8 @@
         toggleArmBtn.textContent = '🦾 Levantar Aguja';
         if (audio) {
           audio.playFoley('needle');
-          audio.setVinylState({ playing: true, groove: vinylState.grooveIdx, crackle: 0.55, speed: 1.0 });
-          audio.strumChord(g.chord, 52, { velocity: 0.78, recordable: false });
+          audio.setVinylState({ playing: true, groove: vinylState.grooveIdx, crackle: 0.65, speed: 1.0 });
+          audio.strumChord(g.chord, 56, { velocity: 0.72, brightness: 0.28, recordable: false });
         }
       }
 
@@ -1270,7 +1371,7 @@
         { id: 'rain', label: 'CH 1 • Lluvia', color: '#38bdf8', val: 0 },
         { id: 'bass', label: 'CH 2 • Ritmo/Bat', color: '#fbbf24', val: 0 },
         { id: 'guitar', label: 'CH 3 • Guitarra', color: '#fb7185', val: 0 },
-        { id: 'secret', label: 'CH 4 • Pad/Armonía', color: '#34d399', val: 0 }
+        { id: 'secret', label: 'CH 4 • Sub-Pad', color: '#34d399', val: 0 }
       ];
 
       const fadersBankGrid = document.getElementById('fadersBankGrid');
@@ -1307,21 +1408,21 @@
 
         if (audio) {
           audio.setStudioMix({ rain, bass, guitar, secret });
-          audio.setDriveAmount(14 + guitar * 26);
+          audio.setDriveAmount(12 + guitar * 20);
         }
 
         if (secret > 0.75 && rain > 0.45 && guitar > 0.45) {
           studioWallReveal.style.borderLeftColor = '#34d399';
-          studioWallReveal.innerHTML = '<strong>✨ Mezcla Maestra Desbloqueada:</strong> «Lluvia afuera, pad analógico y guitarra adentro, y tú en el centro de todo. No cambiaría esta noche por ningún otro escenario.»';
+          studioWallReveal.innerHTML = '<strong>✨ Mezcla Maestra Desbloqueada:</strong> «Lluvia afuera, guitarra cálida adentro, y tú en el centro de todo. No cambiaría esta noche por ningún otro escenario.»';
         } else if (secret > 0.65) {
           studioWallReveal.style.borderLeftColor = '#fb7185';
-          studioWallReveal.innerHTML = '<strong>🔓 Pad Polifónico & Armonía (CH 4):</strong> «Aunque intente disimularlo con sarcasmo, cada vez que sonríes me dejas sin palabras.»';
+          studioWallReveal.innerHTML = '<strong>🔓 Colchón Sub-Armónico (CH 4):</strong> «Aunque intente disimularlo con sarcasmo, cada vez que sonríes me dejas sin palabras.»';
         } else if (bass > 0.55 && guitar > 0.55) {
           studioWallReveal.style.borderLeftColor = '#fbbf24';
-          studioWallReveal.innerHTML = '<strong>🥁 Arreglo Dinámico Activo:</strong> «El motor alterna automáticamente entre estrofa contenida, estribillo con power chords y solo con vibrato.»';
+          studioWallReveal.innerHTML = '<strong>🥁 Arreglo Dinámico Activo:</strong> «La banda alterna entre estrofa contenida, estribillo con power chords y solo con vibrato.»';
         } else {
           studioWallReveal.style.borderLeftColor = '#38bdf8';
-          studioWallReveal.innerHTML = '<strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube <em>CH 4 • Pad/Armonía</em> para escuchar el sintetizador polifónico sosteniendo los acordes en tiempo real.';
+          studioWallReveal.innerHTML = '<strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube cada canal independiente para mezclar lluvia, bajo, guitarra eléctrica y colchón sub-armónico.';
         }
       }
 
@@ -1381,10 +1482,10 @@
         virtualBandActive = !virtualBandActive;
         toggleVirtualBandBtn.textContent = virtualBandActive ? '⏸️ Silenciar Banda Virtual' : '🥁 Encender Banda Virtual';
         if (virtualBandActive) {
-          setFaderVisualValue(0, 0.35);
-          setFaderVisualValue(1, 0.82);
-          setFaderVisualValue(2, 0.76);
-          setFaderVisualValue(3, 0.62);
+          setFaderVisualValue(0, 0.32);
+          setFaderVisualValue(1, 0.80);
+          setFaderVisualValue(2, 0.72);
+          setFaderVisualValue(3, 0.48);
         } else {
           setFaderVisualValue(1, 0);
           setFaderVisualValue(2, 0);
@@ -1493,7 +1594,7 @@
 
       updateWalkmanUI();
 
-      // ================= BUCLE MAESTRO DE RENDERIZADO =================
+      // ================= BUCLE MAESTRO DE RENDERIZADO (BLINDADO POR CANVAS) =================
       let lastFrameTime = performance.now();
 
       function renderAllCanvases(now = performance.now()) {
@@ -1515,10 +1616,9 @@
           }
           if (hudAudioEngineState && audio && audio.isReady && !userPausedAudio) {
             const loopSuffix = h.looperMode === 'recording' ? ' • REC' : (h.loopEventCount > 0 ? ` • LOOP(${h.loopEventCount})` : '');
-            hudAudioEngineState.textContent = `DSP v5: ${h.chordSymbol} [${sec}]${loopSuffix}`;
+            hudAudioEngineState.textContent = `DSP v6: ${h.chordSymbol} [${sec}]${loopSuffix}`;
           }
 
-          // Actualizar estado visual del pedal Live Looper
           if (looperRecBtn && looperClearBtn) {
             const lm = h.looperMode || 'idle';
             looperRecBtn.classList.remove('looper-rec', 'looper-play');
@@ -1545,248 +1645,258 @@
         }
 
         // 1. Fondo reactivo al scroll y al pulso FFT
-        stgCtx.save();
-        stgCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
-        const bgGrad = stgCtx.createLinearGradient(0, 0, 0, stageH);
-        bgGrad.addColorStop(0, '#04060c');
-        bgGrad.addColorStop(0.5, scrollRatio > 0.55 ? '#160c18' : '#0b1120');
-        bgGrad.addColorStop(1, '#04050a');
-        stgCtx.fillStyle = bgGrad;
-        stgCtx.fillRect(0, 0, stageW, stageH);
+        try {
+          stgCtx.save();
+          stgCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+          const bgGrad = stgCtx.createLinearGradient(0, 0, 0, stageH);
+          bgGrad.addColorStop(0, '#04060c');
+          bgGrad.addColorStop(0.5, scrollRatio > 0.55 ? '#160c18' : '#0b1120');
+          bgGrad.addColorStop(1, '#04050a');
+          stgCtx.fillStyle = bgGrad;
+          stgCtx.fillRect(0, 0, stageW, stageH);
 
-        stgCtx.save();
-        stgCtx.globalCompositeOperation = 'lighter';
-        const beamAlpha = 0.09 + telemetry.rms * 0.25;
-        [0.22, 0.5, 0.78].forEach((rx, idx) => {
-          const sx = stageW * rx;
-          const sway = Math.sin(t * 0.9 + idx * 1.7 + scrollRatio * 3) * (stageW * 0.14);
-          const g = stgCtx.createLinearGradient(sx, 0, sx + sway, stageH);
-          const col = idx === 1 ? `rgba(251, 191, 36, ${beamAlpha})` : `rgba(251, 113, 133, ${beamAlpha * 0.85})`;
-          g.addColorStop(0, col);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          stgCtx.fillStyle = g;
-          stgCtx.beginPath();
-          stgCtx.moveTo(sx - 16, 0);
-          stgCtx.lineTo(sx + 16, 0);
-          stgCtx.lineTo(sx + sway + stageW * 0.18, stageH);
-          stgCtx.lineTo(sx + sway - stageW * 0.18, stageH);
-          stgCtx.closePath();
-          stgCtx.fill();
-        });
-        stgCtx.restore();
-        stgCtx.restore();
+          stgCtx.save();
+          stgCtx.globalCompositeOperation = 'lighter';
+          const beamAlpha = 0.09 + telemetry.rms * 0.25;
+          [0.22, 0.5, 0.78].forEach((rx, idx) => {
+            const sx = stageW * rx;
+            const sway = Math.sin(t * 0.9 + idx * 1.7 + scrollRatio * 3) * (stageW * 0.14);
+            const g = stgCtx.createLinearGradient(sx, 0, sx + sway, stageH);
+            const col = idx === 1 ? `rgba(251, 191, 36, ${beamAlpha})` : `rgba(251, 113, 133, ${beamAlpha * 0.85})`;
+            g.addColorStop(0, col);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            stgCtx.fillStyle = g;
+            stgCtx.beginPath();
+            stgCtx.moveTo(sx - 16, 0);
+            stgCtx.lineTo(sx + 16, 0);
+            stgCtx.lineTo(sx + sway + stageW * 0.18, stageH);
+            stgCtx.lineTo(sx + sway - stageW * 0.18, stageH);
+            stgCtx.closePath();
+            stgCtx.fill();
+          });
+          stgCtx.restore();
+          stgCtx.restore();
+        } catch (e) {}
 
         // 2. Cuerda Física de Guitarra (Acto I)
-        if (!stringSim.isGrabbed) {
-          const springK = stringSim.palmMute ? 560 : 420;
-          const damping = stringSim.palmMute ? 11.5 : 5.5;
-          const accel = -springK * stringSim.amp - damping * stringSim.vel;
-          stringSim.vel += accel * dt;
-          stringSim.amp += stringSim.vel * dt;
-        }
-
-        strCtx.save();
-        strCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
-        strCtx.fillStyle = '#04060b';
-        strCtx.fillRect(0, 0, 700, 165);
-
-        for (let f = 1; f < 8; f++) {
-          const fx = f * 87.5;
-          strCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
-          strCtx.lineWidth = 1.5;
-          strCtx.beginPath();
-          strCtx.moveTo(fx, 18);
-          strCtx.lineTo(fx, 147);
-          strCtx.stroke();
-        }
-
-        strCtx.fillStyle = '#fbbf24';
-        strCtx.fillRect(28, 52, 8, 61);
-        strCtx.fillRect(664, 52, 8, 61);
-
-        const midY = 82.5;
-        strCtx.strokeStyle = Math.abs(stringSim.amp) > 1.5 ? '#fde68a' : '#cbd5e1';
-        strCtx.lineWidth = 2.6;
-        strCtx.shadowColor = '#fbbf24';
-        strCtx.shadowBlur = Math.min(20, Math.abs(stringSim.amp) * 0.7);
-        strCtx.beginPath();
-        for (let x = 34; x <= 666; x += 4) {
-          const u = (x - 34) / 632;
-          let y = midY;
-          if (stringSim.isGrabbed) {
-            const gu = (stringSim.grabX - 34) / 632;
-            const tri = u < gu ? (u / Math.max(0.05, gu)) : ((1 - u) / Math.max(0.05, 1 - gu));
-            y = midY + stringSim.pullY * tri;
-          } else {
-            const fund = Math.sin(Math.PI * u) * stringSim.amp;
-            const harm2 = Math.sin(2 * Math.PI * u) * stringSim.amp * 0.25 * Math.cos(t * 58);
-            y = midY + fund + harm2;
+        try {
+          if (!stringSim.isGrabbed) {
+            const springK = stringSim.palmMute ? 560 : 420;
+            const damping = stringSim.palmMute ? 11.5 : 5.5;
+            const accel = -springK * stringSim.amp - damping * stringSim.vel;
+            stringSim.vel += accel * dt;
+            stringSim.amp += stringSim.vel * dt;
           }
-          if (x === 34) strCtx.moveTo(x, y);
-          else strCtx.lineTo(x, y);
-        }
-        strCtx.stroke();
-        strCtx.restore();
+
+          strCtx.save();
+          strCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+          strCtx.fillStyle = '#04060b';
+          strCtx.fillRect(0, 0, 700, 165);
+
+          for (let f = 1; f < 8; f++) {
+            const fx = f * 87.5;
+            strCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+            strCtx.lineWidth = 1.5;
+            strCtx.beginPath();
+            strCtx.moveTo(fx, 18);
+            strCtx.lineTo(fx, 147);
+            strCtx.stroke();
+          }
+
+          strCtx.fillStyle = '#fbbf24';
+          strCtx.fillRect(28, 52, 8, 61);
+          strCtx.fillRect(664, 52, 8, 61);
+
+          const midY = 82.5;
+          strCtx.strokeStyle = Math.abs(stringSim.amp) > 1.5 ? '#fde68a' : '#cbd5e1';
+          strCtx.lineWidth = 2.6;
+          strCtx.shadowColor = '#fbbf24';
+          strCtx.shadowBlur = Math.min(20, Math.abs(stringSim.amp) * 0.7);
+          strCtx.beginPath();
+          for (let x = 34; x <= 666; x += 4) {
+            const u = (x - 34) / 632;
+            let y = midY;
+            if (stringSim.isGrabbed) {
+              const gu = (stringSim.grabX - 34) / 632;
+              const tri = u < gu ? (u / Math.max(0.05, gu)) : ((1 - u) / Math.max(0.05, 1 - gu));
+              y = midY + stringSim.pullY * tri;
+            } else {
+              const fund = Math.sin(Math.PI * u) * stringSim.amp;
+              const harm2 = Math.sin(2 * Math.PI * u) * stringSim.amp * 0.25 * Math.cos(t * 58);
+              y = midY + fund + harm2;
+            }
+            if (x === 34) strCtx.moveTo(x, y);
+            else strCtx.lineTo(x, y);
+          }
+          strCtx.stroke();
+          strCtx.restore();
+        } catch (e) {}
 
         // 3. Tornamesa y Vinilo (Acto II)
-        if (!vinylState.isDraggingPlatter) {
-          vinylState.angularVel += (vinylState.targetVel - vinylState.angularVel) * (1 - Math.exp(-6 * dt));
-          vinylState.angle += vinylState.angularVel * dt;
-        }
-        vinylState.armAngle += (vinylState.targetArmAngle - vinylState.armAngle) * (1 - Math.exp(-8 * dt));
+        try {
+          if (!vinylState.isDraggingPlatter) {
+            vinylState.angularVel += (vinylState.targetVel - vinylState.angularVel) * (1 - Math.exp(-6 * dt));
+            vinylState.angle += vinylState.angularVel * dt;
+          }
+          vinylState.armAngle += (vinylState.targetArmAngle - vinylState.armAngle) * (1 - Math.exp(-8 * dt));
 
-        vCtx.save();
-        vCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
-        vCtx.clearRect(0, 0, 340, 320);
+          vCtx.save();
+          vCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+          vCtx.clearRect(0, 0, 340, 320);
 
-        const cx = 152;
-        const cy = 160;
-        vCtx.save();
-        vCtx.translate(cx, cy);
-        vCtx.rotate(vinylState.angle);
+          const cx = 152;
+          const cy = 160;
+          vCtx.save();
+          vCtx.translate(cx, cy);
+          vCtx.rotate(vinylState.angle);
 
-        vCtx.fillStyle = '#09090b';
-        vCtx.beginPath();
-        vCtx.arc(0, 0, 130, 0, Math.PI * 2);
-        vCtx.fill();
-
-        for (let r = 52; r <= 122; r += 7) {
-          vCtx.strokeStyle = r % 14 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.04)';
-          vCtx.lineWidth = 1;
+          vCtx.fillStyle = '#09090b';
           vCtx.beginPath();
-          vCtx.arc(0, 0, r, 0, Math.PI * 2);
+          vCtx.arc(0, 0, 130, 0, Math.PI * 2);
+          vCtx.fill();
+
+          for (let r = 52; r <= 122; r += 7) {
+            vCtx.strokeStyle = r % 14 === 0 ? 'rgba(255,255,255,0.11)' : 'rgba(255,255,255,0.05)';
+            vCtx.lineWidth = 1;
+            vCtx.beginPath();
+            vCtx.arc(0, 0, r, 0, Math.PI * 2);
+            vCtx.stroke();
+          }
+
+          vCtx.fillStyle = 'rgba(251, 191, 36, 0.13)';
+          vCtx.beginPath();
+          vCtx.moveTo(0, 0);
+          vCtx.arc(0, 0, 128, -0.35, 0.25);
+          vCtx.closePath();
+          vCtx.fill();
+
+          vCtx.fillStyle = '#b45309';
+          vCtx.beginPath();
+          vCtx.arc(0, 0, 42, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.fillStyle = '#fef3c7';
+          vCtx.font = '800 9px "Plus Jakarta Sans", sans-serif';
+          vCtx.textAlign = 'center';
+          vCtx.fillText('MANU • 10 XII', 0, -14);
+          vCtx.fillText('SIDE 1', 0, 22);
+
+          vCtx.fillStyle = '#e2e8f0';
+          vCtx.beginPath();
+          vCtx.arc(0, 0, 5.5, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.restore();
+
+          vCtx.save();
+          vCtx.translate(298, 46);
+          vCtx.rotate(vinylState.armAngle);
+          vCtx.strokeStyle = '#cbd5e1';
+          vCtx.lineWidth = 4.5;
+          vCtx.lineCap = 'round';
+          vCtx.beginPath();
+          vCtx.moveTo(0, 0);
+          vCtx.lineTo(-18, 155);
+          vCtx.lineTo(-42, 185);
           vCtx.stroke();
-        }
 
-        vCtx.fillStyle = 'rgba(251, 191, 36, 0.11)';
-        vCtx.beginPath();
-        vCtx.moveTo(0, 0);
-        vCtx.arc(0, 0, 128, -0.35, 0.25);
-        vCtx.closePath();
-        vCtx.fill();
+          vCtx.fillStyle = vinylState.needleDown ? '#fbbf24' : '#94a3b8';
+          vCtx.fillRect(-50, 180, 14, 18);
+          vCtx.restore();
 
-        vCtx.fillStyle = '#b45309';
-        vCtx.beginPath();
-        vCtx.arc(0, 0, 42, 0, Math.PI * 2);
-        vCtx.fill();
-        vCtx.fillStyle = '#fef3c7';
-        vCtx.font = '800 9px "Plus Jakarta Sans", sans-serif';
-        vCtx.textAlign = 'center';
-        vCtx.fillText('MANU • 10 XII', 0, -14);
-        vCtx.fillText('SIDE 1', 0, 22);
-
-        vCtx.fillStyle = '#e2e8f0';
-        vCtx.beginPath();
-        vCtx.arc(0, 0, 5.5, 0, Math.PI * 2);
-        vCtx.fill();
-        vCtx.restore();
-
-        vCtx.save();
-        vCtx.translate(298, 46);
-        vCtx.rotate(vinylState.armAngle);
-        vCtx.strokeStyle = '#cbd5e1';
-        vCtx.lineWidth = 4.5;
-        vCtx.lineCap = 'round';
-        vCtx.beginPath();
-        vCtx.moveTo(0, 0);
-        vCtx.lineTo(-18, 155);
-        vCtx.lineTo(-42, 185);
-        vCtx.stroke();
-
-        vCtx.fillStyle = vinylState.needleDown ? '#fbbf24' : '#94a3b8';
-        vCtx.fillRect(-50, 180, 14, 18);
-        vCtx.restore();
-
-        vCtx.fillStyle = '#475569';
-        vCtx.beginPath();
-        vCtx.arc(298, 46, 15, 0, Math.PI * 2);
-        vCtx.fill();
-        vCtx.restore();
+          vCtx.fillStyle = '#475569';
+          vCtx.beginPath();
+          vCtx.arc(298, 46, 15, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.restore();
+        } catch (e) {}
 
         // 4. Medidor VU Estéreo de la Consola (Acto III)
-        vuCtx.save();
-        vuCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
-        vuCtx.fillStyle = '#03060b';
-        vuCtx.fillRect(0, 0, 680, 64);
-        const bars = 34;
-        const activeBars = Math.round(telemetry.rms * bars * 1.5);
-        for (let b = 0; b < bars; b++) {
-          const lit = b < activeBars;
-          const color = b > 27 ? '#fb7185' : (b > 20 ? '#fbbf24' : '#34d399');
-          vuCtx.fillStyle = lit ? color : 'rgba(148, 163, 184, 0.14)';
-          vuCtx.fillRect(14 + b * 19.3, 14, 13, 15);
-          vuCtx.fillRect(14 + b * 19.3, 35, 13, 15);
-        }
-        vuCtx.restore();
+        try {
+          vuCtx.save();
+          vuCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+          vuCtx.fillStyle = '#03060b';
+          vuCtx.fillRect(0, 0, 680, 64);
+          const bars = 34;
+          const activeBars = Math.round(telemetry.rms * bars * 1.5);
+          for (let b = 0; b < bars; b++) {
+            const lit = b < activeBars;
+            const color = b > 27 ? '#fb7185' : (b > 20 ? '#fbbf24' : '#34d399');
+            vuCtx.fillStyle = lit ? color : 'rgba(148, 163, 184, 0.14)';
+            vuCtx.fillRect(14 + b * 19.3, 14, 13, 15);
+            vuCtx.fillRect(14 + b * 19.3, 35, 13, 15);
+          }
+          vuCtx.restore();
+        } catch (e) {}
 
         // 5. Casete Animado en el Walkman (Acto IV)
-        if (walkmanState.playing) {
-          walkmanState.reelAngle += 2.6 * dt;
-          walkmanState.progress = Math.min(0.95, walkmanState.progress + 0.015 * dt);
-        } else if (walkmanState.rewinding) {
-          walkmanState.reelAngle -= 8.5 * dt;
-          walkmanState.progress = Math.max(0.05, walkmanState.progress - 0.09 * dt);
-          if (walkmanState.progress <= 0.05) {
-            walkmanState.rewinding = false;
-            updateWalkmanUI();
+        try {
+          if (walkmanState.playing) {
+            walkmanState.reelAngle += 2.6 * dt;
+            walkmanState.progress = Math.min(0.95, walkmanState.progress + 0.015 * dt);
+          } else if (walkmanState.rewinding) {
+            walkmanState.reelAngle -= 8.5 * dt;
+            walkmanState.progress = Math.max(0.05, walkmanState.progress - 0.09 * dt);
+            if (walkmanState.progress <= 0.05) {
+              walkmanState.rewinding = false;
+              updateWalkmanUI();
+            }
           }
-        }
-
-        casCtx.save();
-        casCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
-        casCtx.fillStyle = '#07060c';
-        casCtx.fillRect(0, 0, 620, 185);
-
-        casCtx.fillStyle = walkmanState.side === 'A' ? '#1e1b2e' : '#2e131e';
-        casCtx.strokeStyle = walkmanState.side === 'A' ? '#fb7185' : '#fbbf24';
-        casCtx.lineWidth = 2;
-        casCtx.fillRect(45, 14, 530, 157);
-        casCtx.strokeRect(45, 14, 530, 157);
-
-        casCtx.fillStyle = walkmanState.side === 'A' ? '#fde68a' : '#ffe4e6';
-        casCtx.fillRect(72, 26, 476, 36);
-        casCtx.fillStyle = '#09060c';
-        casCtx.font = '800 13px "Plus Jakarta Sans", sans-serif';
-        casCtx.textAlign = 'left';
-        casCtx.fillText(`LADO ${walkmanState.side} • PARA MANU (10 DE DICIEMBRE)`, 86, 49);
-
-        const leftTapeR = 24 + (1 - walkmanState.progress) * 20;
-        const rightTapeR = 24 + walkmanState.progress * 20;
-
-        [[205, 108, leftTapeR], [415, 108, rightTapeR]].forEach(([rx, ry, tapeR]) => {
-          casCtx.fillStyle = '#291d18';
-          casCtx.beginPath();
-          casCtx.arc(rx, ry, tapeR, 0, Math.PI * 2);
-          casCtx.fill();
 
           casCtx.save();
-          casCtx.translate(rx, ry);
-          casCtx.rotate(walkmanState.reelAngle);
-          casCtx.fillStyle = '#09090b';
-          casCtx.beginPath();
-          casCtx.arc(0, 0, 19, 0, Math.PI * 2);
-          casCtx.fill();
-          casCtx.strokeStyle = '#f8fafc';
-          casCtx.lineWidth = 2.5;
-          for (let tooth = 0; tooth < 6; tooth++) {
-            const a = (tooth * Math.PI) / 3;
+          casCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+          casCtx.fillStyle = '#07060c';
+          casCtx.fillRect(0, 0, 620, 185);
+
+          casCtx.fillStyle = walkmanState.side === 'A' ? '#1e1b2e' : '#2e131e';
+          casCtx.strokeStyle = walkmanState.side === 'A' ? '#fb7185' : '#fbbf24';
+          casCtx.lineWidth = 2;
+          casCtx.fillRect(45, 14, 530, 157);
+          casCtx.strokeRect(45, 14, 530, 157);
+
+          casCtx.fillStyle = walkmanState.side === 'A' ? '#fde68a' : '#ffe4e6';
+          casCtx.fillRect(72, 26, 476, 36);
+          casCtx.fillStyle = '#09060c';
+          casCtx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+          casCtx.textAlign = 'left';
+          casCtx.fillText(`LADO ${walkmanState.side} • PARA MANU (10 DE DICIEMBRE)`, 86, 49);
+
+          const leftTapeR = 24 + (1 - walkmanState.progress) * 20;
+          const rightTapeR = 24 + walkmanState.progress * 20;
+
+          [[205, 108, leftTapeR], [415, 108, rightTapeR]].forEach(([rx, ry, tapeR]) => {
+            casCtx.fillStyle = '#291d18';
             casCtx.beginPath();
-            casCtx.moveTo(Math.cos(a) * 9, Math.sin(a) * 9);
-            casCtx.lineTo(Math.cos(a) * 18, Math.sin(a) * 18);
-            casCtx.stroke();
-          }
+            casCtx.arc(rx, ry, tapeR, 0, Math.PI * 2);
+            casCtx.fill();
+
+            casCtx.save();
+            casCtx.translate(rx, ry);
+            casCtx.rotate(walkmanState.reelAngle);
+            casCtx.fillStyle = '#09090b';
+            casCtx.beginPath();
+            casCtx.arc(0, 0, 19, 0, Math.PI * 2);
+            casCtx.fill();
+            casCtx.strokeStyle = '#f8fafc';
+            casCtx.lineWidth = 2.5;
+            for (let tooth = 0; tooth < 6; tooth++) {
+              const a = (tooth * Math.PI) / 3;
+              casCtx.beginPath();
+              casCtx.moveTo(Math.cos(a) * 9, Math.sin(a) * 9);
+              casCtx.lineTo(Math.cos(a) * 18, Math.sin(a) * 18);
+              casCtx.stroke();
+            }
+            casCtx.restore();
+          });
+
+          casCtx.fillStyle = '#09080f';
+          casCtx.fillRect(262, 88, 96, 40);
+          casCtx.strokeStyle = 'rgba(255,255,255,0.22)';
+          casCtx.strokeRect(262, 88, 96, 40);
+
           casCtx.restore();
-        });
-
-        casCtx.fillStyle = '#09080f';
-        casCtx.fillRect(262, 88, 96, 40);
-        casCtx.strokeStyle = 'rgba(255,255,255,0.22)';
-        casCtx.strokeRect(262, 88, 96, 40);
-
-        casCtx.restore();
+        } catch (e) {}
       }
 
-      requestAnimationFrame(renderAllCanvases);
+      renderAllCanvases(performance.now());
     });
   </script>
 </body>
