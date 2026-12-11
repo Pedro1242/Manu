@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>10 de Diciembre • Lo que Queda al Otro Lado del Cristal</title>
+  <title>10 de Diciembre • Frecuencia Rock</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -19,27 +19,55 @@
       max-width: 100%;
     }
 
+    /* ================= VARIABLES DINÁMICAS POR OPCIÓN DE ROCK ================= */
     :root {
-      --rain-cyan: #7dd3fc;
-      --rail-amber: #fbbf24;
-      --crimson-tail: #fb7185;
-      --dusk-card-bg: linear-gradient(168deg, rgba(6, 9, 22, 0.97), rgba(18, 12, 28, 0.98));
+      --rock-primary: #fbbf24;
+      --rock-secondary: #38bdf8;
+      --rock-accent: #fb7185;
+      --rock-bg-top: #06080f;
+      --rock-bg-mid: #101524;
+      --rock-bg-bot: #070910;
+      --rock-card-bg: linear-gradient(166deg, rgba(10, 13, 22, 0.96), rgba(16, 21, 34, 0.98));
+      --rock-border: rgba(251, 191, 36, 0.36);
     }
 
-    .dusk-rain-backdrop {
+    body[data-rock-variant="unplugged"] {
+      --rock-primary: #f59e0b;
+      --rock-secondary: #fde68a;
+      --rock-accent: #fb923c;
+      --rock-bg-top: #120b07;
+      --rock-bg-mid: #23150e;
+      --rock-bg-bot: #0e0805;
+      --rock-card-bg: linear-gradient(166deg, rgba(24, 15, 10, 0.96), rgba(34, 21, 14, 0.98));
+      --rock-border: rgba(245, 158, 11, 0.40);
+    }
+
+    body[data-rock-variant="arena"] {
+      --rock-primary: #fb7185;
+      --rock-secondary: #e2e8f0;
+      --rock-accent: #fbbf24;
+      --rock-bg-top: #0d0509;
+      --rock-bg-mid: #1f0b14;
+      --rock-bg-bot: #080407;
+      --rock-card-bg: linear-gradient(166deg, rgba(22, 9, 15, 0.96), rgba(32, 13, 22, 0.98));
+      --rock-border: rgba(251, 113, 133, 0.42);
+    }
+
+    .rock-backdrop-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.13) 0%, transparent 46%),
-        radial-gradient(circle at 84% 26%, rgba(244, 63, 94, 0.14) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(15, 23, 42, 0.45) 0%, transparent 58%),
-        linear-gradient(180deg, #03050e 0%, #090e21 48%, #130f22 80%, #050711 100%);
+        radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--rock-primary) 18%, transparent) 0%, transparent 48%),
+        radial-gradient(circle at 82% 25%, color-mix(in srgb, var(--rock-secondary) 14%, transparent) 0%, transparent 50%),
+        radial-gradient(circle at 50% 88%, color-mix(in srgb, var(--rock-accent) 14%, transparent) 0%, transparent 54%),
+        linear-gradient(180deg, var(--rock-bg-top) 0%, var(--rock-bg-mid) 52%, var(--rock-bg-bot) 100%);
+      transition: background 0.6s ease;
     }
 
     #cursedCanvas {
-      opacity: 0.22;
+      opacity: 0.20;
     }
 
     main.day-wrapper {
@@ -47,16 +75,95 @@
       z-index: 2;
     }
 
-    .drama-section-card {
-      max-width: 820px;
-      margin: 0 auto 30px;
-      padding: 22px 16px 24px;
+    /* ================= HUD FLOTANTE DE SINTONÍA ================= */
+    .rock-hud-pill {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(7, 10, 18, 0.90);
+      border: 1px solid var(--rock-border);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      max-width: calc(100vw - 88px);
+    }
+
+    .hud-db-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--rock-primary) 20%, transparent);
+      border: 1px solid var(--rock-primary);
+      color: var(--rock-primary);
+      font-weight: 800;
+    }
+
+    /* ================= SELECTOR DE VARIANTES DE ROCK ================= */
+    .variant-switcher-bar {
+      max-width: 680px;
+      margin: 14px auto 0;
+      padding: 10px 12px;
+      border-radius: 20px;
+      background: rgba(8, 11, 20, 0.85);
+      border: 1px solid var(--rock-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .variant-switcher-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #94a3b8;
+      margin-right: 4px;
+    }
+
+    .variant-pill-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.75);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .variant-pill-btn.active {
+      border-color: var(--rock-primary);
+      background: color-mix(in srgb, var(--rock-primary) 22%, rgba(15, 23, 42, 0.9));
+      color: #ffffff;
+      box-shadow: 0 0 16px color-mix(in srgb, var(--rock-primary) 28%, transparent);
+    }
+
+    /* ================= TARJETAS DE SECCIÓN ================= */
+    .rock-section-card {
+      max-width: 830px;
+      margin: 0 auto 32px;
+      padding: 24px 18px 26px;
       border-radius: 28px;
-      background: var(--dusk-card-bg);
-      border: 1.5px solid rgba(251, 113, 133, 0.36);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
+      background: var(--rock-card-bg);
+      border: 1.5px solid var(--rock-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.86);
       box-sizing: border-box;
       position: relative;
+      overflow: hidden;
+      transition: background 0.5s ease, border-color 0.5s ease;
     }
 
     .sec-pill {
@@ -67,9 +174,9 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      background: rgba(244, 63, 94, 0.16);
-      border: 1px solid rgba(251, 113, 133, 0.42);
-      color: #fecdd3;
+      background: color-mix(in srgb, var(--rock-primary) 16%, transparent);
+      border: 1px solid var(--rock-border);
+      color: var(--rock-primary);
       margin-bottom: 8px;
     }
 
@@ -84,35 +191,31 @@
     .sec-desc {
       font-size: 0.9rem;
       color: #cbd5e1;
-      max-width: 620px;
+      max-width: 630px;
       margin: 0 auto 18px;
       line-height: 1.58;
       text-align: center;
     }
 
     .action-btn {
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 1.5px solid #7dd3fc;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.28));
+      border: 1.5px solid var(--rock-primary);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--rock-primary) 26%, transparent), color-mix(in srgb, var(--rock-accent) 22%, transparent));
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--rock-primary) 20%, transparent);
       user-select: none;
       touch-action: manipulation;
     }
 
     .action-btn:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 0 24px rgba(125, 211, 252, 0.34);
-    }
-
-    .action-btn:active:not(:disabled) {
-      transform: scale(0.96);
+      box-shadow: 0 0 26px color-mix(in srgb, var(--rock-primary) 36%, transparent);
     }
 
     .action-btn:disabled {
@@ -120,36 +223,37 @@
       cursor: not-allowed;
     }
 
-    .action-btn.gold {
-      border-color: #fb7185;
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.30), rgba(56, 189, 248, 0.26));
-      box-shadow: 0 0 20px rgba(244, 63, 94, 0.24);
-    }
-
     .action-btn.subtle {
       border-color: rgba(148, 163, 184, 0.36);
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(10, 14, 24, 0.85);
       box-shadow: none;
     }
 
-    .cinema-screen-frame {
-      max-width: 720px;
+    .action-btn.active-toggle {
+      border-color: var(--rock-accent);
+      background: color-mix(in srgb, var(--rock-accent) 24%, transparent);
+      color: #ffffff;
+    }
+
+    /* ================= ACTO 01: NOVELA GRÁFICA CAPÍTULO 6 ================= */
+    .stage-screen-frame {
+      max-width: 730px;
       margin: 0 auto;
       border-radius: 24px;
-      background: linear-gradient(180deg, #040714 0%, #100c1e 100%);
-      border: 2px solid rgba(251, 113, 133, 0.42);
+      background: #05070d;
+      border: 2px solid var(--rock-border);
       overflow: hidden;
     }
 
-    .cinema-topbar {
+    .stage-topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       padding: 11px 16px;
-      background: rgba(3, 6, 16, 0.96);
-      border-bottom: 1px solid rgba(251, 113, 133, 0.26);
+      background: rgba(4, 6, 12, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
       font-size: 0.78rem;
       font-weight: 700;
     }
@@ -162,19 +266,19 @@
 
     .vn-progress-fill {
       height: 100%;
-      width: 6.25%;
-      background: linear-gradient(90deg, #38bdf8, #fb7185, #fbbf24);
+      width: 7%;
+      background: linear-gradient(90deg, var(--rock-secondary), var(--rock-primary), var(--rock-accent));
       transition: width 0.35s ease;
     }
 
-    .cinema-canvas-wrap {
+    .stage-canvas-wrap {
       position: relative;
       width: 100%;
-      background: #030612;
+      background: #04060c;
       border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
     }
 
-    .cinema-canvas-wrap canvas {
+    .stage-canvas-wrap canvas {
       display: block;
       width: 100%;
       height: auto;
@@ -188,19 +292,20 @@
       right: 12px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(3, 6, 18, 0.90);
-      border: 1px solid rgba(251, 113, 133, 0.44);
-      color: #fecdd3;
+      background: rgba(5, 8, 15, 0.88);
+      border: 1px solid var(--rock-border);
+      color: var(--rock-primary);
       font-size: 0.72rem;
       font-weight: 600;
       pointer-events: none;
+      backdrop-filter: blur(4px);
     }
 
     .vn-dialogue-area {
       padding: 16px 18px 18px;
       cursor: pointer;
       user-select: none;
-      touch-action: manipulation;
+      touch-action: pan-y;
     }
 
     .vn-speaker-line {
@@ -218,21 +323,21 @@
       font-weight: 800;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      background: rgba(56, 189, 248, 0.2);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.20);
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      color: #bae6fd;
     }
 
-    .vn-speaker-badge.reflejo {
-      background: rgba(190, 18, 60, 0.28);
-      border-color: rgba(251, 113, 133, 0.62);
-      color: #fda4af;
+    .vn-speaker-badge.ella {
+      background: rgba(251, 191, 36, 0.20);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
     }
 
     .vn-speaker-badge.narrador {
-      background: rgba(251, 191, 36, 0.16);
-      border-color: rgba(251, 191, 36, 0.42);
-      color: #fde68a;
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(203, 213, 225, 0.42);
+      color: #e2e8f0;
     }
 
     .vn-text-body {
@@ -244,11 +349,11 @@
 
     .vn-text-body.narrador-style {
       font-style: italic;
-      color: #e2e8f0;
+      color: #cbd5e1;
     }
 
-    .vn-text-body.reflejo-style {
-      color: #fecdd3;
+    .vn-text-body.ella-style {
+      color: #fef3c7;
     }
 
     .vn-choices-stack {
@@ -263,52 +368,240 @@
       text-align: left;
       padding: 12px 15px;
       border-radius: 16px;
-      border: 1.5px solid rgba(251, 113, 133, 0.45);
-      background: linear-gradient(135deg, rgba(76, 5, 25, 0.34), rgba(15, 23, 42, 0.55));
+      border: 1.5px solid var(--rock-border);
+      background: rgba(14, 19, 32, 0.78);
       color: #ffffff;
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.14s ease, border-color 0.2s ease;
     }
 
-    .vn-choice-opt:hover,
-    .vn-choice-opt:active {
+    .vn-choice-opt:hover {
       transform: translateX(4px);
-      border-color: #fbbf24;
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.30), rgba(56, 189, 248, 0.22));
+      border-color: var(--rock-accent);
     }
 
-    .cinema-footer-controls {
+    .stage-footer-controls {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       padding: 12px 16px 14px;
-      background: rgba(3, 6, 16, 0.96);
+      background: rgba(4, 6, 12, 0.96);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* ================= ACTO 02: PEDALERA DE EFECTOS (4 PEDALES) ================= */
+    .pedalboard-frame {
+      max-width: 730px;
+      margin: 0 auto;
+      padding: 18px 16px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #0b0e17 0%, #141927 100%);
+      border: 2px solid rgba(148, 163, 184, 0.28);
+      box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .pedals-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .guitar-pedal-unit {
+      padding: 14px 10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #1e293b, #0f172a);
+      border: 2px solid rgba(148, 163, 184, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+
+    .guitar-pedal-unit:hover {
+      transform: translateY(-3px);
+    }
+
+    .guitar-pedal-unit.engaged {
+      border-color: var(--pedal-color, #fbbf24);
+      box-shadow: 0 0 22px color-mix(in srgb, var(--pedal-color, #fbbf24) 32%, transparent);
+    }
+
+    .pedal-led {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #334155;
+      margin-bottom: 8px;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .guitar-pedal-unit.engaged .pedal-led {
+      background: var(--pedal-color, #fbbf24);
+      box-shadow: 0 0 12px var(--pedal-color, #fbbf24);
+    }
+
+    .pedal-name {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .pedal-sub {
+      font-size: 0.68rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .pedal-stomp-switch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #e2e8f0, #64748b);
+      border: 2px solid #0f172a;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.75);
+    }
+
+    .pedal-readout-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(5, 8, 15, 0.90);
+      border-left: 3px solid var(--rock-primary);
+      font-size: 0.91rem;
+      line-height: 1.58;
+      color: #f1f5f9;
+    }
+
+    /* ================= ACTO 03: CONSTRUCTOR DE SETLIST & PASE VIP BACKSTAGE ================= */
+    .setlist-builder-grid {
+      max-width: 730px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .setlist-tracks-pool {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .setlist-track-chip {
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: rgba(11, 15, 25, 0.88);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .setlist-track-chip.selected {
+      border-color: var(--rock-primary);
+      background: color-mix(in srgb, var(--rock-primary) 20%, rgba(11, 15, 25, 0.94));
+      color: #ffffff;
+    }
+
+    .encore-note-box {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(7, 10, 18, 0.90);
+      border: 1.5px dashed var(--rock-border);
+    }
+
+    .encore-note-input {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 7px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: #04060c;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .encore-note-input:focus {
+      border-color: var(--rock-primary);
+    }
+
+    .vip-laminate-preview {
+      padding: 16px 14px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #111625, #090c14);
+      border: 1.5px solid var(--rock-primary);
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .laminate-hole {
+      width: 34px;
+      height: 8px;
+      border-radius: 999px;
+      background: #030508;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      margin: 0 auto 12px;
+    }
+
+    .laminate-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--rock-primary);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .laminate-list {
+      text-align: left;
+      margin: 10px 0;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.38);
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
     @media (max-width: 720px) {
-      .drama-section-card {
-        padding: 18px 12px 20px;
+      .pedals-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      .vn-dialogue-area {
-        padding: 14px 14px 16px;
+      .setlist-builder-grid,
+      .setlist-tracks-pool {
+        grid-template-columns: 1fr;
       }
-      .vn-text-body {
-        font-size: 0.92rem;
+      .rock-section-card {
+        padding: 18px 13px 22px;
       }
     }
   </style>
 </head>
-<body>
+<body data-rock-variant="indie">
 
   <audio id="dayBgMusic" loop preload="none"></audio>
 
-  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música dramática">
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música Edición Rock">
     <div class="sound-waves">
       <span></span>
       <span></span>
@@ -317,13 +610,17 @@
   </button>
 
   <canvas id="cursedCanvas"></canvas>
+  <div class="rock-backdrop-layer" aria-hidden="true"></div>
 
-  <div class="dusk-rain-backdrop" aria-hidden="true"></div>
+  <div class="rock-hud-pill" id="rockHudPill">
+    <span id="hudVariantLabel">🎸 Indie Nocturno</span>
+    <span class="hud-db-badge" id="hudSyncBadge">⚡ Sintonía: 0%</span>
+  </div>
 
   <div class="ambient-layer" aria-hidden="true">
-    <div class="floating-icon icon-1">🌧️</div>
-    <div class="floating-icon icon-2">🚆</div>
-    <div class="floating-icon icon-3">💔</div>
+    <div class="floating-icon icon-1">🎸</div>
+    <div class="floating-icon icon-2">⚡</div>
+    <div class="floating-icon icon-3">🎶</div>
     <div class="floating-icon icon-4">∞</div>
   </div>
 
@@ -333,44 +630,53 @@
     </div>
 
     <header class="day-hero-header">
-      <div class="gojo-cameo-arch float-gentle">
+      <div class="gojo-cameo-arch float-gentle" style="margin: 0 auto 12px;">
         <img
           src="../assets/img/mini satoru2.gif"
           onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
           alt="Satoru Gojo"
         />
       </div>
-      <span class="day-eyebrow">10 de Diciembre • Día 10 • Clímax</span>
-      <h1 class="day-title">Lo que Queda al Otro Lado del Cristal</h1>
+
+      <span class="day-eyebrow">10 de Diciembre • Día 10 • Edición Especial Rock 🎸⚡</span>
+      <h1 class="day-title">Frecuencia de Choque</h1>
       <p class="day-intro-lead">
-        Al caer la tarde después de la tormenta, el mundo soñado y la calle mojada chocan en el mismo andén. Sin ferias ni excusas: solo un tren a punto de pasar y una decisión que deja cicatriz 🌧️🚆
+        Se acabaron las excusas en la montaña: hoy las luces del escenario se encienden bajo la lluvia de diciembre, los amplificadores calientan y cada acorde marca el ritmo del encuentro con Manu.
       </p>
+
+      <!-- SELECTOR EN VIVO DE LAS 3 VARIANTES VISUALES/SONORAS -->
+      <div class="variant-switcher-bar" id="variantSwitcherBar">
+        <span class="variant-switcher-label">Estilo del día:</span>
+        <button type="button" class="variant-pill-btn active" data-variant="indie">🌧️ Opción A: Indie Nocturno</button>
+        <button type="button" class="variant-pill-btn" data-variant="unplugged">🕯️ Opción B: Unplugged</button>
+        <button type="button" class="variant-pill-btn" data-variant="arena">🔥 Opción C: Arena Eléctrica</button>
+      </div>
     </header>
 
-    <!-- NOVELA GRÁFICA CAPÍTULO 6 (120FPS ANIMATED FINALE) -->
-    <section class="drama-section-card" id="actChapter6">
+    <!-- ACTO 01: NOVELA GRÁFICA CINEMÁTICA — CAPÍTULO 6 -->
+    <section class="rock-section-card" id="actChapter6">
       <div style="text-align:center;">
-        <span class="sec-pill">Novela Gráfica 120fps • Capítulo 6 • Cierre Dramático</span>
+        <span class="sec-pill">Acto 01 • Escenario 120fps • Capítulo 6</span>
       </div>
-      <h2 class="sec-title">Capítulo 6: "Lo que Queda al Otro Lado del Cristal"</h2>
+      <h2 class="sec-title">Capítulo 6: «Prueba de Sonido Bajo la Lluvia»</h2>
       <p class="sec-desc">
-        Toca los diálogos para avanzar. Tus decisiones en los últimos compases cambian el desenlace del capítulo ⚡
+        Después de bajar de Monte Crumpit, la ciudad huele a asfalto mojado y neón cálido. Toca o desliza los diálogos para avanzar en la escena.
       </p>
 
-      <div class="cinema-screen-frame">
-        <div class="cinema-topbar">
-          <span style="color:#fda4af;">🚆 CAPÍTULO 6 • SIN RED DE SEGURIDAD</span>
-          <span style="color:#cbd5e1;" id="vnSceneCounter">Escena 1 / 16</span>
-          <span style="color:#7dd3fc;" id="vnPulseHud">💓 Pulso: 118 BPM</span>
+      <div class="stage-screen-frame">
+        <div class="stage-topbar">
+          <span style="color:var(--rock-primary);" id="vnArcLabel">🎸 DÍA 10 • SOUNDCHECK</span>
+          <span style="color:#e2e8f0;" id="vnSceneCounter">Escena 1 / 12</span>
+          <span style="color:var(--rock-accent);" id="vnDbHud">⚡ Sintonía: 60 dB</span>
         </div>
 
         <div class="vn-progress-track">
           <div class="vn-progress-fill" id="vnCap6Progress"></div>
         </div>
 
-        <div class="cinema-canvas-wrap">
+        <div class="stage-canvas-wrap">
           <canvas id="vnCap6Canvas" width="680" height="340"></canvas>
-          <div class="scene-location-badge" id="vnLocationTag">06:18 PM • Calle Mojada</div>
+          <div class="scene-location-badge" id="vnLocationTag">10 Dic • 07:40 PM • Entrada de Neón</div>
         </div>
 
         <div class="vn-dialogue-area" id="vnDialogueArea">
@@ -382,10 +688,70 @@
           <div class="vn-choices-stack" id="vnChoicesStack"></div>
         </div>
 
-        <div class="cinema-footer-controls">
+        <div class="stage-footer-controls">
           <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
-          <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal del Capítulo 6 en PNG">📸 Postal Día 10</button>
-          <button type="button" class="action-btn gold" id="vnNextBtn">Siguiente escena ▶</button>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button type="button" class="action-btn subtle" id="vnAutoBtn">▶ Auto</button>
+            <button type="button" class="action-btn subtle" id="vnSnapshotBtn">📸 Captura</button>
+          </div>
+          <button type="button" class="action-btn" id="vnNextBtn">Siguiente escena ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTO 02: PEDALERA DE EFECTOS (4 PEDALES INTERACTIVOS) -->
+    <section class="rock-section-card" id="actPedalboard">
+      <div style="text-align:center;">
+        <span class="sec-pill">Acto 02 • Pedalera de Efectos</span>
+      </div>
+      <h2 class="sec-title">Pisa los Pedales para Limpiar la Señal</h2>
+      <p class="sec-desc">
+        Cada pedal cambia la textura del acorde sintetizado y revela lo que pasa detrás del ruido cuando Manu está cerca. Activa los <strong>4 pedales</strong> para lograr la señal pura.
+      </p>
+
+      <div class="pedalboard-frame">
+        <div class="pedals-grid" id="pedalsGrid"></div>
+        <div class="pedal-readout-box" id="pedalReadoutBox">
+          <strong>Señal en espera:</strong> Toca cualquiera de los 4 pedales de arriba para encender su LED y escuchar su acorde.
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTO 03: SETLIST DE LA NOCHE & PASE VIP BACKSTAGE -->
+    <section class="rock-section-card" id="actSetlistVip">
+      <div style="text-align:center;">
+        <span class="sec-pill">Acto 03 • Setlist & Credencial VIP</span>
+      </div>
+      <h2 class="sec-title">Arma el Setlist Oficial de Hoy</h2>
+      <p class="sec-desc">
+        Elige hasta <strong>3 momentos</strong> para el repertorio de esta noche, escribe una nota tipo <em>encore</em> y descarga tu Pase Backstage All-Access en PNG.
+      </p>
+
+      <div class="setlist-builder-grid">
+        <div>
+          <div class="setlist-tracks-pool" id="setlistTracksPool"></div>
+          <div class="encore-note-box">
+            <label for="encoreNoteInput" style="font-size:0.78rem; font-weight:700; color:var(--rock-primary);">
+              🎤 Nota de Encore (aparecerá impresa en tu pase VIP):
+            </label>
+            <input
+              type="text"
+              id="encoreNoteInput"
+              class="encore-note-input"
+              maxlength="85"
+              placeholder="Ej. Que esta noche suene sin prisas y con buena música..."
+            />
+          </div>
+        </div>
+
+        <div class="vip-laminate-preview">
+          <div class="laminate-hole"></div>
+          <div class="laminate-title">ALL ACCESS • VIP</div>
+          <div style="font-size:0.7rem; color:#94a3b8; font-weight:700;">10 DE DICIEMBRE • MANU</div>
+          <div class="laminate-list" id="laminatePreviewList"></div>
+          <button type="button" class="action-btn" id="downloadVipPassBtn" style="width:100%; font-size:0.78rem;">
+            🎫 Descargar Pase VIP PNG
+          </button>
         </div>
       </div>
     </section>
@@ -407,7 +773,18 @@
     window.addEventListener('DOMContentLoaded', () => {
       if (document.body.classList.contains('is-under-construction')) return;
 
-      // ================= HIDPI & STORAGE =================
+      // =========================================================================
+      // 🎸 SLOT DE CANCIÓN PARA EL FINAL (AQUÍ PONES EL ARCHIVO CUANDO LO ELIJAS)
+      // =========================================================================
+      const AUDIO_CONFIG = {
+        tracks: [
+          '../assets/audio/dia10.mp3',   // <-- Reemplaza o guarda aquí la canción elegida al final
+          './assets/audio/dia10.mp3'
+        ],
+        volume: 0.54
+      };
+
+      // ================= UTILIDADES HIDPI & PERSISTENCIA =================
       const ENGINE_DPR = Math.min(window.devicePixelRatio || 1, 2);
       function setupHiDPICanvas(canvas, logicalW, logicalH) {
         canvas.width = Math.round(logicalW * ENGINE_DPR);
@@ -417,11 +794,35 @@
         return ctx;
       }
 
-      const DAY10_KEY = 'manu_dia10_cristal_2026_v1';
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = String(text || '').split(' ');
+        let line = '';
+        let currentY = y;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + ' ';
+          if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+            ctx.fillText(line.trim(), x, currentY);
+            line = words[n] + ' ';
+            currentY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line.trim()) {
+          ctx.fillText(line.trim(), x, currentY);
+          currentY += lineHeight;
+        }
+        return currentY;
+      }
+
+      const DAY10_KEY = 'manu_dia10_rock_v1';
       let day10State = {
+        variant: 'indie',
         cap6Completed: false,
         cap6Choices: [],
-        endingPath: 'sent' // 'sent' | 'deleted'
+        engagedPedals: [],
+        selectedTracks: [0, 1],
+        encoreNote: ''
       };
 
       try {
@@ -431,22 +832,59 @@
         }
       } catch (e) {}
 
+      const hudVariantLabel = document.getElementById('hudVariantLabel');
+      const hudSyncBadge = document.getElementById('hudSyncBadge');
+
+      const VARIANT_META = {
+        indie: { label: '🎸 Indie Nocturno', primary: '#fbbf24', secondary: '#38bdf8', accent: '#fb7185' },
+        unplugged: { label: '🕯️ Unplugged Acústico', primary: '#f59e0b', secondary: '#fde68a', accent: '#fb923c' },
+        arena: { label: '🔥 Arena Eléctrica', primary: '#fb7185', secondary: '#e2e8f0', accent: '#fbbf24' }
+      };
+
+      function updateSyncHUD() {
+        let pct = 0;
+        if (day10State.cap6Completed) pct += 40;
+        else if (day10State.cap6Choices.length > 0) pct += 20;
+        pct += Math.min(36, day10State.engagedPedals.length * 9);
+        if (day10State.selectedTracks.length >= 3) pct += 24;
+        else pct += day10State.selectedTracks.length * 8;
+
+        if (hudSyncBadge) {
+          hudSyncBadge.textContent = `⚡ Sintonía: ${Math.min(100, pct)}%`;
+        }
+      }
+
       function persistDay10() {
+        updateSyncHUD();
         try {
           localStorage.setItem(DAY10_KEY, JSON.stringify(day10State));
         } catch (e) {}
       }
 
-      function triggerBrowserDownload(url, filename) {
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+      function applyRockVariant(variantKey) {
+        const key = VARIANT_META[variantKey] ? variantKey : 'indie';
+        day10State.variant = key;
+        document.body.setAttribute('data-rock-variant', key);
+        if (hudVariantLabel) hudVariantLabel.textContent = VARIANT_META[key].label;
+
+        document.querySelectorAll('.variant-pill-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-variant') === key);
+        });
+        persistDay10();
       }
 
-      // ================= AUDIO DE FONDO + SONIDO DE TREN / LLUVIA =================
+      document.querySelectorAll('.variant-pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          startDayMusic();
+          const v = btn.getAttribute('data-variant');
+          applyRockVariant(v);
+          playGuitarChordSfx(v === 'arena' ? 'overdrive' : (v === 'unplugged' ? 'unplugged' : 'chorus'));
+        });
+      });
+
+      applyRockVariant(day10State.variant);
+
+      // ================= GESTOR DE AUDIO (MP3 OPCIONAL + SINTETIZADOR DE GUITARRA) =================
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
       const soundEngine = window.AnimeArtEngine ? AnimeArtEngine.sound : null;
@@ -454,31 +892,20 @@
       let isBgPlaying = false;
       let userPausedBg = false;
       let wantBgPlay = false;
-
-      const AUDIO_TRACKS = [
-        '../assets/audio/dia10.mp3',
-        '../assets/audio/dia9.mp3',
-        '../assets/audio/dreamon.mp3'
-      ];
-      let audioTrackIdx = 0;
+      let trackIdx = 0;
 
       dayBgMusic.addEventListener('error', () => {
-        if (audioTrackIdx + 1 < AUDIO_TRACKS.length) {
-          audioTrackIdx += 1;
-          dayBgMusic.src = AUDIO_TRACKS[audioTrackIdx];
+        if (trackIdx + 1 < AUDIO_CONFIG.tracks.length) {
+          trackIdx += 1;
+          dayBgMusic.src = AUDIO_CONFIG.tracks[trackIdx];
           dayBgMusic.load();
-          if (wantBgPlay && !userPausedBg) {
-            dayBgMusic.volume = 0.56;
-            dayBgMusic.play().then(() => {
-              isBgPlaying = true;
-              audioToggle.classList.add('playing');
-            }).catch(() => {});
-          }
         }
       });
 
-      dayBgMusic.src = AUDIO_TRACKS[0];
-      dayBgMusic.load();
+      if (AUDIO_CONFIG.tracks.length > 0) {
+        dayBgMusic.src = AUDIO_CONFIG.tracks[0];
+        dayBgMusic.load();
+      }
 
       function startDayMusic(e) {
         if (e && audioToggle && audioToggle.contains(e.target)) return;
@@ -487,7 +914,7 @@
         if (soundEngine && soundEngine.voiceGain) {
           soundEngine.voiceGain.gain.value = 0.16;
         }
-        dayBgMusic.volume = 0.56;
+        dayBgMusic.volume = AUDIO_CONFIG.volume;
         dayBgMusic.play().then(() => {
           isBgPlaying = true;
           audioToggle.classList.add('playing');
@@ -513,56 +940,68 @@
         }
       });
 
-      let trainAudioCtx = null;
-      function playTrainPassSound() {
+      let rockAudioCtx = null;
+      function withReadyRockAudio(cb) {
         if (userPausedBg) return;
         try {
-          if (!trainAudioCtx) {
+          if (!rockAudioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) trainAudioCtx = new Ctx();
+            if (Ctx) rockAudioCtx = new Ctx();
           }
-          if (!trainAudioCtx) return;
-          if (trainAudioCtx.state === 'suspended') trainAudioCtx.resume().catch(() => {});
-
-          const now = trainAudioCtx.currentTime;
-          const dur = 1.6;
-          const sr = trainAudioCtx.sampleRate;
-          const buf = trainAudioCtx.createBuffer(1, sr * dur, sr);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < data.length; i++) {
-            const env = Math.sin((i / data.length) * Math.PI);
-            data[i] = (Math.random() * 2 - 1) * env;
+          if (!rockAudioCtx) return;
+          if (rockAudioCtx.state === 'suspended') {
+            rockAudioCtx.resume().then(() => cb(rockAudioCtx)).catch(() => {});
+          } else {
+            cb(rockAudioCtx);
           }
-
-          const src = trainAudioCtx.createBufferSource();
-          src.buffer = buf;
-
-          const filter = trainAudioCtx.createBiquadFilter();
-          filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(180, now);
-          filter.frequency.exponentialRampToValueAtTime(420, now + 0.75);
-          filter.frequency.exponentialRampToValueAtTime(120, now + dur);
-
-          const gain = trainAudioCtx.createGain();
-          gain.gain.setValueAtTime(0.01, now);
-          gain.gain.linearRampToValueAtTime(0.24, now + 0.65);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-          src.connect(filter);
-          filter.connect(gain);
-          gain.connect(trainAudioCtx.destination);
-          src.start(now);
         } catch (e) {}
       }
 
-      // ================= MOTOR DE ANIMACIÓN 120FPS — CAPÍTULO 6 =================
+      function playGuitarChordSfx(mode = 'clean') {
+        withReadyRockAudio((ctx) => {
+          const now = ctx.currentTime;
+          const chordPresets = {
+            clean: { notes: [164.81, 246.94, 329.63, 392.00], type: 'triangle', gain: 0.12 },
+            chorus: { notes: [196.00, 293.66, 369.99, 440.00], type: 'sine', gain: 0.13 },
+            overdrive: { notes: [146.83, 220.00, 293.66, 349.23], type: 'sawtooth', gain: 0.08 },
+            unplugged: { notes: [220.00, 261.63, 329.63, 392.00], type: 'triangle', gain: 0.14 }
+          };
+          const preset = chordPresets[mode] || chordPresets.clean;
+
+          preset.notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const g = ctx.createGain();
+
+            osc.type = preset.type;
+            osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(mode === 'overdrive' ? 1600 : 2400, now + idx * 0.045);
+
+            g.gain.setValueAtTime(0.0001, now + idx * 0.045);
+            g.gain.linearRampToValueAtTime(preset.gain, now + idx * 0.045 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 1.15);
+
+            osc.connect(filter);
+            filter.connect(g);
+            g.connect(ctx.destination);
+
+            osc.start(now + idx * 0.045);
+            osc.stop(now + idx * 0.045 + 1.2);
+          });
+        });
+      }
+
+      // ================= ACTO 01: NOVELA GRÁFICA 120FPS — CAPÍTULO 6 =================
       const vnCap6Canvas = document.getElementById('vnCap6Canvas');
       const VN_W = 680;
       const VN_H = 340;
       const vnCtx = setupHiDPICanvas(vnCap6Canvas, VN_W, VN_H);
 
+      const vnArcLabel = document.getElementById('vnArcLabel');
       const vnSceneCounter = document.getElementById('vnSceneCounter');
-      const vnPulseHud = document.getElementById('vnPulseHud');
+      const vnDbHud = document.getElementById('vnDbHud');
       const vnCap6Progress = document.getElementById('vnCap6Progress');
       const vnLocationTag = document.getElementById('vnLocationTag');
       const vnDialogueArea = document.getElementById('vnDialogueArea');
@@ -572,699 +1011,295 @@
       const vnChoicesStack = document.getElementById('vnChoicesStack');
       const vnPrevBtn = document.getElementById('vnPrevBtn');
       const vnNextBtn = document.getElementById('vnNextBtn');
+      const vnAutoBtn = document.getElementById('vnAutoBtn');
       const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
 
-      const anim = {
+      const stageAnim = {
         time: 0,
         pointerX: 0,
-        pointerY: 0,
         targetPointerX: 0,
-        targetPointerY: 0,
-        camZoom: 1.0,
-        targetZoom: 1.0,
-        shake: 0,
-        blinkTimer: 2.0,
-        blinkAmount: 0,
-        fadeAlpha: 0,
-        trainX: -980,
-        trainSpeed: 0,
-        rain: Array.from({ length: 75 }, (_, i) => ({
+        sparks: Array.from({ length: 42 }, (_, i) => ({
+          x: (i * 59) % VN_W,
+          y: (i * 43) % VN_H,
+          vy: 26 + (i % 4) * 14,
+          r: 1.3 + (i % 3) * 0.7,
+          phase: i * 0.8
+        })),
+        rain: Array.from({ length: 55 }, (_, i) => ({
           x: (i * 47) % VN_W,
           y: (i * 61) % VN_H,
-          len: 12 + (i % 5) * 4,
-          spd: 290 + (i % 4) * 55,
-          layer: i % 3
+          len: 12 + (i % 3) * 5,
+          spd: 290 + (i % 4) * 50
         }))
       };
 
       vnCap6Canvas.addEventListener('pointermove', (e) => {
         const rect = vnCap6Canvas.getBoundingClientRect();
-        anim.targetPointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        anim.targetPointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        stageAnim.targetPointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       });
       vnCap6Canvas.addEventListener('pointerleave', () => {
-        anim.targetPointerX = 0;
-        anim.targetPointerY = 0;
+        stageAnim.targetPointerX = 0;
       });
 
-      function rRect(ctx, x, y, w, h, r) {
-        const rad = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + rad, y);
-        ctx.arcTo(x + w, y, x + w, y + h, rad);
-        ctx.arcTo(x + w, y + h, x, y + h, rad);
-        ctx.arcTo(x, y + h, x, y, rad);
-        ctx.arcTo(x, y, x + w, y, rad);
-        ctx.closePath();
-      }
-
-      function drawMaleDusk(ctx, cx, cy, scale, expr, speaking, lookX, lookY, t, blink, windBoost = 1) {
-        const breath = Math.sin(t * 2.6) * 1.8;
-        const hairWind = Math.sin(t * 4.5) * 4.5 * windBoost;
-        ctx.save();
-        ctx.translate(cx, cy + breath);
-        ctx.scale(scale, scale);
-
-        // Abrigo oscuro húmedo con cuello levantado
-        ctx.fillStyle = '#090d1a';
-        ctx.strokeStyle = '#020617';
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.moveTo(-66, 134);
-        ctx.bezierCurveTo(-62, 64, -48, 36, -26, 28);
-        ctx.lineTo(26, 28);
-        ctx.bezierCurveTo(48, 36, 62, 64, 66, 134);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Luz fría de farola / tren en el borde
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.52)';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(-60, 118);
-        ctx.bezierCurveTo(-56, 62, -46, 38, -25, 30);
-        ctx.stroke();
-
-        // Cuello
-        ctx.fillStyle = '#c49886';
-        ctx.fillRect(-9, 10, 18, 20);
-
-        // Cabeza
-        ctx.fillStyle = '#64748b';
-        ctx.beginPath();
-        ctx.arc(0, -14, 30, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#dfbaaa';
-        ctx.strokeStyle = '#5c3a30';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(-26, -24);
-        ctx.bezierCurveTo(-27, -6, -22, 10, -8, 18);
-        ctx.quadraticCurveTo(4, 24, 12, 22);
-        ctx.quadraticCurveTo(22, 18, 25, 6);
-        ctx.bezierCurveTo(28, -6, 27, -20, 24, -28);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Ojos
-        [[-7, -5], [13, -5]].forEach(([ex, ey], idx) => {
-          const erx = idx === 0 ? 4.6 : 5.4;
-          const baseEry = expr === 'shock' ? 5.8 : (expr === 'bitter' ? 3.8 : 4.4);
-          const ery = Math.max(0.6, baseEry * (1 - blink));
-
-          ctx.fillStyle = '#f8fafc';
-          ctx.beginPath();
-          ctx.ellipse(ex, ey, erx, ery, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (blink < 0.75) {
-            ctx.fillStyle = '#0284c7';
-            ctx.beginPath();
-            ctx.arc(ex + lookX, ey + lookY, ery * 0.62, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#090d1a';
-            ctx.beginPath();
-            ctx.arc(ex + lookX, ey + lookY, ery * 0.3, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(ex + lookX + 1.1, ey + lookY - 1.2, 1.2, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          // Cejas tensas
-          ctx.strokeStyle = '#1e293b';
-          ctx.lineWidth = 1.9;
-          ctx.beginPath();
-          if (expr === 'tense' || expr === 'grim') {
-            ctx.moveTo(ex - erx, ey - baseEry - (idx === 0 ? 3.4 : 1.0));
-            ctx.lineTo(ex + erx, ey - baseEry - (idx === 0 ? 1.0 : 3.4));
-          } else {
-            ctx.moveTo(ex - erx, ey - baseEry - 2.4);
-            ctx.lineTo(ex + erx, ey - baseEry - 2.4);
-          }
-          ctx.stroke();
-        });
-
-        // Boca
-        ctx.strokeStyle = '#5c3a30';
-        ctx.lineWidth = 1.6;
-        const mOpen = speaking ? (0.35 + 0.65 * Math.abs(Math.sin(t * 16))) : 0;
-        if (mOpen > 0.2) {
-          ctx.fillStyle = '#7f1d1d';
-          ctx.beginPath();
-          ctx.ellipse(5, 11.5, 3.2, 1.3 + mOpen * 1.8, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        } else if (expr === 'bitter') {
-          ctx.beginPath();
-          ctx.moveTo(0, 12.2);
-          ctx.quadraticCurveTo(6, 10.6, 12, 12.4);
-          ctx.stroke();
-        } else {
-          ctx.beginPath();
-          ctx.moveTo(0, 12);
-          ctx.lineTo(10, 11.8);
-          ctx.stroke();
-        }
-
-        // Cabello plateado agitado por la ráfaga del tren
-        ctx.fillStyle = '#cbd5e1';
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(-29, -12);
-        ctx.bezierCurveTo(-32, -38, -14, -52, 4, -51);
-        ctx.bezierCurveTo(22, -50, 31, -35, 28, -12);
-        ctx.lineTo(20 + hairWind * 0.5, -18);
-        ctx.lineTo(13 + hairWind * 0.35, -10);
-        ctx.lineTo(5, -20);
-        ctx.lineTo(-3 - hairWind * 0.35, -9);
-        ctx.lineTo(-12, -19);
-        ctx.lineTo(-21 - hairWind * 0.5, -10);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.restore();
-      }
-
-      // Silueta distante de Ella al otro lado del andén (real, sin brillo dorado)
-      function drawDistantEllaPlatform(ctx, cx, cy, scale, t) {
-        const hairSway = Math.sin(t * 3.8) * 3.5;
-        ctx.save();
-        ctx.translate(cx, cy + Math.sin(t * 2.2) * 1.2);
-        ctx.scale(scale, scale);
-
-        ctx.fillStyle = '#090d1a';
-        ctx.beginPath();
-        ctx.moveTo(-22, -22);
-        ctx.bezierCurveTo(-30, 15, -28 + hairSway, 58, -18 + hairSway, 95);
-        ctx.lineTo(20 + hairSway, 95);
-        ctx.bezierCurveTo(28 + hairSway, 56, 26, 15, 20, -22);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#1e293b';
-        ctx.beginPath();
-        ctx.moveTo(-36, 120);
-        ctx.bezierCurveTo(-32, 54, -24, 34, -14, 28);
-        ctx.lineTo(14, 28);
-        ctx.bezierCurveTo(24, 34, 32, 54, 36, 120);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#d8b4a4';
-        ctx.beginPath();
-        ctx.arc(0, -4, 17, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Pequeño brillo frío de su teléfono en la mano
-        ctx.fillStyle = 'rgba(186, 230, 253, 0.7)';
-        ctx.fillRect(-16, 48, 8, 12);
-
-        ctx.restore();
-      }
-
-      function drawRainLayers(ctx, t, intensity = 1) {
-        ctx.strokeStyle = `rgba(186, 230, 253, ${0.26 * intensity})`;
-        for (let i = 0; i < anim.rain.length; i++) {
-          const r = anim.rain[i];
-          ctx.lineWidth = r.layer === 2 ? 1.5 : 1.0;
-          ctx.beginPath();
-          ctx.moveTo(r.x, r.y);
-          ctx.lineTo(r.x - 4 - r.layer, r.y + r.len);
-          ctx.stroke();
-        }
-      }
-
-      function renderChapter6Frame(sc, active, isSpeaking, dt) {
-        const t = anim.time;
-        const px = anim.pointerX;
-        const py = anim.pointerY;
+      function renderRockStageFrame(sc, isSpeaking, dt, dbLevel) {
+        const t = stageAnim.time;
+        const px = stageAnim.pointerX;
+        const meta = VARIANT_META[day10State.variant] || VARIANT_META.indie;
 
         vnCtx.save();
         vnCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
 
-        vnCtx.translate(VN_W * 0.5, VN_H * 0.5);
-        vnCtx.scale(anim.camZoom, anim.camZoom);
-        vnCtx.translate(-VN_W * 0.5, -VN_H * 0.5);
+        const bg = vnCtx.createLinearGradient(0, 0, 0, VN_H);
+        bg.addColorStop(0, '#04060d');
+        bg.addColorStop(0.55, '#0d1324');
+        bg.addColorStop(1, '#060912');
+        vnCtx.fillStyle = bg;
+        vnCtx.fillRect(0, 0, VN_W, VN_H);
 
-        if (anim.shake > 0.2) {
-          vnCtx.translate((Math.random() - 0.5) * anim.shake, (Math.random() - 0.5) * anim.shake);
-          anim.shake *= Math.pow(0.05, dt);
-        }
-
-        vnCtx.clearRect(-20, -20, VN_W + 40, VN_H + 40);
-
-        const art = sc.art;
-        const expr = active.expr || sc.expr || 'tense';
-
-        if (art === 'rain_dusk_street') {
-          // 1. Calle mojada al anochecer con reflejos neón y lluvia en movimiento
-          const sky = vnCtx.createLinearGradient(0, 0, 0, VN_H);
-          sky.addColorStop(0, '#040712');
-          sky.addColorStop(0.58, '#0f172a');
-          sky.addColorStop(1, '#070b18');
-          vnCtx.fillStyle = sky;
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Farola parpadeando suavemente a la izquierda
-          const lampPulse = 0.8 + 0.2 * Math.sin(t * 9);
-          const lampGlow = vnCtx.createRadialGradient(115 - px * 10, 62, 6, 115 - px * 10, 62, 165);
-          lampGlow.addColorStop(0, `rgba(125, 211, 252, ${0.26 * lampPulse})`);
-          lampGlow.addColorStop(1, 'rgba(125, 211, 252, 0)');
-          vnCtx.fillStyle = lampGlow;
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Asfalto mojado con reflejos verticales ondulantes
-          vnCtx.fillStyle = '#060a16';
-          vnCtx.fillRect(0, 248, VN_W, 92);
-          for (let r = 0; r < 14; r++) {
-            const rx = 40 + r * 48 + Math.sin(t * 3 + r) * 4;
-            vnCtx.fillStyle = r % 3 === 0 ? 'rgba(251, 113, 133, 0.16)' : 'rgba(56, 189, 248, 0.14)';
-            vnCtx.fillRect(rx, 256 + (r % 3) * 14, 24, 3);
-          }
-
-          drawMaleDusk(vnCtx, 310 + px * 6, 204, 1.03, expr, isSpeaking, 1.4, 0.3, t, anim.blinkAmount, 1.2);
-          drawRainLayers(vnCtx, t, 1.1);
-        } else if (art === 'platform_sighting') {
-          // 2. Andén de estación: Él en primer plano, Ella al otro lado de las vías bajo lluvia
-          vnCtx.fillStyle = '#040712';
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Marquesina del andén opuesto con luces frías
-          vnCtx.fillStyle = '#0d1428';
-          vnCtx.fillRect(360 - px * 12, 56, 290, 12);
-          [410, 505, 600].forEach((lx) => {
-            const cone = vnCtx.createLinearGradient(lx - px * 12, 68, lx - px * 12, 250);
-            cone.addColorStop(0, 'rgba(186, 230, 253, 0.18)');
-            cone.addColorStop(1, 'rgba(186, 230, 253, 0)');
-            vnCtx.fillStyle = cone;
-            vnCtx.beginPath();
-            vnCtx.moveTo(lx - 14 - px * 12, 68);
-            vnCtx.lineTo(lx + 14 - px * 12, 68);
-            vnCtx.lineTo(lx + 54 - px * 12, 250);
-            vnCtx.lineTo(lx - 54 - px * 12, 250);
-            vnCtx.closePath();
-            vnCtx.fill();
-          });
-
-          // Ella al otro lado de las vías
-          drawDistantEllaPlatform(vnCtx, 515 - px * 10, 178, 0.82, t);
-
-          // Vías férreas en medio
-          vnCtx.fillStyle = '#02040a';
-          vnCtx.fillRect(0, 252, VN_W, 88);
-          vnCtx.strokeStyle = '#334155';
-          vnCtx.lineWidth = 2;
+        // Reflectores superiores del escenario
+        vnCtx.save();
+        vnCtx.globalCompositeOperation = 'lighter';
+        const beamPositions = [150 - px * 12, 340 - px * 8, 530 - px * 12];
+        beamPositions.forEach((bx, idx) => {
+          const sway = Math.sin(t * 1.2 + idx * 1.4) * 38;
+          const beamColor = idx === 1 ? meta.primary : (idx === 0 ? meta.secondary : meta.accent);
+          const grad = vnCtx.createLinearGradient(bx, 0, bx + sway, VN_H);
+          grad.addColorStop(0, beamColor + '44');
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          vnCtx.fillStyle = grad;
           vnCtx.beginPath();
-          vnCtx.moveTo(0, 272);
-          vnCtx.lineTo(VN_W, 272);
-          vnCtx.moveTo(0, 294);
-          vnCtx.lineTo(VN_W, 294);
-          vnCtx.stroke();
-
-          // Él en el borde del andén cercano
-          drawMaleDusk(vnCtx, 185 + px * 6, 204, 1.06, expr, isSpeaking, 2.5, -0.2, t, anim.blinkAmount, 1.1);
-          drawRainLayers(vnCtx, t, 1.0);
-        } else if (art === 'glass_reflection') {
-          // 3. Mampara de cristal mojado separando ambos mundos + faro de tren acercándose
-          vnCtx.fillStyle = '#040713';
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Faro lejano del tren pulsando en la oscuridad del túnel
-          const headGlow = 0.25 + 0.25 * Math.sin(t * 8);
-          const trainLight = vnCtx.createRadialGradient(540, 175, 4, 540, 175, 160);
-          trainLight.addColorStop(0, `rgba(254, 240, 138, ${headGlow + 0.35})`);
-          trainLight.addColorStop(1, 'rgba(254, 240, 138, 0)');
-          vnCtx.fillStyle = trainLight;
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          drawDistantEllaPlatform(vnCtx, 495 - px * 8, 182, 0.86, t);
-
-          // Cristal divisor vertical con gotas resbalando
-          vnCtx.fillStyle = 'rgba(125, 211, 252, 0.08)';
-          vnCtx.fillRect(338, 0, 8, VN_H);
-          vnCtx.strokeStyle = 'rgba(186, 230, 253, 0.42)';
-          vnCtx.lineWidth = 2;
-          vnCtx.beginPath();
-          vnCtx.moveTo(342, 0);
-          vnCtx.lineTo(342, VN_H);
-          vnCtx.stroke();
-
-          drawMaleDusk(vnCtx, 195 + px * 5, 204, 1.08, expr, isSpeaking, 2.4, 0, t, anim.blinkAmount, 1.2);
-          drawRainLayers(vnCtx, t, 1.2);
-        } else if (art === 'phone_rain_decision') {
-          // 4. Teléfono bajo la lluvia: mensaje escrito vs reclamos entrantes
-          vnCtx.fillStyle = '#030612';
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          drawMaleDusk(vnCtx, 195 + px * 5, 204, 1.06, expr, isSpeaking, 2.1, 0.5, t, anim.blinkAmount, 1.1);
-
-          // Smartphone iluminado
-          vnCtx.fillStyle = '#1e293b';
-          rRect(vnCtx, 382, 42, 172, 258, 22);
-          vnCtx.fill();
-          vnCtx.fillStyle = '#070b1a';
-          rRect(vnCtx, 391, 54, 154, 234, 16);
-          vnCtx.fill();
-
-          vnCtx.font = '700 10px monospace';
-          vnCtx.textAlign = 'left';
-          vnCtx.fillStyle = '#fda4af';
-          vnCtx.fillText('18:46 • TREN EN 30 SEG', 403, 76);
-
-          // Mensaje listo para enviar
-          vnCtx.fillStyle = 'rgba(56, 189, 248, 0.16)';
-          rRect(vnCtx, 401, 142, 134, 88, 12);
-          vnCtx.fill();
-          vnCtx.strokeStyle = '#38bdf8';
-          vnCtx.lineWidth = 1.4;
-          rRect(vnCtx, 401, 142, 134, 88, 12);
-          vnCtx.stroke();
-
-          vnCtx.font = '600 9.5px sans-serif';
-          vnCtx.fillStyle = '#f8fafc';
-          vnCtx.fillText('"No quiero seguir', 409, 164);
-          vnCtx.fillText('inventándote en mi', 409, 180);
-          vnCtx.fillText('cabeza. Si tienes', 409, 196);
-          vnCtx.fillText('cinco minutos, dime."', 409, 212);
-
-          // Botón enviar pulsando
-          const btnGlow = 0.65 + 0.35 * Math.sin(t * 6);
-          vnCtx.fillStyle = `rgba(244, 63, 94, ${btnGlow})`;
-          rRect(vnCtx, 401, 242, 134, 30, 9);
-          vnCtx.fill();
-          vnCtx.font = '700 10px sans-serif';
-          vnCtx.textAlign = 'center';
-          vnCtx.fillStyle = '#ffffff';
-          vnCtx.fillText('ENVIAR AHORA ➤', 468, 261);
-
-          drawRainLayers(vnCtx, t, 1.15);
-        } else if (art === 'train_passing_strobe') {
-          // 5. CLÍMAX CINÉTICO 120FPS: EL TREN CRUZA A TODA VELOCIDAD ENTRE AMBOS
-          vnCtx.fillStyle = '#03050e';
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Tren cruzando horizontalmente con ventanas iluminadas
-          const tx = anim.trainX;
-          vnCtx.fillStyle = '#0f172a';
-          vnCtx.fillRect(tx, 74, 920, 178);
-          vnCtx.fillStyle = '#38bdf8';
-          vnCtx.fillRect(tx, 162, 920, 6);
-
-          for (let w = 0; w < 11; w++) {
-            const wx = tx + 34 + w * 82;
-            vnCtx.fillStyle = 'rgba(254, 243, 199, 0.85)';
-            rRect(vnCtx, wx, 96, 56, 48, 6);
-            vnCtx.fill();
-
-            // Haz de luz proyectado desde cada ventana del tren
-            vnCtx.fillStyle = 'rgba(253, 224, 71, 0.08)';
-            vnCtx.beginPath();
-            vnCtx.moveTo(wx, 144);
-            vnCtx.lineTo(wx + 56, 144);
-            vnCtx.lineTo(wx + 80, VN_H);
-            vnCtx.lineTo(wx - 24, VN_H);
-            vnCtx.closePath();
-            vnCtx.fill();
-          }
-
-          // Él en primer plano golpeado por la ráfaga de aire del tren
-          drawMaleDusk(vnCtx, 230, 208, 1.12, 'shock', isSpeaking, 2.2, -0.2, t, anim.blinkAmount, 2.4);
-          drawRainLayers(vnCtx, t, 1.4);
-        } else {
-          // 6. final_empty_platform: EL TREN SE VA, EL ANDÉN OPUESTO ESTÁ VACÍO (FINAL DRAMÁTICO)
-          const isSent = day10State.endingPath === 'sent';
-          const bg = vnCtx.createLinearGradient(0, 0, 0, VN_H);
-          bg.addColorStop(0, '#02040b');
-          bg.addColorStop(0.6, '#0a0f22');
-          bg.addColorStop(1, '#050814');
-          vnCtx.fillStyle = bg;
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-          // Andén opuesto completamente vacío bajo la luz fría
-          vnCtx.fillStyle = '#0d1428';
-          vnCtx.fillRect(365 - px * 10, 58, 285, 10);
-          const emptyCone = vnCtx.createLinearGradient(505, 68, 505, 250);
-          emptyCone.addColorStop(0, 'rgba(125, 211, 252, 0.16)');
-          emptyCone.addColorStop(1, 'rgba(125, 211, 252, 0)');
-          vnCtx.fillStyle = emptyCone;
-          vnCtx.beginPath();
-          vnCtx.moveTo(485, 68);
-          vnCtx.lineTo(525, 68);
-          vnCtx.lineTo(575, 250);
-          vnCtx.lineTo(435, 250);
+          vnCtx.moveTo(bx - 12, 0);
+          vnCtx.lineTo(bx + 12, 0);
+          vnCtx.lineTo(bx + sway + 95, VN_H);
+          vnCtx.lineTo(bx + sway - 95, VN_H);
           vnCtx.closePath();
           vnCtx.fill();
+        });
+        vnCtx.restore();
 
-          // Luces rojas traseras del tren alejándose en la niebla
-          const tailGlow = vnCtx.createRadialGradient(625, 195, 2, 625, 195, 75);
-          tailGlow.addColorStop(0, 'rgba(244, 63, 94, 0.55)');
-          tailGlow.addColorStop(1, 'rgba(244, 63, 94, 0)');
-          vnCtx.fillStyle = tailGlow;
-          vnCtx.fillRect(520, 120, 160, 140);
+        // Escenario y amplificadores al fondo
+        vnCtx.fillStyle = '#080c16';
+        vnCtx.fillRect(0, 258, VN_W, VN_H - 258);
 
-          // Vías mojadas
-          vnCtx.fillStyle = '#02040a';
-          vnCtx.fillRect(0, 252, VN_W, 88);
+        // Torres de amplificadores + barras de ecualizador animadas
+        [[64, 178], [548, 178]].forEach(([ax, ay], ampIdx) => {
+          vnCtx.fillStyle = '#0b0f19';
+          vnCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+          vnCtx.lineWidth = 1.5;
+          vnCtx.fillRect(ax - px * 5, ay, 68, 82);
+          vnCtx.strokeRect(ax - px * 5, ay, 68, 82);
 
-          // Él solo en el andén con el teléfono en la mano
-          drawMaleDusk(vnCtx, 210 + px * 5, 204, 1.06, isSent ? 'tense' : 'bitter', isSpeaking, 2.0, 0.4, t, anim.blinkAmount, 1.0);
-
-          // Indicador sutil en esquina inferior derecha del estado final del teléfono
-          vnCtx.fillStyle = 'rgba(9, 14, 33, 0.9)';
-          rRect(vnCtx, 430, 274, 224, 42, 10);
-          vnCtx.fill();
-          vnCtx.strokeStyle = isSent ? '#38bdf8' : '#fb7185';
-          vnCtx.lineWidth = 1.3;
-          rRect(vnCtx, 430, 274, 224, 42, 10);
+          // Cono de parlante pulsante
+          const pulse = isSpeaking ? (1 + Math.sin(t * 18 + ampIdx) * 0.08) : (1 + Math.sin(t * 4) * 0.03);
+          vnCtx.strokeStyle = meta.primary;
+          vnCtx.lineWidth = 2;
+          vnCtx.beginPath();
+          vnCtx.arc(ax + 34 - px * 5, ay + 44, 21 * pulse, 0, Math.PI * 2);
           vnCtx.stroke();
+        });
 
-          vnCtx.font = '700 10px monospace';
-          vnCtx.textAlign = 'left';
-          vnCtx.fillStyle = isSent ? '#7dd3fc' : '#fda4af';
-          vnCtx.fillText(isSent ? '✓ ENVIADO • 18:47 (SIN LEER)' : '✕ BORRADOR ELIMINADO • 18:47', 442, 299);
-
-          drawRainLayers(vnCtx, t, 1.25);
+        // Ecualizador central sutil en el fondo
+        for (let b = 0; b < 24; b++) {
+          const energy = isSpeaking ? 26 : 12;
+          const bh = 6 + Math.abs(Math.sin(t * 4.5 + b * 0.6)) * energy;
+          vnCtx.fillStyle = b % 2 === 0 ? meta.primary + '38' : meta.secondary + '2e';
+          vnCtx.fillRect(190 + b * 12.5, 254 - bh, 7, bh);
         }
 
-        if (anim.fadeAlpha > 0.01) {
-          vnCtx.fillStyle = `rgba(3, 5, 14, ${anim.fadeAlpha})`;
-          vnCtx.fillRect(0, 0, VN_W, VN_H);
-          anim.fadeAlpha = Math.max(0, anim.fadeAlpha - dt * 2.8);
+        // Siluetas estilizadas de Él (con guitarra) y Ella en escena
+        const showElla = sc.art !== 'solo_soundcheck';
+        const elX = showElla ? (265 + px * 5) : (340 + px * 5);
+
+        // Guitarra eléctrica cruzada sobre Él
+        vnCtx.save();
+        vnCtx.translate(elX, 206);
+        vnCtx.rotate(-0.32);
+        vnCtx.fillStyle = meta.accent;
+        vnCtx.strokeStyle = '#ffffff';
+        vnCtx.lineWidth = 1.3;
+        vnCtx.beginPath();
+        vnCtx.ellipse(0, 0, 26, 17, 0, 0, Math.PI * 2);
+        vnCtx.fill();
+        vnCtx.stroke();
+        vnCtx.fillStyle = '#cbd5e1';
+        vnCtx.fillRect(22, -3, 44, 6);
+        vnCtx.restore();
+
+        // Cabeza y abrigo oscuro de Él
+        vnCtx.fillStyle = '#0f172a';
+        vnCtx.beginPath();
+        vnCtx.arc(elX, 245, 38, Math.PI, 0);
+        vnCtx.fill();
+        vnCtx.fillStyle = '#e2c0b0';
+        vnCtx.beginPath();
+        vnCtx.arc(elX, 174, 17, 0, Math.PI * 2);
+        vnCtx.fill();
+        vnCtx.fillStyle = '#cbd5e1';
+        vnCtx.beginPath();
+        vnCtx.arc(elX, 168, 18, Math.PI, 0);
+        vnCtx.fill();
+
+        if (showElla) {
+          const ellaX = 415 + px * 5;
+          vnCtx.fillStyle = '#4c0519';
+          vnCtx.beginPath();
+          vnCtx.arc(ellaX, 248, 34, Math.PI, 0);
+          vnCtx.fill();
+          vnCtx.fillStyle = '#18131c';
+          vnCtx.beginPath();
+          vnCtx.arc(ellaX, 178, 19, 0, Math.PI * 2);
+          vnCtx.fill();
+          vnCtx.fillStyle = '#f0cdbe';
+          vnCtx.beginPath();
+          vnCtx.arc(ellaX, 180, 15, 0, Math.PI * 2);
+          vnCtx.fill();
         }
+
+        // Lluvia fina si está en variante Indie, o chispas doradas en Unplugged/Arena
+        if (day10State.variant === 'indie') {
+          vnCtx.strokeStyle = 'rgba(186, 230, 253, 0.28)';
+          vnCtx.lineWidth = 1.1;
+          stageAnim.rain.forEach((r) => {
+            vnCtx.beginPath();
+            vnCtx.moveTo(r.x, r.y);
+            vnCtx.lineTo(r.x - 4, r.y + r.len);
+            vnCtx.stroke();
+          });
+        } else {
+          stageAnim.sparks.forEach((sp) => {
+            const alpha = 0.35 + 0.55 * Math.abs(Math.sin(t * 2.4 + sp.phase));
+            vnCtx.fillStyle = day10State.variant === 'arena'
+              ? `rgba(251, 113, 133, ${alpha})`
+              : `rgba(251, 191, 36, ${alpha})`;
+            vnCtx.beginPath();
+            vnCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+            vnCtx.fill();
+          });
+        }
+
+        // Medidor de decibelios en esquina superior izquierda
+        vnCtx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+        vnCtx.fillStyle = meta.primary;
+        vnCtx.textAlign = 'left';
+        vnCtx.fillText(`NIVEL DE ESCENA: ${dbLevel} dB`, 18, 26);
 
         vnCtx.restore();
       }
 
       const VN_EPISODE_6 = [
         {
-          art: 'rain_dusk_street',
-          expr: 'tense',
-          zoom: 1.0,
-          pulse: 112,
-          location: '10 Dic • 06:18 PM • Calle Mojada',
+          art: 'solo_soundcheck',
+          location: '10 Dic • 07:40 PM • Prueba de Sonido',
           speaker: 'Narrador', role: 'narrador',
-          text: '«El aguacero de la madrugada dejó la ciudad empapada y gris. Lleva cuarenta y ocho horas sosteniendo el trabajo a pulso, pero por dentro sigue arrastrando el corte seco de aquella feria que se rompió en su cuarto.»'
+          text: '«Se acabó el silencio de la montaña. Bajo las luces cálidas de un escenario recién encendido, Él ajusta las clavijas de una guitarra mientras la ciudad afuera termina de secarse tras la lluvia.»'
         },
         {
-          art: 'rain_dusk_street',
-          expr: 'bitter',
-          zoom: 1.04,
-          pulse: 116,
-          location: 'Sin Refugio',
+          art: 'solo_soundcheck',
+          location: 'Afinando Acordes',
           speaker: 'Él', role: 'el',
-          text: '«Dos días diciéndome que ya se me pasó, que solo fue cansancio… y basta que caiga la tarde para volver a buscarla entre la gente como un idiota.»'
+          text: '«Ayer me escondí detrás de mil excusas para no admitir lo que me pasa cuando estás cerca. Hoy no hay cueva ni libreto: solo quiero que esta noche suene real.»'
         },
         {
-          art: 'platform_sighting',
-          expr: 'shock',
-          zoom: 1.03,
-          pulse: 134,
-          location: '06:34 PM • Estación Central',
+          art: 'duet_stage',
+          location: '08:15 PM • Entrada de Neón',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Al cruzar hacia el andén cubierto, se detiene en seco. Al otro lado de las vías, bajo la luz blanca de la marquesina y sin ninguna música de fondo, está Ella mirando la pantalla de su teléfono.»'
+          text: '«La puerta del local se abre dejando entrar un destello ámbar de la calle. Ella aparece sacudiéndose las últimas gotas de lluvia del abrigo, con esa sonrisa que desarma cualquier ensayo previo.»'
         },
         {
-          art: 'platform_sighting',
-          expr: 'tense',
-          zoom: 1.06,
-          pulse: 140,
-          location: 'Distancia Real',
-          speaker: 'Él', role: 'el',
-          text: '«No hay rueda gigante, ni farolitos, ni nadie escribiéndonos el diálogo. Está a veinte metros… y entre ese andén y este hay más distancia que en todo el sueño junto.»'
+          art: 'duet_stage',
+          location: 'Frente a Frente',
+          speaker: 'Ella', role: 'ella',
+          text: '«Así que aquí era donde se escondía el Grinch cuando bajaba de la montaña… Con amplificadores y todo.»'
         },
         {
-          art: 'glass_reflection',
-          expr: 'tense',
-          zoom: 1.08,
-          pulse: 144,
-          location: '06:38 PM • Mampara de Cristal',
-          speaker: 'Reflejo', role: 'reflejo',
-          text: '«“Mírala bien. No es la versión que te sonreía en tu cabeza: tiene prisa, tiene su propia vida y está a un tren de irse. Si te quedas callado hoy, todo lo que viviste estos diez días habrá sido solo miedo disfrazado.”»'
-        },
-        {
-          art: 'glass_reflection',
-          expr: 'bitter',
-          zoom: 1.07,
-          pulse: 146,
-          location: 'Decisión 01 • El Muro',
+          art: 'duet_stage',
+          location: 'Decisión 01 • El Primer Acorde',
           speaker: 'Narrador', role: 'narrador',
-          text: 'El túnel empieza a vibrar con el anuncio del próximo tren. Ella guarda su teléfono en el abrigo y da un paso hacia la línea amarilla. ¿Qué hace Él?',
+          text: 'Él sostiene la púa entre los dedos mientras Ella se acerca al borde del escenario. ¿Cómo rompe el hielo?',
           choices: [
             {
-              label: '📱 Sacar el teléfono con los dedos helados antes de que entre el tren al andén',
-              tag: 'Sacó el teléfono dispuesto a romper el silencio',
+              label: '🎸 Tocar un acorde limpio y decirle que toda la prueba de sonido era solo para recibirla',
+              tag: 'Abrió la noche con un acorde dedicado directamente a Ella',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«Si vuelvo a irme sin hacer nada, esta noche no voy a poder ni mirarme en el vidrio.»',
-              replyExpr: 'tense',
-              pulseDelta: 12
+              replyText: '«Estaba afinando esto para cuando cruzaras esa puerta. Bienvenida al concierto privado, Manu.»',
+              dbDelta: 12
             },
             {
-              label: '🧊 Aferrarse a la baranda sabiendo que cualquier palabra puede arruinarlo todo',
-              tag: 'Dudó ante el riesgo de romper la poca calma que quedaba',
+              label: '😏 Reírse y entregarle el pase VIP diciendo que hoy ella manda en el repertorio',
+              tag: 'Le entregó el control total del setlist de la noche',
               replySpeaker: 'Él',
               replyRole: 'el',
-              replyText: '«¿Y si cruzar esa línea es precisamente lo que termina de romper lo poco que existe entre los dos?»',
-              replyExpr: 'bitter',
-              pulseDelta: 8
+              replyText: '«Hoy se toca exactamente lo que tú quieras escuchar, sin objeciones.»',
+              dbDelta: 10
             }
           ]
         },
         {
-          art: 'phone_rain_decision',
-          expr: 'tense',
-          zoom: 1.06,
-          pulse: 152,
-          location: '06:45 PM • 30 Segundos',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«Las gotas golpean la pantalla mientras escribe sin adornos, sin metáforas de ferias ni de estrellas: solo cuatro líneas directas pidiéndole hablar en el mundo real.»'
+          art: 'duet_stage',
+          location: '09:05 PM • Entre Amplificadores',
+          speaker: 'Ella', role: 'ella',
+          text: '«Me gusta más esta versión tuya: sin armadura, sin prisa y con buena música de fondo.»'
         },
         {
-          art: 'phone_rain_decision',
-          expr: 'bitter',
-          zoom: 1.08,
-          pulse: 156,
-          location: 'Sin Garantías',
-          speaker: 'Reflejo', role: 'reflejo',
-          text: '«“Si pulsas enviar, ya no puedes esconderte detrás de la fantasía. Puede dejarte en visto, puede decirte que no… o puede responder. Pero se acabó el refugio.”»'
-        },
-        {
-          art: 'train_passing_strobe',
-          expr: 'shock',
-          zoom: 1.05,
-          triggerTrain: true,
-          pulse: 168,
-          location: '06:46 PM • El Tren Cruza',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«El convoy entra rugiendo entre ambos andenes. Una ráfaga helada le azota el rostro mientras las ventanas iluminadas cortan la visión de Ella en destellos intermitentes.»'
-        },
-        {
-          art: 'train_passing_strobe',
-          expr: 'tense',
-          zoom: 1.08,
-          pulse: 172,
-          location: 'Decisión Final • El Último Segundo',
+          art: 'duet_stage',
+          location: '09:20 PM • Sin Filtros',
           speaker: 'Él', role: 'el',
-          text: 'Con el estruendo del tren sacudiendo el suelo y el pulgar sobre la pantalla mojada, toma la decisión definitiva:',
+          text: '«Contigo es fácil bajar el volumen de todo lo demás. Cuando hablas tú, el resto del ruido desaparece.»'
+        },
+        {
+          art: 'duet_stage',
+          location: 'Decisión 02 • El Ritmo de la Noche',
+          speaker: 'Narrador', role: 'narrador',
+          text: 'Las luces del escenario bajan a un tono íntimo mientras queda un solo tema antes del cierre. ¿Qué ambiente eligen?',
           choices: [
             {
-              label: '➤ Pulsar ENVIAR antes de que pase el último vagón, aunque no sepa si habrá respuesta',
-              tag: 'Envió el mensaje real sin garantía de respuesta',
-              endingPath: 'sent',
-              replySpeaker: 'Él',
-              replyRole: 'el',
-              replyText: '«Ya está. Si duele, que duela por algo que sí ocurrió de verdad.»',
-              replyExpr: 'tense',
-              pulseDelta: 10
+              label: '🕯️ Bajar las luces a modo acústico para conversar sin que nada los interrumpa',
+              tag: 'Eligió un cierre acústico íntimo para hablar sin prisa',
+              replySpeaker: 'Ella',
+              replyRole: 'ella',
+              replyText: '«Ese es justo mi tipo favorito de canción: la que no necesita gritar para quedarse grabada.»',
+              dbDelta: 14
             },
             {
-              label: '✕ Borrar el mensaje de golpe y apagar la pantalla mientras el tren se lleva su oportunidad',
-              tag: 'Borró el mensaje y eligió el silencio definitivo',
-              endingPath: 'deleted',
-              replySpeaker: 'Él',
-              replyRole: 'el',
-              replyText: '«Mejor así. Algunas historias solo sobreviven si nadie intenta sacarlas del sueño.»',
-              replyExpr: 'bitter',
-              pulseDelta: -18
+              label: '⚡ Subir la energía al máximo y brindar por todo lo que viene en los próximos días',
+              tag: 'Subió el volumen para celebrar el reencuentro',
+              replySpeaker: 'Ella',
+              replyRole: 'ella',
+              replyText: '«¡Así se habla! Que esta noche marque el mejor ritmo de diciembre.»',
+              dbDelta: 14
             }
           ]
         },
         {
-          art: 'final_empty_platform',
-          expr: 'shock',
-          zoom: 1.02,
-          pulse: 148,
-          location: '06:47 PM • Andén Vacío',
+          art: 'duet_stage',
+          location: '10:45 PM • Último Compás',
           speaker: 'Narrador', role: 'narrador',
-          text: '«El último vagón desaparece en la boca oscura del túnel. El aire vuelve a quedarse quieto… y al mirar hacia el andén de enfrente, bajo la luz blanca y la lluvia, ya no hay nadie.»'
+          text: '«La última nota queda vibrando en el aire cálido del salón mientras ambos saben que este encuentro apenas empieza a escribir sus mejores capítulos.»'
         },
         {
-          art: 'final_empty_platform',
-          expr: 'tense',
-          zoom: 1.05,
-          pulse: 136,
-          location: '06:49 PM • La Pantalla',
-          speaker: 'Narrador', role: 'narrador',
-          dynamicByEnding: true,
-          textSent: '«En su mano, la pantalla ilumina el abrigo mojado con dos marcas grises: “Enviado • 18:47”. Ningún icono escribiendo. Ningún milagro inmediato. Solo la verdad puesta sobre la mesa por primera vez.»',
-          textDeleted: '«En su mano, la pantalla negra solo refleja la farola húmeda del techo. No queda ningún borrador, ningún rastro enviado y ninguna excusa para volver a mirar hacia el otro andén.»'
-        },
-        {
-          art: 'final_empty_platform',
-          expr: 'bitter',
-          zoom: 1.06,
-          pulse: 128,
-          location: 'Últimas Palabras',
+          art: 'duet_stage',
+          location: '11:10 PM • Rumbo al Día 11',
           speaker: 'Él', role: 'el',
-          dynamicByEnding: true,
-          textSent: '«“No sé si vas a leerlo hoy o nunca. Pero al menos dejé de hablarle a un fantasma.”»',
-          textDeleted: '«“Tenía razón la sombra: cuando se apaga la luz, cada quien vuelve solo a su lado de la ciudad.”»'
+          text: '«Gracias por venir a cambiarme toda la melodía, Manu.»'
         },
         {
-          art: 'final_empty_platform',
-          expr: 'tense',
-          zoom: 1.04,
-          pulse: 120,
-          location: '07:04 PM • Lluvia Constante',
+          art: 'duet_stage',
+          location: '🎸 Fin del Capítulo 6',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Se sube el cuello del abrigo y da media vuelta hacia la salida de la estación. Afuera sigue lloviendo sobre Villavicencio, y por primera vez en diez noches no intenta cerrar los ojos para escapar de ello.»'
-        },
-        {
-          art: 'final_empty_platform',
-          expr: 'tense',
-          zoom: 1.02,
-          pulse: 115,
-          location: '∞ Epílogo',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«Porque incluso cuando el sueño termina y el tren se aleja en la niebla, queda una pregunta suspendida en la lluvia que ninguna madrugada puede borrar: ¿qué pasa cuando dos mundos por fin se cruzan despiertos?»'
-        },
-        {
-          art: 'final_empty_platform',
-          expr: 'tense',
-          zoom: 1.0,
-          pulse: 112,
-          location: '⚡ Fin del Capítulo 6',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«FIN DEL CAPÍTULO 6: “LO QUE QUEDA AL OTRO LADO DEL CRISTAL”. El telón cae bajo la lluvia del 10 de diciembre, con el corazón abierto y el desenlace escrito en tiempo real ⚡∞»'
+          text: '«FIN DEL CAPÍTULO 6: “FRECUENCIA DE CHOQUE”. Ahora baja a la pedalera y arma tu setlist VIP antes de reclamar tu cupón del Día 10 🎸⚡»'
         }
       ];
 
       let cap6Idx = 0;
-      let cap6Pulse = 112;
+      let cap6Db = 60;
       let cap6TypingTimer = null;
+      let cap6AutoTimer = null;
       let cap6IsTyping = false;
       let cap6FullText = '';
       let cap6AwaitingChoice = false;
       let cap6DynamicReply = null;
+      let cap6AutoMode = false;
       let vnVisible = true;
       let vnRafId = null;
 
@@ -1275,7 +1310,6 @@
         obs.observe(vnCap6Canvas);
       }
 
-      // Bucle maestro a 120fps
       let lastTime = performance.now();
       function renderVnLoop(now = performance.now()) {
         vnRafId = requestAnimationFrame(renderVnLoop);
@@ -1283,56 +1317,38 @@
         lastTime = now;
         if (!vnVisible) return;
 
-        anim.time += dt;
+        stageAnim.time += dt;
+        stageAnim.pointerX += (stageAnim.targetPointerX - stageAnim.pointerX) * (1 - Math.exp(-8 * dt));
 
-        // Movimiento del tren a alta velocidad cuando está activo
-        if (anim.trainSpeed > 0) {
-          anim.trainX += anim.trainSpeed * dt;
-          if (anim.trainX > VN_W + 120) {
-            anim.trainX = -980;
-          }
-        }
-
-        // Lluvia continua
-        for (let i = 0; i < anim.rain.length; i++) {
-          const r = anim.rain[i];
-          r.x -= (90 + r.layer * 35) * dt;
+        stageAnim.rain.forEach((r) => {
+          r.x -= 60 * dt;
           r.y += r.spd * dt;
-          if (r.y > VN_H + 10) {
-            r.y = -15;
-            r.x = Math.random() * (VN_W + 80);
-          }
-          if (r.x < -20) r.x += VN_W + 40;
-        }
+          if (r.y > VN_H) { r.y = -12; r.x = Math.random() * VN_W; }
+          if (r.x < 0) r.x += VN_W;
+        });
 
-        const lerp = 1 - Math.exp(-8 * dt);
-        anim.pointerX += (anim.targetPointerX - anim.pointerX) * lerp;
-        anim.pointerY += (anim.targetPointerY - anim.pointerY) * lerp;
-        anim.camZoom += (anim.targetZoom - anim.camZoom) * lerp;
-
-        anim.blinkTimer -= dt;
-        if (anim.blinkTimer <= 0) {
-          anim.blinkAmount = Math.min(1, anim.blinkAmount + dt * 14);
-          if (anim.blinkAmount >= 1) anim.blinkTimer = 2.4 + Math.random() * 2.2;
-        } else if (anim.blinkAmount > 0) {
-          anim.blinkAmount = Math.max(0, anim.blinkAmount - dt * 12);
-        }
+        stageAnim.sparks.forEach((sp) => {
+          sp.y -= sp.vy * dt;
+          sp.x += Math.sin(stageAnim.time * 1.6 + sp.phase) * 14 * dt;
+          if (sp.y < -10) { sp.y = VN_H + 10; sp.x = Math.random() * VN_W; }
+        });
 
         const sc = VN_EPISODE_6[cap6Idx];
         const active = cap6DynamicReply || sc;
         const isSpeaking = cap6IsTyping && active.role !== 'narrador';
-        renderChapter6Frame(sc, active, isSpeaking, dt);
+        renderRockStageFrame(sc, isSpeaking, dt, cap6Db);
       }
       vnRafId = requestAnimationFrame(renderVnLoop);
 
       function typeCap6Text(text, role, speakerName) {
         clearInterval(cap6TypingTimer);
+        clearTimeout(cap6AutoTimer);
         cap6FullText = text;
         cap6IsTyping = true;
         vnTextBody.textContent = '';
         vnTextBody.className = 'vn-text-body'
           + (role === 'narrador' ? ' narrador-style' : '')
-          + (role === 'reflejo' ? ' reflejo-style' : '');
+          + (role === 'ella' ? ' ella-style' : '');
         vnTapHint.textContent = 'Toca para completar ▸';
 
         let i = 0;
@@ -1340,16 +1356,15 @@
           i += 1;
           const ch = text.charAt(i - 1);
           vnTextBody.textContent = text.slice(0, i);
-
-          if (soundEngine) {
-            const voiceWho = role === 'reflejo' ? 'Él' : speakerName;
-            soundEngine.speakCharacter(voiceWho, ch);
-          }
+          if (soundEngine) soundEngine.speakCharacter(speakerName, ch);
 
           if (i >= text.length) {
             clearInterval(cap6TypingTimer);
             cap6IsTyping = false;
-            vnTapHint.textContent = cap6AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+            vnTapHint.textContent = cap6AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca o desliza para continuar ▸';
+            if (cap6AutoMode && !cap6AwaitingChoice && cap6Idx < VN_EPISODE_6.length - 1) {
+              cap6AutoTimer = setTimeout(advanceCap6, 2200);
+            }
           }
         }, 21);
       }
@@ -1360,25 +1375,12 @@
         const active = cap6DynamicReply || sc;
 
         vnSceneCounter.textContent = `Escena ${cap6Idx + 1} / ${total}`;
-        vnPulseHud.textContent = `💓 Pulso: ${cap6Pulse} BPM`;
+        vnDbHud.textContent = `⚡ Sintonía: ${cap6Db} dB`;
         vnCap6Progress.style.width = `${Math.round(((cap6Idx + 1) / total) * 100)}%`;
         vnLocationTag.textContent = sc.location;
 
         vnSpeakerBadge.textContent = active.speaker;
         vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
-
-        anim.targetZoom = sc.zoom || 1.0;
-        if (!cap6DynamicReply) {
-          anim.fadeAlpha = 0.42;
-          if (sc.triggerTrain) {
-            anim.trainX = -920;
-            anim.trainSpeed = 1350;
-            anim.shake = 10;
-            playTrainPassSound();
-          } else if (sc.art !== 'train_passing_strobe') {
-            anim.trainSpeed = 0;
-          }
-        }
 
         vnChoicesStack.innerHTML = '';
         if (!cap6DynamicReply && sc.choices && sc.choices.length) {
@@ -1392,23 +1394,19 @@
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
               startDayMusic();
-              cap6Pulse = Math.max(85, Math.min(185, cap6Pulse + (ch.pulseDelta || 0)));
-              if (ch.endingPath) {
-                day10State.endingPath = ch.endingPath;
-              }
+              cap6Db = Math.min(100, cap6Db + (ch.dbDelta || 12));
               cap6AwaitingChoice = false;
               vnNextBtn.disabled = false;
               cap6DynamicReply = {
                 speaker: ch.replySpeaker,
                 role: ch.replyRole,
-                text: ch.replyText,
-                expr: ch.replyExpr
+                text: ch.replyText
               };
               if (!day10State.cap6Choices.includes(ch.tag)) {
                 day10State.cap6Choices.push(ch.tag);
+                persistDay10();
               }
-              persistDay10();
-              if (soundEngine) soundEngine.playSFX('choice');
+              playGuitarChordSfx('chorus');
               renderCap6Scene();
             });
             vnChoicesStack.appendChild(btn);
@@ -1419,14 +1417,9 @@
         }
 
         vnPrevBtn.disabled = cap6Idx === 0 && !cap6DynamicReply;
-        vnNextBtn.textContent = cap6Idx === total - 1 ? '🔄 Volver a ver Cap. 6' : 'Siguiente escena ▶';
+        vnNextBtn.textContent = cap6Idx === total - 1 ? '🔄 Repetir Cap. 6' : 'Siguiente escena ▶';
 
-        let resolvedText = active.text;
-        if (!cap6DynamicReply && sc.dynamicByEnding) {
-          resolvedText = day10State.endingPath === 'deleted' ? sc.textDeleted : sc.textSent;
-        }
-
-        typeCap6Text(resolvedText, active.role, active.speaker);
+        typeCap6Text(active.text, active.role, active.speaker);
 
         if (cap6Idx === total - 1 && !day10State.cap6Completed) {
           day10State.cap6Completed = true;
@@ -1436,11 +1429,12 @@
 
       function advanceCap6() {
         startDayMusic();
+        clearTimeout(cap6AutoTimer);
         if (cap6IsTyping) {
           clearInterval(cap6TypingTimer);
           cap6IsTyping = false;
           vnTextBody.textContent = cap6FullText;
-          vnTapHint.textContent = cap6AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca para continuar ▸';
+          vnTapHint.textContent = cap6AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca o desliza para continuar ▸';
           return;
         }
         if (cap6AwaitingChoice) return;
@@ -1448,19 +1442,17 @@
 
         if (cap6Idx < VN_EPISODE_6.length - 1) {
           cap6Idx += 1;
-          if (soundEngine) soundEngine.playSFX('next');
           renderCap6Scene();
         } else {
           cap6Idx = 0;
-          cap6Pulse = 112;
+          cap6Db = 60;
           renderCap6Scene();
         }
       }
 
-      vnDialogueArea.addEventListener('click', advanceCap6);
-      vnNextBtn.addEventListener('click', advanceCap6);
-      vnPrevBtn.addEventListener('click', () => {
+      function prevCap6() {
         startDayMusic();
+        clearTimeout(cap6AutoTimer);
         if (cap6DynamicReply) {
           cap6DynamicReply = null;
           renderCap6Scene();
@@ -1470,33 +1462,272 @@
           cap6Idx -= 1;
           renderCap6Scene();
         }
+      }
+
+      let touchX0 = 0;
+      vnDialogueArea.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) touchX0 = e.touches[0].clientX;
+      }, { passive: true });
+      vnDialogueArea.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchX0;
+        if (Math.abs(dx) > 48) {
+          if (dx < 0) advanceCap6();
+          else prevCap6();
+        }
+      }, { passive: true });
+
+      vnDialogueArea.addEventListener('click', advanceCap6);
+      vnNextBtn.addEventListener('click', advanceCap6);
+      vnPrevBtn.addEventListener('click', prevCap6);
+
+      vnAutoBtn.addEventListener('click', () => {
+        cap6AutoMode = !cap6AutoMode;
+        vnAutoBtn.classList.toggle('active-toggle', cap6AutoMode);
+        vnAutoBtn.textContent = cap6AutoMode ? '⏸ Auto ON' : '▶ Auto';
+        if (cap6AutoMode && !cap6IsTyping && !cap6AwaitingChoice && cap6Idx < VN_EPISODE_6.length - 1) {
+          cap6AutoTimer = setTimeout(advanceCap6, 1100);
+        }
       });
 
       vnSnapshotBtn.addEventListener('click', () => {
-        const exportCanvas = document.createElement('canvas');
-        exportCanvas.width = vnCap6Canvas.width;
-        exportCanvas.height = vnCap6Canvas.height;
-        const eCtx = exportCanvas.getContext('2d');
-        eCtx.drawImage(vnCap6Canvas, 0, 0);
-        eCtx.fillStyle = 'rgba(3, 5, 14, 0.78)';
-        eCtx.fillRect(0, exportCanvas.height - 34, exportCanvas.width, 34);
-        eCtx.font = '700 16px "Plus Jakarta Sans", sans-serif';
-        eCtx.fillStyle = '#fecdd3';
-        eCtx.textAlign = 'right';
-        eCtx.fillText(`Día 10 • Lo que Queda al Otro Lado del Cristal • Escena ${cap6Idx + 1}/16`, exportCanvas.width - 18, exportCanvas.height - 12);
-
-        triggerBrowserDownload(exportCanvas.toDataURL('image/png'), `dia-10-otro-lado-del-cristal-escena-${cap6Idx + 1}.png`);
-      });
-
-      document.addEventListener('keydown', (e) => {
-        const tag = document.activeElement?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        if (e.key === 'ArrowRight') advanceCap6();
+        const a = document.createElement('a');
+        a.href = vnCap6Canvas.toDataURL('image/png');
+        a.download = `dia-10-rock-escena-${cap6Idx + 1}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
       });
 
       renderCap6Scene();
 
+      // ================= ACTO 02: PEDALERA DE EFECTOS =================
+      const PEDALS_DATA = [
+        {
+          id: 'clean',
+          name: 'CLEAN TONE',
+          sub: 'Sin filtros',
+          color: '#38bdf8',
+          text: '<strong>Clean Tone:</strong> «Cuando te tengo enfrente no necesito adornar nada; me sale natural escucharte y disfrutar el momento.»'
+        },
+        {
+          id: 'chorus',
+          name: 'NEON CHORUS',
+          sub: 'Eco nocturno',
+          color: '#fbbf24',
+          text: '<strong>Neon Chorus:</strong> «Hay frases tuyas que se me quedan resonando horas después de despedirnos.»'
+        },
+        {
+          id: 'overdrive',
+          name: 'OVERDRIVE',
+          sub: 'Pulso acelerado',
+          color: '#fb7185',
+          text: '<strong>Overdrive:</strong> «Ese segundo exacto en el que sonríes y me sube el pulso como si empezara el solo principal.»'
+        },
+        {
+          id: 'unplugged',
+          name: 'UNPLUGGED',
+          sub: 'Acústico real',
+          color: '#4ade80',
+          text: '<strong>Unplugged:</strong> «Si apagamos todos los amplificadores y el ruido de la ciudad, sigues siendo mi parte favorita del día.»'
+        }
+      ];
+
+      const pedalsGrid = document.getElementById('pedalsGrid');
+      const pedalReadoutBox = document.getElementById('pedalReadoutBox');
+
+      function renderPedalboard(lastPedal = null) {
+        const engagedSet = new Set(day10State.engagedPedals);
+        pedalsGrid.innerHTML = PEDALS_DATA.map((p) => {
+          const isOn = engagedSet.has(p.id);
+          return `
+            <div class="guitar-pedal-unit ${isOn ? 'engaged' : ''}" data-pedal-id="${p.id}" style="--pedal-color:${p.color};">
+              <div class="pedal-led"></div>
+              <div class="pedal-name">${p.name}</div>
+              <div class="pedal-sub">${p.sub}</div>
+              <div class="pedal-stomp-switch"></div>
+            </div>
+          `;
+        }).join('');
+
+        if (lastPedal) {
+          pedalReadoutBox.style.borderLeftColor = lastPedal.color;
+          pedalReadoutBox.innerHTML = lastPedal.text;
+        }
+
+        pedalsGrid.querySelectorAll('.guitar-pedal-unit').forEach((el) => {
+          el.addEventListener('click', () => {
+            startDayMusic();
+            const id = el.getAttribute('data-pedal-id');
+            const pedal = PEDALS_DATA.find((item) => item.id === id);
+            if (!pedal) return;
+            if (!day10State.engagedPedals.includes(id)) {
+              day10State.engagedPedals.push(id);
+              persistDay10();
+            }
+            playGuitarChordSfx(id);
+            renderPedalboard(pedal);
+          });
+        });
+      }
+      renderPedalboard();
+
+      // ================= ACTO 03: CONSTRUCTOR DE SETLIST & PASE VIP PNG =================
+      const SETLIST_OPTIONS = [
+        '01. Intro bajo la lluvia de neón',
+        '02. Miradas cruzadas en primera fila',
+        '03. Solo de guitarra sin excusas',
+        '04. Pausa acústica y charla sin reloj',
+        '05. Risas que suben los decibelios',
+        '06. Encore final rumbo al Día 11'
+      ];
+
+      const setlistTracksPool = document.getElementById('setlistTracksPool');
+      const laminatePreviewList = document.getElementById('laminatePreviewList');
+      const encoreNoteInput = document.getElementById('encoreNoteInput');
+      const downloadVipPassBtn = document.getElementById('downloadVipPassBtn');
+
+      if (day10State.encoreNote) {
+        encoreNoteInput.value = day10State.encoreNote;
+      }
+
+      encoreNoteInput.addEventListener('input', () => {
+        day10State.encoreNote = encoreNoteInput.value;
+        persistDay10();
+      });
+
+      function renderSetlistBuilder() {
+        const selectedSet = new Set(day10State.selectedTracks);
+        setlistTracksPool.innerHTML = SETLIST_OPTIONS.map((title, idx) => {
+          const active = selectedSet.has(idx);
+          return `
+            <button type="button" class="setlist-track-chip ${active ? 'selected' : ''}" data-track-idx="${idx}">
+              ${active ? '🎸 ' : '+ '}${title}
+            </button>
+          `;
+        }).join('');
+
+        const chosenTitles = day10State.selectedTracks.map((idx) => SETLIST_OPTIONS[idx]);
+        laminatePreviewList.innerHTML = chosenTitles.length > 0
+          ? chosenTitles.map((t) => `<div>• ${t}</div>`).join('')
+          : '<div style="color:#94a3b8;">Selecciona hasta 3 canciones del repertorio...</div>';
+
+        setlistTracksPool.querySelectorAll('.setlist-track-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            startDayMusic();
+            const idx = Number(btn.getAttribute('data-track-idx'));
+            const set = new Set(day10State.selectedTracks);
+            if (set.has(idx)) {
+              set.delete(idx);
+            } else {
+              if (set.size >= 3) {
+                const first = set.values().next().value;
+                set.delete(first);
+              }
+              set.add(idx);
+            }
+            day10State.selectedTracks = Array.from(set).sort();
+            persistDay10();
+            playGuitarChordSfx('clean');
+            renderSetlistBuilder();
+          });
+        });
+      }
+      renderSetlistBuilder();
+
+      downloadVipPassBtn.addEventListener('click', () => {
+        const meta = VARIANT_META[day10State.variant] || VARIANT_META.indie;
+        const pass = document.createElement('canvas');
+        pass.width = 560;
+        pass.height = 820;
+        const ctx = pass.getContext('2d');
+
+        const bg = ctx.createLinearGradient(0, 0, 560, 820);
+        bg.addColorStop(0, '#070a14');
+        bg.addColorStop(0.55, '#121829');
+        bg.addColorStop(1, '#080b12');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 560, 820);
+
+        ctx.strokeStyle = meta.primary;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(22, 22, 516, 776);
+
+        // Ranura superior de gafete VIP
+        ctx.fillStyle = '#030508';
+        ctx.fillRect(235, 44, 90, 16);
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(235, 44, 90, 16);
+
+        ctx.fillStyle = meta.primary;
+        ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('10 DE DICIEMBRE • EDICIÓN ESPECIAL ROCK', 280, 102);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 40px "Cinzel", serif';
+        ctx.fillText('BACKSTAGE VIP', 280, 152);
+
+        ctx.fillStyle = meta.accent;
+        ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('INVITADA DE HONOR: MANU', 280, 188);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.beginPath();
+        ctx.moveTo(54, 216);
+        ctx.lineTo(506, 216);
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = meta.primary;
+        ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('SETLIST OFICIAL DE LA NOCHE:', 54, 256);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+        let yPos = 296;
+        const tracks = day10State.selectedTracks.length > 0
+          ? day10State.selectedTracks.map((i) => SETLIST_OPTIONS[i])
+          : ['01. Concierto privado sin excusas'];
+        tracks.forEach((tr) => {
+          ctx.fillText(`🎸 ${tr}`, 54, yPos);
+          yPos += 38;
+        });
+
+        ctx.fillStyle = meta.secondary;
+        ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('NOTA DE ENCORE:', 54, 468);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'italic 600 17px "Plus Jakarta Sans", sans-serif';
+        const note = (day10State.encoreNote || '').trim() || '«Que esta noche suene sin prisas y con la mejor compañía.»';
+        wrapCanvasText(ctx, note, 54, 502, 452, 26);
+
+        // Código decorativo estilo ticket de concierto abajo
+        for (let b = 0; b < 38; b++) {
+          ctx.fillStyle = b % 3 === 0 ? meta.primary : 'rgba(255,255,255,0.45)';
+          ctx.fillRect(62 + b * 11.5, 675, (b % 2 === 0 ? 5 : 2.5), 54);
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`ESTILO: ${meta.label.toUpperCase()} • ACCESO ILIMITADO`, 280, 760);
+
+        const a = document.createElement('a');
+        a.href = pass.toDataURL('image/png');
+        a.download = 'pase-vip-backstage-manu-dia10.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        playGuitarChordSfx('unplugged');
+      });
+
+      updateSyncHUD();
+
       window.addEventListener('pagehide', () => {
+        clearTimeout(cap6AutoTimer);
         if (vnRafId) cancelAnimationFrame(vnRafId);
       });
     });
