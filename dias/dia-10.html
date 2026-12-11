@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>10 de Diciembre • Frecuencia Rock</title>
+  <title>10 de Diciembre • Frecuencia de Choque</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -19,55 +19,27 @@
       max-width: 100%;
     }
 
-    /* ================= VARIABLES DINÁMICAS POR OPCIÓN DE ROCK ================= */
     :root {
-      --rock-primary: #fbbf24;
-      --rock-secondary: #38bdf8;
-      --rock-accent: #fb7185;
-      --rock-bg-top: #06080f;
-      --rock-bg-mid: #101524;
-      --rock-bg-bot: #070910;
-      --rock-card-bg: linear-gradient(166deg, rgba(10, 13, 22, 0.96), rgba(16, 21, 34, 0.98));
-      --rock-border: rgba(251, 191, 36, 0.36);
+      --amber-glow: #fbbf24;
+      --crimson-neon: #fb7185;
+      --electric-cyan: #38bdf8;
+      --studio-emerald: #34d399;
+      --obsidian-bg: #05070d;
+      --panel-surface: linear-gradient(166deg, rgba(9, 12, 20, 0.96), rgba(15, 20, 32, 0.98));
     }
 
-    body[data-rock-variant="unplugged"] {
-      --rock-primary: #f59e0b;
-      --rock-secondary: #fde68a;
-      --rock-accent: #fb923c;
-      --rock-bg-top: #120b07;
-      --rock-bg-mid: #23150e;
-      --rock-bg-bot: #0e0805;
-      --rock-card-bg: linear-gradient(166deg, rgba(24, 15, 10, 0.96), rgba(34, 21, 14, 0.98));
-      --rock-border: rgba(245, 158, 11, 0.40);
-    }
-
-    body[data-rock-variant="arena"] {
-      --rock-primary: #fb7185;
-      --rock-secondary: #e2e8f0;
-      --rock-accent: #fbbf24;
-      --rock-bg-top: #0d0509;
-      --rock-bg-mid: #1f0b14;
-      --rock-bg-bot: #080407;
-      --rock-card-bg: linear-gradient(166deg, rgba(22, 9, 15, 0.96), rgba(32, 13, 22, 0.98));
-      --rock-border: rgba(251, 113, 133, 0.42);
-    }
-
-    .rock-backdrop-layer {
+    /* ================= FONDO CINEMATOGRÁFICO REACTIVO AL SCROLL Y AL AUDIO ================= */
+    #stageAtmosphereCanvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--rock-primary) 18%, transparent) 0%, transparent 48%),
-        radial-gradient(circle at 82% 25%, color-mix(in srgb, var(--rock-secondary) 14%, transparent) 0%, transparent 50%),
-        radial-gradient(circle at 50% 88%, color-mix(in srgb, var(--rock-accent) 14%, transparent) 0%, transparent 54%),
-        linear-gradient(180deg, var(--rock-bg-top) 0%, var(--rock-bg-mid) 52%, var(--rock-bg-bot) 100%);
-      transition: background 0.6s ease;
     }
 
     #cursedCanvas {
-      opacity: 0.20;
+      opacity: 0.16;
     }
 
     main.day-wrapper {
@@ -75,8 +47,8 @@
       z-index: 2;
     }
 
-    /* ================= HUD FLOTANTE DE SINTONÍA ================= */
-    .rock-hud-pill {
+    /* ================= HUD FLOTANTE DE FRECUENCIA ================= */
+    .rock-session-hud {
       position: fixed;
       bottom: 14px;
       left: 14px;
@@ -87,521 +59,552 @@
       gap: 8px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(7, 10, 18, 0.90);
-      border: 1px solid var(--rock-border);
+      background: rgba(5, 8, 15, 0.90);
+      border: 1px solid rgba(251, 191, 36, 0.36);
       color: #f8fafc;
       font-size: 0.72rem;
       font-weight: 700;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       pointer-events: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
       max-width: calc(100vw - 88px);
     }
 
-    .hud-db-badge {
+    .hud-tag-highlight {
       padding: 2px 8px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--rock-primary) 20%, transparent);
-      border: 1px solid var(--rock-primary);
-      color: var(--rock-primary);
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
       font-weight: 800;
     }
 
-    /* ================= SELECTOR DE VARIANTES DE ROCK ================= */
-    .variant-switcher-bar {
-      max-width: 680px;
-      margin: 14px auto 0;
-      padding: 10px 12px;
-      border-radius: 20px;
-      background: rgba(8, 11, 20, 0.85);
-      border: 1px solid var(--rock-border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .variant-switcher-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: #94a3b8;
-      margin-right: 4px;
-    }
-
-    .variant-pill-btn {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(148, 163, 184, 0.28);
-      background: rgba(15, 23, 42, 0.75);
-      color: #cbd5e1;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .variant-pill-btn.active {
-      border-color: var(--rock-primary);
-      background: color-mix(in srgb, var(--rock-primary) 22%, rgba(15, 23, 42, 0.9));
-      color: #ffffff;
-      box-shadow: 0 0 16px color-mix(in srgb, var(--rock-primary) 28%, transparent);
-    }
-
-    /* ================= TARJETAS DE SECCIÓN ================= */
-    .rock-section-card {
-      max-width: 830px;
-      margin: 0 auto 32px;
-      padding: 24px 18px 26px;
+    /* ================= CONTENEDORES DE ACTO ================= */
+    .aaa-act-card {
+      max-width: 840px;
+      margin: 0 auto 36px;
+      padding: 26px 18px 28px;
       border-radius: 28px;
-      background: var(--rock-card-bg);
-      border: 1.5px solid var(--rock-border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.86);
+      background: var(--panel-surface);
+      border: 1.5px solid rgba(251, 191, 36, 0.30);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.88);
       box-sizing: border-box;
       position: relative;
       overflow: hidden;
-      transition: background 0.5s ease, border-color 0.5s ease;
     }
 
-    .sec-pill {
+    .aaa-act-card.vinyl-wood {
+      background: linear-gradient(166deg, rgba(22, 13, 10, 0.96), rgba(14, 11, 16, 0.98));
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .aaa-act-card.studio-dark {
+      background: linear-gradient(166deg, rgba(7, 13, 20, 0.97), rgba(11, 18, 28, 0.99));
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .aaa-act-card.walkman-retro {
+      background: linear-gradient(166deg, rgba(16, 10, 20, 0.97), rgba(24, 14, 26, 0.99));
+      border-color: rgba(251, 113, 133, 0.38);
+    }
+
+    .act-eyebrow {
       display: inline-block;
       padding: 4px 13px;
       border-radius: 999px;
       font-size: 0.7rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      background: color-mix(in srgb, var(--rock-primary) 16%, transparent);
-      border: 1px solid var(--rock-border);
-      color: var(--rock-primary);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: #fde68a;
       margin-bottom: 8px;
     }
 
-    .sec-title {
+    .act-heading {
       font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2.8vw, 1.84rem);
+      font-size: clamp(1.32rem, 2.8vw, 1.88rem);
       color: #ffffff;
       margin-bottom: 6px;
       text-align: center;
     }
 
-    .sec-desc {
+    .act-lead {
       font-size: 0.9rem;
       color: #cbd5e1;
       max-width: 630px;
-      margin: 0 auto 18px;
-      line-height: 1.58;
+      margin: 0 auto 20px;
+      line-height: 1.6;
       text-align: center;
     }
 
-    .action-btn {
+    .pro-btn {
       padding: 10px 16px;
       border-radius: 999px;
-      border: 1.5px solid var(--rock-primary);
-      background: linear-gradient(135deg, color-mix(in srgb, var(--rock-primary) 26%, transparent), color-mix(in srgb, var(--rock-accent) 22%, transparent));
+      border: 1.5px solid #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(251, 113, 133, 0.20));
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      box-shadow: 0 0 18px color-mix(in srgb, var(--rock-primary) 20%, transparent);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       user-select: none;
       touch-action: manipulation;
     }
 
-    .action-btn:hover:not(:disabled) {
+    .pro-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 26px color-mix(in srgb, var(--rock-primary) 36%, transparent);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.32);
     }
 
-    .action-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .pro-btn.subtle {
+      border-color: rgba(148, 163, 184, 0.34);
+      background: rgba(12, 17, 28, 0.86);
     }
 
-    .action-btn.subtle {
-      border-color: rgba(148, 163, 184, 0.36);
-      background: rgba(10, 14, 24, 0.85);
-      box-shadow: none;
-    }
-
-    .action-btn.active-toggle {
-      border-color: var(--rock-accent);
-      background: color-mix(in srgb, var(--rock-accent) 24%, transparent);
-      color: #ffffff;
-    }
-
-    /* ================= ACTO 01: NOVELA GRÁFICA CAPÍTULO 6 ================= */
-    .stage-screen-frame {
-      max-width: 730px;
-      margin: 0 auto;
-      border-radius: 24px;
-      background: #05070d;
-      border: 2px solid var(--rock-border);
-      overflow: hidden;
-    }
-
-    .stage-topbar {
+    /* ================= ACTO 01: SCROLL-TELLING & CUERDA FÍSICA MAESTRA ================= */
+    .scroll-lyric-stream {
+      max-width: 680px;
+      margin: 0 auto 20px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 16px;
-      background: rgba(4, 6, 12, 0.96);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-      font-size: 0.78rem;
-      font-weight: 700;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .vn-progress-track {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.08);
+    .kinetic-verse-card {
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(6, 9, 16, 0.72);
+      border-left: 3px solid rgba(148, 163, 184, 0.28);
+      opacity: 0.38;
+      transform: translateY(14px);
+      transition: opacity 0.65s ease, transform 0.65s ease, border-color 0.65s ease, background 0.65s ease;
     }
 
-    .vn-progress-fill {
-      height: 100%;
-      width: 7%;
-      background: linear-gradient(90deg, var(--rock-secondary), var(--rock-primary), var(--rock-accent));
-      transition: width 0.35s ease;
+    .kinetic-verse-card.in-focus {
+      opacity: 1;
+      transform: translateY(0);
+      border-left-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.10), rgba(15, 23, 42, 0.86));
     }
 
-    .stage-canvas-wrap {
-      position: relative;
-      width: 100%;
-      background: #04060c;
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+    .verse-timecode {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 5px;
     }
 
-    .stage-canvas-wrap canvas {
+    .verse-quote {
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      line-height: 1.62;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+
+    .master-string-box {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 22px;
+      background: #04060b;
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9);
+    }
+
+    #guitarStringCanvas {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 680 / 340;
-      touch-action: pan-y;
+      aspect-ratio: 700 / 165;
+      cursor: grab;
+      touch-action: none;
     }
 
-    .scene-location-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(5, 8, 15, 0.88);
-      border: 1px solid var(--rock-border);
-      color: var(--rock-primary);
-      font-size: 0.72rem;
-      font-weight: 600;
-      pointer-events: none;
-      backdrop-filter: blur(4px);
-    }
-
-    .vn-dialogue-area {
-      padding: 16px 18px 18px;
-      cursor: pointer;
-      user-select: none;
-      touch-action: pan-y;
-    }
-
-    .vn-speaker-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .vn-speaker-badge {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      background: rgba(56, 189, 248, 0.20);
-      border: 1px solid rgba(56, 189, 248, 0.52);
-      color: #bae6fd;
-    }
-
-    .vn-speaker-badge.ella {
-      background: rgba(251, 191, 36, 0.20);
-      border-color: rgba(251, 191, 36, 0.55);
-      color: #fde68a;
-    }
-
-    .vn-speaker-badge.narrador {
-      background: rgba(148, 163, 184, 0.16);
-      border-color: rgba(203, 213, 225, 0.42);
-      color: #e2e8f0;
-    }
-
-    .vn-text-body {
-      font-size: 0.96rem;
-      color: #f8fafc;
-      line-height: 1.66;
-      min-height: 74px;
-    }
-
-    .vn-text-body.narrador-style {
-      font-style: italic;
-      color: #cbd5e1;
-    }
-
-    .vn-text-body.ella-style {
-      color: #fef3c7;
-    }
-
-    .vn-choices-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 14px;
-    }
-
-    .vn-choice-opt {
-      width: 100%;
-      text-align: left;
-      padding: 12px 15px;
-      border-radius: 16px;
-      border: 1.5px solid var(--rock-border);
-      background: rgba(14, 19, 32, 0.78);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease;
-    }
-
-    .vn-choice-opt:hover {
-      transform: translateX(4px);
-      border-color: var(--rock-accent);
-    }
-
-    .stage-footer-controls {
+    .string-tuning-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 12px 16px 14px;
-      background: rgba(4, 6, 12, 0.96);
+      padding: 10px 14px;
+      background: rgba(8, 11, 18, 0.96);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.76rem;
+      color: #fde68a;
     }
 
-    /* ================= ACTO 02: PEDALERA DE EFECTOS (4 PEDALES) ================= */
-    .pedalboard-frame {
-      max-width: 730px;
+    /* ================= ACTO 02: EL VINILO DESPLEGABLE (GATEFOLD LP) ================= */
+    .turntable-layout {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .turntable-deck-box {
+      position: relative;
+      border-radius: 22px;
+      background: radial-gradient(circle at 45% 45%, #241611, #0d0908);
+      border: 1.5px solid rgba(245, 158, 11, 0.36);
+      padding: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+    }
+
+    #vinylTurntableCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 340 / 320;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .turntable-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .groove-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(15, 11, 10, 0.9);
+      color: #fde68a;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .groove-pill.active {
+      background: #f59e0b;
+      color: #090604;
+      border-color: #fde68a;
+    }
+
+    /* Carátula Gatefold Desplegable */
+    .gatefold-sleeve-card {
+      border-radius: 22px;
+      background: linear-gradient(155deg, #1c1412, #120d0d);
+      border: 1.5px solid rgba(251, 191, 36, 0.38);
+      padding: 18px 16px;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+    }
+
+    .gatefold-cover-front {
+      text-align: center;
+      padding: 14px 10px;
+    }
+
+    .album-art-emblem {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fbbf24, #b45309 62%, #1c1917 100%);
+      border: 3px solid #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #090604;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+    }
+
+    .gatefold-inside-spread {
+      display: none;
+      animation: unfoldReveal 0.45s ease;
+    }
+
+    .gatefold-sleeve-card.opened .gatefold-cover-front {
+      display: none;
+    }
+
+    .gatefold-sleeve-card.opened .gatefold-inside-spread {
+      display: block;
+    }
+
+    @keyframes unfoldReveal {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .polaroid-insert {
+      background: #fefce8;
+      color: #1c1917;
+      padding: 10px 10px 14px;
+      border-radius: 6px;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+      margin-bottom: 12px;
+    }
+
+    .polaroid-photo-frame {
+      height: 92px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #0f172a, #4c0519, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fef3c7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #292524;
+      text-align: center;
+    }
+
+    .liner-notes-handwriting {
+      font-family: 'Caveat', cursive;
+      font-size: 1.28rem;
+      line-height: 1.4;
+      color: #fef3c7;
+    }
+
+    /* ================= ACTO 03: CONSOLA DE ESTUDIO (MEZCLADOR 4 CANALES) ================= */
+    .studio-console-shell {
+      max-width: 740px;
       margin: 0 auto;
       padding: 18px 16px;
       border-radius: 22px;
-      background: linear-gradient(180deg, #0b0e17 0%, #141927 100%);
-      border: 2px solid rgba(148, 163, 184, 0.28);
-      box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.8);
+      background: linear-gradient(180deg, #070c14 0%, #0d1522 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.34);
     }
 
-    .pedals-grid {
+    #studioVuCanvas {
+      display: block;
+      width: 100%;
+      height: 64px;
+      border-radius: 12px;
+      background: #03060b;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      margin-bottom: 16px;
+    }
+
+    .faders-bank-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .guitar-pedal-unit {
-      padding: 14px 10px 12px;
+    .channel-strip {
+      padding: 12px 8px;
       border-radius: 16px;
-      background: linear-gradient(160deg, #1e293b, #0f172a);
-      border: 2px solid rgba(148, 163, 184, 0.34);
+      background: rgba(12, 19, 32, 0.90);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       user-select: none;
     }
 
-    .guitar-pedal-unit:hover {
-      transform: translateY(-3px);
-    }
-
-    .guitar-pedal-unit.engaged {
-      border-color: var(--pedal-color, #fbbf24);
-      box-shadow: 0 0 22px color-mix(in srgb, var(--pedal-color, #fbbf24) 32%, transparent);
-    }
-
-    .pedal-led {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #334155;
-      margin-bottom: 8px;
-      transition: background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .guitar-pedal-unit.engaged .pedal-led {
-      background: var(--pedal-color, #fbbf24);
-      box-shadow: 0 0 12px var(--pedal-color, #fbbf24);
-    }
-
-    .pedal-name {
-      font-size: 0.76rem;
+    .ch-label {
+      font-size: 0.7rem;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: #f8fafc;
+      color: #bae6fd;
       margin-bottom: 4px;
+      text-align: center;
     }
 
-    .pedal-sub {
-      font-size: 0.68rem;
-      color: #94a3b8;
+    .ch-db-readout {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fbbf24;
       margin-bottom: 10px;
     }
 
-    .pedal-stomp-switch {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #e2e8f0, #64748b);
-      border: 2px solid #0f172a;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.75);
+    .fader-track-slot {
+      position: relative;
+      width: 36px;
+      height: 150px;
+      border-radius: 10px;
+      background: #03060a;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      cursor: ns-resize;
+      touch-action: none;
+      display: flex;
+      justify-content: center;
     }
 
-    .pedal-readout-box {
+    .fader-center-groove {
+      width: 4px;
+      height: 126px;
+      margin-top: 12px;
+      border-radius: 2px;
+      background: #1e293b;
+    }
+
+    .fader-level-fill {
+      position: absolute;
+      bottom: 12px;
+      width: 4px;
+      height: 0px;
+      border-radius: 2px;
+      background: var(--ch-color, #38bdf8);
+      box-shadow: 0 0 10px var(--ch-color, #38bdf8);
+      pointer-events: none;
+    }
+
+    .fader-cap-knob {
+      position: absolute;
+      left: 3px;
+      bottom: 8px;
+      width: 28px;
+      height: 18px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #e2e8f0, #64748b);
+      border: 1px solid #0f172a;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    .fader-cap-knob::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: 8px;
+      height: 2px;
+      background: #0f172a;
+    }
+
+    .studio-wall-reveal {
       padding: 14px 16px;
       border-radius: 16px;
-      background: rgba(5, 8, 15, 0.90);
-      border-left: 3px solid var(--rock-primary);
-      font-size: 0.91rem;
+      background: rgba(4, 9, 16, 0.92);
+      border-left: 3px solid #38bdf8;
+      font-size: 0.9rem;
       line-height: 1.58;
-      color: #f1f5f9;
+      color: #e0f2fe;
     }
 
-    /* ================= ACTO 03: CONSTRUCTOR DE SETLIST & PASE VIP BACKSTAGE ================= */
-    .setlist-builder-grid {
-      max-width: 730px;
+    /* ================= ACTO 04: WALKMAN / CASETE «LADO A / LADO B» ================= */
+    .walkman-chassis {
+      max-width: 680px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 240px;
-      gap: 16px;
-      align-items: start;
+      padding: 20px 18px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, #1b1526, #0d0a14);
+      border: 2px solid rgba(251, 113, 133, 0.42);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.82);
     }
 
-    .setlist-tracks-pool {
+    .walkman-chassis.side-b-active {
+      background: linear-gradient(160deg, #2a111d, #14080e);
+      border-color: #fbbf24;
+    }
+
+    .cassette-window-frame {
+      border-radius: 18px;
+      background: #06050a;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    #cassetteDeckCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 620 / 185;
+    }
+
+    .walkman-transport-bar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
       gap: 9px;
       margin-bottom: 14px;
     }
 
-    .setlist-track-chip {
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(148, 163, 184, 0.28);
-      background: rgba(11, 15, 25, 0.88);
-      color: #e2e8f0;
-      font-family: inherit;
-      font-size: 0.81rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .setlist-track-chip.selected {
-      border-color: var(--rock-primary);
-      background: color-mix(in srgb, var(--rock-primary) 20%, rgba(11, 15, 25, 0.94));
-      color: #ffffff;
-    }
-
-    .encore-note-box {
-      padding: 13px;
-      border-radius: 16px;
-      background: rgba(7, 10, 18, 0.90);
-      border: 1.5px dashed var(--rock-border);
-    }
-
-    .encore-note-input {
-      width: 100%;
-      box-sizing: border-box;
-      margin-top: 7px;
-      padding: 10px 12px;
+    .mech-key-btn {
+      padding: 12px 8px;
       border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.34);
-      background: #04060c;
+      border: 1.5px solid rgba(203, 213, 225, 0.30);
+      border-bottom-width: 4px;
+      background: linear-gradient(180deg, #27273a, #161624);
       color: #f8fafc;
       font-family: inherit;
-      font-size: 0.86rem;
-      outline: none;
-    }
-
-    .encore-note-input:focus {
-      border-color: var(--rock-primary);
-    }
-
-    .vip-laminate-preview {
-      padding: 16px 14px;
-      border-radius: 20px;
-      background: linear-gradient(160deg, #111625, #090c14);
-      border: 1.5px solid var(--rock-primary);
-      text-align: center;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
-    }
-
-    .laminate-hole {
-      width: 34px;
-      height: 8px;
-      border-radius: 999px;
-      background: #030508;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      margin: 0 auto 12px;
-    }
-
-    .laminate-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.02rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      color: var(--rock-primary);
-      letter-spacing: 1px;
-      margin-bottom: 4px;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease, border-color 0.2s ease;
+      user-select: none;
     }
 
-    .laminate-list {
-      text-align: left;
-      margin: 10px 0;
-      padding: 9px 10px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.38);
-      font-size: 0.76rem;
-      color: #e2e8f0;
-      line-height: 1.5;
+    .mech-key-btn:active,
+    .mech-key-btn.pressed {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+
+    .jcard-inlay-paper {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(8, 7, 14, 0.90);
+      border: 1px dashed rgba(251, 191, 36, 0.40);
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: #f1f5f9;
+    }
+
+    .jcard-inlay-paper.side-b-paper {
+      background: linear-gradient(145deg, rgba(42, 16, 26, 0.92), rgba(24, 10, 16, 0.96));
+      border-color: #fb7185;
+      color: #ffe4e6;
     }
 
     @media (max-width: 720px) {
-      .pedals-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .setlist-builder-grid,
-      .setlist-tracks-pool {
+      .turntable-layout {
         grid-template-columns: 1fr;
       }
-      .rock-section-card {
-        padding: 18px 13px 22px;
+      .faders-bank-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .walkman-transport-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .aaa-act-card {
+        padding: 20px 13px 22px;
       }
     }
   </style>
 </head>
-<body data-rock-variant="indie">
+<body>
 
   <audio id="dayBgMusic" loop preload="none"></audio>
 
-  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música Edición Rock">
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar audio" title="Audio Maestro Día 10">
     <div class="sound-waves">
       <span></span>
       <span></span>
@@ -609,18 +612,18 @@
     </div>
   </button>
 
+  <canvas id="stageAtmosphereCanvas"></canvas>
   <canvas id="cursedCanvas"></canvas>
-  <div class="rock-backdrop-layer" aria-hidden="true"></div>
 
-  <div class="rock-hud-pill" id="rockHudPill">
-    <span id="hudVariantLabel">🎸 Indie Nocturno</span>
-    <span class="hud-db-badge" id="hudSyncBadge">⚡ Sintonía: 0%</span>
+  <div class="rock-session-hud" id="rockSessionHud">
+    <span id="hudActName">🎸 Acto I • Escenario</span>
+    <span class="hud-tag-highlight" id="hudAudioEngineState">DSP: En espera</span>
   </div>
 
   <div class="ambient-layer" aria-hidden="true">
     <div class="floating-icon icon-1">🎸</div>
     <div class="floating-icon icon-2">⚡</div>
-    <div class="floating-icon icon-3">🎶</div>
+    <div class="floating-icon icon-3">💿</div>
     <div class="floating-icon icon-4">∞</div>
   </div>
 
@@ -629,7 +632,7 @@
       <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
     </div>
 
-    <header class="day-hero-header">
+    <header class="day-hero-header" data-act-label="🎸 Acto I • Escenario">
       <div class="gojo-cameo-arch float-gentle" style="margin: 0 auto 12px;">
         <img
           src="../assets/img/mini satoru2.gif"
@@ -637,127 +640,153 @@
           alt="Satoru Gojo"
         />
       </div>
-
-      <span class="day-eyebrow">10 de Diciembre • Día 10 • Edición Especial Rock 🎸⚡</span>
+      <span class="day-eyebrow">10 de Diciembre • Día 10 • Experiencia Sonora Interactiva 🎸⚡</span>
       <h1 class="day-title">Frecuencia de Choque</h1>
       <p class="day-intro-lead">
-        Se acabaron las excusas en la montaña: hoy las luces del escenario se encienden bajo la lluvia de diciembre, los amplificadores calientan y cada acorde marca el ritmo del encuentro con Manu.
+        Cuatro formas distintas de vivir esta noche: desliza para iluminar la escena, posa la aguja sobre el vinilo, mezcla tu propia atmósfera en la consola y dale la vuelta al casete de Manu.
       </p>
-
-      <!-- SELECTOR EN VIVO DE LAS 3 VARIANTES VISUALES/SONORAS -->
-      <div class="variant-switcher-bar" id="variantSwitcherBar">
-        <span class="variant-switcher-label">Estilo del día:</span>
-        <button type="button" class="variant-pill-btn active" data-variant="indie">🌧️ Opción A: Indie Nocturno</button>
-        <button type="button" class="variant-pill-btn" data-variant="unplugged">🕯️ Opción B: Unplugged</button>
-        <button type="button" class="variant-pill-btn" data-variant="arena">🔥 Opción C: Arena Eléctrica</button>
-      </div>
     </header>
 
-    <!-- ACTO 01: NOVELA GRÁFICA CINEMÁTICA — CAPÍTULO 6 -->
-    <section class="rock-section-card" id="actChapter6">
+    <!-- ================= ACTO I: SCROLL-TELLING & CUERDA FÍSICA MAESTRA ================= -->
+    <section class="aaa-act-card" id="actScrollStage" data-act-label="🎸 Acto I • Cuerda Maestra">
       <div style="text-align:center;">
-        <span class="sec-pill">Acto 01 • Escenario 120fps • Capítulo 6</span>
+        <span class="act-eyebrow">Acto I • Scroll-Telling & Síntesis Física</span>
       </div>
-      <h2 class="sec-title">Capítulo 6: «Prueba de Sonido Bajo la Lluvia»</h2>
-      <p class="sec-desc">
-        Después de bajar de Monte Crumpit, la ciudad huele a asfalto mojado y neón cálido. Toca o desliza los diálogos para avanzar en la escena.
+      <h2 class="act-heading">La Primera Nota Después de la Lluvia</h2>
+      <p class="act-lead">
+        Desliza despacio para encender los reflectores y al final <strong>tensa o rasguea la cuerda de acero</strong> con tu dedo para escuchar vibrar el amplificador real.
       </p>
 
-      <div class="stage-screen-frame">
-        <div class="stage-topbar">
-          <span style="color:var(--rock-primary);" id="vnArcLabel">🎸 DÍA 10 • SOUNDCHECK</span>
-          <span style="color:#e2e8f0;" id="vnSceneCounter">Escena 1 / 12</span>
-          <span style="color:var(--rock-accent);" id="vnDbHud">⚡ Sintonía: 60 dB</span>
-        </div>
+      <div class="scroll-lyric-stream" id="scrollLyricStream">
+        <article class="kinetic-verse-card in-focus">
+          <div class="verse-timecode">00:00 • Post-Tormenta</div>
+          <div class="verse-quote">«Ayer se quedó atrás la cueva en lo alto de la montaña. Hoy el asfalto huele a lluvia recién caída y las luces de neón se reflejan como cuerdas recién afinadas.»</div>
+        </article>
+        <article class="kinetic-verse-card">
+          <div class="verse-timecode">01:14 • Sin Armadura</div>
+          <div class="verse-quote">«Cuando aparece Manu, sobran los disfraces serios y el ruido de fondo: basta un cruce de miradas para que toda la escena entre en sintonía.»</div>
+        </article>
+        <article class="kinetic-verse-card">
+          <div class="verse-timecode">02:38 • El Pulso Real</div>
+          <div class="verse-quote">«No hace falta un estadio lleno cuando tienes enfrente a la única persona capaz de cambiar el ritmo de toda tu semana.»</div>
+        </article>
+      </div>
 
-        <div class="vn-progress-track">
-          <div class="vn-progress-fill" id="vnCap6Progress"></div>
-        </div>
-
-        <div class="stage-canvas-wrap">
-          <canvas id="vnCap6Canvas" width="680" height="340"></canvas>
-          <div class="scene-location-badge" id="vnLocationTag">10 Dic • 07:40 PM • Entrada de Neón</div>
-        </div>
-
-        <div class="vn-dialogue-area" id="vnDialogueArea">
-          <div class="vn-speaker-line">
-            <span class="vn-speaker-badge narrador" id="vnSpeakerBadge">Narrador</span>
-            <span style="font-size:0.74rem; color:#94a3b8;" id="vnTapHint">Toca para continuar ▸</span>
+      <div class="master-string-box">
+        <canvas id="guitarStringCanvas" width="700" height="165"></canvas>
+        <div class="string-tuning-bar">
+          <span id="stringPitchLabel">🎸 Cuerda calibrada: Mi (E3) • Arrastra y suelta la cuerda</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="pro-btn subtle" data-note="164.81" data-name="Mi (E3)">E3</button>
+            <button type="button" class="pro-btn subtle" data-note="220.00" data-name="La (A3)">A3</button>
+            <button type="button" class="pro-btn subtle" data-note="293.66" data-name="Re (D4)">D4</button>
+            <button type="button" class="pro-btn" id="strumFullChordBtn">⚡ Rasguear Acorde</button>
           </div>
-          <div class="vn-text-body narrador-style" id="vnTextBody"></div>
-          <div class="vn-choices-stack" id="vnChoicesStack"></div>
-        </div>
-
-        <div class="stage-footer-controls">
-          <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
-          <div style="display:flex; gap:7px; flex-wrap:wrap;">
-            <button type="button" class="action-btn subtle" id="vnAutoBtn">▶ Auto</button>
-            <button type="button" class="action-btn subtle" id="vnSnapshotBtn">📸 Captura</button>
-          </div>
-          <button type="button" class="action-btn" id="vnNextBtn">Siguiente escena ▶</button>
         </div>
       </div>
     </section>
 
-    <!-- ACTO 02: PEDALERA DE EFECTOS (4 PEDALES INTERACTIVOS) -->
-    <section class="rock-section-card" id="actPedalboard">
+    <!-- ================= ACTO II: EL VINILO DESPLEGABLE (GATEFOLD LP) ================= -->
+    <section class="aaa-act-card vinyl-wood" id="actGatefoldVinyl" data-act-label="💿 Acto II • Vinilo Gatefold">
       <div style="text-align:center;">
-        <span class="sec-pill">Acto 02 • Pedalera de Efectos</span>
+        <span class="act-eyebrow">Acto II • Tornamesa & Edición Gatefold</span>
       </div>
-      <h2 class="sec-title">Pisa los Pedales para Limpiar la Señal</h2>
-      <p class="sec-desc">
-        Cada pedal cambia la textura del acorde sintetizado y revela lo que pasa detrás del ruido cuando Manu está cerca. Activa los <strong>4 pedales</strong> para lograr la señal pura.
+      <h2 class="act-heading">LP Privado: «10 de Diciembre»</h2>
+      <p class="act-lead">
+        <strong>Toca o arrastra el brazo</strong> hacia el disco para bajar la aguja, gira el vinilo con tu dedo si quieres hacer <em>scratch</em> y abre la carátula desplegable.
       </p>
 
-      <div class="pedalboard-frame">
-        <div class="pedals-grid" id="pedalsGrid"></div>
-        <div class="pedal-readout-box" id="pedalReadoutBox">
-          <strong>Señal en espera:</strong> Toca cualquiera de los 4 pedales de arriba para encender su LED y escuchar su acorde.
+      <div class="turntable-layout">
+        <div class="turntable-deck-box">
+          <canvas id="vinylTurntableCanvas" width="340" height="320"></canvas>
+          <div class="turntable-controls-row" id="vinylGroovesRow">
+            <button type="button" class="groove-pill active" data-groove="0">Surco 01</button>
+            <button type="button" class="groove-pill" data-groove="1">Surco 02</button>
+            <button type="button" class="groove-pill" data-groove="2">Surco 03</button>
+            <button type="button" class="groove-pill" id="toggleArmBtn">🦾 Bajar Aguja</button>
+          </div>
+        </div>
+
+        <div class="gatefold-sleeve-card" id="gatefoldSleeveCard">
+          <div class="gatefold-cover-front">
+            <div class="album-art-emblem">10•XII</div>
+            <div style="font-family:'Cinzel',serif; font-size:1.1rem; font-weight:800; color:#fde68a; margin-bottom:6px;">
+              EDICIÓN LIMITADA • MANU
+            </div>
+            <p style="font-size:0.82rem; color:#d6d3d1; line-height:1.5; margin-bottom:14px;" id="vinylTrackCaption">
+              Surco 01 listo: «Intro Bajo Luces de Neón». Posiciona la aguja sobre el vinilo para escuchar.
+            </p>
+            <button type="button" class="pro-btn" id="openGatefoldBtn">📖 Abrir Carátula Gatefold</button>
+          </div>
+
+          <div class="gatefold-inside-spread">
+            <div class="polaroid-insert">
+              <div class="polaroid-photo-frame">10 DIC • BACKSTAGE • SIN EXCUSAS</div>
+              <div class="polaroid-caption">«Para Manu, la mejor melodía de diciembre»</div>
+            </div>
+            <p class="liner-notes-handwriting">
+              Notas del disco: Grabado en una sola toma después de bajar de Monte Crumpit. Sin filtros, sin poses gruñonas y con el volumen puesto exactamente donde tú quieras.
+            </p>
+            <div style="margin-top:10px; text-align:right;">
+              <button type="button" class="pro-btn subtle" id="closeGatefoldBtn" style="font-size:0.74rem;">↩ Cerrar carátula</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ACTO 03: SETLIST DE LA NOCHE & PASE VIP BACKSTAGE -->
-    <section class="rock-section-card" id="actSetlistVip">
+    <!-- ================= ACTO III: CONSOLA DE ESTUDIO (MEZCLADOR 4 CANALES) ================= -->
+    <section class="aaa-act-card studio-dark" id="actStudioConsole" data-act-label="🎚️ Acto III • Consola Estudio">
       <div style="text-align:center;">
-        <span class="sec-pill">Acto 03 • Setlist & Credencial VIP</span>
+        <span class="act-eyebrow">Acto III • Mesa de Mezclas en Tiempo Real</span>
       </div>
-      <h2 class="sec-title">Arma el Setlist Oficial de Hoy</h2>
-      <p class="sec-desc">
-        Elige hasta <strong>3 momentos</strong> para el repertorio de esta noche, escribe una nota tipo <em>encore</em> y descarga tu Pase Backstage All-Access en PNG.
+      <h2 class="act-heading">Consola de Estudio: Crea Tu Atmósfera</h2>
+      <p class="act-lead">
+        Desliza los <strong>4 canales</strong> hacia arriba para mezclar lluvia, bajo, guitarra y la frecuencia oculta. El medidor VU reacciona en vivo al audio real.
       </p>
 
-      <div class="setlist-builder-grid">
-        <div>
-          <div class="setlist-tracks-pool" id="setlistTracksPool"></div>
-          <div class="encore-note-box">
-            <label for="encoreNoteInput" style="font-size:0.78rem; font-weight:700; color:var(--rock-primary);">
-              🎤 Nota de Encore (aparecerá impresa en tu pase VIP):
-            </label>
-            <input
-              type="text"
-              id="encoreNoteInput"
-              class="encore-note-input"
-              maxlength="85"
-              placeholder="Ej. Que esta noche suene sin prisas y con buena música..."
-            />
-          </div>
+      <div class="studio-console-shell">
+        <canvas id="studioVuCanvas" width="680" height="64"></canvas>
+
+        <div class="faders-bank-grid" id="fadersBankGrid"></div>
+
+        <div class="studio-wall-reveal" id="studioWallReveal">
+          <strong>Pizarra del Estudio:</strong> Sube cualquiera de los 4 deslizadores para calibrar la sala y revelar mensajes ocultos según tu mezcla.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACTO IV: WALKMAN / CASETE «LADO A / LADO B» ================= -->
+    <section class="aaa-act-card walkman-retro" id="actWalkmanDeck" data-act-label="📼 Acto IV • Walkman Lado A/B">
+      <div style="text-align:center;">
+        <span class="act-eyebrow">Acto IV • Cinta Analógica Portátil</span>
+      </div>
+      <h2 class="act-heading">Casete «Para Manu — Lado A / Lado B»</h2>
+      <p class="act-lead">
+        Presiona los botones mecánicos del reproductor y <strong>dale la vuelta al casete hacia el Lado B</strong> para desplegar la pista secreta del Día 10.
+      </p>
+
+      <div class="walkman-chassis" id="walkmanChassis">
+        <div class="cassette-window-frame">
+          <canvas id="cassetteDeckCanvas" width="620" height="185"></canvas>
         </div>
 
-        <div class="vip-laminate-preview">
-          <div class="laminate-hole"></div>
-          <div class="laminate-title">ALL ACCESS • VIP</div>
-          <div style="font-size:0.7rem; color:#94a3b8; font-weight:700;">10 DE DICIEMBRE • MANU</div>
-          <div class="laminate-list" id="laminatePreviewList"></div>
-          <button type="button" class="action-btn" id="downloadVipPassBtn" style="width:100%; font-size:0.78rem;">
-            🎫 Descargar Pase VIP PNG
-          </button>
+        <div class="walkman-transport-bar">
+          <button type="button" class="mech-key-btn" id="wmPlayBtn">▶ PLAY</button>
+          <button type="button" class="mech-key-btn" id="wmRewBtn">◀◀ REW</button>
+          <button type="button" class="mech-key-btn" id="wmFlipBtn">🔄 LADO A / B</button>
+          <button type="button" class="mech-key-btn" id="wmEjectBtn">⏏ EJECT</button>
+        </div>
+
+        <div class="jcard-inlay-paper" id="jcardInlayPaper">
+          <strong>LADO A • «La Bajada de la Montaña»:</strong><br>
+          «Cinta grabada en directo: ayer parecía imposible dejar atrás el modo serio, pero hoy cada acorde apunta directo hacia donde estás tú. Pulsa <strong>PLAY</strong> o gira al <strong>LADO B</strong>.»
         </div>
       </div>
     </section>
 
     <!-- CUPONERA OFICIAL -->
-    <div id="infinityCouponsPanel"></div>
+    <div id="infinityCouponsPanel" data-act-label="🎟️ Cuponera Oficial"></div>
 
     <!-- PREGUNTA FINAL DEL DÍA 10 -->
     <div id="dailyQuestionBox" data-day-id="dia-10"></div>
@@ -768,23 +797,23 @@
   <script defer src="../js/coupons-panel.js"></script>
   <script defer src="../js/itadori-feedback.js"></script>
   <script defer src="../js/anime-art-engine.js?v=6.1.0"></script>
+  <script defer src="../js/rock-audio-engine.js"></script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       if (document.body.classList.contains('is-under-construction')) return;
 
       // =========================================================================
-      // 🎸 SLOT DE CANCIÓN PARA EL FINAL (AQUÍ PONES EL ARCHIVO CUANDO LO ELIJAS)
+      // 🎵 SLOT PARA LA CANCIÓN ROCK ELEGIDA AL FINAL
       // =========================================================================
-      const AUDIO_CONFIG = {
-        tracks: [
-          '../assets/audio/dia10.mp3',   // <-- Reemplaza o guarda aquí la canción elegida al final
+      const FINAL_SONG_CONFIG = {
+        sources: [
+          '../assets/audio/dia10.mp3',
           './assets/audio/dia10.mp3'
         ],
-        volume: 0.54
+        volume: 0.52
       };
 
-      // ================= UTILIDADES HIDPI & PERSISTENCIA =================
       const ENGINE_DPR = Math.min(window.devicePixelRatio || 1, 2);
       function setupHiDPICanvas(canvas, logicalW, logicalH) {
         canvas.width = Math.round(logicalW * ENGINE_DPR);
@@ -794,942 +823,802 @@
         return ctx;
       }
 
-      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-        const words = String(text || '').split(' ');
-        let line = '';
-        let currentY = y;
-        for (let n = 0; n < words.length; n++) {
-          const testLine = line + words[n] + ' ';
-          if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-            ctx.fillText(line.trim(), x, currentY);
-            line = words[n] + ' ';
-            currentY += lineHeight;
-          } else {
-            line = testLine;
-          }
-        }
-        if (line.trim()) {
-          ctx.fillText(line.trim(), x, currentY);
-          currentY += lineHeight;
-        }
-        return currentY;
-      }
-
-      const DAY10_KEY = 'manu_dia10_rock_v1';
-      let day10State = {
-        variant: 'indie',
-        cap6Completed: false,
-        cap6Choices: [],
-        engagedPedals: [],
-        selectedTracks: [0, 1],
-        encoreNote: ''
-      };
-
-      try {
-        const saved = JSON.parse(localStorage.getItem(DAY10_KEY) || 'null');
-        if (saved && typeof saved === 'object') {
-          day10State = { ...day10State, ...saved };
-        }
-      } catch (e) {}
-
-      const hudVariantLabel = document.getElementById('hudVariantLabel');
-      const hudSyncBadge = document.getElementById('hudSyncBadge');
-
-      const VARIANT_META = {
-        indie: { label: '🎸 Indie Nocturno', primary: '#fbbf24', secondary: '#38bdf8', accent: '#fb7185' },
-        unplugged: { label: '🕯️ Unplugged Acústico', primary: '#f59e0b', secondary: '#fde68a', accent: '#fb923c' },
-        arena: { label: '🔥 Arena Eléctrica', primary: '#fb7185', secondary: '#e2e8f0', accent: '#fbbf24' }
-      };
-
-      function updateSyncHUD() {
-        let pct = 0;
-        if (day10State.cap6Completed) pct += 40;
-        else if (day10State.cap6Choices.length > 0) pct += 20;
-        pct += Math.min(36, day10State.engagedPedals.length * 9);
-        if (day10State.selectedTracks.length >= 3) pct += 24;
-        else pct += day10State.selectedTracks.length * 8;
-
-        if (hudSyncBadge) {
-          hudSyncBadge.textContent = `⚡ Sintonía: ${Math.min(100, pct)}%`;
-        }
-      }
-
-      function persistDay10() {
-        updateSyncHUD();
-        try {
-          localStorage.setItem(DAY10_KEY, JSON.stringify(day10State));
-        } catch (e) {}
-      }
-
-      function applyRockVariant(variantKey) {
-        const key = VARIANT_META[variantKey] ? variantKey : 'indie';
-        day10State.variant = key;
-        document.body.setAttribute('data-rock-variant', key);
-        if (hudVariantLabel) hudVariantLabel.textContent = VARIANT_META[key].label;
-
-        document.querySelectorAll('.variant-pill-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.getAttribute('data-variant') === key);
-        });
-        persistDay10();
-      }
-
-      document.querySelectorAll('.variant-pill-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          startDayMusic();
-          const v = btn.getAttribute('data-variant');
-          applyRockVariant(v);
-          playGuitarChordSfx(v === 'arena' ? 'overdrive' : (v === 'unplugged' ? 'unplugged' : 'chorus'));
-        });
-      });
-
-      applyRockVariant(day10State.variant);
-
-      // ================= GESTOR DE AUDIO (MP3 OPCIONAL + SINTETIZADOR DE GUITARRA) =================
+      const audio = window.RockAudioEngine;
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
-      const soundEngine = window.AnimeArtEngine ? AnimeArtEngine.sound : null;
+      const hudActName = document.getElementById('hudActName');
+      const hudAudioEngineState = document.getElementById('hudAudioEngineState');
 
       let isBgPlaying = false;
-      let userPausedBg = false;
-      let wantBgPlay = false;
-      let trackIdx = 0;
+      let userPausedAudio = false;
+      let bgTrackIndex = 0;
 
       dayBgMusic.addEventListener('error', () => {
-        if (trackIdx + 1 < AUDIO_CONFIG.tracks.length) {
-          trackIdx += 1;
-          dayBgMusic.src = AUDIO_CONFIG.tracks[trackIdx];
+        if (bgTrackIndex + 1 < FINAL_SONG_CONFIG.sources.length) {
+          bgTrackIndex += 1;
+          dayBgMusic.src = FINAL_SONG_CONFIG.sources[bgTrackIndex];
           dayBgMusic.load();
         }
       });
 
-      if (AUDIO_CONFIG.tracks.length > 0) {
-        dayBgMusic.src = AUDIO_CONFIG.tracks[0];
-        dayBgMusic.load();
-      }
+      dayBgMusic.src = FINAL_SONG_CONFIG.sources[0];
+      dayBgMusic.load();
 
-      function startDayMusic(e) {
+      async function unlockMasterAudio(e) {
         if (e && audioToggle && audioToggle.contains(e.target)) return;
-        if (isBgPlaying || userPausedBg) return;
-        wantBgPlay = true;
-        if (soundEngine && soundEngine.voiceGain) {
-          soundEngine.voiceGain.gain.value = 0.16;
+        if (userPausedAudio) return;
+
+        if (audio) {
+          await audio.init();
+          if (hudAudioEngineState) {
+            hudAudioEngineState.textContent = 'DSP: Karplus-Strong 48kHz';
+          }
         }
-        dayBgMusic.volume = AUDIO_CONFIG.volume;
-        dayBgMusic.play().then(() => {
-          isBgPlaying = true;
-          audioToggle.classList.add('playing');
-        }).catch(() => {});
+
+        if (!isBgPlaying) {
+          dayBgMusic.volume = FINAL_SONG_CONFIG.volume;
+          dayBgMusic.play().then(() => {
+            isBgPlaying = true;
+            audioToggle.classList.add('playing');
+            if (audio) audio.attachMediaElement(dayBgMusic);
+          }).catch(() => {});
+        }
       }
 
-      document.addEventListener('click', startDayMusic);
-      document.addEventListener('touchstart', startDayMusic, { passive: true });
+      document.addEventListener('pointerdown', unlockMasterAudio, { passive: true });
 
       audioToggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (isBgPlaying) {
+        if (!userPausedAudio) {
+          userPausedAudio = true;
           dayBgMusic.pause();
-          userPausedBg = true;
-          wantBgPlay = false;
           isBgPlaying = false;
           audioToggle.classList.remove('playing');
-          if (soundEngine) soundEngine.setMuted(true);
+          if (audio) audio.setMuted(true);
+          if (hudAudioEngineState) hudAudioEngineState.textContent = 'DSP: Silenciado';
         } else {
-          userPausedBg = false;
-          if (soundEngine) soundEngine.setMuted(false);
-          startDayMusic();
+          userPausedAudio = false;
+          if (audio) audio.setMuted(false);
+          unlockMasterAudio();
         }
       });
 
-      let rockAudioCtx = null;
-      function withReadyRockAudio(cb) {
-        if (userPausedBg) return;
-        try {
-          if (!rockAudioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) rockAudioCtx = new Ctx();
-          }
-          if (!rockAudioCtx) return;
-          if (rockAudioCtx.state === 'suspended') {
-            rockAudioCtx.resume().then(() => cb(rockAudioCtx)).catch(() => {});
-          } else {
-            cb(rockAudioCtx);
-          }
-        } catch (e) {}
+      // ================= ESCENARIO DE FONDO REACTIVO AL SCROLL Y FFT =================
+      const stageCanvas = document.getElementById('stageAtmosphereCanvas');
+      const stgCtx = stageCanvas.getContext('2d');
+      let stageW = window.innerWidth;
+      let stageH = window.innerHeight;
+      let scrollRatio = 0;
+
+      function resizeStageCanvas() {
+        stageW = window.innerWidth;
+        stageH = window.innerHeight;
+        stageCanvas.width = Math.round(stageW * ENGINE_DPR);
+        stageCanvas.height = Math.round(stageH * ENGINE_DPR);
+        stgCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
       }
+      resizeStageCanvas();
+      window.addEventListener('resize', resizeStageCanvas);
 
-      function playGuitarChordSfx(mode = 'clean') {
-        withReadyRockAudio((ctx) => {
-          const now = ctx.currentTime;
-          const chordPresets = {
-            clean: { notes: [164.81, 246.94, 329.63, 392.00], type: 'triangle', gain: 0.12 },
-            chorus: { notes: [196.00, 293.66, 369.99, 440.00], type: 'sine', gain: 0.13 },
-            overdrive: { notes: [146.83, 220.00, 293.66, 349.23], type: 'sawtooth', gain: 0.08 },
-            unplugged: { notes: [220.00, 261.63, 329.63, 392.00], type: 'triangle', gain: 0.14 }
-          };
-          const preset = chordPresets[mode] || chordPresets.clean;
-
-          preset.notes.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const filter = ctx.createBiquadFilter();
-            const g = ctx.createGain();
-
-            osc.type = preset.type;
-            osc.frequency.setValueAtTime(freq, now + idx * 0.045);
-
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(mode === 'overdrive' ? 1600 : 2400, now + idx * 0.045);
-
-            g.gain.setValueAtTime(0.0001, now + idx * 0.045);
-            g.gain.linearRampToValueAtTime(preset.gain, now + idx * 0.045 + 0.02);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 1.15);
-
-            osc.connect(filter);
-            filter.connect(g);
-            g.connect(ctx.destination);
-
-            osc.start(now + idx * 0.045);
-            osc.stop(now + idx * 0.045 + 1.2);
-          });
-        });
-      }
-
-      // ================= ACTO 01: NOVELA GRÁFICA 120FPS — CAPÍTULO 6 =================
-      const vnCap6Canvas = document.getElementById('vnCap6Canvas');
-      const VN_W = 680;
-      const VN_H = 340;
-      const vnCtx = setupHiDPICanvas(vnCap6Canvas, VN_W, VN_H);
-
-      const vnArcLabel = document.getElementById('vnArcLabel');
-      const vnSceneCounter = document.getElementById('vnSceneCounter');
-      const vnDbHud = document.getElementById('vnDbHud');
-      const vnCap6Progress = document.getElementById('vnCap6Progress');
-      const vnLocationTag = document.getElementById('vnLocationTag');
-      const vnDialogueArea = document.getElementById('vnDialogueArea');
-      const vnSpeakerBadge = document.getElementById('vnSpeakerBadge');
-      const vnTapHint = document.getElementById('vnTapHint');
-      const vnTextBody = document.getElementById('vnTextBody');
-      const vnChoicesStack = document.getElementById('vnChoicesStack');
-      const vnPrevBtn = document.getElementById('vnPrevBtn');
-      const vnNextBtn = document.getElementById('vnNextBtn');
-      const vnAutoBtn = document.getElementById('vnAutoBtn');
-      const vnSnapshotBtn = document.getElementById('vnSnapshotBtn');
-
-      const stageAnim = {
-        time: 0,
-        pointerX: 0,
-        targetPointerX: 0,
-        sparks: Array.from({ length: 42 }, (_, i) => ({
-          x: (i * 59) % VN_W,
-          y: (i * 43) % VN_H,
-          vy: 26 + (i % 4) * 14,
-          r: 1.3 + (i % 3) * 0.7,
-          phase: i * 0.8
-        })),
-        rain: Array.from({ length: 55 }, (_, i) => ({
-          x: (i * 47) % VN_W,
-          y: (i * 61) % VN_H,
-          len: 12 + (i % 3) * 5,
-          spd: 290 + (i % 4) * 50
-        }))
-      };
-
-      vnCap6Canvas.addEventListener('pointermove', (e) => {
-        const rect = vnCap6Canvas.getBoundingClientRect();
-        stageAnim.targetPointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      });
-      vnCap6Canvas.addEventListener('pointerleave', () => {
-        stageAnim.targetPointerX = 0;
-      });
-
-      function renderRockStageFrame(sc, isSpeaking, dt, dbLevel) {
-        const t = stageAnim.time;
-        const px = stageAnim.pointerX;
-        const meta = VARIANT_META[day10State.variant] || VARIANT_META.indie;
-
-        vnCtx.save();
-        vnCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
-
-        const bg = vnCtx.createLinearGradient(0, 0, 0, VN_H);
-        bg.addColorStop(0, '#04060d');
-        bg.addColorStop(0.55, '#0d1324');
-        bg.addColorStop(1, '#060912');
-        vnCtx.fillStyle = bg;
-        vnCtx.fillRect(0, 0, VN_W, VN_H);
-
-        // Reflectores superiores del escenario
-        vnCtx.save();
-        vnCtx.globalCompositeOperation = 'lighter';
-        const beamPositions = [150 - px * 12, 340 - px * 8, 530 - px * 12];
-        beamPositions.forEach((bx, idx) => {
-          const sway = Math.sin(t * 1.2 + idx * 1.4) * 38;
-          const beamColor = idx === 1 ? meta.primary : (idx === 0 ? meta.secondary : meta.accent);
-          const grad = vnCtx.createLinearGradient(bx, 0, bx + sway, VN_H);
-          grad.addColorStop(0, beamColor + '44');
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          vnCtx.fillStyle = grad;
-          vnCtx.beginPath();
-          vnCtx.moveTo(bx - 12, 0);
-          vnCtx.lineTo(bx + 12, 0);
-          vnCtx.lineTo(bx + sway + 95, VN_H);
-          vnCtx.lineTo(bx + sway - 95, VN_H);
-          vnCtx.closePath();
-          vnCtx.fill();
-        });
-        vnCtx.restore();
-
-        // Escenario y amplificadores al fondo
-        vnCtx.fillStyle = '#080c16';
-        vnCtx.fillRect(0, 258, VN_W, VN_H - 258);
-
-        // Torres de amplificadores + barras de ecualizador animadas
-        [[64, 178], [548, 178]].forEach(([ax, ay], ampIdx) => {
-          vnCtx.fillStyle = '#0b0f19';
-          vnCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-          vnCtx.lineWidth = 1.5;
-          vnCtx.fillRect(ax - px * 5, ay, 68, 82);
-          vnCtx.strokeRect(ax - px * 5, ay, 68, 82);
-
-          // Cono de parlante pulsante
-          const pulse = isSpeaking ? (1 + Math.sin(t * 18 + ampIdx) * 0.08) : (1 + Math.sin(t * 4) * 0.03);
-          vnCtx.strokeStyle = meta.primary;
-          vnCtx.lineWidth = 2;
-          vnCtx.beginPath();
-          vnCtx.arc(ax + 34 - px * 5, ay + 44, 21 * pulse, 0, Math.PI * 2);
-          vnCtx.stroke();
-        });
-
-        // Ecualizador central sutil en el fondo
-        for (let b = 0; b < 24; b++) {
-          const energy = isSpeaking ? 26 : 12;
-          const bh = 6 + Math.abs(Math.sin(t * 4.5 + b * 0.6)) * energy;
-          vnCtx.fillStyle = b % 2 === 0 ? meta.primary + '38' : meta.secondary + '2e';
-          vnCtx.fillRect(190 + b * 12.5, 254 - bh, 7, bh);
-        }
-
-        // Siluetas estilizadas de Él (con guitarra) y Ella en escena
-        const showElla = sc.art !== 'solo_soundcheck';
-        const elX = showElla ? (265 + px * 5) : (340 + px * 5);
-
-        // Guitarra eléctrica cruzada sobre Él
-        vnCtx.save();
-        vnCtx.translate(elX, 206);
-        vnCtx.rotate(-0.32);
-        vnCtx.fillStyle = meta.accent;
-        vnCtx.strokeStyle = '#ffffff';
-        vnCtx.lineWidth = 1.3;
-        vnCtx.beginPath();
-        vnCtx.ellipse(0, 0, 26, 17, 0, 0, Math.PI * 2);
-        vnCtx.fill();
-        vnCtx.stroke();
-        vnCtx.fillStyle = '#cbd5e1';
-        vnCtx.fillRect(22, -3, 44, 6);
-        vnCtx.restore();
-
-        // Cabeza y abrigo oscuro de Él
-        vnCtx.fillStyle = '#0f172a';
-        vnCtx.beginPath();
-        vnCtx.arc(elX, 245, 38, Math.PI, 0);
-        vnCtx.fill();
-        vnCtx.fillStyle = '#e2c0b0';
-        vnCtx.beginPath();
-        vnCtx.arc(elX, 174, 17, 0, Math.PI * 2);
-        vnCtx.fill();
-        vnCtx.fillStyle = '#cbd5e1';
-        vnCtx.beginPath();
-        vnCtx.arc(elX, 168, 18, Math.PI, 0);
-        vnCtx.fill();
-
-        if (showElla) {
-          const ellaX = 415 + px * 5;
-          vnCtx.fillStyle = '#4c0519';
-          vnCtx.beginPath();
-          vnCtx.arc(ellaX, 248, 34, Math.PI, 0);
-          vnCtx.fill();
-          vnCtx.fillStyle = '#18131c';
-          vnCtx.beginPath();
-          vnCtx.arc(ellaX, 178, 19, 0, Math.PI * 2);
-          vnCtx.fill();
-          vnCtx.fillStyle = '#f0cdbe';
-          vnCtx.beginPath();
-          vnCtx.arc(ellaX, 180, 15, 0, Math.PI * 2);
-          vnCtx.fill();
-        }
-
-        // Lluvia fina si está en variante Indie, o chispas doradas en Unplugged/Arena
-        if (day10State.variant === 'indie') {
-          vnCtx.strokeStyle = 'rgba(186, 230, 253, 0.28)';
-          vnCtx.lineWidth = 1.1;
-          stageAnim.rain.forEach((r) => {
-            vnCtx.beginPath();
-            vnCtx.moveTo(r.x, r.y);
-            vnCtx.lineTo(r.x - 4, r.y + r.len);
-            vnCtx.stroke();
-          });
-        } else {
-          stageAnim.sparks.forEach((sp) => {
-            const alpha = 0.35 + 0.55 * Math.abs(Math.sin(t * 2.4 + sp.phase));
-            vnCtx.fillStyle = day10State.variant === 'arena'
-              ? `rgba(251, 113, 133, ${alpha})`
-              : `rgba(251, 191, 36, ${alpha})`;
-            vnCtx.beginPath();
-            vnCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-            vnCtx.fill();
-          });
-        }
-
-        // Medidor de decibelios en esquina superior izquierda
-        vnCtx.font = '800 11px "Plus Jakarta Sans", sans-serif';
-        vnCtx.fillStyle = meta.primary;
-        vnCtx.textAlign = 'left';
-        vnCtx.fillText(`NIVEL DE ESCENA: ${dbLevel} dB`, 18, 26);
-
-        vnCtx.restore();
-      }
-
-      const VN_EPISODE_6 = [
-        {
-          art: 'solo_soundcheck',
-          location: '10 Dic • 07:40 PM • Prueba de Sonido',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«Se acabó el silencio de la montaña. Bajo las luces cálidas de un escenario recién encendido, Él ajusta las clavijas de una guitarra mientras la ciudad afuera termina de secarse tras la lluvia.»'
-        },
-        {
-          art: 'solo_soundcheck',
-          location: 'Afinando Acordes',
-          speaker: 'Él', role: 'el',
-          text: '«Ayer me escondí detrás de mil excusas para no admitir lo que me pasa cuando estás cerca. Hoy no hay cueva ni libreto: solo quiero que esta noche suene real.»'
-        },
-        {
-          art: 'duet_stage',
-          location: '08:15 PM • Entrada de Neón',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«La puerta del local se abre dejando entrar un destello ámbar de la calle. Ella aparece sacudiéndose las últimas gotas de lluvia del abrigo, con esa sonrisa que desarma cualquier ensayo previo.»'
-        },
-        {
-          art: 'duet_stage',
-          location: 'Frente a Frente',
-          speaker: 'Ella', role: 'ella',
-          text: '«Así que aquí era donde se escondía el Grinch cuando bajaba de la montaña… Con amplificadores y todo.»'
-        },
-        {
-          art: 'duet_stage',
-          location: 'Decisión 01 • El Primer Acorde',
-          speaker: 'Narrador', role: 'narrador',
-          text: 'Él sostiene la púa entre los dedos mientras Ella se acerca al borde del escenario. ¿Cómo rompe el hielo?',
-          choices: [
-            {
-              label: '🎸 Tocar un acorde limpio y decirle que toda la prueba de sonido era solo para recibirla',
-              tag: 'Abrió la noche con un acorde dedicado directamente a Ella',
-              replySpeaker: 'Él',
-              replyRole: 'el',
-              replyText: '«Estaba afinando esto para cuando cruzaras esa puerta. Bienvenida al concierto privado, Manu.»',
-              dbDelta: 12
-            },
-            {
-              label: '😏 Reírse y entregarle el pase VIP diciendo que hoy ella manda en el repertorio',
-              tag: 'Le entregó el control total del setlist de la noche',
-              replySpeaker: 'Él',
-              replyRole: 'el',
-              replyText: '«Hoy se toca exactamente lo que tú quieras escuchar, sin objeciones.»',
-              dbDelta: 10
-            }
-          ]
-        },
-        {
-          art: 'duet_stage',
-          location: '09:05 PM • Entre Amplificadores',
-          speaker: 'Ella', role: 'ella',
-          text: '«Me gusta más esta versión tuya: sin armadura, sin prisa y con buena música de fondo.»'
-        },
-        {
-          art: 'duet_stage',
-          location: '09:20 PM • Sin Filtros',
-          speaker: 'Él', role: 'el',
-          text: '«Contigo es fácil bajar el volumen de todo lo demás. Cuando hablas tú, el resto del ruido desaparece.»'
-        },
-        {
-          art: 'duet_stage',
-          location: 'Decisión 02 • El Ritmo de la Noche',
-          speaker: 'Narrador', role: 'narrador',
-          text: 'Las luces del escenario bajan a un tono íntimo mientras queda un solo tema antes del cierre. ¿Qué ambiente eligen?',
-          choices: [
-            {
-              label: '🕯️ Bajar las luces a modo acústico para conversar sin que nada los interrumpa',
-              tag: 'Eligió un cierre acústico íntimo para hablar sin prisa',
-              replySpeaker: 'Ella',
-              replyRole: 'ella',
-              replyText: '«Ese es justo mi tipo favorito de canción: la que no necesita gritar para quedarse grabada.»',
-              dbDelta: 14
-            },
-            {
-              label: '⚡ Subir la energía al máximo y brindar por todo lo que viene en los próximos días',
-              tag: 'Subió el volumen para celebrar el reencuentro',
-              replySpeaker: 'Ella',
-              replyRole: 'ella',
-              replyText: '«¡Así se habla! Que esta noche marque el mejor ritmo de diciembre.»',
-              dbDelta: 14
-            }
-          ]
-        },
-        {
-          art: 'duet_stage',
-          location: '10:45 PM • Último Compás',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«La última nota queda vibrando en el aire cálido del salón mientras ambos saben que este encuentro apenas empieza a escribir sus mejores capítulos.»'
-        },
-        {
-          art: 'duet_stage',
-          location: '11:10 PM • Rumbo al Día 11',
-          speaker: 'Él', role: 'el',
-          text: '«Gracias por venir a cambiarme toda la melodía, Manu.»'
-        },
-        {
-          art: 'duet_stage',
-          location: '🎸 Fin del Capítulo 6',
-          speaker: 'Narrador', role: 'narrador',
-          text: '«FIN DEL CAPÍTULO 6: “FRECUENCIA DE CHOQUE”. Ahora baja a la pedalera y arma tu setlist VIP antes de reclamar tu cupón del Día 10 🎸⚡»'
-        }
-      ];
-
-      let cap6Idx = 0;
-      let cap6Db = 60;
-      let cap6TypingTimer = null;
-      let cap6AutoTimer = null;
-      let cap6IsTyping = false;
-      let cap6FullText = '';
-      let cap6AwaitingChoice = false;
-      let cap6DynamicReply = null;
-      let cap6AutoMode = false;
-      let vnVisible = true;
-      let vnRafId = null;
+      window.addEventListener('scroll', () => {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      }, { passive: true });
 
       if ('IntersectionObserver' in window) {
-        const obs = new IntersectionObserver((entries) => {
-          vnVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
-        obs.observe(vnCap6Canvas);
-      }
-
-      let lastTime = performance.now();
-      function renderVnLoop(now = performance.now()) {
-        vnRafId = requestAnimationFrame(renderVnLoop);
-        const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05);
-        lastTime = now;
-        if (!vnVisible) return;
-
-        stageAnim.time += dt;
-        stageAnim.pointerX += (stageAnim.targetPointerX - stageAnim.pointerX) * (1 - Math.exp(-8 * dt));
-
-        stageAnim.rain.forEach((r) => {
-          r.x -= 60 * dt;
-          r.y += r.spd * dt;
-          if (r.y > VN_H) { r.y = -12; r.x = Math.random() * VN_W; }
-          if (r.x < 0) r.x += VN_W;
-        });
-
-        stageAnim.sparks.forEach((sp) => {
-          sp.y -= sp.vy * dt;
-          sp.x += Math.sin(stageAnim.time * 1.6 + sp.phase) * 14 * dt;
-          if (sp.y < -10) { sp.y = VN_H + 10; sp.x = Math.random() * VN_W; }
-        });
-
-        const sc = VN_EPISODE_6[cap6Idx];
-        const active = cap6DynamicReply || sc;
-        const isSpeaking = cap6IsTyping && active.role !== 'narrador';
-        renderRockStageFrame(sc, isSpeaking, dt, cap6Db);
-      }
-      vnRafId = requestAnimationFrame(renderVnLoop);
-
-      function typeCap6Text(text, role, speakerName) {
-        clearInterval(cap6TypingTimer);
-        clearTimeout(cap6AutoTimer);
-        cap6FullText = text;
-        cap6IsTyping = true;
-        vnTextBody.textContent = '';
-        vnTextBody.className = 'vn-text-body'
-          + (role === 'narrador' ? ' narrador-style' : '')
-          + (role === 'ella' ? ' ella-style' : '');
-        vnTapHint.textContent = 'Toca para completar ▸';
-
-        let i = 0;
-        cap6TypingTimer = setInterval(() => {
-          i += 1;
-          const ch = text.charAt(i - 1);
-          vnTextBody.textContent = text.slice(0, i);
-          if (soundEngine) soundEngine.speakCharacter(speakerName, ch);
-
-          if (i >= text.length) {
-            clearInterval(cap6TypingTimer);
-            cap6IsTyping = false;
-            vnTapHint.textContent = cap6AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca o desliza para continuar ▸';
-            if (cap6AutoMode && !cap6AwaitingChoice && cap6Idx < VN_EPISODE_6.length - 1) {
-              cap6AutoTimer = setTimeout(advanceCap6, 2200);
+        const actObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const label = entry.target.getAttribute('data-act-label');
+              if (label && hudActName) hudActName.textContent = label;
             }
+          });
+        }, { threshold: 0.25 });
+        document.querySelectorAll('[data-act-label]').forEach((el) => actObs.observe(el));
+
+        const verseObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add('in-focus');
+          });
+        }, { threshold: 0.35 });
+        document.querySelectorAll('.kinetic-verse-card').forEach((card) => verseObs.observe(card));
+      }
+
+      // ================= ACTO I: CUERDA FÍSICA DE GUITARRA =================
+      const guitarStringCanvas = document.getElementById('guitarStringCanvas');
+      const strCtx = setupHiDPICanvas(guitarStringCanvas, 700, 165);
+      const stringPitchLabel = document.getElementById('stringPitchLabel');
+      const strumFullChordBtn = document.getElementById('strumFullChordBtn');
+
+      const stringSim = {
+        freq: 164.81,
+        noteName: 'Mi (E3)',
+        grabX: 350,
+        pullY: 0,
+        amp: 0,
+        vel: 0,
+        isGrabbed: false
+      };
+
+      function pluckMasterString(pullAmount = 32, grabX = 350) {
+        stringSim.grabX = grabX;
+        stringSim.amp = pullAmount;
+        stringSim.vel = 0;
+        if (audio) {
+          const velocity = Math.min(1.0, Math.max(0.35, Math.abs(pullAmount) / 42));
+          audio.pluckString(stringSim.freq, { velocity, damping: 0.9955, brightness: 0.62 });
+        }
+      }
+
+      guitarStringCanvas.addEventListener('pointerdown', (e) => {
+        guitarStringCanvas.setPointerCapture(e.pointerId);
+        const rect = guitarStringCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 700;
+        const y = ((e.clientY - rect.top) / rect.height) * 165;
+        stringSim.isGrabbed = true;
+        stringSim.grabX = Math.max(60, Math.min(640, x));
+        stringSim.pullY = Math.max(-52, Math.min(52, y - 82.5));
+        stringSim.amp = stringSim.pullY;
+      });
+
+      guitarStringCanvas.addEventListener('pointermove', (e) => {
+        if (!stringSim.isGrabbed) return;
+        const rect = guitarStringCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 700;
+        const y = ((e.clientY - rect.top) / rect.height) * 165;
+        stringSim.grabX = Math.max(60, Math.min(640, x));
+        stringSim.pullY = Math.max(-54, Math.min(54, y - 82.5));
+        stringSim.amp = stringSim.pullY;
+      });
+
+      function releaseString() {
+        if (!stringSim.isGrabbed) return;
+        stringSim.isGrabbed = false;
+        pluckMasterString(stringSim.pullY || 28, stringSim.grabX);
+        stringSim.pullY = 0;
+      }
+      guitarStringCanvas.addEventListener('pointerup', releaseString);
+      guitarStringCanvas.addEventListener('pointercancel', releaseString);
+
+      document.querySelectorAll('[data-note]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stringSim.freq = Number(btn.getAttribute('data-note')) || 164.81;
+          stringSim.noteName = btn.getAttribute('data-name') || 'Mi (E3)';
+          stringPitchLabel.textContent = `🎸 Cuerda calibrada: ${stringSim.noteName} • Arrastra y suelta la cuerda`;
+          pluckMasterString(34, 350);
+        });
+      });
+
+      strumFullChordBtn.addEventListener('click', () => {
+        pluckMasterString(42, 320);
+        if (audio) {
+          audio.strumChord([164.81, 246.94, 329.63, 415.30, 493.88], 46, { velocity: 0.88 });
+        }
+      });
+
+      // ================= ACTO II: VINILO DESPLEGABLE GATEFOLD & FÍSICA DE AGUJA =================
+      const vinylCanvas = document.getElementById('vinylTurntableCanvas');
+      const vCtx = setupHiDPICanvas(vinylCanvas, 340, 320);
+      const toggleArmBtn = document.getElementById('toggleArmBtn');
+      const vinylTrackCaption = document.getElementById('vinylTrackCaption');
+      const gatefoldSleeveCard = document.getElementById('gatefoldSleeveCard');
+      const openGatefoldBtn = document.getElementById('openGatefoldBtn');
+      const closeGatefoldBtn = document.getElementById('closeGatefoldBtn');
+
+      const VINYL_GROOVES = [
+        {
+          title: 'Surco 01 • «Intro Bajo Luces de Neón»',
+          armAngle: 0.34,
+          chord: [164.81, 246.94, 329.63, 392.00],
+          desc: 'Acorde abierto limpio. El momento exacto en que se abre la puerta y entras al local.'
+        },
+        {
+          title: 'Surco 02 • «Sin Pose de Montaña»',
+          armAngle: 0.46,
+          chord: [196.00, 293.66, 369.99, 440.00],
+          desc: 'Armonía cálida en Sol mayor. Cuando desaparecen las excusas del día anterior.'
+        },
+        {
+          title: 'Surco 03 • «Reprise de Medianoche»',
+          armAngle: 0.58,
+          chord: [220.00, 261.63, 329.63, 493.88],
+          desc: 'Cierre íntimo en La menor novena para conversar sin mirar el reloj.'
+        }
+      ];
+
+      const vinylState = {
+        angle: 0,
+        angularVel: 1.85,
+        targetVel: 1.85,
+        needleDown: false,
+        armAngle: 0.06,
+        targetArmAngle: 0.06,
+        grooveIdx: 0,
+        isDraggingPlatter: false,
+        lastDragAngle: 0,
+        riffTimer: null
+      };
+
+      function setVinylGroove(idx, dropNeedle = true) {
+        vinylState.grooveIdx = idx;
+        const g = VINYL_GROOVES[idx];
+        document.querySelectorAll('[data-groove]').forEach((b) => {
+          b.classList.toggle('active', Number(b.getAttribute('data-groove')) === idx);
+        });
+        vinylTrackCaption.textContent = `${g.title}: ${g.desc}`;
+        if (dropNeedle) {
+          lowerTonearm();
+        }
+      }
+
+      function lowerTonearm() {
+        const g = VINYL_GROOVES[vinylState.grooveIdx];
+        vinylState.needleDown = true;
+        vinylState.targetArmAngle = g.armAngle;
+        toggleArmBtn.textContent = '🦾 Levantar Aguja';
+        if (audio) {
+          audio.playMechanicalFoley('needle');
+          audio.setVinylCrackle(0.55);
+          audio.strumChord(g.chord, 55, { velocity: 0.78 });
+        }
+        clearInterval(vinylState.riffTimer);
+        vinylState.riffTimer = setInterval(() => {
+          if (!vinylState.needleDown || vinylState.isDraggingPlatter) return;
+          const activeG = VINYL_GROOVES[vinylState.grooveIdx];
+          if (audio) audio.strumChord(activeG.chord, 65, { velocity: 0.62 });
+        }, 3200);
+      }
+
+      function liftTonearm() {
+        vinylState.needleDown = false;
+        vinylState.targetArmAngle = 0.06;
+        toggleArmBtn.textContent = '🦾 Bajar Aguja';
+        clearInterval(vinylState.riffTimer);
+        if (audio) {
+          audio.playMechanicalFoley('switch');
+          audio.setVinylCrackle(0);
+        }
+      }
+
+      toggleArmBtn.addEventListener('click', () => {
+        if (vinylState.needleDown) liftTonearm();
+        else lowerTonearm();
+      });
+
+      document.querySelectorAll('[data-groove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setVinylGroove(Number(btn.getAttribute('data-groove')) || 0, true);
+        });
+      });
+
+      // Interacción táctil directa sobre el plato de vinilo (frenar y hacer scratch)
+      vinylCanvas.addEventListener('pointerdown', (e) => {
+        vinylCanvas.setPointerCapture(e.pointerId);
+        const rect = vinylCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 340;
+        const y = ((e.clientY - rect.top) / rect.height) * 320;
+        const dx = x - 152;
+        const dy = y - 160;
+        if (Math.hypot(dx, dy) <= 132) {
+          vinylState.isDraggingPlatter = true;
+          vinylState.lastDragAngle = Math.atan2(dy, dx);
+        } else {
+          // Si toca el brazo, alterna bajar/subir aguja
+          if (vinylState.needleDown) liftTonearm();
+          else lowerTonearm();
+        }
+      });
+
+      vinylCanvas.addEventListener('pointermove', (e) => {
+        if (!vinylState.isDraggingPlatter) return;
+        const rect = vinylCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 340;
+        const y = ((e.clientY - rect.top) / rect.height) * 320;
+        const newAngle = Math.atan2(y - 160, x - 152);
+        let delta = newAngle - vinylState.lastDragAngle;
+        if (delta > Math.PI) delta -= Math.PI * 2;
+        if (delta < -Math.PI) delta += Math.PI * 2;
+        vinylState.angle += delta;
+        vinylState.angularVel = delta * 35;
+        vinylState.lastDragAngle = newAngle;
+        if (audio && Math.abs(delta) > 0.02) {
+          audio.playVinylScratch(delta * 18);
+        }
+      });
+
+      function endVinylDrag() {
+        vinylState.isDraggingPlatter = false;
+      }
+      vinylCanvas.addEventListener('pointerup', endVinylDrag);
+      vinylCanvas.addEventListener('pointercancel', endVinylDrag);
+
+      openGatefoldBtn.addEventListener('click', () => {
+        gatefoldSleeveCard.classList.add('opened');
+        if (audio) audio.playMechanicalFoley('switch');
+      });
+
+      closeGatefoldBtn.addEventListener('click', () => {
+        gatefoldSleeveCard.classList.remove('opened');
+        if (audio) audio.playMechanicalFoley('switch');
+      });
+
+      // ================= ACTO III: CONSOLA DE ESTUDIO (4 FADERS + VU METER FFT) =================
+      const CHANNELS_SPEC = [
+        { id: 'rain', label: 'CH 1 • Lluvia', color: '#38bdf8', val: 0 },
+        { id: 'bass', label: 'CH 2 • Bajo', color: '#fbbf24', val: 0 },
+        { id: 'guitar', label: 'CH 3 • Guitarra', color: '#fb7185', val: 0 },
+        { id: 'secret', label: 'CH 4 • Oculto', color: '#34d399', val: 0 }
+      ];
+
+      const fadersBankGrid = document.getElementById('fadersBankGrid');
+      const studioWallReveal = document.getElementById('studioWallReveal');
+      const studioVuCanvas = document.getElementById('studioVuCanvas');
+      const vuCtx = setupHiDPICanvas(studioVuCanvas, 680, 64);
+      let studioGuitarLoop = null;
+
+      function updateStudioMixBehavior() {
+        const rain = CHANNELS_SPEC[0].val;
+        const bass = CHANNELS_SPEC[1].val;
+        const guitar = CHANNELS_SPEC[2].val;
+        const secret = CHANNELS_SPEC[3].val;
+
+        if (audio) {
+          audio.setRainLevel(rain);
+          audio.setBassGrooveLevel(bass);
+          audio.setDriveAmount(12 + guitar * 28);
+        }
+
+        if (guitar > 0.15 && !studioGuitarLoop) {
+          studioGuitarLoop = setInterval(() => {
+            const gLvl = CHANNELS_SPEC[2].val;
+            if (gLvl <= 0.15 || !audio) return;
+            const notes = [329.63, 392.00, 493.88, 392.00];
+            const pick = notes[Math.floor(Date.now() / 500) % notes.length];
+            audio.pluckString(pick, { velocity: 0.45 + gLvl * 0.45, brightness: 0.5 + gLvl * 0.35 });
+          }, 680);
+        } else if (guitar <= 0.15 && studioGuitarLoop) {
+          clearInterval(studioGuitarLoop);
+          studioGuitarLoop = null;
+        }
+
+        // Mensajes ocultos en la pizarra del estudio según la combinación de mezcla
+        if (secret > 0.75 && rain > 0.5 && guitar > 0.5) {
+          studioWallReveal.style.borderLeftColor = '#34d399';
+          studioWallReveal.innerHTML = '<strong>✨ Mezcla Maestra Desbloqueada:</strong> «Lluvia afuera, guitarra cálida adentro y tú en el centro de todo. No cambiaría esta noche por ningún otro escenario.»';
+        } else if (secret > 0.65) {
+          studioWallReveal.style.borderLeftColor = '#fb7185';
+          studioWallReveal.innerHTML = '<strong>🔓 Frecuencia Oculta (CH 4):</strong> «Aunque intente disimularlo con sarcasmo, cada vez que sonríes me dejas sin palabras.»';
+        } else if (rain > 0.6 && bass > 0.6) {
+          studioWallReveal.style.borderLeftColor = '#fbbf24';
+          studioWallReveal.innerHTML = '<strong>🌧️ Ambiente Nocturno:</strong> «Asfalto mojado, luces bajas y el pulso tranquilo de saber que por fin estamos frente a frente.»';
+        } else {
+          studioWallReveal.style.borderLeftColor = '#38bdf8';
+          studioWallReveal.innerHTML = '<strong>Pizarra del Estudio:</strong> Combina los canales (prueba subir <em>Lluvia + Guitarra + Oculto</em>) para revelar mensajes secretos en la pared.';
+        }
+      }
+
+      CHANNELS_SPEC.forEach((ch, idx) => {
+        const strip = document.createElement('div');
+        strip.className = 'channel-strip';
+        strip.innerHTML = `
+          <div class="ch-label">${ch.label}</div>
+          <div class="ch-db-readout" id="chReadout_${idx}">0%</div>
+          <div class="fader-track-slot" id="faderSlot_${idx}" style="--ch-color:${ch.color};">
+            <div class="fader-center-groove"></div>
+            <div class="fader-level-fill" id="faderFill_${idx}"></div>
+            <div class="fader-cap-knob" id="faderKnob_${idx}"></div>
+          </div>
+        `;
+        fadersBankGrid.appendChild(strip);
+
+        const slot = strip.querySelector(`#faderSlot_${idx}`);
+        const fill = strip.querySelector(`#faderFill_${idx}`);
+        const knob = strip.querySelector(`#faderKnob_${idx}`);
+        const readout = strip.querySelector(`#chReadout_${idx}`);
+
+        let draggingFader = false;
+        let lastTickStep = 0;
+
+        function applyFaderClientY(clientY) {
+          const rect = slot.getBoundingClientRect();
+          const usableH = rect.height - 26;
+          const relY = rect.bottom - 13 - clientY;
+          const norm = Math.max(0, Math.min(1, relY / usableH));
+          ch.val = norm;
+
+          const px = Math.round(norm * 116);
+          knob.style.bottom = `${8 + px}px`;
+          fill.style.height = `${px}px`;
+          readout.textContent = `${Math.round(norm * 100)}%`;
+
+          const step = Math.round(norm * 10);
+          if (step !== lastTickStep) {
+            lastTickStep = step;
+            if (audio) audio.playMechanicalFoley('switch');
           }
-        }, 21);
+          updateStudioMixBehavior();
+        }
+
+        slot.addEventListener('pointerdown', (e) => {
+          slot.setPointerCapture(e.pointerId);
+          draggingFader = true;
+          applyFaderClientY(e.clientY);
+        });
+        slot.addEventListener('pointermove', (e) => {
+          if (!draggingFader) return;
+          applyFaderClientY(e.clientY);
+        });
+        const stopFader = () => { draggingFader = false; };
+        slot.addEventListener('pointerup', stopFader);
+        slot.addEventListener('pointercancel', stopFader);
+      });
+
+      // ================= ACTO IV: WALKMAN / CASETE «LADO A / LADO B» =================
+      const walkmanChassis = document.getElementById('walkmanChassis');
+      const cassetteCanvas = document.getElementById('cassetteDeckCanvas');
+      const casCtx = setupHiDPICanvas(cassetteCanvas, 620, 185);
+      const wmPlayBtn = document.getElementById('wmPlayBtn');
+      const wmRewBtn = document.getElementById('wmRewBtn');
+      const wmFlipBtn = document.getElementById('wmFlipBtn');
+      const wmEjectBtn = document.getElementById('wmEjectBtn');
+      const jcardInlayPaper = document.getElementById('jcardInlayPaper');
+
+      const walkmanState = {
+        playing: false,
+        rewinding: false,
+        side: 'A',
+        progress: 0.18,
+        reelAngle: 0,
+        seqTimer: null,
+        step: 0
+      };
+
+      const SIDE_A_NOTES = [164.81, 196.00, 246.94, 293.66, 329.63, 293.66, 246.94, 196.00];
+      const SIDE_B_NOTES = [220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63];
+
+      function updateWalkmanUI() {
+        wmPlayBtn.classList.toggle('pressed', walkmanState.playing);
+        wmRewBtn.classList.toggle('pressed', walkmanState.rewinding);
+        walkmanChassis.classList.toggle('side-b-active', walkmanState.side === 'B');
+
+        if (walkmanState.side === 'A') {
+          jcardInlayPaper.classList.remove('side-b-paper');
+          jcardInlayPaper.innerHTML = `
+            <strong>LADO A • «La Bajada de la Montaña»:</strong><br>
+            «Cinta grabada en directo: ayer parecía imposible dejar atrás el modo serio, pero hoy cada acorde apunta directo hacia donde estás tú. Pulsa <strong>PLAY</strong> o gira al <strong>LADO B</strong>.»
+          `;
+        } else {
+          jcardInlayPaper.classList.add('side-b-paper');
+          jcardInlayPaper.innerHTML = `
+            <strong>LADO B (PISTA OCULTA) • «Para Manu, Sin Filtros»:</strong><br>
+            «Si llegaste hasta este lado de la cinta es porque sabes escuchar entre líneas: gracias por convertir diciembre en mi época favorita del año. Mañana seguimos escribiendo esto juntos.»
+          `;
+        }
       }
 
-      function renderCap6Scene() {
-        const total = VN_EPISODE_6.length;
-        const sc = VN_EPISODE_6[cap6Idx];
-        const active = cap6DynamicReply || sc;
-
-        vnSceneCounter.textContent = `Escena ${cap6Idx + 1} / ${total}`;
-        vnDbHud.textContent = `⚡ Sintonía: ${cap6Db} dB`;
-        vnCap6Progress.style.width = `${Math.round(((cap6Idx + 1) / total) * 100)}%`;
-        vnLocationTag.textContent = sc.location;
-
-        vnSpeakerBadge.textContent = active.speaker;
-        vnSpeakerBadge.className = `vn-speaker-badge ${active.role}`;
-
-        vnChoicesStack.innerHTML = '';
-        if (!cap6DynamicReply && sc.choices && sc.choices.length) {
-          cap6AwaitingChoice = true;
-          vnNextBtn.disabled = true;
-          sc.choices.forEach((ch) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'vn-choice-opt';
-            btn.textContent = ch.label;
-            btn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              startDayMusic();
-              cap6Db = Math.min(100, cap6Db + (ch.dbDelta || 12));
-              cap6AwaitingChoice = false;
-              vnNextBtn.disabled = false;
-              cap6DynamicReply = {
-                speaker: ch.replySpeaker,
-                role: ch.replyRole,
-                text: ch.replyText
-              };
-              if (!day10State.cap6Choices.includes(ch.tag)) {
-                day10State.cap6Choices.push(ch.tag);
-                persistDay10();
-              }
-              playGuitarChordSfx('chorus');
-              renderCap6Scene();
+      function startWalkmanSeq() {
+        clearInterval(walkmanState.seqTimer);
+        walkmanState.seqTimer = setInterval(() => {
+          if (!walkmanState.playing) return;
+          const seq = walkmanState.side === 'A' ? SIDE_A_NOTES : SIDE_B_NOTES;
+          const note = seq[walkmanState.step % seq.length];
+          walkmanState.step += 1;
+          if (audio) {
+            audio.pluckString(note, {
+              velocity: 0.72,
+              brightness: walkmanState.side === 'A' ? 0.65 : 0.45
             });
-            vnChoicesStack.appendChild(btn);
-          });
-        } else {
-          cap6AwaitingChoice = false;
-          vnNextBtn.disabled = false;
-        }
-
-        vnPrevBtn.disabled = cap6Idx === 0 && !cap6DynamicReply;
-        vnNextBtn.textContent = cap6Idx === total - 1 ? '🔄 Repetir Cap. 6' : 'Siguiente escena ▶';
-
-        typeCap6Text(active.text, active.role, active.speaker);
-
-        if (cap6Idx === total - 1 && !day10State.cap6Completed) {
-          day10State.cap6Completed = true;
-          persistDay10();
-        }
+          }
+        }, walkmanState.side === 'A' ? 420 : 580);
       }
 
-      function advanceCap6() {
-        startDayMusic();
-        clearTimeout(cap6AutoTimer);
-        if (cap6IsTyping) {
-          clearInterval(cap6TypingTimer);
-          cap6IsTyping = false;
-          vnTextBody.textContent = cap6FullText;
-          vnTapHint.textContent = cap6AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca o desliza para continuar ▸';
-          return;
-        }
-        if (cap6AwaitingChoice) return;
-        if (cap6DynamicReply) cap6DynamicReply = null;
-
-        if (cap6Idx < VN_EPISODE_6.length - 1) {
-          cap6Idx += 1;
-          renderCap6Scene();
-        } else {
-          cap6Idx = 0;
-          cap6Db = 60;
-          renderCap6Scene();
-        }
-      }
-
-      function prevCap6() {
-        startDayMusic();
-        clearTimeout(cap6AutoTimer);
-        if (cap6DynamicReply) {
-          cap6DynamicReply = null;
-          renderCap6Scene();
-          return;
-        }
-        if (cap6Idx > 0) {
-          cap6Idx -= 1;
-          renderCap6Scene();
-        }
-      }
-
-      let touchX0 = 0;
-      vnDialogueArea.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches[0]) touchX0 = e.touches[0].clientX;
-      }, { passive: true });
-      vnDialogueArea.addEventListener('touchend', (e) => {
-        if (!e.changedTouches || !e.changedTouches[0]) return;
-        const dx = e.changedTouches[0].clientX - touchX0;
-        if (Math.abs(dx) > 48) {
-          if (dx < 0) advanceCap6();
-          else prevCap6();
-        }
-      }, { passive: true });
-
-      vnDialogueArea.addEventListener('click', advanceCap6);
-      vnNextBtn.addEventListener('click', advanceCap6);
-      vnPrevBtn.addEventListener('click', prevCap6);
-
-      vnAutoBtn.addEventListener('click', () => {
-        cap6AutoMode = !cap6AutoMode;
-        vnAutoBtn.classList.toggle('active-toggle', cap6AutoMode);
-        vnAutoBtn.textContent = cap6AutoMode ? '⏸ Auto ON' : '▶ Auto';
-        if (cap6AutoMode && !cap6IsTyping && !cap6AwaitingChoice && cap6Idx < VN_EPISODE_6.length - 1) {
-          cap6AutoTimer = setTimeout(advanceCap6, 1100);
-        }
+      wmPlayBtn.addEventListener('click', () => {
+        walkmanState.rewinding = false;
+        walkmanState.playing = !walkmanState.playing;
+        if (audio) audio.playMechanicalFoley('cassette');
+        if (walkmanState.playing) startWalkmanSeq();
+        else clearInterval(walkmanState.seqTimer);
+        updateWalkmanUI();
       });
 
-      vnSnapshotBtn.addEventListener('click', () => {
-        const a = document.createElement('a');
-        a.href = vnCap6Canvas.toDataURL('image/png');
-        a.download = `dia-10-rock-escena-${cap6Idx + 1}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+      wmRewBtn.addEventListener('click', () => {
+        walkmanState.playing = false;
+        clearInterval(walkmanState.seqTimer);
+        walkmanState.rewinding = !walkmanState.rewinding;
+        if (audio) audio.playMechanicalFoley('cassette');
+        updateWalkmanUI();
       });
 
-      renderCap6Scene();
+      wmFlipBtn.addEventListener('click', () => {
+        walkmanState.side = walkmanState.side === 'A' ? 'B' : 'A';
+        walkmanState.progress = 1 - walkmanState.progress;
+        walkmanState.step = 0;
+        if (audio) audio.playMechanicalFoley('cassette');
+        if (walkmanState.playing) startWalkmanSeq();
+        updateWalkmanUI();
+      });
 
-      // ================= ACTO 02: PEDALERA DE EFECTOS =================
-      const PEDALS_DATA = [
-        {
-          id: 'clean',
-          name: 'CLEAN TONE',
-          sub: 'Sin filtros',
-          color: '#38bdf8',
-          text: '<strong>Clean Tone:</strong> «Cuando te tengo enfrente no necesito adornar nada; me sale natural escucharte y disfrutar el momento.»'
-        },
-        {
-          id: 'chorus',
-          name: 'NEON CHORUS',
-          sub: 'Eco nocturno',
-          color: '#fbbf24',
-          text: '<strong>Neon Chorus:</strong> «Hay frases tuyas que se me quedan resonando horas después de despedirnos.»'
-        },
-        {
-          id: 'overdrive',
-          name: 'OVERDRIVE',
-          sub: 'Pulso acelerado',
-          color: '#fb7185',
-          text: '<strong>Overdrive:</strong> «Ese segundo exacto en el que sonríes y me sube el pulso como si empezara el solo principal.»'
-        },
-        {
-          id: 'unplugged',
-          name: 'UNPLUGGED',
-          sub: 'Acústico real',
-          color: '#4ade80',
-          text: '<strong>Unplugged:</strong> «Si apagamos todos los amplificadores y el ruido de la ciudad, sigues siendo mi parte favorita del día.»'
-        }
-      ];
+      wmEjectBtn.addEventListener('click', () => {
+        walkmanState.playing = false;
+        walkmanState.rewinding = false;
+        clearInterval(walkmanState.seqTimer);
+        if (audio) audio.playMechanicalFoley('cassette');
+        updateWalkmanUI();
+      });
 
-      const pedalsGrid = document.getElementById('pedalsGrid');
-      const pedalReadoutBox = document.getElementById('pedalReadoutBox');
+      updateWalkmanUI();
 
-      function renderPedalboard(lastPedal = null) {
-        const engagedSet = new Set(day10State.engagedPedals);
-        pedalsGrid.innerHTML = PEDALS_DATA.map((p) => {
-          const isOn = engagedSet.has(p.id);
-          return `
-            <div class="guitar-pedal-unit ${isOn ? 'engaged' : ''}" data-pedal-id="${p.id}" style="--pedal-color:${p.color};">
-              <div class="pedal-led"></div>
-              <div class="pedal-name">${p.name}</div>
-              <div class="pedal-sub">${p.sub}</div>
-              <div class="pedal-stomp-switch"></div>
-            </div>
-          `;
-        }).join('');
+      // ================= BUCLE MAESTRO 60/120FPS PARA TODOS LOS CANVAS =================
+      let lastFrameTime = performance.now();
 
-        if (lastPedal) {
-          pedalReadoutBox.style.borderLeftColor = lastPedal.color;
-          pedalReadoutBox.innerHTML = lastPedal.text;
-        }
+      function renderAllCanvases(now = performance.now()) {
+        requestAnimationFrame(renderAllCanvases);
+        const dt = Math.min(Math.max((now - lastFrameTime) / 1000, 0.001), 0.05);
+        lastFrameTime = now;
+        const t = now * 0.001;
 
-        pedalsGrid.querySelectorAll('.guitar-pedal-unit').forEach((el) => {
-          el.addEventListener('click', () => {
-            startDayMusic();
-            const id = el.getAttribute('data-pedal-id');
-            const pedal = PEDALS_DATA.find((item) => item.id === id);
-            if (!pedal) return;
-            if (!day10State.engagedPedals.includes(id)) {
-              day10State.engagedPedals.push(id);
-              persistDay10();
-            }
-            playGuitarChordSfx(id);
-            renderPedalboard(pedal);
-          });
+        const metrics = audio ? audio.getAudioMetrics() : { bass: 0, mid: 0, treble: 0, rms: 0 };
+
+        // 1. Fondo reactivo al scroll y al pulso FFT
+        stgCtx.save();
+        stgCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        const bgGrad = stgCtx.createLinearGradient(0, 0, 0, stageH);
+        bgGrad.addColorStop(0, '#04060c');
+        bgGrad.addColorStop(0.5, scrollRatio > 0.55 ? '#160c18' : '#0b1120');
+        bgGrad.addColorStop(1, '#04050a');
+        stgCtx.fillStyle = bgGrad;
+        stgCtx.fillRect(0, 0, stageW, stageH);
+
+        // Reflectores superiores modulados por RMS de audio y scroll
+        stgCtx.save();
+        stgCtx.globalCompositeOperation = 'lighter';
+        const beamAlpha = 0.09 + metrics.rms * 0.24;
+        [0.22, 0.5, 0.78].forEach((rx, idx) => {
+          const sx = stageW * rx;
+          const sway = Math.sin(t * 0.9 + idx * 1.7 + scrollRatio * 3) * (stageW * 0.14);
+          const g = stgCtx.createLinearGradient(sx, 0, sx + sway, stageH);
+          const col = idx === 1 ? `rgba(251, 191, 36, ${beamAlpha})` : `rgba(251, 113, 133, ${beamAlpha * 0.85})`;
+          g.addColorStop(0, col);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          stgCtx.fillStyle = g;
+          stgCtx.beginPath();
+          stgCtx.moveTo(sx - 16, 0);
+          stgCtx.lineTo(sx + 16, 0);
+          stgCtx.lineTo(sx + sway + stageW * 0.18, stageH);
+          stgCtx.lineTo(sx + sway - stageW * 0.18, stageH);
+          stgCtx.closePath();
+          stgCtx.fill();
         });
-      }
-      renderPedalboard();
+        stgCtx.restore();
+        stgCtx.restore();
 
-      // ================= ACTO 03: CONSTRUCTOR DE SETLIST & PASE VIP PNG =================
-      const SETLIST_OPTIONS = [
-        '01. Intro bajo la lluvia de neón',
-        '02. Miradas cruzadas en primera fila',
-        '03. Solo de guitarra sin excusas',
-        '04. Pausa acústica y charla sin reloj',
-        '05. Risas que suben los decibelios',
-        '06. Encore final rumbo al Día 11'
-      ];
-
-      const setlistTracksPool = document.getElementById('setlistTracksPool');
-      const laminatePreviewList = document.getElementById('laminatePreviewList');
-      const encoreNoteInput = document.getElementById('encoreNoteInput');
-      const downloadVipPassBtn = document.getElementById('downloadVipPassBtn');
-
-      if (day10State.encoreNote) {
-        encoreNoteInput.value = day10State.encoreNote;
-      }
-
-      encoreNoteInput.addEventListener('input', () => {
-        day10State.encoreNote = encoreNoteInput.value;
-        persistDay10();
-      });
-
-      function renderSetlistBuilder() {
-        const selectedSet = new Set(day10State.selectedTracks);
-        setlistTracksPool.innerHTML = SETLIST_OPTIONS.map((title, idx) => {
-          const active = selectedSet.has(idx);
-          return `
-            <button type="button" class="setlist-track-chip ${active ? 'selected' : ''}" data-track-idx="${idx}">
-              ${active ? '🎸 ' : '+ '}${title}
-            </button>
-          `;
-        }).join('');
-
-        const chosenTitles = day10State.selectedTracks.map((idx) => SETLIST_OPTIONS[idx]);
-        laminatePreviewList.innerHTML = chosenTitles.length > 0
-          ? chosenTitles.map((t) => `<div>• ${t}</div>`).join('')
-          : '<div style="color:#94a3b8;">Selecciona hasta 3 canciones del repertorio...</div>';
-
-        setlistTracksPool.querySelectorAll('.setlist-track-chip').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            startDayMusic();
-            const idx = Number(btn.getAttribute('data-track-idx'));
-            const set = new Set(day10State.selectedTracks);
-            if (set.has(idx)) {
-              set.delete(idx);
-            } else {
-              if (set.size >= 3) {
-                const first = set.values().next().value;
-                set.delete(first);
-              }
-              set.add(idx);
-            }
-            day10State.selectedTracks = Array.from(set).sort();
-            persistDay10();
-            playGuitarChordSfx('clean');
-            renderSetlistBuilder();
-          });
-        });
-      }
-      renderSetlistBuilder();
-
-      downloadVipPassBtn.addEventListener('click', () => {
-        const meta = VARIANT_META[day10State.variant] || VARIANT_META.indie;
-        const pass = document.createElement('canvas');
-        pass.width = 560;
-        pass.height = 820;
-        const ctx = pass.getContext('2d');
-
-        const bg = ctx.createLinearGradient(0, 0, 560, 820);
-        bg.addColorStop(0, '#070a14');
-        bg.addColorStop(0.55, '#121829');
-        bg.addColorStop(1, '#080b12');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, 560, 820);
-
-        ctx.strokeStyle = meta.primary;
-        ctx.lineWidth = 4;
-        ctx.strokeRect(22, 22, 516, 776);
-
-        // Ranura superior de gafete VIP
-        ctx.fillStyle = '#030508';
-        ctx.fillRect(235, 44, 90, 16);
-        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(235, 44, 90, 16);
-
-        ctx.fillStyle = meta.primary;
-        ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('10 DE DICIEMBRE • EDICIÓN ESPECIAL ROCK', 280, 102);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 40px "Cinzel", serif';
-        ctx.fillText('BACKSTAGE VIP', 280, 152);
-
-        ctx.fillStyle = meta.accent;
-        ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('INVITADA DE HONOR: MANU', 280, 188);
-
-        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-        ctx.beginPath();
-        ctx.moveTo(54, 216);
-        ctx.lineTo(506, 216);
-        ctx.stroke();
-
-        ctx.textAlign = 'left';
-        ctx.fillStyle = meta.primary;
-        ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('SETLIST OFICIAL DE LA NOCHE:', 54, 256);
-
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-        let yPos = 296;
-        const tracks = day10State.selectedTracks.length > 0
-          ? day10State.selectedTracks.map((i) => SETLIST_OPTIONS[i])
-          : ['01. Concierto privado sin excusas'];
-        tracks.forEach((tr) => {
-          ctx.fillText(`🎸 ${tr}`, 54, yPos);
-          yPos += 38;
-        });
-
-        ctx.fillStyle = meta.secondary;
-        ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('NOTA DE ENCORE:', 54, 468);
-
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = 'italic 600 17px "Plus Jakarta Sans", sans-serif';
-        const note = (day10State.encoreNote || '').trim() || '«Que esta noche suene sin prisas y con la mejor compañía.»';
-        wrapCanvasText(ctx, note, 54, 502, 452, 26);
-
-        // Código decorativo estilo ticket de concierto abajo
-        for (let b = 0; b < 38; b++) {
-          ctx.fillStyle = b % 3 === 0 ? meta.primary : 'rgba(255,255,255,0.45)';
-          ctx.fillRect(62 + b * 11.5, 675, (b % 2 === 0 ? 5 : 2.5), 54);
+        // 2. Cuerda Física de Guitarra (Acto I)
+        if (!stringSim.isGrabbed) {
+          const springK = 420;
+          const damping = 5.5;
+          const accel = -springK * stringSim.amp - damping * stringSim.vel;
+          stringSim.vel += accel * dt;
+          stringSim.amp += stringSim.vel * dt;
         }
 
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`ESTILO: ${meta.label.toUpperCase()} • ACCESO ILIMITADO`, 280, 760);
+        strCtx.save();
+        strCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        strCtx.fillStyle = '#04060b';
+        strCtx.fillRect(0, 0, 700, 165);
 
-        const a = document.createElement('a');
-        a.href = pass.toDataURL('image/png');
-        a.download = 'pase-vip-backstage-manu-dia10.png';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        playGuitarChordSfx('unplugged');
-      });
+        // Trastes de referencia sutiles
+        for (let f = 1; f < 8; f++) {
+          const fx = f * 87.5;
+          strCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+          strCtx.lineWidth = 1.5;
+          strCtx.beginPath();
+          strCtx.moveTo(fx, 18);
+          strCtx.lineTo(fx, 147);
+          strCtx.stroke();
+        }
 
-      updateSyncHUD();
+        // Cejuela y puente
+        strCtx.fillStyle = '#fbbf24';
+        strCtx.fillRect(28, 52, 8, 61);
+        strCtx.fillRect(664, 52, 8, 61);
 
-      window.addEventListener('pagehide', () => {
-        clearTimeout(cap6AutoTimer);
-        if (vnRafId) cancelAnimationFrame(vnRafId);
-      });
+        // Dibujo de la cuerda vibrante (onda estacionaria + armónicos)
+        const midY = 82.5;
+        strCtx.strokeStyle = Math.abs(stringSim.amp) > 1.5 ? '#fde68a' : '#cbd5e1';
+        strCtx.lineWidth = 2.6;
+        strCtx.shadowColor = '#fbbf24';
+        strCtx.shadowBlur = Math.min(20, Math.abs(stringSim.amp) * 0.7);
+        strCtx.beginPath();
+        for (let x = 34; x <= 666; x += 4) {
+          const u = (x - 34) / 632;
+          let y = midY;
+          if (stringSim.isGrabbed) {
+            const gu = (stringSim.grabX - 34) / 632;
+            const tri = u < gu ? (u / Math.max(0.05, gu)) : ((1 - u) / Math.max(0.05, 1 - gu));
+            y = midY + stringSim.pullY * tri;
+          } else {
+            const fund = Math.sin(Math.PI * u) * stringSim.amp;
+            const harm2 = Math.sin(2 * Math.PI * u) * stringSim.amp * 0.25 * Math.cos(t * 58);
+            y = midY + fund + harm2;
+          }
+          if (x === 34) strCtx.moveTo(x, y);
+          else strCtx.lineTo(x, y);
+        }
+        strCtx.stroke();
+        strCtx.restore();
+
+        // 3. Tornamesa y Vinilo (Acto II)
+        if (!vinylState.isDraggingPlatter) {
+          vinylState.angularVel += (vinylState.targetVel - vinylState.angularVel) * (1 - Math.exp(-6 * dt));
+          vinylState.angle += vinylState.angularVel * dt;
+        }
+        vinylState.armAngle += (vinylState.targetArmAngle - vinylState.armAngle) * (1 - Math.exp(-8 * dt));
+
+        vCtx.save();
+        vCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        vCtx.clearRect(0, 0, 340, 320);
+
+        const cx = 152;
+        const cy = 160;
+        vCtx.save();
+        vCtx.translate(cx, cy);
+        vCtx.rotate(vinylState.angle);
+
+        // Disco negro
+        vCtx.fillStyle = '#09090b';
+        vCtx.beginPath();
+        vCtx.arc(0, 0, 130, 0, Math.PI * 2);
+        vCtx.fill();
+
+        // Surcos concéntricos
+        for (let r = 52; r <= 122; r += 7) {
+          vCtx.strokeStyle = r % 14 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.04)';
+          vCtx.lineWidth = 1;
+          vCtx.beginPath();
+          vCtx.arc(0, 0, r, 0, Math.PI * 2);
+          vCtx.stroke();
+        }
+
+        // Brillo especular rotativo
+        vCtx.fillStyle = 'rgba(251, 191, 36, 0.11)';
+        vCtx.beginPath();
+        vCtx.moveTo(0, 0);
+        vCtx.arc(0, 0, 128, -0.35, 0.25);
+        vCtx.closePath();
+        vCtx.fill();
+
+        // Etiqueta central
+        vCtx.fillStyle = '#b45309';
+        vCtx.beginPath();
+        vCtx.arc(0, 0, 42, 0, Math.PI * 2);
+        vCtx.fill();
+        vCtx.fillStyle = '#fef3c7';
+        vCtx.font = '800 9px "Plus Jakarta Sans", sans-serif';
+        vCtx.textAlign = 'center';
+        vCtx.fillText('MANU • 10 XII', 0, -14);
+        vCtx.fillText('SIDE 1', 0, 22);
+
+        vCtx.fillStyle = '#e2e8f0';
+        vCtx.beginPath();
+        vCtx.arc(0, 0, 5.5, 0, Math.PI * 2);
+        vCtx.fill();
+        vCtx.restore();
+
+        // Brazo de la tornamesa (Tonearm)
+        vCtx.save();
+        vCtx.translate(298, 46);
+        vCtx.rotate(vinylState.armAngle);
+        vCtx.strokeStyle = '#cbd5e1';
+        vCtx.lineWidth = 4.5;
+        vCtx.lineCap = 'round';
+        vCtx.beginPath();
+        vCtx.moveTo(0, 0);
+        vCtx.lineTo(-18, 155);
+        vCtx.lineTo(-42, 185);
+        vCtx.stroke();
+
+        // Cápsula / Aguja
+        vCtx.fillStyle = vinylState.needleDown ? '#fbbf24' : '#94a3b8';
+        vCtx.fillRect(-50, 180, 14, 18);
+        vCtx.restore();
+
+        // Pivote metálico del brazo
+        vCtx.fillStyle = '#475569';
+        vCtx.beginPath();
+        vCtx.arc(298, 46, 15, 0, Math.PI * 2);
+        vCtx.fill();
+        vCtx.restore();
+
+        // 4. Medidor VU Estéreo de la Consola (Acto III)
+        vuCtx.save();
+        vuCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        vuCtx.fillStyle = '#03060b';
+        vuCtx.fillRect(0, 0, 680, 64);
+        const bars = 34;
+        const activeBars = Math.round(metrics.rms * bars * 1.45);
+        for (let b = 0; b < bars; b++) {
+          const lit = b < activeBars;
+          const color = b > 27 ? '#fb7185' : (b > 20 ? '#fbbf24' : '#34d399');
+          vuCtx.fillStyle = lit ? color : 'rgba(148, 163, 184, 0.14)';
+          vuCtx.fillRect(14 + b * 19.3, 14, 13, 15);
+          vuCtx.fillRect(14 + b * 19.3, 35, 13, 15);
+        }
+        vuCtx.restore();
+
+        // 5. Casete Animado en el Walkman (Acto IV)
+        if (walkmanState.playing) {
+          walkmanState.reelAngle += 2.6 * dt;
+          walkmanState.progress = Math.min(0.95, walkmanState.progress + 0.015 * dt);
+        } else if (walkmanState.rewinding) {
+          walkmanState.reelAngle -= 8.5 * dt;
+          walkmanState.progress = Math.max(0.05, walkmanState.progress - 0.09 * dt);
+          if (walkmanState.progress <= 0.05) {
+            walkmanState.rewinding = false;
+            updateWalkmanUI();
+          }
+        }
+
+        casCtx.save();
+        casCtx.setTransform(ENGINE_DPR, 0, 0, ENGINE_DPR, 0, 0);
+        casCtx.fillStyle = '#07060c';
+        casCtx.fillRect(0, 0, 620, 185);
+
+        // Carcasa del casete
+        casCtx.fillStyle = walkmanState.side === 'A' ? '#1e1b2e' : '#2e131e';
+        casCtx.strokeStyle = walkmanState.side === 'A' ? '#fb7185' : '#fbbf24';
+        casCtx.lineWidth = 2;
+        casCtx.fillRect(45, 14, 530, 157);
+        casCtx.strokeRect(45, 14, 530, 157);
+
+        // Etiqueta superior del casete
+        casCtx.fillStyle = walkmanState.side === 'A' ? '#fde68a' : '#ffe4e6';
+        casCtx.fillRect(72, 26, 476, 36);
+        casCtx.fillStyle = '#09060c';
+        casCtx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+        casCtx.textAlign = 'left';
+        casCtx.fillText(`LADO ${walkmanState.side} • PARA MANU (10 DE DICIEMBRE)`, 86, 49);
+
+        // Carretes izquierdo y derecho con radio de cinta dinámico
+        const leftTapeR = 24 + (1 - walkmanState.progress) * 20;
+        const rightTapeR = 24 + walkmanState.progress * 20;
+
+        [[205, 108, leftTapeR], [415, 108, rightTapeR]].forEach(([rx, ry, tapeR]) => {
+          // Cinta magnética enrollada
+          casCtx.fillStyle = '#291d18';
+          casCtx.beginPath();
+          casCtx.arc(rx, ry, tapeR, 0, Math.PI * 2);
+          casCtx.fill();
+
+          // Carrete dentado blanco girando
+          casCtx.save();
+          casCtx.translate(rx, ry);
+          casCtx.rotate(walkmanState.reelAngle);
+          casCtx.fillStyle = '#09090b';
+          casCtx.beginPath();
+          casCtx.arc(0, 0, 19, 0, Math.PI * 2);
+          casCtx.fill();
+          casCtx.strokeStyle = '#f8fafc';
+          casCtx.lineWidth = 2.5;
+          for (let tooth = 0; tooth < 6; tooth++) {
+            const a = (tooth * Math.PI) / 3;
+            casCtx.beginPath();
+            casCtx.moveTo(Math.cos(a) * 9, Math.sin(a) * 9);
+            casCtx.lineTo(Math.cos(a) * 18, Math.sin(a) * 18);
+            casCtx.stroke();
+          }
+          casCtx.restore();
+        });
+
+        // Ventana central de cinta
+        casCtx.fillStyle = '#09080f';
+        casCtx.fillRect(262, 88, 96, 40);
+        casCtx.strokeStyle = 'rgba(255,255,255,0.22)';
+        casCtx.strokeRect(262, 88, 96, 40);
+
+        casCtx.restore();
+      }
+
+      requestAnimationFrame(renderAllCanvases);
     });
   </script>
 </body>
