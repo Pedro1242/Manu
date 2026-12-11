@@ -1,10 +1,10 @@
 /**
- * RockAudioEngine v3.0 — Motor DSP Generativo, Banda Virtual & 5-Bus Architecture
- * - Compositor Generativo Sample-Accurate (progresiones de 4 compases, bajo dinámico,
- *   improvisación de guitarra sobre escalas modales y humanización de velocidad).
- * - Sintetizador Procedural de Batería (Kick, Snare con bordonera, Hi-Hat metálico + fills).
- * - Karplus-Strong de 16 voces con filtro Allpass fraccional (afinación exacta) y delaySamples.
- * - 5 Buses independientes (Cuerdas, Bajo, Batería, Ambiente con Sidechain cruzado, Foley).
+ * RockAudioEngine v4.0 — Motor DSP Generativo, Arreglo Dinámico & Cadena Espacial Estéreo
+ * - Macro-Arreglo Sample-Accurate: Transiciones VERSE -> CHORUS -> SOLO -> CHORUS cada 4 compases.
+ * - Resonador Modal de Cuerpo Acústico (3 formantes Biquad RBJ) + Resonancia Simpática.
+ * - Karplus-Strong de 16 voces con Allpass fraccional, Pitch-Bend y Vibrato automático en Solo.
+ * - Batería Procedural Completa: Kick, Snare con Ghost Notes, Hi-Hat y Crash Estéreo.
+ * - Efectos Espaciales Nativos: Stereo BBD Chorus + Ping-Pong Delay 1/8 Dotted sincronizado al BPM.
  */
 (function (global) {
   'use strict';
@@ -12,8 +12,8 @@
   const WORKLET_PROCESSOR_CODE = `
     const MAX_VOICES = 16;
     const MAX_BUFFER_LEN = 2400;
+    const SECTIONS = ['VERSE', 'CHORUS', 'SOLO', 'CHORUS'];
 
-    // Progresiones armónicas de 4 compases con escalas en Hz para improvisación
     const HARMONIC_BANKS = {
       neon_rock: {
         name: 'Neon Rock (Em)',
@@ -49,7 +49,29 @@
 
     const BANK_KEYS = ['neon_rock', 'midnight_ballad', 'velvet_drive'];
 
-    class RockDspEngineV3Processor extends AudioWorkletProcessor {
+    function createBiquadBpf(freq, q, fs) {
+      const w0 = (2 * Math.PI * freq) / fs;
+      const alpha = Math.sin(w0) / (2 * q);
+      const a0 = 1 + alpha;
+      return {
+        b0: alpha / a0,
+        b2: -alpha / a0,
+        a1: (-2 * Math.cos(w0)) / a0,
+        a2: (1 - alpha) / a0,
+        x1: 0, x2: 0, y1: 0, y2: 0
+      };
+    }
+
+    function tickBiquad(f, x) {
+      const y = f.b0 * x + f.b2 * f.x2 - f.a1 * f.y1 - f.a2 * f.y2;
+      f.x2 = f.x1;
+      f.x1 = x;
+      f.y2 = f.y1;
+      f.y1 = y;
+      return y;
+    }
+
+    class RockDspEngineV4Processor extends AudioWorkletProcessor {
       constructor() {
         super();
 
@@ -69,6 +91,7 @@
             allpassPrevIn: 0,
             allpassPrevOut: 0,
             damping: 0.9955,
+            vibratoDepth: 0,
             panL: i % 2 === 0 ? 0.94 : 0.78,
             panR: i % 2 === 0 ? 0.78 : 0.94,
             age: 0,
@@ -76,43 +99,48 @@
           };
         }
 
-        // 2. Estado de mezcla y niveles suavizados
+        // 2. Resonador Modal de Cuerpo Acústico (3 formantes RBJ pre-asignados)
+        this.bodyResonanceMix = 0.28;
+        this.bodyMode1 = createBiquadBpf(108, 6.5, sampleRate);
+        this.bodyMode2 = createBiquadBpf(215, 7.2, sampleRate);
+        this.bodyMode3 = createBiquadBpf(430, 8.0, sampleRate);
+
+        // 3. Estado de mezcla y niveles suavizados
         this.rainGain = 0;
         this.targetRainGain = 0;
         this.vinylGain = 0;
         this.targetVinylGain = 0;
-        this.rhythmLevel = 0; // Bajo + Batería
+        this.rhythmLevel = 0;
         this.targetRhythmLevel = 0;
-        this.guitarGenLevel = 0; // Guitarra generativa
+        this.guitarGenLevel = 0;
         this.targetGuitarGenLevel = 0;
-        this.secretLevel = 0; // Armonía cristalina
+        this.secretLevel = 0;
         this.targetSecretLevel = 0;
-        this.autoBandEnabled = false;
 
-        // Articulación global
+        // Articulación global & LFO Vibrato
         this.bendSemitones = 0;
         this.targetBendSemitones = 0;
         this.palmMute = false;
+        this.vibratoPhase = 0;
 
-        // 3. Estado del Compositor Generativo
+        // 4. Compositor Generativo & Macro-Arreglo
         this.bankKey = 'neon_rock';
         this.bpm = HARMONIC_BANKS.neon_rock.bpm;
         this.samplesPer16th = Math.floor((sampleRate * 60) / (this.bpm * 4));
         this.stepSampleCounter = 0;
-        this.stepInBar = 0;   // 0..15
-        this.barInPhrase = 0; // 0..3
+        this.stepInBar = 0;
+        this.barInPhrase = 0;
+        this.sectionIdx = 0; // 0: VERSE, 1: CHORUS, 2: SOLO, 3: CHORUS
         this.melodyScaleIdx = 2;
-        this.lastNoteFreq = 329.63;
-        this.telemetryCounter = 0;
 
-        // 4. Sintetizador de Bajo Analógico
+        // 5. Bajo Analógico
         this.bassPhase = 0;
         this.bassFreq = 82.41;
         this.bassTargetFreq = 82.41;
         this.bassEnv = 0;
         this.bassLpState = 0;
 
-        // 5. Sintetizador Procedural de Batería (Kick, Snare, Hi-Hat)
+        // 6. Batería Procedural (Kick, Snare, Hi-Hat, Crash Estéreo)
         this.kickEnv = 0;
         this.kickPitchEnv = 0;
         this.kickPhase = 0;
@@ -131,7 +159,11 @@
         this.hatHpPrevIn = 0;
         this.hatHpPrevOut = 0;
 
-        // 6. Estado de Vinilo Gatefold y Walkman
+        this.crashEnv = 0;
+        this.crashHpPrevIn = 0;
+        this.crashHpPrevOut = 0;
+
+        // 7. Vinilo Gatefold y Walkman
         this.vinylPlaying = false;
         this.vinylGroove = 0;
         this.vinylSpeed = 1.0;
@@ -151,7 +183,7 @@
         this.tapeSideA = [164.81, 196.00, 246.94, 293.66, 329.63, 293.66, 246.94, 196.00];
         this.tapeSideB = [220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63];
 
-        // 7. Lluvia rosa y Sidechain Envelope
+        // 8. Lluvia rosa y Sidechain Cruzado
         this.b0 = 0; this.b1 = 0; this.b2 = 0;
         this.rainLp = 0;
         this.sidechainEnv = 0;
@@ -167,7 +199,8 @@
               msg.velocity ?? 0.86,
               msg.damping ?? (this.palmMute ? 0.974 : 0.9958),
               msg.brightness ?? 0.60,
-              0
+              0,
+              msg.vibrato ?? 0
             );
             break;
           case 'strum': {
@@ -179,8 +212,13 @@
                 (msg.velocity ?? 0.84) * (1 - i * 0.04),
                 this.palmMute ? 0.975 : 0.9958,
                 msg.brightness ?? 0.58,
-                i * spacingSamples
+                i * spacingSamples,
+                0
               );
+            }
+            // Resonancia simpática sutil en la octava superior de la fundamental
+            if (freqs.length > 0) {
+              this.spawnVoice(freqs[0] * 2, 0.14, 0.9972, 0.42, spacingSamples * 2, 0);
             }
             break;
           }
@@ -190,19 +228,23 @@
           case 'palmMute':
             this.palmMute = Boolean(msg.enabled);
             break;
+          case 'bodyResonance':
+            this.bodyResonanceMix = Math.max(0, Math.min(0.65, msg.mix ?? 0.28));
+            break;
           case 'mix':
             if (typeof msg.rain === 'number') this.targetRainGain = msg.rain;
             if (typeof msg.bass === 'number') this.targetRhythmLevel = msg.bass;
             if (typeof msg.guitar === 'number') this.targetGuitarGenLevel = msg.guitar;
             if (typeof msg.secret === 'number') this.targetSecretLevel = msg.secret;
             break;
-          case 'autoBand':
-            this.autoBandEnabled = Boolean(msg.enabled);
-            if (this.autoBandEnabled) {
-              if (this.targetRhythmLevel < 0.65) this.targetRhythmLevel = 0.78;
-              if (this.targetGuitarGenLevel < 0.65) this.targetGuitarGenLevel = 0.74;
-              if (this.targetSecretLevel < 0.45) this.targetSecretLevel = 0.55;
+          case 'cycleSection':
+            this.sectionIdx = (this.sectionIdx + 1) % SECTIONS.length;
+            this.barInPhrase = 0;
+            this.stepInBar = 0;
+            if (this.targetRhythmLevel > 0.15) {
+              this.crashEnv = 0.85 * this.targetRhythmLevel;
             }
+            this.emitHarmonyTelemetry();
             break;
           case 'improviseBank': {
             if (msg.bank && HARMONIC_BANKS[msg.bank]) {
@@ -248,14 +290,14 @@
           bankName: bank.name,
           chordSymbol: chord.symbol,
           bar: (this.barInPhrase % 4) + 1,
-          bpm: this.bpm
+          bpm: this.bpm,
+          section: SECTIONS[this.sectionIdx]
         });
       }
 
       configureVoiceTuning(voice, freq) {
         const clamped = Math.max(45, Math.min(2200, freq));
         const exactPeriod = Math.min(MAX_BUFFER_LEN - 6, sampleRate / clamped);
-        // Compensar 0.5 muestras de retardo del filtro promediador lowpass
         const netDelay = Math.max(4, exactPeriod - 0.5);
         const intDelay = Math.floor(netDelay);
         const frac = netDelay - intDelay;
@@ -265,7 +307,7 @@
         voice.allpassCoeff = (1 - frac) / (1 + frac);
       }
 
-      spawnVoice(freq, velocity, damping, brightness, delaySamples = 0) {
+      spawnVoice(freq, velocity, damping, brightness, delaySamples = 0, vibratoDepth = 0) {
         let target = this.voices[0];
         let maxAgeFound = -1;
         for (let i = 0; i < MAX_VOICES; i++) {
@@ -288,6 +330,7 @@
         target.allpassPrevIn = 0;
         target.allpassPrevOut = 0;
         target.damping = damping;
+        target.vibratoDepth = vibratoDepth;
         target.age = 0;
         target.maxAge = Math.floor(sampleRate * (this.palmMute ? 1.15 : 4.4));
 
@@ -308,66 +351,88 @@
       runGenerativeComposerStep() {
         const bank = HARMONIC_BANKS[this.bankKey];
         const chord = bank.chords[this.barInPhrase % bank.chords.length];
+        const section = SECTIONS[this.sectionIdx];
         const step = this.stepInBar;
         const isTurnaroundBar = (this.barInPhrase % 4) === 3;
 
         if (step === 0) {
           this.emitHarmonyTelemetry();
+          // Platillo Crash en el primer tiempo de Chorus o Solo
+          if (this.barInPhrase === 0 && (section === 'CHORUS' || section === 'SOLO') && this.targetRhythmLevel > 0.1) {
+            this.crashEnv = 0.90 * this.targetRhythmLevel;
+          }
         }
 
-        // A. Sección Rítmica Generativa (Bajo + Batería Procedural)
+        // A. Sección Rítmica Generativa adaptada a la Sección
         if (this.targetRhythmLevel > 0.04) {
           const rLvl = this.targetRhythmLevel;
+          const intensity = section === 'VERSE' ? 0.76 : (section === 'CHORUS' ? 1.0 : 0.92);
 
-          // Bajo dinámico siguiendo tónica, quinta, octava y nota de paso
+          // Bajo dinámico
           if (step === 0) {
             this.bassTargetFreq = chord.bass[0];
-            this.bassEnv = 1.0;
-          } else if (step === 6 && Math.random() < 0.72) {
+            this.bassEnv = 1.0 * intensity;
+          } else if (step === 6 && (section !== 'VERSE' || Math.random() < 0.45)) {
             this.bassTargetFreq = chord.bass[1];
-            this.bassEnv = 0.78;
+            this.bassEnv = 0.78 * intensity;
           } else if (step === 8) {
-            this.bassTargetFreq = Math.random() < 0.5 ? chord.bass[0] : chord.bass[2];
-            this.bassEnv = 0.90;
-          } else if (step === 14 && (isTurnaroundBar || Math.random() < 0.55)) {
+            this.bassTargetFreq = section === 'CHORUS' ? chord.bass[2] : chord.bass[0];
+            this.bassEnv = 0.90 * intensity;
+          } else if (step === 14 && (isTurnaroundBar || section === 'CHORUS')) {
             this.bassTargetFreq = chord.bass[3];
-            this.bassEnv = 0.82;
+            this.bassEnv = 0.84 * intensity;
           }
 
-          // Kick procedural
-          if (step === 0 || step === 8 || (step === 10 && Math.random() < 0.45) || (isTurnaroundBar && step === 6)) {
-            this.kickEnv = 1.0 * rLvl;
+          // Kick
+          const kickHit = (step === 0 || step === 8) ||
+            (section === 'CHORUS' && (step === 10 || (isTurnaroundBar && step === 6)));
+          if (kickHit) {
+            this.kickEnv = 1.0 * rLvl * intensity;
             this.kickPitchEnv = 1.0;
             this.kickPhase = 0;
           }
 
-          // Snare en tiempos 2 y 4 (pasos 4 y 12) + redoble generativo en compás 4
+          // Snare + Ghost Notes en Verse + Redoble en Compás 4
           if (step === 4 || step === 12) {
-            this.snareEnv = 0.95 * rLvl;
+            this.snareEnv = 0.95 * rLvl * intensity;
             this.snareToneEnv = 1.0;
-          } else if (isTurnaroundBar && step >= 13 && Math.random() < 0.78) {
+          } else if (section === 'VERSE' && (step === 7 || step === 15) && Math.random() < 0.45) {
+            // Ghost note sutil
+            this.snareEnv = 0.24 * rLvl;
+            this.snareToneEnv = 0.35;
+          } else if (isTurnaroundBar && step >= 13 && Math.random() < 0.80) {
             const fillScale = 0.55 + (step - 13) * 0.16;
             this.snareEnv = fillScale * rLvl;
             this.snareToneEnv = fillScale;
           }
 
-          // Hi-Hat en corcheas + variaciones en semicorcheas
-          if (step % 2 === 0 || (Math.random() < 0.32 && step > 4)) {
-            const isOpenHat = (step === 10 && !isTurnaroundBar && Math.random() < 0.35);
-            this.hatEnv = (step % 4 === 0 ? 0.52 : 0.34) * rLvl;
+          // Hi-Hat (cerrado en Verse, más abierto en Chorus/Solo)
+          if (step % 2 === 0 || (section !== 'VERSE' && Math.random() < 0.35)) {
+            const isOpenHat = (section === 'CHORUS' && step % 4 === 2) || (step === 10 && Math.random() < 0.35);
+            this.hatEnv = (step % 4 === 0 ? 0.52 : 0.32) * rLvl * intensity;
             this.hatDecay = isOpenHat ? 0.99935 : 0.9962;
           }
         }
 
-        // B. Guitarra Solista Generativa (Caminata modal sobre la escala del acorde)
+        // B. Guitarra Solista & Rítmica según Sección
         if (this.targetGuitarGenLevel > 0.08) {
           const gLvl = this.targetGuitarGenLevel;
-          const density = step % 4 === 0 ? 0.85 : (step % 2 === 0 ? 0.52 : 0.28);
+
+          // En CHORUS, dispara un Power Chord (tónica + quinta) en el tiempo 1 de cada compás
+          if (section === 'CHORUS' && step === 0) {
+            const rootFreq = chord.bass[0] * 2;
+            const fifthFreq = rootFreq * 1.498;
+            this.spawnVoice(rootFreq, 0.52 * gLvl, 0.9962, 0.72, 0, 0);
+            this.spawnVoice(fifthFreq, 0.46 * gLvl, 0.9962, 0.72, Math.floor(sampleRate * 0.025), 0);
+          }
+
+          const density = section === 'SOLO'
+            ? (step % 2 === 0 ? 0.82 : 0.48)
+            : (section === 'CHORUS' ? (step % 4 === 0 ? 0.75 : 0.42) : (step % 4 === 0 ? 0.65 : 0.30));
 
           if (Math.random() < density) {
             const scale = chord.scale;
             if (step === 0) {
-              // En el tiempo 1 aterriza en una nota estructural del acorde (0, 2 o 4)
               const chordTones = [0, 2, 4];
               this.melodyScaleIdx = chordTones[Math.floor(Math.random() * chordTones.length)];
             } else {
@@ -376,18 +441,19 @@
             }
 
             let freq = scale[this.melodyScaleIdx];
-            if (isTurnaroundBar && step >= 12 && Math.random() < 0.45) {
-              freq *= 2; // Octava alta expresiva al cierre de frase
+            if (section === 'SOLO' || (isTurnaroundBar && step >= 12 && Math.random() < 0.5)) {
+              freq *= 2;
             }
-            this.lastNoteFreq = freq;
 
-            const humanVel = (0.42 + gLvl * 0.42) * (0.86 + Math.random() * 0.24);
+            const humanVel = (0.40 + gLvl * 0.44) * (0.86 + Math.random() * 0.24);
+            const vib = section === 'SOLO' ? 0.22 : 0;
             this.spawnVoice(
               freq,
               humanVel,
-              this.palmMute ? 0.975 : 0.9956,
-              0.50 + gLvl * 0.30,
-              0
+              this.palmMute ? 0.975 : 0.9958,
+              0.50 + gLvl * 0.32,
+              0,
+              vib
             );
           }
         }
@@ -397,14 +463,18 @@
           const sLvl = this.targetSecretLevel;
           const harmonicIdx = step === 0 ? 4 : (step === 6 ? 2 : 6);
           const harmonicFreq = chord.scale[harmonicIdx % chord.scale.length] * 2;
-          this.spawnVoice(harmonicFreq, 0.24 + sLvl * 0.32, 0.997, 0.74, 0);
+          this.spawnVoice(harmonicFreq, 0.24 + sLvl * 0.32, 0.997, 0.74, 0, 0.12);
         }
 
-        // Avanzar reloj musical
+        // Avanzar reloj musical y sección
         this.stepInBar++;
         if (this.stepInBar >= 16) {
           this.stepInBar = 0;
-          this.barInPhrase = (this.barInPhrase + 1) % 4;
+          this.barInPhrase++;
+          if (this.barInPhrase >= 4) {
+            this.barInPhrase = 0;
+            this.sectionIdx = (this.sectionIdx + 1) % SECTIONS.length;
+          }
         }
       }
 
@@ -428,7 +498,6 @@
         const blockLen = strL.length;
 
         for (let i = 0; i < blockLen; i++) {
-          // Suavizado de parámetros
           this.rainGain += (this.targetRainGain - this.rainGain) * 0.0012;
           this.vinylGain += (this.targetVinylGain - this.vinylGain) * 0.0018;
           this.rhythmLevel += (this.targetRhythmLevel - this.rhythmLevel) * 0.002;
@@ -436,6 +505,11 @@
           this.secretLevel += (this.targetSecretLevel - this.secretLevel) * 0.002;
           this.bendSemitones += (this.targetBendSemitones - this.bendSemitones) * 0.0035;
           this.vinylSpeed += (this.targetVinylSpeed - this.vinylSpeed) * 0.0025;
+
+          // LFO Vibrato (~5.4 Hz)
+          this.vibratoPhase += 5.4 / sampleRate;
+          if (this.vibratoPhase >= 1) this.vibratoPhase -= 1;
+          const vibratoLfo = Math.sin(this.vibratoPhase * 2 * Math.PI);
 
           // Reloj maestro del Compositor Generativo
           this.stepSampleCounter++;
@@ -452,12 +526,12 @@
               this.vinylStepCounter = 0;
               const chord = this.vinylChords[this.vinylGroove % this.vinylChords.length];
               const note = chord[this.vinylStep % chord.length] * Math.max(0.55, Math.min(1.45, Math.abs(this.vinylSpeed)));
-              this.spawnVoice(note, 0.56, 0.9958, 0.48, 0);
+              this.spawnVoice(note, 0.56, 0.9958, 0.48, 0, 0);
               this.vinylStep++;
             }
           }
 
-          // Reloj del Walkman (Lado A / Lado B)
+          // Reloj del Walkman
           if (this.tapeMode === 'play' || this.tapeMode === 'rew') {
             this.tapeStepCounter++;
             const interval = this.tapeMode === 'rew'
@@ -468,13 +542,12 @@
               const seq = this.tapeSide === 'A' ? this.tapeSideA : this.tapeSideB;
               const mult = this.tapeMode === 'rew' ? 1.85 : 1.0;
               const f = seq[this.tapeStep % seq.length] * mult;
-              this.spawnVoice(f, this.tapeMode === 'rew' ? 0.32 : 0.64, 0.9945, this.tapeSide === 'A' ? 0.62 : 0.44, 0);
+              this.spawnVoice(f, this.tapeMode === 'rew' ? 0.32 : 0.64, 0.9945, this.tapeSide === 'A' ? 0.62 : 0.44, 0, 0);
               this.tapeStep++;
             }
           }
 
-          // 1. Bus Cuerdas: Karplus-Strong + Allpass Fraccional + Pitch-Bend
-          const bendRatio = Math.pow(2, this.bendSemitones / 12);
+          // 1. Bus Cuerdas: Karplus-Strong + Allpass + Pitch-Bend/Vibrato + Resonador Modal de Cuerpo
           let sumStrL = 0;
           let sumStrR = 0;
 
@@ -487,10 +560,12 @@
               continue;
             }
 
-            // Ajustar dinámicamente retardo si hay pitch-bend activo
             let effDelay = voice.delayLen;
             let coeff = voice.allpassCoeff;
-            if (Math.abs(this.bendSemitones) > 0.005) {
+            const totalSemis = this.bendSemitones + (voice.vibratoDepth > 0 && voice.age > sampleRate * 0.12 ? vibratoLfo * voice.vibratoDepth : 0);
+
+            if (Math.abs(totalSemis) > 0.004) {
+              const bendRatio = Math.pow(2, totalSemis / 12);
               const bentPeriod = Math.max(6, Math.min(MAX_BUFFER_LEN - 6, (voice.basePeriod / bendRatio) - 0.5));
               effDelay = Math.floor(bentPeriod);
               const f = bentPeriod - effDelay;
@@ -500,11 +575,9 @@
             const idx = voice.writeIdx % effDelay;
             const rawSample = voice.buf[idx];
 
-            // Filtro promediador lowpass de cuerda
             const avg = 0.5 * (rawSample + voice.prevAvg) * voice.damping;
             voice.prevAvg = rawSample;
 
-            // Filtro Allpass de 1er orden para afinación exacta
             const apOut = coeff * (avg - voice.allpassPrevOut) + voice.allpassPrevIn;
             voice.allpassPrevIn = avg;
             voice.allpassPrevOut = apOut;
@@ -521,8 +594,17 @@
             }
           }
 
-          strL[i] = sumStrL * 0.52;
-          strR[i] = sumStrR * 0.52;
+          const monoStr = (sumStrL + sumStrR) * 0.5;
+          let bodyColor = 0;
+          if (this.bodyResonanceMix > 0.005) {
+            const m1 = tickBiquad(this.bodyMode1, monoStr) * 1.4;
+            const m2 = tickBiquad(this.bodyMode2, monoStr) * 1.1;
+            const m3 = tickBiquad(this.bodyMode3, monoStr) * 0.8;
+            bodyColor = (m1 + m2 + m3) * this.bodyResonanceMix;
+          }
+
+          strL[i] = (sumStrL + bodyColor) * 0.50;
+          strR[i] = (sumStrR + bodyColor) * 0.50;
 
           // 2. Bus Bajo Analógico
           let bassSample = 0;
@@ -541,11 +623,10 @@
           if (bassL) bassL[i] = bassSample;
           if (bassR) bassR[i] = bassSample;
 
-          // 3. Bus Batería Procedural (Kick + Snare + Hi-Hat)
+          // 3. Bus Batería Procedural (Kick + Snare + Hi-Hat + Crash Estéreo)
           let drumSampleL = 0;
           let drumSampleR = 0;
           if (this.rhythmLevel > 0.002) {
-            // Kick
             let kickOut = 0;
             if (this.kickEnv > 0.0005) {
               const kFreq = 45 + 115 * this.kickPitchEnv;
@@ -556,7 +637,6 @@
               this.kickPitchEnv *= 0.9978;
             }
 
-            // Snare (cuerpo tonal + bordonera ruido filtrado)
             let snareOut = 0;
             if (this.snareEnv > 0.0005) {
               this.snarePhase1 += 186 / sampleRate;
@@ -575,7 +655,6 @@
               this.snareToneEnv *= 0.9985;
             }
 
-            // Hi-Hat metálico (6 osciladores inarmónicos)
             let hatOut = 0;
             if (this.hatEnv > 0.0005) {
               let metal = 0;
@@ -593,13 +672,23 @@
               this.hatEnv *= this.hatDecay;
             }
 
-            drumSampleL = kickOut + snareOut * 0.96 + hatOut * 0.85;
-            drumSampleR = kickOut + snareOut * 1.04 + hatOut * 1.15;
+            let crashOut = 0;
+            if (this.crashEnv > 0.0005) {
+              const cNoise = Math.random() * 2 - 1;
+              const hpCrash = 0.93 * (this.crashHpPrevOut + cNoise - this.crashHpPrevIn);
+              this.crashHpPrevIn = cNoise;
+              this.crashHpPrevOut = hpCrash;
+              crashOut = hpCrash * this.crashEnv * 0.34;
+              this.crashEnv *= 0.99986;
+            }
+
+            drumSampleL = kickOut + snareOut * 0.96 + hatOut * 0.85 + crashOut * 1.12;
+            drumSampleR = kickOut + snareOut * 1.04 + hatOut * 1.15 + crashOut * 0.88;
           }
           if (drumL) drumL[i] = drumSampleL;
           if (drumR) drumR[i] = drumSampleR;
 
-          // 4. Bus Ambiente con Sidechain Cruzado (reacciona a cuerdas, bajo y batería)
+          // 4. Bus Ambiente con Sidechain Cruzado
           const transientEnergy = Math.min(
             1,
             Math.abs(strL[i]) * 1.7 + Math.abs(bassSample) * 1.3 + Math.abs(drumSampleL) * 1.8
@@ -637,7 +726,7 @@
       }
     }
 
-    registerProcessor('rock-dsp-engine-v3', RockDspEngineV3Processor);
+    registerProcessor('rock-dsp-engine-v4', RockDspEngineV4Processor);
   `;
 
   class RockAudioEngine {
@@ -657,11 +746,16 @@
       this.ambientBus = null;
       this.foleyBus = null;
 
-      // Cadena de Guitarra & Reverb
+      // Cadena de Guitarra & Efectos Espaciales Estéreo
       this.pickupFilter = null;
       this.driveNode = null;
       this.reverbSend = null;
       this.drumReverbSend = null;
+      this.chorusWetGain = null;
+      this.pingPongSend = null;
+      this.delayNodeL = null;
+      this.delayNodeR = null;
+      this.spatialEnabled = true;
 
       // Analizadores FFT
       this.masterAnalyser = null;
@@ -675,7 +769,8 @@
         bankName: 'Neon Rock (Em)',
         chordSymbol: 'Em9',
         bar: 1,
-        bpm: 112
+        bpm: 112,
+        section: 'VERSE'
       };
     }
 
@@ -744,7 +839,7 @@
         studioConvolver.buffer = this._buildRoomImpulse(1.55, 2.7);
 
         this.reverbSend = this.ctx.createGain();
-        this.reverbSend.gain.value = 0.25;
+        this.reverbSend.gain.value = 0.24;
         this.reverbSend.connect(studioConvolver);
 
         this.drumReverbSend = this.ctx.createGain();
@@ -754,7 +849,7 @@
 
         studioConvolver.connect(this.masterCompressor);
 
-        // 4. Cadena de Amplificador de Guitarra
+        // 4. Cadena de Amplificador + Stereo BBD Chorus + Ping-Pong Delay 1/8 Dotted
         this.pickupFilter = this.ctx.createBiquadFilter();
         this.pickupFilter.type = 'peaking';
         this.pickupFilter.frequency.value = 2150;
@@ -786,7 +881,78 @@
         cabLp.connect(this.musicBus);
         cabLp.connect(this.reverbSend);
 
-        // 5. Instanciar AudioWorklet v3 (4 salidas estéreo = 8 canales DSP)
+        // 4a. Stereo BBD Analog Chorus
+        const chorusDelayL = this.ctx.createDelay(0.1);
+        const chorusDelayR = this.ctx.createDelay(0.1);
+        chorusDelayL.delayTime.value = 0.015;
+        chorusDelayR.delayTime.value = 0.021;
+
+        const chorusLfo = this.ctx.createOscillator();
+        chorusLfo.type = 'sine';
+        chorusLfo.frequency.value = 0.62;
+
+        const chorusDepthL = this.ctx.createGain();
+        const chorusDepthR = this.ctx.createGain();
+        chorusDepthL.gain.value = 0.0026;
+        chorusDepthR.gain.value = -0.0026;
+
+        chorusLfo.connect(chorusDepthL);
+        chorusLfo.connect(chorusDepthR);
+        chorusDepthL.connect(chorusDelayL.delayTime);
+        chorusDepthR.connect(chorusDelayR.delayTime);
+        chorusLfo.start();
+
+        const chorusMerger = this.ctx.createChannelMerger(2);
+        this.chorusWetGain = this.ctx.createGain();
+        this.chorusWetGain.gain.value = 0.24;
+
+        cabLp.connect(chorusDelayL);
+        cabLp.connect(chorusDelayR);
+        chorusDelayL.connect(chorusMerger, 0, 0);
+        chorusDelayR.connect(chorusMerger, 0, 1);
+        chorusMerger.connect(this.chorusWetGain);
+        this.chorusWetGain.connect(this.musicBus);
+
+        // 4b. Tempo-Synced Stereo Ping-Pong Delay (1/8 Dotted = 0.75 * beat)
+        const dottedEighthSec = (60 / this.harmonyInfo.bpm) * 0.75;
+        this.pingPongSend = this.ctx.createGain();
+        this.pingPongSend.gain.value = 0.26;
+
+        this.delayNodeL = this.ctx.createDelay(2.0);
+        this.delayNodeR = this.ctx.createDelay(2.0);
+        this.delayNodeL.delayTime.value = dottedEighthSec;
+        this.delayNodeR.delayTime.value = dottedEighthSec;
+
+        const fbFilterL = this.ctx.createBiquadFilter();
+        const fbFilterR = this.ctx.createBiquadFilter();
+        fbFilterL.type = 'lowpass';
+        fbFilterR.type = 'lowpass';
+        fbFilterL.frequency.value = 2600;
+        fbFilterR.frequency.value = 2600;
+
+        const fbGainL = this.ctx.createGain();
+        const fbGainR = this.ctx.createGain();
+        fbGainL.gain.value = 0.34;
+        fbGainR.gain.value = 0.34;
+
+        const ppMerger = this.ctx.createChannelMerger(2);
+
+        cabLp.connect(this.pingPongSend);
+        this.pingPongSend.connect(this.delayNodeL);
+
+        this.delayNodeL.connect(fbFilterL);
+        fbFilterL.connect(fbGainL);
+        fbGainL.connect(this.delayNodeR);
+
+        this.delayNodeR.connect(fbFilterR);
+        fbFilterR.connect(fbGainR);
+        fbGainR.connect(this.delayNodeL);
+
+        this.delayNodeL.connect(ppMerger, 0, 0);
+        this.delayNodeR.connect(ppMerger, 0, 1);
+        ppMerger.connect(this.musicBus);
+
+        // 5. Instanciar AudioWorklet v4 (4 salidas estéreo)
         if (this.ctx.audioWorklet) {
           try {
             const blob = new Blob([WORKLET_PROCESSOR_CODE], { type: 'application/javascript' });
@@ -794,7 +960,7 @@
             await this.ctx.audioWorklet.addModule(url);
             URL.revokeObjectURL(url);
 
-            this.workletNode = new AudioWorkletNode(this.ctx, 'rock-dsp-engine-v3', {
+            this.workletNode = new AudioWorkletNode(this.ctx, 'rock-dsp-engine-v4', {
               numberOfInputs: 0,
               numberOfOutputs: 4,
               outputChannelCount: [2, 2, 2, 2]
@@ -803,21 +969,26 @@
             this.workletNode.port.onmessage = (e) => {
               const d = e.data || {};
               if (d.type === 'telemetry') {
+                const newBpm = d.bpm || this.harmonyInfo.bpm;
+                if (newBpm !== this.harmonyInfo.bpm) {
+                  this._syncSpatialDelayToBpm(newBpm);
+                }
                 this.harmonyInfo = {
                   bankName: d.bankName || this.harmonyInfo.bankName,
                   chordSymbol: d.chordSymbol || this.harmonyInfo.chordSymbol,
                   bar: d.bar || this.harmonyInfo.bar,
-                  bpm: d.bpm || this.harmonyInfo.bpm
+                  bpm: newBpm,
+                  section: d.section || this.harmonyInfo.section
                 };
               }
             };
 
-            this.workletNode.connect(this.pickupFilter, 0); // Bus 0: Cuerdas/Guitarra
+            this.workletNode.connect(this.pickupFilter, 0); // Bus 0: Cuerdas + Cuerpo Modal
             this.workletNode.connect(this.bassBus, 1);      // Bus 1: Bajo
-            this.workletNode.connect(this.drumBus, 2);      // Bus 2: Batería
+            this.workletNode.connect(this.drumBus, 2);      // Bus 2: Batería + Crash
             this.workletNode.connect(this.ambientBus, 3);   // Bus 3: Ambiente + Sidechain
           } catch (err) {
-            console.warn('[RockAudioEngine v3] Fallback activado:', err);
+            console.warn('[RockAudioEngine v4] Fallback activado:', err);
           }
         }
 
@@ -826,6 +997,14 @@
       })();
 
       return this.initPromise;
+    }
+
+    _syncSpatialDelayToBpm(bpm) {
+      if (!this.ctx || !this.delayNodeL || !this.delayNodeR) return;
+      const dottedSec = (60 / bpm) * 0.75;
+      const now = this.ctx.currentTime;
+      this.delayNodeL.delayTime.setTargetAtTime(dottedSec, now, 0.05);
+      this.delayNodeR.delayTime.setTargetAtTime(dottedSec, now, 0.05);
     }
 
     _createTubeCurve(drive = 18) {
@@ -871,6 +1050,25 @@
       } catch (e) {}
     }
 
+    setSpatialEffects(enabled) {
+      this.spatialEnabled = Boolean(enabled);
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      if (this.chorusWetGain) {
+        this.chorusWetGain.gain.setTargetAtTime(this.spatialEnabled ? 0.24 : 0, now, 0.04);
+      }
+      if (this.pingPongSend) {
+        this.pingPongSend.gain.setTargetAtTime(this.spatialEnabled ? 0.26 : 0, now, 0.04);
+      }
+    }
+
+    async setBodyResonance(mix = 0.28) {
+      await this.init();
+      if (this.workletNode) {
+        this.workletNode.port.postMessage({ type: 'bodyResonance', mix });
+      }
+    }
+
     setPickupMode(mode = 'bridge') {
       if (!this.pickupFilter || !this.ctx) return;
       const now = this.ctx.currentTime;
@@ -913,7 +1111,8 @@
           freq,
           velocity: options.velocity ?? 0.88,
           damping: options.damping,
-          brightness: options.brightness ?? 0.60
+          brightness: options.brightness ?? 0.60,
+          vibrato: options.vibrato ?? 0
         });
       }
     }
@@ -923,7 +1122,6 @@
       if (!this.ctx || this.isMuted) return;
       if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => {});
 
-      // Disparo 100% sample-accurate dentro del AudioWorklet (cero setTimeout)
       if (this.workletNode) {
         this.workletNode.port.postMessage({
           type: 'strum',
@@ -935,10 +1133,10 @@
       }
     }
 
-    async setAutoBand(enabled) {
+    async cycleArrangementSection() {
       await this.init();
       if (this.workletNode) {
-        this.workletNode.port.postMessage({ type: 'autoBand', enabled: Boolean(enabled) });
+        this.workletNode.port.postMessage({ type: 'cycleSection' });
       }
     }
 

@@ -24,11 +24,9 @@
       --crimson-neon: #fb7185;
       --electric-cyan: #38bdf8;
       --studio-emerald: #34d399;
-      --obsidian-bg: #05070d;
       --panel-surface: linear-gradient(166deg, rgba(9, 12, 20, 0.96), rgba(15, 20, 32, 0.98));
     }
 
-    /* ================= FONDO CINEMATOGRÁFICO REACTIVO AL SCROLL Y AL AUDIO ================= */
     #stageAtmosphereCanvas {
       position: fixed;
       inset: 0;
@@ -39,7 +37,7 @@
     }
 
     #cursedCanvas {
-      opacity: 0.16;
+      opacity: 0.15;
     }
 
     main.day-wrapper {
@@ -47,7 +45,7 @@
       z-index: 2;
     }
 
-    /* ================= HUD FLOTANTE DE FRECUENCIA ================= */
+    /* ================= HUD FLOTANTE DE TELEMETRÍA ARMÓNICA ================= */
     .rock-session-hud {
       position: fixed;
       bottom: 14px;
@@ -59,14 +57,14 @@
       gap: 8px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(5, 8, 15, 0.90);
+      background: rgba(5, 8, 15, 0.92);
       border: 1px solid rgba(251, 191, 36, 0.36);
       color: #f8fafc;
       font-size: 0.72rem;
       font-weight: 700;
       backdrop-filter: blur(10px);
       pointer-events: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72);
       max-width: calc(100vw - 88px);
     }
 
@@ -140,13 +138,13 @@
     }
 
     .pro-btn {
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 999px;
       border: 1.5px solid #fbbf24;
       background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(251, 113, 133, 0.20));
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -164,7 +162,19 @@
       background: rgba(12, 17, 28, 0.86);
     }
 
-    /* ================= ACTO 01: SCROLL-TELLING & CUERDA FÍSICA MAESTRA ================= */
+    .pro-btn.active-pill {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.22);
+      color: #e0f2fe;
+    }
+
+    .pro-btn.band-live {
+      border-color: #34d399;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(56, 189, 248, 0.22));
+      color: #ecfdf5;
+    }
+
+    /* ================= ACTO I: SCROLL-TELLING & CUERDA FÍSICA ARTICULADA ================= */
     .scroll-lyric-stream {
       max-width: 680px;
       margin: 0 auto 20px;
@@ -238,7 +248,7 @@
       color: #fde68a;
     }
 
-    /* ================= ACTO 02: EL VINILO DESPLEGABLE (GATEFOLD LP) ================= */
+    /* ================= ACTO II: EL VINILO DESPLEGABLE (GATEFOLD LP) ================= */
     .turntable-layout {
       max-width: 760px;
       margin: 0 auto;
@@ -293,7 +303,6 @@
       border-color: #fde68a;
     }
 
-    /* Carátula Gatefold Desplegable */
     .gatefold-sleeve-card {
       border-radius: 22px;
       background: linear-gradient(155deg, #1c1412, #120d0d);
@@ -303,7 +312,6 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
       position: relative;
     }
 
@@ -386,7 +394,7 @@
       color: #fef3c7;
     }
 
-    /* ================= ACTO 03: CONSOLA DE ESTUDIO (MEZCLADOR 4 CANALES) ================= */
+    /* ================= ACTO III: CONSOLA DE ESTUDIO (BANDA GENERATIVA v4) ================= */
     .studio-console-shell {
       max-width: 740px;
       margin: 0 auto;
@@ -394,6 +402,41 @@
       border-radius: 22px;
       background: linear-gradient(180deg, #070c14 0%, #0d1522 100%);
       border: 1.5px solid rgba(56, 189, 248, 0.34);
+    }
+
+    .bus-status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+
+    .generative-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sidechain-led-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #6ee7b7;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sidechain-led-pill.ducking {
+      background: rgba(251, 191, 36, 0.24);
+      border-color: #fbbf24;
+      color: #fde68a;
     }
 
     #studioVuCanvas {
@@ -506,7 +549,7 @@
       color: #e0f2fe;
     }
 
-    /* ================= ACTO 04: WALKMAN / CASETE «LADO A / LADO B» ================= */
+    /* ================= ACTO IV: WALKMAN / CASETE «LADO A / LADO B» ================= */
     .walkman-chassis {
       max-width: 680px;
       margin: 0 auto;
@@ -617,7 +660,7 @@
 
   <div class="rock-session-hud" id="rockSessionHud">
     <span id="hudActName">🎸 Acto I • Escenario</span>
-    <span class="hud-tag-highlight" id="hudAudioEngineState">DSP: En espera</span>
+    <span class="hud-tag-highlight" id="hudAudioEngineState">DSP v4: En espera</span>
   </div>
 
   <div class="ambient-layer" aria-hidden="true">
@@ -640,21 +683,21 @@
           alt="Satoru Gojo"
         />
       </div>
-      <span class="day-eyebrow">10 de Diciembre • Día 10 • Experiencia Sonora Interactiva 🎸⚡</span>
+      <span class="day-eyebrow">10 de Diciembre • Día 10 • Motor DSP Generativo v4.0 🎸⚡</span>
       <h1 class="day-title">Frecuencia de Choque</h1>
       <p class="day-intro-lead">
-        Cuatro formas distintas de vivir esta noche: desliza para iluminar la escena, posa la aguja sobre el vinilo, mezcla tu propia atmósfera en la consola y dale la vuelta al casete de Manu.
+        Arreglo musical dinámico en tiempo real: resonador modal de cuerpo acústico, efectos espaciales sincronizados al tempo, vinilo Gatefold y casete analógico para Manu.
       </p>
     </header>
 
-    <!-- ================= ACTO I: SCROLL-TELLING & CUERDA FÍSICA MAESTRA ================= -->
+    <!-- ================= ACTO I: SCROLL-TELLING & CUERDA FÍSICA ARTICULADA ================= -->
     <section class="aaa-act-card" id="actScrollStage" data-act-label="🎸 Acto I • Cuerda Maestra">
       <div style="text-align:center;">
-        <span class="act-eyebrow">Acto I • Scroll-Telling & Síntesis Física</span>
+        <span class="act-eyebrow">Acto I • Resonador Modal & Cadena Espacial</span>
       </div>
       <h2 class="act-heading">La Primera Nota Después de la Lluvia</h2>
       <p class="act-lead">
-        Desliza despacio para encender los reflectores y al final <strong>tensa o rasguea la cuerda de acero</strong> con tu dedo para escuchar vibrar el amplificador real.
+        Desliza despacio para iluminar cada verso y al final <strong>tensa o haz pitch-bend sobre la cuerda de acero</strong> con resonancia de cuerpo acústico y <em>Ping-Pong Delay</em> estéreo.
       </p>
 
       <div class="scroll-lyric-stream" id="scrollLyricStream">
@@ -675,12 +718,15 @@
       <div class="master-string-box">
         <canvas id="guitarStringCanvas" width="700" height="165"></canvas>
         <div class="string-tuning-bar">
-          <span id="stringPitchLabel">🎸 Cuerda calibrada: Mi (E3) • Arrastra y suelta la cuerda</span>
-          <div style="display:flex; gap:6px;">
+          <span id="stringPitchLabel">🎸 Cuerda: Mi (E3) • Arrastra arriba/abajo para Pitch-Bend</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="pro-btn subtle" id="togglePickupBtn">🎛️ Bridge</button>
+            <button type="button" class="pro-btn subtle" id="toggleMuteBtn">✋ Al Aire</button>
+            <button type="button" class="pro-btn subtle active-pill" id="toggleSpatialBtn">🌌 Delay+Chorus</button>
             <button type="button" class="pro-btn subtle" data-note="164.81" data-name="Mi (E3)">E3</button>
             <button type="button" class="pro-btn subtle" data-note="220.00" data-name="La (A3)">A3</button>
             <button type="button" class="pro-btn subtle" data-note="293.66" data-name="Re (D4)">D4</button>
-            <button type="button" class="pro-btn" id="strumFullChordBtn">⚡ Rasguear Acorde</button>
+            <button type="button" class="pro-btn" id="strumFullChordBtn">⚡ Rasguear</button>
           </div>
         </div>
       </div>
@@ -693,7 +739,7 @@
       </div>
       <h2 class="act-heading">LP Privado: «10 de Diciembre»</h2>
       <p class="act-lead">
-        <strong>Toca o arrastra el brazo</strong> hacia el disco para bajar la aguja, gira el vinilo con tu dedo si quieres hacer <em>scratch</em> y abre la carátula desplegable.
+        <strong>Toca el brazo o elige un surco</strong> para bajar la aguja, gira el disco con el dedo haciendo <em>scratch</em> y despliega la carátula doble del álbum.
       </p>
 
       <div class="turntable-layout">
@@ -735,23 +781,34 @@
       </div>
     </section>
 
-    <!-- ================= ACTO III: CONSOLA DE ESTUDIO (MEZCLADOR 4 CANALES) ================= -->
-    <section class="aaa-act-card studio-dark" id="actStudioConsole" data-act-label="🎚️ Acto III • Consola Estudio">
+    <!-- ================= ACTO III: CONSOLA DE ESTUDIO & BANDA GENERATIVA ================= -->
+    <section class="aaa-act-card studio-dark" id="actStudioConsole" data-act-label="🎚️ Acto III • Banda Generativa">
       <div style="text-align:center;">
-        <span class="act-eyebrow">Acto III • Mesa de Mezclas en Tiempo Real</span>
+        <span class="act-eyebrow">Acto III • Macro-Arreglo Verse → Chorus → Solo</span>
       </div>
-      <h2 class="act-heading">Consola de Estudio: Crea Tu Atmósfera</h2>
+      <h2 class="act-heading">Consola de Estudio: Banda Virtual en Vivo</h2>
       <p class="act-lead">
-        Desliza los <strong>4 canales</strong> hacia arriba para mezclar lluvia, bajo, guitarra y la frecuencia oculta. El medidor VU reacciona en vivo al audio real.
+        Enciende la banda para escuchar transiciones automáticas entre <strong>Verse</strong> (arpegios limpios), <strong>Chorus</strong> (power chords y crash) y <strong>Solo</strong> (octavas con vibrato).
       </p>
 
       <div class="studio-console-shell">
+        <div class="bus-status-strip">
+          <span id="harmonyLiveReadout">ARMONÍA: Neon Rock • Em9 [VERSE] (1/4)</span>
+          <span class="sidechain-led-pill" id="sidechainLedPill">SIDECHAIN: LISTO</span>
+        </div>
+
+        <div class="generative-toolbar">
+          <button type="button" class="pro-btn band-live" id="toggleVirtualBandBtn">🥁 Encender Banda Virtual</button>
+          <button type="button" class="pro-btn subtle" id="cycleSectionBtn">🔥 Sección: VERSE → CHORUS</button>
+          <button type="button" class="pro-btn subtle" id="improviseBankBtn">🎼 Cambiar Progresión</button>
+        </div>
+
         <canvas id="studioVuCanvas" width="680" height="64"></canvas>
 
         <div class="faders-bank-grid" id="fadersBankGrid"></div>
 
         <div class="studio-wall-reveal" id="studioWallReveal">
-          <strong>Pizarra del Estudio:</strong> Sube cualquiera de los 4 deslizadores para calibrar la sala y revelar mensajes ocultos según tu mezcla.
+          <strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube los faders para escuchar cómo el arreglo evoluciona automáticamente entre estrofa, estribillo y solo.
         </div>
       </div>
     </section>
@@ -803,15 +860,12 @@
     window.addEventListener('DOMContentLoaded', () => {
       if (document.body.classList.contains('is-under-construction')) return;
 
-      // =========================================================================
-      // 🎵 SLOT PARA LA CANCIÓN ROCK ELEGIDA AL FINAL
-      // =========================================================================
       const FINAL_SONG_CONFIG = {
         sources: [
           '../assets/audio/dia10.mp3',
           './assets/audio/dia10.mp3'
         ],
-        volume: 0.52
+        volume: 0.54
       };
 
       const ENGINE_DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -850,9 +904,6 @@
 
         if (audio) {
           await audio.init();
-          if (hudAudioEngineState) {
-            hudAudioEngineState.textContent = 'DSP: Karplus-Strong 48kHz';
-          }
         }
 
         if (!isBgPlaying) {
@@ -875,7 +926,7 @@
           isBgPlaying = false;
           audioToggle.classList.remove('playing');
           if (audio) audio.setMuted(true);
-          if (hudAudioEngineState) hudAudioEngineState.textContent = 'DSP: Silenciado';
+          if (hudAudioEngineState) hudAudioEngineState.textContent = 'DSP v4: Silenciado';
         } else {
           userPausedAudio = false;
           if (audio) audio.setMuted(false);
@@ -924,11 +975,14 @@
         document.querySelectorAll('.kinetic-verse-card').forEach((card) => verseObs.observe(card));
       }
 
-      // ================= ACTO I: CUERDA FÍSICA DE GUITARRA =================
+      // ================= ACTO I: CUERDA FÍSICA ARTICULADA CON PITCH-BEND =================
       const guitarStringCanvas = document.getElementById('guitarStringCanvas');
       const strCtx = setupHiDPICanvas(guitarStringCanvas, 700, 165);
       const stringPitchLabel = document.getElementById('stringPitchLabel');
       const strumFullChordBtn = document.getElementById('strumFullChordBtn');
+      const togglePickupBtn = document.getElementById('togglePickupBtn');
+      const toggleMuteBtn = document.getElementById('toggleMuteBtn');
+      const toggleSpatialBtn = document.getElementById('toggleSpatialBtn');
 
       const stringSim = {
         freq: 164.81,
@@ -937,7 +991,10 @@
         pullY: 0,
         amp: 0,
         vel: 0,
-        isGrabbed: false
+        isGrabbed: false,
+        pickupMode: 'bridge',
+        palmMute: false,
+        spatialOn: true
       };
 
       function pluckMasterString(pullAmount = 32, grabX = 350) {
@@ -945,8 +1002,9 @@
         stringSim.amp = pullAmount;
         stringSim.vel = 0;
         if (audio) {
+          audio.setStringBend(0);
           const velocity = Math.min(1.0, Math.max(0.35, Math.abs(pullAmount) / 42));
-          audio.pluckString(stringSim.freq, { velocity, damping: 0.9955, brightness: 0.62 });
+          audio.pluckString(stringSim.freq, { velocity, brightness: stringSim.pickupMode === 'bridge' ? 0.66 : 0.44 });
         }
       }
 
@@ -957,8 +1015,9 @@
         const y = ((e.clientY - rect.top) / rect.height) * 165;
         stringSim.isGrabbed = true;
         stringSim.grabX = Math.max(60, Math.min(640, x));
-        stringSim.pullY = Math.max(-52, Math.min(52, y - 82.5));
+        stringSim.pullY = Math.max(-54, Math.min(54, y - 82.5));
         stringSim.amp = stringSim.pullY;
+        if (audio) audio.setStringBend((stringSim.pullY / 54) * 2.5);
       });
 
       guitarStringCanvas.addEventListener('pointermove', (e) => {
@@ -969,6 +1028,7 @@
         stringSim.grabX = Math.max(60, Math.min(640, x));
         stringSim.pullY = Math.max(-54, Math.min(54, y - 82.5));
         stringSim.amp = stringSim.pullY;
+        if (audio) audio.setStringBend((stringSim.pullY / 54) * 2.5);
       });
 
       function releaseString() {
@@ -980,11 +1040,44 @@
       guitarStringCanvas.addEventListener('pointerup', releaseString);
       guitarStringCanvas.addEventListener('pointercancel', releaseString);
 
+      togglePickupBtn.addEventListener('click', () => {
+        stringSim.pickupMode = stringSim.pickupMode === 'bridge' ? 'neck' : 'bridge';
+        togglePickupBtn.textContent = stringSim.pickupMode === 'bridge' ? '🎛️ Bridge' : '🎛️ Neck';
+        togglePickupBtn.classList.toggle('active-pill', stringSim.pickupMode === 'neck');
+        if (audio) {
+          audio.setPickupMode(stringSim.pickupMode);
+          audio.playFoley('switch');
+        }
+        pluckMasterString(26, 350);
+      });
+
+      toggleMuteBtn.addEventListener('click', () => {
+        stringSim.palmMute = !stringSim.palmMute;
+        toggleMuteBtn.textContent = stringSim.palmMute ? '✋ Palm-Mute' : '✋ Al Aire';
+        toggleMuteBtn.classList.toggle('active-pill', stringSim.palmMute);
+        if (audio) {
+          audio.setPalmMute(stringSim.palmMute);
+          audio.playFoley('switch');
+        }
+        pluckMasterString(30, 350);
+      });
+
+      toggleSpatialBtn.addEventListener('click', () => {
+        stringSim.spatialOn = !stringSim.spatialOn;
+        toggleSpatialBtn.classList.toggle('active-pill', stringSim.spatialOn);
+        toggleSpatialBtn.textContent = stringSim.spatialOn ? '🌌 Delay+Chorus' : '🌌 Seco (Mono)';
+        if (audio) {
+          audio.setSpatialEffects(stringSim.spatialOn);
+          audio.playFoley('switch');
+        }
+        pluckMasterString(28, 350);
+      });
+
       document.querySelectorAll('[data-note]').forEach((btn) => {
         btn.addEventListener('click', () => {
           stringSim.freq = Number(btn.getAttribute('data-note')) || 164.81;
           stringSim.noteName = btn.getAttribute('data-name') || 'Mi (E3)';
-          stringPitchLabel.textContent = `🎸 Cuerda calibrada: ${stringSim.noteName} • Arrastra y suelta la cuerda`;
+          stringPitchLabel.textContent = `🎸 Cuerda: ${stringSim.noteName} • Arrastra arriba/abajo para Pitch-Bend`;
           pluckMasterString(34, 350);
         });
       });
@@ -992,7 +1085,7 @@
       strumFullChordBtn.addEventListener('click', () => {
         pluckMasterString(42, 320);
         if (audio) {
-          audio.strumChord([164.81, 246.94, 329.63, 415.30, 493.88], 46, { velocity: 0.88 });
+          audio.strumChord([164.81, 246.94, 329.63, 415.30, 493.88], 44, { velocity: 0.88 });
         }
       });
 
@@ -1035,8 +1128,7 @@
         targetArmAngle: 0.06,
         grooveIdx: 0,
         isDraggingPlatter: false,
-        lastDragAngle: 0,
-        riffTimer: null
+        lastDragAngle: 0
       };
 
       function setVinylGroove(idx, dropNeedle = true) {
@@ -1046,9 +1138,8 @@
           b.classList.toggle('active', Number(b.getAttribute('data-groove')) === idx);
         });
         vinylTrackCaption.textContent = `${g.title}: ${g.desc}`;
-        if (dropNeedle) {
-          lowerTonearm();
-        }
+        if (audio) audio.setVinylState({ groove: idx });
+        if (dropNeedle) lowerTonearm();
       }
 
       function lowerTonearm() {
@@ -1057,26 +1148,19 @@
         vinylState.targetArmAngle = g.armAngle;
         toggleArmBtn.textContent = '🦾 Levantar Aguja';
         if (audio) {
-          audio.playMechanicalFoley('needle');
-          audio.setVinylCrackle(0.55);
-          audio.strumChord(g.chord, 55, { velocity: 0.78 });
+          audio.playFoley('needle');
+          audio.setVinylState({ playing: true, groove: vinylState.grooveIdx, crackle: 0.55, speed: 1.0 });
+          audio.strumChord(g.chord, 52, { velocity: 0.78 });
         }
-        clearInterval(vinylState.riffTimer);
-        vinylState.riffTimer = setInterval(() => {
-          if (!vinylState.needleDown || vinylState.isDraggingPlatter) return;
-          const activeG = VINYL_GROOVES[vinylState.grooveIdx];
-          if (audio) audio.strumChord(activeG.chord, 65, { velocity: 0.62 });
-        }, 3200);
       }
 
       function liftTonearm() {
         vinylState.needleDown = false;
         vinylState.targetArmAngle = 0.06;
         toggleArmBtn.textContent = '🦾 Bajar Aguja';
-        clearInterval(vinylState.riffTimer);
         if (audio) {
-          audio.playMechanicalFoley('switch');
-          audio.setVinylCrackle(0);
+          audio.playFoley('switch');
+          audio.setVinylState({ playing: false, crackle: 0 });
         }
       }
 
@@ -1091,7 +1175,6 @@
         });
       });
 
-      // Interacción táctil directa sobre el plato de vinilo (frenar y hacer scratch)
       vinylCanvas.addEventListener('pointerdown', (e) => {
         vinylCanvas.setPointerCapture(e.pointerId);
         const rect = vinylCanvas.getBoundingClientRect();
@@ -1102,8 +1185,8 @@
         if (Math.hypot(dx, dy) <= 132) {
           vinylState.isDraggingPlatter = true;
           vinylState.lastDragAngle = Math.atan2(dy, dx);
+          if (audio) audio.setVinylState({ speed: 0.1 });
         } else {
-          // Si toca el brazo, alterna bajar/subir aguja
           if (vinylState.needleDown) liftTonearm();
           else lowerTonearm();
         }
@@ -1121,40 +1204,61 @@
         vinylState.angle += delta;
         vinylState.angularVel = delta * 35;
         vinylState.lastDragAngle = newAngle;
-        if (audio && Math.abs(delta) > 0.02) {
-          audio.playVinylScratch(delta * 18);
+        if (audio && Math.abs(delta) > 0.025) {
+          audio.playFoley('scratch');
+          audio.setVinylState({ speed: Math.max(0.2, Math.min(2.0, Math.abs(delta) * 16)) });
         }
       });
 
       function endVinylDrag() {
+        if (!vinylState.isDraggingPlatter) return;
         vinylState.isDraggingPlatter = false;
+        if (audio) audio.setVinylState({ speed: 1.0 });
       }
       vinylCanvas.addEventListener('pointerup', endVinylDrag);
       vinylCanvas.addEventListener('pointercancel', endVinylDrag);
 
       openGatefoldBtn.addEventListener('click', () => {
         gatefoldSleeveCard.classList.add('opened');
-        if (audio) audio.playMechanicalFoley('switch');
+        if (audio) audio.playFoley('switch');
       });
 
       closeGatefoldBtn.addEventListener('click', () => {
         gatefoldSleeveCard.classList.remove('opened');
-        if (audio) audio.playMechanicalFoley('switch');
+        if (audio) audio.playFoley('switch');
       });
 
-      // ================= ACTO III: CONSOLA DE ESTUDIO (4 FADERS + VU METER FFT) =================
+      // ================= ACTO III: CONSOLA DE ESTUDIO & BANDA GENERATIVA =================
       const CHANNELS_SPEC = [
         { id: 'rain', label: 'CH 1 • Lluvia', color: '#38bdf8', val: 0 },
-        { id: 'bass', label: 'CH 2 • Bajo', color: '#fbbf24', val: 0 },
+        { id: 'bass', label: 'CH 2 • Ritmo/Bat', color: '#fbbf24', val: 0 },
         { id: 'guitar', label: 'CH 3 • Guitarra', color: '#fb7185', val: 0 },
-        { id: 'secret', label: 'CH 4 • Oculto', color: '#34d399', val: 0 }
+        { id: 'secret', label: 'CH 4 • Armonía', color: '#34d399', val: 0 }
       ];
 
       const fadersBankGrid = document.getElementById('fadersBankGrid');
       const studioWallReveal = document.getElementById('studioWallReveal');
+      const sidechainLedPill = document.getElementById('sidechainLedPill');
+      const harmonyLiveReadout = document.getElementById('harmonyLiveReadout');
+      const toggleVirtualBandBtn = document.getElementById('toggleVirtualBandBtn');
+      const cycleSectionBtn = document.getElementById('cycleSectionBtn');
+      const improviseBankBtn = document.getElementById('improviseBankBtn');
       const studioVuCanvas = document.getElementById('studioVuCanvas');
       const vuCtx = setupHiDPICanvas(studioVuCanvas, 680, 64);
-      let studioGuitarLoop = null;
+
+      const faderVisualRefs = [];
+      let virtualBandActive = false;
+
+      function setFaderVisualValue(idx, norm) {
+        const ch = CHANNELS_SPEC[idx];
+        const ref = faderVisualRefs[idx];
+        if (!ch || !ref) return;
+        ch.val = norm;
+        const px = Math.round(norm * 116);
+        ref.knob.style.bottom = `${8 + px}px`;
+        ref.fill.style.height = `${px}px`;
+        ref.readout.textContent = `${Math.round(norm * 100)}%`;
+      }
 
       function updateStudioMixBehavior() {
         const rain = CHANNELS_SPEC[0].val;
@@ -1163,37 +1267,22 @@
         const secret = CHANNELS_SPEC[3].val;
 
         if (audio) {
-          audio.setRainLevel(rain);
-          audio.setBassGrooveLevel(bass);
-          audio.setDriveAmount(12 + guitar * 28);
+          audio.setStudioMix({ rain, bass, guitar, secret });
+          audio.setDriveAmount(14 + guitar * 26);
         }
 
-        if (guitar > 0.15 && !studioGuitarLoop) {
-          studioGuitarLoop = setInterval(() => {
-            const gLvl = CHANNELS_SPEC[2].val;
-            if (gLvl <= 0.15 || !audio) return;
-            const notes = [329.63, 392.00, 493.88, 392.00];
-            const pick = notes[Math.floor(Date.now() / 500) % notes.length];
-            audio.pluckString(pick, { velocity: 0.45 + gLvl * 0.45, brightness: 0.5 + gLvl * 0.35 });
-          }, 680);
-        } else if (guitar <= 0.15 && studioGuitarLoop) {
-          clearInterval(studioGuitarLoop);
-          studioGuitarLoop = null;
-        }
-
-        // Mensajes ocultos en la pizarra del estudio según la combinación de mezcla
-        if (secret > 0.75 && rain > 0.5 && guitar > 0.5) {
+        if (secret > 0.75 && rain > 0.45 && guitar > 0.45) {
           studioWallReveal.style.borderLeftColor = '#34d399';
-          studioWallReveal.innerHTML = '<strong>✨ Mezcla Maestra Desbloqueada:</strong> «Lluvia afuera, guitarra cálida adentro y tú en el centro de todo. No cambiaría esta noche por ningún otro escenario.»';
+          studioWallReveal.innerHTML = '<strong>✨ Mezcla Maestra Desbloqueada:</strong> «Lluvia afuera, guitarra improvisa adentro y tú en el centro de todo. No cambiaría esta noche por ningún otro escenario.»';
         } else if (secret > 0.65) {
           studioWallReveal.style.borderLeftColor = '#fb7185';
-          studioWallReveal.innerHTML = '<strong>🔓 Frecuencia Oculta (CH 4):</strong> «Aunque intente disimularlo con sarcasmo, cada vez que sonríes me dejas sin palabras.»';
-        } else if (rain > 0.6 && bass > 0.6) {
+          studioWallReveal.innerHTML = '<strong>🔓 Armonía Oculta (CH 4):</strong> «Aunque intente disimularlo con sarcasmo, cada vez que sonríes me dejas sin palabras.»';
+        } else if (bass > 0.55 && guitar > 0.55) {
           studioWallReveal.style.borderLeftColor = '#fbbf24';
-          studioWallReveal.innerHTML = '<strong>🌧️ Ambiente Nocturno:</strong> «Asfalto mojado, luces bajas y el pulso tranquilo de saber que por fin estamos frente a frente.»';
+          studioWallReveal.innerHTML = '<strong>🥁 Arreglo Dinámico Activo:</strong> «El motor alterna automáticamente entre estrofa contenida, estribillo con power chords y solo con vibrato.»';
         } else {
           studioWallReveal.style.borderLeftColor = '#38bdf8';
-          studioWallReveal.innerHTML = '<strong>Pizarra del Estudio:</strong> Combina los canales (prueba subir <em>Lluvia + Guitarra + Oculto</em>) para revelar mensajes secretos en la pared.';
+          studioWallReveal.innerHTML = '<strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube los deslizadores para escuchar al motor componer música en vivo.';
         }
       }
 
@@ -1215,6 +1304,7 @@
         const fill = strip.querySelector(`#faderFill_${idx}`);
         const knob = strip.querySelector(`#faderKnob_${idx}`);
         const readout = strip.querySelector(`#chReadout_${idx}`);
+        faderVisualRefs.push({ slot, fill, knob, readout });
 
         let draggingFader = false;
         let lastTickStep = 0;
@@ -1224,17 +1314,12 @@
           const usableH = rect.height - 26;
           const relY = rect.bottom - 13 - clientY;
           const norm = Math.max(0, Math.min(1, relY / usableH));
-          ch.val = norm;
-
-          const px = Math.round(norm * 116);
-          knob.style.bottom = `${8 + px}px`;
-          fill.style.height = `${px}px`;
-          readout.textContent = `${Math.round(norm * 100)}%`;
+          setFaderVisualValue(idx, norm);
 
           const step = Math.round(norm * 10);
           if (step !== lastTickStep) {
             lastTickStep = step;
-            if (audio) audio.playMechanicalFoley('switch');
+            if (audio) audio.playFoley('switch');
           }
           updateStudioMixBehavior();
         }
@@ -1253,6 +1338,37 @@
         slot.addEventListener('pointercancel', stopFader);
       });
 
+      toggleVirtualBandBtn.addEventListener('click', () => {
+        virtualBandActive = !virtualBandActive;
+        toggleVirtualBandBtn.textContent = virtualBandActive ? '⏸️ Silenciar Banda Virtual' : '🥁 Encender Banda Virtual';
+        if (virtualBandActive) {
+          setFaderVisualValue(0, 0.35);
+          setFaderVisualValue(1, 0.82);
+          setFaderVisualValue(2, 0.76);
+          setFaderVisualValue(3, 0.52);
+        } else {
+          setFaderVisualValue(1, 0);
+          setFaderVisualValue(2, 0);
+          setFaderVisualValue(3, 0);
+        }
+        if (audio) audio.playFoley('switch');
+        updateStudioMixBehavior();
+      });
+
+      cycleSectionBtn.addEventListener('click', () => {
+        if (audio) {
+          audio.cycleArrangementSection();
+          audio.playFoley('switch');
+        }
+      });
+
+      improviseBankBtn.addEventListener('click', () => {
+        if (audio) {
+          audio.improviseProgression();
+          audio.playFoley('switch');
+        }
+      });
+
       // ================= ACTO IV: WALKMAN / CASETE «LADO A / LADO B» =================
       const walkmanChassis = document.getElementById('walkmanChassis');
       const cassetteCanvas = document.getElementById('cassetteDeckCanvas');
@@ -1268,13 +1384,14 @@
         rewinding: false,
         side: 'A',
         progress: 0.18,
-        reelAngle: 0,
-        seqTimer: null,
-        step: 0
+        reelAngle: 0
       };
 
-      const SIDE_A_NOTES = [164.81, 196.00, 246.94, 293.66, 329.63, 293.66, 246.94, 196.00];
-      const SIDE_B_NOTES = [220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63];
+      function syncWalkmanToDsp() {
+        if (!audio) return;
+        const mode = walkmanState.playing ? 'play' : (walkmanState.rewinding ? 'rew' : 'stop');
+        audio.setTapeState({ mode, side: walkmanState.side });
+      }
 
       function updateWalkmanUI() {
         wmPlayBtn.classList.toggle('pressed', walkmanState.playing);
@@ -1294,61 +1411,40 @@
             «Si llegaste hasta este lado de la cinta es porque sabes escuchar entre líneas: gracias por convertir diciembre en mi época favorita del año. Mañana seguimos escribiendo esto juntos.»
           `;
         }
-      }
-
-      function startWalkmanSeq() {
-        clearInterval(walkmanState.seqTimer);
-        walkmanState.seqTimer = setInterval(() => {
-          if (!walkmanState.playing) return;
-          const seq = walkmanState.side === 'A' ? SIDE_A_NOTES : SIDE_B_NOTES;
-          const note = seq[walkmanState.step % seq.length];
-          walkmanState.step += 1;
-          if (audio) {
-            audio.pluckString(note, {
-              velocity: 0.72,
-              brightness: walkmanState.side === 'A' ? 0.65 : 0.45
-            });
-          }
-        }, walkmanState.side === 'A' ? 420 : 580);
+        syncWalkmanToDsp();
       }
 
       wmPlayBtn.addEventListener('click', () => {
         walkmanState.rewinding = false;
         walkmanState.playing = !walkmanState.playing;
-        if (audio) audio.playMechanicalFoley('cassette');
-        if (walkmanState.playing) startWalkmanSeq();
-        else clearInterval(walkmanState.seqTimer);
+        if (audio) audio.playFoley('cassette');
         updateWalkmanUI();
       });
 
       wmRewBtn.addEventListener('click', () => {
         walkmanState.playing = false;
-        clearInterval(walkmanState.seqTimer);
         walkmanState.rewinding = !walkmanState.rewinding;
-        if (audio) audio.playMechanicalFoley('cassette');
+        if (audio) audio.playFoley('cassette');
         updateWalkmanUI();
       });
 
       wmFlipBtn.addEventListener('click', () => {
         walkmanState.side = walkmanState.side === 'A' ? 'B' : 'A';
         walkmanState.progress = 1 - walkmanState.progress;
-        walkmanState.step = 0;
-        if (audio) audio.playMechanicalFoley('cassette');
-        if (walkmanState.playing) startWalkmanSeq();
+        if (audio) audio.playFoley('cassette');
         updateWalkmanUI();
       });
 
       wmEjectBtn.addEventListener('click', () => {
         walkmanState.playing = false;
         walkmanState.rewinding = false;
-        clearInterval(walkmanState.seqTimer);
-        if (audio) audio.playMechanicalFoley('cassette');
+        if (audio) audio.playFoley('cassette');
         updateWalkmanUI();
       });
 
       updateWalkmanUI();
 
-      // ================= BUCLE MAESTRO 60/120FPS PARA TODOS LOS CANVAS =================
+      // ================= BUCLE MAESTRO DE RENDERIZADO =================
       let lastFrameTime = performance.now();
 
       function renderAllCanvases(now = performance.now()) {
@@ -1357,7 +1453,27 @@
         lastFrameTime = now;
         const t = now * 0.001;
 
-        const metrics = audio ? audio.getAudioMetrics() : { bass: 0, mid: 0, treble: 0, rms: 0 };
+        const telemetry = audio ? audio.getTelemetry() : { bass: 0, mid: 0, treble: 0, rms: 0, musicRms: 0 };
+
+        if (telemetry.harmony) {
+          const h = telemetry.harmony;
+          const sec = h.section || 'VERSE';
+          if (harmonyLiveReadout) {
+            harmonyLiveReadout.textContent = `ARMONÍA: ${h.bankName} • ${h.chordSymbol} [${sec}] (${h.bar}/4)`;
+          }
+          if (cycleSectionBtn) {
+            cycleSectionBtn.textContent = `🔥 Sección: ${sec} (Cambiar)`;
+          }
+          if (hudAudioEngineState && audio && audio.isReady && !userPausedAudio) {
+            hudAudioEngineState.textContent = `DSP v4: ${h.chordSymbol} [${sec}]`;
+          }
+        }
+
+        if (sidechainLedPill) {
+          const isDucking = telemetry.rms > 0.14 && CHANNELS_SPEC[0].val > 0.08;
+          sidechainLedPill.classList.toggle('ducking', isDucking);
+          sidechainLedPill.textContent = isDucking ? 'SIDECHAIN: ACTIVO (-5 dB)' : 'SIDECHAIN: LISTO';
+        }
 
         // 1. Fondo reactivo al scroll y al pulso FFT
         stgCtx.save();
@@ -1369,10 +1485,9 @@
         stgCtx.fillStyle = bgGrad;
         stgCtx.fillRect(0, 0, stageW, stageH);
 
-        // Reflectores superiores modulados por RMS de audio y scroll
         stgCtx.save();
         stgCtx.globalCompositeOperation = 'lighter';
-        const beamAlpha = 0.09 + metrics.rms * 0.24;
+        const beamAlpha = 0.09 + telemetry.rms * 0.25;
         [0.22, 0.5, 0.78].forEach((rx, idx) => {
           const sx = stageW * rx;
           const sway = Math.sin(t * 0.9 + idx * 1.7 + scrollRatio * 3) * (stageW * 0.14);
@@ -1394,8 +1509,8 @@
 
         // 2. Cuerda Física de Guitarra (Acto I)
         if (!stringSim.isGrabbed) {
-          const springK = 420;
-          const damping = 5.5;
+          const springK = stringSim.palmMute ? 560 : 420;
+          const damping = stringSim.palmMute ? 11.5 : 5.5;
           const accel = -springK * stringSim.amp - damping * stringSim.vel;
           stringSim.vel += accel * dt;
           stringSim.amp += stringSim.vel * dt;
@@ -1406,7 +1521,6 @@
         strCtx.fillStyle = '#04060b';
         strCtx.fillRect(0, 0, 700, 165);
 
-        // Trastes de referencia sutiles
         for (let f = 1; f < 8; f++) {
           const fx = f * 87.5;
           strCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
@@ -1417,12 +1531,10 @@
           strCtx.stroke();
         }
 
-        // Cejuela y puente
         strCtx.fillStyle = '#fbbf24';
         strCtx.fillRect(28, 52, 8, 61);
         strCtx.fillRect(664, 52, 8, 61);
 
-        // Dibujo de la cuerda vibrante (onda estacionaria + armónicos)
         const midY = 82.5;
         strCtx.strokeStyle = Math.abs(stringSim.amp) > 1.5 ? '#fde68a' : '#cbd5e1';
         strCtx.lineWidth = 2.6;
@@ -1464,13 +1576,11 @@
         vCtx.translate(cx, cy);
         vCtx.rotate(vinylState.angle);
 
-        // Disco negro
         vCtx.fillStyle = '#09090b';
         vCtx.beginPath();
         vCtx.arc(0, 0, 130, 0, Math.PI * 2);
         vCtx.fill();
 
-        // Surcos concéntricos
         for (let r = 52; r <= 122; r += 7) {
           vCtx.strokeStyle = r % 14 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.04)';
           vCtx.lineWidth = 1;
@@ -1479,7 +1589,6 @@
           vCtx.stroke();
         }
 
-        // Brillo especular rotativo
         vCtx.fillStyle = 'rgba(251, 191, 36, 0.11)';
         vCtx.beginPath();
         vCtx.moveTo(0, 0);
@@ -1487,7 +1596,6 @@
         vCtx.closePath();
         vCtx.fill();
 
-        // Etiqueta central
         vCtx.fillStyle = '#b45309';
         vCtx.beginPath();
         vCtx.arc(0, 0, 42, 0, Math.PI * 2);
@@ -1504,7 +1612,6 @@
         vCtx.fill();
         vCtx.restore();
 
-        // Brazo de la tornamesa (Tonearm)
         vCtx.save();
         vCtx.translate(298, 46);
         vCtx.rotate(vinylState.armAngle);
@@ -1517,12 +1624,10 @@
         vCtx.lineTo(-42, 185);
         vCtx.stroke();
 
-        // Cápsula / Aguja
         vCtx.fillStyle = vinylState.needleDown ? '#fbbf24' : '#94a3b8';
         vCtx.fillRect(-50, 180, 14, 18);
         vCtx.restore();
 
-        // Pivote metálico del brazo
         vCtx.fillStyle = '#475569';
         vCtx.beginPath();
         vCtx.arc(298, 46, 15, 0, Math.PI * 2);
@@ -1535,7 +1640,7 @@
         vuCtx.fillStyle = '#03060b';
         vuCtx.fillRect(0, 0, 680, 64);
         const bars = 34;
-        const activeBars = Math.round(metrics.rms * bars * 1.45);
+        const activeBars = Math.round(telemetry.rms * bars * 1.5);
         for (let b = 0; b < bars; b++) {
           const lit = b < activeBars;
           const color = b > 27 ? '#fb7185' : (b > 20 ? '#fbbf24' : '#34d399');
@@ -1563,14 +1668,12 @@
         casCtx.fillStyle = '#07060c';
         casCtx.fillRect(0, 0, 620, 185);
 
-        // Carcasa del casete
         casCtx.fillStyle = walkmanState.side === 'A' ? '#1e1b2e' : '#2e131e';
         casCtx.strokeStyle = walkmanState.side === 'A' ? '#fb7185' : '#fbbf24';
         casCtx.lineWidth = 2;
         casCtx.fillRect(45, 14, 530, 157);
         casCtx.strokeRect(45, 14, 530, 157);
 
-        // Etiqueta superior del casete
         casCtx.fillStyle = walkmanState.side === 'A' ? '#fde68a' : '#ffe4e6';
         casCtx.fillRect(72, 26, 476, 36);
         casCtx.fillStyle = '#09060c';
@@ -1578,18 +1681,15 @@
         casCtx.textAlign = 'left';
         casCtx.fillText(`LADO ${walkmanState.side} • PARA MANU (10 DE DICIEMBRE)`, 86, 49);
 
-        // Carretes izquierdo y derecho con radio de cinta dinámico
         const leftTapeR = 24 + (1 - walkmanState.progress) * 20;
         const rightTapeR = 24 + walkmanState.progress * 20;
 
         [[205, 108, leftTapeR], [415, 108, rightTapeR]].forEach(([rx, ry, tapeR]) => {
-          // Cinta magnética enrollada
           casCtx.fillStyle = '#291d18';
           casCtx.beginPath();
           casCtx.arc(rx, ry, tapeR, 0, Math.PI * 2);
           casCtx.fill();
 
-          // Carrete dentado blanco girando
           casCtx.save();
           casCtx.translate(rx, ry);
           casCtx.rotate(walkmanState.reelAngle);
@@ -1609,7 +1709,6 @@
           casCtx.restore();
         });
 
-        // Ventana central de cinta
         casCtx.fillStyle = '#09080f';
         casCtx.fillRect(262, 88, 96, 40);
         casCtx.strokeStyle = 'rgba(255,255,255,0.22)';
