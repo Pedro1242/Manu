@@ -174,6 +174,24 @@
       color: #ecfdf5;
     }
 
+    .pro-btn.looper-rec {
+      border-color: #fb7185;
+      background: rgba(251, 113, 133, 0.28);
+      color: #ffe4e6;
+      animation: recPulse 1.1s infinite ease-in-out;
+    }
+
+    .pro-btn.looper-play {
+      border-color: #34d399;
+      background: rgba(52, 211, 153, 0.24);
+      color: #d1fae5;
+    }
+
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(251, 113, 133, 0.1); }
+      50% { box-shadow: 0 0 18px rgba(251, 113, 133, 0.55); }
+    }
+
     /* ================= ACTO I: SCROLL-TELLING & CUERDA FÍSICA ARTICULADA ================= */
     .scroll-lyric-stream {
       max-width: 680px;
@@ -394,7 +412,7 @@
       color: #fef3c7;
     }
 
-    /* ================= ACTO III: CONSOLA DE ESTUDIO (BANDA GENERATIVA v4) ================= */
+    /* ================= ACTO III: CONSOLA DE ESTUDIO (BANDA GENERATIVA v5) ================= */
     .studio-console-shell {
       max-width: 740px;
       margin: 0 auto;
@@ -660,7 +678,7 @@
 
   <div class="rock-session-hud" id="rockSessionHud">
     <span id="hudActName">🎸 Acto I • Escenario</span>
-    <span class="hud-tag-highlight" id="hudAudioEngineState">DSP v4: En espera</span>
+    <span class="hud-tag-highlight" id="hudAudioEngineState">DSP v5: En espera</span>
   </div>
 
   <div class="ambient-layer" aria-hidden="true">
@@ -683,21 +701,21 @@
           alt="Satoru Gojo"
         />
       </div>
-      <span class="day-eyebrow">10 de Diciembre • Día 10 • Motor DSP Generativo v4.0 🎸⚡</span>
+      <span class="day-eyebrow">10 de Diciembre • Día 10 • Motor DSP Generativo v5.0 🎸⚡</span>
       <h1 class="day-title">Frecuencia de Choque</h1>
       <p class="day-intro-lead">
-        Arreglo musical dinámico en tiempo real: resonador modal de cuerpo acústico, efectos espaciales sincronizados al tempo, vinilo Gatefold y casete analógico para Manu.
+        Motor de 10 canales DSP con Pad Polifónico Analógico, Live Overdub Looper de 4 compases, Matriz Estéreo Mid/Side y casete analógico para Manu.
       </p>
     </header>
 
-    <!-- ================= ACTO I: SCROLL-TELLING & CUERDA FÍSICA ARTICULADA ================= -->
-    <section class="aaa-act-card" id="actScrollStage" data-act-label="🎸 Acto I • Cuerda Maestra">
+    <!-- ================= ACTO I: SCROLL-TELLING & CUERDA FÍSICA + LIVE LOOPER ================= -->
+    <section class="aaa-act-card" id="actScrollStage" data-act-label="🎸 Acto I • Cuerda & Looper">
       <div style="text-align:center;">
-        <span class="act-eyebrow">Acto I • Resonador Modal & Cadena Espacial</span>
+        <span class="act-eyebrow">Acto I • Resonador Modal & Live Looper</span>
       </div>
       <h2 class="act-heading">La Primera Nota Después de la Lluvia</h2>
       <p class="act-lead">
-        Desliza despacio para iluminar cada verso y al final <strong>tensa o haz pitch-bend sobre la cuerda de acero</strong> con resonancia de cuerpo acústico y <em>Ping-Pong Delay</em> estéreo.
+        Estira la cuerda para hacer <strong>pitch-bend</strong> o pulsa <strong>Grabar Loop</strong> para registrar tu propio riff de 4 compases sincronizado con la banda virtual.
       </p>
 
       <div class="scroll-lyric-stream" id="scrollLyricStream">
@@ -727,6 +745,8 @@
             <button type="button" class="pro-btn subtle" data-note="220.00" data-name="La (A3)">A3</button>
             <button type="button" class="pro-btn subtle" data-note="293.66" data-name="Re (D4)">D4</button>
             <button type="button" class="pro-btn" id="strumFullChordBtn">⚡ Rasguear</button>
+            <button type="button" class="pro-btn subtle" id="looperRecBtn">⏺️ Grabar Loop</button>
+            <button type="button" class="pro-btn subtle" id="looperClearBtn" style="display:none;">🗑️ Limpiar</button>
           </div>
         </div>
       </div>
@@ -784,11 +804,11 @@
     <!-- ================= ACTO III: CONSOLA DE ESTUDIO & BANDA GENERATIVA ================= -->
     <section class="aaa-act-card studio-dark" id="actStudioConsole" data-act-label="🎚️ Acto III • Banda Generativa">
       <div style="text-align:center;">
-        <span class="act-eyebrow">Acto III • Macro-Arreglo Verse → Chorus → Solo</span>
+        <span class="act-eyebrow">Acto III • Pad Polifónico & Mastering Mid/Side</span>
       </div>
       <h2 class="act-heading">Consola de Estudio: Banda Virtual en Vivo</h2>
       <p class="act-lead">
-        Enciende la banda para escuchar transiciones automáticas entre <strong>Verse</strong> (arpegios limpios), <strong>Chorus</strong> (power chords y crash) y <strong>Solo</strong> (octavas con vibrato).
+        Enciende la banda para escuchar el nuevo <strong>Pad Polifónico Analógico (CH 4)</strong> junto al arreglo <strong>Verse → Chorus → Solo</strong> y la imagen estéreo <strong>Mid/Side</strong>.
       </p>
 
       <div class="studio-console-shell">
@@ -799,8 +819,9 @@
 
         <div class="generative-toolbar">
           <button type="button" class="pro-btn band-live" id="toggleVirtualBandBtn">🥁 Encender Banda Virtual</button>
-          <button type="button" class="pro-btn subtle" id="cycleSectionBtn">🔥 Sección: VERSE → CHORUS</button>
+          <button type="button" class="pro-btn subtle" id="cycleSectionBtn">🔥 Sección: VERSE</button>
           <button type="button" class="pro-btn subtle" id="improviseBankBtn">🎼 Cambiar Progresión</button>
+          <button type="button" class="pro-btn subtle active-pill" id="toggleWideStereoBtn">🎧 Wide Stereo M/S</button>
         </div>
 
         <canvas id="studioVuCanvas" width="680" height="64"></canvas>
@@ -808,7 +829,7 @@
         <div class="faders-bank-grid" id="fadersBankGrid"></div>
 
         <div class="studio-wall-reveal" id="studioWallReveal">
-          <strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube los faders para escuchar cómo el arreglo evoluciona automáticamente entre estrofa, estribillo y solo.
+          <strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube <em>CH 4 • Pad/Armonía</em> para escuchar el sintetizador polifónico sosteniendo los acordes en tiempo real.
         </div>
       </div>
     </section>
@@ -926,7 +947,7 @@
           isBgPlaying = false;
           audioToggle.classList.remove('playing');
           if (audio) audio.setMuted(true);
-          if (hudAudioEngineState) hudAudioEngineState.textContent = 'DSP v4: Silenciado';
+          if (hudAudioEngineState) hudAudioEngineState.textContent = 'DSP v5: Silenciado';
         } else {
           userPausedAudio = false;
           if (audio) audio.setMuted(false);
@@ -975,7 +996,7 @@
         document.querySelectorAll('.kinetic-verse-card').forEach((card) => verseObs.observe(card));
       }
 
-      // ================= ACTO I: CUERDA FÍSICA ARTICULADA CON PITCH-BEND =================
+      // ================= ACTO I: CUERDA FÍSICA ARTICULADA + LIVE LOOPER =================
       const guitarStringCanvas = document.getElementById('guitarStringCanvas');
       const strCtx = setupHiDPICanvas(guitarStringCanvas, 700, 165);
       const stringPitchLabel = document.getElementById('stringPitchLabel');
@@ -983,6 +1004,8 @@
       const togglePickupBtn = document.getElementById('togglePickupBtn');
       const toggleMuteBtn = document.getElementById('toggleMuteBtn');
       const toggleSpatialBtn = document.getElementById('toggleSpatialBtn');
+      const looperRecBtn = document.getElementById('looperRecBtn');
+      const looperClearBtn = document.getElementById('looperClearBtn');
 
       const stringSim = {
         freq: 164.81,
@@ -1089,6 +1112,20 @@
         }
       });
 
+      looperRecBtn.addEventListener('click', () => {
+        if (audio) {
+          audio.toggleLooperRecord();
+          audio.playFoley('switch');
+        }
+      });
+
+      looperClearBtn.addEventListener('click', () => {
+        if (audio) {
+          audio.clearLooper();
+          audio.playFoley('switch');
+        }
+      });
+
       // ================= ACTO II: VINILO DESPLEGABLE GATEFOLD & FÍSICA DE AGUJA =================
       const vinylCanvas = document.getElementById('vinylTurntableCanvas');
       const vCtx = setupHiDPICanvas(vinylCanvas, 340, 320);
@@ -1150,7 +1187,7 @@
         if (audio) {
           audio.playFoley('needle');
           audio.setVinylState({ playing: true, groove: vinylState.grooveIdx, crackle: 0.55, speed: 1.0 });
-          audio.strumChord(g.chord, 52, { velocity: 0.78 });
+          audio.strumChord(g.chord, 52, { velocity: 0.78, recordable: false });
         }
       }
 
@@ -1233,7 +1270,7 @@
         { id: 'rain', label: 'CH 1 • Lluvia', color: '#38bdf8', val: 0 },
         { id: 'bass', label: 'CH 2 • Ritmo/Bat', color: '#fbbf24', val: 0 },
         { id: 'guitar', label: 'CH 3 • Guitarra', color: '#fb7185', val: 0 },
-        { id: 'secret', label: 'CH 4 • Armonía', color: '#34d399', val: 0 }
+        { id: 'secret', label: 'CH 4 • Pad/Armonía', color: '#34d399', val: 0 }
       ];
 
       const fadersBankGrid = document.getElementById('fadersBankGrid');
@@ -1243,11 +1280,13 @@
       const toggleVirtualBandBtn = document.getElementById('toggleVirtualBandBtn');
       const cycleSectionBtn = document.getElementById('cycleSectionBtn');
       const improviseBankBtn = document.getElementById('improviseBankBtn');
+      const toggleWideStereoBtn = document.getElementById('toggleWideStereoBtn');
       const studioVuCanvas = document.getElementById('studioVuCanvas');
       const vuCtx = setupHiDPICanvas(studioVuCanvas, 680, 64);
 
       const faderVisualRefs = [];
       let virtualBandActive = false;
+      let wideStereoActive = true;
 
       function setFaderVisualValue(idx, norm) {
         const ch = CHANNELS_SPEC[idx];
@@ -1273,16 +1312,16 @@
 
         if (secret > 0.75 && rain > 0.45 && guitar > 0.45) {
           studioWallReveal.style.borderLeftColor = '#34d399';
-          studioWallReveal.innerHTML = '<strong>✨ Mezcla Maestra Desbloqueada:</strong> «Lluvia afuera, guitarra improvisa adentro y tú en el centro de todo. No cambiaría esta noche por ningún otro escenario.»';
+          studioWallReveal.innerHTML = '<strong>✨ Mezcla Maestra Desbloqueada:</strong> «Lluvia afuera, pad analógico y guitarra adentro, y tú en el centro de todo. No cambiaría esta noche por ningún otro escenario.»';
         } else if (secret > 0.65) {
           studioWallReveal.style.borderLeftColor = '#fb7185';
-          studioWallReveal.innerHTML = '<strong>🔓 Armonía Oculta (CH 4):</strong> «Aunque intente disimularlo con sarcasmo, cada vez que sonríes me dejas sin palabras.»';
+          studioWallReveal.innerHTML = '<strong>🔓 Pad Polifónico & Armonía (CH 4):</strong> «Aunque intente disimularlo con sarcasmo, cada vez que sonríes me dejas sin palabras.»';
         } else if (bass > 0.55 && guitar > 0.55) {
           studioWallReveal.style.borderLeftColor = '#fbbf24';
           studioWallReveal.innerHTML = '<strong>🥁 Arreglo Dinámico Activo:</strong> «El motor alterna automáticamente entre estrofa contenida, estribillo con power chords y solo con vibrato.»';
         } else {
           studioWallReveal.style.borderLeftColor = '#38bdf8';
-          studioWallReveal.innerHTML = '<strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube los deslizadores para escuchar al motor componer música en vivo.';
+          studioWallReveal.innerHTML = '<strong>Pizarra del Estudio:</strong> Activa la <em>Banda Virtual</em> o sube <em>CH 4 • Pad/Armonía</em> para escuchar el sintetizador polifónico sosteniendo los acordes en tiempo real.';
         }
       }
 
@@ -1345,7 +1384,7 @@
           setFaderVisualValue(0, 0.35);
           setFaderVisualValue(1, 0.82);
           setFaderVisualValue(2, 0.76);
-          setFaderVisualValue(3, 0.52);
+          setFaderVisualValue(3, 0.62);
         } else {
           setFaderVisualValue(1, 0);
           setFaderVisualValue(2, 0);
@@ -1365,6 +1404,16 @@
       improviseBankBtn.addEventListener('click', () => {
         if (audio) {
           audio.improviseProgression();
+          audio.playFoley('switch');
+        }
+      });
+
+      toggleWideStereoBtn.addEventListener('click', () => {
+        wideStereoActive = !wideStereoActive;
+        toggleWideStereoBtn.classList.toggle('active-pill', wideStereoActive);
+        toggleWideStereoBtn.textContent = wideStereoActive ? '🎧 Wide Stereo M/S' : '🎧 Stereo Estándar';
+        if (audio) {
+          audio.setWideStereo(wideStereoActive);
           audio.playFoley('switch');
         }
       });
@@ -1462,17 +1511,37 @@
             harmonyLiveReadout.textContent = `ARMONÍA: ${h.bankName} • ${h.chordSymbol} [${sec}] (${h.bar}/4)`;
           }
           if (cycleSectionBtn) {
-            cycleSectionBtn.textContent = `🔥 Sección: ${sec} (Cambiar)`;
+            cycleSectionBtn.textContent = `🔥 Sección: ${sec}`;
           }
           if (hudAudioEngineState && audio && audio.isReady && !userPausedAudio) {
-            hudAudioEngineState.textContent = `DSP v4: ${h.chordSymbol} [${sec}]`;
+            const loopSuffix = h.looperMode === 'recording' ? ' • REC' : (h.loopEventCount > 0 ? ` • LOOP(${h.loopEventCount})` : '');
+            hudAudioEngineState.textContent = `DSP v5: ${h.chordSymbol} [${sec}]${loopSuffix}`;
+          }
+
+          // Actualizar estado visual del pedal Live Looper
+          if (looperRecBtn && looperClearBtn) {
+            const lm = h.looperMode || 'idle';
+            looperRecBtn.classList.remove('looper-rec', 'looper-play');
+            if (lm === 'recording') {
+              looperRecBtn.classList.add('looper-rec');
+              looperRecBtn.textContent = `⏺️ Grabando (${h.bar}/4)`;
+            } else if (lm === 'playing') {
+              looperRecBtn.classList.add('looper-play');
+              looperRecBtn.textContent = `🔁 Loop (${h.loopEventCount}) • +Overdub`;
+            } else if (lm === 'overdub') {
+              looperRecBtn.classList.add('looper-rec');
+              looperRecBtn.textContent = `⏺️ Overdub (${h.loopEventCount})`;
+            } else {
+              looperRecBtn.textContent = '⏺️ Grabar Loop';
+            }
+            looperClearBtn.style.display = h.loopEventCount > 0 ? 'inline-block' : 'none';
           }
         }
 
         if (sidechainLedPill) {
           const isDucking = telemetry.rms > 0.14 && CHANNELS_SPEC[0].val > 0.08;
           sidechainLedPill.classList.toggle('ducking', isDucking);
-          sidechainLedPill.textContent = isDucking ? 'SIDECHAIN: ACTIVO (-5 dB)' : 'SIDECHAIN: LISTO';
+          sidechainLedPill.textContent = isDucking ? 'SIDECHAIN: ACTIVO (-6 dB)' : 'SIDECHAIN: LISTO';
         }
 
         // 1. Fondo reactivo al scroll y al pulso FFT

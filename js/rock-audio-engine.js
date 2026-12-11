@@ -1,10 +1,10 @@
 /**
- * RockAudioEngine v4.0 — Motor DSP Generativo, Arreglo Dinámico & Cadena Espacial Estéreo
- * - Macro-Arreglo Sample-Accurate: Transiciones VERSE -> CHORUS -> SOLO -> CHORUS cada 4 compases.
- * - Resonador Modal de Cuerpo Acústico (3 formantes Biquad RBJ) + Resonancia Simpática.
- * - Karplus-Strong de 16 voces con Allpass fraccional, Pitch-Bend y Vibrato automático en Solo.
- * - Batería Procedural Completa: Kick, Snare con Ghost Notes, Hi-Hat y Crash Estéreo.
- * - Efectos Espaciales Nativos: Stereo BBD Chorus + Ping-Pong Delay 1/8 Dotted sincronizado al BPM.
+ * RockAudioEngine v5.0 — Motor DSP Generativo, Pad Polifónico, Live Looper & Mastering Mid/Side
+ * - 5 Salidas Estéreo DSP (10 canales): Cuerdas/Looper, Bajo, Batería, Pad Polifónico, Ambiente.
+ * - Entrada DSP de análisis externo (1 input): Sidechain cruzado real con la pista .mp3.
+ * - Sintetizador Polifónico Analógico de 4 voces con filtro Chamberlin SVF y LFO.
+ * - Live Overdub Looper Sample-Accurate de 4 compases (zero-allocation, 128 eventos).
+ * - Etapa de Mastering con Matriz Estéreo Mid/Side y Soft-Clipper Brickwall Limiter.
  */
 (function (global) {
   'use strict';
@@ -12,6 +12,7 @@
   const WORKLET_PROCESSOR_CODE = `
     const MAX_VOICES = 16;
     const MAX_BUFFER_LEN = 2400;
+    const MAX_LOOP_EVENTS = 128;
     const SECTIONS = ['VERSE', 'CHORUS', 'SOLO', 'CHORUS'];
 
     const HARMONIC_BANKS = {
@@ -19,30 +20,90 @@
         name: 'Neon Rock (Em)',
         bpm: 112,
         chords: [
-          { symbol: 'Em9',   bass: [82.41, 123.47, 164.81, 146.83], scale: [329.63, 369.99, 392.00, 440.00, 493.88, 587.33, 659.25] },
-          { symbol: 'Cmaj7', bass: [65.41, 98.00,  130.81, 123.47], scale: [329.63, 392.00, 440.00, 493.88, 523.25, 587.33, 659.25] },
-          { symbol: 'G6',    bass: [98.00, 146.83, 196.00, 164.81], scale: [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25] },
-          { symbol: 'Dsus4', bass: [73.42, 110.00, 146.83, 92.50],  scale: [293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 587.33] }
+          {
+            symbol: 'Em9',
+            bass: [82.41, 123.47, 164.81, 146.83],
+            pad: [164.81, 246.94, 369.99, 392.00],
+            scale: [329.63, 369.99, 392.00, 440.00, 493.88, 587.33, 659.25]
+          },
+          {
+            symbol: 'Cmaj7',
+            bass: [65.41, 98.00, 130.81, 123.47],
+            pad: [130.81, 196.00, 246.94, 329.63],
+            scale: [329.63, 392.00, 440.00, 493.88, 523.25, 587.33, 659.25]
+          },
+          {
+            symbol: 'G6',
+            bass: [98.00, 146.83, 196.00, 164.81],
+            pad: [196.00, 246.94, 329.63, 392.00],
+            scale: [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25]
+          },
+          {
+            symbol: 'Dsus4',
+            bass: [73.42, 110.00, 146.83, 92.50],
+            pad: [146.83, 220.00, 293.66, 392.00],
+            scale: [293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 587.33]
+          }
         ]
       },
       midnight_ballad: {
         name: 'Balada Íntima (Am)',
         bpm: 94,
         chords: [
-          { symbol: 'Am9',    bass: [55.00, 82.41,  110.00, 98.00],  scale: [220.00, 246.94, 261.63, 293.66, 329.63, 392.00, 440.00] },
-          { symbol: 'Fmaj7',  bass: [87.31, 130.81, 174.61, 164.81], scale: [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25] },
-          { symbol: 'Cmaj9',  bass: [65.41, 98.00,  130.81, 123.47], scale: [261.63, 293.66, 329.63, 392.00, 440.00, 493.88, 523.25] },
-          { symbol: 'E7sus4', bass: [82.41, 123.47, 164.81, 73.42],  scale: [246.94, 293.66, 329.63, 415.30, 440.00, 493.88, 587.33] }
+          {
+            symbol: 'Am9',
+            bass: [55.00, 82.41, 110.00, 98.00],
+            pad: [110.00, 164.81, 246.94, 261.63],
+            scale: [220.00, 246.94, 261.63, 293.66, 329.63, 392.00, 440.00]
+          },
+          {
+            symbol: 'Fmaj7',
+            bass: [87.31, 130.81, 174.61, 164.81],
+            pad: [174.61, 220.00, 261.63, 329.63],
+            scale: [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25]
+          },
+          {
+            symbol: 'Cmaj9',
+            bass: [65.41, 98.00, 130.81, 123.47],
+            pad: [130.81, 196.00, 246.94, 293.66],
+            scale: [261.63, 293.66, 329.63, 392.00, 440.00, 493.88, 523.25]
+          },
+          {
+            symbol: 'E7sus4',
+            bass: [82.41, 123.47, 164.81, 73.42],
+            pad: [164.81, 220.00, 293.66, 415.30],
+            scale: [246.94, 293.66, 329.63, 415.30, 440.00, 493.88, 587.33]
+          }
         ]
       },
       velvet_drive: {
         name: 'Velvet Drive (Dm)',
         bpm: 120,
         chords: [
-          { symbol: 'Dm9',    bass: [73.42, 110.00, 146.83, 130.81], scale: [293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33] },
-          { symbol: 'Bbmaj7', bass: [58.27, 87.31,  116.54, 110.00], scale: [293.66, 349.23, 392.00, 440.00, 466.16, 523.25, 587.33] },
-          { symbol: 'F6',     bass: [87.31, 130.81, 174.61, 146.83], scale: [261.63, 293.66, 349.23, 392.00, 440.00, 523.25, 587.33] },
-          { symbol: 'A7alt',  bass: [55.00, 82.41,  110.00, 77.78],  scale: [220.00, 261.63, 277.18, 329.63, 349.23, 392.00, 440.00] }
+          {
+            symbol: 'Dm9',
+            bass: [73.42, 110.00, 146.83, 130.81],
+            pad: [146.83, 220.00, 329.63, 349.23],
+            scale: [293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33]
+          },
+          {
+            symbol: 'Bbmaj7',
+            bass: [58.27, 87.31, 116.54, 110.00],
+            pad: [116.54, 174.61, 220.00, 293.66],
+            scale: [293.66, 349.23, 392.00, 440.00, 466.16, 523.25, 587.33]
+          },
+          {
+            symbol: 'F6',
+            bass: [87.31, 130.81, 174.61, 146.83],
+            pad: [174.61, 220.00, 293.66, 349.23],
+            scale: [261.63, 293.66, 349.23, 392.00, 440.00, 523.25, 587.33]
+          },
+          {
+            symbol: 'A7alt',
+            bass: [55.00, 82.41, 110.00, 77.78],
+            pad: [110.00, 164.81, 277.18, 349.23],
+            scale: [220.00, 261.63, 277.18, 329.63, 349.23, 392.00, 440.00]
+          }
         ]
       }
     };
@@ -71,7 +132,7 @@
       return y;
     }
 
-    class RockDspEngineV4Processor extends AudioWorkletProcessor {
+    class RockDspEngineV5Processor extends AudioWorkletProcessor {
       constructor() {
         super();
 
@@ -99,13 +160,42 @@
           };
         }
 
-        // 2. Resonador Modal de Cuerpo Acústico (3 formantes RBJ pre-asignados)
+        // 2. Live Overdub Looper Sample-Accurate (Zero-Allocation Pool)
+        this.looperMode = 'idle'; // 'idle' | 'recording' | 'playing' | 'overdub'
+        this.looperBarsRecorded = 0;
+        this.loopEventCount = 0;
+        this.loopEvents = new Array(MAX_LOOP_EVENTS);
+        for (let i = 0; i < MAX_LOOP_EVENTS; i++) {
+          this.loopEvents[i] = {
+            active: false,
+            bar: 0,
+            step: 0,
+            sampleOffset: 0,
+            freq: 164.81,
+            velocity: 0.84,
+            damping: 0.9958,
+            brightness: 0.60
+          };
+        }
+
+        // 3. Resonador Modal de Cuerpo Acústico (3 formantes RBJ)
         this.bodyResonanceMix = 0.28;
         this.bodyMode1 = createBiquadBpf(108, 6.5, sampleRate);
         this.bodyMode2 = createBiquadBpf(215, 7.2, sampleRate);
         this.bodyMode3 = createBiquadBpf(430, 8.0, sampleRate);
 
-        // 3. Estado de mezcla y niveles suavizados
+        // 4. Sintetizador Polifónico Analógico de 4 Voces (Pad) + Chamberlin SVF
+        this.padFreqs = new Float32Array([164.81, 246.94, 369.99, 392.00]);
+        this.padTargetFreqs = new Float32Array([164.81, 246.94, 369.99, 392.00]);
+        this.padPhasesA = new Float32Array(4);
+        this.padPhasesB = new Float32Array(4);
+        this.padLfoPhase = 0;
+        this.padSvfLowL = 0;
+        this.padSvfBandL = 0;
+        this.padSvfLowR = 0;
+        this.padSvfBandR = 0;
+
+        // 5. Estado de mezcla y niveles suavizados
         this.rainGain = 0;
         this.targetRainGain = 0;
         this.vinylGain = 0;
@@ -123,24 +213,24 @@
         this.palmMute = false;
         this.vibratoPhase = 0;
 
-        // 4. Compositor Generativo & Macro-Arreglo
+        // 6. Compositor Generativo & Macro-Arreglo
         this.bankKey = 'neon_rock';
         this.bpm = HARMONIC_BANKS.neon_rock.bpm;
         this.samplesPer16th = Math.floor((sampleRate * 60) / (this.bpm * 4));
         this.stepSampleCounter = 0;
         this.stepInBar = 0;
         this.barInPhrase = 0;
-        this.sectionIdx = 0; // 0: VERSE, 1: CHORUS, 2: SOLO, 3: CHORUS
+        this.sectionIdx = 0;
         this.melodyScaleIdx = 2;
 
-        // 5. Bajo Analógico
+        // 7. Bajo Analógico
         this.bassPhase = 0;
         this.bassFreq = 82.41;
         this.bassTargetFreq = 82.41;
         this.bassEnv = 0;
         this.bassLpState = 0;
 
-        // 6. Batería Procedural (Kick, Snare, Hi-Hat, Crash Estéreo)
+        // 8. Batería Procedural
         this.kickEnv = 0;
         this.kickPitchEnv = 0;
         this.kickPhase = 0;
@@ -163,7 +253,7 @@
         this.crashHpPrevIn = 0;
         this.crashHpPrevOut = 0;
 
-        // 7. Vinilo Gatefold y Walkman
+        // 9. Vinilo Gatefold y Walkman
         this.vinylPlaying = false;
         this.vinylGroove = 0;
         this.vinylSpeed = 1.0;
@@ -183,7 +273,7 @@
         this.tapeSideA = [164.81, 196.00, 246.94, 293.66, 329.63, 293.66, 246.94, 196.00];
         this.tapeSideB = [220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63];
 
-        // 8. Lluvia rosa y Sidechain Cruzado
+        // 10. Lluvia rosa y Sidechain Cruzado
         this.b0 = 0; this.b1 = 0; this.b2 = 0;
         this.rainLp = 0;
         this.sidechainEnv = 0;
@@ -191,37 +281,83 @@
         this.port.onmessage = (e) => this.handleMessage(e.data || {});
       }
 
+      recordLoopEvent(freq, velocity, damping, brightness, extraDelaySamples = 0) {
+        if (this.looperMode !== 'recording' && this.looperMode !== 'overdub') return;
+        for (let i = 0; i < MAX_LOOP_EVENTS; i++) {
+          const ev = this.loopEvents[i];
+          if (!ev.active) {
+            ev.active = true;
+            ev.bar = this.barInPhrase % 4;
+            ev.step = this.stepInBar;
+            ev.sampleOffset = this.stepSampleCounter + extraDelaySamples;
+            ev.freq = freq;
+            ev.velocity = velocity;
+            ev.damping = damping;
+            ev.brightness = brightness;
+            this.loopEventCount++;
+            this.emitHarmonyTelemetry();
+            break;
+          }
+        }
+      }
+
+      clearLoopEvents() {
+        for (let i = 0; i < MAX_LOOP_EVENTS; i++) {
+          this.loopEvents[i].active = false;
+        }
+        this.loopEventCount = 0;
+        this.looperBarsRecorded = 0;
+        this.looperMode = 'idle';
+        this.emitHarmonyTelemetry();
+      }
+
       handleMessage(msg) {
         switch (msg.type) {
-          case 'pluck':
-            this.spawnVoice(
-              msg.freq || 164.81,
-              msg.velocity ?? 0.86,
-              msg.damping ?? (this.palmMute ? 0.974 : 0.9958),
-              msg.brightness ?? 0.60,
-              0,
-              msg.vibrato ?? 0
-            );
+          case 'pluck': {
+            const freq = msg.freq || 164.81;
+            const vel = msg.velocity ?? 0.86;
+            const damp = msg.damping ?? (this.palmMute ? 0.974 : 0.9958);
+            const bright = msg.brightness ?? 0.60;
+            this.spawnVoice(freq, vel, damp, bright, 0, msg.vibrato ?? 0);
+            if (msg.recordable !== false) {
+              this.recordLoopEvent(freq, vel, damp, bright, 0);
+            }
             break;
+          }
           case 'strum': {
             const freqs = msg.freqs || [];
             const spacingSamples = Math.floor(((msg.spacingMs || 40) / 1000) * sampleRate);
+            const damp = this.palmMute ? 0.975 : 0.9958;
+            const bright = msg.brightness ?? 0.58;
             for (let i = 0; i < freqs.length; i++) {
-              this.spawnVoice(
-                freqs[i],
-                (msg.velocity ?? 0.84) * (1 - i * 0.04),
-                this.palmMute ? 0.975 : 0.9958,
-                msg.brightness ?? 0.58,
-                i * spacingSamples,
-                0
-              );
+              const vel = (msg.velocity ?? 0.84) * (1 - i * 0.04);
+              const delay = i * spacingSamples;
+              this.spawnVoice(freqs[i], vel, damp, bright, delay, 0);
+              if (msg.recordable !== false) {
+                this.recordLoopEvent(freqs[i], vel, damp, bright, delay);
+              }
             }
-            // Resonancia simpática sutil en la octava superior de la fundamental
             if (freqs.length > 0) {
               this.spawnVoice(freqs[0] * 2, 0.14, 0.9972, 0.42, spacingSamples * 2, 0);
             }
             break;
           }
+          case 'looperToggle':
+            if (this.looperMode === 'idle') {
+              this.looperBarsRecorded = 0;
+              this.looperMode = 'recording';
+            } else if (this.looperMode === 'recording') {
+              this.looperMode = this.loopEventCount > 0 ? 'playing' : 'idle';
+            } else if (this.looperMode === 'playing') {
+              this.looperMode = 'overdub';
+            } else if (this.looperMode === 'overdub') {
+              this.looperMode = 'playing';
+            }
+            this.emitHarmonyTelemetry();
+            break;
+          case 'looperClear':
+            this.clearLoopEvents();
+            break;
           case 'bend':
             this.targetBendSemitones = Math.max(-4, Math.min(4, msg.semitones || 0));
             break;
@@ -291,7 +427,9 @@
           chordSymbol: chord.symbol,
           bar: (this.barInPhrase % 4) + 1,
           bpm: this.bpm,
-          section: SECTIONS[this.sectionIdx]
+          section: SECTIONS[this.sectionIdx],
+          looperMode: this.looperMode,
+          loopEventCount: this.loopEventCount
         });
       }
 
@@ -356,19 +494,33 @@
         const isTurnaroundBar = (this.barInPhrase % 4) === 3;
 
         if (step === 0) {
+          // Actualizar objetivos del Pad Polifónico de 4 voces
+          for (let p = 0; p < 4; p++) {
+            this.padTargetFreqs[p] = chord.pad[p] || chord.scale[p];
+          }
           this.emitHarmonyTelemetry();
-          // Platillo Crash en el primer tiempo de Chorus o Solo
+
           if (this.barInPhrase === 0 && (section === 'CHORUS' || section === 'SOLO') && this.targetRhythmLevel > 0.1) {
             this.crashEnv = 0.90 * this.targetRhythmLevel;
           }
         }
 
-        // A. Sección Rítmica Generativa adaptada a la Sección
+        // Disparar eventos grabados en el Live Overdub Looper (sample-accurate)
+        if ((this.looperMode === 'playing' || this.looperMode === 'overdub') && this.loopEventCount > 0) {
+          const curBar = this.barInPhrase % 4;
+          for (let i = 0; i < MAX_LOOP_EVENTS; i++) {
+            const ev = this.loopEvents[i];
+            if (ev.active && ev.bar === curBar && ev.step === step) {
+              this.spawnVoice(ev.freq, ev.velocity * 0.92, ev.damping, ev.brightness, ev.sampleOffset, 0);
+            }
+          }
+        }
+
+        // A. Sección Rítmica Generativa
         if (this.targetRhythmLevel > 0.04) {
           const rLvl = this.targetRhythmLevel;
           const intensity = section === 'VERSE' ? 0.76 : (section === 'CHORUS' ? 1.0 : 0.92);
 
-          // Bajo dinámico
           if (step === 0) {
             this.bassTargetFreq = chord.bass[0];
             this.bassEnv = 1.0 * intensity;
@@ -383,7 +535,6 @@
             this.bassEnv = 0.84 * intensity;
           }
 
-          // Kick
           const kickHit = (step === 0 || step === 8) ||
             (section === 'CHORUS' && (step === 10 || (isTurnaroundBar && step === 6)));
           if (kickHit) {
@@ -392,12 +543,10 @@
             this.kickPhase = 0;
           }
 
-          // Snare + Ghost Notes en Verse + Redoble en Compás 4
           if (step === 4 || step === 12) {
             this.snareEnv = 0.95 * rLvl * intensity;
             this.snareToneEnv = 1.0;
           } else if (section === 'VERSE' && (step === 7 || step === 15) && Math.random() < 0.45) {
-            // Ghost note sutil
             this.snareEnv = 0.24 * rLvl;
             this.snareToneEnv = 0.35;
           } else if (isTurnaroundBar && step >= 13 && Math.random() < 0.80) {
@@ -406,7 +555,6 @@
             this.snareToneEnv = fillScale;
           }
 
-          // Hi-Hat (cerrado en Verse, más abierto en Chorus/Solo)
           if (step % 2 === 0 || (section !== 'VERSE' && Math.random() < 0.35)) {
             const isOpenHat = (section === 'CHORUS' && step % 4 === 2) || (step === 10 && Math.random() < 0.35);
             this.hatEnv = (step % 4 === 0 ? 0.52 : 0.32) * rLvl * intensity;
@@ -414,11 +562,10 @@
           }
         }
 
-        // B. Guitarra Solista & Rítmica según Sección
+        // B. Guitarra Solista & Rítmica
         if (this.targetGuitarGenLevel > 0.08) {
           const gLvl = this.targetGuitarGenLevel;
 
-          // En CHORUS, dispara un Power Chord (tónica + quinta) en el tiempo 1 de cada compás
           if (section === 'CHORUS' && step === 0) {
             const rootFreq = chord.bass[0] * 2;
             const fifthFreq = rootFreq * 1.498;
@@ -458,19 +605,28 @@
           }
         }
 
-        // C. Armonía Cristalina Oculta (Canal 4)
-        if (this.targetSecretLevel > 0.14 && (step === 0 || step === 6 || step === 12)) {
+        // C. Armonía Cristalina Superior (complementa el Pad Polifónico en CH 4)
+        if (this.targetSecretLevel > 0.22 && (step === 0 || step === 8)) {
           const sLvl = this.targetSecretLevel;
-          const harmonicIdx = step === 0 ? 4 : (step === 6 ? 2 : 6);
+          const harmonicIdx = step === 0 ? 4 : 6;
           const harmonicFreq = chord.scale[harmonicIdx % chord.scale.length] * 2;
-          this.spawnVoice(harmonicFreq, 0.24 + sLvl * 0.32, 0.997, 0.74, 0, 0.12);
+          this.spawnVoice(harmonicFreq, 0.20 + sLvl * 0.26, 0.997, 0.72, 0, 0.14);
         }
 
-        // Avanzar reloj musical y sección
+        // Avanzar reloj musical, sección y contador de grabación de Loop
         this.stepInBar++;
         if (this.stepInBar >= 16) {
           this.stepInBar = 0;
           this.barInPhrase++;
+
+          if (this.looperMode === 'recording') {
+            this.looperBarsRecorded++;
+            if (this.looperBarsRecorded >= 4) {
+              this.looperMode = this.loopEventCount > 0 ? 'playing' : 'idle';
+              this.emitHarmonyTelemetry();
+            }
+          }
+
           if (this.barInPhrase >= 4) {
             this.barInPhrase = 0;
             this.sectionIdx = (this.sectionIdx + 1) % SECTIONS.length;
@@ -479,10 +635,14 @@
       }
 
       process(inputs, outputs) {
+        const extIn = inputs[0];
+        const extL = extIn && extIn[0] ? extIn[0] : null;
+
         const strOut = outputs[0];
         const bassOut = outputs[1];
         const drumOut = outputs[2];
-        const ambOut = outputs[3];
+        const padOut = outputs[3];
+        const ambOut = outputs[4];
 
         if (!strOut || !strOut[0]) return true;
 
@@ -492,6 +652,8 @@
         const bassR = bassOut && bassOut[1] ? bassOut[1] : bassL;
         const drumL = drumOut && drumOut[0] ? drumOut[0] : null;
         const drumR = drumOut && drumOut[1] ? drumOut[1] : drumL;
+        const padL = padOut && padOut[0] ? padOut[0] : null;
+        const padR = padOut && padOut[1] ? padOut[1] : padL;
         const ambL = ambOut && ambOut[0] ? ambOut[0] : null;
         const ambR = ambOut && ambOut[1] ? ambOut[1] : ambL;
 
@@ -506,10 +668,14 @@
           this.bendSemitones += (this.targetBendSemitones - this.bendSemitones) * 0.0035;
           this.vinylSpeed += (this.targetVinylSpeed - this.vinylSpeed) * 0.0025;
 
-          // LFO Vibrato (~5.4 Hz)
+          // LFO Vibrato (~5.4 Hz) y LFO de filtro del Pad (~0.18 Hz)
           this.vibratoPhase += 5.4 / sampleRate;
           if (this.vibratoPhase >= 1) this.vibratoPhase -= 1;
           const vibratoLfo = Math.sin(this.vibratoPhase * 2 * Math.PI);
+
+          this.padLfoPhase += 0.18 / sampleRate;
+          if (this.padLfoPhase >= 1) this.padLfoPhase -= 1;
+          const padFilterLfo = 0.5 + 0.5 * Math.sin(this.padLfoPhase * 2 * Math.PI);
 
           // Reloj maestro del Compositor Generativo
           this.stepSampleCounter++;
@@ -547,7 +713,7 @@
             }
           }
 
-          // 1. Bus Cuerdas: Karplus-Strong + Allpass + Pitch-Bend/Vibrato + Resonador Modal de Cuerpo
+          // 1. Bus Cuerdas: Karplus-Strong + Allpass + Pitch-Bend/Vibrato + Resonador Modal
           let sumStrL = 0;
           let sumStrR = 0;
 
@@ -623,7 +789,7 @@
           if (bassL) bassL[i] = bassSample;
           if (bassR) bassR[i] = bassSample;
 
-          // 3. Bus Batería Procedural (Kick + Snare + Hi-Hat + Crash Estéreo)
+          // 3. Bus Batería Procedural
           let drumSampleL = 0;
           let drumSampleR = 0;
           if (this.rhythmLevel > 0.002) {
@@ -688,17 +854,71 @@
           if (drumL) drumL[i] = drumSampleL;
           if (drumR) drumR[i] = drumSampleR;
 
-          // 4. Bus Ambiente con Sidechain Cruzado
+          // 4. Bus Pad Polifónico Analógico (4 Voces Detuned + Chamberlin SVF Low-Pass)
+          let padSampleL = 0;
+          let padSampleR = 0;
+          if (this.secretLevel > 0.004) {
+            let rawPadL = 0;
+            let rawPadR = 0;
+            for (let p = 0; p < 4; p++) {
+              this.padFreqs[p] += (this.padTargetFreqs[p] - this.padFreqs[p]) * 0.0008;
+              const fA = this.padFreqs[p] * 0.9965;
+              const fB = this.padFreqs[p] * 1.0038;
+
+              this.padPhasesA[p] += fA / sampleRate;
+              this.padPhasesB[p] += fB / sampleRate;
+              if (this.padPhasesA[p] >= 1) this.padPhasesA[p] -= 1;
+              if (this.padPhasesB[p] >= 1) this.padPhasesB[p] -= 1;
+
+              const sawA = 2 * this.padPhasesA[p] - 1;
+              const triB = 4 * Math.abs(this.padPhasesB[p] - 0.5) - 1;
+              const voiceSig = (sawA * 0.45 + triB * 0.55) * 0.22;
+
+              if (p % 2 === 0) {
+                rawPadL += voiceSig * 1.08;
+                rawPadR += voiceSig * 0.82;
+              } else {
+                rawPadL += voiceSig * 0.82;
+                rawPadR += voiceSig * 1.08;
+              }
+            }
+
+            // Filtro Chamberlin SVF con corte modulado por LFO (520 Hz - 1480 Hz)
+            const cutoff = 520 + padFilterLfo * (620 + this.secretLevel * 460);
+            const svfF = 2 * Math.sin((Math.PI * Math.min(cutoff, sampleRate * 0.22)) / sampleRate);
+            const svfQ = 0.62;
+
+            const highL = rawPadL - this.padSvfLowL - svfQ * this.padSvfBandL;
+            this.padSvfBandL += svfF * highL;
+            this.padSvfLowL += svfF * this.padSvfBandL;
+
+            const highR = rawPadR - this.padSvfLowR - svfQ * this.padSvfBandR;
+            this.padSvfBandR += svfF * highR;
+            this.padSvfLowR += svfF * this.padSvfBandR;
+
+            padSampleL = this.padSvfLowL * this.secretLevel * 0.52;
+            padSampleR = this.padSvfLowR * this.secretLevel * 0.52;
+          }
+          if (padL) padL[i] = padSampleL;
+          if (padR) padR[i] = padSampleR;
+
+          // 5. Bus Ambiente con Sidechain Cruzado Total (Banda + Pad + Pista Externa .mp3)
+          const extEnergy = extL ? Math.abs(extL[i]) * 1.6 : 0;
           const transientEnergy = Math.min(
             1,
-            Math.abs(strL[i]) * 1.7 + Math.abs(bassSample) * 1.3 + Math.abs(drumSampleL) * 1.8
+            Math.abs(strL[i]) * 1.65 +
+            Math.abs(bassSample) * 1.25 +
+            Math.abs(drumSampleL) * 1.75 +
+            Math.abs(padSampleL) * 0.85 +
+            extEnergy
           );
+
           if (transientEnergy > this.sidechainEnv) {
             this.sidechainEnv += (transientEnergy - this.sidechainEnv) * 0.022;
           } else {
             this.sidechainEnv += (transientEnergy - this.sidechainEnv) * 0.00045;
           }
-          const duckFactor = Math.max(0.38, 1.0 - this.sidechainEnv * 0.58);
+          const duckFactor = Math.max(0.36, 1.0 - this.sidechainEnv * 0.60);
 
           let rainSample = 0;
           if (this.rainGain > 0.0005) {
@@ -726,7 +946,7 @@
       }
     }
 
-    registerProcessor('rock-dsp-engine-v4', RockDspEngineV4Processor);
+    registerProcessor('rock-dsp-engine-v5', RockDspEngineV5Processor);
   `;
 
   class RockAudioEngine {
@@ -737,12 +957,17 @@
       this.initPromise = null;
       this.isMuted = false;
 
-      // 5 Buses independientes
+      // 6 Buses independientes + Mastering Mid/Side + Soft-Clipper
       this.masterBus = null;
       this.masterCompressor = null;
+      this.masterLimiter = null;
+      this.sideGainL = null;
+      this.sideGainR = null;
+
       this.musicBus = null;
       this.bassBus = null;
       this.drumBus = null;
+      this.padBus = null;
       this.ambientBus = null;
       this.foleyBus = null;
 
@@ -751,11 +976,13 @@
       this.driveNode = null;
       this.reverbSend = null;
       this.drumReverbSend = null;
+      this.padReverbSend = null;
       this.chorusWetGain = null;
       this.pingPongSend = null;
       this.delayNodeL = null;
       this.delayNodeR = null;
       this.spatialEnabled = true;
+      this.wideStereoEnabled = true;
 
       // Analizadores FFT
       this.masterAnalyser = null;
@@ -764,13 +991,15 @@
       this.musicFreqData = null;
       this.mediaAttached = false;
 
-      // Telemetría armónica en vivo
+      // Telemetría armónica y de Looper en vivo
       this.harmonyInfo = {
         bankName: 'Neon Rock (Em)',
         chordSymbol: 'Em9',
         bar: 1,
         bpm: 112,
-        section: 'VERSE'
+        section: 'VERSE',
+        looperMode: 'idle',
+        loopEventCount: 0
       };
     }
 
@@ -787,13 +1016,53 @@
           await this.ctx.resume().catch(() => {});
         }
 
-        // 1. Bus Master + Compresor + Analyser FFT
+        // 1. Etapa de Mastering: Matriz Estéreo Mid/Side -> Compresor -> Brickwall Soft-Clipper -> Analyser
+        const msInput = this.ctx.createGain();
+        const msSplitter = this.ctx.createChannelSplitter(2);
+        const msMerger = this.ctx.createChannelMerger(2);
+
+        const midSum = this.ctx.createGain();
+        midSum.gain.value = 0.5;
+        const midGain = this.ctx.createGain();
+        midGain.gain.value = 1.0;
+
+        const sideDiff = this.ctx.createGain();
+        sideDiff.gain.value = 0.5;
+        const sideInvertR = this.ctx.createGain();
+        sideInvertR.gain.value = -1.0;
+
+        this.sideGainL = this.ctx.createGain();
+        this.sideGainR = this.ctx.createGain();
+        this.sideGainL.gain.value = 1.38;
+        this.sideGainR.gain.value = -1.38;
+
+        msInput.connect(msSplitter);
+        // Mid = 0.5 * (L + R)
+        msSplitter.connect(midSum, 0);
+        msSplitter.connect(midSum, 1);
+        midSum.connect(midGain);
+        midGain.connect(msMerger, 0, 0);
+        midGain.connect(msMerger, 0, 1);
+
+        // Side = 0.5 * (L - R)
+        msSplitter.connect(sideDiff, 0);
+        msSplitter.connect(sideInvertR, 1);
+        sideInvertR.connect(sideDiff);
+        sideDiff.connect(this.sideGainL);
+        sideDiff.connect(this.sideGainR);
+        this.sideGainL.connect(msMerger, 0, 0);
+        this.sideGainR.connect(msMerger, 0, 1);
+
         this.masterCompressor = this.ctx.createDynamicsCompressor();
         this.masterCompressor.threshold.value = -14;
         this.masterCompressor.knee.value = 16;
         this.masterCompressor.ratio.value = 4.5;
         this.masterCompressor.attack.value = 0.003;
         this.masterCompressor.release.value = 0.16;
+
+        this.masterLimiter = this.ctx.createWaveShaper();
+        this.masterLimiter.curve = this._createMasterLimiterCurve();
+        this.masterLimiter.oversample = '2x';
 
         this.masterBus = this.ctx.createGain();
         this.masterBus.gain.value = this.isMuted ? 0 : 0.90;
@@ -803,7 +1072,9 @@
         this.masterAnalyser.smoothingTimeConstant = 0.80;
         this.freqData = new Uint8Array(this.masterAnalyser.frequencyBinCount);
 
-        this.masterCompressor.connect(this.masterBus);
+        msMerger.connect(this.masterCompressor);
+        this.masterCompressor.connect(this.masterLimiter);
+        this.masterLimiter.connect(this.masterBus);
         this.masterBus.connect(this.masterAnalyser);
         this.masterAnalyser.connect(this.ctx.destination);
 
@@ -816,27 +1087,31 @@
         this.musicAnalyser.smoothingTimeConstant = 0.78;
         this.musicFreqData = new Uint8Array(this.musicAnalyser.frequencyBinCount);
         this.musicBus.connect(this.musicAnalyser);
-        this.musicAnalyser.connect(this.masterCompressor);
+        this.musicAnalyser.connect(msInput);
 
         this.bassBus = this.ctx.createGain();
         this.bassBus.gain.value = 1.05;
-        this.bassBus.connect(this.masterCompressor);
+        this.bassBus.connect(msInput);
 
         this.drumBus = this.ctx.createGain();
         this.drumBus.gain.value = 1.02;
-        this.drumBus.connect(this.masterCompressor);
+        this.drumBus.connect(msInput);
+
+        this.padBus = this.ctx.createGain();
+        this.padBus.gain.value = 0.95;
+        this.padBus.connect(msInput);
 
         this.ambientBus = this.ctx.createGain();
         this.ambientBus.gain.value = 0.92;
-        this.ambientBus.connect(this.masterCompressor);
+        this.ambientBus.connect(msInput);
 
         this.foleyBus = this.ctx.createGain();
         this.foleyBus.gain.value = 0.85;
-        this.foleyBus.connect(this.masterCompressor);
+        this.foleyBus.connect(msInput);
 
         // 3. Reverberación de Estudio (Convolver estéreo)
         const studioConvolver = this.ctx.createConvolver();
-        studioConvolver.buffer = this._buildRoomImpulse(1.55, 2.7);
+        studioConvolver.buffer = this._buildRoomImpulse(1.65, 2.6);
 
         this.reverbSend = this.ctx.createGain();
         this.reverbSend.gain.value = 0.24;
@@ -847,7 +1122,12 @@
         this.drumBus.connect(this.drumReverbSend);
         this.drumReverbSend.connect(studioConvolver);
 
-        studioConvolver.connect(this.masterCompressor);
+        this.padReverbSend = this.ctx.createGain();
+        this.padReverbSend.gain.value = 0.36;
+        this.padBus.connect(this.padReverbSend);
+        this.padReverbSend.connect(studioConvolver);
+
+        studioConvolver.connect(msInput);
 
         // 4. Cadena de Amplificador + Stereo BBD Chorus + Ping-Pong Delay 1/8 Dotted
         this.pickupFilter = this.ctx.createBiquadFilter();
@@ -913,7 +1193,7 @@
         chorusMerger.connect(this.chorusWetGain);
         this.chorusWetGain.connect(this.musicBus);
 
-        // 4b. Tempo-Synced Stereo Ping-Pong Delay (1/8 Dotted = 0.75 * beat)
+        // 4b. Tempo-Synced Stereo Ping-Pong Delay (1/8 Dotted)
         const dottedEighthSec = (60 / this.harmonyInfo.bpm) * 0.75;
         this.pingPongSend = this.ctx.createGain();
         this.pingPongSend.gain.value = 0.26;
@@ -952,7 +1232,7 @@
         this.delayNodeR.connect(ppMerger, 0, 1);
         ppMerger.connect(this.musicBus);
 
-        // 5. Instanciar AudioWorklet v4 (4 salidas estéreo)
+        // 5. Instanciar AudioWorklet v5 (1 entrada de análisis + 5 salidas estéreo)
         if (this.ctx.audioWorklet) {
           try {
             const blob = new Blob([WORKLET_PROCESSOR_CODE], { type: 'application/javascript' });
@@ -960,10 +1240,10 @@
             await this.ctx.audioWorklet.addModule(url);
             URL.revokeObjectURL(url);
 
-            this.workletNode = new AudioWorkletNode(this.ctx, 'rock-dsp-engine-v4', {
-              numberOfInputs: 0,
-              numberOfOutputs: 4,
-              outputChannelCount: [2, 2, 2, 2]
+            this.workletNode = new AudioWorkletNode(this.ctx, 'rock-dsp-engine-v5', {
+              numberOfInputs: 1,
+              numberOfOutputs: 5,
+              outputChannelCount: [2, 2, 2, 2, 2]
             });
 
             this.workletNode.port.onmessage = (e) => {
@@ -978,17 +1258,20 @@
                   chordSymbol: d.chordSymbol || this.harmonyInfo.chordSymbol,
                   bar: d.bar || this.harmonyInfo.bar,
                   bpm: newBpm,
-                  section: d.section || this.harmonyInfo.section
+                  section: d.section || this.harmonyInfo.section,
+                  looperMode: d.looperMode || this.harmonyInfo.looperMode,
+                  loopEventCount: typeof d.loopEventCount === 'number' ? d.loopEventCount : this.harmonyInfo.loopEventCount
                 };
               }
             };
 
-            this.workletNode.connect(this.pickupFilter, 0); // Bus 0: Cuerdas + Cuerpo Modal
+            this.workletNode.connect(this.pickupFilter, 0); // Bus 0: Cuerdas + Looper + Cuerpo Modal
             this.workletNode.connect(this.bassBus, 1);      // Bus 1: Bajo
             this.workletNode.connect(this.drumBus, 2);      // Bus 2: Batería + Crash
-            this.workletNode.connect(this.ambientBus, 3);   // Bus 3: Ambiente + Sidechain
+            this.workletNode.connect(this.padBus, 3);       // Bus 3: Pad Polifónico Analógico
+            this.workletNode.connect(this.ambientBus, 4);   // Bus 4: Ambiente + Sidechain Total
           } catch (err) {
-            console.warn('[RockAudioEngine v4] Fallback activado:', err);
+            console.warn('[RockAudioEngine v5] Fallback activado:', err);
           }
         }
 
@@ -1014,6 +1297,17 @@
         const x = (i * 2) / samples - 1;
         const asym = x >= 0 ? x : x * 0.86;
         curve[i] = ((3 + drive) * asym * 20 * (Math.PI / 180)) / (Math.PI + drive * Math.abs(asym));
+      }
+      return curve;
+    }
+
+    _createMasterLimiterCurve() {
+      const samples = 16384;
+      const curve = new Float32Array(samples);
+      const norm = Math.tanh(1.35);
+      for (let i = 0; i < samples; i++) {
+        const x = (i * 2) / samples - 1;
+        curve[i] = Math.tanh(x * 1.35) / norm;
       }
       return curve;
     }
@@ -1046,8 +1340,21 @@
       try {
         const src = this.ctx.createMediaElementSource(audioEl);
         src.connect(this.musicBus);
+        // Conectar también a la entrada de análisis sidechain del AudioWorklet (sin bucle)
+        if (this.workletNode) {
+          try { src.connect(this.workletNode, 0, 0); } catch (e) {}
+        }
         this.mediaAttached = true;
       } catch (e) {}
+    }
+
+    setWideStereo(enabled) {
+      this.wideStereoEnabled = Boolean(enabled);
+      if (!this.ctx || !this.sideGainL || !this.sideGainR) return;
+      const w = this.wideStereoEnabled ? 1.38 : 1.0;
+      const now = this.ctx.currentTime;
+      this.sideGainL.gain.setTargetAtTime(w, now, 0.04);
+      this.sideGainR.gain.setTargetAtTime(-w, now, 0.04);
     }
 
     setSpatialEffects(enabled) {
@@ -1112,7 +1419,8 @@
           velocity: options.velocity ?? 0.88,
           damping: options.damping,
           brightness: options.brightness ?? 0.60,
-          vibrato: options.vibrato ?? 0
+          vibrato: options.vibrato ?? 0,
+          recordable: options.recordable !== false
         });
       }
     }
@@ -1128,8 +1436,23 @@
           freqs,
           spacingMs,
           velocity: options.velocity ?? 0.84,
-          brightness: options.brightness ?? 0.58
+          brightness: options.brightness ?? 0.58,
+          recordable: options.recordable !== false
         });
+      }
+    }
+
+    async toggleLooperRecord() {
+      await this.init();
+      if (this.workletNode) {
+        this.workletNode.port.postMessage({ type: 'looperToggle' });
+      }
+    }
+
+    async clearLooper() {
+      await this.init();
+      if (this.workletNode) {
+        this.workletNode.port.postMessage({ type: 'looperClear' });
       }
     }
 
