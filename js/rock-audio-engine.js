@@ -1,921 +1,243 @@
 /**
- * RockAudioEngine v8.0 — Guitarra Eléctrica Real & Banda de Estudio Cristalina
- * - Síntesis armónica de cuerda con modelado de posición de pastilla (Bridge/Neck),
- *   ataque de púa definido y sustain valvular cálido (adiós al sonido de piano roto).
- * - Pitch-bend y vibrato de fase continua (cero saltos de búfer).
- * - Bajo eléctrico filtrado a 220 Hz y gabinete 4x12 con caída real a 3.8 kHz.
- * - Compatible tanto en local (file://) como en GitHub Pages (HTTPS).
+ * RockAudioEngine v11.0 — Studio Master Edition (Full Metal / Avenged Sevenfold Architecture)
+ * - Batería acústica/metal de 14 piezas pre-renderizadas en AudioBuffers con humanización y redobles.
+ * - Rig Estéreo Dual-Amp High-Gain (Canal L: Mesa/Bogner + V30 IR | Canal R: 5150/JCM + Greenback IR).
+ * - Física de cuerda con PeriodicWave calibrada, Pitch-Bloom de púa, Palm-Mute resonante y Twin-Lead Harmony.
+ * - Bajo Bi-Amped (Sub limpio <180Hz + Canal Grit de púa saturado) y Orquesta Sinfónica con Formantes.
+ * - 100% compatible con todos los controles, looper, vinilo, casete y telemetría de dia-10.html.
  */
 (function (global) {
   'use strict';
 
-  function createDspEngineClass() {
-    const MAX_VOICES = 14;
-    const MAX_LOOP_EVENTS = 128;
-    const SECTIONS = ['VERSE', 'CHORUS', 'SOLO', 'CHORUS'];
+  const SECTIONS = ['VERSE', 'CHORUS', 'SOLO', 'BREAKDOWN'];
 
-    const HARMONIC_BANKS = {
-      neon_rock: {
-        name: 'Neon Rock (Em)',
-        bpm: 108,
-        chords: [
-          {
-            symbol: 'Em',
-            root: 82.41,
-            fifth: 123.47,
-            octave: 164.81,
-            pad: [164.81, 196.00, 246.94, 329.63],
-            riff: [164.81, 196.00, 220.00, 246.94, 220.00, 196.00, 164.81, 146.83]
-          },
-          {
-            symbol: 'C',
-            root: 65.41,
-            fifth: 98.00,
-            octave: 130.81,
-            pad: [130.81, 164.81, 196.00, 261.63],
-            riff: [130.81, 164.81, 196.00, 246.94, 196.00, 164.81, 146.83, 130.81]
-          },
-          {
-            symbol: 'G',
-            root: 98.00,
-            fifth: 146.83,
-            octave: 196.00,
-            pad: [146.83, 196.00, 246.94, 293.66],
-            riff: [196.00, 220.00, 246.94, 293.66, 246.94, 220.00, 196.00, 146.83]
-          },
-          {
-            symbol: 'D',
-            root: 73.42,
-            fifth: 110.00,
-            octave: 146.83,
-            pad: [146.83, 185.00, 220.00, 293.66],
-            riff: [146.83, 185.00, 220.00, 293.66, 246.94, 220.00, 185.00, 164.81]
-          }
-        ]
-      },
-      midnight_ballad: {
-        name: 'Balada Rock (Am)',
-        bpm: 90,
-        chords: [
-          {
-            symbol: 'Am',
-            root: 55.00,
-            fifth: 82.41,
-            octave: 110.00,
-            pad: [110.00, 130.81, 164.81, 220.00],
-            riff: [110.00, 130.81, 164.81, 196.00, 220.00, 196.00, 164.81, 130.81]
-          },
-          {
-            symbol: 'F',
-            root: 87.31,
-            fifth: 130.81,
-            octave: 174.61,
-            pad: [130.81, 174.61, 220.00, 261.63],
-            riff: [174.61, 196.00, 220.00, 261.63, 220.00, 196.00, 174.61, 130.81]
-          },
-          {
-            symbol: 'C',
-            root: 65.41,
-            fifth: 98.00,
-            octave: 130.81,
-            pad: [130.81, 164.81, 196.00, 261.63],
-            riff: [130.81, 146.83, 164.81, 196.00, 220.00, 196.00, 164.81, 146.83]
-          },
-          {
-            symbol: 'E7',
-            root: 82.41,
-            fifth: 123.47,
-            octave: 164.81,
-            pad: [123.47, 164.81, 207.65, 246.94],
-            riff: [164.81, 207.65, 246.94, 293.66, 246.94, 207.65, 164.81, 146.83]
-          }
-        ]
-      },
-      velvet_drive: {
-        name: 'Hard Drive (Dm)',
-        bpm: 116,
-        chords: [
-          {
-            symbol: 'Dm',
-            root: 73.42,
-            fifth: 110.00,
-            octave: 146.83,
-            pad: [146.83, 174.61, 220.00, 293.66],
-            riff: [146.83, 174.61, 196.00, 220.00, 261.63, 220.00, 196.00, 174.61]
-          },
-          {
-            symbol: 'Bb',
-            root: 58.27,
-            fifth: 87.31,
-            octave: 116.54,
-            pad: [116.54, 146.83, 174.61, 233.08],
-            riff: [116.54, 146.83, 174.61, 220.00, 174.61, 146.83, 130.81, 116.54]
-          },
-          {
-            symbol: 'F',
-            root: 87.31,
-            fifth: 130.81,
-            octave: 174.61,
-            pad: [130.81, 174.61, 220.00, 261.63],
-            riff: [174.61, 196.00, 220.00, 261.63, 220.00, 196.00, 174.61, 146.83]
-          },
-          {
-            symbol: 'A7',
-            root: 55.00,
-            fifth: 82.41,
-            octave: 110.00,
-            pad: [110.00, 138.59, 164.81, 220.00],
-            riff: [110.00, 138.59, 164.81, 196.00, 220.00, 196.00, 164.81, 138.59]
-          }
-        ]
-      }
-    };
-
-    const BANK_KEYS = ['neon_rock', 'midnight_ballad', 'velvet_drive'];
-
-    class RockDspCore {
-      constructor(fs, emitCallback) {
-        this.fs = fs || 48000;
-        this.emit = typeof emitCallback === 'function' ? emitCallback : () => {};
-
-        // Coeficientes de filtro exactos según sampleRate real
-        this.bassLpAlpha = 1 - Math.exp((-2 * Math.PI * 220) / this.fs);
-        this.padLpAlpha = 1 - Math.exp((-2 * Math.PI * 580) / this.fs);
-        this.rainLpAlpha = 1 - Math.exp((-2 * Math.PI * 1400) / this.fs);
-
-        this.voices = new Array(MAX_VOICES);
-        for (let i = 0; i < MAX_VOICES; i++) {
-          this.voices[i] = {
-            active: false,
-            delaySamples: 0,
-            freq: 164.81,
-            phase: 0,
-            velocity: 0.85,
-            ampEnv: 0,
-            attackInc: 0.008,
-            decayMult: 0.99993,
-            brightEnv: 1.0,
-            brightDecay: 0.99985,
-            pickEnv: 0,
-            pickDecay: 0.996,
-            vibratoDepth: 0,
-            panL: i % 2 === 0 ? 0.90 : 0.82,
-            panR: i % 2 === 0 ? 0.82 : 0.90,
-            age: 0,
-            maxAge: Math.floor(this.fs * 4.0)
-          };
+  const HARMONIC_BANKS = {
+    a7x_nightmare: {
+      name: 'Nightmare / Hail (Dm)',
+      bpm: 132,
+      style: 'gallop',
+      chords: [
+        {
+          symbol: 'Dm',
+          root: 73.42,    // D2 (Drop D)
+          fifth: 110.00,  // A2
+          octave: 146.83, // D3
+          pad: [146.83, 174.61, 220.00, 293.66],
+          arp: [146.83, 220.00, 293.66, 349.23, 293.66, 220.00, 174.61, 220.00],
+          lead:    [146.83, 164.81, 174.61, 220.00, 233.08, 220.00, 174.61, 164.81],
+          harmony: [174.61, 196.00, 220.00, 277.18, 293.66, 277.18, 220.00, 196.00],
+          solo:    [293.66, 329.63, 349.23, 440.00, 466.16, 440.00, 349.23, 329.63, 293.66, 277.18, 293.66, 349.23, 440.00, 554.37, 587.33, 440.00]
+        },
+        {
+          symbol: 'Bb',
+          root: 58.27,    // Bb1
+          fifth: 87.31,   // F2
+          octave: 116.54, // Bb2
+          pad: [116.54, 146.83, 174.61, 233.08],
+          arp: [116.54, 174.61, 233.08, 293.66, 233.08, 174.61, 146.83, 174.61],
+          lead:    [116.54, 146.83, 174.61, 220.00, 196.00, 174.61, 164.81, 146.83],
+          harmony: [146.83, 174.61, 220.00, 277.18, 233.08, 220.00, 196.00, 174.61],
+          solo:    [233.08, 293.66, 349.23, 440.00, 392.00, 349.23, 329.63, 293.66, 233.08, 220.00, 233.08, 293.66, 349.23, 440.00, 466.16, 349.23]
+        },
+        {
+          symbol: 'Gm',
+          root: 98.00,    // G2
+          fifth: 146.83,  // D3
+          octave: 196.00, // G3
+          pad: [146.83, 196.00, 233.08, 293.66],
+          arp: [196.00, 233.08, 293.66, 392.00, 293.66, 233.08, 196.00, 146.83],
+          lead:    [196.00, 220.00, 233.08, 293.66, 277.18, 233.08, 220.00, 196.00],
+          harmony: [233.08, 261.63, 293.66, 349.23, 329.63, 293.66, 261.63, 233.08],
+          solo:    [392.00, 440.00, 466.16, 587.33, 554.37, 466.16, 440.00, 392.00, 349.23, 329.63, 349.23, 392.00, 466.16, 554.37, 587.33, 466.16]
+        },
+        {
+          symbol: 'A7',
+          root: 55.00,    // A1
+          fifth: 82.41,   // E2
+          octave: 110.00, // A2
+          pad: [110.00, 138.59, 164.81, 220.00],
+          arp: [110.00, 164.81, 220.00, 277.18, 329.63, 277.18, 220.00, 164.81],
+          lead:    [110.00, 138.59, 164.81, 196.00, 220.00, 233.08, 277.18, 293.66],
+          harmony: [138.59, 164.81, 220.00, 233.08, 277.18, 293.66, 329.63, 349.23],
+          solo:    [220.00, 277.18, 329.63, 392.00, 440.00, 466.16, 554.37, 587.33, 659.25, 587.33, 554.37, 466.16, 440.00, 392.00, 329.63, 277.18]
         }
-
-        this.looperMode = 'idle';
-        this.looperBarsRecorded = 0;
-        this.loopEventCount = 0;
-        this.loopEvents = new Array(MAX_LOOP_EVENTS);
-        for (let i = 0; i < MAX_LOOP_EVENTS; i++) {
-          this.loopEvents[i] = {
-            active: false,
-            bar: 0,
-            step: 0,
-            sampleOffset: 0,
-            freq: 164.81,
-            velocity: 0.88,
-            damping: 0.9978,
-            brightness: 0.72
-          };
+      ]
+    },
+    bat_country: {
+      name: 'Bat Country Thrash (Dm)',
+      bpm: 148,
+      style: 'thrash',
+      chords: [
+        {
+          symbol: 'Dm',
+          root: 73.42,
+          fifth: 110.00,
+          octave: 146.83,
+          pad: [146.83, 174.61, 220.00, 293.66],
+          arp: [293.66, 220.00, 174.61, 220.00, 293.66, 349.23, 293.66, 220.00],
+          lead:    [293.66, 277.18, 293.66, 233.08, 220.00, 233.08, 174.61, 164.81],
+          harmony: [349.23, 329.63, 349.23, 293.66, 277.18, 293.66, 220.00, 196.00],
+          solo:    [587.33, 554.37, 587.33, 466.16, 440.00, 466.16, 349.23, 329.63, 293.66, 329.63, 349.23, 440.00, 466.16, 554.37, 587.33, 698.46]
+        },
+        {
+          symbol: 'C',
+          root: 65.41,
+          fifth: 98.00,
+          octave: 130.81,
+          pad: [130.81, 164.81, 196.00, 261.63],
+          arp: [261.63, 196.00, 164.81, 196.00, 261.63, 329.63, 261.63, 196.00],
+          lead:    [261.63, 246.94, 261.63, 220.00, 196.00, 220.00, 164.81, 146.83],
+          harmony: [329.63, 293.66, 329.63, 261.63, 246.94, 261.63, 196.00, 174.61],
+          solo:    [523.25, 493.88, 523.25, 440.00, 392.00, 440.00, 329.63, 293.66, 261.63, 293.66, 329.63, 392.00, 440.00, 493.88, 523.25, 659.25]
+        },
+        {
+          symbol: 'Bb',
+          root: 58.27,
+          fifth: 87.31,
+          octave: 116.54,
+          pad: [116.54, 146.83, 174.61, 233.08],
+          arp: [233.08, 174.61, 146.83, 174.61, 233.08, 293.66, 233.08, 174.61],
+          lead:    [233.08, 220.00, 233.08, 196.00, 174.61, 196.00, 146.83, 130.81],
+          harmony: [293.66, 277.18, 293.66, 233.08, 220.00, 233.08, 174.61, 164.81],
+          solo:    [466.16, 440.00, 466.16, 392.00, 349.23, 392.00, 293.66, 261.63, 233.08, 261.63, 293.66, 349.23, 392.00, 440.00, 466.16, 587.33]
+        },
+        {
+          symbol: 'A7',
+          root: 55.00,
+          fifth: 82.41,
+          octave: 110.00,
+          pad: [110.00, 138.59, 164.81, 220.00],
+          arp: [220.00, 277.18, 329.63, 440.00, 329.63, 277.18, 220.00, 164.81],
+          lead:    [220.00, 233.08, 277.18, 293.66, 329.63, 349.23, 329.63, 277.18],
+          harmony: [277.18, 293.66, 329.63, 349.23, 392.00, 440.00, 392.00, 329.63],
+          solo:    [440.00, 466.16, 554.37, 587.33, 659.25, 698.46, 783.99, 880.00, 783.99, 698.46, 659.25, 587.33, 554.37, 466.16, 440.00, 554.37]
         }
-
-        // Posición relativa de pastilla en la cuerda (0.13 = puente, 0.24 = mástil)
-        this.pickupPos = 0.13;
-        this.bodyResonanceMix = 0.08;
-
-        this.padFreqs = new Float32Array([164.81, 196.00, 246.94, 329.63]);
-        this.padTargetFreqs = new Float32Array([164.81, 196.00, 246.94, 329.63]);
-        this.padPhasesA = new Float32Array(4);
-        this.padPhasesB = new Float32Array(4);
-        this.padLfoPhase = 0;
-        this.padLpL = 0;
-        this.padLpR = 0;
-
-        this.rainGain = 0;
-        this.targetRainGain = 0;
-        this.vinylGain = 0;
-        this.targetVinylGain = 0;
-        this.rhythmLevel = 0;
-        this.targetRhythmLevel = 0;
-        this.guitarGenLevel = 0;
-        this.targetGuitarGenLevel = 0;
-        this.secretLevel = 0;
-        this.targetSecretLevel = 0;
-
-        this.bendSemitones = 0;
-        this.targetBendSemitones = 0;
-        this.palmMute = false;
-        this.vibratoPhase = 0;
-
-        this.bankKey = 'neon_rock';
-        this.bpm = HARMONIC_BANKS.neon_rock.bpm;
-        this.samplesPer16th = Math.floor((this.fs * 60) / (this.bpm * 4));
-        this.stepSampleCounter = 0;
-        this.stepInBar = 0;
-        this.barInPhrase = 0;
-        this.sectionIdx = 0;
-        this.riffNoteIdx = 0;
-
-        // Bajo eléctrico
-        this.bassPhase = 0;
-        this.bassFreq = 82.41;
-        this.bassTargetFreq = 82.41;
-        this.bassEnv = 0;
-        this.bassLp1 = 0;
-        this.bassLp2 = 0;
-
-        // Batería
-        this.kickEnv = 0;
-        this.kickPitchEnv = 0;
-        this.kickPhase = 0;
-
-        this.snareEnv = 0;
-        this.snareToneEnv = 0;
-        this.snarePhase = 0;
-        this.snareHpPrevIn = 0;
-        this.snareHpPrevOut = 0;
-
-        this.hatEnv = 0;
-        this.hatDecay = Math.exp(-1 / (this.fs * 0.045));
-        this.hatHp1In = 0;
-        this.hatHp1Out = 0;
-        this.hatHp2In = 0;
-        this.hatHp2Out = 0;
-
-        this.crashEnv = 0;
-        this.crashHp1In = 0;
-        this.crashHp1Out = 0;
-        this.crashHp2In = 0;
-        this.crashHp2Out = 0;
-
-        // Vinilo & Casete
-        this.vinylPlaying = false;
-        this.vinylGroove = 0;
-        this.vinylSpeed = 1.0;
-        this.targetVinylSpeed = 1.0;
-        this.vinylLp = 0;
-
-        this.tapeMode = 'stop';
-        this.tapeSide = 'A';
-        this.tapeStepCounter = 0;
-        this.tapeStep = 0;
-        this.tapeSideA = [164.81, 196.00, 246.94, 329.63, 246.94, 196.00, 220.00, 293.66];
-        this.tapeSideB = [110.00, 164.81, 220.00, 246.94, 261.63, 246.94, 220.00, 164.81];
-
-        this.b0 = 0; this.b1 = 0; this.b2 = 0;
-        this.rainLp = 0;
-        this.rainHpIn = 0;
-        this.rainHpOut = 0;
-        this.sidechainEnv = 0;
-      }
-
-      recordLoopEvent(freq, velocity, damping, brightness, extraDelaySamples = 0) {
-        if (this.looperMode !== 'recording' && this.looperMode !== 'overdub') return;
-        for (let i = 0; i < MAX_LOOP_EVENTS; i++) {
-          const ev = this.loopEvents[i];
-          if (!ev.active) {
-            ev.active = true;
-            ev.bar = this.barInPhrase % 4;
-            ev.step = this.stepInBar;
-            ev.sampleOffset = this.stepSampleCounter + extraDelaySamples;
-            ev.freq = freq;
-            ev.velocity = velocity;
-            ev.damping = damping;
-            ev.brightness = brightness;
-            this.loopEventCount++;
-            this.emitHarmonyTelemetry();
-            break;
-          }
+      ]
+    },
+    afterlife_harmony: {
+      name: 'Afterlife Symphony (Dm)',
+      bpm: 138,
+      style: 'symphonic',
+      chords: [
+        {
+          symbol: 'Dm',
+          root: 73.42,
+          fifth: 110.00,
+          octave: 146.83,
+          pad: [146.83, 174.61, 220.00, 293.66],
+          arp: [146.83, 174.61, 220.00, 293.66, 349.23, 293.66, 220.00, 174.61],
+          lead:    [146.83, 220.00, 174.61, 233.08, 220.00, 293.66, 277.18, 220.00],
+          harmony: [174.61, 277.18, 220.00, 293.66, 277.18, 349.23, 329.63, 277.18],
+          solo:    [293.66, 440.00, 349.23, 466.16, 440.00, 587.33, 554.37, 440.00, 349.23, 329.63, 349.23, 440.00, 466.16, 554.37, 587.33, 698.46]
+        },
+        {
+          symbol: 'F',
+          root: 87.31,
+          fifth: 130.81,
+          octave: 174.61,
+          pad: [130.81, 174.61, 220.00, 261.63],
+          arp: [174.61, 220.00, 261.63, 349.23, 440.00, 349.23, 261.63, 220.00],
+          lead:    [174.61, 261.63, 220.00, 293.66, 261.63, 349.23, 329.63, 261.63],
+          harmony: [220.00, 329.63, 261.63, 349.23, 329.63, 440.00, 392.00, 329.63],
+          solo:    [349.23, 523.25, 440.00, 587.33, 523.25, 698.46, 659.25, 523.25, 440.00, 392.00, 440.00, 523.25, 587.33, 659.25, 698.46, 880.00]
+        },
+        {
+          symbol: 'Gm',
+          root: 98.00,
+          fifth: 146.83,
+          octave: 196.00,
+          pad: [146.83, 196.00, 233.08, 293.66],
+          arp: [196.00, 233.08, 293.66, 392.00, 466.16, 392.00, 293.66, 233.08],
+          lead:    [196.00, 293.66, 233.08, 329.63, 293.66, 349.23, 329.63, 293.66],
+          harmony: [233.08, 349.23, 293.66, 392.00, 349.23, 440.00, 392.00, 349.23],
+          solo:    [392.00, 587.33, 466.16, 659.25, 587.33, 698.46, 659.25, 587.33, 466.16, 440.00, 466.16, 587.33, 659.25, 698.46, 783.99, 698.46]
+        },
+        {
+          symbol: 'A7',
+          root: 55.00,
+          fifth: 82.41,
+          octave: 110.00,
+          pad: [110.00, 138.59, 164.81, 220.00],
+          arp: [110.00, 138.59, 164.81, 220.00, 277.18, 329.63, 277.18, 220.00],
+          lead:    [220.00, 277.18, 329.63, 349.23, 329.63, 277.18, 233.08, 220.00],
+          harmony: [277.18, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 277.18],
+          solo:    [440.00, 554.37, 659.25, 698.46, 783.99, 880.00, 783.99, 698.46, 659.25, 587.33, 554.37, 466.16, 440.00, 392.00, 329.63, 277.18]
         }
-      }
-
-      clearLoopEvents() {
-        for (let i = 0; i < MAX_LOOP_EVENTS; i++) {
-          this.loopEvents[i].active = false;
+      ]
+    },
+    unholy_confessions: {
+      name: 'Unholy Riffage (Dm)',
+      bpm: 142,
+      style: 'metalcore',
+      chords: [
+        {
+          symbol: 'Dm5',
+          root: 73.42,
+          fifth: 110.00,
+          octave: 146.83,
+          pad: [146.83, 220.00, 293.66, 349.23],
+          arp: [146.83, 220.00, 233.08, 220.00, 146.83, 261.63, 233.08, 220.00],
+          // Riff clásico pedal-point Drop D (5-7-8 / 0-0-0 / 10-8-7)
+          lead:    [220.00, 246.94, 261.63, 146.83, 293.66, 261.63, 246.94, 220.00],
+          harmony: [261.63, 293.66, 329.63, 174.61, 349.23, 329.63, 293.66, 261.63],
+          solo:    [440.00, 493.88, 523.25, 587.33, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00, 349.23, 329.63, 293.66, 349.23, 440.00, 587.33]
+        },
+        {
+          symbol: 'Bb5',
+          root: 58.27,
+          fifth: 87.31,
+          octave: 116.54,
+          pad: [116.54, 174.61, 233.08, 293.66],
+          arp: [116.54, 174.61, 233.08, 261.63, 233.08, 174.61, 146.83, 174.61],
+          lead:    [174.61, 196.00, 220.00, 116.54, 233.08, 220.00, 196.00, 174.61],
+          harmony: [220.00, 233.08, 261.63, 146.83, 293.66, 261.63, 233.08, 220.00],
+          solo:    [349.23, 392.00, 440.00, 466.16, 523.25, 466.16, 440.00, 392.00, 349.23, 329.63, 293.66, 261.63, 233.08, 293.66, 349.23, 466.16]
+        },
+        {
+          symbol: 'C5',
+          root: 65.41,
+          fifth: 98.00,
+          octave: 130.81,
+          pad: [130.81, 196.00, 261.63, 329.63],
+          arp: [130.81, 196.00, 261.63, 293.66, 261.63, 196.00, 164.81, 196.00],
+          lead:    [196.00, 220.00, 246.94, 130.81, 261.63, 246.94, 220.00, 196.00],
+          harmony: [246.94, 261.63, 293.66, 164.81, 329.63, 293.66, 261.63, 246.94],
+          solo:    [392.00, 440.00, 493.88, 523.25, 587.33, 523.25, 493.88, 440.00, 392.00, 349.23, 329.63, 293.66, 261.63, 329.63, 392.00, 523.25]
+        },
+        {
+          symbol: 'A7#9',
+          root: 55.00,
+          fifth: 82.41,
+          octave: 110.00,
+          pad: [110.00, 138.59, 164.81, 261.63],
+          arp: [110.00, 138.59, 164.81, 220.00, 261.63, 277.18, 329.63, 277.18],
+          lead:    [164.81, 174.61, 220.00, 233.08, 277.18, 293.66, 329.63, 277.18],
+          harmony: [220.00, 233.08, 277.18, 293.66, 329.63, 349.23, 392.00, 329.63],
+          solo:    [329.63, 349.23, 440.00, 466.16, 554.37, 587.33, 659.25, 698.46, 783.99, 880.00, 783.99, 698.46, 659.25, 587.33, 554.37, 440.00]
         }
-        this.loopEventCount = 0;
-        this.looperBarsRecorded = 0;
-        this.looperMode = 'idle';
-        this.emitHarmonyTelemetry();
-      }
-
-      handleMessage(msg) {
-        switch (msg.type) {
-          case 'pluck': {
-            const freq = msg.freq || 164.81;
-            const vel = msg.velocity ?? 0.90;
-            const damp = msg.damping ?? (this.palmMute ? 0.972 : 0.9978);
-            const bright = msg.brightness ?? 0.72;
-            this.spawnVoice(freq, vel, damp, bright, 0, msg.vibrato ?? 0);
-            if (msg.recordable !== false) {
-              this.recordLoopEvent(freq, vel, damp, bright, 0);
-            }
-            break;
-          }
-          case 'strum': {
-            const freqs = msg.freqs || [];
-            const spacingSamples = Math.floor(((msg.spacingMs || 38) / 1000) * this.fs);
-            const damp = this.palmMute ? 0.972 : 0.9978;
-            const bright = msg.brightness ?? 0.70;
-            for (let i = 0; i < freqs.length; i++) {
-              const vel = (msg.velocity ?? 0.88) * (1 - i * 0.03);
-              const delay = i * spacingSamples;
-              this.spawnVoice(freqs[i], vel, damp, bright, delay, 0);
-              if (msg.recordable !== false) {
-                this.recordLoopEvent(freqs[i], vel, damp, bright, delay);
-              }
-            }
-            break;
-          }
-          case 'looperToggle':
-            if (this.looperMode === 'idle') {
-              this.looperBarsRecorded = 0;
-              this.looperMode = 'recording';
-            } else if (this.looperMode === 'recording') {
-              this.looperMode = this.loopEventCount > 0 ? 'playing' : 'idle';
-            } else if (this.looperMode === 'playing') {
-              this.looperMode = 'overdub';
-            } else if (this.looperMode === 'overdub') {
-              this.looperMode = 'playing';
-            }
-            this.emitHarmonyTelemetry();
-            break;
-          case 'looperClear':
-            this.clearLoopEvents();
-            break;
-          case 'bend':
-            this.targetBendSemitones = Math.max(-4, Math.min(4, msg.semitones || 0));
-            break;
-          case 'palmMute':
-            this.palmMute = Boolean(msg.enabled);
-            break;
-          case 'pickupPos':
-            this.pickupPos = msg.mode === 'neck' ? 0.24 : 0.13;
-            break;
-          case 'bodyResonance':
-            this.bodyResonanceMix = Math.max(0, Math.min(0.20, msg.mix ?? 0.08));
-            break;
-          case 'mix':
-            if (typeof msg.rain === 'number') this.targetRainGain = msg.rain;
-            if (typeof msg.bass === 'number') this.targetRhythmLevel = msg.bass;
-            if (typeof msg.guitar === 'number') this.targetGuitarGenLevel = msg.guitar;
-            if (typeof msg.secret === 'number') this.targetSecretLevel = msg.secret;
-            break;
-          case 'cycleSection':
-            this.sectionIdx = (this.sectionIdx + 1) % SECTIONS.length;
-            this.barInPhrase = 0;
-            this.stepInBar = 0;
-            if (this.targetRhythmLevel > 0.15) {
-              this.crashEnv = 0.55 * this.targetRhythmLevel;
-            }
-            this.emitHarmonyTelemetry();
-            break;
-          case 'improviseBank': {
-            if (msg.bank && HARMONIC_BANKS[msg.bank]) {
-              this.bankKey = msg.bank;
-            } else {
-              const nextIdx = (BANK_KEYS.indexOf(this.bankKey) + 1) % BANK_KEYS.length;
-              this.bankKey = BANK_KEYS[nextIdx];
-            }
-            const bank = HARMONIC_BANKS[this.bankKey];
-            this.bpm = bank.bpm;
-            this.samplesPer16th = Math.floor((this.fs * 60) / (this.bpm * 4));
-            this.barInPhrase = 0;
-            this.stepInBar = 0;
-            this.emitHarmonyTelemetry();
-            break;
-          }
-          case 'vinylState':
-            if (typeof msg.playing === 'boolean') this.vinylPlaying = msg.playing;
-            if (typeof msg.groove === 'number') this.vinylGroove = msg.groove;
-            if (typeof msg.crackle === 'number') this.targetVinylGain = msg.crackle;
-            if (typeof msg.speed === 'number') this.targetVinylSpeed = msg.speed;
-            break;
-          case 'tapeState':
-            if (msg.mode) {
-              this.tapeMode = msg.mode;
-              if (msg.mode === 'play' || msg.mode === 'rew') {
-                this.tapeStepCounter = Math.floor(this.fs * 0.35);
-              }
-            }
-            if (msg.side) {
-              this.tapeSide = msg.side;
-              this.tapeStep = 0;
-              this.tapeStepCounter = Math.floor(this.fs * 0.35);
-            }
-            break;
-        }
-      }
-
-      emitHarmonyTelemetry() {
-        const bank = HARMONIC_BANKS[this.bankKey];
-        const chord = bank.chords[this.barInPhrase % bank.chords.length];
-        this.emit({
-          type: 'telemetry',
-          bankName: bank.name,
-          chordSymbol: chord.symbol,
-          bar: (this.barInPhrase % 4) + 1,
-          bpm: this.bpm,
-          section: SECTIONS[this.sectionIdx],
-          looperMode: this.looperMode,
-          loopEventCount: this.loopEventCount
-        });
-      }
-
-      spawnVoice(freq, velocity, damping, brightness, delaySamples = 0, vibratoDepth = 0) {
-        let target = this.voices[0];
-        let maxAgeFound = -1;
-        for (let i = 0; i < MAX_VOICES; i++) {
-          const v = this.voices[i];
-          if (!v.active) {
-            target = v;
-            break;
-          }
-          if (v.age > maxAgeFound) {
-            maxAgeFound = v.age;
-            target = v;
-          }
-        }
-
-        const isMutedString = this.palmMute || damping < 0.985;
-        const sustainSec = isMutedString ? 0.42 : 2.8;
-
-        target.active = true;
-        target.delaySamples = Math.max(0, Math.floor(delaySamples));
-        target.freq = Math.max(45, Math.min(1400, freq));
-        target.phase = 0;
-        target.velocity = Math.max(0.05, Math.min(1.0, velocity));
-        target.ampEnv = 0.001;
-        target.attackInc = 1 / Math.max(1, Math.floor(this.fs * 0.004));
-        target.decayMult = Math.exp(-3.2 / (this.fs * sustainSec));
-        target.brightEnv = isMutedString ? 0.25 : Math.max(0.35, Math.min(1.0, brightness));
-        target.brightDecay = Math.exp(-2.8 / (this.fs * (isMutedString ? 0.16 : 0.95)));
-        target.pickEnv = isMutedString ? 0.35 : 0.75;
-        target.pickDecay = Math.exp(-1 / (this.fs * 0.014));
-        target.vibratoDepth = vibratoDepth;
-        target.age = 0;
-        target.maxAge = Math.floor(this.fs * (sustainSec + 0.5));
-      }
-
-      runGenerativeComposerStep() {
-        const bank = HARMONIC_BANKS[this.bankKey];
-        const chord = bank.chords[this.barInPhrase % bank.chords.length];
-        const section = SECTIONS[this.sectionIdx];
-        const step = this.stepInBar;
-        const isTurnaroundBar = (this.barInPhrase % 4) === 3;
-
-        if (step === 0) {
-          for (let p = 0; p < 4; p++) {
-            this.padTargetFreqs[p] = chord.pad[p] || chord.octave;
-          }
-          this.riffNoteIdx = 0;
-          this.emitHarmonyTelemetry();
-
-          if (this.barInPhrase === 0 && (section === 'CHORUS' || section === 'SOLO') && this.targetRhythmLevel > 0.1) {
-            this.crashEnv = 0.50 * this.targetRhythmLevel;
-          }
-        }
-
-        if ((this.looperMode === 'playing' || this.looperMode === 'overdub') && this.loopEventCount > 0) {
-          const curBar = this.barInPhrase % 4;
-          for (let i = 0; i < MAX_LOOP_EVENTS; i++) {
-            const ev = this.loopEvents[i];
-            if (ev.active && ev.bar === curBar && ev.step === step) {
-              this.spawnVoice(ev.freq, ev.velocity * 0.90, ev.damping, ev.brightness, ev.sampleOffset, 0.06);
-            }
-          }
-        }
-
-        if (this.targetRhythmLevel > 0.04) {
-          const rLvl = this.targetRhythmLevel;
-          const intensity = section === 'VERSE' ? 0.82 : (section === 'CHORUS' ? 0.96 : 0.90);
-
-          if (step === 0 || step === 8) {
-            this.bassTargetFreq = chord.root;
-            this.bassEnv = 0.95 * intensity;
-          } else if (step === 6 && section !== 'VERSE') {
-            this.bassTargetFreq = chord.fifth;
-            this.bassEnv = 0.78 * intensity;
-          } else if (step === 14 && isTurnaroundBar) {
-            this.bassTargetFreq = chord.fifth;
-            this.bassEnv = 0.84 * intensity;
-          }
-
-          const kickHit = (step === 0 || step === 8) || (section === 'CHORUS' && step === 10);
-          if (kickHit) {
-            this.kickEnv = 0.95 * rLvl * intensity;
-            this.kickPitchEnv = 1.0;
-            this.kickPhase = 0;
-          }
-
-          if (step === 4 || step === 12) {
-            this.snareEnv = 0.88 * rLvl * intensity;
-            this.snareToneEnv = 1.0;
-          } else if (isTurnaroundBar && step === 14) {
-            this.snareEnv = 0.55 * rLvl;
-            this.snareToneEnv = 0.65;
-          }
-
-          if (step % 2 === 0) {
-            const isOpenHat = (section === 'CHORUS' && step % 4 === 2);
-            this.hatEnv = (step % 4 === 0 ? 0.44 : 0.28) * rLvl * intensity;
-            this.hatDecay = isOpenHat
-              ? Math.exp(-1 / (this.fs * 0.16))
-              : Math.exp(-1 / (this.fs * 0.042));
-          }
-        }
-
-        if (this.targetGuitarGenLevel > 0.06) {
-          const gLvl = this.targetGuitarGenLevel;
-
-          // Power Chords rítmicos limpios (Quinta + Octava)
-          if (step === 0 || (section === 'CHORUS' && step === 8)) {
-            const pVel = (section === 'CHORUS' ? 0.66 : 0.52) * gLvl;
-            const pDamp = section === 'VERSE' ? 0.980 : 0.9978;
-            this.spawnVoice(chord.root, pVel, pDamp, 0.70, 0, 0);
-            this.spawnVoice(chord.fifth, pVel * 0.86, pDamp, 0.72, Math.floor(this.fs * 0.012), 0);
-          }
-
-          // Guitarra Solista melódica con vibrato expresivo
-          const playLeadStep =
-            (section === 'VERSE' && (step === 4 || step === 10 || step === 14)) ||
-            (section === 'CHORUS' && (step === 4 || step === 6 || step === 12 || step === 14)) ||
-            (section === 'SOLO' && (step % 2 === 0 && step !== 0));
-
-          if (playLeadStep) {
-            const noteFreq = chord.riff[this.riffNoteIdx % chord.riff.length];
-            this.riffNoteIdx++;
-            const leadVel = (0.58 + gLvl * 0.34);
-            const vib = section === 'SOLO' ? 0.18 : 0.08;
-            this.spawnVoice(
-              noteFreq,
-              leadVel,
-              this.palmMute ? 0.972 : 0.9978,
-              0.76 + gLvl * 0.16,
-              0,
-              vib
-            );
-          }
-        }
-
-        this.stepInBar++;
-        if (this.stepInBar >= 16) {
-          this.stepInBar = 0;
-          this.barInPhrase++;
-
-          if (this.looperMode === 'recording') {
-            this.looperBarsRecorded++;
-            if (this.looperBarsRecorded >= 4) {
-              this.looperMode = this.loopEventCount > 0 ? 'playing' : 'idle';
-              this.emitHarmonyTelemetry();
-            }
-          }
-
-          if (this.barInPhrase >= 4) {
-            this.barInPhrase = 0;
-            this.sectionIdx = (this.sectionIdx + 1) % SECTIONS.length;
-          }
-        }
-      }
-
-      renderBlock(inputs, outputs) {
-        const extIn = inputs && inputs[0];
-        const extL = extIn && extIn[0] ? extIn[0] : null;
-
-        const strOut = outputs[0];
-        const bassOut = outputs[1];
-        const drumOut = outputs[2];
-        const padOut = outputs[3];
-        const ambOut = outputs[4];
-
-        if (!strOut || !strOut[0]) return;
-
-        const strL = strOut[0];
-        const strR = strOut[1] || strOut[0];
-        const bassL = bassOut && bassOut[0] ? bassOut[0] : null;
-        const bassR = bassOut && bassOut[1] ? bassOut[1] : bassL;
-        const drumL = drumOut && drumOut[0] ? drumOut[0] : null;
-        const drumR = drumOut && drumOut[1] ? drumOut[1] : drumL;
-        const padL = padOut && padOut[0] ? padOut[0] : null;
-        const padR = padOut && padOut[1] ? padOut[1] : padL;
-        const ambL = ambOut && ambOut[0] ? ambOut[0] : null;
-        const ambR = ambOut && ambOut[1] ? ambOut[1] : ambL;
-
-        const blockLen = strL.length;
-        const fs = this.fs;
-        const twoPi = 2 * Math.PI;
-
-        // Pesos armónicos reales según la posición de la pastilla en la cuerda
-        const pPos = this.pickupPos;
-        const w1 = Math.sin(Math.PI * pPos);
-        const w2 = Math.sin(2 * Math.PI * pPos) * 0.72;
-        const w3 = Math.sin(3 * Math.PI * pPos) * 0.46;
-        const w4 = Math.sin(4 * Math.PI * pPos) * 0.26;
-
-        for (let i = 0; i < blockLen; i++) {
-          this.rainGain += (this.targetRainGain - this.rainGain) * 0.0012;
-          this.vinylGain += (this.targetVinylGain - this.vinylGain) * 0.0018;
-          this.rhythmLevel += (this.targetRhythmLevel - this.rhythmLevel) * 0.002;
-          this.guitarGenLevel += (this.targetGuitarGenLevel - this.guitarGenLevel) * 0.002;
-          this.secretLevel += (this.targetSecretLevel - this.secretLevel) * 0.002;
-          this.bendSemitones += (this.targetBendSemitones - this.bendSemitones) * 0.0035;
-          this.vinylSpeed += (this.targetVinylSpeed - this.vinylSpeed) * 0.0025;
-
-          this.vibratoPhase += 5.2 / fs;
-          if (this.vibratoPhase >= 1) this.vibratoPhase -= 1;
-          const vibratoLfo = Math.sin(this.vibratoPhase * twoPi);
-
-          this.padLfoPhase += 0.14 / fs;
-          if (this.padLfoPhase >= 1) this.padLfoPhase -= 1;
-          const padBreathLfo = 0.88 + 0.12 * Math.sin(this.padLfoPhase * twoPi);
-
-          this.stepSampleCounter++;
-          if (this.stepSampleCounter >= this.samplesPer16th) {
-            this.stepSampleCounter = 0;
-            this.runGenerativeComposerStep();
-          }
-
-          if (this.tapeMode === 'play' || this.tapeMode === 'rew') {
-            this.tapeStepCounter++;
-            const interval = this.tapeMode === 'rew'
-              ? Math.floor(fs * 0.14)
-              : Math.floor(fs * (this.tapeSide === 'A' ? 0.34 : 0.28));
-            if (this.tapeStepCounter >= interval) {
-              this.tapeStepCounter = 0;
-              const seq = this.tapeSide === 'A' ? this.tapeSideA : this.tapeSideB;
-              const mult = this.tapeMode === 'rew' ? 1.35 : 1.0;
-              const f = seq[this.tapeStep % seq.length] * mult;
-              this.spawnVoice(f, this.tapeMode === 'rew' ? 0.35 : 0.78, 0.9978, 0.78, 0, 0.10);
-              this.tapeStep++;
-            }
-          }
-
-          // 1. Síntesis Armónica de Cuerda de Guitarra Eléctrica (Cero saltos, tono cálido)
-          let sumStrL = 0;
-          let sumStrR = 0;
-
-          for (let v = 0; v < MAX_VOICES; v++) {
-            const voice = this.voices[v];
-            if (!voice.active) continue;
-
-            if (voice.delaySamples > 0) {
-              voice.delaySamples--;
-              continue;
-            }
-
-            // Envolvente suave de ataque y sustain de amplificador
-            if (voice.ampEnv < 1.0 && voice.age < 300) {
-              voice.ampEnv = Math.min(1.0, voice.ampEnv + voice.attackInc);
-            } else {
-              voice.ampEnv *= voice.decayMult;
-            }
-
-            voice.brightEnv *= voice.brightDecay;
-            voice.pickEnv *= voice.pickDecay;
-
-            // Pitch bend y vibrato continuo (sin alterar índices de memoria)
-            const vibAmount = (voice.vibratoDepth > 0 && voice.age > fs * 0.14)
-              ? vibratoLfo * voice.vibratoDepth
-              : 0;
-            const totalSemis = this.bendSemitones + vibAmount;
-            const effFreq = Math.abs(totalSemis) > 0.002
-              ? voice.freq * Math.pow(2, totalSemis / 12)
-              : voice.freq;
-
-            voice.phase += effFreq / fs;
-            if (voice.phase >= 1) voice.phase -= 1;
-
-            const p = voice.phase * twoPi;
-            const b = voice.brightEnv;
-
-            // Serie armónica ponderada por la geometría de la pastilla
-            const h1 = Math.sin(p) * w1;
-            const h2 = Math.sin(2 * p) * w2 * (0.45 + 0.55 * b);
-            const h3 = Math.sin(3 * p) * w3 * b;
-            const h4 = Math.sin(4 * p) * w4 * b * b;
-
-            // Ataque breve de púa (14 ms)
-            const pickClick = voice.pickEnv > 0.005
-              ? Math.sin(5 * p) * voice.pickEnv * 0.22
-              : 0;
-
-            const sample = (h1 + h2 + h3 + h4 + pickClick) * voice.ampEnv * voice.velocity * 0.42;
-
-            sumStrL += sample * voice.panL;
-            sumStrR += sample * voice.panR;
-
-            voice.age++;
-            if (voice.age >= voice.maxAge || voice.ampEnv < 0.0008) {
-              voice.active = false;
-            }
-          }
-
-          strL[i] = sumStrL;
-          strR[i] = sumStrR;
-
-          // 2. Bajo Eléctrico Redondo y Profundo (LPF exacto a 220 Hz)
-          let bassSample = 0;
-          if (this.rhythmLevel > 0.002 && this.bassEnv > 0.0005) {
-            this.bassFreq += (this.bassTargetFreq - this.bassFreq) * 0.006;
-            this.bassPhase += this.bassFreq / fs;
-            if (this.bassPhase >= 1) this.bassPhase -= 1;
-
-            const bp = this.bassPhase * twoPi;
-            const fund = Math.sin(bp) * 0.72;
-            const oct = Math.sin(2 * bp) * 0.24;
-            const saw = (2 * this.bassPhase - 1) * 0.14;
-            const rawBass = (fund + oct + saw) * this.bassEnv;
-
-            this.bassLp1 += (rawBass - this.bassLp1) * this.bassLpAlpha;
-            this.bassLp2 += (this.bassLp1 - this.bassLp2) * this.bassLpAlpha;
-            bassSample = this.bassLp2 * this.rhythmLevel * 0.78;
-            this.bassEnv *= Math.exp(-1.8 / fs);
-          }
-          if (bassL) bassL[i] = bassSample;
-          if (bassR) bassR[i] = bassSample;
-
-          // 3. Batería Rock Limpia
-          let drumSampleL = 0;
-          let drumSampleR = 0;
-          if (this.rhythmLevel > 0.002) {
-            let kickOut = 0;
-            if (this.kickEnv > 0.0005) {
-              const kFreq = 46 + 110 * this.kickPitchEnv;
-              this.kickPhase += kFreq / fs;
-              if (this.kickPhase >= 1) this.kickPhase -= 1;
-              kickOut = Math.tanh(Math.sin(this.kickPhase * twoPi) * 1.45) * this.kickEnv * 0.72;
-              this.kickEnv *= Math.exp(-14 / fs);
-              this.kickPitchEnv *= Math.exp(-55 / fs);
-            }
-
-            let snareOut = 0;
-            if (this.snareEnv > 0.0005) {
-              this.snarePhase += 188 / fs;
-              if (this.snarePhase >= 1) this.snarePhase -= 1;
-
-              const body = Math.sin(this.snarePhase * twoPi) * this.snareToneEnv * 0.45;
-              const noise = Math.random() * 2 - 1;
-              const hpNoise = 0.82 * (this.snareHpPrevOut + noise - this.snareHpPrevIn);
-              this.snareHpPrevIn = noise;
-              this.snareHpPrevOut = hpNoise;
-
-              snareOut = (body + hpNoise * 0.55) * this.snareEnv * 0.52;
-              this.snareEnv *= Math.exp(-18 / fs);
-              this.snareToneEnv *= Math.exp(-42 / fs);
-            }
-
-            let hatOut = 0;
-            if (this.hatEnv > 0.0005) {
-              const rawHat = Math.random() * 2 - 1;
-              const hp1 = 0.45 * (this.hatHp1Out + rawHat - this.hatHp1In);
-              this.hatHp1In = rawHat;
-              this.hatHp1Out = hp1;
-
-              const hp2 = 0.45 * (this.hatHp2Out + hp1 - this.hatHp2In);
-              this.hatHp2In = hp1;
-              this.hatHp2Out = hp2;
-
-              hatOut = hp2 * this.hatEnv * 0.24;
-              this.hatEnv *= this.hatDecay;
-            }
-
-            let crashOut = 0;
-            if (this.crashEnv > 0.0005) {
-              const cNoise = Math.random() * 2 - 1;
-              const chp1 = 0.55 * (this.crashHp1Out + cNoise - this.crashHp1In);
-              this.crashHp1In = cNoise;
-              this.crashHp1Out = chp1;
-              const chp2 = 0.55 * (this.crashHp2Out + chp1 - this.crashHp2In);
-              this.crashHp2In = chp1;
-              this.crashHp2Out = chp2;
-              crashOut = chp2 * this.crashEnv * 0.24;
-              this.crashEnv *= Math.exp(-2.8 / fs);
-            }
-
-            drumSampleL = kickOut + snareOut * 0.96 + hatOut * 0.85 + crashOut * 1.10;
-            drumSampleR = kickOut + snareOut * 1.04 + hatOut * 1.15 + crashOut * 0.90;
-          }
-          if (drumL) drumL[i] = drumSampleL;
-          if (drumR) drumR[i] = drumSampleR;
-
-          // 4. Pad Analógico Cálido (LPF exacto a 580 Hz)
-          let padSampleL = 0;
-          let padSampleR = 0;
-          if (this.secretLevel > 0.004) {
-            let rawPadL = 0;
-            let rawPadR = 0;
-            for (let p = 0; p < 4; p++) {
-              this.padFreqs[p] += (this.padTargetFreqs[p] - this.padFreqs[p]) * 0.0008;
-              const fA = this.padFreqs[p] * 0.9985;
-              const fB = this.padFreqs[p] * 1.0015;
-
-              this.padPhasesA[p] += fA / fs;
-              this.padPhasesB[p] += fB / fs;
-              if (this.padPhasesA[p] >= 1) this.padPhasesA[p] -= 1;
-              if (this.padPhasesB[p] >= 1) this.padPhasesB[p] -= 1;
-
-              const voiceSig = (Math.sin(this.padPhasesA[p] * twoPi) + Math.sin(this.padPhasesB[p] * twoPi)) * 0.14;
-
-              if (p % 2 === 0) {
-                rawPadL += voiceSig * 1.08;
-                rawPadR += voiceSig * 0.85;
-              } else {
-                rawPadL += voiceSig * 0.85;
-                rawPadR += voiceSig * 1.08;
-              }
-            }
-
-            this.padLpL += (rawPadL - this.padLpL) * this.padLpAlpha;
-            this.padLpR += (rawPadR - this.padLpR) * this.padLpAlpha;
-
-            padSampleL = this.padLpL * this.secretLevel * padBreathLfo * 0.55;
-            padSampleR = this.padLpR * this.secretLevel * padBreathLfo * 0.55;
-          }
-          if (padL) padL[i] = padSampleL;
-          if (padR) padR[i] = padSampleR;
-
-          // 5. Ambiente (Lluvia y Vinilo)
-          const extEnergy = extL ? Math.abs(extL[i]) * 1.6 : 0;
-          const transientEnergy = Math.min(
-            1,
-            Math.abs(strL[i]) * 1.4 +
-            Math.abs(bassSample) * 1.2 +
-            Math.abs(drumSampleL) * 1.7 +
-            Math.abs(padSampleL) * 0.8 +
-            extEnergy
-          );
-
-          if (transientEnergy > this.sidechainEnv) {
-            this.sidechainEnv += (transientEnergy - this.sidechainEnv) * 0.022;
-          } else {
-            this.sidechainEnv += (transientEnergy - this.sidechainEnv) * 0.00045;
-          }
-          const duckFactor = Math.max(0.36, 1.0 - this.sidechainEnv * 0.58);
-
-          let rainSample = 0;
-          if (this.rainGain > 0.0005) {
-            const w = Math.random() * 2 - 1;
-            this.b0 = 0.99765 * this.b0 + w * 0.0990460;
-            this.b1 = 0.96300 * this.b1 + w * 0.2965164;
-            this.b2 = 0.57000 * this.b2 + w * 1.0526913;
-            const pink = (this.b0 + this.b1 + this.b2 + w * 0.1848) * 0.036;
-            this.rainLp += (pink - this.rainLp) * this.rainLpAlpha;
-            const rhp = 0.96 * (this.rainHpOut + this.rainLp - this.rainHpIn);
-            this.rainHpIn = this.rainLp;
-            this.rainHpOut = rhp;
-            rainSample = rhp * this.rainGain;
-          }
-
-          let vinylSample = 0;
-          if (this.vinylGain > 0.0005) {
-            const softDust = Math.random() < 0.00045 ? (Math.random() * 2 - 1) * 0.030 : 0;
-            const warmSurface = (Math.random() * 2 - 1) * 0.0020 + softDust;
-            this.vinylLp += (warmSurface - this.vinylLp) * 0.25;
-            vinylSample = this.vinylLp * this.vinylGain;
-          }
-
-          if (ambL) ambL[i] = (rainSample + vinylSample) * duckFactor;
-          if (ambR) ambR[i] = (rainSample * 0.95 + vinylSample) * duckFactor;
-        }
-      }
+      ]
     }
+  };
 
-    globalThis.__RockDspCore = RockDspCore;
-    return RockDspCore;
-  }
+  // Alias de compatibilidad
+  HARMONIC_BANKS.neon_rock = HARMONIC_BANKS.a7x_nightmare;
+  HARMONIC_BANKS.midnight_ballad = HARMONIC_BANKS.afterlife_harmony;
+  HARMONIC_BANKS.velvet_drive = HARMONIC_BANKS.bat_country;
 
-  const WORKLET_PROCESSOR_CODE = `
-    (${createDspEngineClass.toString()})();
-    class RockDspWorkletProcessor extends AudioWorkletProcessor {
-      constructor() {
-        super();
-        const CoreClass = globalThis.__RockDspCore;
-        this.core = new CoreClass(sampleRate, (msg) => this.port.postMessage(msg));
-        this.port.onmessage = (e) => this.core.handleMessage(e.data || {});
-      }
-      process(inputs, outputs) {
-        this.core.renderBlock(inputs, outputs);
-        return true;
-      }
-    }
-    registerProcessor('rock-dsp-engine-v8', RockDspWorkletProcessor);
-  `;
+  const BANK_KEYS = ['a7x_nightmare', 'bat_country', 'afterlife_harmony', 'unholy_confessions'];
 
   class RockAudioEngine {
     constructor() {
       this.ctx = null;
-      this.dspPort = null;
-      this.workletNode = null;
-      this.scriptProcessorNode = null;
       this.isReady = false;
       this.initPromise = null;
       this.isMuted = false;
 
+      // Cadena de Mastering & Buses
       this.masterBus = null;
+      this.masterEqLow = null;
+      this.masterEqMid = null;
+      this.masterEqHigh = null;
       this.masterCompressor = null;
       this.masterLimiter = null;
       this.sideGainL = null;
@@ -924,23 +246,104 @@
       this.musicBus = null;
       this.bassBus = null;
       this.drumBus = null;
+      this.drumRoomBus = null;
       this.padBus = null;
       this.ambientBus = null;
       this.foleyBus = null;
 
-      this.preampGain = null;
-      this.pickupFilter = null;
-      this.driveNode = null;
+      // Rig Dual-Amp Estéreo (Canal Izquierdo: Mesa/Bogner | Canal Derecho: 5150/JCM)
+      this.guitarInputL = null;
+      this.guitarInputR = null;
+      this.guitarInputCenter = null;
+      this.preampL1 = null;
+      this.preampL2 = null;
+      this.preampR1 = null;
+      this.preampR2 = null;
+      this.midHumpL = null;
+      this.midHumpR = null;
+      this.cabConvolverL = null;
+      this.cabConvolverR = null;
+
+      // Efectos Espaciales & Modulación
       this.reverbSend = null;
-      this.drumReverbSend = null;
-      this.padReverbSend = null;
       this.chorusWetGain = null;
       this.pingPongSend = null;
       this.delayNodeL = null;
       this.delayNodeR = null;
+
+      // Onda armónica personalizada de cuerda de acero
+      this.steelStringWave = null;
+
+      // Librería de 14 muestras de estudio pre-renderizadas
+      this.buffers = {
+        kickPunch: null,
+        kickSub: null,
+        snareCrack: null,
+        snareRim: null,
+        snareRoll: null,
+        tomHigh: null,
+        tomMid: null,
+        tomFloor: null,
+        hatClosed: null,
+        hatPedal: null,
+        hatOpen: null,
+        rideBow: null,
+        rideBell: null,
+        crashLeft: null,
+        crashRight: null,
+        chinaCymbal: null,
+        pickNoise: null,
+        rainLoop: null,
+        vinylLoop: null
+      };
+
+      // Fuentes ambientales
+      this.rainGainNode = null;
+      this.vinylGainNode = null;
+      this.vinylSource = null;
+
+      // Estado de ejecución
       this.spatialEnabled = true;
       this.wideStereoEnabled = true;
+      this.pickupMode = 'bridge';
+      this.driveAmount = 30;
+      this.palmMute = false;
+      this.bendSemitones = 0;
+      this.bodyResonanceMix = 0.14;
+      this.tempoMultiplier = 1.0;
+      this.activeGuitarVoices = new Set();
 
+      // Banda completa activa desde el primer clic
+      this.mix = {
+        rain: 0,
+        bass: 0.92,
+        guitar: 0.86,
+        secret: 0.30
+      };
+
+      // Secuenciador Lookahead (20ms)
+      this.bankKey = 'a7x_nightmare';
+      this.sectionIdx = 0;
+      this.stepInBar = 0;
+      this.barInPhrase = 0;
+      this.totalBarsPlayed = 0;
+      this.riffNoteIdx = 0;
+      this.nextStepTime = 0;
+      this.schedulerTimer = null;
+
+      // Live Looper de 4 compases
+      this.looperMode = 'idle';
+      this.looperBarsRecorded = 0;
+      this.loopEvents = [];
+
+      // Walkman Casete Full-Band (Acto IV)
+      this.tapeMode = 'stop';
+      this.tapeSide = 'A';
+      this.tapeStep = 0;
+      this.nextTapeTime = 0;
+      this.vinylPlaying = false;
+
+      // Analizadores FFT en tiempo real
       this.masterAnalyser = null;
       this.musicAnalyser = null;
       this.freqData = null;
@@ -948,10 +351,10 @@
       this.mediaAttached = false;
 
       this.harmonyInfo = {
-        bankName: 'Neon Rock (Em)',
-        chordSymbol: 'Em',
+        bankName: 'Nightmare / Hail (Dm)',
+        chordSymbol: 'Dm',
         bar: 1,
-        bpm: 108,
+        bpm: 132,
         section: 'VERSE',
         looperMode: 'idle',
         loopEventCount: 0
@@ -959,35 +362,14 @@
 
       if (typeof global.addEventListener === 'function') {
         const unlock = () => {
-          if (this.ctx && this.ctx.state === 'suspended') {
+          if (!this.isReady) {
+            this.init().catch(() => {});
+          } else if (this.ctx && this.ctx.state === 'suspended') {
             this.ctx.resume().catch(() => {});
           }
         };
         global.addEventListener('pointerdown', unlock, { capture: true, passive: true });
         global.addEventListener('keydown', unlock, { capture: true, passive: true });
-      }
-    }
-
-    _handleTelemetry(d) {
-      if (!d || d.type !== 'telemetry') return;
-      const newBpm = d.bpm || this.harmonyInfo.bpm;
-      if (newBpm !== this.harmonyInfo.bpm) {
-        this._syncSpatialDelayToBpm(newBpm);
-      }
-      this.harmonyInfo = {
-        bankName: d.bankName || this.harmonyInfo.bankName,
-        chordSymbol: d.chordSymbol || this.harmonyInfo.chordSymbol,
-        bar: d.bar || this.harmonyInfo.bar,
-        bpm: newBpm,
-        section: d.section || this.harmonyInfo.section,
-        looperMode: d.looperMode || this.harmonyInfo.looperMode,
-        loopEventCount: typeof d.loopEventCount === 'number' ? d.loopEventCount : this.harmonyInfo.loopEventCount
-      };
-    }
-
-    _sendDsp(msg) {
-      if (this.dspPort) {
-        this.dspPort.postMessage(msg);
       }
     }
 
@@ -1017,16 +399,17 @@
           await this.ctx.resume().catch(() => {});
         }
 
-        // 1. Matriz Estéreo Mid/Side -> Compresor Suave -> Limitador -> Analyser
+        // 1. Construir PeriodicWave calibrada de cuerda de acero y muestras de estudio
+        this._buildSteelStringWave();
+        this._synthesizeStudioBuffers();
+
+        // 2. Matriz Estéreo Mid/Side + EQ Master 3 Bandas + Bus Compressor + Brickwall Limiter
         const msInput = this.ctx.createGain();
         const msSplitter = this.ctx.createChannelSplitter(2);
         const msMerger = this.ctx.createChannelMerger(2);
 
         const midSum = this.ctx.createGain();
         midSum.gain.value = 0.5;
-        const midGain = this.ctx.createGain();
-        midGain.gain.value = 1.0;
-
         const sideDiff = this.ctx.createGain();
         sideDiff.gain.value = 0.5;
         const sideInvertR = this.ctx.createGain();
@@ -1034,15 +417,14 @@
 
         this.sideGainL = this.ctx.createGain();
         this.sideGainR = this.ctx.createGain();
-        this.sideGainL.gain.value = 1.18;
-        this.sideGainR.gain.value = -1.18;
+        this.sideGainL.gain.value = 1.28;
+        this.sideGainR.gain.value = -1.28;
 
         msInput.connect(msSplitter);
         msSplitter.connect(midSum, 0);
         msSplitter.connect(midSum, 1);
-        midSum.connect(midGain);
-        midGain.connect(msMerger, 0, 0);
-        midGain.connect(msMerger, 0, 1);
+        midSum.connect(msMerger, 0, 0);
+        midSum.connect(msMerger, 0, 1);
 
         msSplitter.connect(sideDiff, 0);
         msSplitter.connect(sideInvertR, 1);
@@ -1052,52 +434,82 @@
         this.sideGainL.connect(msMerger, 0, 0);
         this.sideGainR.connect(msMerger, 0, 1);
 
+        // EQ Master Paramétrico de 3 Bandas
+        this.masterEqLow = this.ctx.createBiquadFilter();
+        this.masterEqLow.type = 'lowshelf';
+        this.masterEqLow.frequency.value = 85;
+        this.masterEqLow.gain.value = 2.2;
+
+        this.masterEqMid = this.ctx.createBiquadFilter();
+        this.masterEqMid.type = 'peaking';
+        this.masterEqMid.frequency.value = 1250;
+        this.masterEqMid.Q.value = 0.9;
+        this.masterEqMid.gain.value = 0.8;
+
+        this.masterEqHigh = this.ctx.createBiquadFilter();
+        this.masterEqHigh.type = 'highshelf';
+        this.masterEqHigh.frequency.value = 8200;
+        this.masterEqHigh.gain.value = 1.8;
+
         this.masterCompressor = this.ctx.createDynamicsCompressor();
-        this.masterCompressor.threshold.value = -12;
-        this.masterCompressor.knee.value = 18;
-        this.masterCompressor.ratio.value = 2.8;
-        this.masterCompressor.attack.value = 0.008;
-        this.masterCompressor.release.value = 0.18;
+        this.masterCompressor.threshold.value = -10;
+        this.masterCompressor.knee.value = 10;
+        this.masterCompressor.ratio.value = 3.4;
+        this.masterCompressor.attack.value = 0.004;
+        this.masterCompressor.release.value = 0.12;
 
         this.masterLimiter = this.ctx.createWaveShaper();
-        this.masterLimiter.curve = this._createMasterLimiterCurve();
+        this.masterLimiter.curve = this._createSoftClipCurve(1.25);
         this.masterLimiter.oversample = '2x';
 
         this.masterBus = this.ctx.createGain();
-        this.masterBus.gain.value = this.isMuted ? 0 : 0.92;
+        this.masterBus.gain.value = this.isMuted ? 0 : 0.96;
 
         this.masterAnalyser = this.ctx.createAnalyser();
         this.masterAnalyser.fftSize = 256;
-        this.masterAnalyser.smoothingTimeConstant = 0.80;
+        this.masterAnalyser.smoothingTimeConstant = 0.76;
         this.freqData = new Uint8Array(this.masterAnalyser.frequencyBinCount);
 
-        msMerger.connect(this.masterCompressor);
+        msMerger.connect(this.masterEqLow);
+        this.masterEqLow.connect(this.masterEqMid);
+        this.masterEqMid.connect(this.masterEqHigh);
+        this.masterEqHigh.connect(this.masterCompressor);
         this.masterCompressor.connect(this.masterLimiter);
         this.masterLimiter.connect(this.masterBus);
         this.masterBus.connect(this.masterAnalyser);
         this.masterAnalyser.connect(this.ctx.destination);
 
-        // 2. Sub-buses
+        // 3. Sub-buses por instrumento
         this.musicBus = this.ctx.createGain();
-        this.musicBus.gain.value = 0.88;
+        this.musicBus.gain.value = 0.92;
 
         this.musicAnalyser = this.ctx.createAnalyser();
         this.musicAnalyser.fftSize = 128;
-        this.musicAnalyser.smoothingTimeConstant = 0.78;
+        this.musicAnalyser.smoothingTimeConstant = 0.74;
         this.musicFreqData = new Uint8Array(this.musicAnalyser.frequencyBinCount);
         this.musicBus.connect(this.musicAnalyser);
         this.musicAnalyser.connect(msInput);
 
         this.bassBus = this.ctx.createGain();
-        this.bassBus.gain.value = 1.04;
+        this.bassBus.gain.value = 1.28;
         this.bassBus.connect(msInput);
 
+        // Bus de Batería Metal con Compresión Paralela + Sala Overhead dedicada
         this.drumBus = this.ctx.createGain();
-        this.drumBus.gain.value = 1.02;
-        this.drumBus.connect(msInput);
+        this.drumBus.gain.value = 1.54;
+
+        const drumComp = this.ctx.createDynamicsCompressor();
+        drumComp.threshold.value = -13;
+        drumComp.knee.value = 7;
+        drumComp.ratio.value = 5.2;
+        drumComp.attack.value = 0.002;
+        drumComp.release.value = 0.08;
+
+        this.drumBus.connect(drumComp);
+        drumComp.connect(msInput);
 
         this.padBus = this.ctx.createGain();
-        this.padBus.gain.value = 0.76;
+        this.padBus.gain.value = 0.84;
         this.padBus.connect(msInput);
 
         this.ambientBus = this.ctx.createGain();
@@ -1105,93 +517,116 @@
         this.ambientBus.connect(msInput);
 
         this.foleyBus = this.ctx.createGain();
-        this.foleyBus.gain.value = 0.82;
+        this.foleyBus.gain.value = 0.92;
         this.foleyBus.connect(msInput);
 
-        // 3. Reverberación de Estudio
-        const studioConvolver = this.ctx.createConvolver();
-        studioConvolver.buffer = this._buildRoomImpulse(1.25, 3.2);
+        // 4. Reverberaciones de Estudio (Sala de Batería & Hall de Guitarra/Orquesta)
+        const studioHall = this.ctx.createConvolver();
+        studioHall.buffer = this._buildRoomImpulse(1.45, 2.9);
+
+        const drumRoom = this.ctx.createConvolver();
+        drumRoom.buffer = this._buildRoomImpulse(0.68, 3.6);
 
         this.reverbSend = this.ctx.createGain();
-        this.reverbSend.gain.value = 0.18;
-        this.reverbSend.connect(studioConvolver);
+        this.reverbSend.gain.value = 0.16;
+        this.reverbSend.connect(studioHall);
 
-        this.drumReverbSend = this.ctx.createGain();
-        this.drumReverbSend.gain.value = 0.11;
-        this.drumBus.connect(this.drumReverbSend);
-        this.drumReverbSend.connect(studioConvolver);
+        const drumRoomSend = this.ctx.createGain();
+        drumRoomSend.gain.value = 0.24;
+        this.drumBus.connect(drumRoomSend);
+        drumRoomSend.connect(drumRoom);
+        drumRoom.connect(msInput);
 
-        this.padReverbSend = this.ctx.createGain();
-        this.padReverbSend.gain.value = 0.24;
-        this.padBus.connect(this.padReverbSend);
-        this.padReverbSend.connect(studioConvolver);
+        const padHallSend = this.ctx.createGain();
+        padHallSend.gain.value = 0.32;
+        this.padBus.connect(padHallSend);
+        padHallSend.connect(studioHall);
 
-        studioConvolver.connect(msInput);
+        studioHall.connect(msInput);
 
-        // 4. Preamplificador Valvular + Gabinete 4x12 (4º orden a 3.8 kHz)
-        this.preampGain = this.ctx.createGain();
-        this.preampGain.gain.value = 1.95;
+        // 5. RIG ESTÉREO DUAL-AMP (Izquierda: Mesa/Bogner V30 | Derecha: 5150/JCM Greenback)
+        this.guitarInputL = this.ctx.createGain();
+        this.guitarInputR = this.ctx.createGain();
+        this.guitarInputCenter = this.ctx.createGain();
+        this.guitarInputCenter.gain.value = 0.72;
+        this.guitarInputCenter.connect(this.guitarInputL);
+        this.guitarInputCenter.connect(this.guitarInputR);
 
-        this.pickupFilter = this.ctx.createBiquadFilter();
-        this.pickupFilter.type = 'peaking';
-        this.pickupFilter.frequency.value = 1850;
-        this.pickupFilter.Q.value = 0.85;
-        this.pickupFilter.gain.value = 2.2;
+        const buildAmpChannel = (side, midFreq, midGain, cabVariant) => {
+          const tightHp = this.ctx.createBiquadFilter();
+          tightHp.type = 'highpass';
+          tightHp.frequency.value = side === 'L' ? 122 : 130;
 
-        this.driveNode = this.ctx.createWaveShaper();
-        this.driveNode.curve = this._createTubeCurve(16);
-        this.driveNode.oversample = '4x';
+          const midHump = this.ctx.createBiquadFilter();
+          midHump.type = 'peaking';
+          midHump.frequency.value = midFreq;
+          midHump.Q.value = 1.15;
+          midHump.gain.value = midGain;
 
-        const cabHp = this.ctx.createBiquadFilter();
-        cabHp.type = 'highpass';
-        cabHp.frequency.value = 110;
+          const stage1 = this.ctx.createWaveShaper();
+          stage1.curve = this._createTubeCurve(this.driveAmount, side === 'L' ? 1.16 : 1.12);
+          stage1.oversample = '4x';
 
-        const cabWarmth = this.ctx.createBiquadFilter();
-        cabWarmth.type = 'peaking';
-        cabWarmth.frequency.value = 210;
-        cabWarmth.Q.value = 0.9;
-        cabWarmth.gain.value = 2.4;
+          const interLp = this.ctx.createBiquadFilter();
+          interLp.type = 'lowpass';
+          interLp.frequency.value = side === 'L' ? 4750 : 5100;
 
-        const cabMudCut = this.ctx.createBiquadFilter();
-        cabMudCut.type = 'peaking';
-        cabMudCut.frequency.value = 480;
-        cabMudCut.Q.value = 1.1;
-        cabMudCut.gain.value = -2.2;
+          const stage2 = this.ctx.createWaveShaper();
+          stage2.curve = this._createTubeCurve(this.driveAmount * 0.74, side === 'L' ? 0.90 : 0.94);
+          stage2.oversample = '4x';
 
-        const cabLp1 = this.ctx.createBiquadFilter();
-        cabLp1.type = 'lowpass';
-        cabLp1.frequency.value = 3800;
-        cabLp1.Q.value = 0.707;
+          const cabConv = this.ctx.createConvolver();
+          cabConv.buffer = this._buildCabinet4x12IR(cabVariant);
 
-        const cabLp2 = this.ctx.createBiquadFilter();
-        cabLp2.type = 'lowpass';
-        cabLp2.frequency.value = 3800;
-        cabLp2.Q.value = 0.707;
+          const postCab = this.ctx.createGain();
+          postCab.gain.value = 1.48;
 
-        this.preampGain.connect(this.pickupFilter);
-        this.pickupFilter.connect(this.driveNode);
-        this.driveNode.connect(cabHp);
-        cabHp.connect(cabWarmth);
-        cabWarmth.connect(cabMudCut);
-        cabMudCut.connect(cabLp1);
-        cabLp1.connect(cabLp2);
-        cabLp2.connect(this.musicBus);
-        cabLp2.connect(this.reverbSend);
+          tightHp.connect(midHump);
+          midHump.connect(stage1);
+          stage1.connect(interLp);
+          interLp.connect(stage2);
+          stage2.connect(cabConv);
+          cabConv.connect(postCab);
 
-        // 4a. Stereo Chorus muy sutil (sin desafinar las notas)
+          return { input: tightHp, midHump, stage1, stage2, cabConv, output: postCab };
+        };
+
+        const rigL = buildAmpChannel('L', 910, 4.6, 'V30');
+        const rigR = buildAmpChannel('R', 1060, 4.9, 'GB');
+
+        this.midHumpL = rigL.midHump;
+        this.midHumpR = rigR.midHump;
+        this.preampL1 = rigL.stage1;
+        this.preampL2 = rigL.stage2;
+        this.preampR1 = rigR.stage1;
+        this.preampR2 = rigR.stage2;
+        this.cabConvolverL = rigL.cabConv;
+        this.cabConvolverR = rigR.cabConv;
+
+        this.guitarInputL.connect(rigL.input);
+        this.guitarInputR.connect(rigR.input);
+
+        const dualCabMerger = this.ctx.createChannelMerger(2);
+        rigL.output.connect(dualCabMerger, 0, 0);
+        rigR.output.connect(dualCabMerger, 0, 1);
+
+        dualCabMerger.connect(this.musicBus);
+        dualCabMerger.connect(this.reverbSend);
+
+        // 5a. Stereo Micro-Pitch Doubler
         const chorusDelayL = this.ctx.createDelay(0.1);
         const chorusDelayR = this.ctx.createDelay(0.1);
-        chorusDelayL.delayTime.value = 0.014;
-        chorusDelayR.delayTime.value = 0.019;
+        chorusDelayL.delayTime.value = 0.011;
+        chorusDelayR.delayTime.value = 0.016;
 
         const chorusLfo = this.ctx.createOscillator();
         chorusLfo.type = 'sine';
-        chorusLfo.frequency.value = 0.28;
+        chorusLfo.frequency.value = 0.34;
 
         const chorusDepthL = this.ctx.createGain();
         const chorusDepthR = this.ctx.createGain();
-        chorusDepthL.gain.value = 0.0007;
-        chorusDepthR.gain.value = -0.0007;
+        chorusDepthL.gain.value = 0.00055;
+        chorusDepthR.gain.value = -0.00055;
 
         chorusLfo.connect(chorusDepthL);
         chorusLfo.connect(chorusDepthR);
@@ -1201,16 +636,16 @@
 
         const chorusMerger = this.ctx.createChannelMerger(2);
         this.chorusWetGain = this.ctx.createGain();
-        this.chorusWetGain.gain.value = 0.06;
+        this.chorusWetGain.gain.value = 0.13;
 
-        cabLp2.connect(chorusDelayL);
-        cabLp2.connect(chorusDelayR);
+        rigL.output.connect(chorusDelayL);
+        rigR.output.connect(chorusDelayR);
         chorusDelayL.connect(chorusMerger, 0, 0);
         chorusDelayR.connect(chorusMerger, 0, 1);
         chorusMerger.connect(this.chorusWetGain);
         this.chorusWetGain.connect(this.musicBus);
 
-        // 4b. Tempo-Synced Stereo Ping-Pong Delay
+        // 5b. Stereo Ping-Pong Delay sincronizado al BPM
         const dottedEighthSec = (60 / this.harmonyInfo.bpm) * 0.75;
         this.pingPongSend = this.ctx.createGain();
         this.pingPongSend.gain.value = 0.14;
@@ -1224,17 +659,17 @@
         const fbFilterR = this.ctx.createBiquadFilter();
         fbFilterL.type = 'lowpass';
         fbFilterR.type = 'lowpass';
-        fbFilterL.frequency.value = 2600;
-        fbFilterR.frequency.value = 2600;
+        fbFilterL.frequency.value = 2350;
+        fbFilterR.frequency.value = 2350;
 
         const fbGainL = this.ctx.createGain();
         const fbGainR = this.ctx.createGain();
-        fbGainL.gain.value = 0.22;
-        fbGainR.gain.value = 0.22;
+        fbGainL.gain.value = 0.21;
+        fbGainR.gain.value = 0.21;
 
         const ppMerger = this.ctx.createChannelMerger(2);
 
-        cabLp2.connect(this.pingPongSend);
+        dualCabMerger.connect(this.pingPongSend);
         this.pingPongSend.connect(this.delayNodeL);
 
         this.delayNodeL.connect(fbFilterL);
@@ -1249,38 +684,13 @@
         this.delayNodeR.connect(ppMerger, 0, 1);
         ppMerger.connect(this.musicBus);
 
-        // 5. AudioWorklet (HTTP/HTTPS) o Puente ScriptProcessor Activo (file:// local)
-        let workletOk = false;
-        if (this.ctx.audioWorklet && (!global.location || global.location.protocol !== 'file:')) {
-          try {
-            const blob = new Blob([WORKLET_PROCESSOR_CODE], { type: 'application/javascript' });
-            const url = URL.createObjectURL(blob);
-            await this.ctx.audioWorklet.addModule(url);
-            URL.revokeObjectURL(url);
+        // 6. Iniciar loops ambientales
+        this._startAmbientLoops();
 
-            this.workletNode = new AudioWorkletNode(this.ctx, 'rock-dsp-engine-v8', {
-              numberOfInputs: 1,
-              numberOfOutputs: 5,
-              outputChannelCount: [2, 2, 2, 2, 2]
-            });
-
-            this.workletNode.port.onmessage = (e) => this._handleTelemetry(e.data);
-            this.dspPort = this.workletNode.port;
-
-            this.workletNode.connect(this.preampGain, 0);
-            this.workletNode.connect(this.bassBus, 1);
-            this.workletNode.connect(this.drumBus, 2);
-            this.workletNode.connect(this.padBus, 3);
-            this.workletNode.connect(this.ambientBus, 4);
-            workletOk = true;
-          } catch (err) {
-            workletOk = false;
-          }
-        }
-
-        if (!workletOk) {
-          this._initLocalScriptProcessorBridge();
-        }
+        // 7. Arrancar reloj lookahead de alta precisión (20ms)
+        this.nextStepTime = this.ctx.currentTime + 0.04;
+        this.nextTapeTime = this.ctx.currentTime + 0.04;
+        this.schedulerTimer = global.setInterval(() => this._schedulerTick(), 20);
 
         this.isReady = true;
         return this.ctx;
@@ -1289,91 +699,257 @@
       return this.initPromise;
     }
 
-    _initLocalScriptProcessorBridge() {
-      const CoreClass = createDspEngineClass();
-      const core = new CoreClass(this.ctx.sampleRate, (msg) => this._handleTelemetry(msg));
-
-      const silentSrc = this.ctx.createConstantSource();
-      silentSrc.offset.value = 0;
-      silentSrc.start();
-
-      const sp = this.ctx.createScriptProcessor(1024, 1, 10);
-      silentSrc.connect(sp);
-
-      const splitter = this.ctx.createChannelSplitter(10);
-
-      const mStr = this.ctx.createChannelMerger(2);
-      const mBass = this.ctx.createChannelMerger(2);
-      const mDrum = this.ctx.createChannelMerger(2);
-      const mPad = this.ctx.createChannelMerger(2);
-      const mAmb = this.ctx.createChannelMerger(2);
-
-      sp.onaudioprocess = (e) => {
-        const out = e.outputBuffer;
-        core.renderBlock(
-          [],
-          [
-            [out.getChannelData(0), out.getChannelData(1)],
-            [out.getChannelData(2), out.getChannelData(3)],
-            [out.getChannelData(4), out.getChannelData(5)],
-            [out.getChannelData(6), out.getChannelData(7)],
-            [out.getChannelData(8), out.getChannelData(9)]
-          ]
-        );
-      };
-
-      sp.connect(splitter);
-      splitter.connect(mStr, 0, 0);
-      splitter.connect(mStr, 1, 1);
-      splitter.connect(mBass, 2, 0);
-      splitter.connect(mBass, 3, 1);
-      splitter.connect(mDrum, 4, 0);
-      splitter.connect(mDrum, 5, 1);
-      splitter.connect(mPad, 6, 0);
-      splitter.connect(mPad, 7, 1);
-      splitter.connect(mAmb, 8, 0);
-      splitter.connect(mAmb, 9, 1);
-
-      mStr.connect(this.preampGain);
-      mBass.connect(this.bassBus);
-      mDrum.connect(this.drumBus);
-      mPad.connect(this.padBus);
-      mAmb.connect(this.ambientBus);
-
-      this.scriptProcessorNode = sp;
-      this.dspPort = {
-        postMessage: (msg) => core.handleMessage(msg)
-      };
+    /**
+     * Crea la PeriodicWave calibrada de cuerda de acero sobre pastilla humbucker
+     */
+    _buildSteelStringWave() {
+      const harmonics = 28;
+      const real = new Float32Array(harmonics);
+      const imag = new Float32Array(harmonics);
+      real[0] = 0;
+      imag[0] = 0;
+      for (let n = 1; n < harmonics; n++) {
+        // Decaimiento armónico natural de cuerda metálica tensa con énfasis en 2º, 3º y 5º armónico
+        const rolloff = 1 / Math.pow(n, 0.88);
+        const oddBoost = (n % 2 === 1) ? 1.12 : 0.94;
+        imag[n] = rolloff * oddBoost;
+        real[n] = (n % 3 === 0) ? 0.08 / n : 0;
+      }
+      this.steelStringWave = this.ctx.createPeriodicWave(real, imag, { disableNormalization: false });
     }
 
-    _syncSpatialDelayToBpm(bpm) {
-      if (!this.ctx || !this.delayNodeL || !this.delayNodeR) return;
-      const dottedSec = (60 / bpm) * 0.75;
-      const now = this.ctx.currentTime;
-      this.delayNodeL.delayTime.setTargetAtTime(dottedSec, now, 0.05);
-      this.delayNodeR.delayTime.setTargetAtTime(dottedSec, now, 0.05);
+    /**
+     * Genera las 14 muestras acústicas/metal de estudio en AudioBuffers de alta resolución
+     */
+    _synthesizeStudioBuffers() {
+      const fs = this.ctx.sampleRate;
+
+      // 1. KICK PUNCH (Doble-pedal metal: ataque de mazo 2.6kHz + punch 95Hz + sub 43Hz)
+      const buildKick = (durSec, subDecay, beaterGain) => {
+        const len = Math.floor(fs * durSec);
+        const buf = this.ctx.createBuffer(1, len, fs);
+        const d = buf.getChannelData(0);
+        let phase = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / fs;
+          const freq = 43 + 175 * Math.exp(-t * 50);
+          phase += (2 * Math.PI * freq) / fs;
+          const sub = Math.sin(phase) * Math.exp(-t * subDecay);
+          const chest = Math.sin(phase * 2.02) * 0.30 * Math.exp(-t * 26);
+          const click = Math.sin(2 * Math.PI * 2550 * t) * beaterGain * Math.exp(-t * 240);
+          const skin = (Math.random() * 2 - 1) * (beaterGain * 1.1) * Math.exp(-t * 200);
+          d[i] = Math.tanh((sub + chest + click + skin) * 1.80) * 0.98;
+        }
+        return buf;
+      };
+      this.buffers.kickPunch = buildKick(0.35, 9.8, 0.38);
+      this.buffers.kickSub = buildKick(0.54, 6.2, 0.24);
+
+      // 2. SNARE CRACK, RIM/GHOST & ROLL (Casco de acero 14x6.5 + bordona + puerta de sala)
+      const buildSnare = (durSec, wireDecay, shellGain, wireGain, gateTail) => {
+        const len = Math.floor(fs * durSec);
+        const buf = this.ctx.createBuffer(1, len, fs);
+        const d = buf.getChannelData(0);
+        let p1 = 0, p2 = 0, hp1 = 0, prevN = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / fs;
+          const f1 = 188 + 80 * Math.exp(-t * 54);
+          const f2 = 336 + 115 * Math.exp(-t * 60);
+          p1 += (2 * Math.PI * f1) / fs;
+          p2 += (2 * Math.PI * f2) / fs;
+          const shell = (Math.sin(p1) * 0.70 + Math.sin(p2) * 0.30) * Math.exp(-t * 16.5) * shellGain;
+
+          const n = Math.random() * 2 - 1;
+          hp1 = 0.85 * (hp1 + n - prevN);
+          prevN = n;
+          const gated = t < 0.16 ? 1.0 : Math.exp(-(t - 0.16) * gateTail);
+          const wires = hp1 * Math.exp(-t * wireDecay) * gated * wireGain;
+          d[i] = Math.tanh((shell + wires) * 1.60) * 0.97;
+        }
+        return buf;
+      };
+      this.buffers.snareCrack = buildSnare(0.44, 10.5, 0.96, 1.12, 18);
+      this.buffers.snareRim = buildSnare(0.22, 22.0, 0.75, 0.52, 32);
+      this.buffers.snareRoll = buildSnare(0.30, 15.0, 0.90, 0.95, 24);
+
+      // 3. TOMS (High, Mid, Floor con caída de tensión de parche)
+      const buildTom = (startFreq, endFreq, durSec) => {
+        const len = Math.floor(fs * durSec);
+        const buf = this.ctx.createBuffer(1, len, fs);
+        const d = buf.getChannelData(0);
+        let phase = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / fs;
+          const freq = endFreq + (startFreq - endFreq) * Math.exp(-t * 18);
+          phase += (2 * Math.PI * freq) / fs;
+          const body = Math.sin(phase) * Math.exp(-t * 7.2);
+          const overtone = Math.sin(phase * 1.58) * 0.24 * Math.exp(-t * 15);
+          const stick = (Math.random() * 2 - 1) * 0.36 * Math.exp(-t * 180);
+          d[i] = Math.tanh((body + overtone + stick) * 1.55) * 0.95;
+        }
+        return buf;
+      };
+      this.buffers.tomHigh = buildTom(235, 148, 0.42);
+      this.buffers.tomMid = buildTom(178, 108, 0.48);
+      this.buffers.tomFloor = buildTom(124, 68, 0.58);
+
+      // 4. HI-HATS (Closed, Pedal, Open) — Síntesis metálica FM de 6 parciales
+      const buildHat = (durSec, decayRate, level) => {
+        const len = Math.floor(fs * durSec);
+        const buf = this.ctx.createBuffer(1, len, fs);
+        const d = buf.getChannelData(0);
+        const ratios = [296, 442, 588, 824, 1176, 1680];
+        let h1 = 0, p1 = 0, h2 = 0, p2 = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / fs;
+          let metal = 0;
+          for (let r = 0; r < ratios.length; r++) {
+            metal += ((t * ratios[r]) % 1 < 0.5 ? 1 : -1);
+          }
+          const raw = (metal / 6) * 0.64 + (Math.random() * 2 - 1) * 0.36;
+          h1 = 0.72 * (h1 + raw - p1); p1 = raw;
+          h2 = 0.72 * (h2 + h1 - p2); p2 = h1;
+          d[i] = h2 * Math.exp(-t * decayRate) * level;
+        }
+        return buf;
+      };
+      this.buffers.hatClosed = buildHat(0.10, 54, 0.90);
+      this.buffers.hatPedal = buildHat(0.08, 68, 0.72);
+      this.buffers.hatOpen = buildHat(0.45, 9.2, 0.92);
+
+      // 5. RIDE BOW & RIDE BELL (Campana penetrante de Avenged Sevenfold)
+      const buildRide = (isBell) => {
+        const durSec = isBell ? 0.68 : 0.85;
+        const len = Math.floor(fs * durSec);
+        const buf = this.ctx.createBuffer(1, len, fs);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const t = i / fs;
+          const p1 = Math.sin(2 * Math.PI * (isBell ? 587 : 412) * t) * (isBell ? 0.44 : 0.25);
+          const p2 = Math.sin(2 * Math.PI * (isBell ? 845 : 635) * t) * (isBell ? 0.38 : 0.22);
+          const p3 = Math.sin(2 * Math.PI * (isBell ? 1318 : 980) * t) * 0.28;
+          const p4 = Math.sin(2 * Math.PI * (isBell ? 2485 : 1920) * t) * 0.24 * Math.exp(-t * 16);
+          const wash = (Math.random() * 2 - 1) * (isBell ? 0.16 : 0.34) * Math.exp(-t * 5.2);
+          const tip = (Math.random() * 2 - 1) * 0.30 * Math.exp(-t * 180);
+          d[i] = (p1 + p2 + p3 + p4 + wash + tip) * Math.exp(-t * (isBell ? 6.4 : 4.8)) * 0.90;
+        }
+        return buf;
+      };
+      this.buffers.rideBell = buildRide(true);
+      this.buffers.rideBow = buildRide(false);
+
+      // 6. CRASH LEFT, CRASH RIGHT & CHINA CYMBAL ESTÉREO
+      const buildCrash = (durSec, baseShift, trashFactor) => {
+        const len = Math.floor(fs * durSec);
+        const buf = this.ctx.createBuffer(2, len, fs);
+        const ratios = [308 + baseShift, 464 + baseShift, 622, 888, 1285, 1835];
+        for (let ch = 0; ch < 2; ch++) {
+          const d = buf.getChannelData(ch);
+          let h1 = 0, p1 = 0;
+          for (let i = 0; i < len; i++) {
+            const t = i / fs;
+            let metal = 0;
+            for (let r = 0; r < ratios.length; r++) {
+              const fm = Math.sin(2 * Math.PI * (190 + trashFactor * 65) * t) * (1 + trashFactor);
+              metal += Math.sin(2 * Math.PI * (ratios[r] + ch * 13) * t + fm);
+            }
+            const raw = (metal / 6) * (0.52 + trashFactor * 0.15) + (Math.random() * 2 - 1) * 0.48;
+            h1 = 0.78 * (h1 + raw - p1); p1 = raw;
+            const attack = Math.min(1, t / 0.005);
+            d[i] = h1 * attack * Math.exp(-t * (trashFactor > 0 ? 3.2 : 2.2)) * 0.88;
+          }
+        }
+        return buf;
+      };
+      this.buffers.crashLeft = buildCrash(1.85, 0, 0);
+      this.buffers.crashRight = buildCrash(1.75, 24, 0);
+      this.buffers.chinaCymbal = buildCrash(1.25, -18, 0.85);
+
+      // 7. TRANSITORIO DE PÚA (18ms)
+      const pickLen = Math.floor(fs * 0.018);
+      const pickBuf = this.ctx.createBuffer(1, pickLen, fs);
+      const pd = pickBuf.getChannelData(0);
+      for (let i = 0; i < pickLen; i++) {
+        const env = Math.pow(1 - i / pickLen, 2.1);
+        pd[i] = (Math.random() * 2 - 1) * env;
+      }
+      this.buffers.pickNoise = pickBuf;
+
+      // 8. LLUVIA ESTÉREO
+      const rainLen = Math.floor(fs * 4.0);
+      const rainBuf = this.ctx.createBuffer(2, rainLen, fs);
+      for (let ch = 0; ch < 2; ch++) {
+        const rd = rainBuf.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < rainLen; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + w * 0.0990460;
+          b1 = 0.96300 * b1 + w * 0.2965164;
+          b2 = 0.57000 * b2 + w * 1.0526913;
+          rd[i] = (b0 + b1 + b2 + w * 0.1848) * 0.045;
+        }
+      }
+      this.buffers.rainLoop = rainBuf;
+
+      // 9. VINILO ANALÓGICO
+      const vinylLen = Math.floor(fs * 4.0);
+      const vinylBuf = this.ctx.createBuffer(2, vinylLen, fs);
+      for (let ch = 0; ch < 2; ch++) {
+        const vd = vinylBuf.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < vinylLen; i++) {
+          const dust = Math.random() < 0.0005 ? (Math.random() * 2 - 1) * 0.18 : 0;
+          const hiss = (Math.random() * 2 - 1) * 0.008 + dust;
+          lp += (hiss - lp) * 0.35;
+          vd[i] = lp;
+        }
+      }
+      this.buffers.vinylLoop = vinylBuf;
     }
 
-    _createTubeCurve(drive = 16) {
+    /**
+     * Construye IR de Gabinete 4x12 (Variante V30 para Canal L y Greenback para Canal R)
+     */
+    _buildCabinet4x12IR(variant = 'V30') {
+      const fs = this.ctx.sampleRate;
+      const len = Math.floor(fs * 0.048);
+      const ir = this.ctx.createBuffer(1, len, fs);
+      const d = ir.getChannelData(0);
+      const isV30 = variant === 'V30';
+
+      for (let i = 0; i < len; i++) {
+        const t = i / fs;
+        const env = Math.exp(-t * 138);
+        const cabLow = Math.sin(2 * Math.PI * (isV30 ? 110 : 118) * t) * 0.52;
+        const cabWood = Math.sin(2 * Math.PI * (isV30 ? 238 : 265) * t) * 0.30;
+        const spkMid = Math.sin(2 * Math.PI * (isV30 ? 1950 : 1720) * t) * 0.45 * Math.exp(-t * 210);
+        const spkBite = Math.sin(2 * Math.PI * (isV30 ? 2920 : 2540) * t) * 0.30 * Math.exp(-t * 270);
+        const coneAir = (i === 0 ? 0.68 : 0);
+        d[i] = (coneAir + (cabLow + cabWood + spkMid + spkBite) * env) * 0.42;
+      }
+      return ir;
+    }
+
+    _createTubeCurve(drive = 30, asymmetry = 1.15) {
       const samples = 44100;
       const curve = new Float32Array(samples);
-      const gain = 1.45 + drive * 0.065;
+      const gain = 2.6 + drive * 0.20;
       const norm = Math.tanh(gain);
       for (let i = 0; i < samples; i++) {
         const x = (i * 2) / samples - 1;
-        const asym = x >= 0 ? x * 1.06 : x * 0.94;
+        const asym = x >= 0 ? x * asymmetry : x * (2 - asymmetry);
         curve[i] = Math.tanh(asym * gain) / norm;
       }
       return curve;
     }
 
-    _createMasterLimiterCurve() {
+    _createSoftClipCurve(amount = 1.25) {
       const samples = 16384;
       const curve = new Float32Array(samples);
-      const norm = Math.tanh(1.12);
+      const norm = Math.tanh(amount);
       for (let i = 0; i < samples; i++) {
         const x = (i * 2) / samples - 1;
-        curve[i] = Math.tanh(x * 1.12) / norm;
+        curve[i] = Math.tanh(x * amount) / norm;
       }
       return curve;
     }
@@ -1385,12 +961,618 @@
       for (let ch = 0; ch < 2; ch++) {
         const buf = ir.getChannelData(ch);
         for (let i = 0; i < len; i++) {
-          const early = i < rate * 0.035 && i % 430 === 0 ? 0.30 : 0;
+          const early = i < rate * 0.035 && i % 410 === 0 ? 0.34 : 0;
           const env = Math.pow(1 - i / len, decay);
           buf[i] = ((Math.random() * 2 - 1) * 0.28 + early) * env;
         }
       }
       return ir;
+    }
+
+    _startAmbientLoops() {
+      const rainSrc = this.ctx.createBufferSource();
+      rainSrc.buffer = this.buffers.rainLoop;
+      rainSrc.loop = true;
+      this.rainGainNode = this.ctx.createGain();
+      this.rainGainNode.gain.value = 0;
+      rainSrc.connect(this.rainGainNode);
+      this.rainGainNode.connect(this.ambientBus);
+      rainSrc.start();
+
+      const vinylSrc = this.ctx.createBufferSource();
+      vinylSrc.buffer = this.buffers.vinylLoop;
+      vinylSrc.loop = true;
+      this.vinylGainNode = this.ctx.createGain();
+      this.vinylGainNode.gain.value = 0;
+      vinylSrc.connect(this.vinylGainNode);
+      this.vinylGainNode.connect(this.ambientBus);
+      vinylSrc.start();
+      this.vinylSource = vinylSrc;
+    }
+
+    _syncSpatialDelayToBpm(bpm) {
+      if (!this.ctx || !this.delayNodeL || !this.delayNodeR) return;
+      const dottedSec = (60 / bpm) * 0.75;
+      const now = this.ctx.currentTime;
+      this.delayNodeL.delayTime.setTargetAtTime(dottedSec, now, 0.05);
+      this.delayNodeR.delayTime.setTargetAtTime(dottedSec, now, 0.05);
+    }
+
+    /**
+     * Dispara una voz de Guitarra Eléctrica con física de cuerda de acero,
+     * Pitch-Bloom de púa, Palm-Mute resonante y enrutamiento al Rig Dual-Amp L/R
+     */
+    _triggerGuitarVoice(freq, when, options = {}) {
+      if (!this.ctx || !this.guitarInputL || this.isMuted) return;
+
+      if (this.activeGuitarVoices.size >= 18) {
+        const oldest = this.activeGuitarVoices.values().next().value;
+        if (oldest) {
+          try {
+            oldest.osc1.stop();
+            oldest.osc2.stop();
+          } catch (e) {}
+          this.activeGuitarVoices.delete(oldest);
+        }
+      }
+
+      const t0 = Math.max(this.ctx.currentTime, when);
+      const isMuted = Boolean(options.palmMute) || this.palmMute || (typeof options.damping === 'number' && options.damping < 0.985);
+      const duration = isMuted ? (options.duration ?? 0.21) : (options.duration ?? 2.3);
+      const velocity = Math.max(0.05, Math.min(1.0, options.velocity ?? 0.88));
+      const baseFreq = Math.max(45, Math.min(1600, freq));
+      const bentFreq = baseFreq * Math.pow(2, this.bendSemitones / 12);
+
+      // 1. Osciladores con PeriodicWave de cuerda de acero + Pitch-Bloom de púa (+11 cents -> 0 cents en 28ms)
+      const osc1 = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      if (this.steelStringWave) {
+        osc1.setPeriodicWave(this.steelStringWave);
+      } else {
+        osc1.type = 'sawtooth';
+      }
+      osc2.type = this.pickupMode === 'neck' ? 'triangle' : 'sawtooth';
+
+      osc1.frequency.setValueAtTime(bentFreq, t0);
+      osc2.frequency.setValueAtTime(bentFreq, t0);
+
+      const attackBloomCents = velocity * 11;
+      osc1.detune.setValueAtTime(-4.2 + attackBloomCents, t0);
+      osc1.detune.exponentialRampToValueAtTime(0.01, t0 + 0.028);
+      osc1.detune.setValueAtTime(-4.2, t0 + 0.03);
+
+      osc2.detune.setValueAtTime(4.2 + attackBloomCents, t0);
+      osc2.detune.exponentialRampToValueAtTime(0.01, t0 + 0.028);
+      osc2.detune.setValueAtTime(4.2, t0 + 0.03);
+
+      // Vibrato expresivo con retardo natural (comienza a los 160ms)
+      if ((options.vibrato ?? 0) > 0.01) {
+        const vibOsc = this.ctx.createOscillator();
+        const vibGain = this.ctx.createGain();
+        vibOsc.frequency.value = 5.5;
+        vibGain.gain.setValueAtTime(0, t0);
+        vibGain.gain.setValueAtTime(0, t0 + 0.15);
+        vibGain.gain.linearRampToValueAtTime((options.vibrato) * 44, t0 + 0.34);
+        vibOsc.connect(vibGain);
+        vibGain.connect(osc1.detune);
+        vibGain.connect(osc2.detune);
+        vibOsc.start(t0);
+        vibOsc.stop(t0 + duration + 0.04);
+      }
+
+      // 2. Filtro Peine de Posición de Pastilla
+      const sumOsc = this.ctx.createGain();
+      sumOsc.gain.value = 0.54;
+      osc1.connect(sumOsc);
+      osc2.connect(sumOsc);
+
+      const combDelay = this.ctx.createDelay(0.05);
+      const pickupRatio = this.pickupMode === 'neck' ? 3.5 : (this.pickupMode === 'middle' ? 4.4 : 5.6);
+      combDelay.delayTime.setValueAtTime(Math.min(0.04, 1 / (bentFreq * pickupRatio)), t0);
+
+      const combInv = this.ctx.createGain();
+      combInv.gain.value = -0.44;
+
+      const combOut = this.ctx.createGain();
+      combOut.gain.value = 1.0;
+
+      sumOsc.connect(combOut);
+      sumOsc.connect(combDelay);
+      combDelay.connect(combInv);
+      combInv.connect(combOut);
+
+      // 3. Transitorio de púa metálica
+      const pickSrc = this.ctx.createBufferSource();
+      pickSrc.buffer = this.buffers.pickNoise;
+      const pickBp = this.ctx.createBiquadFilter();
+      pickBp.type = 'bandpass';
+      pickBp.frequency.setValueAtTime(Math.min(4500, bentFreq * 6.4), t0);
+      pickBp.Q.value = 1.6;
+      const pickGain = this.ctx.createGain();
+      pickGain.gain.setValueAtTime(velocity * (isMuted ? 0.65 : 0.38), t0);
+      pickSrc.connect(pickBp);
+      pickBp.connect(pickGain);
+      pickGain.connect(combOut);
+      pickSrc.start(t0);
+
+      // 4. Filtro Dinámico de Cuerda & Palm-Mute ("Chug" percussivo)
+      const toneFilter = this.ctx.createBiquadFilter();
+      toneFilter.type = 'lowpass';
+      if (isMuted) {
+        toneFilter.frequency.setValueAtTime(1180, t0);
+        toneFilter.frequency.exponentialRampToValueAtTime(275, t0 + 0.10);
+        toneFilter.Q.value = 3.5;
+      } else {
+        const brightTop = this.pickupMode === 'neck' ? 2450 : 4200;
+        toneFilter.frequency.setValueAtTime(brightTop, t0);
+        toneFilter.frequency.exponentialRampToValueAtTime(1580, t0 + duration * 0.85);
+        toneFilter.Q.value = 0.92;
+      }
+
+      const voiceEnv = this.ctx.createGain();
+      voiceEnv.gain.setValueAtTime(0.0001, t0);
+      voiceEnv.gain.linearRampToValueAtTime(velocity * 0.44, t0 + 0.005);
+      voiceEnv.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+
+      combOut.connect(toneFilter);
+      toneFilter.connect(voiceEnv);
+
+      // Enrutar al Rig Dual-Amp Izquierdo o Derecho según el paneo
+      const panVal = options.pan || 0;
+      if (panVal < -0.15) {
+        voiceEnv.connect(this.guitarInputL);
+      } else if (panVal > 0.15) {
+        voiceEnv.connect(this.guitarInputR);
+      } else {
+        voiceEnv.connect(this.guitarInputCenter);
+      }
+
+      osc1.start(t0);
+      osc2.start(t0);
+      osc1.stop(t0 + duration + 0.02);
+      osc2.stop(t0 + duration + 0.02);
+
+      const voiceRef = { baseFreq, osc1, osc2, combDelay, pickupRatio };
+      this.activeGuitarVoices.add(voiceRef);
+      osc1.onended = () => {
+        this.activeGuitarVoices.delete(voiceRef);
+        try {
+          voiceEnv.disconnect();
+          toneFilter.disconnect();
+          combOut.disconnect();
+        } catch (e) {}
+      };
+    }
+
+    /**
+     * Dispara un golpe de batería con micro-humanización de tiempo y paneo estéreo
+     */
+    _triggerDrumSample(buffer, when, gainVal = 1.0, pan = 0, humanizeSec = 0.003) {
+      if (!this.ctx || !this.drumBus || !buffer || this.isMuted) return;
+      const jitter = humanizeSec > 0 ? (Math.random() - 0.5) * humanizeSec : 0;
+      const t0 = Math.max(this.ctx.currentTime, when + jitter);
+      const src = this.ctx.createBufferSource();
+      src.buffer = buffer;
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(gainVal, t0);
+
+      if (Math.abs(pan) > 0.01 && this.ctx.createStereoPanner) {
+        const panner = this.ctx.createStereoPanner();
+        panner.pan.setValueAtTime(pan, t0);
+        src.connect(g);
+        g.connect(panner);
+        panner.connect(this.drumBus);
+      } else {
+        src.connect(g);
+        g.connect(this.drumBus);
+      }
+
+      src.start(t0);
+    }
+
+    /**
+     * Bajo Eléctrico Bi-Amped (Sub limpio <180Hz + Canal Grit de púa saturado)
+     */
+    _triggerBassNote(freq, when, duration, velocity = 0.95) {
+      if (!this.ctx || !this.bassBus || this.isMuted) return;
+      const t0 = Math.max(this.ctx.currentTime, when);
+      const f = Math.max(36, Math.min(340, freq));
+
+      // Canal 1: Sub limpio profundo
+      const oscSub = this.ctx.createOscillator();
+      oscSub.type = 'sine';
+      oscSub.frequency.setValueAtTime(f, t0);
+
+      const subLpf = this.ctx.createBiquadFilter();
+      subLpf.type = 'lowpass';
+      subLpf.frequency.setValueAtTime(175, t0);
+
+      const subGain = this.ctx.createGain();
+      subGain.gain.value = 0.84;
+
+      // Canal 2: Grit / Clank de púa saturado
+      const oscGrit = this.ctx.createOscillator();
+      oscGrit.type = 'sawtooth';
+      oscGrit.frequency.setValueAtTime(f, t0);
+
+      const gritBp = this.ctx.createBiquadFilter();
+      gritBp.type = 'bandpass';
+      gritBp.frequency.setValueAtTime(920, t0);
+      gritBp.Q.value = 1.4;
+
+      const gritDrive = this.ctx.createWaveShaper();
+      gritDrive.curve = this._createSoftClipCurve(2.4);
+
+      const gritGain = this.ctx.createGain();
+      gritGain.gain.value = 0.34;
+
+      const env = this.ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t0);
+      env.gain.linearRampToValueAtTime(velocity * 0.92, t0 + 0.005);
+      env.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+
+      oscSub.connect(subLpf);
+      subLpf.connect(subGain);
+      subGain.connect(env);
+
+      oscGrit.connect(gritBp);
+      gritBp.connect(gritDrive);
+      gritDrive.connect(gritGain);
+      gritGain.connect(env);
+
+      env.connect(this.bassBus);
+
+      oscSub.start(t0);
+      oscGrit.start(t0);
+      oscSub.stop(t0 + duration + 0.02);
+      oscGrit.stop(t0 + duration + 0.02);
+    }
+
+    /**
+     * Orquesta Sinfónica & Coro Oscuro con filtros formantes (Canal 4 / Secret)
+     */
+    _triggerOrchestralEnsemble(freqs, when, duration, level) {
+      if (!this.ctx || !this.padBus || this.isMuted || level < 0.01) return;
+      const t0 = Math.max(this.ctx.currentTime, when);
+
+      const formant1 = this.ctx.createBiquadFilter();
+      formant1.type = 'bandpass';
+      formant1.frequency.setValueAtTime(740, t0);
+      formant1.Q.value = 2.2;
+
+      const formant2 = this.ctx.createBiquadFilter();
+      formant2.type = 'bandpass';
+      formant2.frequency.setValueAtTime(1120, t0);
+      formant2.Q.value = 2.6;
+
+      const stringLp = this.ctx.createBiquadFilter();
+      stringLp.type = 'lowpass';
+      stringLp.frequency.setValueAtTime(1450, t0);
+
+      const env = this.ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t0);
+      env.gain.linearRampToValueAtTime(level * 0.22, t0 + 0.20);
+      env.gain.setValueAtTime(level * 0.22, t0 + Math.max(0.24, duration - 0.28));
+      env.gain.exponentialRampToValueAtTime(0.0001, t0 + duration + 0.14);
+
+      formant1.connect(env);
+      formant2.connect(env);
+      stringLp.connect(env);
+      env.connect(this.padBus);
+
+      freqs.forEach((f, idx) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, t0);
+        osc.detune.setValueAtTime((idx - 1.5) * 8.5, t0);
+        osc.connect(stringLp);
+        osc.connect(formant1);
+        osc.connect(formant2);
+        osc.start(t0);
+        osc.stop(t0 + duration + 0.18);
+      });
+    }
+
+    /**
+     * Reloj Lookahead de 20ms
+     */
+    _schedulerTick() {
+      if (!this.ctx || this.ctx.state !== 'running') return;
+
+      const lookahead = 0.12;
+      const bank = HARMONIC_BANKS[this.bankKey];
+      const effectiveBpm = bank.bpm * this.tempoMultiplier;
+      const secPer16th = 60 / (effectiveBpm * 4);
+
+      if (this.nextStepTime < this.ctx.currentTime - 0.2) {
+        this.nextStepTime = this.ctx.currentTime + 0.02;
+      }
+
+      while (this.nextStepTime < this.ctx.currentTime + lookahead) {
+        this._scheduleComposerStep(this.nextStepTime, secPer16th);
+        this.nextStepTime += secPer16th;
+      }
+
+      // Secuenciador Full-Band del Walkman Casete (Acto IV)
+      if (this.tapeMode === 'play' || this.tapeMode === 'rew') {
+        if (this.nextTapeTime < this.ctx.currentTime - 0.2) {
+          this.nextTapeTime = this.ctx.currentTime + 0.02;
+        }
+        const tapeBank = this.tapeSide === 'A' ? HARMONIC_BANKS.a7x_nightmare : HARMONIC_BANKS.bat_country;
+        const tape16th = this.tapeMode === 'rew' ? 0.055 : (60 / (tapeBank.bpm * 4));
+
+        while (this.nextTapeTime < this.ctx.currentTime + lookahead) {
+          this._scheduleCassetteFullBandStep(this.nextTapeTime, tape16th);
+          this.tapeStep++;
+          this.nextTapeTime += tape16th;
+        }
+      }
+    }
+
+    /**
+     * Reproduce un arreglo completo de banda A7X cuando se activa el Walkman (Acto IV)
+     */
+    _scheduleCassetteFullBandStep(when, secPer16th) {
+      const bank = this.tapeSide === 'A' ? HARMONIC_BANKS.a7x_nightmare : HARMONIC_BANKS.bat_country;
+      const barIdx = Math.floor(this.tapeStep / 16) % bank.chords.length;
+      const step = this.tapeStep % 16;
+      const chord = bank.chords[barIdx];
+      const mult = this.tapeMode === 'rew' ? 1.42 : 1.0;
+
+      if (step === 0) {
+        this._triggerDrumSample(barIdx % 2 === 0 ? this.buffers.crashLeft : this.buffers.crashRight, when, 0.86, barIdx % 2 === 0 ? -0.35 : 0.35);
+        this._triggerOrchestralEnsemble(chord.pad, when, secPer16th * 16, 0.28);
+      }
+
+      // Doble bombo + Caja + Campana de Ride
+      if (step % 2 === 0 || step === 3 || step === 11 || step === 15) {
+        this._triggerDrumSample(this.buffers.kickPunch, when, 1.04, 0);
+      }
+      if (step === 4 || step === 12) {
+        this._triggerDrumSample(this.buffers.snareCrack, when, 1.06, 0.04);
+      } else if (barIdx === 3 && step >= 12) {
+        const fillBuf = step === 12 ? this.buffers.tomHigh : (step === 13 ? this.buffers.tomMid : (step === 14 ? this.buffers.tomFloor : this.buffers.snareRoll));
+        const fillPan = step === 12 ? -0.42 : (step === 13 ? 0.0 : (step === 14 ? 0.45 : 0));
+        this._triggerDrumSample(fillBuf, when, 0.94, fillPan);
+      }
+
+      if (step % 2 === 0) {
+        const useBell = (step % 4 === 2);
+        this._triggerDrumSample(useBell ? this.buffers.rideBell : this.buffers.hatOpen, when, useBell ? 0.72 : 0.46, 0.28);
+      }
+
+      // Bajo Bi-Amped Drop D
+      if (step % 2 === 0) {
+        this._triggerBassNote(chord.root * mult, when, secPer16th * 1.85, 0.94);
+      }
+
+      // Guitarras rítmicas Drop D L/R
+      if (step === 0 || step === 6) {
+        this._triggerGuitarVoice(chord.root * mult, when, { velocity: 0.76, duration: secPer16th * 3.5, pan: -0.65 });
+        this._triggerGuitarVoice(chord.fifth * mult, when, { velocity: 0.72, duration: secPer16th * 3.5, pan: 0.65 });
+      } else if (step === 2 || step === 3 || step === 8 || step === 10 || step === 11 || step === 14 || step === 15) {
+        this._triggerGuitarVoice(chord.root * mult, when, { velocity: 0.70, duration: secPer16th * 1.1, palmMute: true, pan: step % 2 === 0 ? -0.55 : 0.55 });
+      }
+
+      // Guitarras Gemelas Armonizadas (Synyster + Zacky)
+      if (step % 2 === 0) {
+        const noteIdx = (step / 2) % chord.lead.length;
+        this._triggerGuitarVoice(chord.lead[noteIdx] * mult, when, { velocity: 0.88, duration: secPer16th * 2.1, vibrato: 0.18, pan: -0.75 });
+        this._triggerGuitarVoice(chord.harmony[noteIdx] * mult, when, { velocity: 0.82, duration: secPer16th * 2.1, vibrato: 0.18, pan: 0.75 });
+      }
+    }
+
+    /**
+     * Arreglista generativo completo con 4 secciones, redobles de toms y Twin-Lead Harmony
+     */
+    _scheduleComposerStep(when, secPer16th) {
+      const bank = HARMONIC_BANKS[this.bankKey];
+      const chord = bank.chords[this.barInPhrase % bank.chords.length];
+      const section = SECTIONS[this.sectionIdx];
+      const step = this.stepInBar;
+      const isTurnaroundBar = (this.barInPhrase % 4) === 3;
+
+      if (step === 0) {
+        this.riffNoteIdx = 0;
+        this._updateHarmonyInfo();
+
+        if (this.mix.secret > 0.03) {
+          this._triggerOrchestralEnsemble(chord.pad, when, secPer16th * 16, this.mix.secret);
+        }
+
+        if (this.mix.bass > 0.1) {
+          if (section === 'BREAKDOWN') {
+            this._triggerDrumSample(this.buffers.chinaCymbal, when, 0.92 * this.mix.bass, 0.45, 0);
+          } else if (this.barInPhrase === 0 || this.barInPhrase === 2 || section === 'CHORUS') {
+            const crashBuf = (this.barInPhrase % 2 === 0) ? this.buffers.crashLeft : this.buffers.crashRight;
+            const crashPan = (this.barInPhrase % 2 === 0) ? -0.38 : 0.38;
+            this._triggerDrumSample(crashBuf, when, 0.86 * this.mix.bass, crashPan, 0);
+          }
+        }
+      }
+
+      // Reproducción del Live Looper de 4 compases
+      if ((this.looperMode === 'playing' || this.looperMode === 'overdub') && this.loopEvents.length > 0) {
+        const curBar = this.barInPhrase % 4;
+        for (let i = 0; i < this.loopEvents.length; i++) {
+          const ev = this.loopEvents[i];
+          if (ev.bar === curBar && ev.step === step) {
+            this._triggerGuitarVoice(ev.freq, when + (ev.delaySec || 0), {
+              velocity: ev.velocity * 0.92,
+              damping: ev.damping,
+              vibrato: 0.14
+            });
+          }
+        }
+      }
+
+      // 1. BATERÍA METAL DE 14 PIEZAS & BAJO BI-AMPED DROP D (Fader CH 2)
+      if (this.mix.bass > 0.04) {
+        const rLvl = this.mix.bass;
+        const intensity = section === 'VERSE' ? 0.90 : 1.0;
+
+        // Bajo eléctrico
+        const bassHit = section === 'BREAKDOWN'
+          ? (step === 0 || step === 3 || step === 6 || step === 8 || step === 11 || step === 14)
+          : ((step % 2 === 0) || step === 3 || step === 11 || step === 15);
+
+        if (bassHit) {
+          const bassNote = (isTurnaroundBar && step >= 12) ? chord.fifth : chord.root;
+          this._triggerBassNote(bassNote, when, secPer16th * (section === 'BREAKDOWN' ? 2.4 : 1.85), rLvl * intensity);
+        }
+
+        // Bombo (Doble pedal en CHORUS/SOLO, gallop en VERSE, syncopated sub-kick en BREAKDOWN)
+        if (section === 'BREAKDOWN') {
+          if (step === 0 || step === 3 || step === 6 || step === 8 || step === 11 || step === 14) {
+            this._triggerDrumSample(this.buffers.kickSub, when, 1.12 * rLvl, 0, 0.002);
+          }
+        } else {
+          const doubleKick =
+            (section === 'VERSE' && (step === 0 || step === 2 || step === 3 || step === 6 || step === 8 || step === 10 || step === 11 || step === 14)) ||
+            ((section === 'CHORUS' || section === 'SOLO') && (step % 2 === 0 || step === 3 || step === 7 || step === 11 || step === 14 || step === 15));
+
+          if (doubleKick) {
+            this._triggerDrumSample(this.buffers.kickPunch, when, 1.08 * rLvl * intensity, 0, 0.002);
+          }
+        }
+
+        // Caja, Notas Fantasma y Redobles de Toms al final de cada 4º compás
+        if (isTurnaroundBar && step >= 12) {
+          if (step === 12) {
+            this._triggerDrumSample(this.buffers.snareRoll, when, 0.96 * rLvl, -0.1, 0.002);
+          } else if (step === 13) {
+            this._triggerDrumSample(this.buffers.tomHigh, when, 0.94 * rLvl, -0.45, 0.002);
+          } else if (step === 14) {
+            this._triggerDrumSample(this.buffers.tomMid, when, 0.96 * rLvl, 0.05, 0.002);
+          } else if (step === 15) {
+            this._triggerDrumSample(this.buffers.tomFloor, when, 1.02 * rLvl, 0.48, 0.002);
+          }
+        } else {
+          const snareMain = section === 'BREAKDOWN' ? (step === 8) : (step === 4 || step === 12);
+          if (snareMain) {
+            this._triggerDrumSample(this.buffers.snareCrack, when, 1.06 * rLvl * intensity, 0.04, 0.002);
+          } else if (section === 'VERSE' && (step === 7 || step === 15)) {
+            // Nota fantasma sutil para groove humano
+            this._triggerDrumSample(this.buffers.snareRim, when, 0.34 * rLvl, 0.04, 0.003);
+          }
+        }
+
+        // Platos: Hi-Hat en Verso, Campana de Ride en Coro/Solo, China Cymbal en Breakdown
+        if (section === 'BREAKDOWN') {
+          if (step % 4 === 0) {
+            this._triggerDrumSample(this.buffers.chinaCymbal, when, 0.72 * rLvl, 0.45, 0.003);
+          }
+        } else if (step % 2 === 0) {
+          if (section === 'CHORUS' || section === 'SOLO') {
+            const isBellAccent = (step % 4 === 2);
+            const cymbalBuf = isBellAccent ? this.buffers.rideBell : this.buffers.rideBow;
+            const cymbalGain = (isBellAccent ? 0.76 : 0.50) * rLvl;
+            this._triggerDrumSample(cymbalBuf, when, cymbalGain, 0.28, 0.003);
+          } else {
+            const hatBuf = (step % 4 === 2) ? this.buffers.hatOpen : this.buffers.hatClosed;
+            this._triggerDrumSample(hatBuf, when, 0.58 * rLvl, 0.24, 0.003);
+          }
+        }
+      }
+
+      // 2. GUITARRAS RÍTMICAS DUAL-AMP + TWIN-LEAD HARMONY + SHRED SOLO (Fader CH 3)
+      if (this.mix.guitar > 0.05) {
+        const gLvl = this.mix.guitar;
+
+        // A) Guitarra Rítmica Drop D (Doble tracking L/R)
+        if (section === 'BREAKDOWN') {
+          if (step === 0 || step === 3 || step === 6 || step === 8 || step === 11 || step === 14) {
+            this._triggerGuitarVoice(chord.root, when, { velocity: 0.84 * gLvl, duration: secPer16th * 1.6, palmMute: true, pan: -0.72 });
+            this._triggerGuitarVoice(chord.fifth, when + 0.006, { velocity: 0.80 * gLvl, duration: secPer16th * 1.6, palmMute: true, pan: 0.72 });
+          }
+        } else if (step === 0 || step === 6 || (section === 'CHORUS' && step === 8)) {
+          const pVel = 0.74 * gLvl;
+          const pDur = secPer16th * 3.6;
+          this._triggerGuitarVoice(chord.root, when, { velocity: pVel, duration: pDur, pan: -0.68 });
+          this._triggerGuitarVoice(chord.fifth, when + 0.007, { velocity: pVel * 0.90, duration: pDur, pan: 0.68 });
+        } else if (step === 2 || step === 3 || step === 10 || step === 11 || step === 14 || step === 15) {
+          this._triggerGuitarVoice(chord.root, when, {
+            velocity: 0.70 * gLvl,
+            duration: secPer16th * 1.12,
+            palmMute: true,
+            pan: step % 2 === 0 ? -0.62 : 0.62
+          });
+        }
+
+        // B) Guitarras Solistas / Twin-Lead Harmony
+        if (section === 'SOLO') {
+          // Solo virtuoso en semicorcheas estilo Synyster Gates con armonía en tiempos fuertes
+          const soloNote = chord.solo[step % chord.solo.length];
+          this._triggerGuitarVoice(soloNote, when, {
+            velocity: 0.88 * gLvl,
+            duration: secPer16th * 1.45,
+            vibrato: (step % 4 === 0) ? 0.28 : 0.08,
+            pan: -0.35
+          });
+          if (step % 2 === 0) {
+            const harmNote = chord.harmony[(step / 2) % chord.harmony.length] * 2;
+            this._triggerGuitarVoice(harmNote, when, {
+              velocity: 0.74 * gLvl,
+              duration: secPer16th * 2.1,
+              vibrato: 0.22,
+              pan: 0.72
+            });
+          }
+        } else {
+          const playTwinLead =
+            (section === 'VERSE' && (step === 4 || step === 8 || step === 12 || step === 14)) ||
+            (section === 'CHORUS' && (step % 2 === 0));
+
+          if (playTwinLead) {
+            const idx = this.riffNoteIdx % chord.lead.length;
+            const fLead = chord.lead[idx];
+            const fHarm = chord.harmony[idx];
+            this.riffNoteIdx++;
+
+            const leadVel = (0.68 + gLvl * 0.28);
+            const noteDur = secPer16th * (section === 'VERSE' ? 2.8 : 2.1);
+            const vib = section === 'CHORUS' ? 0.16 : 0.10;
+
+            this._triggerGuitarVoice(fLead, when, { velocity: leadVel, duration: noteDur, vibrato: vib, pan: -0.76 });
+            this._triggerGuitarVoice(fHarm, when, { velocity: leadVel * 0.92, duration: noteDur, vibrato: vib, pan: 0.76 });
+          }
+        }
+      }
+
+      this.stepInBar++;
+      if (this.stepInBar >= 16) {
+        this.stepInBar = 0;
+        this.barInPhrase++;
+        this.totalBarsPlayed++;
+
+        if (this.looperMode === 'recording') {
+          this.looperBarsRecorded++;
+          if (this.looperBarsRecorded >= 4) {
+            this.looperMode = this.loopEvents.length > 0 ? 'playing' : 'idle';
+            this._updateHarmonyInfo();
+          }
+        }
+
+        if (this.barInPhrase >= 4) {
+          this.barInPhrase = 0;
+          this.sectionIdx = (this.sectionIdx + 1) % SECTIONS.length;
+        }
+      }
+    }
+
+    _updateHarmonyInfo() {
+      const bank = HARMONIC_BANKS[this.bankKey];
+      const chord = bank.chords[this.barInPhrase % bank.chords.length];
+      this.harmonyInfo = {
+        bankName: bank.name,
+        chordSymbol: chord.symbol,
+        bar: (this.barInPhrase % 4) + 1,
+        bpm: Math.round(bank.bpm * this.tempoMultiplier),
+        section: SECTIONS[this.sectionIdx],
+        looperMode: this.looperMode,
+        loopEventCount: this.loopEvents.length
+      };
     }
 
     setMuted(muted) {
@@ -1399,7 +1581,7 @@
         this.ctx.resume().catch(() => {});
       }
       if (this.masterBus && this.ctx) {
-        this.masterBus.gain.setTargetAtTime(this.isMuted ? 0 : 0.92, this.ctx.currentTime, 0.03);
+        this.masterBus.gain.setTargetAtTime(this.isMuted ? 0 : 0.96, this.ctx.currentTime, 0.03);
       }
     }
 
@@ -1409,9 +1591,6 @@
       try {
         const src = this.ctx.createMediaElementSource(audioEl);
         src.connect(this.musicBus);
-        if (this.workletNode) {
-          try { src.connect(this.workletNode, 0, 0); } catch (e) {}
-        }
         this.mediaAttached = true;
       } catch (e) {}
     }
@@ -1419,7 +1598,7 @@
     setWideStereo(enabled) {
       this.wideStereoEnabled = Boolean(enabled);
       if (!this.ctx || !this.sideGainL || !this.sideGainR) return;
-      const w = this.wideStereoEnabled ? 1.18 : 1.0;
+      const w = this.wideStereoEnabled ? 1.28 : 1.0;
       const now = this.ctx.currentTime;
       this.sideGainL.gain.setTargetAtTime(w, now, 0.04);
       this.sideGainR.gain.setTargetAtTime(-w, now, 0.04);
@@ -1430,125 +1609,260 @@
       if (!this.ctx) return;
       const now = this.ctx.currentTime;
       if (this.chorusWetGain) {
-        this.chorusWetGain.gain.setTargetAtTime(this.spatialEnabled ? 0.06 : 0, now, 0.04);
+        this.chorusWetGain.gain.setTargetAtTime(this.spatialEnabled ? 0.13 : 0, now, 0.04);
       }
       if (this.pingPongSend) {
         this.pingPongSend.gain.setTargetAtTime(this.spatialEnabled ? 0.14 : 0, now, 0.04);
       }
     }
 
-    async setBodyResonance(mix = 0.08) {
+    setMasterEq(lowDb = 2.2, midDb = 0.8, highDb = 1.8) {
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      if (this.masterEqLow) this.masterEqLow.gain.setTargetAtTime(lowDb, now, 0.04);
+      if (this.masterEqMid) this.masterEqMid.gain.setTargetAtTime(midDb, now, 0.04);
+      if (this.masterEqHigh) this.masterEqHigh.gain.setTargetAtTime(highDb, now, 0.04);
+    }
+
+    setTempoMultiplier(mult = 1.0) {
+      this.tempoMultiplier = Math.max(0.6, Math.min(1.5, mult || 1.0));
+      const bank = HARMONIC_BANKS[this.bankKey];
+      this._syncSpatialDelayToBpm(bank.bpm * this.tempoMultiplier);
+      this._updateHarmonyInfo();
+    }
+
+    async setBodyResonance(mix = 0.14) {
       await this._ensureRunning();
-      this._sendDsp({ type: 'bodyResonance', mix });
+      this.bodyResonanceMix = mix;
     }
 
     setPickupMode(mode = 'bridge') {
-      this._sendDsp({ type: 'pickupPos', mode });
-      if (!this.pickupFilter || !this.ctx) return;
+      this.pickupMode = ['neck', 'middle', 'bridge'].includes(mode) ? mode : 'bridge';
+      if (!this.midHumpL || !this.midHumpR || !this.ctx) return;
       const now = this.ctx.currentTime;
-      if (mode === 'neck') {
-        this.pickupFilter.frequency.setTargetAtTime(980, now, 0.04);
-        this.pickupFilter.gain.setTargetAtTime(2.0, now, 0.04);
+      if (this.pickupMode === 'neck') {
+        this.midHumpL.frequency.setTargetAtTime(520, now, 0.04);
+        this.midHumpR.frequency.setTargetAtTime(580, now, 0.04);
+      } else if (this.pickupMode === 'middle') {
+        this.midHumpL.frequency.setTargetAtTime(720, now, 0.04);
+        this.midHumpR.frequency.setTargetAtTime(800, now, 0.04);
       } else {
-        this.pickupFilter.frequency.setTargetAtTime(1850, now, 0.04);
-        this.pickupFilter.gain.setTargetAtTime(2.2, now, 0.04);
+        this.midHumpL.frequency.setTargetAtTime(910, now, 0.04);
+        this.midHumpR.frequency.setTargetAtTime(1060, now, 0.04);
       }
     }
 
-    setDriveAmount(amount = 16) {
-      if (this.driveNode) {
-        this.driveNode.curve = this._createTubeCurve(amount);
-      }
-      if (this.preampGain && this.ctx) {
-        const gainVal = 1.65 + (amount / 32) * 1.45;
-        this.preampGain.gain.setTargetAtTime(gainVal, this.ctx.currentTime, 0.04);
-      }
+    setDriveAmount(amount = 30) {
+      this.driveAmount = amount;
+      if (this.preampL1) this.preampL1.curve = this._createTubeCurve(amount, 1.16);
+      if (this.preampL2) this.preampL2.curve = this._createTubeCurve(amount * 0.74, 0.90);
+      if (this.preampR1) this.preampR1.curve = this._createTubeCurve(amount, 1.12);
+      if (this.preampR2) this.preampR2.curve = this._createTubeCurve(amount * 0.74, 0.94);
     }
 
     async setPalmMute(enabled) {
       await this._ensureRunning();
-      this._sendDsp({ type: 'palmMute', enabled: Boolean(enabled) });
+      this.palmMute = Boolean(enabled);
     }
 
     async setStringBend(semitones = 0) {
       await this._ensureRunning();
-      this._sendDsp({ type: 'bend', semitones });
+      this.bendSemitones = Math.max(-12, Math.min(4, semitones || 0));
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const ratio = Math.pow(2, this.bendSemitones / 12);
+
+      this.activeGuitarVoices.forEach((v) => {
+        const f = v.baseFreq * ratio;
+        try {
+          v.osc1.frequency.setTargetAtTime(f, now, 0.015);
+          v.osc2.frequency.setTargetAtTime(f, now, 0.015);
+          v.combDelay.delayTime.setTargetAtTime(Math.min(0.04, 1 / (f * v.pickupRatio)), now, 0.015);
+        } catch (e) {}
+      });
     }
 
-    async pluckString(freq = 164.81, options = {}) {
+    async triggerWhammyDive(semitones = -7, durationSec = 0.85) {
+      await this._ensureRunning();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const ratio = Math.pow(2, semitones / 12);
+      this.activeGuitarVoices.forEach((v) => {
+        try {
+          v.osc1.frequency.exponentialRampToValueAtTime(Math.max(30, v.baseFreq * ratio), now + durationSec);
+          v.osc2.frequency.exponentialRampToValueAtTime(Math.max(30, v.baseFreq * ratio), now + durationSec);
+        } catch (e) {}
+      });
+    }
+
+    async triggerPinchHarmonic(freq = 293.66) {
       await this._ensureRunning();
       if (!this.ctx || this.isMuted) return;
+      const now = this.ctx.currentTime;
+      // Armónico artificial (octava + quinta = 3x frecuencia) con vibrato ancho
+      this._triggerGuitarVoice(freq * 3, now, {
+        velocity: 0.96,
+        duration: 1.8,
+        vibrato: 0.42,
+        pan: 0
+      });
+    }
 
-      this._sendDsp({
-        type: 'pluck',
+    async playDrumFill() {
+      await this._ensureRunning();
+      if (!this.ctx || this.isMuted) return;
+      const now = this.ctx.currentTime;
+      const step = 0.095;
+      this._triggerDrumSample(this.buffers.snareRoll, now, 0.96, -0.1, 0);
+      this._triggerDrumSample(this.buffers.tomHigh, now + step, 0.95, -0.45, 0);
+      this._triggerDrumSample(this.buffers.tomMid, now + step * 2, 0.98, 0.05, 0);
+      this._triggerDrumSample(this.buffers.tomFloor, now + step * 3, 1.04, 0.48, 0);
+      this._triggerDrumSample(this.buffers.crashLeft, now + step * 4, 0.92, -0.35, 0);
+      this._triggerDrumSample(this.buffers.crashRight, now + step * 4, 0.92, 0.35, 0);
+    }
+
+    _recordLoopNote(freq, velocity, damping, delaySec = 0) {
+      if (this.looperMode !== 'recording' && this.looperMode !== 'overdub') return;
+      if (this.loopEvents.length >= 128) return;
+      this.loopEvents.push({
+        bar: this.barInPhrase % 4,
+        step: this.stepInBar,
+        delaySec,
         freq,
-        velocity: options.velocity ?? 0.90,
-        damping: options.damping,
-        brightness: options.brightness ?? 0.72,
-        vibrato: options.vibrato ?? 0,
-        recordable: options.recordable !== false
+        velocity,
+        damping
       });
+      this._updateHarmonyInfo();
     }
 
-    async strumChord(freqs = [82.41, 123.47, 164.81, 196.00], spacingMs = 38, options = {}) {
+    async pluckString(freq = 146.83, options = {}) {
       await this._ensureRunning();
       if (!this.ctx || this.isMuted) return;
 
-      this._sendDsp({
-        type: 'strum',
-        freqs,
-        spacingMs,
-        velocity: options.velocity ?? 0.88,
-        brightness: options.brightness ?? 0.70,
-        recordable: options.recordable !== false
+      const vel = options.velocity ?? 0.94;
+      const damp = options.damping ?? (this.palmMute ? 0.972 : 0.9978);
+      this._triggerGuitarVoice(freq, this.ctx.currentTime, {
+        velocity: vel,
+        damping: damp,
+        vibrato: options.vibrato ?? 0.14
       });
+
+      if (options.recordable !== false) {
+        this._recordLoopNote(freq, vel, damp, 0);
+      }
+    }
+
+    async strumChord(freqs = [73.42, 110.00, 146.83, 174.61], spacingMs = 30, options = {}) {
+      await this._ensureRunning();
+      if (!this.ctx || this.isMuted) return;
+
+      const now = this.ctx.currentTime;
+      const spacingSec = (spacingMs || 30) / 1000;
+      const damp = this.palmMute ? 0.972 : 0.9978;
+
+      for (let i = 0; i < freqs.length; i++) {
+        const vel = (options.velocity ?? 0.92) * (1 - i * 0.025);
+        const delaySec = i * spacingSec;
+        this._triggerGuitarVoice(freqs[i], now + delaySec, {
+          velocity: vel,
+          damping: damp,
+          vibrato: 0.08,
+          pan: (i % 2 === 0 ? -0.45 : 0.45)
+        });
+        if (options.recordable !== false) {
+          this._recordLoopNote(freqs[i], vel, damp, delaySec);
+        }
+      }
     }
 
     async toggleLooperRecord() {
       await this._ensureRunning();
-      this._sendDsp({ type: 'looperToggle' });
+      if (this.looperMode === 'idle') {
+        this.looperBarsRecorded = 0;
+        this.looperMode = 'recording';
+      } else if (this.looperMode === 'recording') {
+        this.looperMode = this.loopEvents.length > 0 ? 'playing' : 'idle';
+      } else if (this.looperMode === 'playing') {
+        this.looperMode = 'overdub';
+      } else if (this.looperMode === 'overdub') {
+        this.looperMode = 'playing';
+      }
+      this._updateHarmonyInfo();
     }
 
     async clearLooper() {
       await this._ensureRunning();
-      this._sendDsp({ type: 'looperClear' });
+      this.loopEvents = [];
+      this.looperBarsRecorded = 0;
+      this.looperMode = 'idle';
+      this._updateHarmonyInfo();
     }
 
     async cycleArrangementSection() {
       await this._ensureRunning();
-      this._sendDsp({ type: 'cycleSection' });
+      this.sectionIdx = (this.sectionIdx + 1) % SECTIONS.length;
+      this.barInPhrase = 0;
+      this.stepInBar = 0;
+      if (this.mix.bass > 0.1 && this.ctx) {
+        this._triggerDrumSample(this.buffers.crashLeft, this.ctx.currentTime, 0.86 * this.mix.bass, -0.35, 0);
+        this._triggerDrumSample(this.buffers.crashRight, this.ctx.currentTime, 0.86 * this.mix.bass, 0.35, 0);
+      }
+      this._updateHarmonyInfo();
     }
 
     async improviseProgression(bankKey = null) {
       await this._ensureRunning();
-      this._sendDsp({ type: 'improviseBank', bank: bankKey });
+      if (bankKey && HARMONIC_BANKS[bankKey]) {
+        this.bankKey = bankKey;
+      } else {
+        const nextIdx = (BANK_KEYS.indexOf(this.bankKey) + 1) % BANK_KEYS.length;
+        this.bankKey = BANK_KEYS[nextIdx];
+      }
+      this.barInPhrase = 0;
+      this.stepInBar = 0;
+      this._syncSpatialDelayToBpm(HARMONIC_BANKS[this.bankKey].bpm * this.tempoMultiplier);
+      this._updateHarmonyInfo();
     }
 
     async setStudioMix(mix = {}) {
       await this._ensureRunning();
-      this._sendDsp({
-        type: 'mix',
-        rain: mix.rain,
-        bass: mix.bass,
-        guitar: mix.guitar,
-        secret: mix.secret
-      });
+      if (typeof mix.rain === 'number') {
+        this.mix.rain = mix.rain;
+        if (this.rainGainNode && this.ctx) {
+          this.rainGainNode.gain.setTargetAtTime(mix.rain * 0.65, this.ctx.currentTime, 0.08);
+        }
+      }
+      if (typeof mix.bass === 'number') this.mix.bass = mix.bass;
+      if (typeof mix.guitar === 'number') this.mix.guitar = mix.guitar;
+      if (typeof mix.secret === 'number') this.mix.secret = mix.secret;
     }
 
     async setVinylState(state = {}) {
       await this._ensureRunning();
-      this._sendDsp({
-        type: 'vinylState',
-        ...state
-      });
+      if (typeof state.playing === 'boolean') this.vinylPlaying = state.playing;
+      if (typeof state.crackle === 'number' && this.vinylGainNode && this.ctx) {
+        this.vinylGainNode.gain.setTargetAtTime(state.crackle * 0.70, this.ctx.currentTime, 0.06);
+      }
+      if (typeof state.speed === 'number' && this.vinylSource && this.ctx) {
+        this.vinylSource.playbackRate.setTargetAtTime(Math.max(0.2, state.speed), this.ctx.currentTime, 0.05);
+      }
     }
 
     async setTapeState(state = {}) {
       await this._ensureRunning();
-      this._sendDsp({
-        type: 'tapeState',
-        ...state
-      });
+      if (state.mode) {
+        this.tapeMode = state.mode;
+        if ((state.mode === 'play' || state.mode === 'rew') && this.ctx) {
+          this.nextTapeTime = this.ctx.currentTime + 0.02;
+        }
+      }
+      if (state.side) {
+        this.tapeSide = state.side;
+        this.tapeStep = 0;
+        if (this.ctx) {
+          this.nextTapeTime = this.ctx.currentTime + 0.02;
+        }
+      }
     }
 
     async playFoley(kind = 'switch') {
@@ -1560,9 +1874,9 @@
         const osc = this.ctx.createOscillator();
         const g = this.ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.setValueAtTime(118, now);
         osc.frequency.exponentialRampToValueAtTime(34, now + 0.14);
-        g.gain.setValueAtTime(0.28, now);
+        g.gain.setValueAtTime(0.34, now);
         g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
         osc.connect(g);
         g.connect(this.foleyBus);
@@ -1573,9 +1887,9 @@
           const osc = this.ctx.createOscillator();
           const g = this.ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(idx === 0 ? 175 : 118, now + offset);
+          osc.frequency.setValueAtTime(idx === 0 ? 188 : 124, now + offset);
           osc.frequency.exponentialRampToValueAtTime(50, now + offset + 0.04);
-          g.gain.setValueAtTime(0.16, now + offset);
+          g.gain.setValueAtTime(0.22, now + offset);
           g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.045);
           osc.connect(g);
           g.connect(this.foleyBus);
@@ -1587,12 +1901,12 @@
         const bp = this.ctx.createBiquadFilter();
         const g = this.ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(140, now);
-        osc.frequency.exponentialRampToValueAtTime(320, now + 0.06);
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(330, now + 0.06);
         bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(750, now);
+        bp.frequency.setValueAtTime(760, now);
         bp.Q.value = 2.4;
-        g.gain.setValueAtTime(0.06, now);
+        g.gain.setValueAtTime(0.09, now);
         g.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
         osc.connect(bp);
         bp.connect(g);
@@ -1603,9 +1917,9 @@
         const osc = this.ctx.createOscillator();
         const g = this.ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(680, now);
-        osc.frequency.exponentialRampToValueAtTime(210, now + 0.025);
-        g.gain.setValueAtTime(0.08, now);
+        osc.frequency.setValueAtTime(690, now);
+        osc.frequency.exponentialRampToValueAtTime(215, now + 0.025);
+        g.gain.setValueAtTime(0.11, now);
         g.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
         osc.connect(g);
         g.connect(this.foleyBus);
