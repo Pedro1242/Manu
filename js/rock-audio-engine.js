@@ -1,8 +1,7 @@
 /**
- * RockAudioEngine v7.2 — Definición Cristalina de Estudio & Soporte Local (file://)
- * - Corrige el sonido opaco/"borroso": cuerda de acero brillante, corte de barro en 420 Hz,
- *   presencia en 2.4 kHz y gabinete abierto hasta 5.6 kHz.
- * - Puente ScriptProcessor de 0 entradas para ejecución inmediata en local (file://) y HTTP/HTTPS.
+ * RockAudioEngine v7.3 — Desbloqueo Universal de AudioContext & Puente Local file:// Activo
+ * - Garantiza resume() en todos los actos (Casete Acto IV, Consola Acto III, Vinilo Acto II y Cuerdas Acto I).
+ * - Conecta ConstantSourceNode silencioso al ScriptProcessor local para que Edge/Chrome no detengan el audio en file://.
  */
 (function (global) {
   'use strict';
@@ -199,7 +198,6 @@
           };
         }
 
-        // Resonancia muy sutil para no emborronar medios-graves
         this.bodyResonanceMix = 0.06;
         this.bodyMode1 = createBiquadBpf(145, 2.0, this.fs);
         this.bodyMode2 = createBiquadBpf(290, 2.2, this.fs);
@@ -409,11 +407,17 @@
             if (typeof msg.speed === 'number') this.targetVinylSpeed = msg.speed;
             break;
           case 'tapeState':
-            if (msg.mode) this.tapeMode = msg.mode;
+            if (msg.mode) {
+              this.tapeMode = msg.mode;
+              // Dispara la primera nota de inmediato al presionar PLAY o REW
+              if (msg.mode === 'play' || msg.mode === 'rew') {
+                this.tapeStepCounter = Math.floor(this.fs * 0.35);
+              }
+            }
             if (msg.side) {
               this.tapeSide = msg.side;
               this.tapeStep = 0;
-              this.tapeStepCounter = 0;
+              this.tapeStepCounter = Math.floor(this.fs * 0.35);
             }
             break;
         }
@@ -476,7 +480,6 @@
         const len = target.delayLen;
         const pickPos = Math.max(2, Math.floor(len * 0.19));
         const buf = target.buf;
-        // Brillo alto en el ataque de púa para nitidez inmediata
         const lpAlpha = Math.max(0.55, Math.min(0.90, brightness));
         let prev = 0;
 
@@ -703,7 +706,6 @@
             const idx = voice.writeIdx % effDelay;
             const rawSample = voice.buf[idx];
 
-            // Filtro Karplus-Strong nítido de 2 puntos: conserva armónicos de acero sin volverse opaco
             const stringAvg = (0.515 * rawSample + 0.485 * voice.prevAvg1) * voice.damping;
             voice.prevAvg1 = rawSample;
 
@@ -734,7 +736,6 @@
           strL[i] = (sumStrL + bodyColor) * 0.96;
           strR[i] = (sumStrR + bodyColor) * 0.96;
 
-          // Bajo eléctrico definido (con ataque de cuerda, sin bola de graves)
           let bassSample = 0;
           if (this.rhythmLevel > 0.002 && this.bassEnv > 0.0005) {
             this.bassFreq += (this.bassTargetFreq - this.bassFreq) * 0.006;
@@ -751,7 +752,6 @@
           if (bassL) bassL[i] = bassSample;
           if (bassR) bassR[i] = bassSample;
 
-          // Batería Rock Nítida
           let drumSampleL = 0;
           let drumSampleR = 0;
           if (this.rhythmLevel > 0.002) {
@@ -823,7 +823,6 @@
           if (drumL) drumL[i] = drumSampleL;
           if (drumR) drumR[i] = drumSampleR;
 
-          // Pad Armónico Claro (registro medio-alto para no ensuciar los graves)
           let padSampleL = 0;
           let padSampleR = 0;
           if (this.secretLevel > 0.004) {
@@ -861,7 +860,6 @@
           if (padL) padL[i] = padSampleL;
           if (padR) padR[i] = padSampleR;
 
-          // Ambiente
           const extEnergy = extL ? Math.abs(extL[i]) * 1.6 : 0;
           const transientEnergy = Math.min(
             1,
@@ -979,6 +977,17 @@
         looperMode: 'idle',
         loopEventCount: 0
       };
+
+      // Desbloqueo automático ante cualquier gesto en la ventana
+      if (typeof global.addEventListener === 'function') {
+        const unlock = () => {
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        };
+        global.addEventListener('pointerdown', unlock, { capture: true, passive: true });
+        global.addEventListener('keydown', unlock, { capture: true, passive: true });
+      }
     }
 
     _handleTelemetry(d) {
@@ -1004,8 +1013,21 @@
       }
     }
 
+    async _ensureRunning() {
+      await this.init();
+      if (this.ctx && this.ctx.state === 'suspended') {
+        await this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    }
+
     async init() {
-      if (this.isReady) return this.ctx;
+      if (this.isReady) {
+        if (this.ctx && this.ctx.state === 'suspended') {
+          await this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
       if (this.initPromise) return this.initPromise;
 
       this.initPromise = (async () => {
@@ -1017,7 +1039,7 @@
           await this.ctx.resume().catch(() => {});
         }
 
-        // 1. Matriz Estéreo Mid/Side -> Compresor Suave -> Limitador -> Analyser
+        // 1. Matriz Estéreo Mid/Side -> Compresor -> Limitador -> Analyser
         const msInput = this.ctx.createGain();
         const msSplitter = this.ctx.createChannelSplitter(2);
         const msMerger = this.ctx.createChannelMerger(2);
@@ -1077,7 +1099,7 @@
         this.masterBus.connect(this.masterAnalyser);
         this.masterAnalyser.connect(this.ctx.destination);
 
-        // 2. Sub-buses equilibrados
+        // 2. Sub-buses
         this.musicBus = this.ctx.createGain();
         this.musicBus.gain.value = 0.86;
 
@@ -1108,7 +1130,7 @@
         this.foleyBus.gain.value = 0.82;
         this.foleyBus.connect(msInput);
 
-        // 3. Reverberación de Estudio Corta y Limpia
+        // 3. Reverberación
         const studioConvolver = this.ctx.createConvolver();
         studioConvolver.buffer = this._buildRoomImpulse(1.15, 3.4);
 
@@ -1128,7 +1150,7 @@
 
         studioConvolver.connect(msInput);
 
-        // 4. Amplificación Nítida de Guitarra (Sin barro en 420 Hz ni doble pasa-bajos)
+        // 4. Amplificación Nítida de Guitarra
         this.preampGain = this.ctx.createGain();
         this.preampGain.gain.value = 2.6;
 
@@ -1172,7 +1194,7 @@
         cabLp.connect(this.musicBus);
         cabLp.connect(this.reverbSend);
 
-        // 4a. Stereo Analog Chorus sutil
+        // 4a. Stereo Analog Chorus
         const chorusDelayL = this.ctx.createDelay(0.1);
         const chorusDelayR = this.ctx.createDelay(0.1);
         chorusDelayL.delayTime.value = 0.014;
@@ -1243,7 +1265,7 @@
         this.delayNodeR.connect(ppMerger, 0, 1);
         ppMerger.connect(this.musicBus);
 
-        // 5. AudioWorklet (HTTP/HTTPS) o Puente ScriptProcessor de 0 entradas (file:// local)
+        // 5. AudioWorklet (HTTP/HTTPS) o Puente ScriptProcessor Activo (file:// local)
         let workletOk = false;
         if (this.ctx.audioWorklet && (!global.location || global.location.protocol !== 'file:')) {
           try {
@@ -1287,8 +1309,14 @@
       const CoreClass = createDspEngineClass();
       const core = new CoreClass(this.ctx.sampleRate, (msg) => this._handleTelemetry(msg));
 
-      // 0 entradas y 10 salidas evita que Edge/Chrome suspendan onaudioprocess en file://
-      const sp = this.ctx.createScriptProcessor(1024, 0, 10);
+      // Fuente silenciosa activa para que Edge/Chrome mantengan vivo onaudioprocess en file://
+      const silentSrc = this.ctx.createConstantSource();
+      silentSrc.offset.value = 0;
+      silentSrc.start();
+
+      const sp = this.ctx.createScriptProcessor(1024, 1, 10);
+      silentSrc.connect(sp);
+
       const splitter = this.ctx.createChannelSplitter(10);
 
       const mStr = this.ctx.createChannelMerger(2);
@@ -1384,6 +1412,9 @@
 
     setMuted(muted) {
       this.isMuted = Boolean(muted);
+      if (!this.isMuted && this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
       if (this.masterBus && this.ctx) {
         this.masterBus.gain.setTargetAtTime(this.isMuted ? 0 : 0.92, this.ctx.currentTime, 0.03);
       }
@@ -1424,7 +1455,7 @@
     }
 
     async setBodyResonance(mix = 0.06) {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({ type: 'bodyResonance', mix });
     }
 
@@ -1451,19 +1482,18 @@
     }
 
     async setPalmMute(enabled) {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({ type: 'palmMute', enabled: Boolean(enabled) });
     }
 
     async setStringBend(semitones = 0) {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({ type: 'bend', semitones });
     }
 
     async pluckString(freq = 164.81, options = {}) {
-      await this.init();
+      await this._ensureRunning();
       if (!this.ctx || this.isMuted) return;
-      if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => {});
 
       this._sendDsp({
         type: 'pluck',
@@ -1477,9 +1507,8 @@
     }
 
     async strumChord(freqs = [82.41, 123.47, 164.81, 196.00], spacingMs = 38, options = {}) {
-      await this.init();
+      await this._ensureRunning();
       if (!this.ctx || this.isMuted) return;
-      if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => {});
 
       this._sendDsp({
         type: 'strum',
@@ -1492,27 +1521,27 @@
     }
 
     async toggleLooperRecord() {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({ type: 'looperToggle' });
     }
 
     async clearLooper() {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({ type: 'looperClear' });
     }
 
     async cycleArrangementSection() {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({ type: 'cycleSection' });
     }
 
     async improviseProgression(bankKey = null) {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({ type: 'improviseBank', bank: bankKey });
     }
 
     async setStudioMix(mix = {}) {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({
         type: 'mix',
         rain: mix.rain,
@@ -1523,7 +1552,7 @@
     }
 
     async setVinylState(state = {}) {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({
         type: 'vinylState',
         ...state
@@ -1531,7 +1560,7 @@
     }
 
     async setTapeState(state = {}) {
-      await this.init();
+      await this._ensureRunning();
       this._sendDsp({
         type: 'tapeState',
         ...state
@@ -1539,9 +1568,8 @@
     }
 
     async playFoley(kind = 'switch') {
-      await this.init();
+      await this._ensureRunning();
       if (!this.ctx || this.isMuted || !this.foleyBus) return;
-      if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => {});
       const now = this.ctx.currentTime;
 
       if (kind === 'needle') {
