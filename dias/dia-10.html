@@ -3,47 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Día 10 — Nightmare &amp; Beyond | Edición Rock</title>
+  <title>10 de Diciembre • Nightmare &amp; Beyond | Edición Rock</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
   <style>
     :root {
-      --bg-void: #050408;
-      --bg-panel: rgba(13, 11, 20, 0.82);
-      --bg-card: rgba(18, 15, 28, 0.88);
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --accent-primary: #dc2626;
-      --accent-secondary: #d4af37;
-      --accent-glow: rgba(220, 38, 38, 0.42);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --font-display: 'Cinzel', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --d10-primary: #dc2626;
+      --d10-secondary: #d4af37;
+      --d10-glow: rgba(220, 38, 38, 0.42);
+      --d10-panel: rgba(13, 11, 22, 0.88);
+      --d10-card: rgba(18, 15, 30, 0.92);
+      --d10-border: rgba(255, 255, 255, 0.1);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg-void);
-      color: var(--text-main);
-      font-family: var(--font-sans);
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
-      min-height: 100vh;
-      background: var(--bg-void);
-      overflow-x: hidden;
-      overflow-y: auto;
+      padding-bottom: 135px;
     }
 
-    /* Fondo reactivo al audio */
-    #stage-canvas {
+    #stageCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -52,146 +41,55 @@
       pointer-events: none;
     }
 
-    .vignette-overlay {
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 25%, transparent 18%, rgba(4, 3, 7, 0.88) 100%),
-        linear-gradient(180deg, rgba(6, 5, 9, 0.72) 0%, rgba(6, 5, 9, 0.45) 50%, rgba(6, 5, 9, 0.94) 100%);
-      z-index: 1;
-      pointer-events: none;
+    .d10-section {
+      max-width: 960px;
+      margin: 0 auto 34px;
+      padding: 24px 20px;
+      border-radius: 24px;
+      background: var(--d10-panel);
+      border: 1px solid var(--d10-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(18px);
+      box-sizing: border-box;
     }
 
-    .page-wrapper {
-      position: relative;
-      z-index: 2;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 18px 20px 145px;
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
-    }
-
-    /* ================= BARRA SUPERIOR ================= */
-    .top-bar {
-      position: sticky;
-      top: 12px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 10px 18px;
-      background: rgba(11, 9, 18, 0.88);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-    }
-
-    .brand-cluster {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .back-link {
-      text-decoration: none;
-      color: var(--text-main);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 8px 13px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.22s ease;
-    }
-
-    .back-link:hover {
-      border-color: var(--accent-secondary);
-      background: rgba(255, 255, 255, 0.1);
-      transform: translateX(-2px);
-    }
-
-    .deathbat-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01));
-      border: 1px solid var(--accent-secondary);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 18px var(--accent-glow);
-      transition: all 0.5s ease;
-    }
-
-    .brand-titles h1 {
-      font-family: var(--font-display);
-      font-size: clamp(0.92rem, 1.6vw, 1.12rem);
-      letter-spacing: 0.14em;
-      color: var(--text-main);
-    }
-
-    .brand-titles span {
+    .d10-eyebrow {
       display: block;
-      font-size: 0.69rem;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--accent-secondary);
-    }
-
-    .nav-pills {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .nav-pill {
-      text-decoration: none;
-      appearance: none;
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
-      font-family: var(--font-sans);
+      text-align: center;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      color: var(--d10-secondary);
+      margin-bottom: 6px;
     }
 
-    .nav-pill:hover,
-    .nav-pill.active {
-      border-color: var(--accent-secondary);
-      background: rgba(212, 175, 55, 0.16);
-      color: var(--accent-secondary);
+    .d10-heading {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 8px;
     }
 
-    /* ================= HERO: ESCENARIO DEL ÁLBUM ================= */
-    .hero-stage {
+    .d10-lead {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+
+    /* ================= HERO ÁLBUM + VINILO 3D ================= */
+    .d10-hero-grid {
       display: grid;
-      grid-template-columns: 370px 1fr;
-      gap: 24px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 24px;
-      backdrop-filter: blur(22px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      grid-template-columns: 330px 1fr;
+      gap: 22px;
       align-items: center;
     }
 
-    .vinyl-showcase {
+    .d10-vinyl-showcase {
       position: relative;
       width: 100%;
       aspect-ratio: 1.32 / 1;
@@ -201,14 +99,14 @@
       perspective: 950px;
     }
 
-    .album-sleeve {
+    .d10-album-sleeve {
       position: relative;
       width: 64%;
       aspect-ratio: 1 / 1;
       border-radius: 14px;
       background: linear-gradient(145deg, #171422 0%, #08070c 100%);
       border: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.88), inset 0 0 30px var(--accent-glow);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.88), inset 0 0 30px var(--d10-glow);
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -219,22 +117,22 @@
       transition: transform 0.2s ease-out, box-shadow 0.5s ease;
     }
 
-    .album-sleeve svg {
+    .d10-album-sleeve svg {
       width: 68%;
       height: auto;
-      filter: drop-shadow(0 0 14px var(--accent-glow));
+      filter: drop-shadow(0 0 14px var(--d10-glow));
     }
 
-    .sleeve-caption {
+    .d10-sleeve-caption {
       margin-top: 8px;
-      font-family: var(--font-display);
-      font-size: 0.64rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.62rem;
       letter-spacing: 0.14em;
-      color: var(--accent-secondary);
+      color: var(--d10-secondary);
       text-transform: uppercase;
     }
 
-    .vinyl-disc {
+    .d10-vinyl-disc {
       position: absolute;
       right: 4%;
       width: 60%;
@@ -242,32 +140,32 @@
       border-radius: 50%;
       background:
         conic-gradient(from 45deg, transparent 0deg, rgba(255,255,255,0.08) 35deg, transparent 70deg, transparent 180deg, rgba(255,255,255,0.07) 215deg, transparent 250deg),
-        radial-gradient(circle at center, var(--accent-primary) 0%, #111 19%, #09090b 20%, #18181b 22%, #09090b 35%, #1f1f23 36%, #09090b 52%, #18181b 53%, #050507 100%);
+        radial-gradient(circle at center, var(--d10-primary) 0%, #111 19%, #09090b 20%, #18181b 22%, #09090b 35%, #1f1f23 36%, #09090b 52%, #18181b 53%, #050507 100%);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.12);
       z-index: 1;
       display: grid;
       place-items: center;
-      animation: spinVinyl 6.5s linear infinite;
+      animation: d10SpinVinyl 6.5s linear infinite;
       animation-play-state: paused;
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .vinyl-disc.spinning {
+    .d10-vinyl-disc.spinning {
       animation-play-state: running;
       transform: translateX(12px);
     }
 
-    .vinyl-disc::after {
+    .d10-vinyl-disc::after {
       content: '';
       width: 14%;
       height: 14%;
       border-radius: 50%;
-      background: var(--bg-void);
-      border: 2px solid var(--accent-secondary);
+      background: #050408;
+      border: 2px solid var(--d10-secondary);
     }
 
-    .tonearm {
+    .d10-tonearm {
       position: absolute;
       top: 6px;
       right: 6px;
@@ -280,7 +178,7 @@
       pointer-events: none;
     }
 
-    .tonearm::before {
+    .d10-tonearm::before {
       content: '';
       position: absolute;
       top: -4px;
@@ -289,10 +187,10 @@
       height: 20px;
       border-radius: 50%;
       background: radial-gradient(circle, #e2e8f0 20%, #475569 80%);
-      border: 1.5px solid var(--accent-secondary);
+      border: 1.5px solid var(--d10-secondary);
     }
 
-    .tonearm::after {
+    .d10-tonearm::after {
       content: '';
       position: absolute;
       top: 12px;
@@ -303,624 +201,662 @@
       border-radius: 3px;
     }
 
-    .tonearm.engaged {
+    .d10-tonearm.engaged {
       transform: rotate(24deg);
     }
 
-    @keyframes spinVinyl {
+    @keyframes d10SpinVinyl {
       from { transform: translateX(12px) rotate(0deg); }
       to { transform: translateX(12px) rotate(360deg); }
     }
 
-    .hero-right {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(220, 38, 38, 0.14);
-      border: 1px solid rgba(220, 38, 38, 0.45);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #fca5a5;
-    }
-
-    .hero-right h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
-      line-height: 1.2;
-      color: var(--text-main);
-    }
-
-    .hero-right p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      line-height: 1.6;
-    }
-
-    .track-grid {
+    .d10-track-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 4px;
+      margin-bottom: 12px;
     }
 
-    .track-card {
+    .d10-track-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--d10-border);
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
       text-align: left;
     }
 
-    .track-card:hover {
+    .d10-track-card:hover {
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(212, 175, 55, 0.45);
       transform: translateY(-2px);
     }
 
-    .track-card.active {
-      background: linear-gradient(135deg, var(--accent-glow), rgba(255, 255, 255, 0.04));
-      border-color: var(--accent-secondary);
-      box-shadow: 0 0 20px var(--accent-glow);
+    .d10-track-card.active {
+      background: linear-gradient(135deg, var(--d10-glow), rgba(255, 255, 255, 0.04));
+      border-color: var(--d10-secondary);
+      box-shadow: 0 0 18px var(--d10-glow);
     }
 
-    .track-card-info strong {
+    .d10-track-card strong {
       display: block;
-      font-size: 0.82rem;
-      color: var(--text-main);
+      font-size: 0.8rem;
+      color: #ffffff;
     }
 
-    .track-card-info small {
+    .d10-track-card small {
       display: block;
-      font-size: 0.68rem;
-      color: var(--text-muted);
+      font-size: 0.67rem;
+      color: #94a3b8;
     }
 
-    .track-eq {
+    .d10-track-eq {
       display: inline-flex;
       align-items: flex-end;
       gap: 2px;
-      height: 14px;
+      height: 13px;
       opacity: 0.25;
     }
 
-    .track-card.active .track-eq {
+    .d10-track-card.active .d10-track-eq {
       opacity: 1;
     }
 
-    .track-eq i {
+    .d10-track-eq i {
       display: block;
       width: 2.5px;
       height: 100%;
-      background: var(--accent-secondary);
+      background: var(--d10-secondary);
       border-radius: 2px;
-      animation: eqBounce 0.7s ease-in-out infinite alternate;
+      animation: d10EqBounce 0.7s ease-in-out infinite alternate;
       animation-play-state: paused;
     }
 
-    .track-eq i:nth-child(2) { animation-delay: 0.2s; }
-    .track-eq i:nth-child(3) { animation-delay: 0.4s; }
+    .d10-track-eq i:nth-child(2) { animation-delay: 0.2s; }
+    .d10-track-eq i:nth-child(3) { animation-delay: 0.4s; }
 
-    .track-card.active.playing .track-eq i {
+    .d10-track-card.active.playing .d10-track-eq i {
       animation-play-state: running;
     }
 
-    @keyframes eqBounce {
+    @keyframes d10EqBounce {
       from { transform: scaleY(0.25); }
       to { transform: scaleY(1); }
     }
 
-    .scroll-cue {
+    .d10-status-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-subtle);
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--d10-border);
       font-size: 0.78rem;
-      color: var(--accent-secondary);
+      color: var(--d10-secondary);
     }
 
-    /* ================= SECCIONES GENERALES ================= */
-    .section-block {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 12px;
-    }
-
-    .section-heading span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-secondary);
-      margin-bottom: 4px;
-    }
-
-    .section-heading h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2.3vw, 1.75rem);
-      letter-spacing: 0.06em;
-      color: var(--text-main);
-    }
-
-    /* Reveal al hacer scroll */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(28px) scale(0.985);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-on-scroll.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* ================= CAPÍTULO I: EL CUENTO DEL DÍA ================= */
-    .story-grid {
+    /* ================= CUENTO DEL DÍA ================= */
+    .d10-story-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
-    .story-chapter {
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 24px;
-      backdrop-filter: blur(18px);
+    .d10-story-card {
+      background: var(--d10-card);
+      border: 1px solid var(--d10-border);
+      border-radius: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.3s ease, transform 0.3s ease;
+      gap: 10px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .story-chapter:hover {
-      border-color: rgba(212, 175, 55, 0.45);
-      transform: translateY(-4px);
+    .d10-story-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.42);
     }
 
-    .chapter-badge {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      color: var(--accent-secondary);
+    .d10-act-tag {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--d10-secondary);
       text-transform: uppercase;
     }
 
-    .story-chapter h4 {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
-      color: var(--text-main);
+    .d10-story-card h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.05rem;
+      color: #ffffff;
       line-height: 1.35;
     }
 
-    .story-chapter p {
-      font-size: 0.92rem;
-      line-height: 1.72;
+    .d10-story-card p {
+      font-size: 0.89rem;
+      line-height: 1.68;
       color: #cbd5e1;
     }
 
-    .story-quote {
+    .d10-story-quote {
       margin-top: auto;
-      padding: 12px 14px;
-      border-left: 3px solid var(--accent-primary);
+      padding: 10px 12px;
+      border-left: 3px solid var(--d10-primary);
       background: rgba(255, 255, 255, 0.03);
       border-radius: 0 10px 10px 0;
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       font-style: italic;
-      color: var(--accent-secondary);
+      color: var(--d10-secondary);
     }
 
-    /* ================= CAPÍTULO II: ACTIVIDADES DE ROCK ================= */
-    .activities-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-    }
-
-    .activity-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 24px;
-      backdrop-filter: blur(18px);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .activity-card h4 {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .quiz-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .quiz-btn {
+    /* ================= BOTONES GENERALES ================= */
+    .d10-btn {
       appearance: none;
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-main);
-      padding: 13px 14px;
-      border-radius: 12px;
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-align: left;
+      border: 1px solid var(--d10-secondary);
+      background: linear-gradient(135deg, var(--d10-primary), #7f1d1d);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .quiz-btn:hover,
-    .quiz-btn.selected {
-      border-color: var(--accent-secondary);
-      background: linear-gradient(135deg, var(--accent-glow), rgba(255, 255, 255, 0.06));
-      transform: translateY(-2px);
-    }
-
-    .quiz-result-box {
-      padding: 16px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .quiz-result-box strong {
-      font-family: var(--font-display);
-      color: var(--accent-secondary);
-      font-size: 1rem;
-    }
-
-    .quiz-result-box p {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.55;
-    }
-
-    .action-btn {
-      appearance: none;
-      border: 1px solid var(--accent-secondary);
-      background: linear-gradient(135deg, var(--accent-primary), #7f1d1d);
-      color: #fff;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 10px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      width: fit-content;
-      transition: all 0.22s ease;
-    }
-
-    .action-btn:hover {
-      box-shadow: 0 0 22px var(--accent-glow);
+    .d10-btn:hover {
+      box-shadow: 0 0 20px var(--d10-glow);
       transform: translateY(-1px);
     }
 
-    /* Checklist Ritual Rock */
-    .ritual-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .ritual-item {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
+    .d10-btn-ghost {
+      appearance: none;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
       cursor: pointer;
-      font-size: 0.86rem;
-      color: var(--text-main);
       transition: all 0.2s ease;
     }
 
-    .ritual-item:hover {
-      border-color: rgba(212, 175, 55, 0.4);
+    .d10-btn-ghost:hover,
+    .d10-btn-ghost.active {
+      border-color: var(--d10-secondary);
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--d10-secondary);
     }
 
-    .ritual-item.done {
-      border-color: #34d399;
-      background: rgba(16, 185, 129, 0.1);
-      color: #a7f3d0;
-      text-decoration: line-through;
-    }
-
-    .ritual-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 1.5px solid var(--accent-secondary);
+    /* ================= ACTIVIDAD 1: SOUNDBOARD / PEDALERA ================= */
+    .d10-soundboard-grid {
       display: grid;
-      place-items: center;
-      font-size: 0.75rem;
-      flex-shrink: 0;
-    }
-
-    .ritual-item.done .ritual-check {
-      background: #10b981;
-      border-color: #10b981;
-      color: #050408;
-      font-weight: 900;
-    }
-
-    /* Pase VIP Backstage */
-    .vip-pass-box {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      background: linear-gradient(135deg, rgba(24, 18, 36, 0.92), rgba(10, 8, 16, 0.95));
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      border-radius: 20px;
-      padding: 24px;
-      align-items: center;
-    }
-
-    .vip-form {
-      display: flex;
-      flex-direction: column;
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
-    .vip-form textarea {
+    .d10-pad-btn {
+      appearance: none;
+      background: linear-gradient(145deg, #1b172b, #0e0c18);
+      border: 1.5px solid rgba(212, 175, 55, 0.28);
+      border-radius: 16px;
+      padding: 16px 14px;
+      color: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .d10-pad-btn:hover {
+      border-color: var(--d10-secondary);
+    }
+
+    .d10-pad-btn:active,
+    .d10-pad-btn.hit {
+      transform: scale(0.96);
+      border-color: #38bdf8;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+    }
+
+    .d10-pad-led {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #475569;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .d10-pad-btn.hit .d10-pad-led {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
+
+    .d10-pad-btn strong {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.92rem;
+      color: #f8fafc;
+    }
+
+    .d10-pad-btn span {
+      font-size: 0.77rem;
+      color: #94a3b8;
+    }
+
+    /* ================= ACTIVIDAD 2: ARMA TU SETLIST ================= */
+    .d10-setlist-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .d10-setlist-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .d10-slot-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--d10-card);
+      border: 1px solid var(--d10-border);
+    }
+
+    .d10-slot-row label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--d10-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .d10-slot-row select {
       width: 100%;
-      min-height: 84px;
-      resize: vertical;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(0, 0, 0, 0.45);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      padding: 12px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #0b0914;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
       outline: none;
     }
 
-    .vip-form textarea:focus {
-      border-color: var(--accent-secondary);
-    }
-
-    .vip-badge-preview {
-      position: relative;
-      border-radius: 16px;
+    .d10-ticket-preview {
+      border-radius: 18px;
       padding: 20px;
-      background: radial-gradient(circle at top right, var(--accent-glow), rgba(12, 10, 18, 0.96));
-      border: 1.5px dashed var(--accent-secondary);
+      background: radial-gradient(circle at top right, var(--d10-glow), rgba(11, 9, 18, 0.96));
+      border: 1.5px dashed var(--d10-secondary);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .vip-badge-header {
+    .d10-ticket-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      color: var(--accent-secondary);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: var(--d10-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 8px;
     }
 
-    .vip-badge-preview p {
-      font-size: 0.94rem;
-      line-height: 1.55;
-      color: #f8fafc;
-      font-style: italic;
-    }
-
-    /* ================= CAPÍTULO III: CUPONES CANJEABLES ================= */
-    .coupons-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .coupon-ticket {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      background: var(--bg-card);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 18px;
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .coupon-ticket:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
-    }
-
-    .coupon-body {
-      padding: 20px 22px;
+    .d10-ticket-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      border-right: 2px dashed rgba(212, 175, 55, 0.32);
-    }
-
-    .coupon-tag {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent-secondary);
-    }
-
-    .coupon-body h4 {
-      font-family: var(--font-display);
-      font-size: 1.06rem;
-      color: var(--text-main);
-    }
-
-    .coupon-body p {
+      gap: 7px;
       font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.55;
+      color: #f1f5f9;
     }
 
-    .coupon-stub {
-      width: 148px;
-      padding: 16px;
+    .d10-ticket-list li strong {
+      color: var(--d10-secondary);
+      margin-right: 6px;
+    }
+
+    /* ================= ACTIVIDAD 3: TRIVIA BACKSTAGE ================= */
+    .d10-trivia-card {
+      background: var(--d10-card);
+      border: 1px solid var(--d10-border);
+      border-radius: 18px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
+      gap: 14px;
+    }
+
+    .d10-trivia-meta {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--d10-secondary);
+    }
+
+    .d10-trivia-q {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+
+    .d10-trivia-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.02);
-      text-align: center;
     }
 
-    .coupon-code {
-      font-family: monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-    }
-
-    .redeem-btn {
+    .d10-opt-btn {
       appearance: none;
-      border: 1px solid var(--accent-secondary);
-      background: rgba(212, 175, 55, 0.15);
-      color: var(--accent-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 9px 12px;
-      border-radius: 10px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--d10-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
       cursor: pointer;
-      width: 100%;
       transition: all 0.2s ease;
     }
 
-    .redeem-btn:hover {
-      background: var(--accent-secondary);
-      color: #050408;
+    .d10-opt-btn:hover:not(:disabled) {
+      border-color: var(--d10-secondary);
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    .coupon-ticket.redeemed {
-      border-color: rgba(52, 211, 153, 0.5);
-    }
-
-    .coupon-ticket.redeemed .redeem-btn {
-      border-color: #34d399;
+    .d10-opt-btn.correct {
+      border-color: #10b981;
       background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
+      color: #a7f3d0;
+    }
+
+    .d10-opt-btn.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fecaca;
+    }
+
+    .d10-trivia-fact {
+      font-size: 0.85rem;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 11px 14px;
+      border-radius: 12px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    /* ================= ACTIVIDAD 4: RULETA CANCIÓN + PLAN ================= */
+    .d10-roulette-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .d10-wheel-wrap {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      margin: 0 auto;
+    }
+
+    .d10-wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid var(--d10-secondary);
+      z-index: 4;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
+    }
+
+    .d10-wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid var(--d10-secondary);
+      box-shadow: 0 0 30px var(--d10-glow);
+      background: conic-gradient(
+        #dc2626 0deg 60deg,
+        #2563eb 60deg 120deg,
+        #b45309 120deg 180deg,
+        #9333ea 180deg 240deg,
+        #334155 240deg 300deg,
+        #0284c7 300deg 360deg
+      );
+      transition: transform 3.8s cubic-bezier(0.15, 0.85, 0.18, 1);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .d10-wheel-center {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #090710;
+      border: 2px solid var(--d10-secondary);
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--d10-secondary);
+      z-index: 2;
+    }
+
+    .d10-roulette-card {
+      background: var(--d10-card);
+      border: 1px solid var(--d10-border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= ACTIVIDAD 5: PORTADAS Y FRASES DE VINILO ================= */
+    .d10-quotes-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .d10-quote-card {
+      background: var(--d10-card);
+      border: 1px solid var(--d10-border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .d10-quote-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .d10-quote-card.selected {
+      border-color: var(--d10-secondary);
+      background: linear-gradient(145deg, var(--d10-glow), rgba(14, 12, 24, 0.95));
+      box-shadow: 0 0 22px var(--d10-glow);
+    }
+
+    .d10-quote-card strong {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.85rem;
+      color: var(--d10-secondary);
+    }
+
+    .d10-quote-card blockquote {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+
+    .d10-quote-card small {
+      font-size: 0.77rem;
+      color: #94a3b8;
+    }
+
+    .d10-vinyl-customizer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--d10-border);
+    }
+
+    .d10-color-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .d10-color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .d10-color-dot.active {
+      transform: scale(1.2);
+      border-color: #ffffff;
+    }
+
+    .d10-note-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .d10-note-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(10, 8, 18, 0.92);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .d10-feedback-line {
+      font-size: 0.82rem;
+      color: #a5f3fc;
+      min-height: 18px;
+      margin-top: 6px;
     }
 
     /* ================= REPRODUCTOR FLOTANTE PERSISTENTE ================= */
-    .floating-player {
+    .d10-floating-player {
       position: fixed;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(1140px, calc(100% - 24px));
-      z-index: 40;
+      width: min(1040px, calc(100% - 20px));
+      z-index: 900;
       display: grid;
-      grid-template-columns: 270px 1fr 220px;
+      grid-template-columns: 240px 1fr 240px;
       align-items: center;
-      gap: 16px;
-      padding: 11px 18px;
-      background: rgba(10, 8, 17, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      gap: 14px;
+      padding: 10px 16px;
+      background: rgba(9, 7, 16, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.38);
       border-radius: 18px;
       backdrop-filter: blur(22px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9), 0 0 28px var(--accent-glow);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.92), 0 0 24px var(--d10-glow);
     }
 
-    .np-cluster {
+    .d10-np-info {
       min-width: 0;
     }
 
-    .np-cluster strong {
+    .d10-np-info strong {
       display: block;
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      color: var(--text-main);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.88rem;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .np-cluster span {
+    .d10-np-info span {
       display: block;
-      font-size: 0.72rem;
-      color: var(--accent-secondary);
+      font-size: 0.7rem;
+      color: var(--d10-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .transport-center {
+    .d10-transport-mid {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .transport-buttons {
+    .d10-transport-btns {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .ctrl-btn {
+    .d10-ctrl-btn {
       appearance: none;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--d10-border);
       background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      width: 34px;
-      height: 34px;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -928,31 +864,31 @@
       transition: all 0.2s ease;
     }
 
-    .ctrl-btn:hover {
-      border-color: var(--accent-secondary);
+    .d10-ctrl-btn:hover {
+      border-color: var(--d10-secondary);
       background: rgba(255, 255, 255, 0.14);
     }
 
-    .ctrl-btn.play-main {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, var(--accent-primary), #991b1b);
-      border-color: var(--accent-secondary);
-      box-shadow: 0 0 18px var(--accent-glow);
+    .d10-ctrl-btn.play-main {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--d10-primary), #991b1b);
+      border-color: var(--d10-secondary);
+      box-shadow: 0 0 16px var(--d10-glow);
     }
 
-    .scrubber-row {
+    .d10-scrubber {
       width: 100%;
       display: grid;
-      grid-template-columns: 40px 1fr 40px;
+      grid-template-columns: 38px 1fr 38px;
       align-items: center;
       gap: 8px;
-      font-size: 0.71rem;
-      color: var(--text-muted);
+      font-size: 0.7rem;
+      color: #94a3b8;
       font-variant-numeric: tabular-nums;
     }
 
-    input[type="range"] {
+    .d10-floating-player input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
@@ -963,365 +899,390 @@
       cursor: pointer;
     }
 
-    input[type="range"]::-webkit-slider-thumb {
+    .d10-floating-player input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: var(--accent-secondary);
-      box-shadow: 0 0 8px var(--accent-glow);
+      background: var(--d10-secondary);
       cursor: pointer;
     }
 
-    .volume-cluster {
+    .d10-vol-right {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .volume-cluster input[type="range"] {
-      width: 78px;
+    .d10-vol-right input[type="range"] {
+      width: 68px;
     }
 
-    .local-mp3-label {
-      padding: 5px 9px;
+    .d10-mp3-label {
+      padding: 5px 8px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      font-size: 0.68rem;
+      color: #cbd5e1;
+      font-size: 0.66rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .local-mp3-label:hover {
-      border-color: var(--accent-secondary);
-      color: var(--text-main);
-    }
-
-    @media (max-width: 920px) {
-      .hero-stage {
+    @media (max-width: 860px) {
+      .d10-hero-grid,
+      .d10-setlist-layout,
+      .d10-roulette-layout {
         grid-template-columns: 1fr;
       }
-      .vinyl-showcase {
-        max-width: 300px;
+      .d10-vinyl-showcase {
+        max-width: 280px;
         margin: 0 auto;
       }
-      .track-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .d10-track-grid,
+      .d10-story-grid,
+      .d10-soundboard-grid,
+      .d10-quotes-strip {
+        grid-template-columns: 1fr 1fr;
       }
-      .story-grid,
-      .activities-grid,
-      .vip-pass-box,
-      .coupons-grid {
+      .d10-floating-player {
         grid-template-columns: 1fr;
+        gap: 7px;
+        padding: 9px 12px;
       }
-      .floating-player {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        padding: 10px 14px;
-      }
-      .volume-cluster {
+      .d10-vol-right {
         justify-content: center;
       }
-      .page-wrapper {
+      body {
         padding-bottom: 185px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .d10-track-grid,
+      .d10-story-grid,
+      .d10-soundboard-grid,
+      .d10-trivia-opts,
+      .d10-quotes-strip {
+        grid-template-columns: 1fr;
+      }
+      .d10-note-row {
+        flex-direction: column;
       }
     }
   </style>
 </head>
 <body>
-  <canvas id="stage-canvas"></canvas>
-  <div class="vignette-overlay"></div>
 
-  <div class="page-wrapper">
-    <!-- Barra Superior -->
-    <header class="top-bar">
-      <div class="brand-cluster">
-        <a href="../index.html?calendario=1" class="back-link">&#8592; Volver</a>
-        <div class="deathbat-badge" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 64 40" fill="none">
-            <path d="M32 10C27 10 24 14 24 19C24 22 26 25 28 26V31H36V26C38 25 40 22 40 19C40 14 37 10 32 10Z" fill="#d4af37"/>
-            <path d="M24 16C16 10 6 12 2 18C8 18 12 21 14 25C17 22 21 22 24 23V16Z" fill="#dc2626"/>
-            <path d="M40 16C48 10 58 12 62 18C56 18 52 21 50 25C47 22 43 22 40 23V16Z" fill="#dc2626"/>
-          </svg>
-        </div>
-        <div class="brand-titles">
-          <h1>NIGHTMARE &amp; BEYOND</h1>
-          <span>Día 10 • Sobre 10 de 24 • Edición Especial Rock</span>
-        </div>
-      </div>
+  <canvas id="stageCanvas"></canvas>
+  <canvas id="cursedCanvas"></canvas>
 
-      <nav class="nav-pills">
-        <a href="#sec-cuento" class="nav-pill">El Cuento</a>
-        <a href="#sec-actividades" class="nav-pill">Actividades</a>
-        <a href="#sec-cupones" class="nav-pill">Cupones</a>
-        <button type="button" class="nav-pill" id="btn-eq">EQ: STUDIO</button>
-      </nav>
-    </header>
-
-    <!-- Hero Escenario Musical -->
-    <section class="hero-stage">
-      <div class="vinyl-showcase" id="vinyl-showcase">
-        <div class="album-sleeve" id="album-sleeve">
-          <svg viewBox="0 0 200 130" fill="none">
-            <path d="M100 34C86 34 76 45 76 60C76 70 81 78 88 82V98H112V82C119 78 124 70 124 60C124 45 114 34 100 34Z" stroke="#d4af37" stroke-width="3.5" fill="rgba(212,175,55,0.12)"/>
-            <circle cx="91" cy="58" r="5" fill="#dc2626"/>
-            <circle cx="109" cy="58" r="5" fill="#dc2626"/>
-            <path d="M95 72L100 66L105 72" stroke="#d4af37" stroke-width="2.5"/>
-            <path d="M76 50C50 26 20 30 6 52C24 50 36 58 42 72C52 62 64 62 76 66V50Z" fill="rgba(220,38,38,0.28)" stroke="#dc2626" stroke-width="2.5"/>
-            <path d="M124 50C150 26 180 30 194 52C176 50 164 58 158 72C148 62 136 62 124 66V50Z" fill="rgba(220,38,38,0.28)" stroke="#dc2626" stroke-width="2.5"/>
-          </svg>
-          <span class="sleeve-caption" id="sleeve-track-tag">PISTA 01 • NIGHTMARE</span>
-        </div>
-        <div class="vinyl-disc" id="vinyl-disc"></div>
-        <div class="tonearm" id="tonearm"></div>
-      </div>
-
-      <div class="hero-right">
-        <span class="hero-kicker">&#127928; Banda Sonora del Día 10</span>
-        <h2>Dale Play y recorre tu concierto privado</h2>
-        <p>
-          Hoy el calendario sube el volumen: elegí seis canciones de Avenged Sevenfold para acompañarte mientras lees el cuento de hoy, completas tus misiones de backstage y reclamas tus cupones especiales. El escenario de fondo cambia de color e intensidad con cada acorde.
-        </p>
-
-        <div class="track-grid" id="track-grid"></div>
-
-        <div class="scroll-cue">
-          <span id="audio-status-label">&#127911; Listo para reproducir</span>
-          <span>&#8595; Desliza para leer el cuento y abrir tus cupones</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAPÍTULO I: EL CUENTO DEL DÍA -->
-    <section class="section-block" id="sec-cuento">
-      <div class="section-heading">
-        <div>
-          <span>Capítulo I • Lectura Nocturna</span>
-          <h3>Crónica de una Noche Eléctrica</h3>
-        </div>
-      </div>
-
-      <div class="story-grid">
-        <article class="story-chapter reveal-on-scroll">
-          <span class="chapter-badge">Acto I • Las Primeras Campanadas</span>
-          <h4>Cuando el ruido del mundo se apaga</h4>
-          <p>
-            Había días en los que la ciudad parecía girar demasiado rápido, llena de pendientes, prisa y voces que nadie pidió escuchar. Pero bastaba con cruzar la puerta, ponerse los audífonos y dejar que sonara el primer golpe de batería para que todo alrededor cambiara de frecuencia.
-          </p>
-          <div class="story-quote">
-            “No hace falta escapar lejos cuando tienes la canción correcta y la compañía adecuada.”
-          </div>
-        </article>
-
-        <article class="story-chapter reveal-on-scroll">
-          <span class="chapter-badge">Acto II • Solos Bajo las Luces</span>
-          <h4>La magia de las guitarras gemelas</h4>
-          <p>
-            Como esos solos imposibles de Synyster Gates y Zacky Vengeance que parecen conversar entre sí en mitad de la tormenta, las mejores historias no se construyen en silencio: se arman con risas espontáneas, planes improvisados y esa complicidad que convierte una noche cualquiera en un recuerdo inolvidable.
-          </p>
-          <div class="story-quote">
-            “Incluso en medio de la oscuridad más intensa, siempre hay un acorde que enciende el escenario.”
-          </div>
-        </article>
-
-        <article class="story-chapter reveal-on-scroll">
-          <span class="chapter-badge">Acto III • Encore</span>
-          <h4>Diez sobres abiertos, catorce por descubrir</h4>
-          <p>
-            Hoy llegamos al sobre número diez de esta cuenta regresiva. Quería que este día tuviera tu energía: fuerte, auténtica, sin filtros y con el volumen al máximo. Porque cada día contigo tiene su propio ritmo, y este álbum es apenas la banda sonora de todo lo que nos falta por vivir.
-          </p>
-          <div class="story-quote">
-            “So far away nunca aplica cuando cada recuerdo nos acerca un poco más.”
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CAPÍTULO II: ACTIVIDADES DE ROCK -->
-    <section class="section-block" id="sec-actividades">
-      <div class="section-heading">
-        <div>
-          <span>Capítulo II • Zona Backstage</span>
-          <h3>Actividades Interactivas del Día</h3>
-        </div>
-      </div>
-
-      <div class="activities-grid">
-        <!-- Actividad 1: Oráculo Musical -->
-        <div class="activity-card reveal-on-scroll">
-          <h4>&#127926; ¿Qué himno de A7X define tu vibra hoy?</h4>
-          <p style="font-size: 0.87rem; color: var(--text-muted);">
-            Elige lo que más te provoca hacer esta noche y descubre qué pista del álbum está hecha para este instante:
-          </p>
-          <div class="quiz-options" id="quiz-options">
-            <button type="button" class="quiz-btn" data-track="0" data-msg="Noche intensa y sin miedo a nada: Nightmare entra con toda la fuerza para liberar el estrés del día.">
-              &#128293; Liberar adrenalina al máximo
-            </button>
-            <button type="button" class="quiz-btn" data-track="1" data-msg="Energía épica y velocidad pura: Afterlife mezcla cuerdas sinfónicas con un ritmo imparable.">
-              &#9889; Sentirme imparable y con energía
-            </button>
-            <button type="button" class="quiz-btn" data-track="2" data-msg="Actitud de reina absoluta: Hail to the King es tu marcha oficial hoy.">
-              &#128081; Modo reina / mandar en el plan
-            </button>
-            <button type="button" class="quiz-btn" data-track="5" data-msg="Momento íntimo y sincero: So Far Away baja las luces para disfrutar cada palabra.">
-              &#10024; Algo profundo, emotivo y tranquilo
-            </button>
-          </div>
-          <div class="quiz-result-box" id="quiz-result-box">
-            <strong>Selecciona una opción arriba</strong>
-            <p>Tu recomendación personalizada aparecerá aquí lista para reproducirse con un clic.</p>
-          </div>
-        </div>
-
-        <!-- Actividad 2: Checklist Ritual de Rock -->
-        <div class="activity-card reveal-on-scroll">
-          <h4>&#9989; Ritual de Concierto (<span id="ritual-counter">0/4</span>)</h4>
-          <p style="font-size: 0.87rem; color: var(--text-muted);">
-            Marca cada paso a medida que lo cumplas hoy:
-          </p>
-          <ul class="ritual-list" id="ritual-list">
-            <li class="ritual-item" data-id="r1"><span class="ritual-check"></span>Subir el volumen y escuchar al menos una pista completa</li>
-            <li class="ritual-item" data-id="r2"><span class="ritual-check"></span>Leer los tres actos del cuento del Día 10</li>
-            <li class="ritual-item" data-id="r3"><span class="ritual-check"></span>Elegir qué canción pondremos primero en nuestra próxima salida</li>
-            <li class="ritual-item" data-id="r4"><span class="ritual-check"></span>Canjear al menos uno de tus cupones VIP de abajo</li>
-          </ul>
-        </div>
-
-        <!-- Actividad 3: Pase VIP Personalizable -->
-        <div class="vip-pass-box reveal-on-scroll">
-          <div class="vip-form">
-            <span class="chapter-badge">&#127915; Pase All-Access • Día 10</span>
-            <h4 style="font-family: var(--font-display); font-size: 1.15rem;">Escribe tu nota o antojo de backstage</h4>
-            <p style="font-size: 0.86rem; color: var(--text-muted);">
-              Deja escrito qué canción quieres que te dedique o qué plan quieres hacer cuando nos veamos. Queda grabado en tu pase:
-            </p>
-            <textarea id="vip-note-input" placeholder="Ej: Hoy quiero escuchar So Far Away contigo y pedir algo rico para cenar..."></textarea>
-            <button type="button" class="action-btn" id="btn-save-vip">Sellar en mi Pase VIP</button>
-          </div>
-
-          <div class="vip-badge-preview">
-            <div class="vip-badge-header">
-              <span>ALL ACCESS • VIP PASS</span>
-              <span>SOBRE #10</span>
-            </div>
-            <strong style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-main);">
-              INVITADA DE HONOR • NIGHTMARE TOUR
-            </strong>
-            <p id="vip-note-display">
-              “Aún sin mensaje escrito. Usa el recuadro de la izquierda para sellar tu nota de hoy.”
-            </p>
-            <span style="font-size: 0.72rem; color: var(--accent-secondary); letter-spacing: 0.1em; text-transform: uppercase;">
-              &#9733; Acceso ilimitado a música, abrazos y cupones
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAPÍTULO III: CUPONES CANJEABLES -->
-    <section class="section-block" id="sec-cupones">
-      <div class="section-heading">
-        <div>
-          <span>Capítulo III • Recompensas del Día 10</span>
-          <h3>Tus Cupones Canjeables</h3>
-        </div>
-      </div>
-
-      <div class="coupons-grid" id="coupons-grid">
-        <article class="coupon-ticket reveal-on-scroll" data-coupon="c1">
-          <div class="coupon-body">
-            <span class="coupon-tag">Ticket #01 • Control Total</span>
-            <h4>Noche de DJ Absoluta</h4>
-            <p>Tú eliges toda la playlist, el volumen y el ambiente de la noche. Yo me encargo de las bebidas y los snacks sin que tengas que mover un dedo.</p>
-          </div>
-          <div class="coupon-stub">
-            <span class="coupon-code">A7X-DAY10-01</span>
-            <button type="button" class="redeem-btn">Canjear</button>
-          </div>
-        </article>
-
-        <article class="coupon-ticket reveal-on-scroll" data-coupon="c2">
-          <div class="coupon-body">
-            <span class="coupon-tag">Ticket #02 • Antojo VIP</span>
-            <h4>Vale por tu Comida o Postre Favorito</h4>
-            <p>Canjeable al instante por lo que más se te antoje hoy o en nuestra próxima cita. Sin preguntas ni excusas.</p>
-          </div>
-          <div class="coupon-stub">
-            <span class="coupon-code">A7X-DAY10-02</span>
-            <button type="button" class="redeem-btn">Canjear</button>
-          </div>
-        </article>
-
-        <article class="coupon-ticket reveal-on-scroll" data-coupon="c3">
-          <div class="coupon-body">
-            <span class="coupon-tag">Ticket #03 • Escapada</span>
-            <h4>Pase Libre para Plan Improvisado</h4>
-            <p>Cuando quieras salir a dar una vuelta nocturna escuchando música en el camino, activas este pase y salimos.</p>
-          </div>
-          <div class="coupon-stub">
-            <span class="coupon-code">A7X-DAY10-03</span>
-            <button type="button" class="redeem-btn">Canjear</button>
-          </div>
-        </article>
-
-        <article class="coupon-ticket reveal-on-scroll" data-coupon="c4">
-          <div class="coupon-body">
-            <span class="coupon-tag">Ticket #04 • Encore</span>
-            <h4>Maratón &amp; Masaje Anti-Estrés</h4>
-            <p>Para apagar el mundo después de un día pesado: serie o concierto de fondo y toda mi atención dedicada a consentirte.</p>
-          </div>
-          <div class="coupon-stub">
-            <span class="coupon-code">A7X-DAY10-04</span>
-            <button type="button" class="redeem-btn">Canjear</button>
-          </div>
-        </article>
-      </div>
-    </section>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">🎸</div>
+    <div class="floating-icon icon-2">✦</div>
+    <div class="floating-icon icon-3">🎧</div>
+    <div class="floating-icon icon-4">⚡</div>
   </div>
 
-  <!-- Reproductor Flotante Persistente -->
-  <footer class="floating-player">
-    <div class="np-cluster">
-      <strong id="np-title">01. Nightmare</strong>
-      <span id="np-artist">Avenged Sevenfold • Nightmare (2010)</span>
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
     </div>
 
-    <div class="transport-center">
-      <div class="transport-buttons">
-        <button type="button" class="ctrl-btn" id="btn-prev" title="Anterior">&#9664;&#9664;</button>
-        <button type="button" class="ctrl-btn play-main" id="btn-play" title="Reproducir / Pausar">&#9654;</button>
-        <button type="button" class="ctrl-btn" id="btn-next" title="Siguiente">&#9654;&#9654;</button>
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Avatar"
+        />
       </div>
-      <div class="scrubber-row">
-        <span id="time-current">00:00</span>
-        <input type="range" id="seek-bar" min="0" max="1000" value="0" />
-        <span id="time-total">00:00</span>
+      <span class="day-eyebrow">10 de Diciembre • Día 10</span>
+      <h1 class="day-title">Nightmare &amp; Beyond</h1>
+      <p class="day-intro-lead">
+        Dale play al álbum y recorre este espacio armado con buena música, un cuento nocturno, cinco actividades interactivas de rock y tus cupones del día 🎸
+      </p>
+    </header>
+
+    <!-- REPRODUCTOR VISUAL CON VINILO 3D -->
+    <section class="d10-section" aria-label="Álbum del día">
+      <div class="d10-hero-grid">
+        <div class="d10-vinyl-showcase" id="d10VinylShowcase">
+          <div class="d10-album-sleeve" id="d10AlbumSleeve">
+            <svg viewBox="0 0 200 130" fill="none">
+              <path d="M100 34C86 34 76 45 76 60C76 70 81 78 88 82V98H112V82C119 78 124 70 124 60C124 45 114 34 100 34Z" stroke="#d4af37" stroke-width="3.5" fill="rgba(212,175,55,0.12)"/>
+              <circle cx="91" cy="58" r="5" fill="#dc2626"/>
+              <circle cx="109" cy="58" r="5" fill="#dc2626"/>
+              <path d="M95 72L100 66L105 72" stroke="#d4af37" stroke-width="2.5"/>
+              <path d="M76 50C50 26 20 30 6 52C24 50 36 58 42 72C52 62 64 62 76 66V50Z" fill="rgba(220,38,38,0.28)" stroke="#dc2626" stroke-width="2.5"/>
+              <path d="M124 50C150 26 180 30 194 52C176 50 164 58 158 72C148 62 136 62 124 66V50Z" fill="rgba(220,38,38,0.28)" stroke="#dc2626" stroke-width="2.5"/>
+            </svg>
+            <span class="d10-sleeve-caption" id="d10SleeveTag">PISTA 01 • NIGHTMARE</span>
+          </div>
+          <div class="d10-vinyl-disc" id="d10VinylDisc"></div>
+          <div class="d10-tonearm" id="d10Tonearm"></div>
+        </div>
+
+        <div>
+          <span class="d10-eyebrow" style="text-align:left;">Banda Sonora • Avenged Sevenfold</span>
+          <h2 style="font-family:'Cinzel',serif; font-size:1.35rem; color:#fff; margin-bottom:12px;">
+            Elige una pista y deja que suene mientras bajas
+          </h2>
+          <div class="d10-track-grid" id="d10TrackGrid"></div>
+          <div class="d10-status-bar">
+            <span id="d10AudioStatus">🎧 Listo para reproducir</span>
+            <span>↓ Desliza para explorar el cuento y las 5 actividades</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EL CUENTO DEL DÍA -->
+    <section class="d10-section" aria-label="Cuento del día">
+      <span class="d10-eyebrow">Relato Nocturno • Día 10</span>
+      <h2 class="d10-heading">Crónica de una Noche Eléctrica</h2>
+      <p class="d10-lead">
+        Una historia corta para leer con los audífonos puestos mientras avanza el disco.
+      </p>
+
+      <div class="d10-story-grid">
+        <article class="d10-story-card">
+          <span class="d10-act-tag">Acto I • Primeras Campanadas</span>
+          <h3>Cuando el ruido de afuera se apaga</h3>
+          <p>
+            Hay días en los que la rutina va demasiado rápido, llena de pendientes, tráfico y ruido innecesario. Pero basta ponerse los audífonos y dejar que entre el primer golpe de batería para que todo cambie de frecuencia.
+          </p>
+          <div class="d10-story-quote">
+            “No hace falta ir muy lejos para cambiar de aire cuando tienes la canción correcta.”
+          </div>
+        </article>
+
+        <article class="d10-story-card">
+          <span class="d10-act-tag">Acto II • Guitarras Gemelas</span>
+          <h3>El ritmo de los buenos momentos</h3>
+          <p>
+            Como esos solos de Synyster Gates y Zacky Vengeance que se responden en mitad de la canción, los mejores planes suelen ser los más espontáneos: buena música en el camino, charlas sin afán y risas que salen solas.
+          </p>
+          <div class="d10-story-quote">
+            “Incluso en medio de la tormenta más intensa, siempre hay un acorde que enciende el escenario.”
+          </div>
+        </article>
+
+        <article class="d10-story-card">
+          <span class="d10-act-tag">Acto III • Encore</span>
+          <h3>Diez sobres abiertos, catorce por delante</h3>
+          <p>
+            Hoy se abre el sobre diez de este calendario. La idea de este día era simple: armar un espacio con tu vibra, auténtico, sin adornos de más y con el volumen arriba para disfrutarlo a tu ritmo.
+          </p>
+          <div class="d10-story-quote">
+            “Cada día suma su propia pista a la colección.”
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 1: PEDALERA DE SONIDOS & EFECTOS -->
+    <section class="d10-section" aria-label="Pedalera de efectos">
+      <span class="d10-eyebrow">Actividad 01 • Consola en Vivo</span>
+      <h2 class="d10-heading">Pedalera de Sonidos &amp; Efectos</h2>
+      <p class="d10-lead">
+        Toca cualquiera de los pads estilo amplificador para disparar efectos de concierto en tiempo real mientras suena la música.
+      </p>
+
+      <div class="d10-soundboard-grid" id="d10Soundboard">
+        <button type="button" class="d10-pad-btn" data-fx="bell">
+          <span class="d10-pad-led"></span>
+          <strong>01. Campana Nightmare</strong>
+          <span>Campanada metálica grave de intro</span>
+        </button>
+        <button type="button" class="d10-pad-btn" data-fx="riff">
+          <span class="d10-pad-led"></span>
+          <strong>02. Riff Drop D</strong>
+          <span>Acorde de guitarra distorsionada</span>
+        </button>
+        <button type="button" class="d10-pad-btn" data-fx="crash">
+          <span class="d10-pad-led"></span>
+          <strong>03. Crash The Rev</strong>
+          <span>Golpe de platillo explosivo</span>
+        </button>
+        <button type="button" class="d10-pad-btn" data-fx="solo">
+          <span class="d10-pad-led"></span>
+          <strong>04. Solo Synyster</strong>
+          <span>Nota aguda con vibrato de guitarra</span>
+        </button>
+        <button type="button" class="d10-pad-btn" data-fx="crowd">
+          <span class="d10-pad-led"></span>
+          <strong>05. Estadio en Vivo</strong>
+          <span>Ovación de público en concierto</span>
+        </button>
+        <button type="button" class="d10-pad-btn" data-fx="bassdrop">
+          <span class="d10-pad-led"></span>
+          <strong>06. Sub-Bass Drop</strong>
+          <span>Impacto profundo de escenario</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 2: ARMA TU SETLIST DE 5 CANCIONES -->
+    <section class="d10-section" aria-label="Arma tu setlist">
+      <span class="d10-eyebrow">Actividad 02 • Tu Selección Oficial</span>
+      <h2 class="d10-heading">Arma tu Setlist de 5 Canciones</h2>
+      <p class="d10-lead">
+        Ordena las canciones del álbum según el momento y genera tu boleto personalizado de gira.
+      </p>
+
+      <div class="d10-setlist-layout">
+        <div class="d10-setlist-slots" id="d10SetlistSlots"></div>
+
+        <div class="d10-ticket-preview">
+          <div class="d10-ticket-header">
+            <span>SETLIST TOUR • DÍA 10</span>
+            <span>PASE OFICIAL</span>
+          </div>
+          <ol class="d10-ticket-list" id="d10TicketList"></ol>
+          <button type="button" class="d10-btn" id="d10SaveSetlistBtn">Generar y Guardar Boleto</button>
+          <div class="d10-feedback-line" id="d10SetlistFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 3: TRIVIA BACKSTAGE A7X -->
+    <section class="d10-section" aria-label="Trivia Backstage">
+      <span class="d10-eyebrow">Actividad 03 • Reto Rockero</span>
+      <h2 class="d10-heading">Trivia Backstage: Avenged Sevenfold</h2>
+      <p class="d10-lead">
+        5 preguntas rápidas sobre la banda para desbloquear datos curiosos y tu rango de concierto.
+      </p>
+
+      <div class="d10-trivia-card" id="d10TriviaCard">
+        <div class="d10-trivia-meta">
+          <span id="d10TriviaStep">Pregunta 1 de 5</span>
+          <span id="d10TriviaScore">Aciertos: 0</span>
+        </div>
+        <div class="d10-trivia-q" id="d10TriviaQuestion"></div>
+        <div class="d10-trivia-opts" id="d10TriviaOptions"></div>
+        <div class="d10-trivia-fact" id="d10TriviaFact"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="d10-btn" id="d10TriviaNextBtn" style="display:none;">Siguiente pregunta →</button>
+          <button type="button" class="d10-btn-ghost" id="d10TriviaRestartBtn" style="display:none;">Reiniciar trivia</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 4: RULETA CANCIÓN + PLAN RELAJADO -->
+    <section class="d10-section" aria-label="Ruleta de canción y plan">
+      <span class="d10-eyebrow">Actividad 04 • Azar Musical</span>
+      <h2 class="d10-heading">Ruleta: Canción + Plan Relajado</h2>
+      <p class="d10-lead">
+        Gira la ruleta para que el álbum elija una pista al azar junto con una idea tranquila para el día o la próxima salida.
+      </p>
+
+      <div class="d10-roulette-layout">
+        <div class="d10-wheel-wrap">
+          <div class="d10-wheel-pointer"></div>
+          <div class="d10-wheel-disc" id="d10WheelDisc">
+            <div class="d10-wheel-center">A7X</div>
+          </div>
+        </div>
+
+        <div class="d10-roulette-card">
+          <span class="d10-act-tag" id="d10RouletteTag">Listo para girar</span>
+          <h3 style="font-family:'Cinzel',serif; font-size:1.15rem; color:#fff;" id="d10RouletteTitle">
+            ¿Qué canción sale hoy?
+          </h3>
+          <p style="font-size:0.9rem; color:#cbd5e1; line-height:1.55;" id="d10RouletteDesc">
+            Presiona el botón para girar el disco y descubrir qué tema y qué plan te tocan.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="d10-btn" id="d10SpinBtn">🎡 Girar Ruleta</button>
+            <button type="button" class="d10-btn-ghost" id="d10PlaySpinTrackBtn" style="display:none;">▶ Escuchar pista elegida</button>
+          </div>
+          <div class="d10-feedback-line" id="d10RouletteFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 5: SELECTOR DE PORTADAS Y FRASES DE VINILO -->
+    <section class="d10-section" aria-label="Frases y color de vinilo">
+      <span class="d10-eyebrow">Actividad 05 • Edición Coleccionista</span>
+      <h2 class="d10-heading">Portadas, Frases &amp; Color del Vinilo</h2>
+      <p class="d10-lead">
+        Elige la frase que más te guste del álbum, personaliza el color del disco de arriba y deja tu comentario guardado.
+      </p>
+
+      <div class="d10-quotes-strip" id="d10QuotesStrip"></div>
+
+      <div class="d10-vinyl-customizer">
+        <span style="font-size:0.82rem; font-weight:700; color:#e2e8f0;">Acabado del vinilo:</span>
+        <div class="d10-color-dots" id="d10VinylColors">
+          <button type="button" class="d10-color-dot active" data-color="#dc2626" data-label="Rojo Carmesí" style="background:#dc2626;" title="Rojo Carmesí"></button>
+          <button type="button" class="d10-color-dot" data-color="#d4af37" data-label="Dorado Edición Especial" style="background:#d4af37;" title="Dorado"></button>
+          <button type="button" class="d10-color-dot" data-color="#2563eb" data-label="Azul Eléctrico" style="background:#2563eb;" title="Azul Eléctrico"></button>
+          <button type="button" class="d10-color-dot" data-color="#9333ea" data-label="Púrpura Neón" style="background:#9333ea;" title="Púrpura"></button>
+          <button type="button" class="d10-color-dot" data-color="#e2e8f0" data-label="Mármol Blanco" style="background:#e2e8f0;" title="Mármol Blanco"></button>
+        </div>
+        <span style="font-size:0.78rem; color:var(--d10-secondary);" id="d10VinylColorName">Rojo Carmesí</span>
+      </div>
+
+      <div class="d10-note-row">
+        <input type="text" id="d10QuoteNoteInput" placeholder="Escribe qué te transmite esa canción o frase..." maxlength="160" />
+        <button type="button" class="d10-btn" id="d10SaveQuoteBtn">Guardar recuerdo</button>
+      </div>
+      <div class="d10-feedback-line" id="d10QuoteFeedback"></div>
+    </section>
+
+    <!-- CUPONERA OFICIAL DEL CALENDARIO -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA / PISTA DEL DÍA 10 PARA EL 24 -->
+    <div id="dailyQuestionBox" data-day-id="dia-10"></div>
+  </main>
+
+  <!-- REPRODUCTOR FLOTANTE PERSISTENTE -->
+  <footer class="d10-floating-player">
+    <div class="d10-np-info">
+      <strong id="d10NpTitle">01. Nightmare</strong>
+      <span id="d10NpArtist">Avenged Sevenfold • Nightmare (2010)</span>
+    </div>
+
+    <div class="d10-transport-mid">
+      <div class="d10-transport-btns">
+        <button type="button" class="d10-ctrl-btn" id="d10BtnPrev" title="Pista anterior">&#9664;&#9664;</button>
+        <button type="button" class="d10-ctrl-btn play-main" id="d10BtnPlay" title="Reproducir / Pausar">&#9654;</button>
+        <button type="button" class="d10-ctrl-btn" id="d10BtnNext" title="Siguiente pista">&#9654;&#9654;</button>
+      </div>
+      <div class="d10-scrubber">
+        <span id="d10TimeCur">00:00</span>
+        <input type="range" id="d10SeekBar" min="0" max="1000" value="0" />
+        <span id="d10TimeTot">00:00</span>
       </div>
     </div>
 
-    <div class="volume-cluster">
-      <label class="local-mp3-label" title="Cargar archivo .mp3 manual">
+    <div class="d10-vol-right">
+      <button type="button" class="d10-btn-ghost" id="d10BtnEq" style="padding:4px 8px; font-size:0.65rem;">EQ: STUDIO</button>
+      <label class="d10-mp3-label" title="Cargar archivo .mp3 local">
         &#128194; MP3
-        <input type="file" id="manual-mp3-input" accept="audio/*" hidden />
+        <input type="file" id="d10ManualMp3" accept="audio/*" hidden />
       </label>
-      <span style="font-size: 0.7rem; color: var(--text-muted);">VOL</span>
-      <input type="range" id="volume-bar" min="0" max="1" step="0.01" value="0.92" />
+      <input type="range" id="d10VolBar" min="0" max="1" step="0.01" value="0.92" />
     </div>
   </footer>
 
-  <audio id="audio-player" preload="auto"></audio>
+  <audio id="d10AudioPlayer" preload="auto"></audio>
 
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
   <script>
-    (function () {
+    window.addEventListener('DOMContentLoaded', () => {
       'use strict';
 
       // =========================================================================
-      // 1. PISTAS DEL ÁLBUM Y PALETAS DE CONCIERTO
+      // 1. PISTAS DEL ÁLBUM Y MOTOR DE AUDIO
       // =========================================================================
       const ALBUM_TRACKS = [
         {
@@ -1330,7 +1291,10 @@
           album: 'Nightmare (2010)',
           sources: ['../assets/audio/01-nightmare.mp3', '../audio/01-nightmare.mp3', '../assets/audio/nightmare.mp3'],
           durationHint: 374,
-          theme: { primary: '#dc2626', secondary: '#d4af37', glow: 'rgba(220, 38, 38, 0.44)' }
+          theme: { primary: '#dc2626', secondary: '#d4af37', glow: 'rgba(220, 38, 38, 0.44)' },
+          plan: 'Modo desconexión total: audífonos, volumen arriba y cero estrés del día.',
+          quoteEn: '“Fight, not to fail, not to fall, or you’ll end up like the others.”',
+          quoteEs: 'Luchar para no caer ni rendirse.'
         },
         {
           id: '02',
@@ -1338,7 +1302,10 @@
           album: 'Avenged Sevenfold (2007)',
           sources: ['../assets/audio/02-afterlife.mp3', '../audio/02-afterlife.mp3', '../assets/audio/afterlife.mp3'],
           durationHint: 352,
-          theme: { primary: '#2563eb', secondary: '#38bdf8', glow: 'rgba(56, 189, 248, 0.40)' }
+          theme: { primary: '#2563eb', secondary: '#38bdf8', glow: 'rgba(56, 189, 248, 0.40)' },
+          plan: 'Control absoluto de la playlist en el próximo trayecto en ruta.',
+          quoteEn: '“Like walking into a dream, so unlike what you’ve seen.”',
+          quoteEs: 'Como entrar en un sueño distinto a todo lo visto.'
         },
         {
           id: '03',
@@ -1346,7 +1313,10 @@
           album: 'Hail to the King (2013)',
           sources: ['../assets/audio/03-hail-to-the-king.mp3', '../audio/03-hail-to-the-king.mp3', '../assets/audio/hail-to-the-king.mp3'],
           durationHint: 305,
-          theme: { primary: '#b45309', secondary: '#fbbf24', glow: 'rgba(251, 191, 36, 0.42)' }
+          theme: { primary: '#b45309', secondary: '#fbbf24', glow: 'rgba(251, 191, 36, 0.42)' },
+          plan: 'Tú eliges el lugar y lo que se pide de comer en la próxima salida.',
+          quoteEn: '“Stand in the sun, hail to the King.”',
+          quoteEs: 'Firme bajo la luz, con toda la actitud.'
         },
         {
           id: '04',
@@ -1354,7 +1324,10 @@
           album: 'City of Evil (2005)',
           sources: ['../assets/audio/04-bat-country.mp3', '../audio/04-bat-country.mp3', '../assets/audio/bat-country.mp3'],
           durationHint: 313,
-          theme: { primary: '#9333ea', secondary: '#f43f5e', glow: 'rgba(147, 51, 234, 0.44)' }
+          theme: { primary: '#9333ea', secondary: '#f43f5e', glow: 'rgba(147, 51, 234, 0.44)' },
+          plan: 'Vuelta improvisada por algo rico y buena charla sin mirar el reloj.',
+          quoteEn: '“Caught here in a fiery blaze, won’t lose my will to stay.”',
+          quoteEs: 'En medio de la intensidad, sin perder las ganas de seguir.'
         },
         {
           id: '05',
@@ -1362,7 +1335,10 @@
           album: 'Nightmare (2010)',
           sources: ['../assets/audio/05-buried-alive.mp3', '../audio/05-buried-alive.mp3', '../assets/audio/buried-alive.mp3'],
           durationHint: 404,
-          theme: { primary: '#475569', secondary: '#e2e8f0', glow: 'rgba(148, 163, 184, 0.38)' }
+          theme: { primary: '#475569', secondary: '#e2e8f0', glow: 'rgba(148, 163, 184, 0.38)' },
+          plan: 'Tarde relajada de serie, película o música tranquila sin afanes.',
+          quoteEn: '“Take the time just to listen when the voices screaming are much too loud.”',
+          quoteEs: 'Tomarse un respiro para escuchar cuando todo alrededor hace demasiado ruido.'
         },
         {
           id: '06',
@@ -1370,7 +1346,10 @@
           album: 'Nightmare (2010)',
           sources: ['../assets/audio/06-so-far-away.mp3', '../audio/06-so-far-away.mp3', '../assets/audio/so-far-away.mp3'],
           durationHint: 326,
-          theme: { primary: '#0284c7', secondary: '#fde047', glow: 'rgba(253, 224, 71, 0.36)' }
+          theme: { primary: '#0284c7', secondary: '#fde047', glow: 'rgba(253, 224, 71, 0.36)' },
+          plan: 'Intercambio de canciones favoritas para armar una playlist compartida.',
+          quoteEn: '“Time still turns the pages of the book it’s burned.”',
+          quoteEs: 'El tiempo sigue pasando las páginas de cada historia.'
         }
       ];
 
@@ -1378,8 +1357,8 @@
       let sourceAttemptIdx = 0;
       let mp3Available = false;
       let burstEnergy = 0;
+      let customVinylCoreColor = null;
 
-      // Web Audio API
       let audioCtx = null;
       let analyser = null;
       let freqBins = null;
@@ -1394,24 +1373,24 @@
         { name: 'EQ: VOCAL FOCUS', bass: -1.5, vocal: 6.5 }
       ];
 
-      const audio = document.getElementById('audio-player');
-      const canvas = document.getElementById('stage-canvas');
+      const audio = document.getElementById('d10AudioPlayer');
+      const canvas = document.getElementById('stageCanvas');
       const ctx2d = canvas.getContext('2d');
 
-      const trackGridEl = document.getElementById('track-grid');
-      const vinylDiscEl = document.getElementById('vinyl-disc');
-      const tonearmEl = document.getElementById('tonearm');
-      const albumSleeveEl = document.getElementById('album-sleeve');
-      const sleeveTagEl = document.getElementById('sleeve-track-tag');
-      const statusLabelEl = document.getElementById('audio-status-label');
+      const trackGridEl = document.getElementById('d10TrackGrid');
+      const vinylDiscEl = document.getElementById('d10VinylDisc');
+      const tonearmEl = document.getElementById('d10Tonearm');
+      const albumSleeveEl = document.getElementById('d10AlbumSleeve');
+      const sleeveTagEl = document.getElementById('d10SleeveTag');
+      const statusLabelEl = document.getElementById('d10AudioStatus');
 
-      const npTitleEl = document.getElementById('np-title');
-      const npArtistEl = document.getElementById('np-artist');
-      const btnPlay = document.getElementById('btn-play');
-      const seekBar = document.getElementById('seek-bar');
-      const timeCurrentEl = document.getElementById('time-current');
-      const timeTotalEl = document.getElementById('time-total');
-      const volumeBar = document.getElementById('volume-bar');
+      const npTitleEl = document.getElementById('d10NpTitle');
+      const npArtistEl = document.getElementById('d10NpArtist');
+      const btnPlay = document.getElementById('d10BtnPlay');
+      const seekBar = document.getElementById('d10SeekBar');
+      const timeCurrentEl = document.getElementById('d10TimeCur');
+      const timeTotalEl = document.getElementById('d10TimeTot');
+      const volumeBar = document.getElementById('d10VolBar');
 
       function ensureAudioContext() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1459,9 +1438,9 @@
 
       function applyTrackTheme(track) {
         const root = document.documentElement.style;
-        root.setProperty('--accent-primary', track.theme.primary);
-        root.setProperty('--accent-secondary', track.theme.secondary);
-        root.setProperty('--accent-glow', track.theme.glow);
+        root.setProperty('--d10-primary', customVinylCoreColor || track.theme.primary);
+        root.setProperty('--d10-secondary', track.theme.secondary);
+        root.setProperty('--d10-glow', track.theme.glow);
         sleeveTagEl.textContent = `PISTA ${track.id} • ${track.title.toUpperCase()}`;
       }
 
@@ -1472,13 +1451,13 @@
           const isActive = idx === currentTrackIdx;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `track-card ${isActive ? 'active' : ''} ${isActive && playing ? 'playing' : ''}`;
+          btn.className = `d10-track-card ${isActive ? 'active' : ''} ${isActive && playing ? 'playing' : ''}`;
           btn.innerHTML = `
-            <div class="track-card-info">
+            <div>
               <strong>${track.id}. ${track.title}</strong>
               <small>${track.album}</small>
             </div>
-            <span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="d10-track-eq" aria-hidden="true"><i></i><i></i><i></i></span>
           `;
           btn.addEventListener('click', () => loadTrack(idx, true));
           trackGridEl.appendChild(btn);
@@ -1514,7 +1493,7 @@
           if (autoPlay) audio.play().catch(() => {});
         } else {
           mp3Available = false;
-          statusLabelEl.textContent = '⚠️ Usa el botón 📂 MP3 para cargar la pista local';
+          statusLabelEl.textContent = '⚠️ Usa el botón 📂 MP3 para cargar el archivo local';
         }
       }
 
@@ -1569,7 +1548,7 @@
       audio.addEventListener('pause', () => updatePlaybackVisuals(false));
       audio.addEventListener('ended', () => loadTrack(currentTrackIdx + 1, true));
 
-      document.getElementById('manual-mp3-input').addEventListener('change', (e) => {
+      document.getElementById('d10ManualMp3').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const track = ALBUM_TRACKS[currentTrackIdx];
@@ -1580,146 +1559,413 @@
       });
 
       // =========================================================================
-      // 2. ACTIVIDADES INTERACTIVAS Y CUPONES PERSISTENTES
+      // 2. ACTIVIDAD 1: PEDALERA DE SONIDOS & EFECTOS (WEB AUDIO SYNTH)
       // =========================================================================
-      // Oráculo Musical
-      const quizResultBox = document.getElementById('quiz-result-box');
-      document.querySelectorAll('.quiz-btn').forEach((btn) => {
+      function playSoundboardFx(type) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const dest = masterGain || ctx.destination;
+        burstEnergy = 1;
+
+        if (type === 'bell') {
+          [220, 440, 659.25, 1174.66].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.18 / (i + 1), now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 2.2);
+            osc.connect(g);
+            g.connect(dest);
+            osc.start(now);
+            osc.stop(now + 2.3);
+          });
+        } else if (type === 'riff') {
+          [146.83, 220.0].forEach((freq) => {
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const g = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1400, now);
+            filter.frequency.exponentialRampToValueAtTime(320, now + 0.55);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.22, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc.connect(filter);
+            filter.connect(g);
+            g.connect(dest);
+            osc.start(now);
+            osc.stop(now + 0.62);
+          });
+        } else if (type === 'crash') {
+          const bufferSize = ctx.sampleRate * 0.9;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 3200;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.26, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+          noise.connect(hp);
+          hp.connect(g);
+          g.connect(dest);
+          noise.start(now);
+        } else if (type === 'solo') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.linearRampToValueAtTime(659.25, now + 0.18);
+          osc.frequency.linearRampToValueAtTime(880, now + 0.55);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.18, now + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+          osc.connect(g);
+          g.connect(dest);
+          osc.start(now);
+          osc.stop(now + 0.82);
+        } else if (type === 'crowd') {
+          const bufferSize = ctx.sampleRate * 1.4;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 950;
+          bp.Q.value = 0.7;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.28, now + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 1.38);
+          noise.connect(bp);
+          bp.connect(g);
+          g.connect(dest);
+          noise.start(now);
+        } else if (type === 'bassdrop') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(135, now);
+          osc.frequency.exponentialRampToValueAtTime(34, now + 0.95);
+          g.gain.setValueAtTime(0.38, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+          osc.connect(g);
+          g.connect(dest);
+          osc.start(now);
+          osc.stop(now + 1.05);
+        }
+      }
+
+      document.querySelectorAll('.d10-pad-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.quiz-btn').forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          const trackIdx = parseInt(btn.dataset.track, 10);
-          const track = ALBUM_TRACKS[trackIdx];
+          btn.classList.add('hit');
+          setTimeout(() => btn.classList.remove('hit'), 260);
+          playSoundboardFx(btn.dataset.fx);
+        });
+      });
+
+      // =========================================================================
+      // 3. ACTIVIDAD 2: ARMA TU SETLIST DE 5 CANCIONES
+      // =========================================================================
+      const SETLIST_ROLES = [
+        '1. Para arrancar con toda',
+        '2. Para ir en ruta con el volumen alto',
+        '3. El solo que nunca se salta',
+        '4. Clásico infaltable',
+        '5. Cierre de concierto'
+      ];
+      const SETLIST_KEY = 'd10_setlist_v1';
+      let savedSetlist = [0, 1, 2, 3, 5];
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SETLIST_KEY) || 'null');
+        if (Array.isArray(parsed) && parsed.length === 5) savedSetlist = parsed;
+      } catch (e) {}
+
+      const setlistSlotsEl = document.getElementById('d10SetlistSlots');
+      const ticketListEl = document.getElementById('d10TicketList');
+
+      function renderSetlistTicket() {
+        ticketListEl.innerHTML = '';
+        savedSetlist.forEach((trackIdx, i) => {
+          const t = ALBUM_TRACKS[trackIdx] || ALBUM_TRACKS[0];
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>0${i + 1}.</strong> ${t.title} <span style="color:#94a3b8; font-size:0.76rem;">(${SETLIST_ROLES[i].slice(3)})</span>`;
+          ticketListEl.appendChild(li);
+        });
+      }
+
+      SETLIST_ROLES.forEach((roleLabel, slotIdx) => {
+        const row = document.createElement('div');
+        row.className = 'd10-slot-row';
+        const optionsHtml = ALBUM_TRACKS.map((t, idx) =>
+          `<option value="${idx}" ${savedSetlist[slotIdx] === idx ? 'selected' : ''}>${t.id}. ${t.title} — ${t.album}</option>`
+        ).join('');
+        row.innerHTML = `
+          <label>${roleLabel}</label>
+          <select data-slot="${slotIdx}">${optionsHtml}</select>
+        `;
+        row.querySelector('select').addEventListener('change', (e) => {
+          savedSetlist[slotIdx] = parseInt(e.target.value, 10);
+          localStorage.setItem(SETLIST_KEY, JSON.stringify(savedSetlist));
+          renderSetlistTicket();
+        });
+        setlistSlotsEl.appendChild(row);
+      });
+      renderSetlistTicket();
+
+      document.getElementById('d10SaveSetlistBtn').addEventListener('click', async () => {
+        const fb = document.getElementById('d10SetlistFeedback');
+        localStorage.setItem(SETLIST_KEY, JSON.stringify(savedSetlist));
+        burstEnergy = 0.9;
+        const summary = savedSetlist
+          .map((idx, i) => `${i + 1}) ${ALBUM_TRACKS[idx].title}`)
+          .join(' | ');
+        fb.textContent = 'Guardando tu setlist...';
+        const ok = typeof saveDayAnswer === 'function'
+          ? await saveDayAnswer('dia-10-setlist', 'Setlist Día 10 (A7X)', summary)
+          : false;
+        fb.textContent = ok
+          ? '✓ Boleto generado y guardado en la nube.'
+          : '✓ Boleto guardado en tu dispositivo.';
+      });
+
+      // =========================================================================
+      // 4. ACTIVIDAD 3: TRIVIA BACKSTAGE A7X
+      // =========================================================================
+      const TRIVIA_QUESTIONS = [
+        {
+          q: '¿Cómo se llama el icónico emblema de la calavera con alas de murciélago de Avenged Sevenfold?',
+          opts: ['Deathbat', 'Nightwing', 'Skullbat', 'Shadowking'],
+          answer: 0,
+          fact: 'El Deathbat fue diseñado originalmente por un amigo de la banda en la preparatoria y aparece en casi todas sus portadas.'
+        },
+        {
+          q: '¿Quién es el guitarrista principal famoso por sus solos neoclásicos y su sombrero de copa?',
+          opts: ['Zacky Vengeance', 'Synyster Gates', 'M. Shadows', 'Johnny Christ'],
+          answer: 1,
+          fact: 'Synyster Gates se unió en 2001 y sus duelos de guitarra junto a Zacky Vengeance son sello de la banda.'
+        },
+        {
+          q: '¿En qué álbum de 2010 aparece la canción “So Far Away”?',
+          opts: ['City of Evil', 'Waking the Fallen', 'Nightmare', 'Hail to the King'],
+          answer: 2,
+          fact: '“So Far Away” fue escrita por Synyster Gates en memoria de Jimmy “The Rev” Sullivan.'
+        },
+        {
+          q: '¿Qué canción de City of Evil abre con la frase “He who makes a beast out of himself...”?',
+          opts: ['Afterlife', 'Bat Country', 'Buried Alive', 'Nightmare'],
+          answer: 1,
+          fact: 'La cita está inspirada en el libro “Fear and Loathing in Las Vegas” de Hunter S. Thompson.'
+        },
+        {
+          q: '¿De qué ciudad de California es originaria Avenged Sevenfold?',
+          opts: ['San Diego', 'Huntington Beach', 'Sacramento', 'San Francisco'],
+          answer: 1,
+          fact: 'Se formaron en Huntington Beach, California, en 1999.'
+        }
+      ];
+
+      let triviaIdx = 0;
+      let triviaScore = 0;
+      let triviaAnswered = false;
+
+      const triviaStepEl = document.getElementById('d10TriviaStep');
+      const triviaScoreEl = document.getElementById('d10TriviaScore');
+      const triviaQEl = document.getElementById('d10TriviaQuestion');
+      const triviaOptsEl = document.getElementById('d10TriviaOptions');
+      const triviaFactEl = document.getElementById('d10TriviaFact');
+      const triviaNextBtn = document.getElementById('d10TriviaNextBtn');
+      const triviaRestartBtn = document.getElementById('d10TriviaRestartBtn');
+
+      function renderTriviaQuestion() {
+        triviaAnswered = false;
+        triviaNextBtn.style.display = 'none';
+        triviaRestartBtn.style.display = 'none';
+        triviaFactEl.style.display = 'none';
+
+        const item = TRIVIA_QUESTIONS[triviaIdx];
+        triviaStepEl.textContent = `Pregunta ${triviaIdx + 1} de ${TRIVIA_QUESTIONS.length}`;
+        triviaScoreEl.textContent = `Aciertos: ${triviaScore}`;
+        triviaQEl.textContent = item.q;
+        triviaOptsEl.innerHTML = '';
+
+        item.opts.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'd10-opt-btn';
+          btn.textContent = optText;
+          btn.addEventListener('click', () => {
+            if (triviaAnswered) return;
+            triviaAnswered = true;
+            const allBtns = triviaOptsEl.querySelectorAll('.d10-opt-btn');
+            allBtns.forEach((b) => (b.disabled = true));
+
+            if (optIdx === item.answer) {
+              btn.classList.add('correct');
+              triviaScore++;
+              burstEnergy = 0.85;
+            } else {
+              btn.classList.add('wrong');
+              allBtns[item.answer].classList.add('correct');
+            }
+            triviaScoreEl.textContent = `Aciertos: ${triviaScore}`;
+            triviaFactEl.textContent = `Dato backstage: ${item.fact}`;
+            triviaFactEl.style.display = 'block';
+            triviaNextBtn.style.display = 'inline-block';
+            triviaNextBtn.textContent = triviaIdx < TRIVIA_QUESTIONS.length - 1 ? 'Siguiente pregunta →' : 'Ver resultado final';
+          });
+          triviaOptsEl.appendChild(btn);
+        });
+      }
+
+      triviaNextBtn.addEventListener('click', async () => {
+        if (triviaIdx < TRIVIA_QUESTIONS.length - 1) {
+          triviaIdx++;
+          renderTriviaQuestion();
+        } else {
+          const rank = triviaScore >= 4 ? 'Leyenda del Deathbat 🏆' : triviaScore >= 2 ? 'Pase VIP Backstage 🎸' : 'Primera Fila en Concierto 🎧';
+          triviaStepEl.textContent = 'Resultado Final';
+          triviaQEl.textContent = `Conseguiste ${triviaScore} de ${TRIVIA_QUESTIONS.length} aciertos — Rango: ${rank}`;
+          triviaOptsEl.innerHTML = '';
+          triviaFactEl.style.display = 'none';
+          triviaNextBtn.style.display = 'none';
+          triviaRestartBtn.style.display = 'inline-block';
+          if (typeof saveDayAnswer === 'function') {
+            await saveDayAnswer('dia-10-trivia', 'Trivia A7X Día 10', `${triviaScore}/5 aciertos (${rank})`);
+          }
+        }
+      });
+
+      triviaRestartBtn.addEventListener('click', () => {
+        triviaIdx = 0;
+        triviaScore = 0;
+        renderTriviaQuestion();
+      });
+      renderTriviaQuestion();
+
+      // =========================================================================
+      // 5. ACTIVIDAD 4: RULETA CANCIÓN + PLAN RELAJADO
+      // =========================================================================
+      let wheelRotation = 0;
+      let lastSpinTrackIdx = 0;
+      const wheelDiscEl = document.getElementById('d10WheelDisc');
+      const spinBtn = document.getElementById('d10SpinBtn');
+      const playSpinBtn = document.getElementById('d10PlaySpinTrackBtn');
+
+      spinBtn.addEventListener('click', async () => {
+        spinBtn.disabled = true;
+        const chosenIdx = Math.floor(Math.random() * ALBUM_TRACKS.length);
+        lastSpinTrackIdx = chosenIdx;
+        const sliceAngle = 360 / ALBUM_TRACKS.length;
+        const targetAngle = 360 - (chosenIdx * sliceAngle + sliceAngle / 2);
+        wheelRotation += 1440 + ((targetAngle - (wheelRotation % 360) + 360) % 360);
+        wheelDiscEl.style.transform = `rotate(${wheelRotation}deg)`;
+
+        setTimeout(async () => {
+          const track = ALBUM_TRACKS[chosenIdx];
+          document.getElementById('d10RouletteTag').textContent = `Pista ${track.id} • ${track.album}`;
+          document.getElementById('d10RouletteTitle').textContent = `${track.title}`;
+          document.getElementById('d10RouletteDesc').textContent = `Plan sugerido: ${track.plan}`;
+          playSpinBtn.style.display = 'inline-block';
+          spinBtn.disabled = false;
           burstEnergy = 1;
 
-          quizResultBox.innerHTML = `
-            <strong>Tu canción ideal ahora: ${track.id}. ${track.title}</strong>
-            <p>${btn.dataset.msg}</p>
-            <button type="button" class="action-btn" id="btn-play-recommended">&#9654; Escuchar ${track.title} ahora</button>
-          `;
-          document.getElementById('btn-play-recommended').addEventListener('click', () => {
-            loadTrack(trackIdx, true);
-          });
-        });
-      });
-
-      // Checklist Ritual
-      const RITUAL_KEY = 'a7x_day10_rituals_v1';
-      let savedRituals = {};
-      try {
-        savedRituals = JSON.parse(localStorage.getItem(RITUAL_KEY) || '{}');
-      } catch (e) {
-        savedRituals = {};
-      }
-
-      const ritualItems = document.querySelectorAll('.ritual-item');
-      const ritualCounterEl = document.getElementById('ritual-counter');
-
-      function refreshRituals() {
-        let doneCount = 0;
-        ritualItems.forEach((item) => {
-          const id = item.dataset.id;
-          const isDone = Boolean(savedRituals[id]);
-          item.classList.toggle('done', isDone);
-          item.querySelector('.ritual-check').textContent = isDone ? '✓' : '';
-          if (isDone) doneCount++;
-        });
-        ritualCounterEl.textContent = `${doneCount}/${ritualItems.length}`;
-      }
-
-      ritualItems.forEach((item) => {
-        item.addEventListener('click', () => {
-          const id = item.dataset.id;
-          savedRituals[id] = !savedRituals[id];
-          localStorage.setItem(RITUAL_KEY, JSON.stringify(savedRituals));
-          if (savedRituals[id]) burstEnergy = 0.9;
-          refreshRituals();
-        });
-      });
-      refreshRituals();
-
-      // Pase VIP Backstage
-      const VIP_NOTE_KEY = 'a7x_day10_vip_note_v1';
-      const vipNoteInput = document.getElementById('vip-note-input');
-      const vipNoteDisplay = document.getElementById('vip-note-display');
-
-      const storedNote = localStorage.getItem(VIP_NOTE_KEY);
-      if (storedNote) {
-        vipNoteInput.value = storedNote;
-        vipNoteDisplay.textContent = `“${storedNote}”`;
-      }
-
-      document.getElementById('btn-save-vip').addEventListener('click', () => {
-        const text = vipNoteInput.value.trim();
-        if (!text) return;
-        localStorage.setItem(VIP_NOTE_KEY, text);
-        vipNoteDisplay.textContent = `“${text}”`;
-        burstEnergy = 1;
-      });
-
-      // Cupones Canjeables
-      const COUPONS_KEY = 'a7x_day10_coupons_v1';
-      let redeemedCoupons = {};
-      try {
-        redeemedCoupons = JSON.parse(localStorage.getItem(COUPONS_KEY) || '{}');
-      } catch (e) {
-        redeemedCoupons = {};
-      }
-
-      document.querySelectorAll('.coupon-ticket').forEach((ticket) => {
-        const cid = ticket.dataset.coupon;
-        const btn = ticket.querySelector('.redeem-btn');
-
-        const updateTicketUi = () => {
-          const dateStr = redeemedCoupons[cid];
-          if (dateStr) {
-            ticket.classList.add('redeemed');
-            btn.textContent = `CANJEADO ✓`;
-            btn.title = `Canjeado el ${dateStr}`;
-          } else {
-            ticket.classList.remove('redeemed');
-            btn.textContent = 'Canjear';
+          const fb = document.getElementById('d10RouletteFeedback');
+          if (typeof saveDayAnswer === 'function') {
+            const ok = await saveDayAnswer('dia-10-ruleta', 'Ruleta Día 10', `${track.title}: ${track.plan}`);
+            if (ok) fb.textContent = '✓ Resultado guardado.';
           }
-        };
-
-        updateTicketUi();
-
-        btn.addEventListener('click', () => {
-          if (!redeemedCoupons[cid]) {
-            const now = new Date();
-            redeemedCoupons[cid] = now.toLocaleDateString('es-CO', {
-              day: '2-digit',
-              month: 'short',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
-            burstEnergy = 1.1;
-          } else {
-            delete redeemedCoupons[cid];
-          }
-          localStorage.setItem(COUPONS_KEY, JSON.stringify(redeemedCoupons));
-          updateTicketUi();
-        });
+        }, 3850);
       });
 
-      // Animación Reveal al hacer Scroll
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => revealObserver.observe(el));
+      playSpinBtn.addEventListener('click', () => {
+        loadTrack(lastSpinTrackIdx, true);
+      });
 
       // =========================================================================
-      // 3. MOTOR VISUAL DE CONCIERTO REACTIVO AL AUDIO Y AL SCROLL
+      // 6. ACTIVIDAD 5: PORTADAS, FRASES & COLOR DEL VINILO
+      // =========================================================================
+      const QUOTE_KEY = 'd10_quote_choice_v1';
+      let quoteChoice = { trackIdx: 0, color: '#dc2626', colorName: 'Rojo Carmesí', note: '' };
+      try {
+        const stored = JSON.parse(localStorage.getItem(QUOTE_KEY) || 'null');
+        if (stored) quoteChoice = { ...quoteChoice, ...stored };
+      } catch (e) {}
+
+      const quotesStripEl = document.getElementById('d10QuotesStrip');
+      const quoteNoteInput = document.getElementById('d10QuoteNoteInput');
+      const vinylColorNameEl = document.getElementById('d10VinylColorName');
+
+      quoteNoteInput.value = quoteChoice.note || '';
+      if (quoteChoice.color) {
+        customVinylCoreColor = quoteChoice.color;
+        vinylColorNameEl.textContent = quoteChoice.colorName;
+      }
+
+      function renderQuoteCards() {
+        quotesStripEl.innerHTML = '';
+        ALBUM_TRACKS.forEach((t, idx) => {
+          const card = document.createElement('div');
+          card.className = `d10-quote-card ${quoteChoice.trackIdx === idx ? 'selected' : ''}`;
+          card.innerHTML = `
+            <strong>${t.id}. ${t.title}</strong>
+            <blockquote>${t.quoteEn}</blockquote>
+            <small>${t.quoteEs}</small>
+          `;
+          card.addEventListener('click', () => {
+            quoteChoice.trackIdx = idx;
+            localStorage.setItem(QUOTE_KEY, JSON.stringify(quoteChoice));
+            renderQuoteCards();
+          });
+          quotesStripEl.appendChild(card);
+        });
+      }
+      renderQuoteCards();
+
+      document.querySelectorAll('.d10-color-dot').forEach((dot) => {
+        dot.classList.toggle('active', dot.dataset.color === quoteChoice.color);
+        dot.addEventListener('click', () => {
+          document.querySelectorAll('.d10-color-dot').forEach((d) => d.classList.remove('active'));
+          dot.classList.add('active');
+          quoteChoice.color = dot.dataset.color;
+          quoteChoice.colorName = dot.dataset.label;
+          customVinylCoreColor = dot.dataset.color;
+          vinylColorNameEl.textContent = dot.dataset.label;
+          document.documentElement.style.setProperty('--d10-primary', dot.dataset.color);
+          localStorage.setItem(QUOTE_KEY, JSON.stringify(quoteChoice));
+        });
+      });
+
+      document.getElementById('d10SaveQuoteBtn').addEventListener('click', async () => {
+        quoteChoice.note = quoteNoteInput.value.trim();
+        localStorage.setItem(QUOTE_KEY, JSON.stringify(quoteChoice));
+        const chosenTrack = ALBUM_TRACKS[quoteChoice.trackIdx];
+        const fb = document.getElementById('d10QuoteFeedback');
+        fb.textContent = 'Guardando...';
+        const summary = `Frase de ${chosenTrack.title} (${quoteChoice.colorName})${quoteChoice.note ? ': ' + quoteChoice.note : ''}`;
+        const ok = typeof saveDayAnswer === 'function'
+          ? await saveDayAnswer('dia-10-frase-vinilo', 'Frase & Vinilo Día 10', summary)
+          : false;
+        fb.textContent = ok
+          ? '✓ Frase y edición de vinilo guardadas.'
+          : '✓ Guardado en tu dispositivo.';
+      });
+
+      // =========================================================================
+      // 7. ESCENARIO VISUAL REACTIVO Y CONTROLES DE TRANSPORTE
       // =========================================================================
       const particles = [];
-      const PARTICLE_COUNT = 85;
+      const PARTICLE_COUNT = 75;
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1735,9 +1981,9 @@
           particles.push({
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
-            size: 1.2 + Math.random() * 2.6,
-            speedY: 0.35 + Math.random() * 1.3,
-            drift: (Math.random() - 0.5) * 0.75,
+            size: 1.2 + Math.random() * 2.5,
+            speedY: 0.35 + Math.random() * 1.2,
+            drift: (Math.random() - 0.5) * 0.7,
             alpha: 0.25 + Math.random() * 0.65
           });
         }
@@ -1761,7 +2007,6 @@
             };
           }
         }
-
         if (playing) {
           const t = audio.currentTime || 0;
           const beat = Math.pow(Math.abs(Math.sin(t * Math.PI * 2.3)), 4);
@@ -1771,12 +2016,7 @@
             high: Math.min(1, 0.35 + 0.25 * Math.cos(t * 5.2) + burstEnergy * 0.3)
           };
         }
-
-        return {
-          bass: 0.08 + burstEnergy * 0.45,
-          mid: 0.06,
-          high: 0.05 + burstEnergy * 0.45
-        };
+        return { bass: 0.08 + burstEnergy * 0.45, mid: 0.06, high: 0.05 + burstEnergy * 0.45 };
       }
 
       function renderVisualStage(timestamp) {
@@ -1784,80 +2024,36 @@
         const h = window.innerHeight;
         const track = ALBUM_TRACKS[currentTrackIdx];
         const t = timestamp * 0.001;
-        const scrollFactor = Math.min(1, window.scrollY / Math.max(1, document.body.scrollHeight - h));
 
         burstEnergy = Math.max(0, burstEnergy - 0.018);
         const energy = getAudioEnergy();
         ctx2d.clearRect(0, 0, w, h);
 
-        // Reflectores superiores que cambian de ángulo con la música y el scroll
-        const drawSpotlight = (originX, angle, colorRgba) => {
-          ctx2d.save();
-          ctx2d.translate(originX, -40);
-          ctx2d.rotate(angle);
-          const grad = ctx2d.createLinearGradient(0, 0, 0, h * 1.15);
-          grad.addColorStop(0, colorRgba);
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx2d.fillStyle = grad;
-          ctx2d.beginPath();
-          ctx2d.moveTo(-30, 0);
-          ctx2d.lineTo(30, 0);
-          ctx2d.lineTo(w * 0.38, h * 1.15);
-          ctx2d.lineTo(-w * 0.38, h * 1.15);
-          ctx2d.closePath();
-          ctx2d.fill();
-          ctx2d.restore();
-        };
-
-        drawSpotlight(w * 0.22, Math.sin(t * 0.55 + scrollFactor) * 0.36, `rgba(220, 38, 38, ${0.07 + energy.bass * 0.14})`);
-        drawSpotlight(w * 0.78, Math.cos(t * 0.45 - scrollFactor) * 0.36, `rgba(212, 175, 55, ${0.06 + energy.mid * 0.13})`);
-
-        // Aura central que acompaña el scroll
-        const centerX = w * 0.5;
-        const centerY = h * (0.35 + scrollFactor * 0.25);
-        const radius = 160 + energy.bass * 240;
-        const aura = ctx2d.createRadialGradient(centerX, centerY, 10, centerX, centerY, radius);
+        const radius = 160 + energy.bass * 230;
+        const aura = ctx2d.createRadialGradient(w * 0.5, h * 0.35, 10, w * 0.5, h * 0.35, radius);
         aura.addColorStop(0, track.theme.glow);
         aura.addColorStop(1, 'rgba(0,0,0,0)');
         ctx2d.fillStyle = aura;
         ctx2d.beginPath();
-        ctx2d.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx2d.arc(w * 0.5, h * 0.35, radius, 0, Math.PI * 2);
         ctx2d.fill();
 
-        // Chispas ascendentes
-        const boost = 1 + energy.bass * 3.6;
+        const boost = 1 + energy.bass * 3.5;
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.y -= p.speedY * boost;
-          p.x += p.drift + Math.sin(t * 2 + i) * 0.32;
-
+          p.x += p.drift + Math.sin(t * 2 + i) * 0.3;
           if (p.y < -10) {
             p.y = h + 10;
             p.x = Math.random() * w;
           }
-
-          ctx2d.fillStyle = i % 3 === 0 ? track.theme.secondary : track.theme.primary;
+          ctx2d.fillStyle = i % 3 === 0 ? track.theme.secondary : (customVinylCoreColor || track.theme.primary);
           ctx2d.globalAlpha = p.alpha * (0.4 + energy.high * 0.6);
           ctx2d.beginPath();
           ctx2d.arc(p.x, p.y, p.size * (0.85 + energy.bass * 0.55), 0, Math.PI * 2);
           ctx2d.fill();
         }
         ctx2d.globalAlpha = 1;
-
-        // Barras de espectro inferiores
-        if (analyser && freqBins && !audio.paused) {
-          analyser.getByteFrequencyData(freqBins);
-          const barCount = 64;
-          const barWidth = w / barCount;
-          for (let i = 0; i < barCount; i++) {
-            const val = freqBins[i] / 255;
-            const barH = val * 70;
-            ctx2d.fillStyle = i % 2 === 0 ? track.theme.primary : track.theme.secondary;
-            ctx2d.globalAlpha = 0.2 + val * 0.42;
-            ctx2d.fillRect(i * barWidth, h - barH, barWidth - 2, barH);
-          }
-          ctx2d.globalAlpha = 1;
-        }
 
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
           seekBar.value = Math.round((audio.currentTime / audio.duration) * 1000);
@@ -1875,10 +2071,9 @@
         return `${m}:${s}`;
       }
 
-      // Controles de transporte y EQ
       btnPlay.addEventListener('click', togglePlayPause);
-      document.getElementById('btn-prev').addEventListener('click', () => loadTrack(currentTrackIdx - 1, true));
-      document.getElementById('btn-next').addEventListener('click', () => loadTrack(currentTrackIdx + 1, true));
+      document.getElementById('d10BtnPrev').addEventListener('click', () => loadTrack(currentTrackIdx - 1, true));
+      document.getElementById('d10BtnNext').addEventListener('click', () => loadTrack(currentTrackIdx + 1, true));
 
       seekBar.addEventListener('input', () => {
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
@@ -1894,7 +2089,7 @@
         }
       });
 
-      const btnEq = document.getElementById('btn-eq');
+      const btnEq = document.getElementById('d10BtnEq');
       btnEq.addEventListener('click', () => {
         eqModeIdx = (eqModeIdx + 1) % EQ_MODES.length;
         const mode = EQ_MODES[eqModeIdx];
@@ -1906,8 +2101,7 @@
         }
       });
 
-      // Efecto 3D en portada
-      const showcaseEl = document.getElementById('vinyl-showcase');
+      const showcaseEl = document.getElementById('d10VinylShowcase');
       showcaseEl.addEventListener('mousemove', (e) => {
         const rect = showcaseEl.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -1923,7 +2117,7 @@
       initParticles();
       loadTrack(0, false);
       requestAnimationFrame(renderVisualStage);
-    })();
+    });
   </script>
 </body>
 </html>
