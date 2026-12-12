@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Día 10 — Nightmare &amp; Beyond | Avenged Sevenfold</title>
+  <title>Día 10 — Nightmare &amp; Beyond | Edición Rock</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-void: #050408;
-      --bg-panel: rgba(13, 11, 20, 0.78);
+      --bg-panel: rgba(13, 11, 20, 0.82);
+      --bg-card: rgba(18, 15, 28, 0.88);
       --border-subtle: rgba(255, 255, 255, 0.09);
       --accent-primary: #dc2626;
       --accent-secondary: #d4af37;
@@ -27,15 +28,21 @@
       padding: 0;
     }
 
-    html, body {
-      height: 100%;
+    html {
+      scroll-behavior: smooth;
       background: var(--bg-void);
       color: var(--text-main);
       font-family: var(--font-sans);
-      overflow: hidden;
-      user-select: none;
     }
 
+    body {
+      min-height: 100vh;
+      background: var(--bg-void);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* Fondo reactivo al audio */
     #stage-canvas {
       position: fixed;
       inset: 0;
@@ -49,43 +56,45 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 60% 45%, transparent 22%, rgba(4, 3, 7, 0.9) 100%),
-        linear-gradient(180deg, rgba(6, 5, 9, 0.82) 0%, transparent 18%, transparent 80%, rgba(6, 5, 9, 0.96) 100%);
+        radial-gradient(circle at 50% 25%, transparent 18%, rgba(4, 3, 7, 0.88) 100%),
+        linear-gradient(180deg, rgba(6, 5, 9, 0.72) 0%, rgba(6, 5, 9, 0.45) 50%, rgba(6, 5, 9, 0.94) 100%);
       z-index: 1;
       pointer-events: none;
     }
 
-    .app-shell {
+    .page-wrapper {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      height: 100vh;
-      max-width: 1540px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 16px 26px 20px;
-      gap: 14px;
+      padding: 18px 20px 145px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
     }
 
     /* ================= BARRA SUPERIOR ================= */
     .top-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
       padding: 10px 18px;
-      background: var(--bg-panel);
+      background: rgba(11, 9, 18, 0.88);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
       gap: 12px;
-      min-width: 0;
     }
 
     .back-link {
@@ -93,117 +102,99 @@
       color: var(--text-main);
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       padding: 8px 13px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-subtle);
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
 
     .back-link:hover {
       border-color: var(--accent-secondary);
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.1);
       transform: translateX(-2px);
     }
 
     .deathbat-badge {
       width: 38px;
       height: 38px;
-      flex-shrink: 0;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01));
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01));
       border: 1px solid var(--accent-secondary);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 20px var(--accent-glow);
-      transition: all 0.6s ease;
-    }
-
-    .brand-titles {
-      min-width: 0;
+      box-shadow: 0 0 18px var(--accent-glow);
+      transition: all 0.5s ease;
     }
 
     .brand-titles h1 {
       font-family: var(--font-display);
-      font-size: clamp(0.9rem, 1.5vw, 1.08rem);
-      letter-spacing: 0.15em;
+      font-size: clamp(0.92rem, 1.6vw, 1.12rem);
+      letter-spacing: 0.14em;
       color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .brand-titles span {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--accent-secondary);
-      transition: color 0.6s ease;
     }
 
-    .top-actions {
+    .nav-pills {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      justify-content: flex-end;
       gap: 7px;
     }
 
-    .pill-toggle {
+    .nav-pill {
+      text-decoration: none;
       appearance: none;
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.28);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-main);
       font-family: var(--font-sans);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
       cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
     }
 
-    .pill-toggle:hover,
-    .pill-toggle.active {
+    .nav-pill:hover,
+    .nav-pill.active {
       border-color: var(--accent-secondary);
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(212, 175, 55, 0.16);
       color: var(--accent-secondary);
     }
 
-    /* ================= ESCENARIO CENTRAL ================= */
-    .stage-grid {
+    /* ================= HERO: ESCENARIO DEL ÁLBUM ================= */
+    .hero-stage {
       display: grid;
-      grid-template-columns: 365px 1fr;
-      gap: 22px;
-      min-height: 0;
-      align-items: stretch;
-    }
-
-    .album-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      grid-template-columns: 370px 1fr;
+      gap: 24px;
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 18px;
-      backdrop-filter: blur(20px);
-      min-height: 0;
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(22px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      align-items: center;
     }
 
     .vinyl-showcase {
       position: relative;
       width: 100%;
-      aspect-ratio: 1.38 / 1;
+      aspect-ratio: 1.32 / 1;
       display: flex;
       align-items: center;
       justify-content: flex-start;
@@ -216,10 +207,8 @@
       aspect-ratio: 1 / 1;
       border-radius: 14px;
       background: linear-gradient(145deg, #171422 0%, #08070c 100%);
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.88),
-        inset 0 0 32px var(--accent-glow);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.88), inset 0 0 30px var(--accent-glow);
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -227,33 +216,32 @@
       justify-content: center;
       padding: 12px;
       text-align: center;
-      transition: transform 0.2s ease-out, box-shadow 0.6s ease;
+      transition: transform 0.2s ease-out, box-shadow 0.5s ease;
     }
 
     .album-sleeve svg {
       width: 68%;
       height: auto;
       filter: drop-shadow(0 0 14px var(--accent-glow));
-      transition: filter 0.6s ease;
     }
 
     .sleeve-caption {
       margin-top: 8px;
       font-family: var(--font-display);
       font-size: 0.64rem;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.14em;
       color: var(--accent-secondary);
       text-transform: uppercase;
     }
 
     .vinyl-disc {
       position: absolute;
-      right: 5%;
+      right: 4%;
       width: 60%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       background:
-        conic-gradient(from 45deg, transparent 0deg, rgba(255,255,255,0.07) 35deg, transparent 70deg, transparent 180deg, rgba(255,255,255,0.06) 215deg, transparent 250deg),
+        conic-gradient(from 45deg, transparent 0deg, rgba(255,255,255,0.08) 35deg, transparent 70deg, transparent 180deg, rgba(255,255,255,0.07) 215deg, transparent 250deg),
         radial-gradient(circle at center, var(--accent-primary) 0%, #111 19%, #09090b 20%, #18181b 22%, #09090b 35%, #1f1f23 36%, #09090b 52%, #18181b 53%, #050507 100%);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -279,7 +267,6 @@
       border: 2px solid var(--accent-secondary);
     }
 
-    /* Brazo tocadiscos metálico */
     .tonearm {
       position: absolute;
       top: 6px;
@@ -314,7 +301,6 @@
       height: calc(100% - 12px);
       background: linear-gradient(180deg, #cbd5e1, #64748b);
       border-radius: 3px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
     }
 
     .tonearm.engaged {
@@ -326,76 +312,83 @@
       to { transform: translateX(12px) rotate(360deg); }
     }
 
-    .tracklist-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .tracklist {
-      list-style: none;
-      overflow-y: auto;
+    .hero-right {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding-right: 4px;
-      flex: 1;
+      gap: 14px;
     }
 
-    .tracklist::-webkit-scrollbar {
-      width: 4px;
-    }
-
-    .tracklist::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 4px;
-    }
-
-    .track-item {
-      display: grid;
-      grid-template-columns: 24px 1fr auto;
+    .hero-kicker {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.22s ease;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.14);
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fca5a5;
     }
 
-    .track-item:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .track-item.active {
-      background: linear-gradient(90deg, var(--accent-glow), rgba(255, 255, 255, 0.03));
-      border-color: var(--accent-secondary);
-    }
-
-    .track-num {
+    .hero-right h2 {
       font-family: var(--font-display);
-      font-size: 0.8rem;
-      color: var(--accent-secondary);
-    }
-
-    .track-meta strong {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      line-height: 1.2;
       color: var(--text-main);
     }
 
-    .track-meta small {
+    .hero-right p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .track-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: left;
+    }
+
+    .track-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .track-card.active {
+      background: linear-gradient(135deg, var(--accent-glow), rgba(255, 255, 255, 0.04));
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .track-card-info strong {
       display: block;
-      font-size: 0.71rem;
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    .track-card-info small {
+      display: block;
+      font-size: 0.68rem;
       color: var(--text-muted);
     }
 
@@ -404,11 +397,10 @@
       align-items: flex-end;
       gap: 2px;
       height: 14px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      opacity: 0.25;
     }
 
-    .track-item.active .track-eq {
+    .track-card.active .track-eq {
       opacity: 1;
     }
 
@@ -418,14 +410,14 @@
       height: 100%;
       background: var(--accent-secondary);
       border-radius: 2px;
-      animation: eqBounce 0.75s ease-in-out infinite alternate;
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
       animation-play-state: paused;
     }
 
     .track-eq i:nth-child(2) { animation-delay: 0.2s; }
     .track-eq i:nth-child(3) { animation-delay: 0.4s; }
 
-    .track-item.active.playing .track-eq i {
+    .track-card.active.playing .track-eq i {
       animation-play-state: running;
     }
 
@@ -434,258 +426,475 @@
       to { transform: scaleY(1); }
     }
 
-    /* ================= TEATRO DE LETRAS CINÉTICAS ================= */
-    .lyric-theater {
-      position: relative;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      backdrop-filter: blur(22px);
-      overflow: hidden;
+    .scroll-cue {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--accent-secondary);
+    }
+
+    /* ================= SECCIONES GENERALES ================= */
+    .section-block {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 36px 44px;
-      perspective: 1100px;
-      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.74);
+      gap: 20px;
     }
 
-    .theater-top-hud {
-      position: absolute;
-      top: 20px;
-      left: 24px;
-      right: 24px;
+    .section-heading {
       display: flex;
+      align-items: flex-end;
       justify-content: space-between;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
-      z-index: 4;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
     }
 
-    .section-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid var(--accent-secondary);
+    .section-heading span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin-bottom: 4px;
+    }
+
+    .section-heading h3 {
       font-family: var(--font-display);
-      font-size: 0.7rem;
+      font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+    }
+
+    /* Reveal al hacer scroll */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ================= CAPÍTULO I: EL CUENTO DEL DÍA ================= */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .story-chapter {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .story-chapter:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-4px);
+    }
+
+    .chapter-badge {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
       letter-spacing: 0.16em;
       color: var(--accent-secondary);
       text-transform: uppercase;
-      transition: all 0.4s ease;
     }
 
-    .section-pill .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-      box-shadow: 0 0 10px var(--accent-primary);
+    .story-chapter h4 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--text-main);
+      line-height: 1.35;
     }
 
-    .audio-source-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .story-chapter p {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: #cbd5e1;
+    }
+
+    .story-quote {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent-primary);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.83rem;
+      font-style: italic;
+      color: var(--accent-secondary);
+    }
+
+    /* ================= CAPÍTULO II: ACTIVIDADES DE ROCK ================= */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .activity-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .activity-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quiz-btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-btn:hover,
+    .quiz-btn.selected {
+      border-color: var(--accent-secondary);
+      background: linear-gradient(135deg, var(--accent-glow), rgba(255, 255, 255, 0.06));
+      transform: translateY(-2px);
+    }
+
+    .quiz-result-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-result-box strong {
+      font-family: var(--font-display);
+      color: var(--accent-secondary);
+      font-size: 1rem;
+    }
+
+    .quiz-result-box p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--accent-secondary);
+      background: linear-gradient(135deg, var(--accent-primary), #7f1d1d);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: fit-content;
+      transition: all 0.22s ease;
+    }
+
+    .action-btn:hover {
+      box-shadow: 0 0 22px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Checklist Ritual Rock */
+    .ritual-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ritual-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .ritual-item:hover {
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .ritual-item.done {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.1);
+      color: #a7f3d0;
+      text-decoration: line-through;
+    }
+
+    .ritual-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--accent-secondary);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .ritual-item.done .ritual-check {
+      background: #10b981;
+      border-color: #10b981;
+      color: #050408;
+      font-weight: 900;
+    }
+
+    /* Pase VIP Backstage */
+    .vip-pass-box {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      background: linear-gradient(135deg, rgba(24, 18, 36, 0.92), rgba(10, 8, 16, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 20px;
+      padding: 24px;
+      align-items: center;
+    }
+
+    .vip-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vip-form textarea {
+      width: 100%;
+      min-height: 84px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      padding: 12px;
+      outline: none;
+    }
+
+    .vip-form textarea:focus {
+      border-color: var(--accent-secondary);
+    }
+
+    .vip-badge-preview {
+      position: relative;
+      border-radius: 16px;
+      padding: 20px;
+      background: radial-gradient(circle at top right, var(--accent-glow), rgba(12, 10, 18, 0.96));
+      border: 1.5px dashed var(--accent-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vip-badge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-secondary);
+    }
+
+    .vip-badge-preview p {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #f8fafc;
+      font-style: italic;
+    }
+
+    /* ================= CAPÍTULO III: CUPONES CANJEABLES ================= */
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .coupon-ticket {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .coupon-ticket:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+    }
+
+    .coupon-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-right: 2px dashed rgba(212, 175, 55, 0.32);
+    }
+
+    .coupon-tag {
       font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
+      letter-spacing: 0.15em;
       text-transform: uppercase;
+      color: var(--accent-secondary);
     }
 
-    .audio-source-pill.ready {
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #6ee7b7;
+    .coupon-body h4 {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      color: var(--text-main);
     }
 
-    .audio-source-pill.synth {
-      border-color: rgba(250, 204, 21, 0.45);
-      color: #fde047;
+    .coupon-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
     }
 
-    .lyric-stream {
-      width: 100%;
-      max-width: 900px;
+    .coupon-stub {
+      width: 148px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 22px;
-      text-align: center;
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease-out;
-    }
-
-    /* Vista Lista Completa */
-    .lyric-stream.full-list-mode {
-      display: block;
-      max-height: 100%;
-      overflow-y: auto;
-      padding: 46px 12px 16px;
-      text-align: left;
-    }
-
-    .lyric-stream.full-list-mode .lyric-line {
-      display: block !important;
-      opacity: 0.62;
-      filter: none !important;
-      transform: none !important;
-      font-size: 1rem;
-      margin-bottom: 10px;
-      padding: 8px 14px;
-      border-left: 2px solid transparent;
-    }
-
-    .lyric-stream.full-list-mode .lyric-line.active {
-      opacity: 1;
-      font-size: 1.28rem;
-      border-left-color: var(--accent-secondary);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .lyric-line {
-      cursor: pointer;
-      transition:
-        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.45s ease,
-        filter 0.45s ease;
-      transform-origin: center center;
-      padding: 4px 14px;
-      border-radius: 12px;
-    }
-
-    .lyric-line:hover {
-      opacity: 0.95 !important;
-      filter: blur(0px) !important;
-    }
-
-    .lyric-line.far-past {
-      opacity: 0.11;
-      filter: blur(3.2px);
-      transform: translate3d(0, -16px, -95px) scale(0.8);
-    }
-
-    .lyric-line.past {
-      opacity: 0.35;
-      filter: blur(1.3px);
-      transform: translate3d(0, -6px, -42px) scale(0.9);
-      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
-    }
-
-    .lyric-line.upcoming {
-      opacity: 0.44;
-      filter: blur(0.8px);
-      transform: translate3d(0, 6px, -36px) scale(0.92);
-      font-size: clamp(1.1rem, 1.9vw, 1.42rem);
-    }
-
-    .lyric-line.far-upcoming {
-      opacity: 0.16;
-      filter: blur(2.6px);
-      transform: translate3d(0, 16px, -90px) scale(0.82);
-      font-size: clamp(1rem, 1.6vw, 1.25rem);
-    }
-
-    .lyric-line.active {
-      opacity: 1;
-      filter: blur(0px);
-      transform: translate3d(0, 0, 28px) scale(1.05);
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-size: clamp(1.65rem, 3.3vw, 2.75rem);
-      line-height: 1.24;
-      letter-spacing: 0.04em;
-      text-shadow:
-        0 4px 26px rgba(0, 0, 0, 0.92),
-        0 0 36px var(--accent-glow);
-    }
-
-    .lyric-word {
-      display: inline-block;
-      margin: 0 0.16em;
-      background: linear-gradient(
-        90deg,
-        #ffffff 0%,
-        var(--accent-secondary) var(--word-fill, 0%),
-        rgba(255, 255, 255, 0.5) calc(var(--word-fill, 0%) + 12%),
-        rgba(255, 255, 255, 0.42) 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      transform: translateY(var(--word-lift, 0px));
-      transition: transform 0.25s ease-out;
-    }
-
-    .lyric-line:not(.active) .lyric-word {
-      background: none;
-      color: var(--text-main);
-      transform: none;
-    }
-
-    .solo-visualizer-banner {
-      display: none;
-      flex-direction: column;
-      align-items: center;
       gap: 10px;
-      padding: 22px 36px;
-      border-radius: 18px;
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      background: radial-gradient(circle, var(--accent-glow), transparent 75%);
-      animation: soloPulse 1.35s ease-in-out infinite alternate;
-      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      text-align: center;
     }
 
-    .solo-visualizer-banner.visible {
-      display: flex;
+    .coupon-code {
+      font-family: monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
     }
 
-    .solo-visualizer-banner h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2.6vw, 2.1rem);
-      letter-spacing: 0.2em;
+    .redeem-btn {
+      appearance: none;
+      border: 1px solid var(--accent-secondary);
+      background: rgba(212, 175, 55, 0.15);
       color: var(--accent-secondary);
-      text-shadow: 0 0 25px var(--accent-glow);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s ease;
     }
 
-    @keyframes soloPulse {
-      from { transform: scale(0.98); opacity: 0.82; }
-      to { transform: scale(1.03); opacity: 1; }
+    .redeem-btn:hover {
+      background: var(--accent-secondary);
+      color: #050408;
     }
 
-    /* ================= CONSOLA DE TRANSPORTE ================= */
-    .transport-dock {
+    .coupon-ticket.redeemed {
+      border-color: rgba(52, 211, 153, 0.5);
+    }
+
+    .coupon-ticket.redeemed .redeem-btn {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    /* ================= REPRODUCTOR FLOTANTE PERSISTENTE ================= */
+    .floating-player {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1140px, calc(100% - 24px));
+      z-index: 40;
       display: grid;
-      grid-template-columns: 290px 1fr 250px;
+      grid-template-columns: 270px 1fr 220px;
       align-items: center;
-      gap: 18px;
-      padding: 13px 20px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
+      gap: 16px;
+      padding: 11px 18px;
+      background: rgba(10, 8, 17, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 18px;
-      backdrop-filter: blur(20px);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9), 0 0 28px var(--accent-glow);
     }
 
-    .now-playing-info strong {
+    .np-cluster {
+      min-width: 0;
+    }
+
+    .np-cluster strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 0.94rem;
-      letter-spacing: 0.06em;
+      font-size: 0.9rem;
       color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .now-playing-info span {
+    .np-cluster span {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--accent-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -696,22 +905,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .transport-buttons {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .ctrl-btn {
       appearance: none;
       border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-main);
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -721,25 +930,24 @@
 
     .ctrl-btn:hover {
       border-color: var(--accent-secondary);
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .ctrl-btn.play-main {
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
       background: linear-gradient(135deg, var(--accent-primary), #991b1b);
       border-color: var(--accent-secondary);
-      box-shadow: 0 0 22px var(--accent-glow);
-      font-size: 1.05rem;
+      box-shadow: 0 0 18px var(--accent-glow);
     }
 
     .scrubber-row {
       width: 100%;
       display: grid;
-      grid-template-columns: 44px 1fr 44px;
+      grid-template-columns: 40px 1fr 40px;
       align-items: center;
-      gap: 10px;
-      font-size: 0.74rem;
+      gap: 8px;
+      font-size: 0.71rem;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
@@ -748,9 +956,9 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       outline: none;
       cursor: pointer;
     }
@@ -758,11 +966,11 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: var(--accent-secondary);
-      box-shadow: 0 0 10px var(--accent-glow);
+      box-shadow: 0 0 8px var(--accent-glow);
       cursor: pointer;
     }
 
@@ -770,24 +978,23 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 8px;
     }
 
     .volume-cluster input[type="range"] {
-      width: 88px;
+      width: 78px;
     }
 
     .local-mp3-label {
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--text-muted);
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
     }
 
     .local-mp3-label:hover {
@@ -795,33 +1002,33 @@
       color: var(--text-main);
     }
 
-    @media (max-width: 960px) {
-      .stage-grid {
+    @media (max-width: 920px) {
+      .hero-stage {
         grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-      }
-      .album-sidebar {
-        padding: 12px;
       }
       .vinyl-showcase {
-        display: none;
+        max-width: 300px;
+        margin: 0 auto;
       }
-      .tracklist {
-        flex-direction: row;
-        overflow-x: auto;
+      .track-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      .track-item {
-        min-width: 195px;
-      }
-      .lyric-theater {
-        padding: 54px 20px 24px;
-      }
-      .transport-dock {
+      .story-grid,
+      .activities-grid,
+      .vip-pass-box,
+      .coupons-grid {
         grid-template-columns: 1fr;
-        gap: 10px;
+      }
+      .floating-player {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 10px 14px;
       }
       .volume-cluster {
         justify-content: center;
+      }
+      .page-wrapper {
+        padding-bottom: 185px;
       }
     }
   </style>
@@ -830,11 +1037,11 @@
   <canvas id="stage-canvas"></canvas>
   <div class="vignette-overlay"></div>
 
-  <div class="app-shell">
+  <div class="page-wrapper">
     <!-- Barra Superior -->
     <header class="top-bar">
       <div class="brand-cluster">
-        <a href="../index.html?calendario=1" class="back-link" title="Volver al calendario">&#8592; Volver</a>
+        <a href="../index.html?calendario=1" class="back-link">&#8592; Volver</a>
         <div class="deathbat-badge" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 64 40" fill="none">
             <path d="M32 10C27 10 24 14 24 19C24 22 26 25 28 26V31H36V26C38 25 40 22 40 19C40 14 37 10 32 10Z" fill="#d4af37"/>
@@ -844,99 +1051,268 @@
         </div>
         <div class="brand-titles">
           <h1>NIGHTMARE &amp; BEYOND</h1>
-          <span>Día 10 • Sobre 10 de 24 • Edición Especial</span>
+          <span>Día 10 • Sobre 10 de 24 • Edición Especial Rock</span>
         </div>
       </div>
 
-      <div class="top-actions">
-        <button type="button" class="pill-toggle" id="btn-sync-minus" title="Retrasar letra 0.5s (si va adelantada)">&#9664; -0.5s</button>
-        <button type="button" class="pill-toggle" id="btn-sync-reset" title="Reiniciar desfase a 0.0s">SYNC: 0.0s</button>
-        <button type="button" class="pill-toggle" id="btn-sync-plus" title="Adelantar letra 0.5s (si va atrasada)">+0.5s &#9654;</button>
-        <label class="pill-toggle" title="Cargar archivo .lrc sincronizado">
-          &#128196; .LRC
-          <input type="file" id="manual-lrc-input" accept=".lrc,.txt" hidden />
-        </label>
-        <button type="button" class="pill-toggle" id="btn-eq">EQ: STUDIO</button>
-        <button type="button" class="pill-toggle" id="btn-full-lyrics">&#128220; Letra completa</button>
-      </div>
+      <nav class="nav-pills">
+        <a href="#sec-cuento" class="nav-pill">El Cuento</a>
+        <a href="#sec-actividades" class="nav-pill">Actividades</a>
+        <a href="#sec-cupones" class="nav-pill">Cupones</a>
+        <button type="button" class="nav-pill" id="btn-eq">EQ: STUDIO</button>
+      </nav>
     </header>
 
-    <!-- Escenario Central -->
-    <main class="stage-grid">
-      <aside class="album-sidebar">
-        <div class="vinyl-showcase" id="vinyl-showcase">
-          <div class="album-sleeve" id="album-sleeve">
-            <svg viewBox="0 0 200 130" fill="none">
-              <path d="M100 34C86 34 76 45 76 60C76 70 81 78 88 82V98H112V82C119 78 124 70 124 60C124 45 114 34 100 34Z" stroke="#d4af37" stroke-width="3.5" fill="rgba(212,175,55,0.12)"/>
-              <circle cx="91" cy="58" r="5" fill="#dc2626"/>
-              <circle cx="109" cy="58" r="5" fill="#dc2626"/>
-              <path d="M95 72L100 66L105 72" stroke="#d4af37" stroke-width="2.5"/>
-              <path d="M76 50C50 26 20 30 6 52C24 50 36 58 42 72C52 62 64 62 76 66V50Z" fill="rgba(220,38,38,0.28)" stroke="#dc2626" stroke-width="2.5"/>
-              <path d="M124 50C150 26 180 30 194 52C176 50 164 58 158 72C148 62 136 62 124 66V50Z" fill="rgba(220,38,38,0.28)" stroke="#dc2626" stroke-width="2.5"/>
-            </svg>
-            <span class="sleeve-caption" id="sleeve-track-tag">PISTA 01 • NIGHTMARE</span>
+    <!-- Hero Escenario Musical -->
+    <section class="hero-stage">
+      <div class="vinyl-showcase" id="vinyl-showcase">
+        <div class="album-sleeve" id="album-sleeve">
+          <svg viewBox="0 0 200 130" fill="none">
+            <path d="M100 34C86 34 76 45 76 60C76 70 81 78 88 82V98H112V82C119 78 124 70 124 60C124 45 114 34 100 34Z" stroke="#d4af37" stroke-width="3.5" fill="rgba(212,175,55,0.12)"/>
+            <circle cx="91" cy="58" r="5" fill="#dc2626"/>
+            <circle cx="109" cy="58" r="5" fill="#dc2626"/>
+            <path d="M95 72L100 66L105 72" stroke="#d4af37" stroke-width="2.5"/>
+            <path d="M76 50C50 26 20 30 6 52C24 50 36 58 42 72C52 62 64 62 76 66V50Z" fill="rgba(220,38,38,0.28)" stroke="#dc2626" stroke-width="2.5"/>
+            <path d="M124 50C150 26 180 30 194 52C176 50 164 58 158 72C148 62 136 62 124 66V50Z" fill="rgba(220,38,38,0.28)" stroke="#dc2626" stroke-width="2.5"/>
+          </svg>
+          <span class="sleeve-caption" id="sleeve-track-tag">PISTA 01 • NIGHTMARE</span>
+        </div>
+        <div class="vinyl-disc" id="vinyl-disc"></div>
+        <div class="tonearm" id="tonearm"></div>
+      </div>
+
+      <div class="hero-right">
+        <span class="hero-kicker">&#127928; Banda Sonora del Día 10</span>
+        <h2>Dale Play y recorre tu concierto privado</h2>
+        <p>
+          Hoy el calendario sube el volumen: elegí seis canciones de Avenged Sevenfold para acompañarte mientras lees el cuento de hoy, completas tus misiones de backstage y reclamas tus cupones especiales. El escenario de fondo cambia de color e intensidad con cada acorde.
+        </p>
+
+        <div class="track-grid" id="track-grid"></div>
+
+        <div class="scroll-cue">
+          <span id="audio-status-label">&#127911; Listo para reproducir</span>
+          <span>&#8595; Desliza para leer el cuento y abrir tus cupones</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO I: EL CUENTO DEL DÍA -->
+    <section class="section-block" id="sec-cuento">
+      <div class="section-heading">
+        <div>
+          <span>Capítulo I • Lectura Nocturna</span>
+          <h3>Crónica de una Noche Eléctrica</h3>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-chapter reveal-on-scroll">
+          <span class="chapter-badge">Acto I • Las Primeras Campanadas</span>
+          <h4>Cuando el ruido del mundo se apaga</h4>
+          <p>
+            Había días en los que la ciudad parecía girar demasiado rápido, llena de pendientes, prisa y voces que nadie pidió escuchar. Pero bastaba con cruzar la puerta, ponerse los audífonos y dejar que sonara el primer golpe de batería para que todo alrededor cambiara de frecuencia.
+          </p>
+          <div class="story-quote">
+            “No hace falta escapar lejos cuando tienes la canción correcta y la compañía adecuada.”
           </div>
-          <div class="vinyl-disc" id="vinyl-disc"></div>
-          <div class="tonearm" id="tonearm"></div>
-        </div>
+        </article>
 
-        <div class="tracklist-header">
-          <span>Tracklist</span>
-          <span>6 Pistas</span>
-        </div>
-
-        <ul class="tracklist" id="tracklist"></ul>
-      </aside>
-
-      <!-- Teatro de Letras Cinéticas -->
-      <section class="lyric-theater" id="lyric-theater">
-        <div class="theater-top-hud">
-          <div class="section-pill">
-            <span class="pulse-dot"></span>
-            <span id="lyric-section-label">INTRO</span>
+        <article class="story-chapter reveal-on-scroll">
+          <span class="chapter-badge">Acto II • Solos Bajo las Luces</span>
+          <h4>La magia de las guitarras gemelas</h4>
+          <p>
+            Como esos solos imposibles de Synyster Gates y Zacky Vengeance que parecen conversar entre sí en mitad de la tormenta, las mejores historias no se construyen en silencio: se arman con risas espontáneas, planes improvisados y esa complicidad que convierte una noche cualquiera en un recuerdo inolvidable.
+          </p>
+          <div class="story-quote">
+            “Incluso en medio de la oscuridad más intensa, siempre hay un acorde que enciende el escenario.”
           </div>
-          <span class="audio-source-pill" id="audio-source-pill">BUSCANDO MP3...</span>
-        </div>
+        </article>
 
-        <div class="solo-visualizer-banner" id="solo-banner">
-          <h2 id="solo-banner-title">GUITAR SOLO • SYNYSTER GATES</h2>
-          <span style="font-size: 0.78rem; letter-spacing: 0.16em; color: var(--text-muted);">INSTRUMENTAL BREAKDOWN</span>
-        </div>
-
-        <div class="lyric-stream" id="lyric-stream"></div>
-      </section>
-    </main>
-
-    <!-- Consola de Transporte -->
-    <footer class="transport-dock">
-      <div class="now-playing-info">
-        <strong id="np-title">01. Nightmare</strong>
-        <span id="np-artist">Avenged Sevenfold • Nightmare (2010)</span>
+        <article class="story-chapter reveal-on-scroll">
+          <span class="chapter-badge">Acto III • Encore</span>
+          <h4>Diez sobres abiertos, catorce por descubrir</h4>
+          <p>
+            Hoy llegamos al sobre número diez de esta cuenta regresiva. Quería que este día tuviera tu energía: fuerte, auténtica, sin filtros y con el volumen al máximo. Porque cada día contigo tiene su propio ritmo, y este álbum es apenas la banda sonora de todo lo que nos falta por vivir.
+          </p>
+          <div class="story-quote">
+            “So far away nunca aplica cuando cada recuerdo nos acerca un poco más.”
+          </div>
+        </article>
       </div>
+    </section>
 
-      <div class="transport-center">
-        <div class="transport-buttons">
-          <button class="ctrl-btn" id="btn-prev" title="Pista anterior">&#9664;&#9664;</button>
-          <button class="ctrl-btn play-main" id="btn-play" title="Reproducir / Pausar">&#9654;</button>
-          <button class="ctrl-btn" id="btn-next" title="Siguiente pista">&#9654;&#9654;</button>
-        </div>
-        <div class="scrubber-row">
-          <span id="time-current">00:00</span>
-          <input type="range" id="seek-bar" min="0" max="1000" value="0" />
-          <span id="time-total">00:00</span>
+    <!-- CAPÍTULO II: ACTIVIDADES DE ROCK -->
+    <section class="section-block" id="sec-actividades">
+      <div class="section-heading">
+        <div>
+          <span>Capítulo II • Zona Backstage</span>
+          <h3>Actividades Interactivas del Día</h3>
         </div>
       </div>
 
-      <div class="volume-cluster">
-        <label class="local-mp3-label" title="Cargar archivo .mp3 desde tu dispositivo">
-          &#128194; MP3
-          <input type="file" id="manual-mp3-input" accept="audio/*" hidden />
-        </label>
-        <span style="font-size: 0.74rem; color: var(--text-muted);">VOL</span>
-        <input type="range" id="volume-bar" min="0" max="1" step="0.01" value="0.92" />
+      <div class="activities-grid">
+        <!-- Actividad 1: Oráculo Musical -->
+        <div class="activity-card reveal-on-scroll">
+          <h4>&#127926; ¿Qué himno de A7X define tu vibra hoy?</h4>
+          <p style="font-size: 0.87rem; color: var(--text-muted);">
+            Elige lo que más te provoca hacer esta noche y descubre qué pista del álbum está hecha para este instante:
+          </p>
+          <div class="quiz-options" id="quiz-options">
+            <button type="button" class="quiz-btn" data-track="0" data-msg="Noche intensa y sin miedo a nada: Nightmare entra con toda la fuerza para liberar el estrés del día.">
+              &#128293; Liberar adrenalina al máximo
+            </button>
+            <button type="button" class="quiz-btn" data-track="1" data-msg="Energía épica y velocidad pura: Afterlife mezcla cuerdas sinfónicas con un ritmo imparable.">
+              &#9889; Sentirme imparable y con energía
+            </button>
+            <button type="button" class="quiz-btn" data-track="2" data-msg="Actitud de reina absoluta: Hail to the King es tu marcha oficial hoy.">
+              &#128081; Modo reina / mandar en el plan
+            </button>
+            <button type="button" class="quiz-btn" data-track="5" data-msg="Momento íntimo y sincero: So Far Away baja las luces para disfrutar cada palabra.">
+              &#10024; Algo profundo, emotivo y tranquilo
+            </button>
+          </div>
+          <div class="quiz-result-box" id="quiz-result-box">
+            <strong>Selecciona una opción arriba</strong>
+            <p>Tu recomendación personalizada aparecerá aquí lista para reproducirse con un clic.</p>
+          </div>
+        </div>
+
+        <!-- Actividad 2: Checklist Ritual de Rock -->
+        <div class="activity-card reveal-on-scroll">
+          <h4>&#9989; Ritual de Concierto (<span id="ritual-counter">0/4</span>)</h4>
+          <p style="font-size: 0.87rem; color: var(--text-muted);">
+            Marca cada paso a medida que lo cumplas hoy:
+          </p>
+          <ul class="ritual-list" id="ritual-list">
+            <li class="ritual-item" data-id="r1"><span class="ritual-check"></span>Subir el volumen y escuchar al menos una pista completa</li>
+            <li class="ritual-item" data-id="r2"><span class="ritual-check"></span>Leer los tres actos del cuento del Día 10</li>
+            <li class="ritual-item" data-id="r3"><span class="ritual-check"></span>Elegir qué canción pondremos primero en nuestra próxima salida</li>
+            <li class="ritual-item" data-id="r4"><span class="ritual-check"></span>Canjear al menos uno de tus cupones VIP de abajo</li>
+          </ul>
+        </div>
+
+        <!-- Actividad 3: Pase VIP Personalizable -->
+        <div class="vip-pass-box reveal-on-scroll">
+          <div class="vip-form">
+            <span class="chapter-badge">&#127915; Pase All-Access • Día 10</span>
+            <h4 style="font-family: var(--font-display); font-size: 1.15rem;">Escribe tu nota o antojo de backstage</h4>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">
+              Deja escrito qué canción quieres que te dedique o qué plan quieres hacer cuando nos veamos. Queda grabado en tu pase:
+            </p>
+            <textarea id="vip-note-input" placeholder="Ej: Hoy quiero escuchar So Far Away contigo y pedir algo rico para cenar..."></textarea>
+            <button type="button" class="action-btn" id="btn-save-vip">Sellar en mi Pase VIP</button>
+          </div>
+
+          <div class="vip-badge-preview">
+            <div class="vip-badge-header">
+              <span>ALL ACCESS • VIP PASS</span>
+              <span>SOBRE #10</span>
+            </div>
+            <strong style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-main);">
+              INVITADA DE HONOR • NIGHTMARE TOUR
+            </strong>
+            <p id="vip-note-display">
+              “Aún sin mensaje escrito. Usa el recuadro de la izquierda para sellar tu nota de hoy.”
+            </p>
+            <span style="font-size: 0.72rem; color: var(--accent-secondary); letter-spacing: 0.1em; text-transform: uppercase;">
+              &#9733; Acceso ilimitado a música, abrazos y cupones
+            </span>
+          </div>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- CAPÍTULO III: CUPONES CANJEABLES -->
+    <section class="section-block" id="sec-cupones">
+      <div class="section-heading">
+        <div>
+          <span>Capítulo III • Recompensas del Día 10</span>
+          <h3>Tus Cupones Canjeables</h3>
+        </div>
+      </div>
+
+      <div class="coupons-grid" id="coupons-grid">
+        <article class="coupon-ticket reveal-on-scroll" data-coupon="c1">
+          <div class="coupon-body">
+            <span class="coupon-tag">Ticket #01 • Control Total</span>
+            <h4>Noche de DJ Absoluta</h4>
+            <p>Tú eliges toda la playlist, el volumen y el ambiente de la noche. Yo me encargo de las bebidas y los snacks sin que tengas que mover un dedo.</p>
+          </div>
+          <div class="coupon-stub">
+            <span class="coupon-code">A7X-DAY10-01</span>
+            <button type="button" class="redeem-btn">Canjear</button>
+          </div>
+        </article>
+
+        <article class="coupon-ticket reveal-on-scroll" data-coupon="c2">
+          <div class="coupon-body">
+            <span class="coupon-tag">Ticket #02 • Antojo VIP</span>
+            <h4>Vale por tu Comida o Postre Favorito</h4>
+            <p>Canjeable al instante por lo que más se te antoje hoy o en nuestra próxima cita. Sin preguntas ni excusas.</p>
+          </div>
+          <div class="coupon-stub">
+            <span class="coupon-code">A7X-DAY10-02</span>
+            <button type="button" class="redeem-btn">Canjear</button>
+          </div>
+        </article>
+
+        <article class="coupon-ticket reveal-on-scroll" data-coupon="c3">
+          <div class="coupon-body">
+            <span class="coupon-tag">Ticket #03 • Escapada</span>
+            <h4>Pase Libre para Plan Improvisado</h4>
+            <p>Cuando quieras salir a dar una vuelta nocturna escuchando música en el camino, activas este pase y salimos.</p>
+          </div>
+          <div class="coupon-stub">
+            <span class="coupon-code">A7X-DAY10-03</span>
+            <button type="button" class="redeem-btn">Canjear</button>
+          </div>
+        </article>
+
+        <article class="coupon-ticket reveal-on-scroll" data-coupon="c4">
+          <div class="coupon-body">
+            <span class="coupon-tag">Ticket #04 • Encore</span>
+            <h4>Maratón &amp; Masaje Anti-Estrés</h4>
+            <p>Para apagar el mundo después de un día pesado: serie o concierto de fondo y toda mi atención dedicada a consentirte.</p>
+          </div>
+          <div class="coupon-stub">
+            <span class="coupon-code">A7X-DAY10-04</span>
+            <button type="button" class="redeem-btn">Canjear</button>
+          </div>
+        </article>
+      </div>
+    </section>
   </div>
+
+  <!-- Reproductor Flotante Persistente -->
+  <footer class="floating-player">
+    <div class="np-cluster">
+      <strong id="np-title">01. Nightmare</strong>
+      <span id="np-artist">Avenged Sevenfold • Nightmare (2010)</span>
+    </div>
+
+    <div class="transport-center">
+      <div class="transport-buttons">
+        <button type="button" class="ctrl-btn" id="btn-prev" title="Anterior">&#9664;&#9664;</button>
+        <button type="button" class="ctrl-btn play-main" id="btn-play" title="Reproducir / Pausar">&#9654;</button>
+        <button type="button" class="ctrl-btn" id="btn-next" title="Siguiente">&#9654;&#9654;</button>
+      </div>
+      <div class="scrubber-row">
+        <span id="time-current">00:00</span>
+        <input type="range" id="seek-bar" min="0" max="1000" value="0" />
+        <span id="time-total">00:00</span>
+      </div>
+    </div>
+
+    <div class="volume-cluster">
+      <label class="local-mp3-label" title="Cargar archivo .mp3 manual">
+        &#128194; MP3
+        <input type="file" id="manual-mp3-input" accept="audio/*" hidden />
+      </label>
+      <span style="font-size: 0.7rem; color: var(--text-muted);">VOL</span>
+      <input type="range" id="volume-bar" min="0" max="1" step="0.01" value="0.92" />
+    </div>
+  </footer>
 
   <audio id="audio-player" preload="auto"></audio>
 
@@ -945,287 +1321,63 @@
       'use strict';
 
       // =========================================================================
-      // PISTAS, RUTAS MULTI-CARPETA Y MARCADORES DE ESTRUCTURA (SOPORTA .LRC REAL)
+      // 1. PISTAS DEL ÁLBUM Y PALETAS DE CONCIERTO
       // =========================================================================
       const ALBUM_TRACKS = [
         {
           id: '01',
           title: 'Nightmare',
           album: 'Nightmare (2010)',
-          sources: [
-            '../assets/audio/01-nightmare.mp3',
-            '../audio/01-nightmare.mp3',
-            '../assets/audio/nightmare.mp3',
-            '../assets/audio/Nightmare.mp3'
-          ],
-          lrcSources: [
-            '../assets/audio/01-nightmare.lrc',
-            '../audio/01-nightmare.lrc',
-            '../assets/audio/nightmare.lrc'
-          ],
-          synthRoot: 146.83,
-          synthBpm: 130,
+          sources: ['../assets/audio/01-nightmare.mp3', '../audio/01-nightmare.mp3', '../assets/audio/nightmare.mp3'],
           durationHint: 374,
-          theme: {
-            primary: '#dc2626',
-            secondary: '#d4af37',
-            glow: 'rgba(220, 38, 38, 0.44)'
-          },
-          lrc: `
-            [00:00.00] [SEC: INTRO • CAMPANAS] 01 • Nightmare
-            [00:49.00] [SEC: VERSO I] Estrofa Principal • Parte I
-            [01:36.50] [SEC: CORO] Estribillo • Parte I
-            [02:18.00] [SEC: VERSO II] Estrofa Principal • Parte II
-            [02:56.00] [SEC: CORO] Estribillo • Parte II
-            [03:38.00] [SEC: PUENTE] Transición Atmosférica
-            [04:22.00] [SOLO] Guitar Solo • Synyster Gates
-            [05:32.00] [SEC: OUTRO] Cierre Instrumental
-          `
+          theme: { primary: '#dc2626', secondary: '#d4af37', glow: 'rgba(220, 38, 38, 0.44)' }
         },
         {
           id: '02',
           title: 'Afterlife',
           album: 'Avenged Sevenfold (2007)',
-          sources: [
-            '../assets/audio/02-afterlife.mp3',
-            '../audio/02-afterlife.mp3',
-            '../assets/audio/afterlife.mp3',
-            '../assets/audio/Afterlife.mp3'
-          ],
-          lrcSources: [
-            '../assets/audio/02-afterlife.lrc',
-            '../audio/02-afterlife.lrc',
-            '../assets/audio/afterlife.lrc'
-          ],
-          synthRoot: 130.81,
-          synthBpm: 150,
+          sources: ['../assets/audio/02-afterlife.mp3', '../audio/02-afterlife.mp3', '../assets/audio/afterlife.mp3'],
           durationHint: 352,
-          theme: {
-            primary: '#2563eb',
-            secondary: '#38bdf8',
-            glow: 'rgba(56, 189, 248, 0.40)'
-          },
-          lrc: `
-            [00:00.00] [SEC: OBERTURA SINFÓNICA] 02 • Afterlife
-            [01:02.00] [SEC: VERSO I] Estrofa Principal • Parte I
-            [01:44.00] [SEC: CORO] Estribillo • Parte I
-            [02:26.00] [SEC: VERSO II] Estrofa Principal • Parte II
-            [03:04.00] [SEC: CORO] Estribillo • Parte II
-            [03:46.00] [SOLO] Guitar Solo • Synyster Gates
-            [04:40.00] [SEC: PUENTE] Clímax Vocal
-            [05:14.00] [SEC: CORO FINAL] Cierre
-          `
+          theme: { primary: '#2563eb', secondary: '#38bdf8', glow: 'rgba(56, 189, 248, 0.40)' }
         },
         {
           id: '03',
           title: 'Hail to the King',
           album: 'Hail to the King (2013)',
-          sources: [
-            '../assets/audio/03-hail-to-the-king.mp3',
-            '../audio/03-hail-to-the-king.mp3',
-            '../assets/audio/hail-to-the-king.mp3',
-            '../assets/audio/Hail to the King.mp3'
-          ],
-          lrcSources: [
-            '../assets/audio/03-hail-to-the-king.lrc',
-            '../audio/03-hail-to-the-king.lrc',
-            '../assets/audio/hail-to-the-king.lrc'
-          ],
-          synthRoot: 164.81,
-          synthBpm: 118,
+          sources: ['../assets/audio/03-hail-to-the-king.mp3', '../audio/03-hail-to-the-king.mp3', '../assets/audio/hail-to-the-king.mp3'],
           durationHint: 305,
-          theme: {
-            primary: '#b45309',
-            secondary: '#fbbf24',
-            glow: 'rgba(251, 191, 36, 0.42)'
-          },
-          lrc: `
-            [00:00.00] [SEC: MARCHA IMPERIAL] 03 • Hail to the King
-            [00:52.00] [SEC: VERSO I] Estrofa Principal • Parte I
-            [01:28.00] [SEC: CORO] Estribillo • Parte I
-            [02:10.00] [SEC: VERSO II] Estrofa Principal • Parte II
-            [02:44.00] [SEC: CORO] Estribillo • Parte II
-            [03:20.00] [SOLO] Guitar Solo • Synyster Gates
-            [04:18.00] [SEC: CORO FINAL] Cierre
-          `
+          theme: { primary: '#b45309', secondary: '#fbbf24', glow: 'rgba(251, 191, 36, 0.42)' }
         },
         {
           id: '04',
           title: 'Bat Country',
           album: 'City of Evil (2005)',
-          sources: [
-            '../assets/audio/04-bat-country.mp3',
-            '../audio/04-bat-country.mp3',
-            '../assets/audio/bat-country.mp3',
-            '../assets/audio/Bat Country.mp3'
-          ],
-          lrcSources: [
-            '../assets/audio/04-bat-country.lrc',
-            '../audio/04-bat-country.lrc',
-            '../assets/audio/bat-country.lrc'
-          ],
-          synthRoot: 146.83,
-          synthBpm: 165,
+          sources: ['../assets/audio/04-bat-country.mp3', '../audio/04-bat-country.mp3', '../assets/audio/bat-country.mp3'],
           durationHint: 313,
-          theme: {
-            primary: '#9333ea',
-            secondary: '#f43f5e',
-            glow: 'rgba(147, 51, 234, 0.44)'
-          },
-          lrc: `
-            [00:00.00] [SEC: INTRO] 04 • Bat Country
-            [00:38.00] [SEC: VERSO I] Estrofa Principal • Parte I
-            [01:14.00] [SEC: CORO] Estribillo • Parte I
-            [01:58.00] [SEC: VERSO II] Estrofa Principal • Parte II
-            [02:52.00] [SOLO] Twin Guitar Solo • Synyster Gates & Zacky Vengeance
-            [04:02.00] [SEC: PUENTE] Transición Melódica
-            [04:38.00] [SEC: OUTRO] Cierre
-          `
+          theme: { primary: '#9333ea', secondary: '#f43f5e', glow: 'rgba(147, 51, 234, 0.44)' }
         },
         {
           id: '05',
           title: 'Buried Alive',
           album: 'Nightmare (2010)',
-          sources: [
-            '../assets/audio/05-buried-alive.mp3',
-            '../audio/05-buried-alive.mp3',
-            '../assets/audio/buried-alive.mp3',
-            '../assets/audio/Buried Alive.mp3'
-          ],
-          lrcSources: [
-            '../assets/audio/05-buried-alive.lrc',
-            '../audio/05-buried-alive.lrc',
-            '../assets/audio/buried-alive.lrc'
-          ],
-          synthRoot: 146.83,
-          synthBpm: 112,
+          sources: ['../assets/audio/05-buried-alive.mp3', '../audio/05-buried-alive.mp3', '../assets/audio/buried-alive.mp3'],
           durationHint: 404,
-          theme: {
-            primary: '#475569',
-            secondary: '#e2e8f0',
-            glow: 'rgba(148, 163, 184, 0.38)'
-          },
-          lrc: `
-            [00:00.00] [SEC: ARPEGIO LIMPIO] 05 • Buried Alive
-            [00:54.00] [SEC: VERSO I] Estrofa Principal • Parte I
-            [01:44.00] [SEC: CORO] Estribillo • Parte I
-            [02:32.00] [SEC: VERSO II] Estrofa Principal • Parte II
-            [03:24.00] [SOLO] Melodic Guitar Solo
-            [04:42.00] [SEC: CLÍMAX ELÉCTRICO] Cambio de Intensidad
-            [05:30.00] [SEC: BREAKDOWN FINAL] Cierre Pesado
-          `
+          theme: { primary: '#475569', secondary: '#e2e8f0', glow: 'rgba(148, 163, 184, 0.38)' }
         },
         {
           id: '06',
           title: 'So Far Away',
           album: 'Nightmare (2010)',
-          sources: [
-            '../assets/audio/06-so-far-away.mp3',
-            '../audio/06-so-far-away.mp3',
-            '../assets/audio/so-far-away.mp3',
-            '../assets/audio/So Far Away.mp3'
-          ],
-          lrcSources: [
-            '../assets/audio/06-so-far-away.lrc',
-            '../audio/06-so-far-away.lrc',
-            '../assets/audio/so-far-away.lrc'
-          ],
-          synthRoot: 164.81,
-          synthBpm: 96,
+          sources: ['../assets/audio/06-so-far-away.mp3', '../audio/06-so-far-away.mp3', '../assets/audio/so-far-away.mp3'],
           durationHint: 326,
-          theme: {
-            primary: '#0284c7',
-            secondary: '#fde047',
-            glow: 'rgba(253, 224, 71, 0.36)'
-          },
-          lrc: `
-            [00:00.00] [SEC: IN MEMORIAM • THE REV] 06 • So Far Away
-            [00:36.00] [SEC: VERSO I] Estrofa Principal • Parte I
-            [01:14.00] [SEC: CORO] Estribillo • Parte I
-            [02:02.00] [SEC: VERSO II] Estrofa Principal • Parte II
-            [02:40.00] [SEC: CORO] Estribillo • Parte II
-            [03:26.00] [SOLO] Emotional Guitar Solo • Synyster Gates
-            [04:30.00] [SEC: OUTRO] Cierre Acústico
-          `
+          theme: { primary: '#0284c7', secondary: '#fde047', glow: 'rgba(253, 224, 71, 0.36)' }
         }
       ];
 
-      function parseLrcString(rawLrc) {
-        const lines = (rawLrc || '').split(/\r?\n/);
-        const parsed = [];
-        const timeRegex = /\[(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?\]/g;
-        let currentSection = 'EN REPRODUCCIÓN';
-
-        for (const raw of lines) {
-          const trimmed = raw.trim();
-          if (!trimmed) continue;
-
-          const timeMatches = [...trimmed.matchAll(timeRegex)];
-          if (timeMatches.length === 0) continue;
-
-          let text = trimmed.replace(timeRegex, '').trim();
-
-          const secMatch = text.match(/\[SEC:\s*([^\]]+)\]/i);
-          if (secMatch) {
-            currentSection = secMatch[1].trim();
-            text = text.replace(secMatch[0], '').trim();
-          }
-
-          let isSolo = false;
-          if (/\[SOLO\]/i.test(text)) {
-            isSolo = true;
-            currentSection = 'SOLO INSTRUMENTAL';
-            text = text.replace(/\[SOLO\]/i, '').trim();
-          }
-
-          if (!text) continue;
-
-          for (const m of timeMatches) {
-            const min = parseInt(m[1], 10);
-            const sec = parseInt(m[2], 10);
-            const ms = parseInt((m[3] || '0').padEnd(3, '0').slice(0, 3), 10);
-            parsed.push({
-              time: min * 60 + sec + ms / 1000,
-              section: currentSection,
-              text,
-              solo: isSolo
-            });
-          }
-        }
-
-        parsed.sort((a, b) => a.time - b.time);
-        return parsed;
-      }
-
-      ALBUM_TRACKS.forEach((track) => {
-        track.parsedLyrics = parseLrcString(track.lrc);
-      });
-
-      // =========================================================================
-      // ESTADO GLOBAL Y REFERENCIAS DOM
-      // =========================================================================
       let currentTrackIdx = 0;
-      let activeLineIdx = -1;
       let sourceAttemptIdx = 0;
       let mp3Available = false;
-      let fullLyricsMode = false;
-
-      // Calibración de desfase por pista (guardada en localStorage)
-      const SYNC_STORAGE_KEY = 'a7x_lyric_offsets_v1';
-      let lyricOffsets = {};
-      try {
-        lyricOffsets = JSON.parse(localStorage.getItem(SYNC_STORAGE_KEY) || '{}');
-      } catch (e) {
-        lyricOffsets = {};
-      }
-
-      // Motor Sintetizador Rock (respaldo automático si aún no hay .mp3 en la carpeta)
-      let synthMode = false;
-      let synthPlaying = false;
-      let synthTime = 0;
-      let synthLastFrame = 0;
-      let synthStepTimer = null;
-      let synthStep = 0;
+      let burstEnergy = 0;
 
       // Web Audio API
       let audioCtx = null;
@@ -1246,18 +1398,12 @@
       const canvas = document.getElementById('stage-canvas');
       const ctx2d = canvas.getContext('2d');
 
-      const tracklistEl = document.getElementById('tracklist');
-      const lyricStreamEl = document.getElementById('lyric-stream');
-      const lyricTheaterEl = document.getElementById('lyric-theater');
-      const sectionLabelEl = document.getElementById('lyric-section-label');
-      const sourcePillEl = document.getElementById('audio-source-pill');
-      const soloBannerEl = document.getElementById('solo-banner');
-      const soloBannerTitleEl = document.getElementById('solo-banner-title');
+      const trackGridEl = document.getElementById('track-grid');
       const vinylDiscEl = document.getElementById('vinyl-disc');
       const tonearmEl = document.getElementById('tonearm');
       const albumSleeveEl = document.getElementById('album-sleeve');
       const sleeveTagEl = document.getElementById('sleeve-track-tag');
-      const btnSyncReset = document.getElementById('btn-sync-reset');
+      const statusLabelEl = document.getElementById('audio-status-label');
 
       const npTitleEl = document.getElementById('np-title');
       const npArtistEl = document.getElementById('np-artist');
@@ -1267,80 +1413,6 @@
       const timeTotalEl = document.getElementById('time-total');
       const volumeBar = document.getElementById('volume-bar');
 
-      // =========================================================================
-      // CALIBRACIÓN DE DESFASE Y AUTOCARGA .LRC
-      // =========================================================================
-      function getTrackOffset() {
-        const id = ALBUM_TRACKS[currentTrackIdx].id;
-        return Number(lyricOffsets[id] || 0);
-      }
-
-      function updateSyncBadge() {
-        const off = getTrackOffset();
-        const sign = off > 0 ? '+' : '';
-        btnSyncReset.textContent = `SYNC: ${sign}${off.toFixed(1)}s`;
-        btnSyncReset.classList.toggle('active', Math.abs(off) >= 0.05);
-      }
-
-      function adjustTrackOffset(delta) {
-        const id = ALBUM_TRACKS[currentTrackIdx].id;
-        const next = Math.round(((lyricOffsets[id] || 0) + delta) * 10) / 10;
-        lyricOffsets[id] = next;
-        localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(lyricOffsets));
-        activeLineIdx = -1;
-        updateSyncBadge();
-      }
-
-      document.getElementById('btn-sync-minus').addEventListener('click', () => adjustTrackOffset(-0.5));
-      document.getElementById('btn-sync-plus').addEventListener('click', () => adjustTrackOffset(0.5));
-      btnSyncReset.addEventListener('click', () => {
-        const id = ALBUM_TRACKS[currentTrackIdx].id;
-        lyricOffsets[id] = 0;
-        localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(lyricOffsets));
-        activeLineIdx = -1;
-        updateSyncBadge();
-      });
-
-      async function autoFetchExternalLrc(trackIdx) {
-        const track = ALBUM_TRACKS[trackIdx];
-        if (track.customLrcLoaded || !track.lrcSources) return;
-        for (const url of track.lrcSources) {
-          try {
-            const res = await fetch(url);
-            if (res.ok) {
-              const text = await res.text();
-              const parsed = parseLrcString(text);
-              if (parsed.length > 0 && currentTrackIdx === trackIdx) {
-                track.parsedLyrics = parsed;
-                track.customLrcLoaded = true;
-                buildLyricDom(track);
-                return;
-              }
-            }
-          } catch (e) {}
-        }
-      }
-
-      document.getElementById('manual-lrc-input').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const parsed = parseLrcString(String(reader.result || ''));
-          if (parsed.length > 0) {
-            const track = ALBUM_TRACKS[currentTrackIdx];
-            track.parsedLyrics = parsed;
-            track.customLrcLoaded = true;
-            buildLyricDom(track);
-          }
-        };
-        reader.readAsText(file, 'UTF-8');
-        e.target.value = '';
-      });
-
-      // =========================================================================
-      // AUDIO CONTEXT & ANALYSER
-      // =========================================================================
       function ensureAudioContext() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
@@ -1385,138 +1457,6 @@
         } catch (e) {}
       }
 
-      // =========================================================================
-      // MOTOR SINTETIZADOR ROCK DE RESPALDO (CUANDO FALTA EL ARCHIVO .MP3)
-      // =========================================================================
-      function triggerSynthStep() {
-        if (!synthPlaying) return;
-        const ctx = ensureAudioContext();
-        if (!ctx) return;
-
-        const track = ALBUM_TRACKS[currentTrackIdx];
-        const now = ctx.currentTime;
-        const intervals = [0, 0, 7, 8, 5, 7, 3, 1];
-        const semi = intervals[synthStep % intervals.length];
-        const freq = track.synthRoot * Math.pow(2, semi / 12);
-
-        const osc = ctx.createOscillator();
-        const oscHarm = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
-        const env = ctx.createGain();
-
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(freq, now);
-        oscHarm.type = 'triangle';
-        oscHarm.frequency.setValueAtTime(freq * 1.5, now);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(950, now);
-        filter.frequency.exponentialRampToValueAtTime(220, now + 0.24);
-
-        env.gain.setValueAtTime(0.001, now);
-        env.gain.linearRampToValueAtTime(0.16, now + 0.015);
-        env.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-
-        osc.connect(filter);
-        oscHarm.connect(filter);
-        filter.connect(env);
-        env.connect(bassFilter);
-
-        osc.start(now);
-        oscHarm.start(now);
-        osc.stop(now + 0.3);
-        oscHarm.stop(now + 0.3);
-
-        if (synthStep % 2 === 0) {
-          const kick = ctx.createOscillator();
-          const kGain = ctx.createGain();
-          kick.type = 'sine';
-          kick.frequency.setValueAtTime(115, now);
-          kick.frequency.exponentialRampToValueAtTime(38, now + 0.12);
-          kGain.gain.setValueAtTime(0.28, now);
-          kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-          kick.connect(kGain);
-          kGain.connect(bassFilter);
-          kick.start(now);
-          kick.stop(now + 0.15);
-        }
-
-        synthStep++;
-      }
-
-      function startSynthFallback() {
-        const track = ALBUM_TRACKS[currentTrackIdx];
-        ensureAudioContext();
-        synthMode = true;
-        synthPlaying = true;
-        synthLastFrame = performance.now();
-        updatePlaybackVisuals(true);
-
-        if (synthStepTimer) clearInterval(synthStepTimer);
-        const stepMs = Math.round((60 / track.synthBpm / 2) * 1000);
-        triggerSynthStep();
-        synthStepTimer = setInterval(triggerSynthStep, stepMs);
-      }
-
-      function stopSynthFallback() {
-        synthPlaying = false;
-        if (synthStepTimer) {
-          clearInterval(synthStepTimer);
-          synthStepTimer = null;
-        }
-        updatePlaybackVisuals(false);
-      }
-
-      // =========================================================================
-      // CONTROL DE PLAY / PAUSE UNIFICADO
-      // =========================================================================
-      function isAnyPlaying() {
-        return synthMode ? synthPlaying : !audio.paused;
-      }
-
-      function getCurrentPlaybackTime() {
-        return synthMode ? synthTime : (audio.currentTime || 0);
-      }
-
-      function getCurrentDuration() {
-        const track = ALBUM_TRACKS[currentTrackIdx];
-        if (synthMode) return track.durationHint;
-        return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : track.durationHint;
-      }
-
-      function updatePlaybackVisuals(playing) {
-        btnPlay.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
-        vinylDiscEl.classList.toggle('spinning', playing);
-        tonearmEl.classList.toggle('engaged', playing);
-        renderTracklist();
-      }
-
-      function togglePlayPause() {
-        if (synthMode) {
-          if (synthPlaying) {
-            stopSynthFallback();
-          } else {
-            startSynthFallback();
-          }
-          return;
-        }
-
-        if (audio.paused) {
-          connectMediaElementIfPossible();
-          if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-          audio.play().catch(() => {
-            startSynthFallback();
-          });
-        } else {
-          audio.pause();
-        }
-      }
-
-      // =========================================================================
-      // CARGA INTELIGENTE DE PISTAS CON PRUEBA DE RUTAS
-      // =========================================================================
       function applyTrackTheme(track) {
         const root = document.documentElement.style;
         root.setProperty('--accent-primary', track.theme.primary);
@@ -1525,79 +1465,56 @@
         sleeveTagEl.textContent = `PISTA ${track.id} • ${track.title.toUpperCase()}`;
       }
 
-      function renderTracklist() {
-        const playing = isAnyPlaying();
-        tracklistEl.innerHTML = '';
+      function renderTrackGrid() {
+        const playing = !audio.paused;
+        trackGridEl.innerHTML = '';
         ALBUM_TRACKS.forEach((track, idx) => {
           const isActive = idx === currentTrackIdx;
-          const li = document.createElement('li');
-          li.className = `track-item ${isActive ? 'active' : ''} ${isActive && playing ? 'playing' : ''}`;
-          li.innerHTML = `
-            <span class="track-num">${track.id}</span>
-            <div class="track-meta">
-              <strong>${track.title}</strong>
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `track-card ${isActive ? 'active' : ''} ${isActive && playing ? 'playing' : ''}`;
+          btn.innerHTML = `
+            <div class="track-card-info">
+              <strong>${track.id}. ${track.title}</strong>
               <small>${track.album}</small>
             </div>
             <span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span>
           `;
-          li.addEventListener('click', () => loadTrack(idx, true));
-          tracklistEl.appendChild(li);
+          btn.addEventListener('click', () => loadTrack(idx, true));
+          trackGridEl.appendChild(btn);
         });
       }
 
-      function buildLyricDom(track) {
-        lyricStreamEl.innerHTML = '';
-        activeLineIdx = -1;
+      function updatePlaybackVisuals(playing) {
+        btnPlay.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+        vinylDiscEl.classList.toggle('spinning', playing);
+        tonearmEl.classList.toggle('engaged', playing);
+        renderTrackGrid();
+      }
 
-        track.parsedLyrics.forEach((line, idx) => {
-          const div = document.createElement('div');
-          div.className = 'lyric-line far-upcoming';
-          div.dataset.index = idx;
-
-          line.text.split(/\s+/).forEach((word) => {
-            const span = document.createElement('span');
-            span.className = 'lyric-word';
-            span.textContent = word;
-            div.appendChild(span);
-          });
-
-          div.addEventListener('click', () => {
-            const targetTime = Math.max(0, line.time - getTrackOffset());
-            if (synthMode) {
-              synthTime = targetTime;
-              if (!synthPlaying) startSynthFallback();
-            } else if (Number.isFinite(audio.duration)) {
-              audio.currentTime = targetTime;
-              if (audio.paused) togglePlayPause();
-            }
-          });
-
-          lyricStreamEl.appendChild(div);
-        });
+      function togglePlayPause() {
+        if (audio.paused) {
+          connectMediaElementIfPossible();
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
       }
 
       function tryNextAudioSource(autoPlay) {
         const track = ALBUM_TRACKS[currentTrackIdx];
         if (sourceAttemptIdx < track.sources.length) {
           const candidate = track.sources[sourceAttemptIdx];
-          sourcePillEl.className = 'audio-source-pill';
-          sourcePillEl.textContent = `PROBANDO ${candidate.split('/').pop()}...`;
+          statusLabelEl.textContent = `⏳ Cargando ${candidate.split('/').pop()}...`;
           audio.src = candidate;
           audio.load();
-          if (autoPlay) {
-            audio.play().catch(() => {});
-          }
+          if (autoPlay) audio.play().catch(() => {});
         } else {
           mp3Available = false;
-          sourcePillEl.className = 'audio-source-pill synth';
-          sourcePillEl.textContent = 'MODO SYNTH ROCK (SUBE MP3 A ASSETS/AUDIO)';
-          timeTotalEl.textContent = formatTime(track.durationHint);
-          if (autoPlay) {
-            startSynthFallback();
-          } else {
-            synthMode = true;
-            updatePlaybackVisuals(false);
-          }
+          statusLabelEl.textContent = '⚠️ Usa el botón 📂 MP3 para cargar la pista local';
         }
       }
 
@@ -1605,17 +1522,12 @@
         currentTrackIdx = (idx + ALBUM_TRACKS.length) % ALBUM_TRACKS.length;
         const track = ALBUM_TRACKS[currentTrackIdx];
 
-        stopSynthFallback();
-        synthMode = false;
-        synthTime = 0;
         mp3Available = false;
         sourceAttemptIdx = 0;
+        burstEnergy = 0.85;
 
         applyTrackTheme(track);
-        buildLyricDom(track);
-        renderTracklist();
-        updateSyncBadge();
-        autoFetchExternalLrc(currentTrackIdx);
+        renderTrackGrid();
 
         npTitleEl.textContent = `${track.id}. ${track.title}`;
         npArtistEl.textContent = `Avenged Sevenfold • ${track.album}`;
@@ -1625,8 +1537,7 @@
 
         if (track.customBlobUrl) {
           mp3Available = true;
-          sourcePillEl.className = 'audio-source-pill ready';
-          sourcePillEl.textContent = 'MP3 LOCAL CARGADO';
+          statusLabelEl.textContent = `🎧 Reproduciendo archivo local • ${track.title}`;
           audio.src = track.customBlobUrl;
           audio.load();
           if (autoPlay) togglePlayPause();
@@ -1639,10 +1550,8 @@
 
       audio.addEventListener('loadedmetadata', () => {
         mp3Available = true;
-        synthMode = false;
-        const loadedFile = decodeURIComponent(audio.currentSrc.split('/').pop() || 'MP3');
-        sourcePillEl.className = 'audio-source-pill ready';
-        sourcePillEl.textContent = `MP3 LISTO • ${loadedFile}`;
+        const fileName = decodeURIComponent(audio.currentSrc.split('/').pop() || 'MP3');
+        statusLabelEl.textContent = `🎧 Audio listo • ${fileName}`;
         timeTotalEl.textContent = formatTime(audio.duration);
         if (audio.dataset.autoPlayNext === '1') {
           audio.dataset.autoPlayNext = '0';
@@ -1671,82 +1580,146 @@
       });
 
       // =========================================================================
-      // ACTUALIZACIÓN DE LETRAS CINÉTICAS 3D (CON CALIBRADOR DE DESFASE)
+      // 2. ACTIVIDADES INTERACTIVAS Y CUPONES PERSISTENTES
       // =========================================================================
-      function updateKineticLyrics() {
-        const lyrics = ALBUM_TRACKS[currentTrackIdx].parsedLyrics;
-        if (!lyrics || lyrics.length === 0) return;
+      // Oráculo Musical
+      const quizResultBox = document.getElementById('quiz-result-box');
+      document.querySelectorAll('.quiz-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.quiz-btn').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          const trackIdx = parseInt(btn.dataset.track, 10);
+          const track = ALBUM_TRACKS[trackIdx];
+          burstEnergy = 1;
 
-        const now = Math.max(0, getCurrentPlaybackTime() + getTrackOffset());
-        const dur = getCurrentDuration();
-        let currentIdx = 0;
-        for (let i = 0; i < lyrics.length; i++) {
-          if (now >= lyrics[i].time) {
-            currentIdx = i;
-          } else {
-            break;
-          }
-        }
+          quizResultBox.innerHTML = `
+            <strong>Tu canción ideal ahora: ${track.id}. ${track.title}</strong>
+            <p>${btn.dataset.msg}</p>
+            <button type="button" class="action-btn" id="btn-play-recommended">&#9654; Escuchar ${track.title} ahora</button>
+          `;
+          document.getElementById('btn-play-recommended').addEventListener('click', () => {
+            loadTrack(trackIdx, true);
+          });
+        });
+      });
 
-        const currentLine = lyrics[currentIdx];
-        const nextLine = lyrics[currentIdx + 1];
-        const lineStart = currentLine.time;
-        const lineEnd = nextLine ? nextLine.time : Math.max(lineStart + 5, dur);
-        const lineDuration = Math.max(0.4, lineEnd - lineStart);
-        const lineProgress = Math.max(0, Math.min(1, (now - lineStart) / lineDuration));
-
-        if (currentIdx !== activeLineIdx) {
-          activeLineIdx = currentIdx;
-          sectionLabelEl.textContent = currentLine.section;
-
-          if (currentLine.solo) {
-            soloBannerTitleEl.textContent = currentLine.text;
-            soloBannerEl.classList.add('visible');
-          } else {
-            soloBannerEl.classList.remove('visible');
-          }
-
-          const lineNodes = lyricStreamEl.children;
-          for (let i = 0; i < lineNodes.length; i++) {
-            const node = lineNodes[i];
-            const offset = i - currentIdx;
-            if (!fullLyricsMode) {
-              node.style.display = Math.abs(offset) > 2 ? 'none' : 'block';
-            }
-            node.classList.remove('far-past', 'past', 'active', 'upcoming', 'far-upcoming');
-
-            if (offset <= -2) node.classList.add('far-past');
-            else if (offset === -1) node.classList.add('past');
-            else if (offset === 0) node.classList.add('active');
-            else if (offset === 1) node.classList.add('upcoming');
-            else node.classList.add('far-upcoming');
-          }
-
-          if (fullLyricsMode && lineNodes[currentIdx]) {
-            lineNodes[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        }
-
-        const activeNode = lyricStreamEl.children[currentIdx];
-        if (activeNode) {
-          const wordSpans = activeNode.querySelectorAll('.lyric-word');
-          const count = wordSpans.length;
-          for (let w = 0; w < count; w++) {
-            const wStart = w / count;
-            const wEnd = (w + 1) / count;
-            const wProg = Math.max(0, Math.min(1, (lineProgress - wStart) / (wEnd - wStart)));
-            wordSpans[w].style.setProperty('--word-fill', `${Math.round(wProg * 100)}%`);
-            const lift = wProg > 0 && wProg < 1 ? -4 * Math.sin(wProg * Math.PI) : 0;
-            wordSpans[w].style.setProperty('--word-lift', `${lift.toFixed(1)}px`);
-          }
-        }
+      // Checklist Ritual
+      const RITUAL_KEY = 'a7x_day10_rituals_v1';
+      let savedRituals = {};
+      try {
+        savedRituals = JSON.parse(localStorage.getItem(RITUAL_KEY) || '{}');
+      } catch (e) {
+        savedRituals = {};
       }
 
+      const ritualItems = document.querySelectorAll('.ritual-item');
+      const ritualCounterEl = document.getElementById('ritual-counter');
+
+      function refreshRituals() {
+        let doneCount = 0;
+        ritualItems.forEach((item) => {
+          const id = item.dataset.id;
+          const isDone = Boolean(savedRituals[id]);
+          item.classList.toggle('done', isDone);
+          item.querySelector('.ritual-check').textContent = isDone ? '✓' : '';
+          if (isDone) doneCount++;
+        });
+        ritualCounterEl.textContent = `${doneCount}/${ritualItems.length}`;
+      }
+
+      ritualItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          const id = item.dataset.id;
+          savedRituals[id] = !savedRituals[id];
+          localStorage.setItem(RITUAL_KEY, JSON.stringify(savedRituals));
+          if (savedRituals[id]) burstEnergy = 0.9;
+          refreshRituals();
+        });
+      });
+      refreshRituals();
+
+      // Pase VIP Backstage
+      const VIP_NOTE_KEY = 'a7x_day10_vip_note_v1';
+      const vipNoteInput = document.getElementById('vip-note-input');
+      const vipNoteDisplay = document.getElementById('vip-note-display');
+
+      const storedNote = localStorage.getItem(VIP_NOTE_KEY);
+      if (storedNote) {
+        vipNoteInput.value = storedNote;
+        vipNoteDisplay.textContent = `“${storedNote}”`;
+      }
+
+      document.getElementById('btn-save-vip').addEventListener('click', () => {
+        const text = vipNoteInput.value.trim();
+        if (!text) return;
+        localStorage.setItem(VIP_NOTE_KEY, text);
+        vipNoteDisplay.textContent = `“${text}”`;
+        burstEnergy = 1;
+      });
+
+      // Cupones Canjeables
+      const COUPONS_KEY = 'a7x_day10_coupons_v1';
+      let redeemedCoupons = {};
+      try {
+        redeemedCoupons = JSON.parse(localStorage.getItem(COUPONS_KEY) || '{}');
+      } catch (e) {
+        redeemedCoupons = {};
+      }
+
+      document.querySelectorAll('.coupon-ticket').forEach((ticket) => {
+        const cid = ticket.dataset.coupon;
+        const btn = ticket.querySelector('.redeem-btn');
+
+        const updateTicketUi = () => {
+          const dateStr = redeemedCoupons[cid];
+          if (dateStr) {
+            ticket.classList.add('redeemed');
+            btn.textContent = `CANJEADO ✓`;
+            btn.title = `Canjeado el ${dateStr}`;
+          } else {
+            ticket.classList.remove('redeemed');
+            btn.textContent = 'Canjear';
+          }
+        };
+
+        updateTicketUi();
+
+        btn.addEventListener('click', () => {
+          if (!redeemedCoupons[cid]) {
+            const now = new Date();
+            redeemedCoupons[cid] = now.toLocaleDateString('es-CO', {
+              day: '2-digit',
+              month: 'short',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+            burstEnergy = 1.1;
+          } else {
+            delete redeemedCoupons[cid];
+          }
+          localStorage.setItem(COUPONS_KEY, JSON.stringify(redeemedCoupons));
+          updateTicketUi();
+        });
+      });
+
+      // Animación Reveal al hacer Scroll
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => revealObserver.observe(el));
+
       // =========================================================================
-      // MOTOR VISUAL CANVAS 2D
+      // 3. MOTOR VISUAL DE CONCIERTO REACTIVO AL AUDIO Y AL SCROLL
       // =========================================================================
       const particles = [];
-      const PARTICLE_COUNT = 90;
+      const PARTICLE_COUNT = 85;
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1762,16 +1735,16 @@
           particles.push({
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
-            size: 1.2 + Math.random() * 2.8,
-            speedY: 0.35 + Math.random() * 1.4,
-            drift: (Math.random() - 0.5) * 0.8,
-            alpha: 0.25 + Math.random() * 0.7
+            size: 1.2 + Math.random() * 2.6,
+            speedY: 0.35 + Math.random() * 1.3,
+            drift: (Math.random() - 0.5) * 0.75,
+            alpha: 0.25 + Math.random() * 0.65
           });
         }
       }
 
       function getAudioEnergy() {
-        const playing = isAnyPlaying();
+        const playing = !audio.paused;
         if (analyser && freqBins && playing) {
           analyser.getByteFrequencyData(freqBins);
           let bass = 0;
@@ -1780,28 +1753,30 @@
           for (let i = 0; i < 10; i++) bass += freqBins[i];
           for (let i = 10; i < 48; i++) mid += freqBins[i];
           for (let i = 48; i < 100; i++) high += freqBins[i];
-          const sum = bass + mid + high;
-          if (sum > 20) {
+          if (bass + mid + high > 20) {
             return {
-              bass: bass / (10 * 255),
+              bass: Math.min(1, bass / (10 * 255) + burstEnergy * 0.3),
               mid: mid / (38 * 255),
-              high: high / (52 * 255)
+              high: Math.min(1, high / (52 * 255) + burstEnergy * 0.3)
             };
           }
         }
 
         if (playing) {
-          const t = getCurrentPlaybackTime();
+          const t = audio.currentTime || 0;
           const beat = Math.pow(Math.abs(Math.sin(t * Math.PI * 2.3)), 4);
-          const doubleKick = Math.pow(Math.abs(Math.sin(t * Math.PI * 4.6)), 6) * 0.65;
           return {
-            bass: Math.min(1, beat * 0.72 + doubleKick * 0.28),
-            mid: 0.42 + 0.25 * Math.sin(t * 3.1),
-            high: 0.35 + 0.3 * Math.cos(t * 5.7)
+            bass: Math.min(1, beat * 0.65 + burstEnergy * 0.35),
+            mid: 0.4 + 0.2 * Math.sin(t * 3.1),
+            high: Math.min(1, 0.35 + 0.25 * Math.cos(t * 5.2) + burstEnergy * 0.3)
           };
         }
 
-        return { bass: 0.08, mid: 0.06, high: 0.04 };
+        return {
+          bass: 0.08 + burstEnergy * 0.45,
+          mid: 0.06,
+          high: 0.05 + burstEnergy * 0.45
+        };
       }
 
       function renderVisualStage(timestamp) {
@@ -1809,19 +1784,13 @@
         const h = window.innerHeight;
         const track = ALBUM_TRACKS[currentTrackIdx];
         const t = timestamp * 0.001;
+        const scrollFactor = Math.min(1, window.scrollY / Math.max(1, document.body.scrollHeight - h));
 
-        if (synthMode && synthPlaying) {
-          const dt = Math.min(0.1, (timestamp - synthLastFrame) / 1000);
-          synthTime += dt;
-          if (synthTime >= track.durationHint) {
-            loadTrack(currentTrackIdx + 1, true);
-          }
-        }
-        synthLastFrame = timestamp;
-
+        burstEnergy = Math.max(0, burstEnergy - 0.018);
         const energy = getAudioEnergy();
         ctx2d.clearRect(0, 0, w, h);
 
+        // Reflectores superiores que cambian de ángulo con la música y el scroll
         const drawSpotlight = (originX, angle, colorRgba) => {
           ctx2d.save();
           ctx2d.translate(originX, -40);
@@ -1833,19 +1802,20 @@
           ctx2d.beginPath();
           ctx2d.moveTo(-30, 0);
           ctx2d.lineTo(30, 0);
-          ctx2d.lineTo(w * 0.36, h * 1.15);
-          ctx2d.lineTo(-w * 0.36, h * 1.15);
+          ctx2d.lineTo(w * 0.38, h * 1.15);
+          ctx2d.lineTo(-w * 0.38, h * 1.15);
           ctx2d.closePath();
           ctx2d.fill();
           ctx2d.restore();
         };
 
-        drawSpotlight(w * 0.24, Math.sin(t * 0.55) * 0.34, `rgba(220, 38, 38, ${0.07 + energy.bass * 0.14})`);
-        drawSpotlight(w * 0.76, Math.cos(t * 0.42) * 0.34, `rgba(212, 175, 55, ${0.06 + energy.mid * 0.13})`);
+        drawSpotlight(w * 0.22, Math.sin(t * 0.55 + scrollFactor) * 0.36, `rgba(220, 38, 38, ${0.07 + energy.bass * 0.14})`);
+        drawSpotlight(w * 0.78, Math.cos(t * 0.45 - scrollFactor) * 0.36, `rgba(212, 175, 55, ${0.06 + energy.mid * 0.13})`);
 
-        const centerX = w * 0.62;
-        const centerY = h * 0.48;
-        const radius = 140 + energy.bass * 230;
+        // Aura central que acompaña el scroll
+        const centerX = w * 0.5;
+        const centerY = h * (0.35 + scrollFactor * 0.25);
+        const radius = 160 + energy.bass * 240;
         const aura = ctx2d.createRadialGradient(centerX, centerY, 10, centerX, centerY, radius);
         aura.addColorStop(0, track.theme.glow);
         aura.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1854,11 +1824,12 @@
         ctx2d.arc(centerX, centerY, radius, 0, Math.PI * 2);
         ctx2d.fill();
 
-        const boost = 1 + energy.bass * 3.8;
+        // Chispas ascendentes
+        const boost = 1 + energy.bass * 3.6;
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.y -= p.speedY * boost;
-          p.x += p.drift + Math.sin(t * 2 + i) * 0.35;
+          p.x += p.drift + Math.sin(t * 2 + i) * 0.32;
 
           if (p.y < -10) {
             p.y = h + 10;
@@ -1866,35 +1837,32 @@
           }
 
           ctx2d.fillStyle = i % 3 === 0 ? track.theme.secondary : track.theme.primary;
-          ctx2d.globalAlpha = p.alpha * (0.45 + energy.high * 0.55);
+          ctx2d.globalAlpha = p.alpha * (0.4 + energy.high * 0.6);
           ctx2d.beginPath();
-          ctx2d.arc(p.x, p.y, p.size * (0.85 + energy.bass * 0.6), 0, Math.PI * 2);
+          ctx2d.arc(p.x, p.y, p.size * (0.85 + energy.bass * 0.55), 0, Math.PI * 2);
           ctx2d.fill();
         }
         ctx2d.globalAlpha = 1;
 
-        if (analyser && freqBins && isAnyPlaying()) {
+        // Barras de espectro inferiores
+        if (analyser && freqBins && !audio.paused) {
           analyser.getByteFrequencyData(freqBins);
           const barCount = 64;
           const barWidth = w / barCount;
           for (let i = 0; i < barCount; i++) {
             const val = freqBins[i] / 255;
-            const barH = val * 74;
+            const barH = val * 70;
             ctx2d.fillStyle = i % 2 === 0 ? track.theme.primary : track.theme.secondary;
-            ctx2d.globalAlpha = 0.22 + val * 0.45;
+            ctx2d.globalAlpha = 0.2 + val * 0.42;
             ctx2d.fillRect(i * barWidth, h - barH, barWidth - 2, barH);
           }
           ctx2d.globalAlpha = 1;
         }
 
-        updateKineticLyrics();
-
-        const cur = getCurrentPlaybackTime();
-        const dur = getCurrentDuration();
-        if (dur > 0) {
-          seekBar.value = Math.round((cur / dur) * 1000);
-          timeCurrentEl.textContent = formatTime(cur);
-          timeTotalEl.textContent = formatTime(dur);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          seekBar.value = Math.round((audio.currentTime / audio.duration) * 1000);
+          timeCurrentEl.textContent = formatTime(audio.currentTime);
+          timeTotalEl.textContent = formatTime(audio.duration);
         }
 
         requestAnimationFrame(renderVisualStage);
@@ -1907,20 +1875,14 @@
         return `${m}:${s}`;
       }
 
-      // =========================================================================
-      // CONTROLES DE TRANSPORTE, EQ Y PARALLAX 3D
-      // =========================================================================
+      // Controles de transporte y EQ
       btnPlay.addEventListener('click', togglePlayPause);
       document.getElementById('btn-prev').addEventListener('click', () => loadTrack(currentTrackIdx - 1, true));
       document.getElementById('btn-next').addEventListener('click', () => loadTrack(currentTrackIdx + 1, true));
 
       seekBar.addEventListener('input', () => {
-        const dur = getCurrentDuration();
-        const target = (seekBar.value / 1000) * dur;
-        if (synthMode) {
-          synthTime = target;
-        } else if (Number.isFinite(audio.duration) && audio.duration > 0) {
-          audio.currentTime = target;
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (seekBar.value / 1000) * audio.duration;
         }
       });
 
@@ -1944,14 +1906,7 @@
         }
       });
 
-      const btnFullLyrics = document.getElementById('btn-full-lyrics');
-      btnFullLyrics.addEventListener('click', () => {
-        fullLyricsMode = !fullLyricsMode;
-        btnFullLyrics.classList.toggle('active', fullLyricsMode);
-        lyricStreamEl.classList.toggle('full-list-mode', fullLyricsMode);
-        activeLineIdx = -1;
-      });
-
+      // Efecto 3D en portada
       const showcaseEl = document.getElementById('vinyl-showcase');
       showcaseEl.addEventListener('mousemove', (e) => {
         const rect = showcaseEl.getBoundingClientRect();
@@ -1961,34 +1916,6 @@
       });
       showcaseEl.addEventListener('mouseleave', () => {
         albumSleeveEl.style.transform = 'rotateY(0deg) rotateX(0deg)';
-      });
-
-      lyricTheaterEl.addEventListener('mousemove', (e) => {
-        if (fullLyricsMode) {
-          lyricStreamEl.style.transform = 'none';
-          return;
-        }
-        const rect = lyricTheaterEl.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        lyricStreamEl.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-      });
-      lyricTheaterEl.addEventListener('mouseleave', () => {
-        lyricStreamEl.style.transform = 'none';
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if (e.code === 'Space') {
-          e.preventDefault();
-          togglePlayPause();
-        } else if (e.code === 'ArrowRight') {
-          const dur = getCurrentDuration();
-          if (synthMode) synthTime = Math.min(dur, synthTime + 5);
-          else if (Number.isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
-        } else if (e.code === 'ArrowLeft') {
-          if (synthMode) synthTime = Math.max(0, synthTime - 5);
-          else if (Number.isFinite(audio.duration)) audio.currentTime = Math.max(0, audio.currentTime - 5);
-        }
       });
 
       window.addEventListener('resize', resizeCanvas);
