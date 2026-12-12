@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NIGHTMARE &amp; BEYOND — Edición Visual de Estudio</title>
+  <title>Día 10 — Nightmare &amp; Beyond | Avenged Sevenfold</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #060509;
-      --bg-panel: rgba(14, 12, 20, 0.72);
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --bg-void: #050408;
+      --bg-panel: rgba(13, 11, 20, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.09);
       --accent-primary: #dc2626;
       --accent-secondary: #d4af37;
-      --accent-glow: rgba(220, 38, 38, 0.38);
+      --accent-glow: rgba(220, 38, 38, 0.42);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --font-display: 'Cinzel', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -36,7 +36,6 @@
       user-select: none;
     }
 
-    /* Lienzo Atmosférico Reactivo */
     #stage-canvas {
       position: fixed;
       inset: 0;
@@ -46,36 +45,34 @@
       pointer-events: none;
     }
 
-    /* Viñeta Cinematográfica */
     .vignette-overlay {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 42%, transparent 25%, rgba(4, 3, 7, 0.86) 100%),
-        linear-gradient(180deg, rgba(6, 5, 9, 0.75) 0%, transparent 18%, transparent 80%, rgba(6, 5, 9, 0.94) 100%);
+        radial-gradient(circle at 60% 45%, transparent 22%, rgba(4, 3, 7, 0.9) 100%),
+        linear-gradient(180deg, rgba(6, 5, 9, 0.82) 0%, transparent 18%, transparent 80%, rgba(6, 5, 9, 0.96) 100%);
       z-index: 1;
       pointer-events: none;
     }
 
-    /* Estructura Principal */
     .app-shell {
       position: relative;
       z-index: 2;
       display: grid;
       grid-template-rows: auto 1fr auto;
       height: 100vh;
-      max-width: 1520px;
+      max-width: 1540px;
       margin: 0 auto;
-      padding: 18px 28px 22px;
-      gap: 16px;
+      padding: 16px 26px 20px;
+      gap: 14px;
     }
 
-    /* Barra Superior */
+    /* ================= BARRA SUPERIOR ================= */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       padding: 10px 18px;
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
@@ -86,14 +83,39 @@
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--accent-secondary);
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateX(-2px);
     }
 
     .deathbat-badge {
       width: 38px;
       height: 38px;
+      flex-shrink: 0;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01));
       border: 1px solid var(--accent-secondary);
       display: grid;
       place-items: center;
@@ -101,17 +123,24 @@
       transition: all 0.6s ease;
     }
 
+    .brand-titles {
+      min-width: 0;
+    }
+
     .brand-titles h1 {
       font-family: var(--font-display);
-      font-size: 1.05rem;
-      letter-spacing: 0.16em;
+      font-size: clamp(0.9rem, 1.5vw, 1.08rem);
+      letter-spacing: 0.15em;
       color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-titles span {
       display: block;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
+      font-size: 0.7rem;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--accent-secondary);
       transition: color 0.6s ease;
@@ -120,63 +149,49 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .btn-studio {
+    .pill-toggle {
       appearance: none;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(212, 175, 55, 0.3);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 10px;
       font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
 
-    .btn-studio:hover {
-      background: rgba(255, 255, 255, 0.1);
+    .pill-toggle:hover,
+    .pill-toggle.active {
       border-color: var(--accent-secondary);
-      transform: translateY(-1px);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--accent-secondary);
     }
 
-    .btn-studio.primary {
-      background: linear-gradient(135deg, var(--accent-primary), #7f1d1d);
-      border-color: rgba(255, 255, 255, 0.2);
-      box-shadow: 0 4px 18px var(--accent-glow);
-    }
-
-    .btn-studio.active {
-      border-color: var(--accent-secondary);
-      background: rgba(212, 175, 55, 0.16);
-      color: #fef08a;
-    }
-
-    /* Escenario Central: Vinilo 3D + Teatro de Letras Cinéticas */
+    /* ================= ESCENARIO CENTRAL ================= */
     .stage-grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 24px;
+      grid-template-columns: 365px 1fr;
+      gap: 22px;
       min-height: 0;
       align-items: stretch;
     }
 
-    /* Panel Izquierdo: Carátula 3D, Vinilo Giratorio y Lista de Pistas */
     .album-sidebar {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
-      padding: 20px;
+      padding: 18px;
       backdrop-filter: blur(20px);
       min-height: 0;
     }
@@ -184,29 +199,29 @@
     .vinyl-showcase {
       position: relative;
       width: 100%;
-      aspect-ratio: 1.35 / 1;
+      aspect-ratio: 1.38 / 1;
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      perspective: 900px;
+      perspective: 950px;
     }
 
     .album-sleeve {
       position: relative;
-      width: 66%;
+      width: 64%;
       aspect-ratio: 1 / 1;
       border-radius: 14px;
-      background: linear-gradient(145deg, #16131f 0%, #09080d 100%);
-      border: 1px solid rgba(212, 175, 55, 0.38);
+      background: linear-gradient(145deg, #171422 0%, #08070c 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
       box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.85),
-        inset 0 0 30px var(--accent-glow);
+        0 20px 45px rgba(0, 0, 0, 0.88),
+        inset 0 0 32px var(--accent-glow);
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       text-align: center;
       transition: transform 0.2s ease-out, box-shadow 0.6s ease;
     }
@@ -221,33 +236,34 @@
     .sleeve-caption {
       margin-top: 8px;
       font-family: var(--font-display);
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
+      font-size: 0.64rem;
+      letter-spacing: 0.15em;
       color: var(--accent-secondary);
       text-transform: uppercase;
     }
 
     .vinyl-disc {
       position: absolute;
-      right: 4%;
-      width: 62%;
+      right: 5%;
+      width: 60%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       background:
+        conic-gradient(from 45deg, transparent 0deg, rgba(255,255,255,0.07) 35deg, transparent 70deg, transparent 180deg, rgba(255,255,255,0.06) 215deg, transparent 250deg),
         radial-gradient(circle at center, var(--accent-primary) 0%, #111 19%, #09090b 20%, #18181b 22%, #09090b 35%, #1f1f23 36%, #09090b 52%, #18181b 53%, #050507 100%);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       z-index: 1;
       display: grid;
       place-items: center;
-      animation: spinVinyl 7s linear infinite;
+      animation: spinVinyl 6.5s linear infinite;
       animation-play-state: paused;
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .vinyl-disc.spinning {
       animation-play-state: running;
-      transform: translateX(10px);
+      transform: translateX(12px);
     }
 
     .vinyl-disc::after {
@@ -259,20 +275,62 @@
       border: 2px solid var(--accent-secondary);
     }
 
+    /* Brazo tocadiscos metálico */
+    .tonearm {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 10px;
+      height: 56%;
+      transform-origin: top center;
+      transform: rotate(0deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .tonearm::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e2e8f0 20%, #475569 80%);
+      border: 1.5px solid var(--accent-secondary);
+    }
+
+    .tonearm::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 3.5px;
+      width: 3px;
+      height: calc(100% - 12px);
+      background: linear-gradient(180deg, #cbd5e1, #64748b);
+      border-radius: 3px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .tonearm.engaged {
+      transform: rotate(24deg);
+    }
+
     @keyframes spinVinyl {
-      from { transform: translateX(10px) rotate(0deg); }
-      to { transform: translateX(10px) rotate(360deg); }
+      from { transform: translateX(12px) rotate(0deg); }
+      to { transform: translateX(12px) rotate(360deg); }
     }
 
     .tracklist-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-muted);
-      padding-bottom: 6px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -333,26 +391,46 @@
 
     .track-meta small {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
     }
 
-    .track-status {
-      font-size: 0.68rem;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      font-weight: 600;
+    .track-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
 
-    .track-status.loaded {
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
+    .track-item.active .track-eq {
+      opacity: 1;
     }
 
-    /* Teatro Principal de Letras Cinéticas */
+    .track-eq i {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      background: var(--accent-secondary);
+      border-radius: 2px;
+      animation: eqBounce 0.75s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    .track-eq i:nth-child(2) { animation-delay: 0.2s; }
+    .track-eq i:nth-child(3) { animation-delay: 0.4s; }
+
+    .track-item.active.playing .track-eq i {
+      animation-play-state: running;
+    }
+
+    @keyframes eqBounce {
+      from { transform: scaleY(0.25); }
+      to { transform: scaleY(1); }
+    }
+
+    /* ================= TEATRO DE LETRAS CINÉTICAS ================= */
     .lyric-theater {
       position: relative;
       background: var(--bg-panel);
@@ -364,28 +442,36 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 32px 44px;
+      padding: 36px 44px;
       perspective: 1100px;
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.74);
+    }
+
+    .theater-top-hud {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 4;
     }
 
     .section-pill {
-      position: absolute;
-      top: 22px;
-      left: 28px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.55);
       border: 1px solid var(--accent-secondary);
       font-family: var(--font-display);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.16em;
       color: var(--accent-secondary);
       text-transform: uppercase;
-      z-index: 4;
       transition: all 0.4s ease;
     }
 
@@ -397,9 +483,31 @@
       box-shadow: 0 0 10px var(--accent-primary);
     }
 
+    .audio-source-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .audio-source-pill.ready {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+
+    .audio-source-pill.synth {
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fde047;
+    }
+
     .lyric-stream {
       width: 100%;
-      max-width: 880px;
+      max-width: 900px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -407,6 +515,34 @@
       gap: 22px;
       text-align: center;
       transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Vista Lista Completa */
+    .lyric-stream.full-list-mode {
+      display: block;
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 46px 12px 16px;
+      text-align: left;
+    }
+
+    .lyric-stream.full-list-mode .lyric-line {
+      display: block !important;
+      opacity: 0.62;
+      filter: none !important;
+      transform: none !important;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      padding: 8px 14px;
+      border-left: 2px solid transparent;
+    }
+
+    .lyric-stream.full-list-mode .lyric-line.active {
+      opacity: 1;
+      font-size: 1.28rem;
+      border-left-color: var(--accent-secondary);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .lyric-line {
@@ -416,7 +552,7 @@
         opacity 0.45s ease,
         filter 0.45s ease;
       transform-origin: center center;
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 12px;
     }
 
@@ -426,45 +562,44 @@
     }
 
     .lyric-line.far-past {
-      opacity: 0.12;
-      filter: blur(3px);
-      transform: translate3d(0, -14px, -90px) scale(0.82);
+      opacity: 0.11;
+      filter: blur(3.2px);
+      transform: translate3d(0, -16px, -95px) scale(0.8);
     }
 
     .lyric-line.past {
-      opacity: 0.36;
-      filter: blur(1.2px);
-      transform: translate3d(0, -6px, -40px) scale(0.9);
+      opacity: 0.35;
+      filter: blur(1.3px);
+      transform: translate3d(0, -6px, -42px) scale(0.9);
       font-size: clamp(1.05rem, 1.8vw, 1.35rem);
     }
 
     .lyric-line.upcoming {
       opacity: 0.44;
       filter: blur(0.8px);
-      transform: translate3d(0, 6px, -35px) scale(0.92);
+      transform: translate3d(0, 6px, -36px) scale(0.92);
       font-size: clamp(1.1rem, 1.9vw, 1.42rem);
     }
 
     .lyric-line.far-upcoming {
-      opacity: 0.18;
-      filter: blur(2.4px);
-      transform: translate3d(0, 14px, -85px) scale(0.84);
+      opacity: 0.16;
+      filter: blur(2.6px);
+      transform: translate3d(0, 16px, -90px) scale(0.82);
       font-size: clamp(1rem, 1.6vw, 1.25rem);
     }
 
-    /* Línea Activa: Tipografía Cinética con Barrido Metálico y Resplandor */
     .lyric-line.active {
       opacity: 1;
       filter: blur(0px);
-      transform: translate3d(0, 0, 26px) scale(1.04);
+      transform: translate3d(0, 0, 28px) scale(1.05);
       font-family: var(--font-display);
       font-weight: 900;
       font-size: clamp(1.65rem, 3.3vw, 2.75rem);
-      line-height: 1.22;
+      line-height: 1.24;
       letter-spacing: 0.04em;
       text-shadow:
-        0 4px 24px rgba(0, 0, 0, 0.9),
-        0 0 32px var(--accent-glow);
+        0 4px 26px rgba(0, 0, 0, 0.92),
+        0 0 36px var(--accent-glow);
     }
 
     .lyric-word {
@@ -474,8 +609,8 @@
         90deg,
         #ffffff 0%,
         var(--accent-secondary) var(--word-fill, 0%),
-        rgba(255, 255, 255, 0.52) calc(var(--word-fill, 0%) + 12%),
-        rgba(255, 255, 255, 0.45) 100%
+        rgba(255, 255, 255, 0.5) calc(var(--word-fill, 0%) + 12%),
+        rgba(255, 255, 255, 0.42) 100%
       );
       -webkit-background-clip: text;
       background-clip: text;
@@ -490,17 +625,17 @@
       transform: none;
     }
 
-    /* Banner de Solo Instrumental */
     .solo-visualizer-banner {
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 24px 36px;
+      gap: 10px;
+      padding: 22px 36px;
       border-radius: 18px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.38);
       background: radial-gradient(circle, var(--accent-glow), transparent 75%);
-      animation: soloPulse 1.4s ease-in-out infinite alternate;
+      animation: soloPulse 1.35s ease-in-out infinite alternate;
+      margin-bottom: 16px;
     }
 
     .solo-visualizer-banner.visible {
@@ -509,8 +644,8 @@
 
     .solo-visualizer-banner h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
-      letter-spacing: 0.22em;
+      font-size: clamp(1.3rem, 2.6vw, 2.1rem);
+      letter-spacing: 0.2em;
       color: var(--accent-secondary);
       text-shadow: 0 0 25px var(--accent-glow);
     }
@@ -520,13 +655,13 @@
       to { transform: scale(1.03); opacity: 1; }
     }
 
-    /* Consola de Transporte Inferior */
+    /* ================= CONSOLA DE TRANSPORTE ================= */
     .transport-dock {
       display: grid;
-      grid-template-columns: 260px 1fr 240px;
+      grid-template-columns: 290px 1fr 250px;
       align-items: center;
-      gap: 20px;
-      padding: 14px 22px;
+      gap: 18px;
+      padding: 13px 20px;
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
@@ -536,7 +671,7 @@
     .now-playing-info strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       letter-spacing: 0.06em;
       color: var(--text-main);
       white-space: nowrap;
@@ -545,15 +680,19 @@
     }
 
     .now-playing-info span {
-      font-size: 0.76rem;
+      display: block;
+      font-size: 0.74rem;
       color: var(--accent-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .transport-center {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .transport-buttons {
@@ -631,70 +770,25 @@
     }
 
     .volume-cluster input[type="range"] {
-      width: 110px;
+      width: 88px;
     }
 
-    /* Cajón Modal de Sincronización LRC / Tap-Sync */
-    .sync-drawer {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      background: rgba(4, 3, 7, 0.84);
-      backdrop-filter: blur(14px);
-      display: none;
-      place-items: center;
-      padding: 24px;
-    }
-
-    .sync-drawer.open {
-      display: grid;
-    }
-
-    .sync-card {
-      width: 100%;
-      max-width: 760px;
-      background: #0e0c14;
-      border: 1px solid var(--accent-secondary);
-      border-radius: 20px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
-    }
-
-    .sync-card h3 {
-      font-family: var(--font-display);
-      letter-spacing: 0.1em;
-      color: var(--accent-secondary);
-    }
-
-    .sync-card p {
-      font-size: 0.84rem;
+    .local-mp3-label {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-muted);
-      line-height: 1.5;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
 
-    .sync-textarea {
-      width: 100%;
-      height: 240px;
-      background: #07060a;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px;
-      color: #f8fafc;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      line-height: 1.55;
-      resize: vertical;
-    }
-
-    .sync-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+    .local-mp3-label:hover {
+      border-color: var(--accent-secondary);
+      color: var(--text-main);
     }
 
     @media (max-width: 960px) {
@@ -703,7 +797,7 @@
         grid-template-rows: auto 1fr;
       }
       .album-sidebar {
-        padding: 14px;
+        padding: 12px;
       }
       .vinyl-showcase {
         display: none;
@@ -713,7 +807,10 @@
         overflow-x: auto;
       }
       .track-item {
-        min-width: 210px;
+        min-width: 195px;
+      }
+      .lyric-theater {
+        padding: 54px 20px 24px;
       }
       .transport-dock {
         grid-template-columns: 1fr;
@@ -733,6 +830,7 @@
     <!-- Barra Superior -->
     <header class="top-bar">
       <div class="brand-cluster">
+        <a href="../index.html?calendario=1" class="back-link" title="Volver al calendario">&#8592; Volver</a>
         <div class="deathbat-badge" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 64 40" fill="none">
             <path d="M32 10C27 10 24 14 24 19C24 22 26 25 28 26V31H36V26C38 25 40 22 40 19C40 14 37 10 32 10Z" fill="#d4af37"/>
@@ -742,29 +840,18 @@
         </div>
         <div class="brand-titles">
           <h1>NIGHTMARE &amp; BEYOND</h1>
-          <span id="theme-subtitle">Edición Visual • Tipografía Cinética 3D</span>
+          <span>Día 10 • Sobre 10 de 24 • Edición Especial</span>
         </div>
       </div>
 
       <div class="top-actions">
-        <input type="file" id="mp3-picker" accept="audio/*" multiple hidden />
-        <input type="file" id="lrc-picker" accept=".lrc,.txt" hidden />
-
-        <button class="btn-studio primary" id="btn-load-mp3" title="Selecciona uno o varios archivos .mp3 desde tu PC">
-          Cargar tus .MP3
-        </button>
-        <button class="btn-studio" id="btn-load-lrc" title="Importar archivo de letras sincronizadas .lrc">
-          Importar .LRC
-        </button>
-        <button class="btn-studio" id="btn-open-sync" title="Pegar letras y sincronizar con la barra espaciadora">
-          Editor / Sync Letras
-        </button>
+        <button type="button" class="pill-toggle" id="btn-eq">EQ: STUDIO</button>
+        <button type="button" class="pill-toggle" id="btn-full-lyrics">&#128220; Letra completa</button>
       </div>
     </header>
 
     <!-- Escenario Central -->
     <main class="stage-grid">
-      <!-- Panel Izquierdo -->
       <aside class="album-sidebar">
         <div class="vinyl-showcase" id="vinyl-showcase">
           <div class="album-sleeve" id="album-sleeve">
@@ -779,11 +866,12 @@
             <span class="sleeve-caption" id="sleeve-track-tag">PISTA 01 • NIGHTMARE</span>
           </div>
           <div class="vinyl-disc" id="vinyl-disc"></div>
+          <div class="tonearm" id="tonearm"></div>
         </div>
 
         <div class="tracklist-header">
-          <span>Tracklist del Álbum</span>
-          <span id="loaded-count">0 / 6 MP3</span>
+          <span>Tracklist</span>
+          <span>6 Pistas</span>
         </div>
 
         <ul class="tracklist" id="tracklist"></ul>
@@ -791,14 +879,17 @@
 
       <!-- Teatro de Letras Cinéticas -->
       <section class="lyric-theater" id="lyric-theater">
-        <div class="section-pill">
-          <span class="pulse-dot"></span>
-          <span id="lyric-section-label">INTRO • ESPERANDO AUDIO</span>
+        <div class="theater-top-hud">
+          <div class="section-pill">
+            <span class="pulse-dot"></span>
+            <span id="lyric-section-label">INTRO</span>
+          </div>
+          <span class="audio-source-pill" id="audio-source-pill">BUSCANDO MP3...</span>
         </div>
 
         <div class="solo-visualizer-banner" id="solo-banner">
           <h2 id="solo-banner-title">GUITAR SOLO • SYNYSTER GATES</h2>
-          <span style="font-size: 0.8rem; letter-spacing: 0.14em; color: var(--text-muted);">VISUALIZACIÓN DE ALTA INTENSIDAD</span>
+          <span style="font-size: 0.78rem; letter-spacing: 0.16em; color: var(--text-muted);">INSTRUMENTAL BREAKDOWN</span>
         </div>
 
         <div class="lyric-stream" id="lyric-stream"></div>
@@ -809,7 +900,7 @@
     <footer class="transport-dock">
       <div class="now-playing-info">
         <strong id="np-title">01. Nightmare</strong>
-        <span id="np-artist">Avenged Sevenfold • Carga tu .mp3 o usa audio/01-nightmare.mp3</span>
+        <span id="np-artist">Avenged Sevenfold • Nightmare (2010)</span>
       </div>
 
       <div class="transport-center">
@@ -826,157 +917,291 @@
       </div>
 
       <div class="volume-cluster">
-        <span style="font-size: 0.78rem; color: var(--text-muted);">VOL</span>
+        <label class="local-mp3-label" title="Cargar archivo .mp3 desde tu dispositivo">
+          &#128194; MP3
+          <input type="file" id="manual-mp3-input" accept="audio/*" hidden />
+        </label>
+        <span style="font-size: 0.74rem; color: var(--text-muted);">VOL</span>
         <input type="range" id="volume-bar" min="0" max="1" step="0.01" value="0.92" />
       </div>
     </footer>
   </div>
 
-  <!-- Modal Editor & Tap-Sync -->
-  <div class="sync-drawer" id="sync-drawer">
-    <div class="sync-card">
-      <h3>EDITOR DE LETRAS &amp; SINCRONIZACIÓN EN VIVO</h3>
-      <p>
-        Pega la letra en formato <strong>.LRC</strong> (<code>[00:14.50] Texto de la estrofa</code>) o pega líneas normales,
-        pulsa <strong>Iniciar Tap-Sync</strong> y presiona <strong>ESPACIO</strong> cada vez que empiece una frase en tu MP3.
-      </p>
-      <textarea class="sync-textarea" id="sync-textarea" placeholder="[00:00.00] [INTRO]&#10;[00:12.40] Escribe o pega aquí las líneas de la canción..."></textarea>
-      <div class="sync-footer">
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn-studio primary" id="btn-apply-lrc">Aplicar al Escenario</button>
-          <button class="btn-studio" id="btn-tap-sync">Iniciar Tap-Sync (Espacio)</button>
-          <button class="btn-studio" id="btn-download-lrc">Descargar .LRC</button>
-        </div>
-        <button class="btn-studio" id="btn-close-sync">Cerrar</button>
-      </div>
-    </div>
-  </div>
-
-  <audio id="audio-player" preload="metadata"></audio>
+  <audio id="audio-player" preload="auto"></audio>
 
   <script>
     (function () {
       'use strict';
 
       // =========================================================================
-      // 1. DEFINICIÓN DEL ÁLBUM (6 PISTAS CON PALETAS Y FÍSICA VISUAL PROPIA)
+      // PISTAS, RUTAS MULTI-CARPETA Y LETRAS SINCRONIZADAS .LRC
       // =========================================================================
       const ALBUM_TRACKS = [
         {
           id: '01',
           title: 'Nightmare',
           album: 'Nightmare (2010)',
-          defaultSrc: 'audio/01-nightmare.mp3',
+          sources: [
+            '../assets/audio/01-nightmare.mp3',
+            '../audio/01-nightmare.mp3',
+            '../assets/audio/Nightmare.mp3',
+            '../audio/Nightmare.mp3'
+          ],
+          synthRoot: 146.83, // D3 (Drop D)
+          synthBpm: 130,
+          durationHint: 374,
           theme: {
             primary: '#dc2626',
             secondary: '#d4af37',
-            glow: 'rgba(220, 38, 38, 0.42)',
-            particleMode: 'embers'
+            glow: 'rgba(220, 38, 38, 0.44)'
           },
-          lyrics: [
-            { time: 0.0, section: 'INTRO • CAMPANAS & RIFF', text: 'NIGHTMARE — PREPARA TU ARCHIVO .MP3', solo: false },
-            { time: 6.0, section: 'GUÍA DE USO', text: 'Pulsa "Cargar tus .MP3" arriba o coloca audio/01-nightmare.mp3', solo: false },
-            { time: 13.0, section: 'TIPOGRAFÍA CINÉTICA', text: 'Cada palabra se ilumina y avanza en 3D al ritmo exacto', solo: false },
-            { time: 20.0, section: 'SINCRONIZACIÓN LRC', text: 'Importa un archivo .LRC o usa Editor / Sync Letras con Espacio', solo: false },
-            { time: 28.0, section: 'SOLO DE GUITARRA', text: 'GUITAR SOLO • SYNYSTER GATES', solo: true }
-          ]
+          lrc: `
+            [00:00.00] [SEC: INTRO • CAMPANAS] Nightmare...
+            [00:28.50] [SEC: VERSO I] Nightmare! Now your nightmare comes to life
+            [00:42.00] Dragged ya down below, down to the devil's show
+            [00:56.00] To be His guest forever, peace of mind is less than never
+            [01:12.00] [SEC: CORO] It's your fuckin' nightmare!
+            [01:28.00] While your nightmare comes to life
+            [01:58.00] [SEC: VERSO II] Fight, not to fail, not to fall
+            [02:14.00] Or you'll end up like the others
+            [02:32.00] [SEC: CORO] It's your fuckin' nightmare!
+            [03:18.00] [SEC: PUENTE] No one to call, everybody to fear
+            [03:36.00] Your tragic fate is looking so clear
+            [04:12.00] [SOLO] Guitar Solo • Synyster Gates
+            [05:15.00] [SEC: OUTRO] Die, die again...
+          `
         },
         {
           id: '02',
           title: 'Afterlife',
           album: 'Avenged Sevenfold (2007)',
-          defaultSrc: 'audio/02-afterlife.mp3',
+          sources: [
+            '../assets/audio/02-afterlife.mp3',
+            '../audio/02-afterlife.mp3',
+            '../assets/audio/Afterlife.mp3',
+            '../audio/Afterlife.mp3'
+          ],
+          synthRoot: 130.81, // C3
+          synthBpm: 150,
+          durationHint: 352,
           theme: {
             primary: '#2563eb',
             secondary: '#38bdf8',
-            glow: 'rgba(56, 189, 248, 0.38)',
-            particleMode: 'aether'
+            glow: 'rgba(56, 189, 248, 0.40)'
           },
-          lyrics: [
-            { time: 0.0, section: 'CUERDAS SINFÓNICAS', text: 'AFTERLIFE — EDICIÓN ESPECTRAL', solo: false },
-            { time: 8.0, section: 'AUDIO REAL', text: 'Carga tu archivo .mp3 para activar el espectro en tiempo real', solo: false },
-            { time: 16.0, section: 'CUERDAS & VELOCIDAD', text: 'Las partículas y focos reaccionan a cada golpe de doble bombo', solo: false }
-          ]
+          lrc: `
+            [00:00.00] [SEC: OBERTURA SINFÓNICA] Afterlife
+            [00:54.00] [SEC: VERSO I] Like walking into a dream, so unlike what you've seen
+            [01:10.00] So unsure but it seems, 'cause we've been waiting for you
+            [01:28.00] [SEC: CORO] I don't belong here, we gotta move on dear
+            [01:42.00] Escape from this afterlife
+            [02:14.00] [SEC: VERSO II] Give me a chance to be that person I wanna be
+            [02:46.00] [SEC: CORO] I don't belong here, we gotta move on dear
+            [03:35.00] [SOLO] Guitar Solo • Synyster Gates
+            [04:28.00] [SEC: PUENTE] I am unbroken, I'm choking on this ecstasy
+            [05:05.00] [SEC: CORO FINAL] Escape from this afterlife
+          `
         },
         {
           id: '03',
           title: 'Hail to the King',
           album: 'Hail to the King (2013)',
-          defaultSrc: 'audio/03-hail-to-the-king.mp3',
+          sources: [
+            '../assets/audio/03-hail-to-the-king.mp3',
+            '../audio/03-hail-to-the-king.mp3',
+            '../assets/audio/Hail to the King.mp3',
+            '../audio/Hail to the King.mp3'
+          ],
+          synthRoot: 164.81, // E3
+          synthBpm: 118,
+          durationHint: 305,
           theme: {
             primary: '#b45309',
             secondary: '#fbbf24',
-            glow: 'rgba(251, 191, 36, 0.40)',
-            particleMode: 'gold'
+            glow: 'rgba(251, 191, 36, 0.42)'
           },
-          lyrics: [
-            { time: 0.0, section: 'MARCHA IMPERIAL', text: 'HAIL TO THE KING — TRONO DE ORO Y ACERO', solo: false },
-            { time: 8.0, section: 'PISTA 03', text: 'Asigna tu .mp3 o importa la letra sincronizada en .LRC', solo: false }
-          ]
+          lrc: `
+            [00:00.00] [SEC: MARCHA IMPERIAL] Hail to the King
+            [00:46.00] [SEC: VERSO I] Watch your tongue or have it cut from your head
+            [01:02.00] Save your life by keeping whispers unsaid
+            [01:18.00] [SEC: CORO] Hail to the King, hail to the One
+            [01:32.00] Kneel to the crown, stand in the sun
+            [02:02.00] [SEC: VERSO II] Blood is spilt while holding keys to the throne
+            [02:34.00] [SEC: CORO] Hail to the King, hail to the One
+            [03:12.00] [SOLO] Guitar Solo • Synyster Gates
+            [04:10.00] [SEC: CORO FINAL] Hail to the King!
+          `
         },
         {
           id: '04',
           title: 'Bat Country',
           album: 'City of Evil (2005)',
-          defaultSrc: 'audio/04-bat-country.mp3',
+          sources: [
+            '../assets/audio/04-bat-country.mp3',
+            '../audio/04-bat-country.mp3',
+            '../assets/audio/Bat Country.mp3',
+            '../audio/Bat Country.mp3'
+          ],
+          synthRoot: 146.83, // D3
+          synthBpm: 165,
+          durationHint: 313,
           theme: {
             primary: '#9333ea',
             secondary: '#f43f5e',
-            glow: 'rgba(147, 51, 234, 0.42)',
-            particleMode: 'embers'
+            glow: 'rgba(147, 51, 234, 0.44)'
           },
-          lyrics: [
-            { time: 0.0, section: 'CITY OF EVIL', text: 'BAT COUNTRY — VELOCIDAD THRASH Y GUITARRAS GEMELAS', solo: false },
-            { time: 8.0, section: 'PISTA 04', text: 'Carga tu archivo .mp3 para sincronizar el solo gemelo', solo: false }
-          ]
+          lrc: `
+            [00:00.00] [SEC: CITY OF EVIL] He who makes a beast out of himself gets rid of the pain of being a man
+            [00:34.00] [SEC: VERSO I] Caught here in a fiery blaze, won't lose my will to stay
+            [01:06.00] [SEC: CORO] Can't you help me as I'm starting to burn
+            [01:20.00] Too many doses and I'm starting to get an attraction
+            [01:52.00] [SEC: VERSO II] Scared but you can follow me, I'm too weird to live but much too rare to die
+            [02:48.00] [SOLO] Twin Guitar Solo • Synyster Gates & Zacky Vengeance
+            [03:56.00] [SEC: PUENTE] No more breath inside, essence left my heart tonight
+            [04:32.00] [SEC: OUTRO] So sorry you're not here...
+          `
         },
         {
           id: '05',
           title: 'Buried Alive',
           album: 'Nightmare (2010)',
-          defaultSrc: 'audio/05-buried-alive.mp3',
+          sources: [
+            '../assets/audio/05-buried-alive.mp3',
+            '../audio/05-buried-alive.mp3',
+            '../assets/audio/Buried Alive.mp3',
+            '../audio/Buried Alive.mp3'
+          ],
+          synthRoot: 146.83, // D3
+          synthBpm: 112,
+          durationHint: 404,
           theme: {
             primary: '#475569',
             secondary: '#e2e8f0',
-            glow: 'rgba(148, 163, 184, 0.35)',
-            particleMode: 'ash'
+            glow: 'rgba(148, 163, 184, 0.38)'
           },
-          lyrics: [
-            { time: 0.0, section: 'BALADA OSCURA', text: 'BURIED ALIVE — DE ARPEGIOS LIMPIOS A TORMENTA ELÉCTRICA', solo: false },
-            { time: 8.0, section: 'PISTA 05', text: 'Carga tu .mp3 para acompañar la transición dinámica', solo: false }
-          ]
+          lrc: `
+            [00:00.00] [SEC: ARPEGIO LIMPIO] Buried Alive
+            [00:48.00] [SEC: VERSO I] Take the time just to listen when the voices screaming are much too loud
+            [01:36.00] [SEC: CORO] Get your fucking hands off me
+            [02:24.00] [SEC: VERSO II] This is now your life, strike you from the light
+            [03:18.00] [SOLO] Melodic Guitar Solo
+            [04:36.00] [SEC: CLÍMAX ELÉCTRICO] Hey, I can't live in here for another day
+            [05:24.00] [SEC: BREAKDOWN FINAL] Darkness has kept the light concealed
+          `
         },
         {
           id: '06',
           title: 'So Far Away',
           album: 'Nightmare (2010)',
-          defaultSrc: 'audio/06-so-far-away.mp3',
+          sources: [
+            '../assets/audio/06-so-far-away.mp3',
+            '../audio/06-so-far-away.mp3',
+            '../assets/audio/So Far Away.mp3',
+            '../audio/So Far Away.mp3'
+          ],
+          synthRoot: 164.81, // E3
+          synthBpm: 96,
+          durationHint: 326,
           theme: {
             primary: '#0284c7',
             secondary: '#fde047',
-            glow: 'rgba(253, 224, 71, 0.34)',
-            particleMode: 'aether'
+            glow: 'rgba(253, 224, 71, 0.36)'
           },
-          lyrics: [
-            { time: 0.0, section: 'HOMENAJE • THE REV', text: 'SO FAR AWAY — MEMORIA ETERNA', solo: false },
-            { time: 8.0, section: 'PISTA 06', text: 'Carga tu .mp3 y las letras en .LRC para el cierre del álbum', solo: false }
-          ]
+          lrc: `
+            [00:00.00] [SEC: IN MEMORIAM • THE REV] So Far Away
+            [00:32.00] [SEC: VERSO I] Never feared for anything, never shamed but never free
+            [01:08.00] [SEC: CORO] How do I live without the ones I love?
+            [01:22.00] Time still turns the pages of the book it's burned
+            [01:56.00] [SEC: VERSO II] Plans of what our futures hold, foolish lies of growing old
+            [02:34.00] [SEC: CORO] So far away, and I need you to know
+            [03:22.00] [SOLO] Emotional Guitar Solo • Synyster Gates
+            [04:25.00] [SEC: OUTRO] Sleep tight, I'm not afraid, the ones that we love are here with me
+          `
         }
       ];
 
+      function parseLrcString(rawLrc) {
+        const lines = (rawLrc || '').split(/\r?\n/);
+        const parsed = [];
+        const timeRegex = /\[(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?\]/g;
+        let currentSection = 'EN REPRODUCCIÓN';
+
+        for (const raw of lines) {
+          const trimmed = raw.trim();
+          if (!trimmed) continue;
+
+          const timeMatches = [...trimmed.matchAll(timeRegex)];
+          if (timeMatches.length === 0) continue;
+
+          let text = trimmed.replace(timeRegex, '').trim();
+
+          const secMatch = text.match(/\[SEC:\s*([^\]]+)\]/i);
+          if (secMatch) {
+            currentSection = secMatch[1].trim();
+            text = text.replace(secMatch[0], '').trim();
+          }
+
+          let isSolo = false;
+          if (/\[SOLO\]/i.test(text)) {
+            isSolo = true;
+            currentSection = 'SOLO INSTRUMENTAL';
+            text = text.replace(/\[SOLO\]/i, '').trim();
+          }
+
+          if (!text) continue;
+
+          for (const m of timeMatches) {
+            const min = parseInt(m[1], 10);
+            const sec = parseInt(m[2], 10);
+            const ms = parseInt((m[3] || '0').padEnd(3, '0').slice(0, 3), 10);
+            parsed.push({
+              time: min * 60 + sec + ms / 1000,
+              section: currentSection,
+              text,
+              solo: isSolo
+            });
+          }
+        }
+
+        parsed.sort((a, b) => a.time - b.time);
+        return parsed;
+      }
+
+      ALBUM_TRACKS.forEach((track) => {
+        track.parsedLyrics = parseLrcString(track.lrc);
+      });
+
       // =========================================================================
-      // 2. ESTADO GLOBAL & REFERENCIAS DOM
+      // ESTADO GLOBAL Y REFERENCIAS DOM
       // =========================================================================
       let currentTrackIdx = 0;
       let activeLineIdx = -1;
-      let tapSyncActive = false;
-      let tapSyncIndex = 0;
+      let sourceAttemptIdx = 0;
+      let mp3Available = false;
+      let fullLyricsMode = false;
 
-      // Web Audio Analyser (Seguro para file:// y HTTPS)
+      // Motor Sintetizador Rock (respaldo automático si aún no hay .mp3 en la carpeta)
+      let synthMode = false;
+      let synthPlaying = false;
+      let synthTime = 0;
+      let synthLastFrame = 0;
+      let synthStepTimer = null;
+      let synthStep = 0;
+
+      // Web Audio API
       let audioCtx = null;
       let analyser = null;
       let freqBins = null;
+      let bassFilter = null;
+      let vocalFilter = null;
+      let masterGain = null;
       let mediaSourceConnected = false;
+      let eqModeIdx = 0;
+      const EQ_MODES = [
+        { name: 'EQ: STUDIO', bass: 0, vocal: 0 },
+        { name: 'EQ: BASS BOOST', bass: 7.5, vocal: 1.5 },
+        { name: 'EQ: VOCAL FOCUS', bass: -1.5, vocal: 6.5 }
+      ];
 
       const audio = document.getElementById('audio-player');
       const canvas = document.getElementById('stage-canvas');
@@ -984,13 +1209,15 @@
 
       const tracklistEl = document.getElementById('tracklist');
       const lyricStreamEl = document.getElementById('lyric-stream');
+      const lyricTheaterEl = document.getElementById('lyric-theater');
       const sectionLabelEl = document.getElementById('lyric-section-label');
+      const sourcePillEl = document.getElementById('audio-source-pill');
       const soloBannerEl = document.getElementById('solo-banner');
       const soloBannerTitleEl = document.getElementById('solo-banner-title');
       const vinylDiscEl = document.getElementById('vinyl-disc');
+      const tonearmEl = document.getElementById('tonearm');
       const albumSleeveEl = document.getElementById('album-sleeve');
       const sleeveTagEl = document.getElementById('sleeve-track-tag');
-      const loadedCountEl = document.getElementById('loaded-count');
 
       const npTitleEl = document.getElementById('np-title');
       const npArtistEl = document.getElementById('np-artist');
@@ -1000,132 +1227,187 @@
       const timeTotalEl = document.getElementById('time-total');
       const volumeBar = document.getElementById('volume-bar');
 
-      const mp3Picker = document.getElementById('mp3-picker');
-      const lrcPicker = document.getElementById('lrc-picker');
-      const syncDrawer = document.getElementById('sync-drawer');
-      const syncTextarea = document.getElementById('sync-textarea');
+      function ensureAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioCtx();
+          bassFilter = audioCtx.createBiquadFilter();
+          bassFilter.type = 'lowshelf';
+          bassFilter.frequency.value = 115;
 
-      // =========================================================================
-      // 3. PARSER & EXPORTADOR DE LETRAS .LRC
-      // =========================================================================
-      function parseLrcText(rawText) {
-        const lines = rawText.split(/\r?\n/);
-        const parsed = [];
-        const timeTagRegex = /\[(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?\]/g;
+          vocalFilter = audioCtx.createBiquadFilter();
+          vocalFilter.type = 'peaking';
+          vocalFilter.frequency.value = 2800;
+          vocalFilter.Q.value = 1.1;
 
-        for (const rawLine of lines) {
-          const trimmed = rawLine.trim();
-          if (!trimmed) continue;
-
-          const matches = [...trimmed.matchAll(timeTagRegex)];
-          if (matches.length > 0) {
-            const cleanText = trimmed.replace(timeTagRegex, '').trim();
-            if (!cleanText) continue;
-
-            for (const m of matches) {
-              const min = parseInt(m[1], 10);
-              const sec = parseInt(m[2], 10);
-              const msStr = (m[3] || '0').padEnd(3, '0').slice(0, 3);
-              const timeSec = min * 60 + sec + parseInt(msStr, 10) / 1000;
-              const isSolo = /solo|instrumental|breakdown/i.test(cleanText);
-              parsed.push({
-                time: timeSec,
-                section: isSolo ? 'INSTRUMENTAL • SOLO' : 'LETRA SINCRONIZADA',
-                text: cleanText,
-                solo: isSolo
-              });
-            }
-          } else if (!trimmed.startsWith('[')) {
-            parsed.push({
-              time: parsed.length * 4.0,
-              section: 'SIN TIEMPO (USA TAP-SYNC)',
-              text: trimmed,
-              solo: false
-            });
-          }
-        }
-
-        parsed.sort((a, b) => a.time - b.time);
-        return parsed.length > 0 ? parsed : ALBUM_TRACKS[currentTrackIdx].lyrics;
-      }
-
-      function formatLrcTimestamp(sec) {
-        const safe = Math.max(0, sec || 0);
-        const m = Math.floor(safe / 60).toString().padStart(2, '0');
-        const s = Math.floor(safe % 60).toString().padStart(2, '0');
-        const cs = Math.floor((safe % 1) * 100).toString().padStart(2, '0');
-        return `[${m}:${s}.${cs}]`;
-      }
-
-      function serializeLyricsToLrc(lyrics) {
-        return lyrics.map((l) => `${formatLrcTimestamp(l.time)} ${l.text}`).join('\n');
-      }
-
-      // =========================================================================
-      // 4. CONEXIÓN SEGURA DE ANALIZADOR DE AUDIO (EVITA BLOQUEO CORS EN FILE://)
-      // =========================================================================
-      function setupAudioAnalyserIfAllowed(srcUrl) {
-        try {
-          const isBlobOrHttp = srcUrl.startsWith('blob:') || window.location.protocol !== 'file:';
-          if (!isBlobOrHttp || mediaSourceConnected) return;
-
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-
-          if (!audioCtx) {
-            audioCtx = new AudioCtx();
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-
-          const srcNode = audioCtx.createMediaElementSource(audio);
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 256;
           analyser.smoothingTimeConstant = 0.78;
           freqBins = new Uint8Array(analyser.frequencyBinCount);
 
-          srcNode.connect(analyser);
-          analyser.connect(audioCtx.destination);
-          mediaSourceConnected = true;
-        } catch (err) {
-          analyser = null;
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = parseFloat(volumeBar.value);
+
+          bassFilter.connect(vocalFilter);
+          vocalFilter.connect(analyser);
+          analyser.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
         }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
       }
 
-      function getAudioEnergy() {
-        if (analyser && freqBins && !audio.paused) {
-          analyser.getByteFrequencyData(freqBins);
-          let bass = 0;
-          let mid = 0;
-          let high = 0;
-          for (let i = 0; i < 10; i++) bass += freqBins[i];
-          for (let i = 10; i < 48; i++) mid += freqBins[i];
-          for (let i = 48; i < 100; i++) high += freqBins[i];
-          return {
-            bass: bass / (10 * 255),
-            mid: mid / (38 * 255),
-            high: high / (52 * 255)
-          };
+      function connectMediaElementIfPossible() {
+        try {
+          if (window.location.protocol === 'file:' || mediaSourceConnected) return;
+          const ctx = ensureAudioContext();
+          if (!ctx) return;
+          const srcNode = ctx.createMediaElementSource(audio);
+          srcNode.connect(bassFilter);
+          mediaSourceConnected = true;
+        } catch (e) {
+          // Si falla por CORS o entorno local, el audio nativo igual suena sin bloquearse
         }
-
-        // Fallback reactivo fluido si se ejecuta desde file:// con rutas relativas
-        if (!audio.paused) {
-          const t = audio.currentTime;
-          const beat = Math.pow(Math.abs(Math.sin(t * Math.PI * 2.2)), 4);
-          const doubleKick = Math.pow(Math.abs(Math.sin(t * Math.PI * 4.4)), 6) * 0.65;
-          return {
-            bass: Math.min(1, beat * 0.72 + doubleKick * 0.28),
-            mid: 0.42 + 0.25 * Math.sin(t * 3.1),
-            high: 0.35 + 0.3 * Math.cos(t * 5.7)
-          };
-        }
-
-        return { bass: 0.08, mid: 0.06, high: 0.04 };
       }
 
       // =========================================================================
-      // 5. RENDERIZADO DE PISTAS, TEMAS VISUALES Y LETRAS CINÉTICAS
+      // MOTOR SINTETIZADOR ROCK DE RESPALDO (CUANDO FALTA EL ARCHIVO .MP3)
+      // =========================================================================
+      function triggerSynthStep() {
+        if (!synthPlaying) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const track = ALBUM_TRACKS[currentTrackIdx];
+        const now = ctx.currentTime;
+        // Progresión oscura estilo Avenged Sevenfold (Re menor armónica / Frigia)
+        const intervals = [0, 0, 7, 8, 5, 7, 3, 1];
+        const semi = intervals[synthStep % intervals.length];
+        const freq = track.synthRoot * Math.pow(2, semi / 12);
+
+        // Guitarra / Bajo grave
+        const osc = ctx.createOscillator();
+        const oscHarm = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const env = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+        oscHarm.type = 'triangle';
+        oscHarm.frequency.setValueAtTime(freq * 1.5, now); // Quinta de poder
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(950, now);
+        filter.frequency.exponentialRampToValueAtTime(220, now + 0.24);
+
+        env.gain.setValueAtTime(0.001, now);
+        env.gain.linearRampToValueAtTime(0.16, now + 0.015);
+        env.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+        osc.connect(filter);
+        oscHarm.connect(filter);
+        filter.connect(env);
+        env.connect(bassFilter);
+
+        osc.start(now);
+        oscHarm.start(now);
+        osc.stop(now + 0.3);
+        oscHarm.stop(now + 0.3);
+
+        // Bombo en pulsos pares
+        if (synthStep % 2 === 0) {
+          const kick = ctx.createOscillator();
+          const kGain = ctx.createGain();
+          kick.type = 'sine';
+          kick.frequency.setValueAtTime(115, now);
+          kick.frequency.exponentialRampToValueAtTime(38, now + 0.12);
+          kGain.gain.setValueAtTime(0.28, now);
+          kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          kick.connect(kGain);
+          kGain.connect(bassFilter);
+          kick.start(now);
+          kick.stop(now + 0.15);
+        }
+
+        synthStep++;
+      }
+
+      function startSynthFallback() {
+        const track = ALBUM_TRACKS[currentTrackIdx];
+        ensureAudioContext();
+        synthMode = true;
+        synthPlaying = true;
+        synthLastFrame = performance.now();
+        updatePlaybackVisuals(true);
+
+        if (synthStepTimer) clearInterval(synthStepTimer);
+        const stepMs = Math.round((60 / track.synthBpm / 2) * 1000);
+        triggerSynthStep();
+        synthStepTimer = setInterval(triggerSynthStep, stepMs);
+      }
+
+      function stopSynthFallback() {
+        synthPlaying = false;
+        if (synthStepTimer) {
+          clearInterval(synthStepTimer);
+          synthStepTimer = null;
+        }
+        updatePlaybackVisuals(false);
+      }
+
+      // =========================================================================
+      // CONTROL DE PLAY / PAUSE UNIFICADO (MP3 REAL O SINTETIZADOR)
+      // =========================================================================
+      function isAnyPlaying() {
+        return synthMode ? synthPlaying : !audio.paused;
+      }
+
+      function getCurrentPlaybackTime() {
+        return synthMode ? synthTime : (audio.currentTime || 0);
+      }
+
+      function getCurrentDuration() {
+        const track = ALBUM_TRACKS[currentTrackIdx];
+        if (synthMode) return track.durationHint;
+        return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : track.durationHint;
+      }
+
+      function updatePlaybackVisuals(playing) {
+        btnPlay.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+        vinylDiscEl.classList.toggle('spinning', playing);
+        tonearmEl.classList.toggle('engaged', playing);
+        renderTracklist();
+      }
+
+      function togglePlayPause() {
+        if (synthMode) {
+          if (synthPlaying) {
+            stopSynthFallback();
+          } else {
+            startSynthFallback();
+          }
+          return;
+        }
+
+        if (audio.paused) {
+          connectMediaElementIfPossible();
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          audio.play().catch(() => {
+            // Si el navegador bloquea o el MP3 falló a última hora, activa respaldo
+            startSynthFallback();
+          });
+        } else {
+          audio.pause();
+        }
+      }
+
+      // =========================================================================
+      // CARGA INTELIGENTE DE PISTAS CON PRUEBA DE RUTAS
       // =========================================================================
       function applyTrackTheme(track) {
         const root = document.documentElement.style;
@@ -1136,41 +1418,35 @@
       }
 
       function renderTracklist() {
+        const playing = isAnyPlaying();
         tracklistEl.innerHTML = '';
-        let loadedTotal = 0;
-
         ALBUM_TRACKS.forEach((track, idx) => {
-          if (track.customBlobUrl) loadedTotal++;
+          const isActive = idx === currentTrackIdx;
           const li = document.createElement('li');
-          li.className = `track-item ${idx === currentTrackIdx ? 'active' : ''}`;
+          li.className = `track-item ${isActive ? 'active' : ''} ${isActive && playing ? 'playing' : ''}`;
           li.innerHTML = `
             <span class="track-num">${track.id}</span>
             <div class="track-meta">
               <strong>${track.title}</strong>
               <small>${track.album}</small>
             </div>
-            <span class="track-status ${track.customBlobUrl ? 'loaded' : ''}">
-              ${track.customBlobUrl ? 'MP3 LISTO' : 'LOCAL'}
-            </span>
+            <span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span>
           `;
           li.addEventListener('click', () => loadTrack(idx, true));
           tracklistEl.appendChild(li);
         });
-
-        loadedCountEl.textContent = `${loadedTotal} / ${ALBUM_TRACKS.length} MP3`;
       }
 
       function buildLyricDom(track) {
         lyricStreamEl.innerHTML = '';
         activeLineIdx = -1;
 
-        track.lyrics.forEach((line, idx) => {
+        track.parsedLyrics.forEach((line, idx) => {
           const div = document.createElement('div');
           div.className = 'lyric-line far-upcoming';
           div.dataset.index = idx;
 
-          const words = line.text.split(/\s+/);
-          words.forEach((word) => {
+          line.text.split(/\s+/).forEach((word) => {
             const span = document.createElement('span');
             span.className = 'lyric-word';
             span.textContent = word;
@@ -1178,11 +1454,12 @@
           });
 
           div.addEventListener('click', () => {
-            if (Number.isFinite(audio.duration)) {
+            if (synthMode) {
+              synthTime = line.time;
+              if (!synthPlaying) startSynthFallback();
+            } else if (Number.isFinite(audio.duration)) {
               audio.currentTime = line.time;
-              if (audio.paused) {
-                audio.play().catch(() => {});
-              }
+              if (audio.paused) togglePlayPause();
             }
           });
 
@@ -1190,35 +1467,110 @@
         });
       }
 
-      function loadTrack(idx, autoPlay = false) {
-        currentTrackIdx = (idx + ALBUM_TRACKS.length) % ALBUM_TRACKS.length;
+      function tryNextAudioSource(autoPlay) {
         const track = ALBUM_TRACKS[currentTrackIdx];
-        const srcToUse = track.customBlobUrl || track.defaultSrc;
-
-        applyTrackTheme(track);
-        renderTracklist();
-        buildLyricDom(track);
-
-        npTitleEl.textContent = `${track.id}. ${track.title}`;
-        npArtistEl.textContent = track.customFileName
-          ? `Archivo cargado: ${track.customFileName}`
-          : `${track.album} • Ruta esperada: ${track.defaultSrc}`;
-
-        setupAudioAnalyserIfAllowed(srcToUse);
-        audio.src = srcToUse;
-        audio.load();
-
-        if (autoPlay) {
-          audio.play().catch(() => {});
+        if (sourceAttemptIdx < track.sources.length) {
+          const candidate = track.sources[sourceAttemptIdx];
+          sourcePillEl.className = 'audio-source-pill';
+          sourcePillEl.textContent = `PROBANDO ${candidate.split('/').pop()}...`;
+          audio.src = candidate;
+          audio.load();
+          if (autoPlay) {
+            audio.play().catch(() => {});
+          }
+        } else {
+          // Ningún MP3 encontrado en servidor: activar modo sintetizador rock
+          mp3Available = false;
+          sourcePillEl.className = 'audio-source-pill synth';
+          sourcePillEl.textContent = 'MODO SYNTH ROCK (SUBE MP3 A ASSETS/AUDIO)';
+          timeTotalEl.textContent = formatTime(track.durationHint);
+          if (autoPlay) {
+            startSynthFallback();
+          } else {
+            synthMode = true;
+            updatePlaybackVisuals(false);
+          }
         }
       }
 
-      function updateKineticLyrics() {
+      function loadTrack(idx, autoPlay = false) {
+        currentTrackIdx = (idx + ALBUM_TRACKS.length) % ALBUM_TRACKS.length;
         const track = ALBUM_TRACKS[currentTrackIdx];
-        const lyrics = track.lyrics;
+
+        stopSynthFallback();
+        synthMode = false;
+        synthTime = 0;
+        mp3Available = false;
+        sourceAttemptIdx = 0;
+
+        applyTrackTheme(track);
+        buildLyricDom(track);
+        renderTracklist();
+
+        npTitleEl.textContent = `${track.id}. ${track.title}`;
+        npArtistEl.textContent = `Avenged Sevenfold • ${track.album}`;
+        seekBar.value = 0;
+        timeCurrentEl.textContent = '00:00';
+        timeTotalEl.textContent = formatTime(track.durationHint);
+
+        // Si el usuario cargó un MP3 manual para esta pista, usarlo directo
+        if (track.customBlobUrl) {
+          mp3Available = true;
+          sourcePillEl.className = 'audio-source-pill ready';
+          sourcePillEl.textContent = 'MP3 LOCAL CARGADO';
+          audio.src = track.customBlobUrl;
+          audio.load();
+          if (autoPlay) togglePlayPause();
+          return;
+        }
+
+        audio.dataset.autoPlayNext = autoPlay ? '1' : '0';
+        tryNextAudioSource(autoPlay);
+      }
+
+      audio.addEventListener('loadedmetadata', () => {
+        mp3Available = true;
+        synthMode = false;
+        const loadedFile = decodeURIComponent(audio.currentSrc.split('/').pop() || 'MP3');
+        sourcePillEl.className = 'audio-source-pill ready';
+        sourcePillEl.textContent = `MP3 LISTO • ${loadedFile}`;
+        timeTotalEl.textContent = formatTime(audio.duration);
+        if (audio.dataset.autoPlayNext === '1') {
+          audio.dataset.autoPlayNext = '0';
+          togglePlayPause();
+        }
+      });
+
+      audio.addEventListener('error', () => {
+        if (mp3Available) return;
+        sourceAttemptIdx++;
+        tryNextAudioSource(audio.dataset.autoPlayNext === '1');
+      });
+
+      audio.addEventListener('play', () => updatePlaybackVisuals(true));
+      audio.addEventListener('pause', () => updatePlaybackVisuals(false));
+      audio.addEventListener('ended', () => loadTrack(currentTrackIdx + 1, true));
+
+      // Carga manual opcional desde botón 📂 MP3
+      document.getElementById('manual-mp3-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const track = ALBUM_TRACKS[currentTrackIdx];
+        if (track.customBlobUrl) URL.revokeObjectURL(track.customBlobUrl);
+        track.customBlobUrl = URL.createObjectURL(file);
+        loadTrack(currentTrackIdx, true);
+        e.target.value = '';
+      });
+
+      // =========================================================================
+      // ACTUALIZACIÓN DE LETRAS CINÉTICAS 3D
+      // =========================================================================
+      function updateKineticLyrics() {
+        const lyrics = ALBUM_TRACKS[currentTrackIdx].parsedLyrics;
         if (!lyrics || lyrics.length === 0) return;
 
-        const now = audio.currentTime || 0;
+        const now = getCurrentPlaybackTime();
+        const dur = getCurrentDuration();
         let currentIdx = 0;
         for (let i = 0; i < lyrics.length; i++) {
           if (now >= lyrics[i].time) {
@@ -1231,13 +1583,13 @@
         const currentLine = lyrics[currentIdx];
         const nextLine = lyrics[currentIdx + 1];
         const lineStart = currentLine.time;
-        const lineEnd = nextLine ? nextLine.time : Math.max(lineStart + 5, audio.duration || lineStart + 6);
+        const lineEnd = nextLine ? nextLine.time : Math.max(lineStart + 5, dur);
         const lineDuration = Math.max(0.4, lineEnd - lineStart);
         const lineProgress = Math.max(0, Math.min(1, (now - lineStart) / lineDuration));
 
         if (currentIdx !== activeLineIdx) {
           activeLineIdx = currentIdx;
-          sectionLabelEl.textContent = currentLine.section || 'EN REPRODUCCIÓN';
+          sectionLabelEl.textContent = currentLine.section;
 
           if (currentLine.solo) {
             soloBannerTitleEl.textContent = currentLine.text;
@@ -1250,7 +1602,9 @@
           for (let i = 0; i < lineNodes.length; i++) {
             const node = lineNodes[i];
             const offset = i - currentIdx;
-            node.style.display = Math.abs(offset) > 2 ? 'none' : 'block';
+            if (!fullLyricsMode) {
+              node.style.display = Math.abs(offset) > 2 ? 'none' : 'block';
+            }
             node.classList.remove('far-past', 'past', 'active', 'upcoming', 'far-upcoming');
 
             if (offset <= -2) node.classList.add('far-past');
@@ -1259,9 +1613,12 @@
             else if (offset === 1) node.classList.add('upcoming');
             else node.classList.add('far-upcoming');
           }
+
+          if (fullLyricsMode && lineNodes[currentIdx]) {
+            lineNodes[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         }
 
-        // Animación palabra por palabra en la línea activa
         const activeNode = lyricStreamEl.children[currentIdx];
         if (activeNode) {
           const wordSpans = activeNode.querySelectorAll('.lyric-word');
@@ -1278,16 +1635,16 @@
       }
 
       // =========================================================================
-      // 6. MOTOR VISUAL CANVAS 2D (FOCOS VOLUMÉTRICOS, PARTÍCULAS Y ONDAS DE GRAVES)
+      // MOTOR VISUAL CANVAS 2D
       // =========================================================================
       const particles = [];
-      const PARTICLE_COUNT = 85;
+      const PARTICLE_COUNT = 90;
 
       function resizeCanvas() {
-        canvas.width = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
-        canvas.height = window.innerHeight * Math.min(window.devicePixelRatio || 1, 2);
-        ctx2d.setTransform(1, 0, 0, 1, 0, 0);
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx2d.setTransform(1, 0, 0, 1, 0, 0);
         ctx2d.scale(dpr, dpr);
       }
 
@@ -1305,18 +1662,58 @@
         }
       }
 
+      function getAudioEnergy() {
+        const playing = isAnyPlaying();
+        if (analyser && freqBins && playing) {
+          analyser.getByteFrequencyData(freqBins);
+          let bass = 0;
+          let mid = 0;
+          let high = 0;
+          for (let i = 0; i < 10; i++) bass += freqBins[i];
+          for (let i = 10; i < 48; i++) mid += freqBins[i];
+          for (let i = 48; i < 100; i++) high += freqBins[i];
+          const sum = bass + mid + high;
+          if (sum > 20) {
+            return {
+              bass: bass / (10 * 255),
+              mid: mid / (38 * 255),
+              high: high / (52 * 255)
+            };
+          }
+        }
+
+        if (playing) {
+          const t = getCurrentPlaybackTime();
+          const beat = Math.pow(Math.abs(Math.sin(t * Math.PI * 2.3)), 4);
+          const doubleKick = Math.pow(Math.abs(Math.sin(t * Math.PI * 4.6)), 6) * 0.65;
+          return {
+            bass: Math.min(1, beat * 0.72 + doubleKick * 0.28),
+            mid: 0.42 + 0.25 * Math.sin(t * 3.1),
+            high: 0.35 + 0.3 * Math.cos(t * 5.7)
+          };
+        }
+
+        return { bass: 0.08, mid: 0.06, high: 0.04 };
+      }
+
       function renderVisualStage(timestamp) {
         const w = window.innerWidth;
         const h = window.innerHeight;
         const track = ALBUM_TRACKS[currentTrackIdx];
-        const energy = getAudioEnergy();
         const t = timestamp * 0.001;
 
-        ctx2d.clearRect(0, 0, w, h);
+        // Avanzar reloj del modo sintetizador si está activo
+        if (synthMode && synthPlaying) {
+          const dt = Math.min(0.1, (timestamp - synthLastFrame) / 1000);
+          synthTime += dt;
+          if (synthTime >= track.durationHint) {
+            loadTrack(currentTrackIdx + 1, true);
+          }
+        }
+        synthLastFrame = timestamp;
 
-        // 1. Focos de Escenario Volumétricos
-        const beamAngle1 = Math.sin(t * 0.55) * 0.34;
-        const beamAngle2 = Math.cos(t * 0.42) * 0.34;
+        const energy = getAudioEnergy();
+        ctx2d.clearRect(0, 0, w, h);
 
         const drawSpotlight = (originX, angle, colorRgba) => {
           ctx2d.save();
@@ -1336,10 +1733,9 @@
           ctx2d.restore();
         };
 
-        drawSpotlight(w * 0.24, beamAngle1, `rgba(220, 38, 38, ${0.07 + energy.bass * 0.14})`);
-        drawSpotlight(w * 0.76, beamAngle2, `rgba(212, 175, 55, ${0.06 + energy.mid * 0.13})`);
+        drawSpotlight(w * 0.24, Math.sin(t * 0.55) * 0.34, `rgba(220, 38, 38, ${0.07 + energy.bass * 0.14})`);
+        drawSpotlight(w * 0.76, Math.cos(t * 0.42) * 0.34, `rgba(212, 175, 55, ${0.06 + energy.mid * 0.13})`);
 
-        // 2. Aura Central Reactiva al Bombo
         const centerX = w * 0.62;
         const centerY = h * 0.48;
         const radius = 140 + energy.bass * 230;
@@ -1351,7 +1747,6 @@
         ctx2d.arc(centerX, centerY, radius, 0, Math.PI * 2);
         ctx2d.fill();
 
-        // 3. Partículas Ascendentes (Chispas / Éter / Ceniza)
         const boost = 1 + energy.bass * 3.8;
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
@@ -1371,14 +1766,13 @@
         }
         ctx2d.globalAlpha = 1;
 
-        // 4. Horizonte Espectral Inferior
-        if (freqBins && !audio.paused) {
+        if (analyser && freqBins && isAnyPlaying()) {
           analyser.getByteFrequencyData(freqBins);
           const barCount = 64;
           const barWidth = w / barCount;
           for (let i = 0; i < barCount; i++) {
             const val = freqBins[i] / 255;
-            const barH = val * 72;
+            const barH = val * 74;
             ctx2d.fillStyle = i % 2 === 0 ? track.theme.primary : track.theme.secondary;
             ctx2d.globalAlpha = 0.22 + val * 0.45;
             ctx2d.fillRect(i * barWidth, h - barH, barWidth - 2, barH);
@@ -1386,12 +1780,14 @@
           ctx2d.globalAlpha = 1;
         }
 
-        // Actualizar letras y relojes
         updateKineticLyrics();
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
-          seekBar.value = Math.round((audio.currentTime / audio.duration) * 1000);
-          timeCurrentEl.textContent = formatTime(audio.currentTime);
-          timeTotalEl.textContent = formatTime(audio.duration);
+
+        const cur = getCurrentPlaybackTime();
+        const dur = getCurrentDuration();
+        if (dur > 0) {
+          seekBar.value = Math.round((cur / dur) * 1000);
+          timeCurrentEl.textContent = formatTime(cur);
+          timeTotalEl.textContent = formatTime(dur);
         }
 
         requestAnimationFrame(renderVisualStage);
@@ -1405,47 +1801,53 @@
       }
 
       // =========================================================================
-      // 7. CONTROLES DE TRANSPORTE, CARGA DE MP3 Y TAP-SYNC
+      // CONTROLES DE TRANSPORTE, EQ Y PARALLAX 3D
       // =========================================================================
-      btnPlay.addEventListener('click', () => {
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-        if (audio.paused) {
-          audio.play().catch(() => {});
-        } else {
-          audio.pause();
-        }
-      });
-
-      audio.addEventListener('play', () => {
-        btnPlay.innerHTML = '&#10074;&#10074;';
-        vinylDiscEl.classList.add('spinning');
-      });
-
-      audio.addEventListener('pause', () => {
-        btnPlay.innerHTML = '&#9654;';
-        vinylDiscEl.classList.remove('spinning');
-      });
-
-      audio.addEventListener('ended', () => {
-        loadTrack(currentTrackIdx + 1, true);
-      });
-
+      btnPlay.addEventListener('click', togglePlayPause);
       document.getElementById('btn-prev').addEventListener('click', () => loadTrack(currentTrackIdx - 1, true));
       document.getElementById('btn-next').addEventListener('click', () => loadTrack(currentTrackIdx + 1, true));
 
       seekBar.addEventListener('input', () => {
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
-          audio.currentTime = (seekBar.value / 1000) * audio.duration;
+        const dur = getCurrentDuration();
+        const target = (seekBar.value / 1000) * dur;
+        if (synthMode) {
+          synthTime = target;
+        } else if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = target;
         }
       });
 
       volumeBar.addEventListener('input', () => {
-        audio.volume = parseFloat(volumeBar.value);
+        const v = parseFloat(volumeBar.value);
+        audio.volume = v;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(v, audioCtx.currentTime, 0.02);
+        }
       });
 
-      // Efecto Tilt 3D en la carátula del álbum
+      // Botón EQ
+      const btnEq = document.getElementById('btn-eq');
+      btnEq.addEventListener('click', () => {
+        eqModeIdx = (eqModeIdx + 1) % EQ_MODES.length;
+        const mode = EQ_MODES[eqModeIdx];
+        btnEq.textContent = mode.name;
+        btnEq.classList.toggle('active', eqModeIdx > 0);
+        if (bassFilter && vocalFilter && audioCtx) {
+          bassFilter.gain.setTargetAtTime(mode.bass, audioCtx.currentTime, 0.05);
+          vocalFilter.gain.setTargetAtTime(mode.vocal, audioCtx.currentTime, 0.05);
+        }
+      });
+
+      // Botón Letra Completa
+      const btnFullLyrics = document.getElementById('btn-full-lyrics');
+      btnFullLyrics.addEventListener('click', () => {
+        fullLyricsMode = !fullLyricsMode;
+        btnFullLyrics.classList.toggle('active', fullLyricsMode);
+        lyricStreamEl.classList.toggle('full-list-mode', fullLyricsMode);
+        activeLineIdx = -1;
+      });
+
+      // Inclinación 3D en portada y teatro de letras
       const showcaseEl = document.getElementById('vinyl-showcase');
       showcaseEl.addEventListener('mousemove', (e) => {
         const rect = showcaseEl.getBoundingClientRect();
@@ -1457,104 +1859,34 @@
         albumSleeveEl.style.transform = 'rotateY(0deg) rotateX(0deg)';
       });
 
-      // Carga múltiple de MP3 desde PC (asigna automáticamente o en orden)
-      document.getElementById('btn-load-mp3').addEventListener('click', () => mp3Picker.click());
-      mp3Picker.addEventListener('change', (e) => {
-        const files = Array.from(e.target.files || []);
-        if (files.length === 0) return;
-
-        if (files.length === 1) {
-          const f = files[0];
-          ALBUM_TRACKS[currentTrackIdx].customBlobUrl = URL.createObjectURL(f);
-          ALBUM_TRACKS[currentTrackIdx].customFileName = f.name;
-          loadTrack(currentTrackIdx, true);
+      lyricTheaterEl.addEventListener('mousemove', (e) => {
+        if (fullLyricsMode) {
+          lyricStreamEl.style.transform = 'none';
           return;
         }
-
-        files.forEach((file, i) => {
-          const lower = file.name.toLowerCase();
-          let targetIdx = ALBUM_TRACKS.findIndex((t) => lower.includes(t.title.toLowerCase()));
-          if (targetIdx === -1) {
-            targetIdx = i % ALBUM_TRACKS.length;
-          }
-          ALBUM_TRACKS[targetIdx].customBlobUrl = URL.createObjectURL(file);
-          ALBUM_TRACKS[targetIdx].customFileName = file.name;
-        });
-
-        loadTrack(0, true);
+        const rect = lyricTheaterEl.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        lyricStreamEl.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
       });
-
-      // Importar archivo .LRC
-      document.getElementById('btn-load-lrc').addEventListener('click', () => lrcPicker.click());
-      lrcPicker.addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const text = await file.text();
-        ALBUM_TRACKS[currentTrackIdx].lyrics = parseLrcText(text);
-        buildLyricDom(ALBUM_TRACKS[currentTrackIdx]);
-      });
-
-      // Drawer Editor & Tap-Sync
-      document.getElementById('btn-open-sync').addEventListener('click', () => {
-        syncTextarea.value = serializeLyricsToLrc(ALBUM_TRACKS[currentTrackIdx].lyrics);
-        syncDrawer.classList.add('open');
-      });
-
-      document.getElementById('btn-close-sync').addEventListener('click', () => {
-        tapSyncActive = false;
-        syncDrawer.classList.remove('open');
-      });
-
-      document.getElementById('btn-apply-lrc').addEventListener('click', () => {
-        ALBUM_TRACKS[currentTrackIdx].lyrics = parseLrcText(syncTextarea.value);
-        buildLyricDom(ALBUM_TRACKS[currentTrackIdx]);
-        tapSyncActive = false;
-        syncDrawer.classList.remove('open');
-      });
-
-      document.getElementById('btn-tap-sync').addEventListener('click', () => {
-        const parsed = parseLrcText(syncTextarea.value);
-        ALBUM_TRACKS[currentTrackIdx].lyrics = parsed;
-        tapSyncIndex = 0;
-        tapSyncActive = true;
-        syncDrawer.classList.remove('open');
-        audio.currentTime = 0;
-        audio.play().catch(() => {});
-        sectionLabelEl.textContent = `TAP-SYNC ACTIVO • PULSA ESPACIO EN LA LÍNEA 1/${parsed.length}`;
-      });
-
-      document.getElementById('btn-download-lrc').addEventListener('click', () => {
-        const blob = new Blob([syncTextarea.value], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${ALBUM_TRACKS[currentTrackIdx].id}-${ALBUM_TRACKS[currentTrackIdx].title.toLowerCase().replace(/\s+/g, '-')}.lrc`;
-        a.click();
-        URL.revokeObjectURL(url);
+      lyricTheaterEl.addEventListener('mouseleave', () => {
+        lyricStreamEl.style.transform = 'none';
       });
 
       window.addEventListener('keydown', (e) => {
-        if (e.code === 'Space' && document.activeElement !== syncTextarea) {
+        if (e.code === 'Space') {
           e.preventDefault();
-          if (tapSyncActive) {
-            const track = ALBUM_TRACKS[currentTrackIdx];
-            if (tapSyncIndex < track.lyrics.length) {
-              track.lyrics[tapSyncIndex].time = audio.currentTime;
-              tapSyncIndex++;
-              if (tapSyncIndex < track.lyrics.length) {
-                sectionLabelEl.textContent = `TAP-SYNC • SIGUIENTE (${tapSyncIndex + 1}/${track.lyrics.length}): "${track.lyrics[tapSyncIndex].text.slice(0, 32)}..."`;
-              } else {
-                tapSyncActive = false;
-                sectionLabelEl.textContent = 'SINCRONIZACIÓN COMPLETADA';
-              }
-            }
-          } else {
-            btnPlay.click();
-          }
+          togglePlayPause();
+        } else if (e.code === 'ArrowRight') {
+          const dur = getCurrentDuration();
+          if (synthMode) synthTime = Math.min(dur, synthTime + 5);
+          else if (Number.isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+        } else if (e.code === 'ArrowLeft') {
+          if (synthMode) synthTime = Math.max(0, synthTime - 5);
+          else if (Number.isFinite(audio.duration)) audio.currentTime = Math.max(0, audio.currentTime - 5);
         }
       });
 
-      // Inicialización
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
       initParticles();
