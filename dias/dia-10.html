@@ -72,7 +72,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 12px;
       padding: 10px 18px;
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
@@ -149,7 +150,9 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
     }
 
     .pill-toggle {
@@ -158,13 +161,14 @@
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-main);
       font-family: var(--font-sans);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.22s ease;
     }
 
@@ -845,6 +849,13 @@
       </div>
 
       <div class="top-actions">
+        <button type="button" class="pill-toggle" id="btn-sync-minus" title="Retrasar letra 0.5s (si va adelantada)">&#9664; -0.5s</button>
+        <button type="button" class="pill-toggle" id="btn-sync-reset" title="Reiniciar desfase a 0.0s">SYNC: 0.0s</button>
+        <button type="button" class="pill-toggle" id="btn-sync-plus" title="Adelantar letra 0.5s (si va atrasada)">+0.5s &#9654;</button>
+        <label class="pill-toggle" title="Cargar archivo .lrc sincronizado">
+          &#128196; .LRC
+          <input type="file" id="manual-lrc-input" accept=".lrc,.txt" hidden />
+        </label>
         <button type="button" class="pill-toggle" id="btn-eq">EQ: STUDIO</button>
         <button type="button" class="pill-toggle" id="btn-full-lyrics">&#128220; Letra completa</button>
       </div>
@@ -934,7 +945,7 @@
       'use strict';
 
       // =========================================================================
-      // PISTAS, RUTAS MULTI-CARPETA Y LETRAS SINCRONIZADAS .LRC
+      // PISTAS, RUTAS MULTI-CARPETA Y MARCADORES DE ESTRUCTURA (SOPORTA .LRC REAL)
       // =========================================================================
       const ALBUM_TRACKS = [
         {
@@ -944,10 +955,15 @@
           sources: [
             '../assets/audio/01-nightmare.mp3',
             '../audio/01-nightmare.mp3',
-            '../assets/audio/Nightmare.mp3',
-            '../audio/Nightmare.mp3'
+            '../assets/audio/nightmare.mp3',
+            '../assets/audio/Nightmare.mp3'
           ],
-          synthRoot: 146.83, // D3 (Drop D)
+          lrcSources: [
+            '../assets/audio/01-nightmare.lrc',
+            '../audio/01-nightmare.lrc',
+            '../assets/audio/nightmare.lrc'
+          ],
+          synthRoot: 146.83,
           synthBpm: 130,
           durationHint: 374,
           theme: {
@@ -956,19 +972,14 @@
             glow: 'rgba(220, 38, 38, 0.44)'
           },
           lrc: `
-            [00:00.00] [SEC: INTRO • CAMPANAS] Nightmare...
-            [00:28.50] [SEC: VERSO I] Nightmare! Now your nightmare comes to life
-            [00:42.00] Dragged ya down below, down to the devil's show
-            [00:56.00] To be His guest forever, peace of mind is less than never
-            [01:12.00] [SEC: CORO] It's your fuckin' nightmare!
-            [01:28.00] While your nightmare comes to life
-            [01:58.00] [SEC: VERSO II] Fight, not to fail, not to fall
-            [02:14.00] Or you'll end up like the others
-            [02:32.00] [SEC: CORO] It's your fuckin' nightmare!
-            [03:18.00] [SEC: PUENTE] No one to call, everybody to fear
-            [03:36.00] Your tragic fate is looking so clear
-            [04:12.00] [SOLO] Guitar Solo • Synyster Gates
-            [05:15.00] [SEC: OUTRO] Die, die again...
+            [00:00.00] [SEC: INTRO • CAMPANAS] 01 • Nightmare
+            [00:49.00] [SEC: VERSO I] Estrofa Principal • Parte I
+            [01:36.50] [SEC: CORO] Estribillo • Parte I
+            [02:18.00] [SEC: VERSO II] Estrofa Principal • Parte II
+            [02:56.00] [SEC: CORO] Estribillo • Parte II
+            [03:38.00] [SEC: PUENTE] Transición Atmosférica
+            [04:22.00] [SOLO] Guitar Solo • Synyster Gates
+            [05:32.00] [SEC: OUTRO] Cierre Instrumental
           `
         },
         {
@@ -978,10 +989,15 @@
           sources: [
             '../assets/audio/02-afterlife.mp3',
             '../audio/02-afterlife.mp3',
-            '../assets/audio/Afterlife.mp3',
-            '../audio/Afterlife.mp3'
+            '../assets/audio/afterlife.mp3',
+            '../assets/audio/Afterlife.mp3'
           ],
-          synthRoot: 130.81, // C3
+          lrcSources: [
+            '../assets/audio/02-afterlife.lrc',
+            '../audio/02-afterlife.lrc',
+            '../assets/audio/afterlife.lrc'
+          ],
+          synthRoot: 130.81,
           synthBpm: 150,
           durationHint: 352,
           theme: {
@@ -990,16 +1006,14 @@
             glow: 'rgba(56, 189, 248, 0.40)'
           },
           lrc: `
-            [00:00.00] [SEC: OBERTURA SINFÓNICA] Afterlife
-            [00:54.00] [SEC: VERSO I] Like walking into a dream, so unlike what you've seen
-            [01:10.00] So unsure but it seems, 'cause we've been waiting for you
-            [01:28.00] [SEC: CORO] I don't belong here, we gotta move on dear
-            [01:42.00] Escape from this afterlife
-            [02:14.00] [SEC: VERSO II] Give me a chance to be that person I wanna be
-            [02:46.00] [SEC: CORO] I don't belong here, we gotta move on dear
-            [03:35.00] [SOLO] Guitar Solo • Synyster Gates
-            [04:28.00] [SEC: PUENTE] I am unbroken, I'm choking on this ecstasy
-            [05:05.00] [SEC: CORO FINAL] Escape from this afterlife
+            [00:00.00] [SEC: OBERTURA SINFÓNICA] 02 • Afterlife
+            [01:02.00] [SEC: VERSO I] Estrofa Principal • Parte I
+            [01:44.00] [SEC: CORO] Estribillo • Parte I
+            [02:26.00] [SEC: VERSO II] Estrofa Principal • Parte II
+            [03:04.00] [SEC: CORO] Estribillo • Parte II
+            [03:46.00] [SOLO] Guitar Solo • Synyster Gates
+            [04:40.00] [SEC: PUENTE] Clímax Vocal
+            [05:14.00] [SEC: CORO FINAL] Cierre
           `
         },
         {
@@ -1009,10 +1023,15 @@
           sources: [
             '../assets/audio/03-hail-to-the-king.mp3',
             '../audio/03-hail-to-the-king.mp3',
-            '../assets/audio/Hail to the King.mp3',
-            '../audio/Hail to the King.mp3'
+            '../assets/audio/hail-to-the-king.mp3',
+            '../assets/audio/Hail to the King.mp3'
           ],
-          synthRoot: 164.81, // E3
+          lrcSources: [
+            '../assets/audio/03-hail-to-the-king.lrc',
+            '../audio/03-hail-to-the-king.lrc',
+            '../assets/audio/hail-to-the-king.lrc'
+          ],
+          synthRoot: 164.81,
           synthBpm: 118,
           durationHint: 305,
           theme: {
@@ -1021,15 +1040,13 @@
             glow: 'rgba(251, 191, 36, 0.42)'
           },
           lrc: `
-            [00:00.00] [SEC: MARCHA IMPERIAL] Hail to the King
-            [00:46.00] [SEC: VERSO I] Watch your tongue or have it cut from your head
-            [01:02.00] Save your life by keeping whispers unsaid
-            [01:18.00] [SEC: CORO] Hail to the King, hail to the One
-            [01:32.00] Kneel to the crown, stand in the sun
-            [02:02.00] [SEC: VERSO II] Blood is spilt while holding keys to the throne
-            [02:34.00] [SEC: CORO] Hail to the King, hail to the One
-            [03:12.00] [SOLO] Guitar Solo • Synyster Gates
-            [04:10.00] [SEC: CORO FINAL] Hail to the King!
+            [00:00.00] [SEC: MARCHA IMPERIAL] 03 • Hail to the King
+            [00:52.00] [SEC: VERSO I] Estrofa Principal • Parte I
+            [01:28.00] [SEC: CORO] Estribillo • Parte I
+            [02:10.00] [SEC: VERSO II] Estrofa Principal • Parte II
+            [02:44.00] [SEC: CORO] Estribillo • Parte II
+            [03:20.00] [SOLO] Guitar Solo • Synyster Gates
+            [04:18.00] [SEC: CORO FINAL] Cierre
           `
         },
         {
@@ -1039,10 +1056,15 @@
           sources: [
             '../assets/audio/04-bat-country.mp3',
             '../audio/04-bat-country.mp3',
-            '../assets/audio/Bat Country.mp3',
-            '../audio/Bat Country.mp3'
+            '../assets/audio/bat-country.mp3',
+            '../assets/audio/Bat Country.mp3'
           ],
-          synthRoot: 146.83, // D3
+          lrcSources: [
+            '../assets/audio/04-bat-country.lrc',
+            '../audio/04-bat-country.lrc',
+            '../assets/audio/bat-country.lrc'
+          ],
+          synthRoot: 146.83,
           synthBpm: 165,
           durationHint: 313,
           theme: {
@@ -1051,14 +1073,13 @@
             glow: 'rgba(147, 51, 234, 0.44)'
           },
           lrc: `
-            [00:00.00] [SEC: CITY OF EVIL] He who makes a beast out of himself gets rid of the pain of being a man
-            [00:34.00] [SEC: VERSO I] Caught here in a fiery blaze, won't lose my will to stay
-            [01:06.00] [SEC: CORO] Can't you help me as I'm starting to burn
-            [01:20.00] Too many doses and I'm starting to get an attraction
-            [01:52.00] [SEC: VERSO II] Scared but you can follow me, I'm too weird to live but much too rare to die
-            [02:48.00] [SOLO] Twin Guitar Solo • Synyster Gates & Zacky Vengeance
-            [03:56.00] [SEC: PUENTE] No more breath inside, essence left my heart tonight
-            [04:32.00] [SEC: OUTRO] So sorry you're not here...
+            [00:00.00] [SEC: INTRO] 04 • Bat Country
+            [00:38.00] [SEC: VERSO I] Estrofa Principal • Parte I
+            [01:14.00] [SEC: CORO] Estribillo • Parte I
+            [01:58.00] [SEC: VERSO II] Estrofa Principal • Parte II
+            [02:52.00] [SOLO] Twin Guitar Solo • Synyster Gates & Zacky Vengeance
+            [04:02.00] [SEC: PUENTE] Transición Melódica
+            [04:38.00] [SEC: OUTRO] Cierre
           `
         },
         {
@@ -1068,10 +1089,15 @@
           sources: [
             '../assets/audio/05-buried-alive.mp3',
             '../audio/05-buried-alive.mp3',
-            '../assets/audio/Buried Alive.mp3',
-            '../audio/Buried Alive.mp3'
+            '../assets/audio/buried-alive.mp3',
+            '../assets/audio/Buried Alive.mp3'
           ],
-          synthRoot: 146.83, // D3
+          lrcSources: [
+            '../assets/audio/05-buried-alive.lrc',
+            '../audio/05-buried-alive.lrc',
+            '../assets/audio/buried-alive.lrc'
+          ],
+          synthRoot: 146.83,
           synthBpm: 112,
           durationHint: 404,
           theme: {
@@ -1080,13 +1106,13 @@
             glow: 'rgba(148, 163, 184, 0.38)'
           },
           lrc: `
-            [00:00.00] [SEC: ARPEGIO LIMPIO] Buried Alive
-            [00:48.00] [SEC: VERSO I] Take the time just to listen when the voices screaming are much too loud
-            [01:36.00] [SEC: CORO] Get your fucking hands off me
-            [02:24.00] [SEC: VERSO II] This is now your life, strike you from the light
-            [03:18.00] [SOLO] Melodic Guitar Solo
-            [04:36.00] [SEC: CLÍMAX ELÉCTRICO] Hey, I can't live in here for another day
-            [05:24.00] [SEC: BREAKDOWN FINAL] Darkness has kept the light concealed
+            [00:00.00] [SEC: ARPEGIO LIMPIO] 05 • Buried Alive
+            [00:54.00] [SEC: VERSO I] Estrofa Principal • Parte I
+            [01:44.00] [SEC: CORO] Estribillo • Parte I
+            [02:32.00] [SEC: VERSO II] Estrofa Principal • Parte II
+            [03:24.00] [SOLO] Melodic Guitar Solo
+            [04:42.00] [SEC: CLÍMAX ELÉCTRICO] Cambio de Intensidad
+            [05:30.00] [SEC: BREAKDOWN FINAL] Cierre Pesado
           `
         },
         {
@@ -1096,10 +1122,15 @@
           sources: [
             '../assets/audio/06-so-far-away.mp3',
             '../audio/06-so-far-away.mp3',
-            '../assets/audio/So Far Away.mp3',
-            '../audio/So Far Away.mp3'
+            '../assets/audio/so-far-away.mp3',
+            '../assets/audio/So Far Away.mp3'
           ],
-          synthRoot: 164.81, // E3
+          lrcSources: [
+            '../assets/audio/06-so-far-away.lrc',
+            '../audio/06-so-far-away.lrc',
+            '../assets/audio/so-far-away.lrc'
+          ],
+          synthRoot: 164.81,
           synthBpm: 96,
           durationHint: 326,
           theme: {
@@ -1108,14 +1139,13 @@
             glow: 'rgba(253, 224, 71, 0.36)'
           },
           lrc: `
-            [00:00.00] [SEC: IN MEMORIAM • THE REV] So Far Away
-            [00:32.00] [SEC: VERSO I] Never feared for anything, never shamed but never free
-            [01:08.00] [SEC: CORO] How do I live without the ones I love?
-            [01:22.00] Time still turns the pages of the book it's burned
-            [01:56.00] [SEC: VERSO II] Plans of what our futures hold, foolish lies of growing old
-            [02:34.00] [SEC: CORO] So far away, and I need you to know
-            [03:22.00] [SOLO] Emotional Guitar Solo • Synyster Gates
-            [04:25.00] [SEC: OUTRO] Sleep tight, I'm not afraid, the ones that we love are here with me
+            [00:00.00] [SEC: IN MEMORIAM • THE REV] 06 • So Far Away
+            [00:36.00] [SEC: VERSO I] Estrofa Principal • Parte I
+            [01:14.00] [SEC: CORO] Estribillo • Parte I
+            [02:02.00] [SEC: VERSO II] Estrofa Principal • Parte II
+            [02:40.00] [SEC: CORO] Estribillo • Parte II
+            [03:26.00] [SOLO] Emotional Guitar Solo • Synyster Gates
+            [04:30.00] [SEC: OUTRO] Cierre Acústico
           `
         }
       ];
@@ -1180,6 +1210,15 @@
       let mp3Available = false;
       let fullLyricsMode = false;
 
+      // Calibración de desfase por pista (guardada en localStorage)
+      const SYNC_STORAGE_KEY = 'a7x_lyric_offsets_v1';
+      let lyricOffsets = {};
+      try {
+        lyricOffsets = JSON.parse(localStorage.getItem(SYNC_STORAGE_KEY) || '{}');
+      } catch (e) {
+        lyricOffsets = {};
+      }
+
       // Motor Sintetizador Rock (respaldo automático si aún no hay .mp3 en la carpeta)
       let synthMode = false;
       let synthPlaying = false;
@@ -1218,6 +1257,7 @@
       const tonearmEl = document.getElementById('tonearm');
       const albumSleeveEl = document.getElementById('album-sleeve');
       const sleeveTagEl = document.getElementById('sleeve-track-tag');
+      const btnSyncReset = document.getElementById('btn-sync-reset');
 
       const npTitleEl = document.getElementById('np-title');
       const npArtistEl = document.getElementById('np-artist');
@@ -1227,6 +1267,80 @@
       const timeTotalEl = document.getElementById('time-total');
       const volumeBar = document.getElementById('volume-bar');
 
+      // =========================================================================
+      // CALIBRACIÓN DE DESFASE Y AUTOCARGA .LRC
+      // =========================================================================
+      function getTrackOffset() {
+        const id = ALBUM_TRACKS[currentTrackIdx].id;
+        return Number(lyricOffsets[id] || 0);
+      }
+
+      function updateSyncBadge() {
+        const off = getTrackOffset();
+        const sign = off > 0 ? '+' : '';
+        btnSyncReset.textContent = `SYNC: ${sign}${off.toFixed(1)}s`;
+        btnSyncReset.classList.toggle('active', Math.abs(off) >= 0.05);
+      }
+
+      function adjustTrackOffset(delta) {
+        const id = ALBUM_TRACKS[currentTrackIdx].id;
+        const next = Math.round(((lyricOffsets[id] || 0) + delta) * 10) / 10;
+        lyricOffsets[id] = next;
+        localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(lyricOffsets));
+        activeLineIdx = -1;
+        updateSyncBadge();
+      }
+
+      document.getElementById('btn-sync-minus').addEventListener('click', () => adjustTrackOffset(-0.5));
+      document.getElementById('btn-sync-plus').addEventListener('click', () => adjustTrackOffset(0.5));
+      btnSyncReset.addEventListener('click', () => {
+        const id = ALBUM_TRACKS[currentTrackIdx].id;
+        lyricOffsets[id] = 0;
+        localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(lyricOffsets));
+        activeLineIdx = -1;
+        updateSyncBadge();
+      });
+
+      async function autoFetchExternalLrc(trackIdx) {
+        const track = ALBUM_TRACKS[trackIdx];
+        if (track.customLrcLoaded || !track.lrcSources) return;
+        for (const url of track.lrcSources) {
+          try {
+            const res = await fetch(url);
+            if (res.ok) {
+              const text = await res.text();
+              const parsed = parseLrcString(text);
+              if (parsed.length > 0 && currentTrackIdx === trackIdx) {
+                track.parsedLyrics = parsed;
+                track.customLrcLoaded = true;
+                buildLyricDom(track);
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      document.getElementById('manual-lrc-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const parsed = parseLrcString(String(reader.result || ''));
+          if (parsed.length > 0) {
+            const track = ALBUM_TRACKS[currentTrackIdx];
+            track.parsedLyrics = parsed;
+            track.customLrcLoaded = true;
+            buildLyricDom(track);
+          }
+        };
+        reader.readAsText(file, 'UTF-8');
+        e.target.value = '';
+      });
+
+      // =========================================================================
+      // AUDIO CONTEXT & ANALYSER
+      // =========================================================================
       function ensureAudioContext() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
@@ -1268,9 +1382,7 @@
           const srcNode = ctx.createMediaElementSource(audio);
           srcNode.connect(bassFilter);
           mediaSourceConnected = true;
-        } catch (e) {
-          // Si falla por CORS o entorno local, el audio nativo igual suena sin bloquearse
-        }
+        } catch (e) {}
       }
 
       // =========================================================================
@@ -1283,12 +1395,10 @@
 
         const track = ALBUM_TRACKS[currentTrackIdx];
         const now = ctx.currentTime;
-        // Progresión oscura estilo Avenged Sevenfold (Re menor armónica / Frigia)
         const intervals = [0, 0, 7, 8, 5, 7, 3, 1];
         const semi = intervals[synthStep % intervals.length];
         const freq = track.synthRoot * Math.pow(2, semi / 12);
 
-        // Guitarra / Bajo grave
         const osc = ctx.createOscillator();
         const oscHarm = ctx.createOscillator();
         const filter = ctx.createBiquadFilter();
@@ -1297,7 +1407,7 @@
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(freq, now);
         oscHarm.type = 'triangle';
-        oscHarm.frequency.setValueAtTime(freq * 1.5, now); // Quinta de poder
+        oscHarm.frequency.setValueAtTime(freq * 1.5, now);
 
         filter.type = 'lowpass';
         filter.frequency.setValueAtTime(950, now);
@@ -1317,7 +1427,6 @@
         osc.stop(now + 0.3);
         oscHarm.stop(now + 0.3);
 
-        // Bombo en pulsos pares
         if (synthStep % 2 === 0) {
           const kick = ctx.createOscillator();
           const kGain = ctx.createGain();
@@ -1359,7 +1468,7 @@
       }
 
       // =========================================================================
-      // CONTROL DE PLAY / PAUSE UNIFICADO (MP3 REAL O SINTETIZADOR)
+      // CONTROL DE PLAY / PAUSE UNIFICADO
       // =========================================================================
       function isAnyPlaying() {
         return synthMode ? synthPlaying : !audio.paused;
@@ -1398,7 +1507,6 @@
             audioCtx.resume().catch(() => {});
           }
           audio.play().catch(() => {
-            // Si el navegador bloquea o el MP3 falló a última hora, activa respaldo
             startSynthFallback();
           });
         } else {
@@ -1454,11 +1562,12 @@
           });
 
           div.addEventListener('click', () => {
+            const targetTime = Math.max(0, line.time - getTrackOffset());
             if (synthMode) {
-              synthTime = line.time;
+              synthTime = targetTime;
               if (!synthPlaying) startSynthFallback();
             } else if (Number.isFinite(audio.duration)) {
-              audio.currentTime = line.time;
+              audio.currentTime = targetTime;
               if (audio.paused) togglePlayPause();
             }
           });
@@ -1479,7 +1588,6 @@
             audio.play().catch(() => {});
           }
         } else {
-          // Ningún MP3 encontrado en servidor: activar modo sintetizador rock
           mp3Available = false;
           sourcePillEl.className = 'audio-source-pill synth';
           sourcePillEl.textContent = 'MODO SYNTH ROCK (SUBE MP3 A ASSETS/AUDIO)';
@@ -1506,6 +1614,8 @@
         applyTrackTheme(track);
         buildLyricDom(track);
         renderTracklist();
+        updateSyncBadge();
+        autoFetchExternalLrc(currentTrackIdx);
 
         npTitleEl.textContent = `${track.id}. ${track.title}`;
         npArtistEl.textContent = `Avenged Sevenfold • ${track.album}`;
@@ -1513,7 +1623,6 @@
         timeCurrentEl.textContent = '00:00';
         timeTotalEl.textContent = formatTime(track.durationHint);
 
-        // Si el usuario cargó un MP3 manual para esta pista, usarlo directo
         if (track.customBlobUrl) {
           mp3Available = true;
           sourcePillEl.className = 'audio-source-pill ready';
@@ -1551,7 +1660,6 @@
       audio.addEventListener('pause', () => updatePlaybackVisuals(false));
       audio.addEventListener('ended', () => loadTrack(currentTrackIdx + 1, true));
 
-      // Carga manual opcional desde botón 📂 MP3
       document.getElementById('manual-mp3-input').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -1563,13 +1671,13 @@
       });
 
       // =========================================================================
-      // ACTUALIZACIÓN DE LETRAS CINÉTICAS 3D
+      // ACTUALIZACIÓN DE LETRAS CINÉTICAS 3D (CON CALIBRADOR DE DESFASE)
       // =========================================================================
       function updateKineticLyrics() {
         const lyrics = ALBUM_TRACKS[currentTrackIdx].parsedLyrics;
         if (!lyrics || lyrics.length === 0) return;
 
-        const now = getCurrentPlaybackTime();
+        const now = Math.max(0, getCurrentPlaybackTime() + getTrackOffset());
         const dur = getCurrentDuration();
         let currentIdx = 0;
         for (let i = 0; i < lyrics.length; i++) {
@@ -1702,7 +1810,6 @@
         const track = ALBUM_TRACKS[currentTrackIdx];
         const t = timestamp * 0.001;
 
-        // Avanzar reloj del modo sintetizador si está activo
         if (synthMode && synthPlaying) {
           const dt = Math.min(0.1, (timestamp - synthLastFrame) / 1000);
           synthTime += dt;
@@ -1825,7 +1932,6 @@
         }
       });
 
-      // Botón EQ
       const btnEq = document.getElementById('btn-eq');
       btnEq.addEventListener('click', () => {
         eqModeIdx = (eqModeIdx + 1) % EQ_MODES.length;
@@ -1838,7 +1944,6 @@
         }
       });
 
-      // Botón Letra Completa
       const btnFullLyrics = document.getElementById('btn-full-lyrics');
       btnFullLyrics.addEventListener('click', () => {
         fullLyricsMode = !fullLyricsMode;
@@ -1847,7 +1952,6 @@
         activeLineIdx = -1;
       });
 
-      // Inclinación 3D en portada y teatro de letras
       const showcaseEl = document.getElementById('vinyl-showcase');
       showcaseEl.addEventListener('mousemove', (e) => {
         const rect = showcaseEl.getBoundingClientRect();
