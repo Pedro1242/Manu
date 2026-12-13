@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11 de Diciembre • Santuario Orbital 3D ∞</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    :root {
+      --orbit-radius: 315px;
+      --d11-accent: #38bdf8;
+      --d11-secondary: #c084fc;
+      --d11-glow: rgba(56, 189, 248, 0.34);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    .d11-section {
+      max-width: 920px;
+      margin: 0 auto 42px;
+      padding: 30px 24px;
+      border-radius: 30px;
+      background: linear-gradient(165deg, rgba(9, 15, 34, 0.92), rgba(20, 10, 42, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.78),
+        0 0 40px var(--d11-glow);
+      text-align: center;
+      transition: box-shadow 0.7s ease, border-color 0.7s ease;
+    }
+
+    .d11-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--d11-accent);
+      margin-bottom: 10px;
+      transition: color 0.6s ease;
+    }
+
+    .d11-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .d11-subtitle {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 22px;
+      line-height: 1.65;
+    }
+
+    /* =====================================================================
+       ACTO 1: CARRUSEL ORBITAL 3D CON INERCIA, PARALLAX Y VISOR FULLSCREEN
+       ===================================================================== */
+    .orbit-stage {
+      position: relative;
+      height: 390px;
+      display: grid;
+      place-items: center;
+      perspective: 1350px;
+      overflow: hidden;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 45%, var(--d11-glow) 0%, rgba(7, 11, 26, 0.92) 64%, #03050c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 0 65px rgba(0, 0, 0, 0.9);
+      margin-bottom: 16px;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      transition: background 0.7s ease;
+    }
+
+    .orbit-stage:active {
+      cursor: grabbing;
+    }
+
+    .orbit-floor-halo {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 50px var(--d11-glow), inset 0 0 40px var(--d11-glow);
+      transform: translateY(125px) rotateX(76deg);
+      pointer-events: none;
+      transition: box-shadow 0.7s ease;
+    }
+
+    .orbit-cylinder {
+      position: relative;
+      width: 225px;
+      height: 300px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .orbit-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 10px;
+      background: linear-gradient(155deg, rgba(16, 24, 48, 0.94), rgba(10, 12, 24, 0.98));
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.9),
+        inset 0 0 24px rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      backface-visibility: visible;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .orbit-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, transparent 42%, transparent 100%);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .orbit-card.is-front {
+      border-color: var(--d11-accent);
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.95),
+        0 0 34px var(--d11-glow),
+        inset 0 0 22px var(--d11-glow);
+    }
+
+    .orbit-card-media {
+      position: relative;
+      width: 100%;
+      height: 192px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #060914;
+    }
+
+    .orbit-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+      display: block;
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .orbit-card.is-front:hover .orbit-card-media img {
+      transform: scale(1.06);
+    }
+
+    .orbit-card-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(5, 9, 22, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f8fafc;
+    }
+
+    .orbit-card-body {
+      padding: 8px 4px 2px;
+    }
+
+    .orbit-card-body strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .orbit-card-body span {
+      display: block;
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    .orbit-controls-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .glass-pill-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .glass-pill-btn:hover {
+      border-color: var(--d11-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .glass-pill-btn.active {
+      border-color: var(--d11-accent);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(192, 132, 252, 0.28));
+    }
+
+    .orbit-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .orbit-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+
+    .orbit-dot.active {
+      width: 28px;
+      background: var(--d11-accent);
+      box-shadow: 0 0 12px var(--d11-accent);
+    }
+
+    .orbit-story-panel {
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: rgba(5, 9, 22, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .orbit-story-copy {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .orbit-story-copy small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--d11-accent);
+      margin-bottom: 4px;
+    }
+
+    .orbit-story-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .orbit-story-copy p {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+
+    /* Modal Lightbox Fullscreen */
+    .memory-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(3, 5, 14, 0.92);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .memory-lightbox.open {
+      display: flex;
+      animation: domainReveal 0.3s ease forwards;
+    }
+
+    .lightbox-card {
+      max-width: 560px;
+      width: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #0b1124;
+      border: 1.5px solid var(--d11-accent);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95);
+      text-align: left;
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      max-height: 58vh;
+      background: #040711;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-close,
+    .lightbox-nav {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(5, 9, 22, 0.85);
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      border-color: var(--d11-accent);
+      transform: scale(1.06);
+    }
+
+    .lightbox-close {
+      top: 12px;
+      right: 12px;
+    }
+
+    .lightbox-nav.prev {
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-nav.next {
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-body {
+      padding: 20px 22px;
+    }
+
+    .lightbox-body span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--d11-accent);
+      text-transform: uppercase;
+    }
+
+    .lightbox-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin: 4px 0 8px;
+    }
+
+    .lightbox-body p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+
+    /* =====================================================================
+       ACTO 2: REACTOR "PULSO DEL INFINITO" (MANTENER PRESIONADO)
+       ===================================================================== */
+    .reactor-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 290px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #161236 0%, #050814 82%);
+      border: 1.5px solid rgba(192, 132, 252, 0.4);
+      box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.9);
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    #infinityReactorCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hold-trigger-btn {
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: 1.5px solid #c084fc;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.34));
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 0 24px rgba(192, 132, 252, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .hold-trigger-btn:active,
+    .hold-trigger-btn.pressing {
+      transform: scale(0.96);
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.65);
+    }
+
+    .secret-letter-reveal {
+      display: none;
+      margin-top: 20px;
+      padding: 24px 22px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(11, 19, 43, 0.95), rgba(32, 13, 58, 0.95));
+      border: 1.5px solid #facc15;
+      text-align: left;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      line-height: 1.75;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
+    }
+
+    .secret-letter-reveal.open {
+      display: block;
+      animation: domainReveal 0.5s ease forwards;
+    }
+
+    /* =====================================================================
+       ACTO 3: COMODINES GRADO ESPECIAL (TARJETA HOLOGRÁFICA 3D SIN COMPROMISO)
+       ===================================================================== */
+    .perk-selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    .perk-tab-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.78);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .perk-tab-btn:hover {
+      border-color: var(--d11-accent);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .perk-tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(192, 132, 252, 0.28));
+      border-color: var(--d11-accent);
+      color: #ffffff;
+      box-shadow: 0 0 18px var(--d11-glow);
+    }
+
+    .holo-card-stage {
+      perspective: 1100px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .holo-pass-card {
+      position: relative;
+      padding: 26px 26px 22px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.16) 0%, transparent 55%),
+        linear-gradient(145deg, #0f172a 0%, #1e1338 52%, #090d1c 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.85),
+        0 0 32px rgba(192, 132, 252, 0.22),
+        inset 0 0 28px rgba(255, 255, 255, 0.04);
+      text-align: left;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+
+    .holo-pass-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(56, 189, 248, 0.12) 38%,
+        rgba(250, 204, 21, 0.16) 50%,
+        rgba(192, 132, 252, 0.12) 62%,
+        transparent 80%
+      );
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .holo-pass-card.is-activated {
+      border-color: #34d399;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(52, 211, 153, 0.32);
+    }
+
+    .holo-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .holo-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: #fde047;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .holo-code {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 1.4px;
+      color: #94a3b8;
+    }
+
+    .holo-pass-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .holo-pass-card p {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .holo-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .holo-footnote {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    .holo-actions-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .holo-activate-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(192, 132, 252, 0.25));
+      color: #fef08a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .holo-activate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(250, 204, 21, 0.25);
+    }
+
+    .holo-pass-card.is-activated .holo-activate-btn {
+      border-color: #34d399;
+      background: rgba(52, 211, 153, 0.18);
+      color: #6ee7b7;
+    }
+
+    .holo-copy-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .holo-copy-btn:hover {
+      border-color: var(--d11-accent);
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       ACTO 4: CONSTELACIÓN DEL INFINITO ∞ (MAPA ESTELAR INTERACTIVO)
+       ===================================================================== */
+    .constellation-box {
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      height: 290px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 0.7) 0%, #040713 85%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #constellationCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .star-insight-card {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: rgba(5, 9, 22, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-align: left;
+      transition: border-color 0.4s ease;
+    }
+
+    .star-insight-card.complete {
+      border-color: #facc15;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.18);
+    }
+
+    .star-insight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+
+    .star-insight-header span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--d11-accent);
+    }
+
+    .star-insight-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .star-insight-card p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .sheet-sync-banner {
+      max-width: 920px;
+      margin: 0 auto 14px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --orbit-radius: 215px;
+      }
+      .d11-section {
+        padding: 24px 16px;
+      }
+      .orbit-stage {
+        height: 335px;
+      }
+      .orbit-cylinder {
+        width: 182px;
+        height: 252px;
+      }
+      .orbit-card-media {
+        height: 155px;
+      }
+      .constellation-box {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="dayBgMusic" src="../assets/audio/dia11.mp3" loop preload="auto"></audio>
+
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Melodía del Día 11">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">∞</div>
+    <div class="floating-icon icon-2">✦</div>
+    <div class="floating-icon icon-3">💜</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Satoru Gojo"
+        />
+      </div>
+      <span class="day-eyebrow">11 de Diciembre • Sobre 11 de 24</span>
+      <h1 class="day-title">Santuario Orbital del Infinito</h1>
+      <p class="day-intro-lead">
+        Impulsa nuestro anillo 3D para recorrer cada recuerdo, fusiona las dos órbitas de Gojo, guarda tu comodín del día y enciende la constelación ∞
+      </p>
+    </header>
+
+    <!-- ACTO 1: CARRUSEL ORBITAL 3D CON INERCIA Y LIGHTBOX -->
+    <section class="d11-section" aria-label="Carrusel Orbital 3D">
+      <span class="d11-eyebrow">01 • Anillo Holográfico Interactivo</span>
+      <h2 class="d11-title">Nuestros 6 Recuerdos en Órbita 3D</h2>
+      <p class="d11-subtitle">
+        Desliza con impulso hacia los lados para girar el anillo, toca cualquier tarjeta o ábrela en pantalla completa para leer toda su historia:
+      </p>
+
+      <div class="orbit-stage" id="orbitStage">
+        <div class="orbit-floor-halo"></div>
+        <div class="orbit-cylinder" id="orbitCylinder"></div>
+      </div>
+
+      <div class="orbit-dots" id="orbitDots"></div>
+
+      <div class="orbit-controls-bar">
+        <button type="button" class="glass-pill-btn" id="orbitPrevBtn">◀ Anterior</button>
+        <button type="button" class="glass-pill-btn active" id="orbitAutoBtn">⟳ Órbita Auto: ON</button>
+        <button type="button" class="glass-pill-btn" id="orbitNextBtn">Siguiente ▶</button>
+      </div>
+
+      <div class="orbit-story-panel">
+        <div class="orbit-story-copy">
+          <small id="storyBadge">RECUERDO 01 / 06</small>
+          <h3 id="storyHeading"></h3>
+          <p id="storyParagraph"></p>
+        </div>
+        <button type="button" class="glass-pill-btn" id="openLightboxBtn">🔍 Ver foto completa</button>
+      </div>
+    </section>
+
+    <!-- ACTO 2: REACTOR PULSO DEL INFINITO -->
+    <section class="d11-section" aria-label="Convergencia del Infinito">
+      <span class="d11-eyebrow">02 • Convergencia Azul + Rojo</span>
+      <h2 class="d11-title">Activa el Pulso del Infinito ∞</h2>
+      <p class="d11-subtitle">
+        Mantén presionado el núcleo de energía durante 3 segundos para unir las dos órbitas y desbloquear la carta secreta del 11 de diciembre:
+      </p>
+
+      <div class="reactor-wrapper" id="reactorBox">
+        <canvas id="infinityReactorCanvas"></canvas>
+      </div>
+
+      <button type="button" class="hold-trigger-btn" id="holdReactorBtn">
+        ⚡ Mantén presionado para fusionar (0%)
+      </button>
+
+      <div class="secret-letter-reveal" id="secretLetterReveal">
+        <strong style="font-family: var(--font-display); font-size: 1.15rem; color: #fde047;">
+          ✦ Carta Desbloqueada • 11 de Diciembre
+        </strong><br><br>
+        Manu, ya vamos en el <strong>Sobre 11 de 24</strong> y cada día que pasa me confirma lo mismo que sentí desde aquel <strong>8 de agosto</strong> en primer semestre de Comunicación Social: coincidir contigo fue lo mejor que me pudo pasar.<br><br>
+        Admiro la luz que llevas a todas partes, la energía con la que empezaste tus <strong>20 vueltas al sol</strong> y la paz que se siente cuando estamos juntos, incluso cuando el mundo afuera va rápido. Hasta Gojo desactiva su Infinito por ti ∞
+      </div>
+    </section>
+
+    <!-- ACTO 3: COMODINES GRADO ESPECIAL (CERO COMPROMISO, 100% PARA ELLA) -->
+    <section class="d11-section" aria-label="Comodín del Día 11">
+      <span class="d11-eyebrow">03 • Detalle sin compromiso</span>
+      <h2 class="d11-title">Elige tu Comodín del Día 11</h2>
+      <p class="d11-subtitle">
+        No tienes que salir, planear ni agendar nada: elige el detalle que más te provoque hoy y queda guardado para cuando tú quieras:
+      </p>
+
+      <div class="perk-selector-row" id="perkSelectorRow"></div>
+
+      <div class="holo-card-stage">
+        <article class="holo-pass-card" id="holoPassCard">
+          <div class="holo-card-header">
+            <span class="holo-badge" id="holoBadge">MODO MÚSICA</span>
+            <span class="holo-code" id="holoCode">INF-11 • AUDIO</span>
+          </div>
+          <h3 id="holoTitle">🎧 Soundtrack Hecho a Tu Medida</h3>
+          <p id="holoDesc">
+            Me dices qué mood traes hoy (rock, chill, nostálgico o para subir el ánimo) y te armo una mini-playlist curada desde cero solo para ti.
+          </p>
+          <div class="holo-card-footer">
+            <span class="holo-footnote">Sin fecha de vencimiento • Cero presión ∞</span>
+            <div class="holo-actions-group">
+              <button type="button" class="holo-activate-btn" id="holoActivateBtn">✦ Guardar este comodín</button>
+              <button type="button" class="holo-copy-btn" id="holoCopyBtn">📋 Copiar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACTO 4: CONSTELACIÓN DEL INFINITO ∞ -->
+    <section class="d11-section" aria-label="Constelación de tu Luz">
+      <span class="d11-eyebrow">04 • Mapa Estelar Interactivo</span>
+      <h2 class="d11-title">Enciende la Constelación ∞</h2>
+      <p class="d11-subtitle">
+        Toca cada una de las 6 estrellas luminosas para conectar su energía y descubrir lo que más admiro de ti:
+      </p>
+
+      <div class="constellation-box">
+        <canvas id="constellationCanvas"></canvas>
+      </div>
+
+      <div class="star-insight-card" id="starInsightCard">
+        <div class="star-insight-header">
+          <span id="starCounterLabel">ESTRELLAS ENCENDIDAS: 0 / 6</span>
+          <button type="button" class="glass-pill-btn" id="connectAllStarsBtn" style="padding: 5px 12px; font-size: 0.74rem;">✦ Iluminar todas</button>
+        </div>
+        <h3 id="starTitle">Toca cualquier estrella del mapa</h3>
+        <p id="starDesc">Cada punto guarda un destello distinto de tu personalidad en este recorrido de 24 sobres.</p>
+      </div>
+    </section>
+
+    <!-- ACTO 5: CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- ACTO 6: PREGUNTA DEL DÍA HACIA GOOGLE SHEETS -->
+    <div class="sheet-sync-banner">
+      📜 Tu respuesta de hoy se guarda automáticamente en nuestra hoja de cálculo para escribir el capítulo final del 24 de diciembre.
+    </div>
+    <div id="dailyQuestionBox" data-day-id="dia-11"></div>
+  </main>
+
+  <!-- MODAL LIGHTBOX PARA VER FOTO COMPLETA -->
+  <div class="memory-lightbox" id="memoryLightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <div class="lightbox-img-wrap">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="Foto anterior">◀</button>
+        <img id="lightboxImg" src="" alt="Recuerdo ampliado" />
+        <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Foto siguiente">▶</button>
+        <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <span id="lightboxBadge"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // ================= MÚSICA DE FONDO CON FALLBACK =================
+      const dayBgMusic = document.getElementById('dayBgMusic');
+      const audioToggle = document.getElementById('audioToggle');
+      let isBgPlaying = false;
+      let userPausedBg = false;
+      let usedFallback = false;
+
+      dayBgMusic.addEventListener('error', () => {
+        if (!usedFallback) {
+          usedFallback = true;
+          dayBgMusic.src = '../assets/audio/hipnotizame.mp3';
+          dayBgMusic.load();
+        }
+      });
+
+      function startDayMusic(e) {
+        if (e && audioToggle.contains(e.target)) return;
+        if (isBgPlaying || userPausedBg) return;
+        dayBgMusic.volume = 0.68;
+        dayBgMusic.play().then(() => {
+          isBgPlaying = true;
+          audioToggle.classList.add('playing');
+        }).catch(() => {});
+      }
+
+      document.addEventListener('click', startDayMusic);
+      document.addEventListener('touchstart', startDayMusic, { passive: true });
+
+      audioToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isBgPlaying) {
+          dayBgMusic.pause();
+          userPausedBg = true;
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
+        } else {
+          userPausedBg = false;
+          startDayMusic();
+        }
+      });
+
+      // =========================================================================
+      // ACTO 1: CARRUSEL ORBITAL 3D CON INERCIA FÍSICA Y PALETA DINÁMICA
+      // =========================================================================
+      const MEMORIES = [
+        {
+          tag: '08 AGO 2024',
+          title: 'Primer Semestre • Nuestro Día 1',
+          sub: 'Comunicación Social',
+          img: '../assets/img/mp2.jpeg',
+          fallback: '../assets/img/mp1.jpeg',
+          accent: '#38bdf8',
+          secondary: '#818cf8',
+          glow: 'rgba(56, 189, 248, 0.36)',
+          story: 'Volver a Comunicación Social me devolvió las ganas de expresarme, y ahí te conocí a ti y tus abrazos infinitos.'
+        },
+        {
+          tag: 'INFINITO ∞',
+          title: 'El Infinito Desactivado',
+          sub: 'Solo contigo',
+          img: '../assets/img/mp1.jpeg',
+          fallback: '../assets/img/mp3.jpg',
+          accent: '#c084fc',
+          secondary: '#38bdf8',
+          glow: 'rgba(192, 132, 252, 0.38)',
+          story: 'Gojo jamás baja su barrera con nadie, pero contigo siempre vale la pena desactivar el Infinito por completo.'
+        },
+        {
+          tag: '28 NOV • 20 AÑOS',
+          title: 'Tus 20 Vueltas al Sol',
+          sub: 'Celebrando tu luz',
+          img: '../assets/img/1.jpg',
+          fallback: '../assets/img/mp2.jpeg',
+          accent: '#facc15',
+          secondary: '#fb923c',
+          glow: 'rgba(250, 204, 21, 0.34)',
+          story: 'Verte cumplir 20 años llena de metas y sonrisas es de mis recuerdos más bonitos desde que te conocí.'
+        },
+        {
+          tag: 'NOCHE NEÓN',
+          title: 'Luces Azules & Complicidad',
+          sub: 'Sin mirar el reloj',
+          img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.38 (2).jpeg',
+          fallback: '../assets/img/mp1.jpeg',
+          accent: '#22d3ee',
+          secondary: '#a855f7',
+          glow: 'rgba(34, 211, 238, 0.38)',
+          story: 'De mis fotos favoritas: bajo luces azules y moradas donde tu sonrisa ilumina más que todo el lugar.'
+        },
+        {
+          tag: 'GRATITUD',
+          title: 'Gracias por Coincidir',
+          sub: 'Caminos cruzados',
+          img: '../assets/img/mp3.jpg',
+          fallback: '../assets/img/1.jpg',
+          accent: '#fb7185',
+          secondary: '#c084fc',
+          glow: 'rgba(251, 113, 133, 0.36)',
+          story: 'Gracias a la vida por cruzar nuestros caminos, al viento por traer tu voz y a cada tarde compartida.'
+        },
+        {
+          tag: 'SOBRE 11 / 24',
+          title: 'Rumbo al 24 de Diciembre',
+          sub: 'Capítulo 11',
+          img: '../assets/img/WhatsApp Image 2026-11-26 at 22.04.37.jpeg',
+          fallback: '../assets/img/mp3.jpg',
+          accent: '#34d399',
+          secondary: '#38bdf8',
+          glow: 'rgba(52, 211, 153, 0.34)',
+          story: 'Once sobres abiertos y todavía nos quedan capítulos increíbles por escribir juntos este diciembre ∞'
+        }
+      ];
+
+      const orbitStage = document.getElementById('orbitStage');
+      const orbitCylinder = document.getElementById('orbitCylinder');
+      const orbitDots = document.getElementById('orbitDots');
+      const orbitAutoBtn = document.getElementById('orbitAutoBtn');
+
+      const stepDeg = 360 / MEMORIES.length;
+      let currentAngle = 0;
+      let velocity = 0;
+      let autoRotate = true;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragLastX = 0;
+      let dragMoved = false;
+      let activeIndex = -1;
+      let tiltX = -5;
+      let tiltY = 0;
+
+      MEMORIES.forEach((mem, idx) => {
+        const card = document.createElement('article');
+        card.className = 'orbit-card';
+        card.style.transform = `rotateY(${idx * stepDeg}deg) translateZ(var(--orbit-radius))`;
+        card.innerHTML = `
+          <div class="orbit-card-media">
+            <img src="${encodeURI(mem.img)}" onerror="this.onerror=null;this.src='${mem.fallback}';" alt="${mem.title}" />
+            <span class="orbit-card-tag">${mem.tag}</span>
+          </div>
+          <div class="orbit-card-body">
+            <strong>${mem.title}</strong>
+            <span>${mem.sub} • Toca para abrir</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          if (dragMoved) return;
+          startDayMusic();
+          if (idx === activeIndex) {
+            openLightbox(idx);
+          } else {
+            snapToIndex(idx);
+          }
+        });
+
+        orbitCylinder.appendChild(card);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'orbit-dot';
+        dot.ariaLabel = `Ir a recuerdo ${idx + 1}`;
+        dot.addEventListener('click', () => {
+          startDayMusic();
+          snapToIndex(idx);
+        });
+        orbitDots.appendChild(dot);
+      });
+
+      function snapToIndex(idx) {
+        autoRotate = false;
+        updateAutoBtnUI();
+        velocity = 0;
+        const modCur = ((currentAngle % 360) + 360) % 360;
+        const modTgt = ((-idx * stepDeg) % 360 + 360) % 360;
+        let diff = modTgt - modCur;
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+        currentAngle += diff;
+      }
+
+      function updateAutoBtnUI() {
+        orbitAutoBtn.textContent = autoRotate ? '⟳ Órbita Auto: ON' : '⏸ Órbita Auto: OFF';
+        orbitAutoBtn.classList.toggle('active', autoRotate);
+      }
+
+      function syncFrontMemory(idx) {
+        if (idx === activeIndex) return;
+        activeIndex = idx;
+        const mem = MEMORIES[idx];
+
+        document.documentElement.style.setProperty('--d11-accent', mem.accent);
+        document.documentElement.style.setProperty('--d11-secondary', mem.secondary);
+        document.documentElement.style.setProperty('--d11-glow', mem.glow);
+
+        document.getElementById('storyBadge').textContent = `RECUERDO 0${idx + 1} / 0${MEMORIES.length} • ${mem.tag}`;
+        document.getElementById('storyHeading').textContent = mem.title;
+        document.getElementById('storyParagraph').textContent = mem.story;
+
+        Array.from(orbitCylinder.children).forEach((el, i) => {
+          el.classList.toggle('is-front', i === idx);
+        });
+        Array.from(orbitDots.children).forEach((el, i) => {
+          el.classList.toggle('active', i === idx);
+        });
+      }
+
+      orbitStage.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        autoRotate = false;
+        updateAutoBtnUI();
+        dragStartX = e.clientX;
+        dragLastX = e.clientX;
+        dragMoved = false;
+        velocity = 0;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        const rect = orbitStage.getBoundingClientRect();
+        if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltY = nx * 8;
+          tiltX = -5 - ny * 7;
+        }
+
+        if (!isDragging) return;
+        const dx = e.clientX - dragLastX;
+        if (Math.abs(e.clientX - dragStartX) > 6) dragMoved = true;
+        velocity = dx * 0.36;
+        currentAngle += velocity;
+        dragLastX = e.clientX;
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+
+      document.getElementById('orbitPrevBtn').addEventListener('click', () => {
+        startDayMusic();
+        snapToIndex((activeIndex - 1 + MEMORIES.length) % MEMORIES.length);
+      });
+
+      document.getElementById('orbitNextBtn').addEventListener('click', () => {
+        startDayMusic();
+        snapToIndex((activeIndex + 1) % MEMORIES.length);
+      });
+
+      orbitAutoBtn.addEventListener('click', () => {
+        startDayMusic();
+        autoRotate = !autoRotate;
+        updateAutoBtnUI();
+      });
+
+      function loopOrbit() {
+        if (!isDragging) {
+          if (autoRotate) {
+            currentAngle -= 0.16;
+          } else if (Math.abs(velocity) > 0.04) {
+            currentAngle += velocity;
+            velocity *= 0.93;
+          } else {
+            const nearest = Math.round(currentAngle / stepDeg) * stepDeg;
+            currentAngle += (nearest - currentAngle) * 0.09;
+          }
+        }
+
+        orbitCylinder.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateY(${(currentAngle + tiltY).toFixed(2)}deg)`;
+
+        const norm = ((-Math.round(currentAngle / stepDeg) * stepDeg) % 360 + 360) % 360;
+        const frontIdx = Math.round(norm / stepDeg) % MEMORIES.length;
+        syncFrontMemory(frontIdx);
+
+        requestAnimationFrame(loopOrbit);
+      }
+
+      syncFrontMemory(0);
+      requestAnimationFrame(loopOrbit);
+
+      // Lightbox Fullscreen navegable
+      const lightbox = document.getElementById('memoryLightbox');
+      let lightboxIdx = 0;
+
+      function openLightbox(idx) {
+        lightboxIdx = (idx + MEMORIES.length) % MEMORIES.length;
+        const mem = MEMORIES[lightboxIdx];
+        const imgEl = document.getElementById('lightboxImg');
+        imgEl.src = encodeURI(mem.img);
+        imgEl.onerror = () => { imgEl.src = mem.fallback; };
+        document.getElementById('lightboxBadge').textContent = `${mem.tag} • ${mem.sub}`;
+        document.getElementById('lightboxTitle').textContent = mem.title;
+        document.getElementById('lightboxDesc').textContent = mem.story;
+        lightbox.classList.add('open');
+      }
+
+      document.getElementById('openLightboxBtn').addEventListener('click', () => openLightbox(activeIndex));
+      document.getElementById('closeLightboxBtn').addEventListener('click', () => lightbox.classList.remove('open'));
+      document.getElementById('lightboxPrevBtn').addEventListener('click', () => {
+        openLightbox(lightboxIdx - 1);
+        snapToIndex(lightboxIdx);
+      });
+      document.getElementById('lightboxNextBtn').addEventListener('click', () => {
+        openLightbox(lightboxIdx + 1);
+        snapToIndex(lightboxIdx);
+      });
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.classList.remove('open');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') lightbox.classList.remove('open');
+          if (e.key === 'ArrowLeft') openLightbox(lightboxIdx - 1);
+          if (e.key === 'ArrowRight') openLightbox(lightboxIdx + 1);
+        } else {
+          if (e.key === 'ArrowLeft') snapToIndex((activeIndex - 1 + MEMORIES.length) % MEMORIES.length);
+          if (e.key === 'ArrowRight') snapToIndex((activeIndex + 1) % MEMORIES.length);
+        }
+      });
+
+      // =========================================================================
+      // ACTO 2: REACTOR "PULSO DEL INFINITO" (CONVERGENCIA AZUL + ROJO)
+      // =========================================================================
+      const rBox = document.getElementById('reactorBox');
+      const rCanvas = document.getElementById('infinityReactorCanvas');
+      const rCtx = rCanvas.getContext('2d');
+      const holdBtn = document.getElementById('holdReactorBtn');
+      const secretReveal = document.getElementById('secretLetterReveal');
+
+      let rw = 0;
+      let rh = 0;
+      let holding = false;
+      let charge = 0;
+      let unlockedSecret = false;
+      let shockRadius = 0;
+
+      const reactorSparks = Array.from({ length: 28 }, (_, i) => ({
+        angle: (i / 28) * Math.PI * 2,
+        dist: 45 + Math.random() * 65,
+        speed: 0.8 + Math.random() * 1.4,
+        size: 1.5 + Math.random() * 2
+      }));
+
+      function resizeReactor() {
+        const rect = rCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        rw = rect.width;
+        rh = rect.height;
+        rCanvas.width = rw * dpr;
+        rCanvas.height = rh * dpr;
+        rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function setHolding(state) {
+        if (state) startDayMusic();
+        holding = state;
+        holdBtn.classList.toggle('pressing', state);
+      }
+
+      holdBtn.addEventListener('pointerdown', () => setHolding(true));
+      rBox.addEventListener('pointerdown', () => setHolding(true));
+      window.addEventListener('pointerup', () => setHolding(false));
+      window.addEventListener('pointercancel', () => setHolding(false));
+
+      function renderReactor(now) {
+        const t = now * 0.001;
+        if (holding) {
+          charge = Math.min(1, charge + 0.0075);
+          if (charge >= 1 && !unlockedSecret) {
+            unlockedSecret = true;
+            shockRadius = 12;
+            secretReveal.classList.add('open');
+            if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+            if (window.emitCursedWave) {
+              const rect = rCanvas.getBoundingClientRect();
+              window.emitCursedWave(rect.left + rw / 2, rect.top + rh / 2, 36);
+            }
+          }
+        } else if (!unlockedSecret) {
+          charge = Math.max(0, charge - 0.004);
+        }
+
+        const pct = Math.round(charge * 100);
+        holdBtn.textContent = unlockedSecret
+          ? '∞ Vacío Púrpura Activado (100%)'
+          : holding
+            ? `⚡ Convergiendo energía... (${pct}%)`
+            : `⚡ Mantén presionado para fusionar (${pct}%)`;
+
+        rCtx.clearRect(0, 0, rw, rh);
+        const cx = rw / 2;
+        const cy = rh / 2;
+
+        // Chispas orbitales
+        reactorSparks.forEach((sp, idx) => {
+          sp.angle += 0.015 * sp.speed * (1 + charge * 4);
+          const r = sp.dist * (1 - charge * 0.45);
+          const sx = cx + Math.cos(sp.angle) * r;
+          const sy = cy + Math.sin(sp.angle) * r;
+          rCtx.fillStyle = idx % 2 === 0 ? '#38bdf8' : '#c084fc';
+          rCtx.globalAlpha = 0.35 + charge * 0.55;
+          rCtx.beginPath();
+          rCtx.arc(sx, sy, sp.size, 0, Math.PI * 2);
+          rCtx.fill();
+        });
+        rCtx.globalAlpha = 1;
+
+        // Anillo de carga exterior
+        rCtx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+        rCtx.lineWidth = 6;
+        rCtx.beginPath();
+        rCtx.arc(cx, cy, 94, 0, Math.PI * 2);
+        rCtx.stroke();
+
+        rCtx.strokeStyle = unlockedSecret ? '#facc15' : '#c084fc';
+        rCtx.lineWidth = 6;
+        rCtx.beginPath();
+        rCtx.arc(cx, cy, 94, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * charge);
+        rCtx.stroke();
+
+        // Órbitas de Azul y Rojo convergiendo hacia el centro
+        const orbitDist = (1 - charge) * 86;
+        const speed = 2.2 + charge * 9.5;
+        const blueX = cx + Math.cos(t * speed) * orbitDist;
+        const blueY = cy + Math.sin(t * speed) * orbitDist;
+        const redX = cx + Math.cos(t * speed + Math.PI) * orbitDist;
+        const redY = cy + Math.sin(t * speed + Math.PI) * orbitDist;
+
+        if (charge > 0.05) {
+          rCtx.strokeStyle = `rgba(192, 132, 252, ${0.25 + charge * 0.65})`;
+          rCtx.lineWidth = 2;
+          rCtx.beginPath();
+          rCtx.moveTo(blueX, blueY);
+          rCtx.quadraticCurveTo(cx + Math.sin(t * 25) * 18, cy + Math.cos(t * 25) * 18, redX, redY);
+          rCtx.stroke();
+        }
+
+        // Esfera Azul
+        const gBlue = rCtx.createRadialGradient(blueX, blueY, 2, blueX, blueY, 26);
+        gBlue.addColorStop(0, '#ffffff');
+        gBlue.addColorStop(0.35, '#38bdf8');
+        gBlue.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        rCtx.fillStyle = gBlue;
+        rCtx.beginPath();
+        rCtx.arc(blueX, blueY, 26, 0, Math.PI * 2);
+        rCtx.fill();
+
+        // Esfera Roja
+        const gRed = rCtx.createRadialGradient(redX, redY, 2, redX, redY, 26);
+        gRed.addColorStop(0, '#ffffff');
+        gRed.addColorStop(0.35, '#f43f5e');
+        gRed.addColorStop(1, 'rgba(244, 63, 94, 0)');
+        rCtx.fillStyle = gRed;
+        rCtx.beginPath();
+        rCtx.arc(redX, redY, 26, 0, Math.PI * 2);
+        rCtx.fill();
+
+        // Núcleo central Púrpura + Símbolo ∞
+        const coreSize = 24 + charge * 30;
+        const gCore = rCtx.createRadialGradient(cx, cy, 4, cx, cy, coreSize * 1.6);
+        gCore.addColorStop(0, unlockedSecret ? '#fef08a' : '#e9d5ff');
+        gCore.addColorStop(0.5, unlockedSecret ? 'rgba(168, 85, 247, 0.8)' : 'rgba(168, 85, 247, 0.35)');
+        gCore.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        rCtx.fillStyle = gCore;
+        rCtx.beginPath();
+        rCtx.arc(cx, cy, coreSize * 1.6, 0, Math.PI * 2);
+        rCtx.fill();
+
+        rCtx.fillStyle = '#ffffff';
+        rCtx.font = 'bold 28px Cinzel, serif';
+        rCtx.textAlign = 'center';
+        rCtx.textBaseline = 'middle';
+        rCtx.fillText('∞', cx, cy);
+
+        if (shockRadius > 0 && shockRadius < rw) {
+          shockRadius += 9;
+          rCtx.strokeStyle = `rgba(250, 204, 21, ${1 - shockRadius / rw})`;
+          rCtx.lineWidth = 4;
+          rCtx.beginPath();
+          rCtx.arc(cx, cy, shockRadius, 0, Math.PI * 2);
+          rCtx.stroke();
+        }
+
+        requestAnimationFrame(renderReactor);
+      }
+
+      window.addEventListener('resize', resizeReactor);
+      resizeReactor();
+      requestAnimationFrame(renderReactor);
+
+      // =========================================================================
+      // ACTO 3: COMODINES GRADO ESPECIAL (TARJETA HOLOGRÁFICA 3D SIN COMPROMISO)
+      // =========================================================================
+      const PERKS = [
+        {
+          id: 'playlist',
+          tab: '🎧 Soundtrack a medida',
+          badge: 'MODO MÚSICA',
+          code: 'INF-11 • AUDIO',
+          title: '🎧 Soundtrack Hecho a Tu Medida',
+          desc: 'Me dices qué mood traes hoy (rock, chill, nostálgico o para subir el ánimo) y te armo una mini-playlist curada desde cero solo para ti.'
+        },
+        {
+          id: 'antojo',
+          tab: '🍫 Antojo express',
+          badge: 'DELIVERY SIN SALIR',
+          code: 'INF-11 • ANTOJO',
+          title: '🍫 Antojo Teletransportado',
+          desc: 'Sin necesidad de salir ni arreglarte: me dices qué café, dulce o antojo quieres y te lo hago llegar donde estés.'
+        },
+        {
+          id: 'escudo',
+          tab: '🛡️ Escudo anti-estrés',
+          badge: 'ZONA SEGURA',
+          code: 'INF-11 • CALMA',
+          title: '🛡️ Escudo Anti-Estrés de la U',
+          desc: 'Para cualquier día pesado o con mil cosas en la cabeza: espacio libre para desahogarte, reírte o distraerte sin presión de nada.'
+        },
+        {
+          id: 'sorpresa',
+          tab: '✨ Carta o audio',
+          badge: 'EDICIÓN ÚNICA',
+          code: 'INF-11 • EXTRA',
+          title: '✨ Audio o Carta Random del Día',
+          desc: 'Un mensaje largo, un audio contando alguna historia improvisada o unas palabras pensadas para sacarte una sonrisa en medio del día.'
+        }
+      ];
+
+      const STORAGE_PERK_KEY = 'santuario_dia11_perk_v1';
+      const perkSelectorRow = document.getElementById('perkSelectorRow');
+      const holoPassCard = document.getElementById('holoPassCard');
+      const holoActivateBtn = document.getElementById('holoActivateBtn');
+      const holoCopyBtn = document.getElementById('holoCopyBtn');
+
+      let currentPerkIdx = 0;
+      let savedPerkId = localStorage.getItem(STORAGE_PERK_KEY) || '';
+
+      function renderPerkCard(idx) {
+        currentPerkIdx = idx;
+        const p = PERKS[idx];
+        document.getElementById('holoBadge').textContent = p.badge;
+        document.getElementById('holoCode').textContent = p.code;
+        document.getElementById('holoTitle').textContent = p.title;
+        document.getElementById('holoDesc').textContent = p.desc;
+
+        const isSaved = savedPerkId === p.id;
+        holoPassCard.classList.toggle('is-activated', isSaved);
+        holoActivateBtn.textContent = isSaved ? '✓ Guardado en tu bóveda' : '✦ Guardar este comodín';
+
+        Array.from(perkSelectorRow.children).forEach((btn, i) => {
+          btn.classList.toggle('active', i === idx);
+        });
+      }
+
+      PERKS.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'perk-tab-btn';
+        btn.textContent = p.tab;
+        btn.addEventListener('click', () => {
+          startDayMusic();
+          renderPerkCard(idx);
+        });
+        perkSelectorRow.appendChild(btn);
+      });
+
+      holoPassCard.addEventListener('pointermove', (e) => {
+        const rect = holoPassCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        holoPassCard.style.setProperty('--mx', `${Math.round(x * 100)}%`);
+        holoPassCard.style.setProperty('--my', `${Math.round(y * 100)}%`);
+        const rotY = (x - 0.5) * 12;
+        const rotX = (0.5 - y) * 12;
+        holoPassCard.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
+      });
+
+      holoPassCard.addEventListener('pointerleave', () => {
+        holoPassCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+
+      holoActivateBtn.addEventListener('click', (e) => {
+        startDayMusic();
+        const chosen = PERKS[currentPerkIdx];
+        savedPerkId = chosen.id;
+        localStorage.setItem(STORAGE_PERK_KEY, savedPerkId);
+        renderPerkCard(currentPerkIdx);
+        if (navigator.vibrate) navigator.vibrate(45);
+        if (window.emitCursedWave) window.emitCursedWave(e.clientX, e.clientY, 26);
+      });
+
+      holoCopyBtn.addEventListener('click', () => {
+        startDayMusic();
+        const chosen = PERKS[currentPerkIdx];
+        const shareText = `∞ Comodín del Día 11 activado: ${chosen.title} (${chosen.code})`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).then(() => {
+            holoCopyBtn.textContent = '✓ ¡Copiado!';
+            setTimeout(() => { holoCopyBtn.textContent = '📋 Copiar'; }, 2200);
+          }).catch(() => {});
+        }
+      });
+
+      const initialIdx = Math.max(0, PERKS.findIndex((p) => p.id === savedPerkId));
+      renderPerkCard(initialIdx);
+
+      // =========================================================================
+      // ACTO 4: CONSTELACIÓN DEL INFINITO ∞ (MAPA ESTELAR INTERACTIVO)
+      // =========================================================================
+      const cCanvas = document.getElementById('constellationCanvas');
+      const cCtx = cCanvas.getContext('2d');
+      const starInsightCard = document.getElementById('starInsightCard');
+      const starCounterLabel = document.getElementById('starCounterLabel');
+      const starTitleEl = document.getElementById('starTitle');
+      const starDescEl = document.getElementById('starDesc');
+
+      // Coordenadas normalizadas formando el lazo del Infinito ∞
+      const CONSTELLATION_STARS = [
+        {
+          rx: 0.22, ry: 0.34,
+          label: '01 • Tu Energía',
+          title: '✦ Esa luz con la que llegas',
+          desc: 'Tienes una energía natural que cambia el ambiente apenas entras; incluso en días grises logras transmitir buena vibra.'
+        },
+        {
+          rx: 0.16, ry: 0.66,
+          label: '02 • Tus Abrazos',
+          title: '✦ Abrazos que reinician el día',
+          desc: 'Desde primer semestre quedó claro que tus abrazos tienen el poder de calmar cualquier ruido de afuera en segundos.'
+        },
+        {
+          rx: 0.38, ry: 0.56,
+          label: '03 • Tu Vocación',
+          title: '✦ Pasión por comunicar',
+          desc: 'La autenticidad y creatividad con la que vives Comunicación Social hacen que todo lo que cuentas tenga sello propio.'
+        },
+        {
+          rx: 0.62, ry: 0.44,
+          label: '04 • Tus 20 Vueltas',
+          title: '✦ Fuerza y metas claras',
+          desc: 'Ver cómo arrancaste tus 20 años con tanta determinación y ganas de crecer es de lo que más admiro de ti.'
+        },
+        {
+          rx: 0.84, ry: 0.34,
+          label: '05 • Tu Espontaneidad',
+          title: '✦ Charlas sin guion ni reloj',
+          desc: 'Contigo cualquier conversación improvisada se vuelve el mejor momento del día sin necesidad de grandes planes.'
+        },
+        {
+          rx: 0.78, ry: 0.66,
+          label: '06 • Tu Esencia',
+          title: '✦ Ser tú sin filtros',
+          desc: 'En un mundo lleno de poses, lo más valioso de ti es lo genuina, noble y real que eres siempre ∞'
+        }
+      ];
+
+      let cw = 0;
+      let ch = 0;
+      const litStars = new Set();
+      let selectedStarIdx = -1;
+
+      const bgDust = Array.from({ length: 42 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.8 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function resizeConstellation() {
+        const rect = cCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = rect.width;
+        ch = rect.height;
+        cCanvas.width = cw * dpr;
+        cCanvas.height = ch * dpr;
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function activateStar(idx, clientX, clientY) {
+        selectedStarIdx = idx;
+        litStars.add(idx);
+        const s = CONSTELLATION_STARS[idx];
+        starTitleEl.textContent = s.title;
+        starDescEl.textContent = s.desc;
+
+        const isAllLit = litStars.size === CONSTELLATION_STARS.length;
+        starCounterLabel.textContent = isAllLit
+          ? '∞ CONSTELACIÓN DEL INFINITO COMPLETA (6 / 6)'
+          : `ESTRELLAS ENCENDIDAS: ${litStars.size} / ${CONSTELLATION_STARS.length}`;
+        starInsightCard.classList.toggle('complete', isAllLit);
+
+        if (navigator.vibrate) navigator.vibrate(30);
+        if (window.emitCursedWave && clientX && clientY) {
+          window.emitCursedWave(clientX, clientY, isAllLit ? 32 : 16);
+        }
+      }
+
+      cCanvas.addEventListener('pointerdown', (e) => {
+        startDayMusic();
+        const rect = cCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        let closest = -1;
+        let minDist = 42;
+        CONSTELLATION_STARS.forEach((s, i) => {
+          const d = Math.hypot(px - s.rx * cw, py - s.ry * ch);
+          if (d < minDist) {
+            minDist = d;
+            closest = i;
+          }
+        });
+
+        if (closest !== -1) {
+          activateStar(closest, e.clientX, e.clientY);
+        }
+      });
+
+      document.getElementById('connectAllStarsBtn').addEventListener('click', (e) => {
+        startDayMusic();
+        CONSTELLATION_STARS.forEach((_, i) => litStars.add(i));
+        activateStar(selectedStarIdx >= 0 ? selectedStarIdx : 5, e.clientX, e.clientY);
+      });
+
+      function renderConstellation(now) {
+        const t = now * 0.001;
+        cCtx.clearRect(0, 0, cw, ch);
+
+        // Polvo estelar de fondo
+        bgDust.forEach((d) => {
+          const alpha = 0.2 + 0.35 * Math.sin(t * 2 + d.phase);
+          cCtx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
+          cCtx.beginPath();
+          cCtx.arc(d.x * cw, d.y * ch, d.r, 0, Math.PI * 2);
+          cCtx.fill();
+        });
+
+        // Guía tenue del lazo ∞
+        cCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        cCtx.lineWidth = 1.5;
+        cCtx.setLineDash([5, 6]);
+        cCtx.beginPath();
+        CONSTELLATION_STARS.forEach((s, i) => {
+          const x = s.rx * cw;
+          const y = s.ry * ch;
+          if (i === 0) cCtx.moveTo(x, y);
+          else cCtx.lineTo(x, y);
+        });
+        cCtx.closePath();
+        cCtx.stroke();
+        cCtx.setLineDash([]);
+
+        // Conexiones iluminadas entre estrellas encendidas
+        const allLit = litStars.size === CONSTELLATION_STARS.length;
+        for (let i = 0; i < CONSTELLATION_STARS.length; i++) {
+          const next = (i + 1) % CONSTELLATION_STARS.length;
+          if (litStars.has(i) && litStars.has(next)) {
+            const a = CONSTELLATION_STARS[i];
+            const b = CONSTELLATION_STARS[next];
+            cCtx.strokeStyle = allLit ? 'rgba(250, 204, 21, 0.8)' : 'rgba(56, 189, 248, 0.72)';
+            cCtx.lineWidth = allLit ? 2.8 : 2;
+            cCtx.beginPath();
+            cCtx.moveTo(a.rx * cw, a.ry * ch);
+            cCtx.lineTo(b.rx * cw, b.ry * ch);
+            cCtx.stroke();
+          }
+        }
+
+        // Dibujar cada estrella
+        CONSTELLATION_STARS.forEach((s, i) => {
+          const x = s.rx * cw;
+          const y = s.ry * ch;
+          const isLit = litStars.has(i);
+          const isSelected = selectedStarIdx === i;
+          const pulse = 1 + 0.14 * Math.sin(t * 3 + i);
+
+          const haloR = (isLit ? 24 : 18) * pulse;
+          const grad = cCtx.createRadialGradient(x, y, 2, x, y, haloR);
+          grad.addColorStop(0, isLit ? '#ffffff' : '#bae6fd');
+          grad.addColorStop(0.45, isLit ? (allLit ? 'rgba(250, 204, 21, 0.7)' : 'rgba(56, 189, 248, 0.65)') : 'rgba(192, 132, 252, 0.25)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          cCtx.fillStyle = grad;
+          cCtx.beginPath();
+          cCtx.arc(x, y, haloR, 0, Math.PI * 2);
+          cCtx.fill();
+
+          cCtx.fillStyle = isLit ? '#ffffff' : '#94a3b8';
+          cCtx.beginPath();
+          cCtx.arc(x, y, isSelected ? 6 : 4.5, 0, Math.PI * 2);
+          cCtx.fill();
+
+          cCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+          cCtx.fillStyle = isLit ? '#f8fafc' : '#94a3b8';
+          cCtx.textAlign = 'center';
+          cCtx.fillText(s.label, x, y - 15);
+        });
+
+        requestAnimationFrame(renderConstellation);
+      }
+
+      window.addEventListener('resize', resizeConstellation);
+      resizeConstellation();
+      requestAnimationFrame(renderConstellation);
+    })();
+  </script>
+</body>
+</html>
