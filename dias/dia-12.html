@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="../css/animations.css" />
   <link rel="stylesheet" href="../css/day-page.css" />
   <link rel="stylesheet" href="../css/coupons-panel.css" />
-  <link rel="stylesheet" href="../css/itadori-feedback.css" />
 
   <style>
     :root {
@@ -161,7 +160,6 @@
       align-items: stretch;
     }
 
-    /* MATRAZ CENTRAL EN CANVAS */
     .flask-stage {
       position: relative;
       border-radius: 24px;
@@ -205,7 +203,6 @@
       color: #94a3b8;
     }
 
-    /* ESTANTERÍA DE 6 ESENCIAS */
     .essences-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -332,7 +329,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* ACCIÓN DE DESTILADO Y TARJETA DE RESULTADO */
     .distill-action-row {
       margin-top: 18px;
       display: flex;
@@ -468,6 +464,434 @@
       min-height: 18px;
     }
 
+    /* ================= ACTIVIDAD 2: POLÍGRAFO DE LOS WINCHESTER ================= */
+    .poly-section {
+      --poly-amber: #f59e0b;
+      --poly-green: #34d399;
+      --poly-red: #ef4444;
+      background: linear-gradient(165deg, rgba(14, 16, 24, 0.95), rgba(26, 18, 14, 0.96));
+      border-color: rgba(245, 158, 11, 0.28);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.84),
+        0 0 36px rgba(245, 158, 11, 0.16);
+    }
+
+    .poly-eyebrow {
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.32);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .poly-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      margin-bottom: 18px;
+    }
+
+    .poly-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .poly-case-leds {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .poly-led {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      transition: all 0.25s ease;
+    }
+
+    .poly-led.done {
+      background: #34d399;
+      border-color: #ffffff;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .poly-led.active {
+      border-color: #fbbf24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
+    }
+
+    /* Consola analógica */
+    .poly-console-shell {
+      position: relative;
+      border-radius: 22px;
+      padding: 14px;
+      background: linear-gradient(180deg, #1b1f2a, #0e1118);
+      border: 1.5px solid rgba(245, 158, 11, 0.32);
+      box-shadow:
+        inset 0 2px 14px rgba(255, 255, 255, 0.06),
+        inset 0 -10px 26px rgba(0, 0, 0, 0.85),
+        0 14px 34px rgba(0, 0, 0, 0.7);
+      margin-bottom: 18px;
+    }
+
+    .poly-console-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 10px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.76rem;
+    }
+
+    .poly-status-lamps {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lamp-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #64748b;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      transition: color 0.2s ease;
+    }
+
+    .lamp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #334155;
+      transition: all 0.2s ease;
+    }
+
+    .lamp-item.on-idle { color: #94a3b8; }
+    .lamp-item.on-idle .lamp-dot { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+
+    .lamp-item.on-scan { color: #fbbf24; }
+    .lamp-item.on-scan .lamp-dot { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
+
+    .lamp-item.on-alert { color: #fca5a5; }
+    .lamp-item.on-alert .lamp-dot { background: #ef4444; box-shadow: 0 0 12px #ef4444; }
+
+    .poly-telemetry {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    #polygraphCanvas {
+      width: 100%;
+      height: 225px;
+      display: block;
+      border-radius: 14px;
+      background: #090c12;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* Pestañas de los 5 expedientes */
+    .poly-cases-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .poly-tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 20, 34, 0.85);
+      color: #cbd5e1;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .poly-tab-btn:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #ffffff;
+    }
+
+    .poly-tab-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(180, 83, 9, 0.32));
+      border-color: #fbbf24;
+      color: #fef3c7;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
+    }
+
+    .poly-tab-btn.completed {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    /* Expediente + Escáner biométrico */
+    .poly-interrogation-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .poly-dossier-card {
+      position: relative;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(22, 25, 36, 0.94), rgba(14, 16, 24, 0.98));
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .dossier-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.72rem;
+      color: #fbbf24;
+      letter-spacing: 1px;
+    }
+
+    .dossier-quote {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.55;
+      padding: 12px 14px;
+      border-left: 3px solid #f59e0b;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .dossier-verdict-box {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(5, 8, 16, 0.78);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .dossier-verdict-placeholder {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    .dossier-verdict-reveal {
+      animation: revealBlend 0.35s ease forwards;
+    }
+
+    .verdict-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .verdict-score-tag {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .verdict-stamp {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border: 2px solid currentColor;
+      transform: rotate(-2deg);
+      animation: stampSlam 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(1.7) rotate(-8deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+    }
+
+    .verdict-comment {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    /* Pad de Huella Dactilar */
+    .poly-scanner-box {
+      border-radius: 20px;
+      padding: 16px 14px;
+      background: radial-gradient(circle at 50% 42%, rgba(36, 28, 18, 0.9), rgba(10, 12, 18, 0.98));
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .fingerprint-pad {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.92));
+      color: #fbbf24;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.18), inset 0 0 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .fingerprint-pad.scanning {
+      transform: scale(0.95);
+      box-shadow: 0 0 34px rgba(245, 158, 11, 0.55), inset 0 0 20px rgba(245, 158, 11, 0.28);
+    }
+
+    .fp-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .fp-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 4;
+    }
+
+    .fp-ring-progress {
+      fill: none;
+      stroke: #fbbf24;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 289;
+      stroke-dashoffset: 289;
+      transition: stroke 0.2s ease;
+    }
+
+    .scanner-hint-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+
+    .scanner-hint-sub {
+      font-size: 0.71rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    /* Fase Bonus: Modo Libre + Credencial */
+    .poly-bonus-panel {
+      margin-top: 20px;
+      padding: 20px 18px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(20, 26, 42, 0.96), rgba(32, 22, 16, 0.96));
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75);
+      text-align: left;
+      display: none;
+      animation: revealBlend 0.45s ease forwards;
+    }
+
+    .poly-bonus-panel.visible {
+      display: block;
+    }
+
+    .hunter-badge-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      margin-bottom: 16px;
+    }
+
+    .hunter-badge-banner strong {
+      display: block;
+      font-family: var(--font-display, 'Cinzel', serif);
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .hunter-badge-banner span {
+      font-size: 0.8rem;
+      color: #a7f3d0;
+    }
+
+    .free-mode-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .free-mode-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(5, 8, 16, 0.92);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .free-mode-row input:focus {
+      border-color: #fbbf24;
+    }
+
     @media (max-width: 820px) {
       .alchemy-workspace {
         grid-template-columns: 1fr;
@@ -478,6 +902,12 @@
       #alchemyCanvas {
         height: 220px;
       }
+      .poly-interrogation-grid {
+        grid-template-columns: 1fr;
+      }
+      #polygraphCanvas {
+        height: 280px;
+      }
     }
 
     @media (max-width: 560px) {
@@ -486,6 +916,9 @@
       }
       .d12-section {
         padding: 22px 16px;
+      }
+      .poly-cases-tabs {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
   </style>
@@ -554,7 +987,6 @@
       </div>
 
       <div class="alchemy-workspace">
-        <!-- Matraz Interactivo -->
         <div class="flask-stage">
           <canvas id="alchemyCanvas" title="Toca el matraz para agitar la mezcla"></canvas>
           <div class="flask-readout">
@@ -563,7 +995,6 @@
           </div>
         </div>
 
-        <!-- Estantería de Esencias -->
         <div class="essences-grid" id="essencesGrid"></div>
       </div>
 
@@ -573,7 +1004,6 @@
         </button>
       </div>
 
-      <!-- Tarjeta de Fórmula Destilada -->
       <div class="essence-result-card" id="essenceResultCard">
         <div class="result-header">
           <span class="result-code" id="resultCode">FÓRMULA N° 12-∞</span>
@@ -597,6 +1027,124 @@
       </div>
     </section>
 
+    <!-- ===================================================================
+         ACTIVIDAD 2: EL POLÍGRAFO DE LOS WINCHESTER (EXPEDIENTE CAZADOR)
+         =================================================================== -->
+    <section class="d12-section poly-section" aria-label="Polígrafo de los Winchester">
+      <div style="text-align:center;">
+        <span class="d12-eyebrow poly-eyebrow">Actividad 02 • Archivo de los Hombres de Letras</span>
+        <h2 class="d12-heading">Polígrafo de Medianoche: Prueba de Verdad</h2>
+        <p class="d12-lead">
+          Calibrado con sensores del búnker y medidor <strong>EMF</strong>. Selecciona un expediente y mantén el dedo sobre el sensor biométrico durante <strong>2 segundos</strong> para ver qué tan cierta es la excusa.
+        </p>
+      </div>
+
+      <div class="poly-topbar">
+        <div class="poly-progress-wrap">
+          <span>Expedientes analizados:</span>
+          <div class="poly-case-leds" id="polyCaseLeds">
+            <span class="poly-led active"></span>
+            <span class="poly-led"></span>
+            <span class="poly-led"></span>
+            <span class="poly-led"></span>
+            <span class="poly-led"></span>
+          </div>
+          <span id="polyProgressLabel">0 / 5</span>
+        </div>
+
+        <div class="alchemy-controls-mini">
+          <button type="button" class="d12-chip-btn active" id="togglePolyAudioBtn">🔊 Audio Consola: ON</button>
+          <button type="button" class="d12-chip-btn" id="unlockFreeModeQuickBtn">✦ Modo Libre</button>
+        </div>
+      </div>
+
+      <!-- Consola Analógica en Canvas -->
+      <div class="poly-console-shell">
+        <div class="poly-console-hud">
+          <div class="poly-status-lamps">
+            <span class="lamp-item on-idle" id="lampIdle"><span class="lamp-dot"></span>REPOSO</span>
+            <span class="lamp-item" id="lampScan"><span class="lamp-dot"></span>ANALIZANDO</span>
+            <span class="lamp-item" id="lampAlert"><span class="lamp-dot"></span>ALERTA EMF</span>
+          </div>
+          <div class="poly-telemetry">
+            <span id="telemetryBpm">PULSO: 72 BPM</span>
+            <span id="telemetryEmf">EMF: 1.2 mG</span>
+          </div>
+        </div>
+        <canvas id="polygraphCanvas"></canvas>
+      </div>
+
+      <!-- Pestañas de los 5 casos -->
+      <div class="poly-cases-tabs" id="polyCasesTabs"></div>
+
+      <!-- Expediente activo + Sensor de Huella -->
+      <div class="poly-interrogation-grid">
+        <div class="poly-dossier-card">
+          <div class="dossier-header-row">
+            <span id="dossierCaseCode">EXPEDIENTE #01 • REGISTRO NOCTURNO</span>
+            <span id="dossierCaseState">PENDIENTE DE ANÁLISIS</span>
+          </div>
+
+          <blockquote class="dossier-quote" id="dossierQuoteText">
+            "Solo me veo un capítulo más de Supernatural y ya me duermo."
+          </blockquote>
+
+          <div class="dossier-verdict-box" id="dossierVerdictBox">
+            <span class="dossier-verdict-placeholder">
+              Mantén presionado el escáner biométrico para registrar el pulso y estampar el veredicto...
+            </span>
+          </div>
+        </div>
+
+        <div class="poly-scanner-box">
+          <button
+            type="button"
+            class="fingerprint-pad"
+            id="fingerprintPad"
+            oncontextmenu="return false;"
+            aria-label="Mantén presionado para escanear"
+          >
+            <svg class="fp-ring-svg" viewBox="0 0 100 100">
+              <circle class="fp-ring-bg" cx="50" cy="50" r="46"></circle>
+              <circle class="fp-ring-progress" id="fpRingProgress" cx="50" cy="50" r="46"></circle>
+            </svg>
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
+            </svg>
+          </button>
+          <span class="scanner-hint-title" id="scannerHintTitle">Mantén presionado (2s)</span>
+          <span class="scanner-hint-sub" id="scannerHintSub">No sueltes hasta que se estampe el sello</span>
+        </div>
+      </div>
+
+      <!-- Fase Bonus: Credencial + Modo Interrogatorio Libre -->
+      <div class="poly-bonus-panel" id="polyBonusPanel">
+        <div class="hunter-badge-banner">
+          <div>
+            <strong>🛡️ Credencial de Cazadora Honoraria • Turno Nocturno (N° 12-WIN)</strong>
+            <span>Protocolo Winchester completado. Ahora puedes someter cualquier frase propia al detector.</span>
+          </div>
+          <span class="note-pill" style="background:rgba(52,211,153,0.18); color:#6ee7b7;">MODO LIBRE ACTIVO</span>
+        </div>
+
+        <label for="freeStatementInput" style="display:block; font-size:0.84rem; font-weight:600; color:#fde68a;">
+          Escribe cualquier afirmación o excusa y presiona "Analizar Frase":
+        </label>
+        <div class="free-mode-row">
+          <input
+            type="text"
+            id="freeStatementInput"
+            maxlength="140"
+            placeholder="Ej: Hoy sí me acuesto temprano y sin ver el celular..."
+          />
+          <button type="button" class="d12-primary-btn" id="runFreeTestBtn" style="padding:10px 20px; font-size:0.8rem;">
+            Analizar Frase
+          </button>
+        </div>
+        <div class="d12-status-msg" id="freeTestSaveStatus" style="color:#fde68a;"></div>
+      </div>
+    </section>
+
     <!-- CUPONERA OFICIAL DEL CALENDARIO -->
     <div id="infinityCouponsPanel"></div>
 
@@ -607,13 +1155,12 @@
   <script defer src="../js/particles.js"></script>
   <script defer src="../js/story-vault.js"></script>
   <script defer src="../js/coupons-panel.js"></script>
-  <script defer src="../js/itadori-feedback.js"></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
 
       // =========================================================================
-      // CATÁLOGO DE ESENCIAS DEL DÍA 12
+      // ACTIVIDAD 1: MESA DE DESTILACIÓN SENSORIAL
       // =========================================================================
       const ESSENCES = [
         {
@@ -695,9 +1242,6 @@
       const drops = {};
       ESSENCES.forEach((e) => (drops[e.id] = 0));
 
-      // =========================================================================
-      // MOTOR DE AUDIO AMBIENTAL GENERATIVO (WEB AUDIO API)
-      // =========================================================================
       let audioCtx = null;
       let soundscapeEnabled = true;
       const activeNodes = {};
@@ -705,12 +1249,8 @@
       function ensureSoundCtx() {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return null;
-        if (!audioCtx) {
-          audioCtx = new Ctx();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         return audioCtx;
       }
 
@@ -806,9 +1346,7 @@
         const node = activeNodes[id];
         if (!node) return;
         try {
-          if (audioCtx) {
-            node.gain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
-          }
+          if (audioCtx) node.gain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
           setTimeout(() => {
             try { node.src.stop(); } catch (e) {}
             try { node.src.disconnect(); } catch (e) {}
@@ -817,9 +1355,6 @@
         delete activeNodes[id];
       }
 
-      // =========================================================================
-      // LÓGICA DE MEZCLA Y RENDERIZADO DE ESTANTERÍA
-      // =========================================================================
       const essencesGridEl = document.getElementById('essencesGrid');
       const dropPipsEl = document.getElementById('dropPips').children;
       const dropCounterLabelEl = document.getElementById('dropCounterLabel');
@@ -864,8 +1399,7 @@
         distillBtn.disabled = total < 2;
 
         const [r, g, b] = getBlendedRgb();
-        const hexColor = `rgb(${r}, ${g}, ${b})`;
-        document.documentElement.style.setProperty('--d12-accent', hexColor);
+        document.documentElement.style.setProperty('--d12-accent', `rgb(${r}, ${g}, ${b})`);
         document.documentElement.style.setProperty('--d12-glow', `rgba(${r}, ${g}, ${b}, 0.34)`);
 
         if (total === 0) {
@@ -880,18 +1414,15 @@
               : 'Listo para destilar (toca el matraz para agitar)';
         }
 
-        // Actualizar estado de cada frasco
-        ESSENCES.forEach((ess, idx) => {
+        ESSENCES.forEach((ess) => {
           const count = drops[ess.id];
           const card = essencesGridEl.querySelector(`[data-vial="${ess.id}"]`);
           if (!card) return;
           card.classList.toggle('has-drops', count > 0);
           card.querySelector('.pip-count').textContent = count;
-          const minusBtn = card.querySelector('.pip-minus');
-          const plusBtn = card.querySelector('.pip-plus');
-          minusBtn.disabled = count === 0;
+          card.querySelector('.pip-minus').disabled = count === 0;
           const lockedByDistinct = count === 0 && distinct >= MAX_DISTINCT_ESSENCES;
-          plusBtn.disabled = total >= MAX_TOTAL_DROPS || lockedByDistinct;
+          card.querySelector('.pip-plus').disabled = total >= MAX_TOTAL_DROPS || lockedByDistinct;
         });
 
         syncAmbientSoundscape();
@@ -908,7 +1439,7 @@
           drops[ess.id] = current + 1;
           swirlBoost = Math.min(1.4, swirlBoost + 0.55);
           fallingDrops.push({
-            x: 130 + (Math.random() - 0.5) * 24,
+            x: 130,
             y: 34,
             vy: 2.2,
             color: ess.color,
@@ -968,9 +1499,6 @@
         updateAlchemyUI();
       });
 
-      // =========================================================================
-      // DESTILACIÓN Y GUARDADO DE FÓRMULA
-      // =========================================================================
       let lastDistilledSummary = '';
 
       distillBtn.addEventListener('click', () => {
@@ -986,14 +1514,12 @@
             ? `${primary.poeticName} (Esencia Pura)`
             : `${primary.poeticName} & ${secondary.poeticName.split(' ').pop()}`;
 
-        const pillsEl = document.getElementById('resultNotesPills');
-        pillsEl.innerHTML = chosen
+        document.getElementById('resultNotesPills').innerHTML = chosen
           .map((e) => `<span class="note-pill">${e.icon} ${e.name.split('&')[0].trim()} (${drops[e.id]}g)</span>`)
           .join('');
 
-        const storyLines = chosen.map((e) => e.vibe).join(' ');
         document.getElementById('resultTitle').textContent = title;
-        document.getElementById('resultStory').textContent = storyLines;
+        document.getElementById('resultStory').textContent = chosen.map((e) => e.vibe).join(' ');
         document.getElementById('resultCode').textContent = `FÓRMULA DESTILADA • ${getTotalDrops()} GOTAS`;
 
         const card = document.getElementById('essenceResultCard');
@@ -1016,14 +1542,9 @@
             ? await saveDayAnswer('dia-12-esencia', 'Fórmula Alquímica Día 12', payload)
             : false;
 
-        statusEl.textContent = ok
-          ? '✓ Fórmula registrada en la nube.'
-          : '✓ Fórmula guardada en este navegador.';
+        statusEl.textContent = ok ? '✓ Fórmula registrada en la nube.' : '✓ Fórmula guardada en este navegador.';
       });
 
-      // =========================================================================
-      // CANVAS DEL MATRAZ ALQUÍMICO (LÍQUIDO, ONDAS, BURBUJAS Y BRUMA)
-      // =========================================================================
       const canvas = document.getElementById('alchemyCanvas');
       const ctx = canvas.getContext('2d');
       const bubbles = Array.from({ length: 28 }, () => ({
@@ -1075,7 +1596,6 @@
         const total = getTotalDrops();
         const [r, g, b] = getBlendedRgb();
 
-        // Halo ambiental detrás del matraz
         const aura = ctx.createRadialGradient(cx, bodyY, 8, cx, bodyY, bodyR * 1.65);
         aura.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${0.14 + (total / MAX_TOTAL_DROPS) * 0.24})`);
         aura.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1084,7 +1604,6 @@
         ctx.arc(cx, bodyY, bodyR * 1.65, 0, Math.PI * 2);
         ctx.fill();
 
-        // Gotas cayendo por el cuello del matraz
         for (let i = fallingDrops.length - 1; i >= 0; i--) {
           const d = fallingDrops[i];
           d.x = cx + Math.sin(d.y * 0.08) * 4;
@@ -1097,7 +1616,6 @@
           if (d.y > bodyY) fallingDrops.splice(i, 1);
         }
 
-        // Recorte interior del matraz para el líquido y las burbujas
         ctx.save();
         traceFlaskPath(cx, topY, neckW, bodyR, bodyY);
         ctx.clip();
@@ -1124,7 +1642,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Burbujas ascendentes dentro del líquido
         bubbles.forEach((bub) => {
           bub.y -= bub.speed * (1 + swirlBoost * 1.8);
           if (bub.y < liquidTop + 6 || bub.y > bodyY + bodyR) {
@@ -1139,13 +1656,11 @@
 
         ctx.restore();
 
-        // Contorno de cristal y reflejo especular
         traceFlaskPath(cx, topY, neckW, bodyR, bodyY);
         ctx.lineWidth = 2.4;
         ctx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
         ctx.stroke();
 
-        // Boquilla superior
         ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.85)`;
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -1153,7 +1668,6 @@
         ctx.lineTo(cx + neckW + 5, topY);
         ctx.stroke();
 
-        // Brillo curvo de vidrio
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -1163,10 +1677,592 @@
         requestAnimationFrame(renderFlask);
       }
 
-      window.addEventListener('resize', resizeFlaskCanvas);
+      // =========================================================================
+      // ACTIVIDAD 2: EL POLÍGRAFO DE LOS WINCHESTER
+      // =========================================================================
+      const POLY_CASES = [
+        {
+          code: 'CASO #01',
+          quote: '“Solo me veo un capítulo más de Supernatural y ya me duermo.”',
+          score: 94,
+          stamp: 'CASO PERDIDO',
+          color: '#ef4444',
+          verdict: 'Dean dice que ese cuento ni Bobby se lo cree. Cuando empieza a sonar “Carry On Wayward Son”, ya sabes que perdiste la noche.'
+        },
+        {
+          code: 'CASO #02',
+          quote: '“No tengo casi hambre, dame solo una papita de las tuyas.”',
+          score: 89,
+          stamp: 'ALERTA DE SAQUEO',
+          color: '#ef4444',
+          verdict: 'El medidor EMF se disparó apenas mencionaste las papas con queso. Esa “una papita” siempre termina siendo media porción.'
+        },
+        {
+          code: 'CASO #03',
+          quote: '“Ya voy saliendo, en 5 minutos estoy lista.”',
+          score: 97,
+          stamp: 'DISTORSIÓN TEMPORAL',
+          color: '#ef4444',
+          verdict: 'Ni Castiel viajando en el tiempo logra que esos 5 minutos duren menos de media hora. Lectura fuera de escala.'
+        },
+        {
+          code: 'CASO #04',
+          quote: '“Me pongo los audífonos un ratico nada más para bajarle al ruido.”',
+          score: 64,
+          stamp: 'TRANCE MUSICAL',
+          color: '#f59e0b',
+          verdict: 'Empieza como “un ratico” y termina con el volumen al máximo desconectada del universo entero. Veredicto: completamente válido.'
+        },
+        {
+          code: 'CASO #05',
+          quote: '“Con este frío de noche no se me antoja nada dulce.”',
+          score: 99,
+          stamp: 'POSESIÓN CONFIRMADA',
+          color: '#ef4444',
+          verdict: 'Traigan la sal y el agua bendita: una Manu en clima frío rechazando chocolate es señal inequívoca de actividad paranormal.'
+        }
+      ];
+
+      let polyAudioEnabled = true;
+      let activeCaseIdx = 0;
+      const completedCases = new Set();
+      let isScanning = false;
+      let scanStartTime = 0;
+      const SCAN_DURATION_MS = 2100;
+      let scanRafId = null;
+
+      // Estado físico del galvanómetro y papel continuo
+      let needleCurrent = 8;
+      let needleVelocity = 0;
+      let needleTarget = 8;
+      let currentActiveReading = null; // { quote, score, stamp, color, verdict }
+      const paperHistory = Array.from({ length: 140 }, (_, i) => ({
+        bpm: Math.sin(i * 0.25) * 0.12,
+        emf: 0.08
+      }));
+
+      const polyTabsEl = document.getElementById('polyCasesTabs');
+      const polyLedsEl = document.getElementById('polyCaseLeds').children;
+      const polyProgressLabelEl = document.getElementById('polyProgressLabel');
+      const dossierCaseCodeEl = document.getElementById('dossierCaseCode');
+      const dossierCaseStateEl = document.getElementById('dossierCaseState');
+      const dossierQuoteTextEl = document.getElementById('dossierQuoteText');
+      const dossierVerdictBoxEl = document.getElementById('dossierVerdictBox');
+      const fpPadEl = document.getElementById('fingerprintPad');
+      const fpRingEl = document.getElementById('fpRingProgress');
+      const scannerHintTitleEl = document.getElementById('scannerHintTitle');
+      const scannerHintSubEl = document.getElementById('scannerHintSub');
+
+      function setPolyLamps(mode) {
+        document.getElementById('lampIdle').className = `lamp-item ${mode === 'idle' ? 'on-idle' : ''}`;
+        document.getElementById('lampScan').className = `lamp-item ${mode === 'scan' ? 'on-scan' : ''}`;
+        document.getElementById('lampAlert').className = `lamp-item ${mode === 'alert' ? 'on-alert' : ''}`;
+      }
+
+      function playPolyTick(progressRatio) {
+        if (!polyAudioEnabled) return;
+        const ctx = ensureSoundCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220 + progressRatio * 420, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+
+      function playPolyVerdictSound(isHighAlert) {
+        if (!polyAudioEnabled) return;
+        const ctx = ensureSoundCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        // Golpe mecánico de sello
+        const thud = ctx.createOscillator();
+        const thudGain = ctx.createGain();
+        thud.type = 'sine';
+        thud.frequency.setValueAtTime(140, now);
+        thud.frequency.exponentialRampToValueAtTime(42, now + 0.18);
+        thudGain.gain.setValueAtTime(0.22, now);
+        thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        thud.connect(thudGain);
+        thudGain.connect(ctx.destination);
+        thud.start(now);
+        thud.stop(now + 0.22);
+
+        if (isHighAlert) {
+          // Zumbido EMF corto
+          const emf = ctx.createOscillator();
+          const emfGain = ctx.createGain();
+          emf.type = 'sawtooth';
+          emf.frequency.setValueAtTime(640, now + 0.04);
+          emf.frequency.linearRampToValueAtTime(860, now + 0.32);
+          emfGain.gain.setValueAtTime(0.055, now + 0.04);
+          emfGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.36);
+          emf.connect(emfGain);
+          emfGain.connect(ctx.destination);
+          emf.start(now + 0.04);
+          emf.stop(now + 0.38);
+        }
+      }
+
+      function renderVerdictResult(resultObj) {
+        const badgeColor = resultObj.color || '#ef4444';
+        dossierVerdictBoxEl.innerHTML = `
+          <div class="dossier-verdict-reveal">
+            <div class="verdict-top-line">
+              <span class="verdict-score-tag" style="color:${badgeColor};">
+                ALTERACIÓN DETECTADA: ${resultObj.score}%
+              </span>
+              <span class="verdict-stamp" style="color:${badgeColor};">
+                ${resultObj.stamp}
+              </span>
+            </div>
+            <p class="verdict-comment">${resultObj.verdict}</p>
+          </div>
+        `;
+      }
+
+      function selectPolyCase(idx) {
+        activeCaseIdx = idx;
+        const item = POLY_CASES[idx];
+
+        polyTabsEl.querySelectorAll('.poly-tab-btn').forEach((btn, i) => {
+          btn.classList.toggle('active', i === idx);
+          btn.classList.toggle('completed', completedCases.has(i));
+        });
+
+        for (let i = 0; i < polyLedsEl.length; i++) {
+          polyLedsEl[i].classList.toggle('active', i === idx);
+          polyLedsEl[i].classList.toggle('done', completedCases.has(i));
+        }
+
+        dossierCaseCodeEl.textContent = `EXPEDIENTE #0${idx + 1} • REGISTRO NOCTURNO`;
+        dossierQuoteTextEl.textContent = item.quote;
+
+        if (completedCases.has(idx)) {
+          dossierCaseStateEl.textContent = 'VEREDICTO SELLADO ✓';
+          dossierCaseStateEl.style.color = '#34d399';
+          needleTarget = item.score;
+          setPolyLamps(item.score >= 75 ? 'alert' : 'idle');
+          renderVerdictResult(item);
+        } else {
+          dossierCaseStateEl.textContent = 'PENDIENTE DE ANÁLISIS';
+          dossierCaseStateEl.style.color = '#fbbf24';
+          needleTarget = 10;
+          setPolyLamps('idle');
+          dossierVerdictBoxEl.innerHTML = `
+            <span class="dossier-verdict-placeholder">
+              Mantén presionado el escáner biométrico para registrar el pulso y estampar el veredicto...
+            </span>
+          `;
+        }
+      }
+
+      POLY_CASES.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'poly-tab-btn' + (idx === 0 ? ' active' : '');
+        btn.textContent = c.code;
+        btn.addEventListener('click', () => selectPolyCase(idx));
+        polyTabsEl.appendChild(btn);
+      });
+
+      function updatePolyProgress() {
+        polyProgressLabelEl.textContent = `${completedCases.size} / ${POLY_CASES.length}`;
+        for (let i = 0; i < polyLedsEl.length; i++) {
+          polyLedsEl[i].classList.toggle('done', completedCases.has(i));
+        }
+        polyTabsEl.querySelectorAll('.poly-tab-btn').forEach((btn, i) => {
+          btn.classList.toggle('completed', completedCases.has(i));
+        });
+
+        if (completedCases.size === POLY_CASES.length) {
+          document.getElementById('polyBonusPanel').classList.add('visible');
+        }
+      }
+
+      function finishCurrentCaseScan() {
+        isScanning = false;
+        fpPadEl.classList.remove('scanning');
+        fpRingEl.style.strokeDashoffset = '0';
+        scannerHintTitleEl.textContent = 'Lectura completada';
+        scannerHintSubEl.textContent = 'Elige otro caso o vuelve a escanear';
+
+        const item = POLY_CASES[activeCaseIdx];
+        completedCases.add(activeCaseIdx);
+        needleTarget = item.score;
+        needleVelocity += 4.2;
+
+        dossierCaseStateEl.textContent = 'VEREDICTO SELLADO ✓';
+        dossierCaseStateEl.style.color = '#34d399';
+        setPolyLamps(item.score >= 75 ? 'alert' : 'idle');
+        renderVerdictResult(item);
+        playPolyVerdictSound(item.score >= 75);
+        updatePolyProgress();
+      }
+
+      let lastTickStep = -1;
+
+      function stepScanProgress(now) {
+        if (!isScanning) return;
+        const elapsed = now - scanStartTime;
+        const ratio = Math.min(1, elapsed / SCAN_DURATION_MS);
+
+        const offset = 289 - ratio * 289;
+        fpRingEl.style.strokeDashoffset = String(offset);
+
+        const targetScore = POLY_CASES[activeCaseIdx].score;
+        needleTarget = 18 + ratio * (targetScore - 15) + Math.sin(now * 0.04) * 14;
+
+        const tickStep = Math.floor(ratio * 10);
+        if (tickStep !== lastTickStep) {
+          lastTickStep = tickStep;
+          playPolyTick(ratio);
+          if (navigator.vibrate) {
+            try { navigator.vibrate(14); } catch (e) {}
+          }
+        }
+
+        if (ratio >= 1) {
+          finishCurrentCaseScan();
+        } else {
+          scanRafId = requestAnimationFrame(stepScanProgress);
+        }
+      }
+
+      function startBiometricScan(e) {
+        e.preventDefault();
+        if (isScanning) return;
+        isScanning = true;
+        lastTickStep = -1;
+        scanStartTime = performance.now();
+        fpPadEl.classList.add('scanning');
+        setPolyLamps('scan');
+        scannerHintTitleEl.textContent = 'Analizando pulso...';
+        scannerHintSubEl.textContent = 'Mantén firme hasta completar el anillo';
+        scanRafId = requestAnimationFrame(stepScanProgress);
+      }
+
+      function cancelBiometricScan() {
+        if (!isScanning) return;
+        isScanning = false;
+        cancelAnimationFrame(scanRafId);
+        fpPadEl.classList.remove('scanning');
+        fpRingEl.style.strokeDashoffset = '289';
+        setPolyLamps('idle');
+        needleTarget = completedCases.has(activeCaseIdx) ? POLY_CASES[activeCaseIdx].score : 10;
+        scannerHintTitleEl.textContent = 'Mantén presionado (2s)';
+        scannerHintSubEl.textContent = 'Soltaste antes de completar la lectura';
+      }
+
+      fpPadEl.addEventListener('pointerdown', startBiometricScan);
+      fpPadEl.addEventListener('pointerup', cancelBiometricScan);
+      fpPadEl.addEventListener('pointerleave', cancelBiometricScan);
+      fpPadEl.addEventListener('pointercancel', cancelBiometricScan);
+
+      document.getElementById('togglePolyAudioBtn').addEventListener('click', (e) => {
+        polyAudioEnabled = !polyAudioEnabled;
+        e.currentTarget.classList.toggle('active', polyAudioEnabled);
+        e.currentTarget.textContent = polyAudioEnabled ? '🔊 Audio Consola: ON' : '🔇 Audio Consola: OFF';
+      });
+
+      document.getElementById('unlockFreeModeQuickBtn').addEventListener('click', () => {
+        const bonus = document.getElementById('polyBonusPanel');
+        bonus.classList.add('visible');
+        bonus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // Analizador inteligente de Modo Libre
+      function evaluateCustomStatement(text) {
+        const lower = text.toLowerCase();
+        if (/dormir|temprano|sueño|descansar|madrugada/.test(lower)) {
+          return {
+            score: 92,
+            stamp: 'NOCTÁMBULA DETECTADA',
+            color: '#ef4444',
+            verdict: 'El registro cardíaco confirma que a esa hora es exactamente cuando te da por pensar en la vida o ver un episodio más.'
+          };
+        }
+        if (/papas|hambre|comer|chocolate|dulce|helado|gatorade/.test(lower)) {
+          return {
+            score: 96,
+            stamp: 'ANTOJO INMINENTE',
+            color: '#ef4444',
+            verdict: 'Picos máximos en el sensor de antojos nocturnos. Ni el búnker completo tiene suficiente reserva para negar eso.'
+          };
+        }
+        if (/minuto|salir|lista|llegando|ahorita/.test(lower)) {
+          return {
+            score: 95,
+            stamp: 'RELATIVIDAD MANU',
+            color: '#ef4444',
+            verdict: 'El reloj del Impala acaba de detenerse. Ese “ahorita” equivale oficialmente a tres canciones completas.'
+          };
+        }
+        if (/música|audífonos|canción|frío|lluvia|invierno/.test(lower)) {
+          return {
+            score: 24,
+            stamp: 'VERDAD ABSOLUTA',
+            color: '#34d399',
+            verdict: 'Aguja estable y pulso en calma. Frío, noche y audífonos: el polígrafo confirma que ahí no hay ni una gota de mentira.'
+          };
+        }
+        const hashScore = 58 + (text.length * 7) % 39;
+        return {
+          score: hashScore,
+          stamp: hashScore >= 75 ? 'SOSPECHA ALTA' : 'MEDIA VERDAD',
+          color: hashScore >= 75 ? '#ef4444' : '#f59e0b',
+          verdict:
+            hashScore >= 75
+              ? 'La aguja tembló apenas terminaste de escribir esa frase. Sam sugiere repetir la prueba bajo juramento.'
+              : 'Lectura ambigua: puede que te lo creas en este momento, pero el medidor EMF sigue parpadeando.'
+        };
+      }
+
+      document.getElementById('runFreeTestBtn').addEventListener('click', async () => {
+        const input = document.getElementById('freeStatementInput');
+        const phrase = input.value.trim();
+        if (!phrase) {
+          input.focus();
+          return;
+        }
+
+        const evalRes = evaluateCustomStatement(phrase);
+        needleTarget = evalRes.score;
+        needleVelocity += 5;
+        setPolyLamps(evalRes.score >= 75 ? 'alert' : 'idle');
+        playPolyVerdictSound(evalRes.score >= 75);
+
+        dossierCaseCodeEl.textContent = 'MODO LIBRE • PRUEBA PERSONALIZADA';
+        dossierCaseStateEl.textContent = 'LECTURA REGISTRADA ✓';
+        dossierCaseStateEl.style.color = evalRes.color;
+        dossierQuoteTextEl.textContent = `“${phrase}”`;
+        renderVerdictResult(evalRes);
+
+        const statusEl = document.getElementById('freeTestSaveStatus');
+        statusEl.textContent = 'Guardando prueba en la bitácora...';
+        const payload = `"${phrase}" -> ${evalRes.score}% (${evalRes.stamp})`;
+        localStorage.setItem('d12_poligrafo_libre', payload);
+
+        const ok =
+          typeof saveDayAnswer === 'function'
+            ? await saveDayAnswer('dia-12-poligrafo', 'Polígrafo Libre Día 12', payload)
+            : false;
+
+        statusEl.textContent = ok
+          ? '✓ Prueba registrada en la nube.'
+          : '✓ Prueba guardada en este navegador.';
+      });
+
+      // =========================================================================
+      // CANVAS DEL POLÍGRAFO (GALVANÓMETRO + ROLLO DE PAPEL CONTINUO)
+      // =========================================================================
+      const polyCanvas = document.getElementById('polygraphCanvas');
+      const pCtx = polyCanvas.getContext('2d');
+      const bpmHudEl = document.getElementById('telemetryBpm');
+      const emfHudEl = document.getElementById('telemetryEmf');
+      let lastHudUpdate = 0;
+
+      function resizePolyCanvas() {
+        const rect = polyCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        polyCanvas.width = Math.max(280, rect.width) * dpr;
+        polyCanvas.height = Math.max(210, rect.height) * dpr;
+        pCtx.setTransform(1, 0, 0, 1, 0, 0);
+        pCtx.scale(dpr, dpr);
+      }
+
+      function renderPolygraph(ts) {
+        const rect = polyCanvas.getBoundingClientRect();
+        const w = rect.width || 640;
+        const h = rect.height || 225;
+        const t = ts * 0.001;
+
+        // Física de aguja con resorte y amortiguamiento
+        const force = (needleTarget - needleCurrent) * 0.085;
+        needleVelocity = needleVelocity * 0.78 + force;
+        needleCurrent += needleVelocity;
+        if (isScanning) {
+          needleCurrent += (Math.random() - 0.5) * 3.8;
+        }
+        needleCurrent = Math.max(0, Math.min(100, needleCurrent));
+
+        // Actualizar historial del rollo de papel
+        const intensity = needleCurrent / 100;
+        const beatWave =
+          Math.sin(t * (7 + intensity * 14)) * (0.14 + intensity * 0.65) +
+          Math.sin(t * 23) * (intensity * 0.25);
+        const emfWave = intensity * 0.85 + (Math.random() - 0.5) * (0.08 + intensity * 0.28);
+        paperHistory.push({
+          bpm: Math.max(-0.92, Math.min(0.92, beatWave)),
+          emf: Math.max(0.05, Math.min(0.95, emfWave))
+        });
+        if (paperHistory.length > 140) paperHistory.shift();
+
+        if (ts - lastHudUpdate > 140) {
+          lastHudUpdate = ts;
+          const bpm = Math.round(68 + intensity * 68 + Math.sin(t * 4) * 3);
+          const emf = (1.1 + intensity * 3.9).toFixed(1);
+          bpmHudEl.textContent = `PULSO: ${bpm} BPM`;
+          emfHudEl.textContent = `EMF: ${emf} mG`;
+        }
+
+        pCtx.clearRect(0, 0, w, h);
+
+        const isStacked = w < 580;
+        const dialBox = isStacked
+          ? { x: 10, y: 8, w: w - 20, h: h * 0.52 }
+          : { x: 10, y: 10, w: w * 0.42, h: h - 20 };
+        const paperBox = isStacked
+          ? { x: 10, y: h * 0.54, w: w - 20, h: h * 0.42 }
+          : { x: w * 0.44, y: 10, w: w * 0.55 - 10, h: h - 20 };
+
+        // ---- 1. INSTRUMENTO GALVANÓMETRO ----
+        pCtx.fillStyle = '#0d111a';
+        pCtx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
+        pCtx.lineWidth = 1.2;
+        pCtx.beginPath();
+        pCtx.roundRect(dialBox.x, dialBox.y, dialBox.w, dialBox.h, 12);
+        pCtx.fill();
+        pCtx.stroke();
+
+        const dCx = dialBox.x + dialBox.w * 0.5;
+        const dCy = dialBox.y + dialBox.h * 0.84;
+        const dR = Math.min(dialBox.w * 0.41, dialBox.h * 0.68);
+
+        // Arcos de zona (Verde, Ámbar, Rojo)
+        const zones = [
+          { start: Math.PI, end: Math.PI * 1.35, color: '#34d399' },
+          { start: Math.PI * 1.35, end: Math.PI * 1.7, color: '#f59e0b' },
+          { start: Math.PI * 1.7, end: Math.PI * 2, color: '#ef4444' }
+        ];
+        zones.forEach((z) => {
+          pCtx.beginPath();
+          pCtx.arc(dCx, dCy, dR, z.start, z.end);
+          pCtx.lineWidth = 7;
+          pCtx.strokeStyle = z.color;
+          pCtx.stroke();
+        });
+
+        // Marcas graduadas
+        for (let i = 0; i <= 20; i++) {
+          const ang = Math.PI + (i / 20) * Math.PI;
+          const inner = i % 5 === 0 ? dR - 14 : dR - 9;
+          pCtx.beginPath();
+          pCtx.moveTo(dCx + Math.cos(ang) * inner, dCy + Math.sin(ang) * inner);
+          pCtx.lineTo(dCx + Math.cos(ang) * (dR - 3), dCy + Math.sin(ang) * (dR - 3));
+          pCtx.lineWidth = i % 5 === 0 ? 1.8 : 1;
+          pCtx.strokeStyle = 'rgba(255,255,255,0.55)';
+          pCtx.stroke();
+        }
+
+        // Aguja física
+        const needleAng = Math.PI + (needleCurrent / 100) * Math.PI;
+        pCtx.save();
+        pCtx.beginPath();
+        pCtx.moveTo(dCx, dCy);
+        pCtx.lineTo(dCx + Math.cos(needleAng) * (dR - 8), dCy + Math.sin(needleAng) * (dR - 8));
+        pCtx.lineWidth = 2.6;
+        pCtx.strokeStyle = needleCurrent >= 75 ? '#ef4444' : '#fbbf24';
+        pCtx.stroke();
+        pCtx.restore();
+
+        // Pivote central y lectura numérica
+        pCtx.fillStyle = '#fbbf24';
+        pCtx.beginPath();
+        pCtx.arc(dCx, dCy, 6, 0, Math.PI * 2);
+        pCtx.fill();
+
+        pCtx.fillStyle = '#e2e8f0';
+        pCtx.font = 'bold 11px "Courier New", monospace';
+        pCtx.textAlign = 'center';
+        pCtx.fillText(`TENSIÓN: ${Math.round(needleCurrent)}%`, dCx, dialBox.y + 18);
+
+        // ---- 2. ROLLO DE PAPEL CONTINUO ----
+        pCtx.fillStyle = '#f3ede0';
+        pCtx.beginPath();
+        pCtx.roundRect(paperBox.x, paperBox.y, paperBox.w, paperBox.h, 12);
+        pCtx.fill();
+
+        pCtx.save();
+        pCtx.beginPath();
+        pCtx.roundRect(paperBox.x, paperBox.y, paperBox.w, paperBox.h, 12);
+        pCtx.clip();
+
+        // Cuadrícula del papel
+        pCtx.strokeStyle = 'rgba(180, 83, 9, 0.16)';
+        pCtx.lineWidth = 1;
+        const step = 14;
+        for (let gx = paperBox.x; gx < paperBox.x + paperBox.w; gx += step) {
+          pCtx.beginPath();
+          pCtx.moveTo(gx, paperBox.y);
+          pCtx.lineTo(gx, paperBox.y + paperBox.h);
+          pCtx.stroke();
+        }
+        for (let gy = paperBox.y; gy < paperBox.y + paperBox.h; gy += step) {
+          pCtx.beginPath();
+          pCtx.moveTo(paperBox.x, gy);
+          pCtx.lineTo(paperBox.x + paperBox.w, gy);
+          pCtx.stroke();
+        }
+
+        const midY1 = paperBox.y + paperBox.h * 0.36;
+        const midY2 = paperBox.y + paperBox.h * 0.76;
+        const amp = paperBox.h * 0.24;
+
+        // Trazo 1: Pulso Cardíaco (Azul Tinta)
+        pCtx.beginPath();
+        paperHistory.forEach((pt, i) => {
+          const px = paperBox.x + (i / (paperHistory.length - 1)) * paperBox.w;
+          const py = midY1 - pt.bpm * amp;
+          if (i === 0) pCtx.moveTo(px, py);
+          else pCtx.lineTo(px, py);
+        });
+        pCtx.strokeStyle = '#0369a1';
+        pCtx.lineWidth = 1.9;
+        pCtx.stroke();
+
+        // Trazo 2: Pico EMF (Rojo Alarma)
+        pCtx.beginPath();
+        paperHistory.forEach((pt, i) => {
+          const px = paperBox.x + (i / (paperHistory.length - 1)) * paperBox.w;
+          const py = midY2 - pt.emf * amp;
+          if (i === 0) pCtx.moveTo(px, py);
+          else pCtx.lineTo(px, py);
+        });
+        pCtx.strokeStyle = '#dc2626';
+        pCtx.lineWidth = 2;
+        pCtx.stroke();
+
+        pCtx.fillStyle = '#475569';
+        pCtx.font = 'bold 10px "Courier New", monospace';
+        pCtx.textAlign = 'left';
+        pCtx.fillText('REGISTRO CONTINUO • PULSO (AZUL) / EMF (ROJO)', paperBox.x + 10, paperBox.y + 15);
+
+        pCtx.restore();
+
+        requestAnimationFrame(renderPolygraph);
+      }
+
+      // Inicialización de ambos módulos
+      window.addEventListener('resize', () => {
+        resizeFlaskCanvas();
+        resizePolyCanvas();
+      });
+
       resizeFlaskCanvas();
       updateAlchemyUI();
       requestAnimationFrame(renderFlask);
+
+      resizePolyCanvas();
+      selectPolyCase(0);
+      requestAnimationFrame(renderPolygraph);
     });
   </script>
 </body>
