@@ -1,0 +1,47 @@
+// ================= LISTA DE NOVEDADES Y ACTUALIZACIONES =================
+// Para avisar de algo nuevo, agrega un objeto al inicio de este arreglo con un "id" único.
+// Categorías disponibles: 'instagram' | 'foto' | 'mejora' | 'dia'
+// highlightDay (opcional): número del día en el calendario (ej. '4', '10', '12') para ponerle insignia "Nuevo".
+
+window.CALENDAR_NOTIFICATIONS = [
+  {
+    id: 'notif-2026-12-13-dia12',
+    date: '13 Dic • Hoy',
+    category: 'dia',
+    title: 'Nuevo laboratorio disponible en el Día 12 🧪',
+    message: 'Ya puedes entrar al Día 12 y probar la Mesa de Destilación Sensorial con sonido ambiental en vivo.',
+    link: 'dias/dia-12.html',
+    linkText: 'Abrir Día 12 →',
+    highlightDay: '12'
+  },
+  {
+    id: 'notif-2026-12-12-dia10',
+    date: '12 Dic',
+    category: 'mejora',
+    title: 'Actividad mejorada en el Día 10 🎸',
+    message: 'Se añadieron la pedalera de efectos en vivo, el constructor de setlist y la ruleta rockera al álbum.',
+    link: 'dias/dia-10.html',
+    linkText: 'Ver mejora →',
+    highlightDay: '10'
+  },
+  {
+    id: 'notif-2026-12-11-dia11',
+    date: '11 Dic',
+    category: 'foto',
+    title: 'Galería orbital y reactor en el Día 11 ∞',
+    message: 'Se renovó el Día 11 con carrusel orbital 3D y el reactor Pulso del Infinito.',
+    link: 'dias/dia-11.html',
+    linkText: 'Explorar Día 11 →',
+    highlightDay: '11'
+  },
+  {
+    id: 'notif-2026-12-04-ig',
+    date: '04 Dic',
+    category: 'instagram',
+    title: 'Nuestro Instagram Privado está activo 📸',
+    message: 'Recuerda que en el Día 4 tienes nuestro feed privado para ver fotos nuevas, dejar likes y comentar.',
+    link: 'dias/dia-4.html',
+    linkText: 'Ir al Instagram →',
+    highlightDay: '4'
+  }
+];
