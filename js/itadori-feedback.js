@@ -1,12 +1,15 @@
 /* ================= BUZÓN DIARIO DE SUGERENCIAS CON ITADORI ================= */
 (function () {
+  // Solo se muestra en la página principal (/Manu/) y en la vista del calendario, nunca dentro de /dias/
+  const isSubfolder = window.location.pathname.includes('/dias/');
+  if (isSubfolder) return;
+
   // URL oficial de Google Apps Script
   const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
 
   const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
   const STORAGE_KEY = isPreviewMode ? 'manu_itadori_fb_test_v1' : 'manu_itadori_fb_prod_v1';
-  const isSubfolder = window.location.pathname.includes('/dias/');
-  const imgPrefix = isSubfolder ? '../assets/img/' : 'assets/img/';
+  const imgPrefix = 'assets/img/';
 
   function getTodayKey() {
     const d = new Date();
@@ -32,6 +35,7 @@
   fabBtn.type = 'button';
   fabBtn.className = 'itadori-fab-btn';
   fabBtn.setAttribute('aria-label', 'Buzón de sugerencias de Itadori');
+  fabBtn.title = 'Buzón de ideas con Itadori';
 
   const modal = document.createElement('div');
   modal.className = 'itadori-modal-backdrop';
@@ -51,7 +55,7 @@
     fabBtn.classList.toggle('done-today', sent);
     fabBtn.innerHTML = `
       <span class="itadori-avatar-ring">${avatarMarkup()}</span>
-      <span>${sent ? 'Sugerencia enviada hoy ✓' : '¿Ideas para próximos días?'}</span>
+      <span class="itadori-fab-label">${sent ? 'Idea enviada hoy ✓' : '¿Ideas para próximos días?'}</span>
       <span class="itadori-pulse-dot"></span>
     `;
 
@@ -131,4 +135,32 @@
   document.body.appendChild(fabBtn);
   document.body.appendChild(modal);
   renderWidget();
+
+  // Tras 3.2 segundos se recoge a orbe compacto para no estorbar
+  setTimeout(() => {
+    fabBtn.classList.add('is-compact');
+  }, 3200);
+
+  // Se oculta suavemente mientras haces scroll hacia abajo y reaparece al detenerte o subir
+  let lastScrollY = window.scrollY;
+  let scrollIdleTimer = null;
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const currentY = window.scrollY;
+      if (currentY > lastScrollY + 10 && currentY > 60) {
+        fabBtn.classList.add('is-scroll-hidden');
+      } else if (currentY < lastScrollY - 8) {
+        fabBtn.classList.remove('is-scroll-hidden');
+      }
+      lastScrollY = currentY;
+
+      clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = setTimeout(() => {
+        fabBtn.classList.remove('is-scroll-hidden');
+      }, 950);
+    },
+    { passive: true }
+  );
 })();
