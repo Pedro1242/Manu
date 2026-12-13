@@ -1,18 +1,15 @@
-/* ================= MOTOR MODULAR: CUPONERA DEL INFINITO ================= */
+/* ================= MOTOR MODULAR: CUPONERA DEL INFINITO (SINCRONIZADO CON SHEETS) ================= */
 (function () {
-  const container = document.getElementById('infinityCouponsPanel');
-  if (!container) return;
-
   // URL oficial de Google Apps Script
   const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
 
   const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
-  const STORAGE_KEY = isPreviewMode ? 'manu_coupons_test_sandbox_v2' : 'manu_coupons_wallet_v2';
-  const COOKIE_KEY = isPreviewMode ? 'manu_cpn_test_v2' : 'manu_cpn_prod_v2';
+  const STORAGE_KEY = isPreviewMode ? 'manu_coupons_test_sandbox_v3' : 'manu_coupons_wallet_v3';
+  const COOKIE_KEY = isPreviewMode ? 'manu_cpn_test_v3' : 'manu_cpn_prod_v3';
   const COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 horas exactas
   const MAX_PER_DAY = 2;
 
-  // Catálogo de 50 cupones variados (25 días x 2 cupones/día = 0 repeticiones hasta el 24 de dic)
+  // Catálogo oficial de 50 cupones
   const COUPONS_DECK = [
     { id: 1, cat: 'Sinceridad Total', emoji: '🔮', title: 'Pregunta con 100% Sinceridad', desc: 'Válido para hacerme cualquier pregunta y recibir una respuesta totalmente honesta, sin filtros ni rodeos.' },
     { id: 2, cat: 'Humor & Confianza', emoji: '😈', title: 'Bullying Libre Todo el Día', desc: 'Válido para molestarme, hacerme bromas o burlarte de mí hoy sin que tenga derecho a enojarme.' },
@@ -66,12 +63,55 @@
     { id: 50, cat: 'Expansión ∞', emoji: '♾️', title: 'Pase Dorado del Infinito', desc: 'El cupón supremo: combina dos cupones cualquiera o úsalo para un plan especial.' }
   ];
 
-  let simulatedOffsetMs = 0;
+  function normalizeText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
 
-  // 2. Envía el evento a la pestaña "Cupones" de Google Sheets en segundo plano
+  function findCouponInDeckByTitle(title) {
+    const norm = normalizeText(title);
+    if (!norm) return null;
+    return COUPONS_DECK.find((c) => normalizeText(c.title) === norm) || null;
+  }
+
+  function parseSheetDateTimeCO(str) {
+    // Ejemplos: "13/12/2026 04:30:12 p. m." o "13/12/2026, 4:30:12 p. m."
+    const match = String(str || '').match(
+      /(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i
+    );
+    if (!match) return null;
+    const day = Number(match[1]);
+    const month = Number(match[2]) - 1;
+    const year = Number(match[3]);
+    let hour = Number(match[4]);
+    const min = Number(match[5]);
+    const sec = Number(match[6] || 0);
+    const ampm = (match[7] || '').toLowerCase().replace(/[\s.]/g, '');
+
+    if (ampm === 'pm' && hour < 12) hour += 12;
+    if (ampm === 'am' && hour === 12) hour = 0;
+
+    const dt = new Date(year, month, day, hour, min, sec);
+    return isNaN(dt.getTime()) ? null : dt.getTime();
+  }
+
+  function formatShortFromSheet(sheetItem) {
+    if (!sheetItem) return 'Desbloqueado';
+    if (sheetItem.fechaHora) {
+      const m = sheetItem.fechaHora.match(/^(\d{1,2}\/\d{1,2}\/\d{4})[,\s]+(.+)$/);
+      if (m) return `${m[1]} • ${m[2]}`;
+      return sheetItem.fechaHora;
+    }
+    return sheetItem.fechaDia || 'Desbloqueado';
+  }
+
+  // Envía el evento a la pestaña "Cupones" de Google Sheets
   function notifyCouponSheet(evento, coupon, ticketNumber) {
     if (!SHEETS_WEBHOOK_URL || SHEETS_WEBHOOK_URL.includes('PEGA_AQUI')) return;
-    if (isPreviewMode) return; // En ?preview=1 no registra datos de prueba en tu hoja real
+    if (isPreviewMode) return;
 
     const payload = {
       tipo: 'cupon',
@@ -91,6 +131,368 @@
       });
     } catch (err) {}
   }
+
+  // Modal compartido de vista previa/descarga PNG (funciona tanto en cada día como en el calendario)
+  let sharedModalReady = false;
+  let currentModalBlob = null;
+  let currentModalDataUrl = '';
+  let currentModalFilename = 'cupon-infinito.png';
+
+  function ensureSharedImageModal() {
+    if (sharedModalReady && document.getElementById('cpnImageModal')) return;
+    if (!document.getElementById('cpnImageModal')) {
+      const modalWrap = document.createElement('div');
+      modalWrap.innerHTML = `
+        <div class="coupon-modal-backdrop" id="cpnImageModal" role="dialog" aria-modal="true" style="z-index:99999;">
+          <div class="coupon-modal-card">
+            <img id="cpnModalImg" class="coupon-modal-preview-img" alt="Cupón oficial para descargar" />
+            <p class="coupon-modal-hint">
+              Si estás en celular o dentro de WhatsApp, también puedes mantener presionada la imagen para guardarla o enviarla directo.
+            </p>
+            <div class="coupon-modal-actions">
+              <button type="button" class="modal-primary-btn" id="cpnModalDownloadBtn">⬇️ Guardar / Compartir PNG</button>
+              <button type="button" class="modal-close-btn" id="cpnModalCloseBtn">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modalWrap.firstElementChild);
+    }
+
+    const imageModal = document.getElementById('cpnImageModal');
+    const modalDownloadBtn = document.getElementById('cpnModalDownloadBtn');
+    const modalCloseBtn = document.getElementById('cpnModalCloseBtn');
+
+    if (!sharedModalReady) {
+      modalCloseBtn.addEventListener('click', () => imageModal.classList.remove('open'));
+      imageModal.addEventListener('click', (e) => {
+        if (e.target === imageModal) imageModal.classList.remove('open');
+      });
+
+      modalDownloadBtn.addEventListener('click', async () => {
+        if (currentModalBlob && navigator.canShare && navigator.share) {
+          try {
+            const file = new File([currentModalBlob], currentModalFilename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: 'Cupón Oficial del Infinito ∞',
+                text: '¡Vengo a cobrar este cupón! ∞'
+              });
+              return;
+            }
+          } catch (err) {}
+        }
+
+        if (currentModalDataUrl) {
+          const a = document.createElement('a');
+          a.href = currentModalDataUrl;
+          a.download = currentModalFilename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+      });
+
+      sharedModalReady = true;
+    }
+  }
+
+  function roundRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = String(text || '').split(' ');
+    let line = '';
+    let currentY = y;
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + ' ';
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && n > 0) {
+        ctx.fillText(line.trim(), x, currentY);
+        line = words[n] + ' ';
+        currentY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, currentY);
+  }
+
+  function generateCouponImage(coupon, indexNumber, unlockedLabel, logDownloadToSheet = true) {
+    ensureSharedImageModal();
+
+    if (logDownloadToSheet) {
+      notifyCouponSheet('Descargado para Canje', coupon, indexNumber);
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 900;
+    canvas.height = 520;
+    const ctx = canvas.getContext('2d');
+
+    const bg = ctx.createLinearGradient(0, 0, 900, 520);
+    bg.addColorStop(0, '#050918');
+    bg.addColorStop(0.5, '#101938');
+    bg.addColorStop(1, '#221042');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 900, 520);
+
+    const glow1 = ctx.createRadialGradient(140, 100, 10, 140, 100, 260);
+    glow1.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+    glow1.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, 900, 520);
+
+    const glow2 = ctx.createRadialGradient(780, 420, 10, 780, 420, 280);
+    glow2.addColorStop(0, 'rgba(192, 132, 252, 0.25)');
+    glow2.addColorStop(1, 'rgba(192, 132, 252, 0)');
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, 900, 520);
+
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 4;
+    roundRect(ctx, 24, 24, 852, 472, 28);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(216, 180, 254, 0.45)';
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, 38, 38, 824, 444, 20);
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`CUPÓN OFICIAL DEL INFINITO ∞  •  N° ${String(indexNumber).padStart(2, '0')}`, 68, 84);
+
+    ctx.fillStyle = '#d8b4fe';
+    ctx.textAlign = 'right';
+    ctx.fillText((coupon.cat || 'RECOMPENSA').toUpperCase(), 832, 84);
+
+    ctx.beginPath();
+    ctx.arc(145, 225, 64, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#38bdf8';
+    ctx.stroke();
+
+    ctx.font = '64px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(coupon.emoji || '🎟️', 145, 228);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 34px "Cinzel", Georgia, serif';
+    wrapCanvasText(ctx, coupon.title, 240, 195, 590, 40);
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '400 22px "Plus Jakarta Sans", sans-serif';
+    wrapCanvasText(ctx, coupon.desc || 'Cupón oficial desbloqueado en el Calendario del Infinito.', 240, 265, 590, 31);
+
+    ctx.save();
+    ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(68, 395);
+    ctx.lineTo(832, 395);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('VÁLIDO PARA: MANU', 68, 442);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`DESBLOQUEADO: ${String(unlockedLabel || 'HOY').toUpperCase()}`, 450, 442);
+
+    ctx.fillStyle = '#e9d5ff';
+    ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('EMISOR: PEDRO ∞', 832, 442);
+
+    const imageModal = document.getElementById('cpnImageModal');
+    const modalImg = document.getElementById('cpnModalImg');
+
+    currentModalDataUrl = canvas.toDataURL('image/png');
+    currentModalFilename = `cupon-infinito-${String(indexNumber).padStart(2, '0')}.png`;
+    modalImg.src = currentModalDataUrl;
+
+    canvas.toBlob((blob) => {
+      currentModalBlob = blob;
+    }, 'image/png');
+
+    const link = document.createElement('a');
+    link.href = currentModalDataUrl;
+    link.download = currentModalFilename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    imageModal.classList.add('open');
+  }
+
+  async function fetchCouponsFromSheet() {
+    if (!SHEETS_WEBHOOK_URL || SHEETS_WEBHOOK_URL.includes('PEGA_AQUI')) return null;
+    try {
+      const url = `${SHEETS_WEBHOOK_URL}?action=getCupones&t=${Date.now()}`;
+      const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && data.ok ? data : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  /* ================= VISOR GLOBAL DE CUPONES PARA EL CALENDARIO ================= */
+  window.openGlobalCouponsModal = async function () {
+    ensureSharedImageModal();
+
+    let modal = document.getElementById('globalCalendarCouponsModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'globalCalendarCouponsModal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.style.cssText = [
+        'position:fixed', 'inset:0', 'z-index:99990',
+        'background:rgba(3,7,18,0.86)', 'backdrop-filter:blur(10px)',
+        'display:none', 'align-items:center', 'justify-content:center',
+        'padding:18px', 'overflow-y:auto'
+      ].join(';');
+
+      modal.innerHTML = `
+        <div style="width:100%;max-width:860px;max-height:88vh;overflow-y:auto;background:linear-gradient(155deg,#090f24,#121a3a);border:1px solid rgba(56,189,248,0.35);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.65);color:#f8fafc;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:16px;margin-bottom:18px;">
+            <div>
+              <span style="display:inline-block;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:#38bdf8;font-weight:700;">Historial Oficial en Vivo ∞</span>
+              <h2 style="margin:4px 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.55rem;color:#fff;">🎟️ Cuponera de Manu</h2>
+              <p id="globalCpnSummary" style="margin:0;font-size:0.9rem;color:#cbd5e1;">Consultando hoja de cálculo...</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" id="globalCpnRefreshBtn" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;border-radius:999px;padding:8px 14px;font-size:0.82rem;font-weight:600;cursor:pointer;">🔄 Actualizar</button>
+              <button type="button" id="globalCpnCloseBtn" style="background:rgba(248,113,113,0.16);border:1px solid rgba(248,113,113,0.4);color:#fecaca;border-radius:999px;padding:8px 14px;font-size:0.82rem;font-weight:600;cursor:pointer;">✕ Cerrar</button>
+            </div>
+          </div>
+          <div id="globalCpnList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;"></div>
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.style.display = 'none';
+      });
+      document.getElementById('globalCpnCloseBtn').addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+      document.getElementById('globalCpnRefreshBtn').addEventListener('click', () => {
+        window.openGlobalCouponsModal();
+      });
+    }
+
+    modal.style.display = 'flex';
+    const summaryEl = document.getElementById('globalCpnSummary');
+    const listEl = document.getElementById('globalCpnList');
+
+    summaryEl.textContent = 'Sincronizando cupones raspados desde Google Sheets...';
+    listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:#94a3b8;">⏳ Cargando historial oficial de la cuponera...</div>`;
+
+    const sheetData = await fetchCouponsFromSheet();
+    if (!sheetData) {
+      summaryEl.textContent = 'No se pudo conectar con la hoja de cálculo en este momento.';
+      listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:#fca5a5;">Verifica tu conexión e intenta pulsar "Actualizar".</div>`;
+      return;
+    }
+
+    const items = Array.isArray(sheetData.unlockedCoupons) ? sheetData.unlockedCoupons : [];
+    const todayUsed = Number(sheetData.todayScratchedCount || 0);
+    const remainingTotal = Math.max(0, COUPONS_DECK.length - items.length);
+
+    summaryEl.innerHTML = `
+      <strong>${items.length}</strong> cupones raspados • <strong>${remainingTotal}</strong> restantes • Hoy: <strong>${todayUsed} / ${MAX_PER_DAY}</strong> usados
+    `;
+
+    if (items.length === 0) {
+      listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:#cbd5e1;">Aún no hay cupones raspados registrados en la hoja.</div>`;
+      return;
+    }
+
+    const reversed = [...items].reverse();
+    listEl.innerHTML = reversed.map((item, idx) => {
+      const deckMatch = findCouponInDeckByTitle(item.titulo);
+      const emoji = deckMatch ? deckMatch.emoji : '🎟️';
+      const desc = deckMatch ? deckMatch.desc : 'Cupón oficial registrado en la Cuponera del Infinito.';
+      const numLabel = item.numero || `#${String(items.length - idx).padStart(2, '0')}`;
+      const badgeColor = item.descargado
+        ? 'background:rgba(52,211,153,0.16);color:#6ee7b7;border:1px solid rgba(52,211,153,0.35);'
+        : 'background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);';
+      const statusText = item.descargado ? '✅ Descargado para canje' : '✨ Raspado (listo para canjear)';
+
+      return `
+        <article style="background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.22);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span style="font-size:1.5rem;">${emoji}</span>
+              <span style="font-size:0.76rem;font-weight:700;color:#d8b4fe;background:rgba(168,85,247,0.16);padding:4px 10px;border-radius:999px;">${numLabel} • ${item.categoria || 'Infinito'}</span>
+            </div>
+            <h4 style="margin:0 0 6px;font-size:1.02rem;color:#fff;">${item.titulo}</h4>
+            <p style="margin:0 0 10px;font-size:0.83rem;line-height:1.45;color:#cbd5e1;">${desc}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(148,163,184,0.16);padding-top:10px;">
+            <span style="display:inline-block;width:fit-content;font-size:0.74rem;font-weight:600;padding:3px 9px;border-radius:999px;${badgeColor}">${statusText}</span>
+            <span style="font-size:0.75rem;color:#94a3b8;">Raspado: ${item.fechaHora || item.fechaDia || 'Registrado'}</span>
+            <button type="button" class="global-cpn-dl-btn" data-gidx="${idx}" style="margin-top:2px;width:100%;padding:8px 12px;border-radius:12px;border:1px solid rgba(56,189,248,0.45);background:linear-gradient(135deg,rgba(14,165,233,0.24),rgba(168,85,247,0.24));color:#fff;font-size:0.82rem;font-weight:600;cursor:pointer;">
+              ⬇️ Ver / Descargar PNG
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.global-cpn-dl-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.gidx);
+        const item = reversed[idx];
+        const deckMatch = findCouponInDeckByTitle(item.titulo);
+        const numericTicket = Number(String(item.numero || '').replace(/\D/g, '')) || (items.length - idx);
+        const couponObj = deckMatch || {
+          id: numericTicket,
+          cat: item.categoria || 'Infinito ∞',
+          emoji: '🎟️',
+          title: item.titulo,
+          desc: 'Cupón oficial desbloqueado en la Cuponera del Infinito.'
+        };
+        generateCouponImage(couponObj, numericTicket, item.fechaDia || 'Registrado', false);
+      });
+    });
+  };
+
+  /* ================= PANEL INTERACTIVO EN CADA DÍA ================= */
+  const container = document.getElementById('infinityCouponsPanel');
+  if (!container) return;
+
+  let simulatedOffsetMs = 0;
+  let isSyncingFromSheet = !isPreviewMode;
+  let sheetUnlockedExtra = []; // Cupones en Sheets cuyo título no esté en COUPONS_DECK
 
   function getNow() {
     return Date.now() + simulatedOffsetMs;
@@ -179,6 +581,7 @@
   function getNextCouponCandidate() {
     const unlockedSet = new Set(state.u);
 
+    // Si el candidato pendiente ya fue desbloqueado en Sheets, descartarlo
     if (state.p !== null && !unlockedSet.has(state.p)) {
       const existing = COUPONS_DECK.find((item) => item.id === state.p);
       if (existing) return existing;
@@ -191,6 +594,75 @@
     state.p = randomPick.id;
     saveState(state);
     return randomPick;
+  }
+
+  async function syncWithGoogleSheet() {
+    if (isPreviewMode) {
+      isSyncingFromSheet = false;
+      renderAll();
+      return;
+    }
+
+    isSyncingFromSheet = true;
+    renderAll();
+
+    const sheetData = await fetchCouponsFromSheet();
+    isSyncingFromSheet = false;
+
+    if (sheetData && Array.isArray(sheetData.unlockedCoupons)) {
+      syncDailyRollover();
+      const mergedIds = [];
+      const mergedSeen = new Set();
+      const extras = [];
+
+      // 1. Primero respetamos el orden cronológico de todos los cupones en la hoja
+      sheetData.unlockedCoupons.forEach((item) => {
+        const match = findCouponInDeckByTitle(item.titulo);
+        if (match) {
+          if (!mergedSeen.has(match.id)) {
+            mergedSeen.add(match.id);
+            mergedIds.push(match.id);
+          }
+          state.t[match.id] = formatShortFromSheet(item);
+        } else if (item.titulo) {
+          extras.push(item);
+        }
+      });
+
+      // 2. Añadimos cualquier cupón local reciente que aún no hubiera terminado de reflejarse
+      state.u.forEach((localId) => {
+        if (!mergedSeen.has(localId)) {
+          mergedSeen.add(localId);
+          mergedIds.push(localId);
+        }
+      });
+
+      state.u = mergedIds;
+      sheetUnlockedExtra = extras;
+
+      // Si el cupón pendiente de raspar ya salió en la hoja, forzamos elegir otro nuevo
+      if (state.p !== null && mergedSeen.has(state.p)) {
+        state.p = null;
+      }
+
+      // 3. Sincronizamos el contador diario de hoy con la hoja
+      const sheetTodayCount = Number(sheetData.todayScratchedCount || 0);
+      if (sheetTodayCount > state.c) {
+        state.c = sheetTodayCount;
+      }
+
+      // Reconstruir el temporizador de 6h si hoy lleva 1 raspado y no estaba en memoria local
+      if (state.c === 1 && Array.isArray(sheetData.todayUnlocked) && sheetData.todayUnlocked.length > 0) {
+        const firstTodayTs = parseSheetDateTimeCO(sheetData.todayUnlocked[0].fechaHora);
+        if (firstTodayTs && (!state.n || state.n < firstTodayTs)) {
+          state.n = firstTodayTs + COOLDOWN_MS;
+        }
+      }
+
+      saveState(state);
+    }
+
+    renderAll();
   }
 
   container.innerHTML = `
@@ -208,7 +680,7 @@
           <span>Cupos de hoy:</span>
           <span class="status-badge-count" id="cpnDailyBadge">0 / 2 usados</span>
         </div>
-        <div class="status-timer-box" id="cpnStatusTimer">Listo para raspar ✦</div>
+        <div class="status-timer-box" id="cpnStatusTimer">Sincronizando ✦</div>
       </div>
 
       <div class="coupon-unlock-arena" id="cpnUnlockArena"></div>
@@ -230,20 +702,9 @@
         </div>
       ` : ''}
     </section>
-
-    <div class="coupon-modal-backdrop" id="cpnImageModal" role="dialog" aria-modal="true">
-      <div class="coupon-modal-card">
-        <img id="cpnModalImg" class="coupon-modal-preview-img" alt="Cupón oficial para descargar" />
-        <p class="coupon-modal-hint">
-          Si estás en celular o dentro de WhatsApp, también puedes mantener presionada la imagen para guardarla o enviarla directo.
-        </p>
-        <div class="coupon-modal-actions">
-          <button type="button" class="modal-primary-btn" id="cpnModalDownloadBtn">⬇️ Guardar / Compartir PNG</button>
-          <button type="button" class="modal-close-btn" id="cpnModalCloseBtn">Cerrar</button>
-        </div>
-      </div>
-    </div>
   `;
+
+  ensureSharedImageModal();
 
   const dailyBadge = document.getElementById('cpnDailyBadge');
   const statusTimer = document.getElementById('cpnStatusTimer');
@@ -251,190 +712,7 @@
   const walletCount = document.getElementById('cpnWalletCount');
   const walletGrid = document.getElementById('cpnWalletGrid');
 
-  const imageModal = document.getElementById('cpnImageModal');
-  const modalImg = document.getElementById('cpnModalImg');
-  const modalDownloadBtn = document.getElementById('cpnModalDownloadBtn');
-  const modalCloseBtn = document.getElementById('cpnModalCloseBtn');
-
-  let currentModalBlob = null;
-  let currentModalDataUrl = '';
-  let currentModalFilename = 'cupon-infinito.png';
   let activeScratchCouponId = null;
-
-  modalCloseBtn.addEventListener('click', () => imageModal.classList.remove('open'));
-  imageModal.addEventListener('click', (e) => {
-    if (e.target === imageModal) imageModal.classList.remove('open');
-  });
-
-  modalDownloadBtn.addEventListener('click', async () => {
-    if (currentModalBlob && navigator.canShare && navigator.share) {
-      try {
-        const file = new File([currentModalBlob], currentModalFilename, { type: 'image/png' });
-        if (navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: 'Cupón Oficial del Infinito ∞',
-            text: '¡Vengo a cobrar este cupón! ∞'
-          });
-          return;
-        }
-      } catch (err) {}
-    }
-
-    if (currentModalDataUrl) {
-      const a = document.createElement('a');
-      a.href = currentModalDataUrl;
-      a.download = currentModalFilename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  });
-
-  function generateCouponImage(coupon, indexNumber, unlockedLabel) {
-    // 3. Registra en Google Sheets cuando descarga el cupón para cobrártelo
-    notifyCouponSheet('Descargado para Canje', coupon, indexNumber);
-
-    const canvas = document.createElement('canvas');
-    canvas.width = 900;
-    canvas.height = 520;
-    const ctx = canvas.getContext('2d');
-
-    const bg = ctx.createLinearGradient(0, 0, 900, 520);
-    bg.addColorStop(0, '#050918');
-    bg.addColorStop(0.5, '#101938');
-    bg.addColorStop(1, '#221042');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 900, 520);
-
-    const glow1 = ctx.createRadialGradient(140, 100, 10, 140, 100, 260);
-    glow1.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
-    glow1.addColorStop(1, 'rgba(56, 189, 248, 0)');
-    ctx.fillStyle = glow1;
-    ctx.fillRect(0, 0, 900, 520);
-
-    const glow2 = ctx.createRadialGradient(780, 420, 10, 780, 420, 280);
-    glow2.addColorStop(0, 'rgba(192, 132, 252, 0.25)');
-    glow2.addColorStop(1, 'rgba(192, 132, 252, 0)');
-    ctx.fillStyle = glow2;
-    ctx.fillRect(0, 0, 900, 520);
-
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 4;
-    roundRect(ctx, 24, 24, 852, 472, 28);
-    ctx.stroke();
-
-    ctx.strokeStyle = 'rgba(216, 180, 254, 0.45)';
-    ctx.lineWidth = 1.5;
-    roundRect(ctx, 38, 38, 824, 444, 20);
-    ctx.stroke();
-
-    ctx.fillStyle = '#38bdf8';
-    ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(`CUPÓN OFICIAL DEL INFINITO ∞  •  N° ${String(indexNumber).padStart(2, '0')}`, 68, 84);
-
-    ctx.fillStyle = '#d8b4fe';
-    ctx.textAlign = 'right';
-    ctx.fillText(coupon.cat.toUpperCase(), 832, 84);
-
-    ctx.beginPath();
-    ctx.arc(145, 225, 64, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#38bdf8';
-    ctx.stroke();
-
-    ctx.font = '64px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(coupon.emoji, 145, 228);
-
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 34px "Cinzel", Georgia, serif';
-    wrapCanvasText(ctx, coupon.title, 240, 195, 590, 40);
-
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '400 22px "Plus Jakarta Sans", sans-serif';
-    wrapCanvasText(ctx, coupon.desc, 240, 265, 590, 31);
-
-    ctx.save();
-    ctx.setLineDash([10, 8]);
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(68, 395);
-    ctx.lineTo(832, 395);
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.fillStyle = '#7dd3fc';
-    ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText('VÁLIDO PARA: MANU', 68, 442);
-
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(`DESBLOQUEADO: ${unlockedLabel.toUpperCase()}`, 450, 442);
-
-    ctx.fillStyle = '#e9d5ff';
-    ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText('EMISOR: PEDRO ∞', 832, 442);
-
-    currentModalDataUrl = canvas.toDataURL('image/png');
-    currentModalFilename = `cupon-infinito-${String(indexNumber).padStart(2, '0')}.png`;
-    modalImg.src = currentModalDataUrl;
-
-    canvas.toBlob((blob) => {
-      currentModalBlob = blob;
-    }, 'image/png');
-
-    const link = document.createElement('a');
-    link.href = currentModalDataUrl;
-    link.download = currentModalFilename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    imageModal.classList.add('open');
-  }
-
-  function roundRect(ctx, x, y, width, height, radius) {
-    ctx.beginPath();
-    ctx.moveTo(x + radius, y);
-    ctx.lineTo(x + width - radius, y);
-    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-    ctx.lineTo(x + width, y + height - radius);
-    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-    ctx.lineTo(x + radius, y + height);
-    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-    ctx.lineTo(x, y + radius);
-    ctx.quadraticCurveTo(x, y, x + radius, y);
-    ctx.closePath();
-  }
-
-  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = text.split(' ');
-    let line = '';
-    let currentY = y;
-    for (let n = 0; n < words.length; n++) {
-      const testLine = line + words[n] + ' ';
-      const metrics = ctx.measureText(testLine);
-      if (metrics.width > maxWidth && n > 0) {
-        ctx.fillText(line.trim(), x, currentY);
-        line = words[n] + ' ';
-        currentY += lineHeight;
-      } else {
-        line = testLine;
-      }
-    }
-    ctx.fillText(line.trim(), x, currentY);
-  }
 
   function finalizeCouponUnlock(coupon) {
     if (!coupon) return;
@@ -458,7 +736,6 @@
     activeScratchCouponId = null;
     saveState(state);
 
-    // 4. Registra en Google Sheets apenas termina de raspar el cupón
     const ticketNum = state.u.indexOf(coupon.id) + 1;
     notifyCouponSheet('Desbloqueado (Raspado)', coupon, ticketNum);
 
@@ -567,6 +844,18 @@
   }
 
   function renderUnlockArena() {
+    if (isSyncingFromSheet) {
+      statusTimer.textContent = 'Sincronizando cuponera ✦';
+      unlockArena.innerHTML = `
+        <div class="cooldown-lock-card">
+          <span class="cooldown-lock-icon">⏳</span>
+          <h3 class="cooldown-lock-title">Verificando tus cupones de hoy...</h3>
+          <p class="cooldown-lock-sub">Consultando tus cupones ya reclamados para no repetir ninguno ✨</p>
+        </div>
+      `;
+      return;
+    }
+
     syncDailyRollover();
     const now = getNow();
     const remainingCount = getRemainingDeck().length;
@@ -649,22 +938,23 @@
 
   function renderWallet() {
     const remainingCount = getRemainingDeck().length;
-    walletCount.textContent = `${state.u.length} ${state.u.length === 1 ? 'usado' : 'usados'} • ${remainingCount} restantes`;
+    const totalUsed = state.u.length + sheetUnlockedExtra.length;
+    walletCount.textContent = `${totalUsed} ${totalUsed === 1 ? 'usado' : 'usados'} • ${remainingCount} restantes`;
 
-    if (state.u.length === 0) {
+    if (totalUsed === 0) {
       walletGrid.innerHTML = `
         <div class="wallet-empty-msg">
-          Aún no has raspado tu primer cupón de hoy. Desliza tu dedo arriba para desbloquearlo ✦
+          Aún no has raspado tu primer cupón. Desliza tu dedo arriba para desbloquearlo ✦
         </div>
       `;
       return;
     }
 
     const reversedIds = [...state.u].reverse();
-    walletGrid.innerHTML = reversedIds.map((id) => {
+    const deckCardsHtml = reversedIds.map((id) => {
       const cpn = COUPONS_DECK.find((item) => item.id === id) || COUPONS_DECK[0];
       const ticketNum = state.u.indexOf(id) + 1;
-      const unlockedLabel = state.t[id] || 'Hoy';
+      const unlockedLabel = state.t[id] || 'Registrado';
 
       return `
         <article class="coupon-ticket-item">
@@ -686,13 +976,53 @@
       `;
     }).join('');
 
-    walletGrid.querySelectorAll('.download-coupon-btn').forEach((btn) => {
+    const extraCardsHtml = [...sheetUnlockedExtra].reverse().map((ext, i) => {
+      const ticketNum = state.u.length + sheetUnlockedExtra.length - i;
+      return `
+        <article class="coupon-ticket-item">
+          <div>
+            <div class="coupon-ticket-top">
+              <span class="coupon-ticket-emoji">🎟️</span>
+              <span class="coupon-ticket-num">Cupón #${String(ticketNum).padStart(2, '0')}</span>
+            </div>
+            <h4 class="coupon-ticket-name">${ext.titulo}</h4>
+            <p class="coupon-ticket-desc">${ext.categoria || 'Cupón oficial desbloqueado'}</p>
+          </div>
+          <div class="coupon-ticket-footer">
+            <span class="coupon-unlocked-date">Desbloqueado: ${formatShortFromSheet(ext)}</span>
+            <button type="button" class="download-coupon-btn" data-ext-idx="${i}" data-dl-num="${ticketNum}">
+              ⬇️ Descargar imagen PNG
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    walletGrid.innerHTML = deckCardsHtml + extraCardsHtml;
+
+    walletGrid.querySelectorAll('.download-coupon-btn[data-dl-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = Number(btn.dataset.dlId);
         const num = Number(btn.dataset.dlNum);
         const cpn = COUPONS_DECK.find((item) => item.id === id) || COUPONS_DECK[0];
         const label = state.t[id] || formatShortDate(getNow());
-        generateCouponImage(cpn, num, label);
+        generateCouponImage(cpn, num, label, true);
+      });
+    });
+
+    const reversedExtras = [...sheetUnlockedExtra].reverse();
+    walletGrid.querySelectorAll('.download-coupon-btn[data-ext-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ext = reversedExtras[Number(btn.dataset.extIdx)];
+        const num = Number(btn.dataset.dlNum);
+        const cpnObj = {
+          id: num,
+          cat: ext.categoria || 'Infinito ∞',
+          emoji: '🎟️',
+          title: ext.titulo,
+          desc: 'Cupón oficial desbloqueado en el Calendario del Infinito.'
+        };
+        generateCouponImage(cpnObj, num, formatShortFromSheet(ext), true);
       });
     });
   }
@@ -703,6 +1033,7 @@
   }
 
   setInterval(() => {
+    if (isSyncingFromSheet) return;
     const rolledOver = syncDailyRollover();
     if (rolledOver) {
       renderAll();
@@ -746,5 +1077,5 @@
     });
   }
 
-  renderAll();
+  syncWithGoogleSheet();
 })();
