@@ -5,6 +5,16 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-13-dia12-polygraph',
+    date: '13 Dic • Hoy',
+    category: 'mejora',
+    title: 'Nueva actividad en el Día 12: Polígrafo Winchester 🕵️‍♂️',
+    message: 'Se añadió el detector de verdad de los Hombres de Letras con medidor EMF y modo libre para poner a prueba cualquier excusa.',
+    link: 'dias/dia-12.html',
+    linkText: 'Probar polígrafo →',
+    highlightDay: '12'
+  },
+  {
     id: 'notif-2026-12-13-dia12',
     date: '13 Dic • Hoy',
     category: 'dia',
