@@ -951,6 +951,333 @@
       border-color: #fbbf24;
     }
 
+    /* ================= ACTIVIDAD 3: 11:58 PM — BUCLE DE 4 DECISIONES ================= */
+    .loop-section {
+      border-color: rgba(129, 140, 248, 0.36);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.84),
+        0 0 42px rgba(99, 102, 241, 0.22);
+    }
+
+    .loop-eyebrow {
+      color: #a5b4fc;
+      border-color: rgba(165, 180, 252, 0.35);
+    }
+
+    .loop-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--d12-border);
+      margin-bottom: 18px;
+    }
+
+    .loop-clock-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .loop-digital-clock {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: rgba(5, 8, 18, 0.92);
+      border: 1px solid rgba(165, 180, 252, 0.4);
+      color: #c7d2fe;
+      box-shadow: inset 0 0 12px rgba(99, 102, 241, 0.25);
+    }
+
+    .loop-digital-clock.midnight {
+      color: #34d399;
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.3);
+    }
+
+    .loop-turn-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .loop-pocket-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    .pocket-slot {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      color: #cbd5e1;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .pocket-slot.filled {
+      border-style: solid;
+      border-color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.2);
+      color: #ffffff;
+    }
+
+    .loop-diorama-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(165, 180, 252, 0.28);
+      background: #060914;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85), 0 14px 32px rgba(0, 0, 0, 0.65);
+      margin-bottom: 16px;
+    }
+
+    #loopRoomCanvas {
+      width: 100%;
+      height: 255px;
+      display: block;
+    }
+
+    .loop-state-pills {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .room-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 9, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      backdrop-filter: blur(4px);
+    }
+
+    .loop-narrative-box {
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: rgba(11, 16, 34, 0.92);
+      border: 1px solid rgba(165, 180, 252, 0.24);
+      text-align: left;
+      margin-bottom: 16px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .loop-narrative-step {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #a5b4fc;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .loop-narrative-text {
+      font-size: 0.92rem;
+      color: #f1f5f9;
+      line-height: 1.55;
+    }
+
+    .loop-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    .loop-action-btn {
+      appearance: none;
+      text-align: left;
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: var(--d12-card);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .loop-action-btn:hover {
+      transform: translateY(-2px);
+      border-color: #a5b4fc;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(129, 140, 248, 0.15);
+    }
+
+    .loop-action-btn.special-unlock {
+      border-color: #34d399;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(79, 70, 229, 0.25));
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.28);
+    }
+
+    .loop-action-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .loop-action-sub {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    /* Desenlace del bucle actual */
+    .loop-ending-reveal {
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(15, 22, 48, 0.96), rgba(28, 16, 54, 0.96));
+      border: 1.5px solid #a5b4fc;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75), 0 0 30px rgba(129, 140, 248, 0.28);
+      text-align: left;
+      margin-bottom: 22px;
+      display: none;
+      animation: revealBlend 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .loop-ending-reveal.visible {
+      display: block;
+    }
+
+    .loop-ending-reveal.is-secret {
+      border-color: #34d399;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8), 0 0 34px rgba(52, 211, 153, 0.3);
+    }
+
+    .day12-capsule-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(5, 9, 20, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day12-capsule-box strong {
+      font-size: 0.84rem;
+      color: #6ee7b7;
+      letter-spacing: 0.5px;
+    }
+
+    .day12-capsule-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* Álbum de los 4 finales */
+    .endings-album-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .endings-album-header strong {
+      font-family: var(--font-display, 'Cinzel', serif);
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .endings-album-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .ending-album-card {
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(10, 14, 28, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .ending-album-card.unlocked {
+      border-color: rgba(165, 180, 252, 0.45);
+      cursor: pointer;
+    }
+
+    .ending-album-card.unlocked:hover {
+      transform: translateY(-2px);
+      border-color: #a5b4fc;
+    }
+
+    .ending-album-card.secret-card.unlocked {
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .ending-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .ending-album-card.unlocked .ending-card-top {
+      color: #a5b4fc;
+    }
+
+    .ending-album-card.secret-card.unlocked .ending-card-top {
+      color: #34d399;
+    }
+
+    .ending-card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .ending-card-hint {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
     @media (max-width: 820px) {
       .alchemy-workspace {
         grid-template-columns: 1fr;
@@ -970,7 +1297,9 @@
     }
 
     @media (max-width: 560px) {
-      .essences-grid {
+      .essences-grid,
+      .loop-actions-grid,
+      .endings-album-grid {
         grid-template-columns: 1fr;
       }
       .d12-section {
@@ -978,6 +1307,9 @@
       }
       .poly-cases-tabs {
         grid-template-columns: repeat(3, 1fr);
+      }
+      #loopRoomCanvas {
+        height: 220px;
       }
     }
   </style>
@@ -1204,6 +1536,69 @@
         </div>
         <div class="d12-status-msg" id="freeTestSaveStatus" style="color:#fde68a;"></div>
       </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 3: 11:58 PM — BUCLE DE 4 DECISIONES
+         =================================================================== -->
+    <section class="d12-section loop-section" aria-label="11:58 PM Bucle de 4 Decisiones">
+      <div style="text-align:center;">
+        <span class="d12-eyebrow loop-eyebrow">Actividad 03 • Efecto Mariposa Nocturno</span>
+        <h2 class="d12-heading">11:58 PM: Bucle de 4 Decisiones</h2>
+        <p class="d12-lead">
+          Quedan <strong>dos minutos</strong> para medianoche y cada acción avanza el reloj <strong>30 segundos</strong>. Lo que cambies en la habitación altera lo que aparece en el siguiente turno.
+        </p>
+      </div>
+
+      <div class="loop-topbar">
+        <div class="loop-clock-group">
+          <span class="loop-digital-clock" id="loopClockDisplay">11:58:00 PM</span>
+          <span class="loop-turn-badge" id="loopTurnLabel">Turno 1 de 4</span>
+        </div>
+
+        <div class="loop-pocket-bar">
+          <span>Bolsillo:</span>
+          <span class="pocket-slot" id="pocketSlot1">Vacío</span>
+          <span class="pocket-slot" id="pocketSlot2">Vacío</span>
+          <button type="button" class="d12-chip-btn" id="resetLoopBtn">↺ Reiniciar a 11:58 PM</button>
+        </div>
+      </div>
+
+      <!-- Diorama Interactivo de la Habitación -->
+      <div class="loop-diorama-wrap">
+        <canvas id="loopRoomCanvas" aria-label="Escena interactiva de la habitación a las 11:58 PM"></canvas>
+        <div class="loop-state-pills" id="loopStatePills"></div>
+      </div>
+
+      <!-- Bitácora narrativa del turno actual -->
+      <div class="loop-narrative-box">
+        <span class="loop-narrative-step" id="loopStepCaption">ESTADO INICIAL • 11:58:00 PM</span>
+        <p class="loop-narrative-text" id="loopNarrativeText">
+          La habitación está en calma bajo la luz cálida de la lámpara. Afuera llueve despacio contra el vidrio cerrado y tienes los audífonos puestos.
+        </p>
+      </div>
+
+      <!-- 4 Opciones físicas del turno -->
+      <div class="loop-actions-grid" id="loopActionsGrid"></div>
+
+      <!-- Desenlace al marcar 00:00:00 AM -->
+      <div class="loop-ending-reveal" id="loopEndingReveal">
+        <div class="result-header">
+          <span class="result-code" id="loopEndingBadge" style="color:#a5b4fc;">FINAL DESBLOQUEADO</span>
+          <button type="button" class="d12-chip-btn" id="replayFromEndingBtn">↺ Probar otra combinación</button>
+        </div>
+        <h3 class="result-title" id="loopEndingTitle">Desenlace</h3>
+        <p class="result-story" id="loopEndingStory"></p>
+        <div id="loopSecretCapsuleMount"></div>
+        <div class="d12-status-msg" id="loopSaveStatus" style="color:#c7d2fe;"></div>
+      </div>
+
+      <!-- Álbum de los 4 Finales -->
+      <div class="endings-album-header">
+        <strong>Álbum de Finales del Bucle</strong>
+        <span class="note-pill" id="endingsCountBadge">0 / 4 descubiertos</span>
+      </div>
+      <div class="endings-album-grid" id="endingsAlbumGrid"></div>
     </section>
 
     <!-- CUPONERA OFICIAL DEL CALENDARIO -->
@@ -1743,7 +2138,6 @@
       // =========================================================================
       const polySectionEl = document.getElementById('polySection');
 
-      // Respaldo automático por si el archivo de fondo se guardó con otra extensión
       (function resolveSupernaturalBg() {
         const candidates = [
           '../assets/img/supernatural.avif',
@@ -1816,7 +2210,6 @@
       const SCAN_DURATION_MS = 2100;
       let scanRafId = null;
 
-      // Estado físico del galvanómetro y papel continuo
       let needleCurrent = 8;
       let needleVelocity = 0;
       let needleTarget = 8;
@@ -2062,7 +2455,6 @@
         bonus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
 
-      // Analizador inteligente de Modo Libre
       function evaluateCustomStatement(text) {
         const lower = text.toLowerCase();
         if (/dormir|temprano|sueño|descansar|madrugada/.test(lower)) {
@@ -2144,9 +2536,6 @@
           : '✓ Prueba guardada en este navegador.';
       });
 
-      // =========================================================================
-      // CANVAS DEL POLÍGRAFO (GALVANÓMETRO + ROLLO DE PAPEL CONTINUO)
-      // =========================================================================
       const polyCanvas = document.getElementById('polygraphCanvas');
       const pCtx = polyCanvas.getContext('2d');
       const bpmHudEl = document.getElementById('telemetryBpm');
@@ -2205,7 +2594,6 @@
           ? { x: 10, y: h * 0.54, w: w - 20, h: h * 0.42 }
           : { x: w * 0.44, y: 10, w: w * 0.55 - 10, h: h - 20 };
 
-        // ---- 1. INSTRUMENTO GALVANÓMETRO ----
         pCtx.fillStyle = '#0d111a';
         pCtx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
         pCtx.lineWidth = 1.2;
@@ -2262,7 +2650,6 @@
         pCtx.textAlign = 'center';
         pCtx.fillText(`TENSIÓN: ${Math.round(needleCurrent)}%`, dCx, dialBox.y + 18);
 
-        // ---- 2. ROLLO DE PAPEL CONTINUO ----
         pCtx.fillStyle = '#f3ede0';
         pCtx.beginPath();
         pCtx.roundRect(paperBox.x, paperBox.y, paperBox.w, paperBox.h, 12);
@@ -2325,10 +2712,645 @@
         requestAnimationFrame(renderPolygraph);
       }
 
-      // Inicialización de ambos módulos
+      // =========================================================================
+      // ACTIVIDAD 3: 11:58 PM — BUCLE DE 4 DECISIONES (SIN AUDIO)
+      // =========================================================================
+      const LOOP_CLOCK_TIMES = [
+        '11:58:00 PM',
+        '11:58:30 PM',
+        '11:59:00 PM',
+        '11:59:30 PM',
+        '00:00:00 AM'
+      ];
+
+      const LOOP_ENDINGS = {
+        'final-01': {
+          id: 'final-01',
+          code: 'FINAL 01 • EL REFUGIO',
+          title: 'Noche en Calma',
+          hint: 'Mantén la calidez del cuarto sin abrir los secretos ocultos antes de las 00:00.',
+          story:
+            'El reloj marca las 00:00:00 AM mientras la lluvia sigue cayendo tranquila tras el vidrio. No todas las noches son para descifrar enigmas: a veces el mejor cierre del día es bajarle al ruido del mundo, quedarse en un lugar tibio y descansar sin prisa.',
+          isSecret: false
+        },
+        'final-02': {
+          id: 'final-02',
+          code: 'FINAL 02 • RUTA ATMOSFÉRICA',
+          title: 'Carta Traída por el Viento',
+          hint: 'Deja entrar el aire frío por la ventana y lee la nota que el viento destapa.',
+          story:
+            'Con la cortina moviéndose por la brisa helada de medianoche, terminas de leer el papel doblado con tinta ligeramente corrida por la humedad: “Quien presta atención a los detalles pequeños siempre encuentra más de lo que esperaba. Guarda esta pista para la segunda mitad del calendario”.',
+          isSecret: false
+        },
+        'final-03': {
+          id: 'final-03',
+          code: 'FINAL 03 • RUTA DE PERCEPCIÓN',
+          title: 'Lo que Brilla a Oscuras',
+          hint: 'Apaga la luz artificial y quítate los audífonos para percibir el cuarto en silencio.',
+          story:
+            'Sin lámpara ni música distrayendo los sentidos, los trazos fosforescentes de la pared se alinean justo cuando el reloj cambia a las 00:00:00 AM, dibujando una constelación tenue sobre el escritorio. Hay cosas que solo se vuelven evidentes cuando apagas el ruido.',
+          isSecret: false
+        },
+        'final-04': {
+          id: 'final-04',
+          code: 'FINAL 04 • FINAL SECRETO ∞',
+          title: 'La Cerradura de Medianoche',
+          hint: 'Combina las 3 pistas físicas (abrigo, viento y oscuridad) para girar la llave en el último turno.',
+          story:
+            'A las 11:59:59 PM, la llave de bronce encaja en la ranura oculta guiada por el brillo fosforescente y cede con un clic limpio. El compartimento secreto del escritorio se abre justo a medianoche revelando tu registro completo del Día 12.',
+          isSecret: true
+        }
+      };
+
+      const discoveredEndings = new Set(
+        JSON.parse(localStorage.getItem('d12_bucle_finales') || '[]')
+      );
+
+      const loopState = {
+        turn: 0,
+        lampOn: true,
+        windowOpen: false,
+        headphonesOn: true,
+        coatChecked: false,
+        hasKey: false,
+        hasNote: false,
+        inspectedWall: false,
+        secretOpened: false,
+        narrativeStep: 'ESTADO INICIAL • 11:58:00 PM',
+        narrativeText:
+          'La habitación está en calma bajo la luz cálida de la lámpara. Afuera llueve despacio contra el vidrio cerrado y tienes los audífonos puestos.'
+      };
+
+      const loopClockDisplayEl = document.getElementById('loopClockDisplay');
+      const loopTurnLabelEl = document.getElementById('loopTurnLabel');
+      const pocketSlot1El = document.getElementById('pocketSlot1');
+      const pocketSlot2El = document.getElementById('pocketSlot2');
+      const loopStatePillsEl = document.getElementById('loopStatePills');
+      const loopStepCaptionEl = document.getElementById('loopStepCaption');
+      const loopNarrativeTextEl = document.getElementById('loopNarrativeText');
+      const loopActionsGridEl = document.getElementById('loopActionsGrid');
+      const loopEndingRevealEl = document.getElementById('loopEndingReveal');
+      const endingsAlbumGridEl = document.getElementById('endingsAlbumGrid');
+      const endingsCountBadgeEl = document.getElementById('endingsCountBadge');
+
+      function resetLoopState() {
+        loopState.turn = 0;
+        loopState.lampOn = true;
+        loopState.windowOpen = false;
+        loopState.headphonesOn = true;
+        loopState.coatChecked = false;
+        loopState.hasKey = false;
+        loopState.hasNote = false;
+        loopState.inspectedWall = false;
+        loopState.secretOpened = false;
+        loopState.narrativeStep = 'ESTADO INICIAL • 11:58:00 PM';
+        loopState.narrativeText =
+          'La habitación está en calma bajo la luz cálida de la lámpara. Afuera llueve despacio contra el vidrio cerrado y tienes los audífonos puestos.';
+        loopEndingRevealEl.classList.remove('visible', 'is-secret');
+        renderLoopUI();
+      }
+
+      function getAvailableLoopActions() {
+        const actions = [];
+
+        // 1. Lámpara / Trazos fosforescentes
+        if (loopState.lampOn) {
+          actions.push({
+            title: '💡 Apagar la lámpara del escritorio',
+            sub: 'Dejar la habitación en penumbra azulada nocturna.',
+            run: () => {
+              loopState.lampOn = false;
+              loopState.narrativeText =
+                'Apagas la lámpara. En la oscuridad aparecen trazos fosforescentes ocultos en la pared y una marca brillante sobre el borde del escritorio.';
+            }
+          });
+        } else if (!loopState.inspectedWall) {
+          actions.push({
+            title: '✨ Seguir los trazos fosforescentes',
+            sub: 'Descifrar el mensaje que solo se ve a oscuras.',
+            run: () => {
+              loopState.inspectedWall = true;
+              loopState.narrativeText =
+                'El mensaje luminoso en la pared dice: “Cuando el aire frío despeje la mesa y el abrigo entregue su llave, gira el bronce en la oscuridad”.';
+            }
+          });
+        } else {
+          actions.push({
+            title: '💡 Volver a encender la lámpara',
+            sub: 'Regresar la luz cálida sobre el escritorio.',
+            run: () => {
+              loopState.lampOn = true;
+              loopState.narrativeText =
+                'La luz ámbar vuelve a llenar el escritorio y las marcas fosforescentes desaparecen por completo.';
+            }
+          });
+        }
+
+        // 2. Ventana / Viento / Nota doblada
+        if (!loopState.windowOpen) {
+          actions.push({
+            title: '🪟 Abrir la ventana al aire frío',
+            sub: 'Dejar entrar la brisa nocturna y mover las hojas de la mesa.',
+            run: () => {
+              loopState.windowOpen = true;
+              loopState.narrativeText =
+                'Abres la ventana y entra una ráfaga helada. El viento aparta los papeles sueltos del escritorio, dejando a la vista una nota doblada y una ranura oculta en la madera.';
+            }
+          });
+        } else if (!loopState.hasNote) {
+          actions.push({
+            title: '✉️ Recoger y leer la nota doblada',
+            sub: 'Tomar el papel que el viento destapó sobre la mesa.',
+            run: () => {
+              loopState.hasNote = true;
+              loopState.narrativeText =
+                'Guardas la nota en tu bolsillo. Está escrita a mano: “A veces basta abrir una ventana para notar lo que siempre estuvo ahí”.';
+            }
+          });
+        } else {
+          actions.push({
+            title: '🪟 Cerrar la ventana',
+            sub: 'Resguardar el cuarto del viento y la lluvia.',
+            run: () => {
+              loopState.windowOpen = false;
+              loopState.narrativeText =
+                'Cierras el vidrio. La cortina vuelve a quedarse quieta y el cuarto recupera su silencio tibio.';
+            }
+          });
+        }
+
+        // 3. Audífonos / Percepción del entorno
+        if (loopState.headphonesOn) {
+          actions.push({
+            title: '🎧 Quitarse los audífonos',
+            sub: 'Dejarlos sobre la mesa y escuchar el cuarto en silencio.',
+            run: () => {
+              loopState.headphonesOn = false;
+              loopState.narrativeText = loopState.windowOpen
+                ? 'Te quitas los audífonos. En el silencio notas el tic-tac exacto del reloj y un leve clic metálico proveniente de la ranura oculta del escritorio.'
+                : 'Dejas los audífonos sobre la mesa. El aislamiento desaparece y ahora percibes hasta el más mínimo detalle de la habitación.';
+            }
+          });
+        } else {
+          actions.push({
+            title: '🎧 Volver a ponerse los audífonos',
+            sub: 'Aislarte otra vez en tu propia frecuencia.',
+            run: () => {
+              loopState.headphonesOn = true;
+              loopState.narrativeText =
+                'Vuelves a ponerte los audífonos; el mundo exterior se atenúa mientras los segundos siguen avanzando.';
+            }
+          });
+        }
+
+        // 4. Abrigo / Llave / Cerradura Secreta
+        if (loopState.hasKey && loopState.windowOpen && !loopState.lampOn) {
+          actions.push({
+            title: '🗝️ Encajar y girar la llave en la ranura oculta',
+            sub: 'Alinear el bronce con la guía fosforescente de la mesa.',
+            special: true,
+            run: () => {
+              loopState.secretOpened = true;
+              loopState.narrativeText =
+                'Guiada por el resplandor fosforescente en la madera despejada, giras la llave de bronce. El mecanismo interno cede justo antes de medianoche.';
+            }
+          });
+        } else if (!loopState.coatChecked) {
+          actions.push({
+            title: '🧥 Revisar los bolsillos del abrigo',
+            sub: 'Explorar el abrigo oscuro colgado en la silla.',
+            run: () => {
+              loopState.coatChecked = true;
+              loopState.hasKey = true;
+              loopState.narrativeText =
+                'En el bolsillo interior encuentras una llave pequeña de bronce frío con una etiqueta grabada: “12-∞”.';
+            }
+          });
+        } else {
+          actions.push({
+            title: '🔍 Probar la llave sobre el escritorio',
+            sub: 'Buscar dónde encaja la llave de bronce.',
+            run: () => {
+              if (!loopState.windowOpen) {
+                loopState.narrativeText =
+                  'Tanteas la superficie, pero los papeles sueltos cubren la madera; haría falta una ráfaga de viento para despejar la mesa.';
+              } else {
+                loopState.narrativeText =
+                  'Ves la ranura en la madera, pero con la lámpara encendida no logras distinguir la marca de alineación. Tal vez a oscuras brille.';
+              }
+            }
+          });
+        }
+
+        return actions;
+      }
+
+      function resolveLoopEnding() {
+        if (loopState.secretOpened) return LOOP_ENDINGS['final-04'];
+        if (loopState.hasNote) return LOOP_ENDINGS['final-02'];
+        if (!loopState.lampOn && !loopState.headphonesOn) return LOOP_ENDINGS['final-03'];
+        return LOOP_ENDINGS['final-01'];
+      }
+
+      function buildDay12CapsuleHTML() {
+        const formulaSaved =
+          localStorage.getItem('d12_alquimia_formula') ||
+          (lastDistilledSummary ? lastDistilledSummary : 'Aún sin destilar en Actividad 01');
+        const polySaved =
+          localStorage.getItem('d12_poligrafo_libre') ||
+          `${completedCases.size} / ${POLY_CASES.length} expedientes analizados`;
+
+        return `
+          <div class="day12-capsule-box">
+            <strong>✦ CÁPSULA SECRETA DEL DÍA 12 • REGISTRO COMPLETO</strong>
+            <ul class="day12-capsule-list">
+              <li><strong>Esencia Alquímica:</strong> ${formulaSaved}</li>
+              <li><strong>Polígrafo Winchester:</strong> ${polySaved}</li>
+              <li><strong>Bucle 11:58 PM:</strong> Cerradura de Medianoche abierta (${discoveredEndings.size} / 4 finales)</li>
+              <li><strong>Vale Nocturno Desbloqueado:</strong> Noche de clima frío, audífonos sin afanes y tu antojo favorito a domicilio.</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      async function triggerLoopEnding(endingObj) {
+        const isFirstTime = !discoveredEndings.has(endingObj.id);
+        discoveredEndings.add(endingObj.id);
+        localStorage.setItem('d12_bucle_finales', JSON.stringify(Array.from(discoveredEndings)));
+
+        document.getElementById('loopEndingBadge').textContent = endingObj.code;
+        document.getElementById('loopEndingBadge').style.color = endingObj.isSecret ? '#34d399' : '#a5b4fc';
+        document.getElementById('loopEndingTitle').textContent = endingObj.title;
+        document.getElementById('loopEndingStory').textContent = endingObj.story;
+
+        const capsuleMount = document.getElementById('loopSecretCapsuleMount');
+        capsuleMount.innerHTML = endingObj.isSecret ? buildDay12CapsuleHTML() : '';
+
+        loopEndingRevealEl.classList.toggle('is-secret', endingObj.isSecret);
+        loopEndingRevealEl.classList.add('visible');
+        renderEndingsAlbum();
+
+        const statusEl = document.getElementById('loopSaveStatus');
+        if (isFirstTime || endingObj.isSecret) {
+          statusEl.textContent = 'Registrando desenlace del bucle...';
+          const summaryPayload = `${endingObj.code}: ${endingObj.title} (${discoveredEndings.size}/4 finales)`;
+          const ok =
+            typeof saveDayAnswer === 'function'
+              ? await saveDayAnswer('dia-12-bucle', 'Bucle 11:58 PM Día 12', summaryPayload)
+              : false;
+          statusEl.textContent = ok
+            ? '✓ Desenlace guardado en la nube.'
+            : '✓ Desenlace guardado en este navegador.';
+        } else {
+          statusEl.textContent = '✓ Final ya registrado en tu álbum.';
+        }
+      }
+
+      function renderEndingsAlbum() {
+        const allEndings = Object.values(LOOP_ENDINGS);
+        endingsCountBadgeEl.textContent = `${discoveredEndings.size} / ${allEndings.length} descubiertos`;
+        endingsAlbumGridEl.innerHTML = '';
+
+        allEndings.forEach((end) => {
+          const unlocked = discoveredEndings.has(end.id);
+          const card = document.createElement('div');
+          card.className =
+            'ending-album-card' +
+            (unlocked ? ' unlocked' : '') +
+            (end.isSecret ? ' secret-card' : '');
+
+          card.innerHTML = `
+            <div class="ending-card-top">
+              <span>${end.code}</span>
+              <span>${unlocked ? 'DESCUBIERTO ✓' : 'BLOQUEADO'}</span>
+            </div>
+            <div class="ending-card-title">${unlocked ? end.title : '???'}</div>
+            <div class="ending-card-hint">${unlocked ? end.story : `Pista: ${end.hint}`}</div>
+          `;
+
+          if (unlocked) {
+            card.addEventListener('click', () => {
+              document.getElementById('loopEndingBadge').textContent = end.code;
+              document.getElementById('loopEndingBadge').style.color = end.isSecret ? '#34d399' : '#a5b4fc';
+              document.getElementById('loopEndingTitle').textContent = end.title;
+              document.getElementById('loopEndingStory').textContent = end.story;
+              document.getElementById('loopSecretCapsuleMount').innerHTML = end.isSecret
+                ? buildDay12CapsuleHTML()
+                : '';
+              loopEndingRevealEl.classList.toggle('is-secret', end.isSecret);
+              loopEndingRevealEl.classList.add('visible');
+              loopEndingRevealEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+          }
+
+          endingsAlbumGridEl.appendChild(card);
+        });
+      }
+
+      function renderLoopUI() {
+        const timeStr = LOOP_CLOCK_TIMES[Math.min(loopState.turn, 4)];
+        loopClockDisplayEl.textContent = timeStr;
+        loopClockDisplayEl.classList.toggle('midnight', loopState.turn >= 4);
+
+        loopTurnLabelEl.textContent =
+          loopState.turn < 4 ? `Turno ${loopState.turn + 1} de 4` : 'Medianoche alcanzada';
+
+        // Inventario de bolsillo
+        const items = [];
+        if (loopState.hasKey) items.push('🗝️ Llave de bronce');
+        if (loopState.hasNote) items.push('✉️ Nota doblada');
+
+        pocketSlot1El.textContent = items[0] || 'Vacío';
+        pocketSlot1El.classList.toggle('filled', Boolean(items[0]));
+        pocketSlot2El.textContent = items[1] || 'Vacío';
+        pocketSlot2El.classList.toggle('filled', Boolean(items[1]));
+
+        // Etiquetas del estado físico del cuarto
+        loopStatePillsEl.innerHTML = `
+          <span class="room-tag">${loopState.lampOn ? '💡 Lámpara: Encendida' : '✨ Luz: Fosforescente'}</span>
+          <span class="room-tag">${loopState.windowOpen ? '🌬️ Ventana: Abierta' : '🌧️ Ventana: Cerrada'}</span>
+          <span class="room-tag">${loopState.headphonesOn ? '🎧 Audífonos: Puestos' : '🤫 Audífonos: En mesa'}</span>
+        `;
+
+        loopStepCaptionEl.textContent = loopState.narrativeStep;
+        loopNarrativeTextEl.textContent = loopState.narrativeText;
+
+        loopActionsGridEl.innerHTML = '';
+        if (loopState.turn < 4) {
+          const choices = getAvailableLoopActions();
+          choices.forEach((choice) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'loop-action-btn' + (choice.special ? ' special-unlock' : '');
+            btn.innerHTML = `
+              <span class="loop-action-title">${choice.title}</span>
+              <span class="loop-action-sub">${choice.sub}</span>
+            `;
+            btn.addEventListener('click', () => {
+              if (loopState.turn >= 4) return;
+              choice.run();
+              loopState.turn += 1;
+              const nextClock = LOOP_CLOCK_TIMES[loopState.turn];
+              loopState.narrativeStep = `ACCIÓN ${loopState.turn} DE 4 • RELOJ: ${nextClock}`;
+              renderLoopUI();
+
+              if (loopState.turn === 4) {
+                const ending = resolveLoopEnding();
+                triggerLoopEnding(ending);
+              }
+            });
+            loopActionsGridEl.appendChild(btn);
+          });
+        }
+      }
+
+      document.getElementById('resetLoopBtn').addEventListener('click', resetLoopState);
+      document.getElementById('replayFromEndingBtn').addEventListener('click', resetLoopState);
+
+      // Canvas ilustrado del diorama nocturno (11:58 PM)
+      const loopCanvas = document.getElementById('loopRoomCanvas');
+      const lCtx = loopCanvas.getContext('2d');
+      const rainDrops = Array.from({ length: 42 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        len: 8 + Math.random() * 10,
+        spd: 0.012 + Math.random() * 0.015
+      }));
+
+      function resizeLoopCanvas() {
+        const rect = loopCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        loopCanvas.width = Math.max(280, rect.width) * dpr;
+        loopCanvas.height = Math.max(210, rect.height) * dpr;
+        lCtx.setTransform(1, 0, 0, 1, 0, 0);
+        lCtx.scale(dpr, dpr);
+      }
+
+      function renderLoopDiorama(ts) {
+        const rect = loopCanvas.getBoundingClientRect();
+        const w = rect.width || 640;
+        const h = rect.height || 255;
+        const t = ts * 0.001;
+
+        lCtx.clearRect(0, 0, w, h);
+
+        // Fondo de la habitación (cálido si lámpara encendida, azul profundo si apagada)
+        const wallGrad = lCtx.createLinearGradient(0, 0, 0, h);
+        if (loopState.lampOn) {
+          wallGrad.addColorStop(0, '#161b33');
+          wallGrad.addColorStop(1, '#0b0e1c');
+        } else {
+          wallGrad.addColorStop(0, '#050816');
+          wallGrad.addColorStop(1, '#03050d');
+        }
+        lCtx.fillStyle = wallGrad;
+        lCtx.fillRect(0, 0, w, h);
+
+        // Suelo / borde inferior
+        lCtx.fillStyle = loopState.lampOn ? '#111528' : '#060913';
+        lCtx.fillRect(0, h * 0.78, w, h * 0.22);
+
+        // ---- 1. VENTANA ALTA (Izquierda) ----
+        const winX = w * 0.1;
+        const winY = h * 0.18;
+        const winW = Math.min(180, w * 0.28);
+        const winH = h * 0.48;
+
+        // Cielo exterior tras la ventana
+        lCtx.fillStyle = '#071126';
+        lCtx.fillRect(winX, winY, winW, winH);
+
+        // Lluvia cayendo
+        lCtx.save();
+        lCtx.beginPath();
+        lCtx.rect(winX, winY, winW, winH);
+        lCtx.clip();
+
+        lCtx.strokeStyle = 'rgba(125, 211, 252, 0.36)';
+        lCtx.lineWidth = 1.2;
+        rainDrops.forEach((drop) => {
+          drop.y += drop.spd;
+          drop.x -= drop.spd * 0.25;
+          if (drop.y > 1) {
+            drop.y = 0;
+            drop.x = Math.random();
+          }
+          if (drop.x < 0) drop.x = 1;
+          const rx = winX + drop.x * winW;
+          const ry = winY + drop.y * winH;
+          lCtx.beginPath();
+          lCtx.moveTo(rx, ry);
+          lCtx.lineTo(rx - 3, ry + drop.len);
+          lCtx.stroke();
+        });
+
+        // Si la ventana está abierta, entran ondas de aire frío
+        if (loopState.windowOpen) {
+          for (let b = 0; b < 3; b++) {
+            const by = winY + winH * (0.28 + b * 0.22);
+            lCtx.strokeStyle = 'rgba(186, 230, 253, 0.24)';
+            lCtx.lineWidth = 2;
+            lCtx.beginPath();
+            for (let bx = 0; bx <= winW + 55; bx += 8) {
+              const wy = by + Math.sin(bx * 0.05 - t * 3.5 + b) * 5;
+              if (bx === 0) lCtx.moveTo(winX + bx, wy);
+              else lCtx.lineTo(winX + bx, wy);
+            }
+            lCtx.stroke();
+          }
+        }
+        lCtx.restore();
+
+        // Marco de la ventana
+        lCtx.strokeStyle = '#334155';
+        lCtx.lineWidth = 3;
+        lCtx.strokeRect(winX, winY, winW, winH);
+        if (!loopState.windowOpen) {
+          lCtx.beginPath();
+          lCtx.moveTo(winX + winW * 0.5, winY);
+          lCtx.lineTo(winX + winW * 0.5, winY + winH);
+          lCtx.moveTo(winX, winY + winH * 0.5);
+          lCtx.lineTo(winX + winW, winY + winH * 0.5);
+          lCtx.stroke();
+        }
+
+        // Cortina que ondea si la ventana está abierta
+        const sway = loopState.windowOpen ? Math.sin(t * 3.4) * 14 + 12 : 0;
+        lCtx.fillStyle = 'rgba(71, 85, 105, 0.55)';
+        lCtx.beginPath();
+        lCtx.moveTo(winX - 6, winY - 4);
+        lCtx.lineTo(winX + 24, winY - 4);
+        lCtx.quadraticCurveTo(winX + 22 + sway, winY + winH * 0.5, winX + 18 + sway * 1.3, winY + winH + 8);
+        lCtx.lineTo(winX - 6, winY + winH + 8);
+        lCtx.closePath();
+        lCtx.fill();
+
+        // ---- 2. TRAZOS FOSFORESCENTES EN LA PARED (Solo visibles con lámpara apagada) ----
+        if (!loopState.lampOn) {
+          const glowAlpha = 0.58 + Math.sin(t * 2.5) * 0.22;
+          lCtx.save();
+          lCtx.strokeStyle = `rgba(52, 211, 153, ${glowAlpha})`;
+          lCtx.shadowColor = '#34d399';
+          lCtx.shadowBlur = 12;
+          lCtx.lineWidth = 1.8;
+
+          // Símbolo de infinito y flecha hacia el escritorio
+          const symX = w * 0.5;
+          const symY = h * 0.26;
+          lCtx.beginPath();
+          lCtx.moveTo(symX - 24, symY);
+          lCtx.bezierCurveTo(symX - 24, symY - 14, symX - 4, symY - 14, symX, symY);
+          lCtx.bezierCurveTo(symX + 4, symY + 14, symX + 24, symY + 14, symX + 24, symY);
+          lCtx.bezierCurveTo(symX + 24, symY - 14, symX + 4, symY - 14, symX, symY);
+          lCtx.bezierCurveTo(symX - 4, symY + 14, symX - 24, symY + 14, symX - 24, symY);
+          lCtx.stroke();
+
+          // Línea guía hacia la cerradura del escritorio
+          lCtx.setLineDash([4, 4]);
+          lCtx.beginPath();
+          lCtx.moveTo(symX + 18, symY + 14);
+          lCtx.lineTo(w * 0.66, h * 0.63);
+          lCtx.stroke();
+          lCtx.restore();
+        }
+
+        // ---- 3. SILLA Y ABRIGO (Centro-Izquierda) ----
+        const chairX = w * 0.42;
+        const chairY = h * 0.54;
+        lCtx.fillStyle = '#1e293b';
+        lCtx.fillRect(chairX, chairY, 8, h * 0.26);
+        lCtx.fillRect(chairX, chairY + 34, 44, 7);
+        lCtx.fillRect(chairX + 36, chairY + 34, 8, h * 0.26 - 34);
+
+        // Abrigo colgado
+        lCtx.fillStyle = loopState.coatChecked ? '#312e81' : '#1e1b4b';
+        lCtx.beginPath();
+        lCtx.roundRect(chairX - 6, chairY + 4, 34, 46, 10);
+        lCtx.fill();
+
+        // ---- 4. ESCRITORIO Y LÁMPARA (Derecha) ----
+        const deskX = w * 0.55;
+        const deskY = h * 0.64;
+        const deskW = w * 0.36;
+
+        // Cono de luz cálida si lámpara encendida
+        const lampHeadX = deskX + deskW * 0.76;
+        const lampHeadY = deskY - 56;
+        if (loopState.lampOn) {
+          const cone = lCtx.createRadialGradient(
+            lampHeadX - 10,
+            lampHeadY + 12,
+            6,
+            lampHeadX - 20,
+            deskY + 10,
+            135
+          );
+          cone.addColorStop(0, 'rgba(251, 191, 36, 0.36)');
+          cone.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          lCtx.fillStyle = cone;
+          lCtx.beginPath();
+          lCtx.moveTo(lampHeadX - 18, lampHeadY + 8);
+          lCtx.lineTo(lampHeadX + 12, lampHeadY + 8);
+          lCtx.lineTo(deskX + deskW + 20, deskY + 28);
+          lCtx.lineTo(deskX - 35, deskY + 28);
+          lCtx.closePath();
+          lCtx.fill();
+        }
+
+        // Tablero del escritorio
+        lCtx.fillStyle = '#271c19';
+        lCtx.fillRect(deskX, deskY, deskW, 12);
+        lCtx.fillRect(deskX + 12, deskY + 12, 10, h * 0.8 - deskY);
+        lCtx.fillRect(deskX + deskW - 22, deskY + 12, 10, h * 0.8 - deskY);
+
+        // Base y brazo de la lámpara
+        lCtx.strokeStyle = '#94a3b8';
+        lCtx.lineWidth = 3;
+        lCtx.beginPath();
+        lCtx.moveTo(lampHeadX + 10, deskY);
+        lCtx.lineTo(lampHeadX + 14, lampHeadY + 24);
+        lCtx.lineTo(lampHeadX - 4, lampHeadY + 6);
+        lCtx.stroke();
+
+        lCtx.fillStyle = loopState.lampOn ? '#fbbf24' : '#475569';
+        lCtx.beginPath();
+        lCtx.arc(lampHeadX - 6, lampHeadY + 8, 9, 0, Math.PI * 2);
+        lCtx.fill();
+
+        // Ranura oculta / compartimento secreto en el borde del escritorio
+        if (loopState.windowOpen || loopState.secretOpened) {
+          lCtx.fillStyle = loopState.secretOpened ? '#34d399' : '#f59e0b';
+          lCtx.fillRect(deskX + deskW * 0.32, deskY + 3, 18, 5);
+        }
+
+        // Nota doblada sobre el escritorio (si ventana abierta y aún no recogida)
+        if (loopState.windowOpen && !loopState.hasNote) {
+          const flutter = Math.sin(t * 5) * 2;
+          lCtx.fillStyle = '#f8fafc';
+          lCtx.fillRect(deskX + deskW * 0.14, deskY - 5 + flutter, 22, 5);
+        }
+
+        // Audífonos sobre la mesa (si se los quitó)
+        if (!loopState.headphonesOn) {
+          const hpX = deskX + deskW * 0.52;
+          lCtx.strokeStyle = '#a5b4fc';
+          lCtx.lineWidth = 2.5;
+          lCtx.beginPath();
+          lCtx.arc(hpX, deskY - 6, 9, Math.PI, 0);
+          lCtx.stroke();
+          lCtx.fillStyle = '#818cf8';
+          lCtx.fillRect(hpX - 11, deskY - 7, 4, 7);
+          lCtx.fillRect(hpX + 7, deskY - 7, 4, 7);
+        }
+
+        requestAnimationFrame(renderLoopDiorama);
+      }
+
+      // Inicialización de los 3 módulos del Día 12
       window.addEventListener('resize', () => {
         resizeFlaskCanvas();
         resizePolyCanvas();
+        resizeLoopCanvas();
       });
 
       resizeFlaskCanvas();
@@ -2338,6 +3360,11 @@
       resizePolyCanvas();
       selectPolyCase(0);
       requestAnimationFrame(renderPolygraph);
+
+      resizeLoopCanvas();
+      renderEndingsAlbum();
+      renderLoopUI();
+      requestAnimationFrame(renderLoopDiorama);
     });
   </script>
 </body>
