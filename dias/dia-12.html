@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 de Diciembre • Alquimia de los Sentidos ∞</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    :root {
+      --d12-accent: #38bdf8;
+      --d12-secondary: #c084fc;
+      --d12-glow: rgba(56, 189, 248, 0.34);
+      --d12-panel: rgba(9, 14, 30, 0.88);
+      --d12-card: rgba(14, 20, 42, 0.92);
+      --d12-border: rgba(255, 255, 255, 0.11);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    .d12-section {
+      max-width: 940px;
+      margin: 0 auto 40px;
+      padding: 28px 22px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, var(--d12-panel), rgba(16, 11, 34, 0.94));
+      border: 1px solid var(--d12-border);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.78),
+        0 0 38px var(--d12-glow);
+      backdrop-filter: blur(18px);
+      transition: box-shadow 0.6s ease, border-color 0.6s ease;
+    }
+
+    .d12-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--d12-accent);
+      margin-bottom: 10px;
+      transition: color 0.5s ease;
+    }
+
+    .d12-heading {
+      font-family: var(--font-display, 'Cinzel', serif);
+      font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .d12-lead {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 630px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+
+    /* ================= ACTIVIDAD 1: MESA DE DESTILACIÓN SENSORIAL ================= */
+    .alchemy-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--d12-border);
+    }
+
+    .alchemy-meter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .drop-pips {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .drop-pip {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    .drop-pip.filled {
+      background: var(--d12-accent);
+      border-color: #ffffff;
+      box-shadow: 0 0 10px var(--d12-accent);
+    }
+
+    .alchemy-controls-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .d12-chip-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .d12-chip-btn:hover {
+      border-color: var(--d12-accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .d12-chip-btn.active {
+      border-color: var(--d12-accent);
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .alchemy-workspace {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    /* MATRAZ CENTRAL EN CANVAS */
+    .flask-stage {
+      position: relative;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 35%, rgba(22, 33, 62, 0.9), rgba(5, 8, 18, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 14px 18px;
+      overflow: hidden;
+      min-height: 390px;
+    }
+
+    #alchemyCanvas {
+      width: 100%;
+      height: 270px;
+      display: block;
+      cursor: pointer;
+    }
+
+    .flask-readout {
+      width: 100%;
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .flask-readout strong {
+      display: block;
+      font-family: var(--font-display, 'Cinzel', serif);
+      font-size: 0.95rem;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .flask-readout span {
+      display: block;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    /* ESTANTERÍA DE 6 ESENCIAS */
+    .essences-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .essence-vial {
+      position: relative;
+      border-radius: 18px;
+      padding: 13px 14px;
+      background: var(--d12-card);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .essence-vial:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .essence-vial.has-drops {
+      border-color: var(--vial-color, var(--d12-accent));
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 0 20px var(--vial-glow, rgba(56, 189, 248, 0.16));
+    }
+
+    .vial-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .vial-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--vial-color);
+      box-shadow: 0 0 10px var(--vial-color);
+      flex-shrink: 0;
+    }
+
+    .vial-desc {
+      font-size: 0.77rem;
+      color: #94a3b8;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .vial-pipette-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .vial-sound-tag {
+      font-size: 0.69rem;
+      color: #cbd5e1;
+      opacity: 0.8;
+    }
+
+    .pipette-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(5, 8, 18, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px 6px;
+    }
+
+    .pip-btn {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .pip-btn:hover:not(:disabled) {
+      background: var(--vial-color, var(--d12-accent));
+      color: #040711;
+    }
+
+    .pip-btn:active:not(:disabled) {
+      transform: scale(0.9);
+    }
+
+    .pip-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .pip-count {
+      min-width: 22px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ACCIÓN DE DESTILADO Y TARJETA DE RESULTADO */
+    .distill-action-row {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .d12-primary-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .d12-primary-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(168, 85, 247, 0.48);
+    }
+
+    .d12-primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .essence-result-card {
+      margin-top: 22px;
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(12, 20, 44, 0.96), rgba(24, 14, 48, 0.96));
+      border: 1.5px solid var(--d12-accent);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 28px var(--d12-glow);
+      text-align: left;
+      display: none;
+      animation: revealBlend 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .essence-result-card.visible {
+      display: block;
+    }
+
+    @keyframes revealBlend {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 12px;
+    }
+
+    .result-code {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--d12-accent);
+    }
+
+    .result-notes-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+    }
+
+    .result-title {
+      font-family: var(--font-display, 'Cinzel', serif);
+      font-size: 1.3rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .result-story {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .result-save-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .result-save-bar input {
+      flex: 1;
+      min-width: 210px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 8, 18, 0.9);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .result-save-bar input:focus {
+      border-color: var(--d12-accent);
+    }
+
+    .d12-status-msg {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #a5f3fc;
+      min-height: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .alchemy-workspace {
+        grid-template-columns: 1fr;
+      }
+      .flask-stage {
+        min-height: 320px;
+      }
+      #alchemyCanvas {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .essences-grid {
+        grid-template-columns: 1fr;
+      }
+      .d12-section {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">🧪</div>
+    <div class="floating-icon icon-2">✦</div>
+    <div class="floating-icon icon-3">🌧️</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Satoru Gojo"
+        />
+      </div>
+      <span class="day-eyebrow">12 de Diciembre • Día 12</span>
+      <h1 class="day-title">Alquimia de los Sentidos</h1>
+      <p class="day-intro-lead">
+        Hay aromas que cambian el ambiente en segundos: lluvia fría, lirios de noche o cacao recién servido. Mezcla tus notas favoritas y diseña tu propia atmósfera.
+      </p>
+    </header>
+
+    <!-- ===================================================================
+         ACTIVIDAD 1: MESA DE DESTILACIÓN SENSORIAL
+         =================================================================== -->
+    <section class="d12-section" aria-label="Mesa de Destilación Sensorial">
+      <div style="text-align:center;">
+        <span class="d12-eyebrow">Actividad 01 • Laboratorio Nocturno</span>
+        <h2 class="d12-heading">Mesa de Destilación Sensorial</h2>
+        <p class="d12-lead">
+          Añade hasta <strong>6 gotas</strong> combinando hasta <strong>3 esencias</strong> distintas. Cada nota transforma el color del matraz y suma su propia capa de sonido ambiental.
+        </p>
+      </div>
+
+      <div class="alchemy-topbar">
+        <div class="alchemy-meter">
+          <span>Capacidad del matraz:</span>
+          <div class="drop-pips" id="dropPips" aria-label="Gotas añadidas">
+            <span class="drop-pip"></span>
+            <span class="drop-pip"></span>
+            <span class="drop-pip"></span>
+            <span class="drop-pip"></span>
+            <span class="drop-pip"></span>
+            <span class="drop-pip"></span>
+          </div>
+          <span id="dropCounterLabel" style="color:#94a3b8; font-size:0.76rem;">0 / 6 gotas</span>
+        </div>
+
+        <div class="alchemy-controls-mini">
+          <button type="button" class="d12-chip-btn active" id="toggleSoundscapeBtn">🔊 Audio Ambiental: ON</button>
+          <button type="button" class="d12-chip-btn" id="resetFlaskBtn">↺ Vaciar matraz</button>
+        </div>
+      </div>
+
+      <div class="alchemy-workspace">
+        <!-- Matraz Interactivo -->
+        <div class="flask-stage">
+          <canvas id="alchemyCanvas" title="Toca el matraz para agitar la mezcla"></canvas>
+          <div class="flask-readout">
+            <strong id="flaskStateTitle">Matraz en reposo</strong>
+            <span id="flaskStateSub">Agrega gotas desde los frascos para empezar</span>
+          </div>
+        </div>
+
+        <!-- Estantería de Esencias -->
+        <div class="essences-grid" id="essencesGrid"></div>
+      </div>
+
+      <div class="distill-action-row">
+        <button type="button" class="d12-primary-btn" id="distillBtn" disabled>
+          ✦ Destilar Fórmula Personal
+        </button>
+      </div>
+
+      <!-- Tarjeta de Fórmula Destilada -->
+      <div class="essence-result-card" id="essenceResultCard">
+        <div class="result-header">
+          <span class="result-code" id="resultCode">FÓRMULA N° 12-∞</span>
+          <div class="result-notes-pills" id="resultNotesPills"></div>
+        </div>
+        <h3 class="result-title" id="resultTitle">Esencia Nocturna</h3>
+        <p class="result-story" id="resultStory"></p>
+
+        <div class="result-save-bar">
+          <input
+            type="text"
+            id="customBlendNameInput"
+            placeholder="Opcional: ponle un nombre propio a tu esencia..."
+            maxlength="60"
+          />
+          <button type="button" class="d12-primary-btn" id="saveBlendBtn" style="padding:10px 20px; font-size:0.8rem;">
+            Guardar Fórmula
+          </button>
+        </div>
+        <div class="d12-status-msg" id="blendSaveStatus"></div>
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL DEL CALENDARIO -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA / PISTA DEL DÍA 12 -->
+    <div id="dailyQuestionBox" data-day-id="dia-12"></div>
+  </main>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      // =========================================================================
+      // CATÁLOGO DE ESENCIAS DEL DÍA 12
+      // =========================================================================
+      const ESSENCES = [
+        {
+          id: 'petrichor',
+          name: 'Lluvia Fría & Petrichor',
+          icon: '🌧️',
+          color: '#38bdf8',
+          rgb: [56, 189, 248],
+          glow: 'rgba(56, 189, 248, 0.24)',
+          soundLabel: 'Sonido: Lluvia en ventana',
+          desc: 'Tierra húmeda, aire helado de invierno y cristal recién empañado.',
+          poeticName: 'Tormenta Silenciosa',
+          vibe: 'Ideal para ponerse audífonos, bajar el ritmo y dejar que el mundo afuera siga corriendo.'
+        },
+        {
+          id: 'lirio',
+          name: 'Lirio & Aire Nocturno',
+          icon: '🤍',
+          color: '#c084fc',
+          rgb: [192, 132, 252],
+          glow: 'rgba(192, 132, 252, 0.24)',
+          soundLabel: 'Sonido: Armónico nocturno',
+          desc: 'Pétalos blancos frescos con brisa limpia de medianoche.',
+          poeticName: 'Bruma de Medianoche',
+          vibe: 'Un aroma limpio y sereno, perfecto para las horas tranquilas antes de dormir.'
+        },
+        {
+          id: 'cacao',
+          name: 'Cacao & Vainilla Tostada',
+          icon: '🍫',
+          color: '#f59e0b',
+          rgb: [245, 158, 11],
+          glow: 'rgba(245, 158, 11, 0.24)',
+          soundLabel: 'Sonido: Calidez grave',
+          desc: 'Chocolate oscuro recién fundido con un toque sutil de vainilla.',
+          poeticName: 'Refugio de Invierno',
+          vibe: 'Cálido y reconfortante, como entrar a un lugar resguardado después de una noche fría.'
+        },
+        {
+          id: 'cedro',
+          name: 'Cedro & Fogata de Leña',
+          icon: '🔥',
+          color: '#fb7185',
+          rgb: [251, 113, 133],
+          glow: 'rgba(251, 113, 133, 0.24)',
+          soundLabel: 'Sonido: Chispa de leña',
+          desc: 'Madera ahumada suave con brasas encendidas a lo lejos.',
+          poeticName: 'Brasa Nocturna',
+          vibe: 'Tiene carácter y presencia, perfecto para conversaciones largas sin mirar el reloj.'
+        },
+        {
+          id: 'cafe',
+          name: 'Café & Páginas Nuevas',
+          icon: '☕',
+          color: '#d97706',
+          rgb: [217, 119, 6],
+          glow: 'rgba(217, 119, 6, 0.24)',
+          soundLabel: 'Sonido: Pulso lo-fi suave',
+          desc: 'Grano recién molido mezclado con tinta y papel de libro nuevo.',
+          poeticName: 'Crónica de Madrugada',
+          vibe: 'Enfocado, auténtico y con energía tranquila para noches de buenas historias.'
+        },
+        {
+          id: 'ozono',
+          name: 'Menta Helada & Ozono',
+          icon: '❄️',
+          color: '#34d399',
+          rgb: [52, 211, 153],
+          glow: 'rgba(52, 211, 153, 0.24)',
+          soundLabel: 'Sonido: Viento de altura',
+          desc: 'Aire puro de montaña instantes antes de que empiece a llover.',
+          poeticName: 'Horizonte Eléctrico',
+          vibe: 'Despeja la mente al instante, como respirar aire frío en lo alto.'
+        }
+      ];
+
+      const MAX_TOTAL_DROPS = 6;
+      const MAX_DISTINCT_ESSENCES = 3;
+      const drops = {};
+      ESSENCES.forEach((e) => (drops[e.id] = 0));
+
+      // =========================================================================
+      // MOTOR DE AUDIO AMBIENTAL GENERATIVO (WEB AUDIO API)
+      // =========================================================================
+      let audioCtx = null;
+      let soundscapeEnabled = true;
+      const activeNodes = {};
+
+      function ensureSoundCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) {
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playDropPlink(colorIndex = 0) {
+        if (!soundscapeEnabled) return;
+        const ctx = ensureSoundCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const freqs = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77];
+        const baseFreq = freqs[colorIndex % freqs.length];
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.48, now + 0.14);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+
+      function syncAmbientSoundscape() {
+        const total = getTotalDrops();
+        if (!soundscapeEnabled || total === 0) {
+          Object.keys(activeNodes).forEach((id) => stopEssenceLoop(id));
+          return;
+        }
+        const ctx = ensureSoundCtx();
+        if (!ctx) return;
+
+        ESSENCES.forEach((ess) => {
+          const count = drops[ess.id];
+          if (count > 0 && !activeNodes[ess.id]) {
+            startEssenceLoop(ctx, ess.id, count);
+          } else if (count > 0 && activeNodes[ess.id]) {
+            const targetGain = Math.min(0.075, 0.025 + count * 0.018);
+            activeNodes[ess.id].gain.gain.setTargetAtTime(targetGain, ctx.currentTime, 0.25);
+          } else if (count === 0 && activeNodes[ess.id]) {
+            stopEssenceLoop(ess.id);
+          }
+        });
+      }
+
+      function startEssenceLoop(ctx, id, count) {
+        const gain = ctx.createGain();
+        const targetGain = Math.min(0.075, 0.025 + count * 0.018);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(targetGain, ctx.currentTime + 0.6);
+        gain.connect(ctx.destination);
+
+        if (id === 'petrichor' || id === 'ozono' || id === 'cedro') {
+          const bufLen = ctx.sampleRate * 2;
+          const buffer = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < bufLen; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + white * 0.029;
+            b1 = 0.985 * b1 + white * 0.032;
+            b2 = 0.950 * b2 + white * 0.048;
+            data[i] = (b0 + b1 + b2) * 0.6;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = id === 'petrichor' ? 'bandpass' : id === 'ozono' ? 'highpass' : 'lowpass';
+          filter.frequency.value = id === 'petrichor' ? 920 : id === 'ozono' ? 1600 : 420;
+          filter.Q.value = 0.8;
+
+          src.connect(filter);
+          filter.connect(gain);
+          src.start();
+          activeNodes[id] = { src, gain };
+        } else {
+          const osc = ctx.createOscillator();
+          osc.type = id === 'lirio' ? 'sine' : 'triangle';
+          osc.frequency.value = id === 'lirio' ? 293.66 : id === 'cacao' ? 146.83 : 196.0;
+          osc.connect(gain);
+          osc.start();
+          activeNodes[id] = { src: osc, gain };
+        }
+      }
+
+      function stopEssenceLoop(id) {
+        const node = activeNodes[id];
+        if (!node) return;
+        try {
+          if (audioCtx) {
+            node.gain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
+          }
+          setTimeout(() => {
+            try { node.src.stop(); } catch (e) {}
+            try { node.src.disconnect(); } catch (e) {}
+          }, 220);
+        } catch (e) {}
+        delete activeNodes[id];
+      }
+
+      // =========================================================================
+      // LÓGICA DE MEZCLA Y RENDERIZADO DE ESTANTERÍA
+      // =========================================================================
+      const essencesGridEl = document.getElementById('essencesGrid');
+      const dropPipsEl = document.getElementById('dropPips').children;
+      const dropCounterLabelEl = document.getElementById('dropCounterLabel');
+      const distillBtn = document.getElementById('distillBtn');
+      const flaskStateTitleEl = document.getElementById('flaskStateTitle');
+      const flaskStateSubEl = document.getElementById('flaskStateSub');
+
+      let swirlBoost = 0;
+      const fallingDrops = [];
+
+      function getTotalDrops() {
+        return Object.values(drops).reduce((a, b) => a + b, 0);
+      }
+
+      function getDistinctCount() {
+        return Object.values(drops).filter((v) => v > 0).length;
+      }
+
+      function getBlendedRgb() {
+        const total = getTotalDrops();
+        if (total === 0) return [56, 189, 248];
+        let r = 0, g = 0, b = 0;
+        ESSENCES.forEach((ess) => {
+          const c = drops[ess.id];
+          if (c > 0) {
+            r += ess.rgb[0] * c;
+            g += ess.rgb[1] * c;
+            b += ess.rgb[2] * c;
+          }
+        });
+        return [Math.round(r / total), Math.round(g / total), Math.round(b / total)];
+      }
+
+      function updateAlchemyUI() {
+        const total = getTotalDrops();
+        const distinct = getDistinctCount();
+
+        for (let i = 0; i < dropPipsEl.length; i++) {
+          dropPipsEl[i].classList.toggle('filled', i < total);
+        }
+        dropCounterLabelEl.textContent = `${total} / ${MAX_TOTAL_DROPS} gotas`;
+        distillBtn.disabled = total < 2;
+
+        const [r, g, b] = getBlendedRgb();
+        const hexColor = `rgb(${r}, ${g}, ${b})`;
+        document.documentElement.style.setProperty('--d12-accent', hexColor);
+        document.documentElement.style.setProperty('--d12-glow', `rgba(${r}, ${g}, ${b}, 0.34)`);
+
+        if (total === 0) {
+          flaskStateTitleEl.textContent = 'Matraz en reposo';
+          flaskStateSubEl.textContent = 'Agrega al menos 2 gotas para destilar';
+        } else {
+          const activeNames = ESSENCES.filter((e) => drops[e.id] > 0).map((e) => e.name.split('&')[0].trim());
+          flaskStateTitleEl.textContent = activeNames.join(' + ');
+          flaskStateSubEl.textContent =
+            total < 2
+              ? 'Añade 1 gota más para habilitar la destilación'
+              : 'Listo para destilar (toca el matraz para agitar)';
+        }
+
+        // Actualizar estado de cada frasco
+        ESSENCES.forEach((ess, idx) => {
+          const count = drops[ess.id];
+          const card = essencesGridEl.querySelector(`[data-vial="${ess.id}"]`);
+          if (!card) return;
+          card.classList.toggle('has-drops', count > 0);
+          card.querySelector('.pip-count').textContent = count;
+          const minusBtn = card.querySelector('.pip-minus');
+          const plusBtn = card.querySelector('.pip-plus');
+          minusBtn.disabled = count === 0;
+          const lockedByDistinct = count === 0 && distinct >= MAX_DISTINCT_ESSENCES;
+          plusBtn.disabled = total >= MAX_TOTAL_DROPS || lockedByDistinct;
+        });
+
+        syncAmbientSoundscape();
+      }
+
+      function adjustEssenceDrop(ess, idx, delta) {
+        const total = getTotalDrops();
+        const distinct = getDistinctCount();
+        const current = drops[ess.id];
+
+        if (delta > 0) {
+          if (total >= MAX_TOTAL_DROPS) return;
+          if (current === 0 && distinct >= MAX_DISTINCT_ESSENCES) return;
+          drops[ess.id] = current + 1;
+          swirlBoost = Math.min(1.4, swirlBoost + 0.55);
+          fallingDrops.push({
+            x: 130 + (Math.random() - 0.5) * 24,
+            y: 34,
+            vy: 2.2,
+            color: ess.color,
+            radius: 4.5
+          });
+          playDropPlink(idx);
+        } else if (delta < 0 && current > 0) {
+          drops[ess.id] = current - 1;
+          swirlBoost = Math.min(1.0, swirlBoost + 0.25);
+        }
+
+        updateAlchemyUI();
+      }
+
+      ESSENCES.forEach((ess, idx) => {
+        const card = document.createElement('div');
+        card.className = 'essence-vial';
+        card.dataset.vial = ess.id;
+        card.style.setProperty('--vial-color', ess.color);
+        card.style.setProperty('--vial-glow', ess.glow);
+
+        card.innerHTML = `
+          <div>
+            <div class="vial-header">
+              <span class="vial-badge">
+                <span class="vial-swatch"></span>
+                ${ess.icon} ${ess.name}
+              </span>
+            </div>
+            <p class="vial-desc">${ess.desc}</p>
+          </div>
+          <div class="vial-pipette-bar">
+            <span class="vial-sound-tag">${ess.soundLabel}</span>
+            <div class="pipette-stepper">
+              <button type="button" class="pip-btn pip-minus" aria-label="Quitar gota">−</button>
+              <span class="pip-count">0</span>
+              <button type="button" class="pip-btn pip-plus" aria-label="Añadir gota">+</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.pip-minus').addEventListener('click', () => adjustEssenceDrop(ess, idx, -1));
+        card.querySelector('.pip-plus').addEventListener('click', () => adjustEssenceDrop(ess, idx, 1));
+        essencesGridEl.appendChild(card);
+      });
+
+      document.getElementById('toggleSoundscapeBtn').addEventListener('click', (e) => {
+        soundscapeEnabled = !soundscapeEnabled;
+        e.currentTarget.classList.toggle('active', soundscapeEnabled);
+        e.currentTarget.textContent = soundscapeEnabled ? '🔊 Audio Ambiental: ON' : '🔇 Audio Ambiental: OFF';
+        syncAmbientSoundscape();
+      });
+
+      document.getElementById('resetFlaskBtn').addEventListener('click', () => {
+        ESSENCES.forEach((e) => (drops[e.id] = 0));
+        document.getElementById('essenceResultCard').classList.remove('visible');
+        updateAlchemyUI();
+      });
+
+      // =========================================================================
+      // DESTILACIÓN Y GUARDADO DE FÓRMULA
+      // =========================================================================
+      let lastDistilledSummary = '';
+
+      distillBtn.addEventListener('click', () => {
+        const chosen = ESSENCES.filter((e) => drops[e.id] > 0).sort((a, b) => drops[b.id] - drops[a.id]);
+        if (chosen.length === 0) return;
+
+        swirlBoost = 1.6;
+        const primary = chosen[0];
+        const secondary = chosen[1] || chosen[0];
+
+        const title =
+          chosen.length === 1
+            ? `${primary.poeticName} (Esencia Pura)`
+            : `${primary.poeticName} & ${secondary.poeticName.split(' ').pop()}`;
+
+        const pillsEl = document.getElementById('resultNotesPills');
+        pillsEl.innerHTML = chosen
+          .map((e) => `<span class="note-pill">${e.icon} ${e.name.split('&')[0].trim()} (${drops[e.id]}g)</span>`)
+          .join('');
+
+        const storyLines = chosen.map((e) => e.vibe).join(' ');
+        document.getElementById('resultTitle').textContent = title;
+        document.getElementById('resultStory').textContent = storyLines;
+        document.getElementById('resultCode').textContent = `FÓRMULA DESTILADA • ${getTotalDrops()} GOTAS`;
+
+        const card = document.getElementById('essenceResultCard');
+        card.classList.add('visible');
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        lastDistilledSummary = `${title} [${chosen.map((e) => `${e.name}:${drops[e.id]}g`).join(', ')}]`;
+      });
+
+      document.getElementById('saveBlendBtn').addEventListener('click', async () => {
+        const customName = document.getElementById('customBlendNameInput').value.trim();
+        const statusEl = document.getElementById('blendSaveStatus');
+        const payload = customName ? `"${customName}" — ${lastDistilledSummary}` : lastDistilledSummary;
+
+        localStorage.setItem('d12_alquimia_formula', payload);
+        statusEl.textContent = 'Guardando fórmula...';
+
+        const ok =
+          typeof saveDayAnswer === 'function'
+            ? await saveDayAnswer('dia-12-esencia', 'Fórmula Alquímica Día 12', payload)
+            : false;
+
+        statusEl.textContent = ok
+          ? '✓ Fórmula registrada en la nube.'
+          : '✓ Fórmula guardada en este navegador.';
+      });
+
+      // =========================================================================
+      // CANVAS DEL MATRAZ ALQUÍMICO (LÍQUIDO, ONDAS, BURBUJAS Y BRUMA)
+      // =========================================================================
+      const canvas = document.getElementById('alchemyCanvas');
+      const ctx = canvas.getContext('2d');
+      const bubbles = Array.from({ length: 28 }, () => ({
+        x: 0,
+        y: 0,
+        r: 1.5 + Math.random() * 3,
+        speed: 0.4 + Math.random() * 0.9,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function resizeFlaskCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(260, rect.width) * dpr;
+        canvas.height = Math.max(220, rect.height) * dpr;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+      }
+
+      canvas.addEventListener('click', () => {
+        swirlBoost = Math.min(1.8, swirlBoost + 0.9);
+        playDropPlink(Math.floor(Math.random() * 6));
+      });
+
+      function traceFlaskPath(cx, topY, neckW, bodyR, bodyY) {
+        ctx.beginPath();
+        ctx.moveTo(cx - neckW, topY);
+        ctx.lineTo(cx + neckW, topY);
+        ctx.lineTo(cx + neckW, bodyY - bodyR * 0.72);
+        ctx.arc(cx, bodyY, bodyR, -Math.PI * 0.34, Math.PI * 1.34, false);
+        ctx.lineTo(cx - neckW, topY);
+        ctx.closePath();
+      }
+
+      function renderFlask(ts) {
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width || 280;
+        const h = rect.height || 260;
+        const t = ts * 0.001;
+
+        swirlBoost = Math.max(0, swirlBoost - 0.014);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const topY = 26;
+        const neckW = 22;
+        const bodyR = Math.min(w * 0.31, h * 0.32);
+        const bodyY = h - bodyR - 18;
+        const total = getTotalDrops();
+        const [r, g, b] = getBlendedRgb();
+
+        // Halo ambiental detrás del matraz
+        const aura = ctx.createRadialGradient(cx, bodyY, 8, cx, bodyY, bodyR * 1.65);
+        aura.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${0.14 + (total / MAX_TOTAL_DROPS) * 0.24})`);
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, bodyY, bodyR * 1.65, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Gotas cayendo por el cuello del matraz
+        for (let i = fallingDrops.length - 1; i >= 0; i--) {
+          const d = fallingDrops[i];
+          d.x = cx + Math.sin(d.y * 0.08) * 4;
+          d.y += d.vy;
+          d.vy += 0.22;
+          ctx.fillStyle = d.color;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+          ctx.fill();
+          if (d.y > bodyY) fallingDrops.splice(i, 1);
+        }
+
+        // Recorte interior del matraz para el líquido y las burbujas
+        ctx.save();
+        traceFlaskPath(cx, topY, neckW, bodyR, bodyY);
+        ctx.clip();
+
+        const fillRatio = total === 0 ? 0.12 : 0.22 + (total / MAX_TOTAL_DROPS) * 0.64;
+        const liquidTop = bodyY + bodyR - fillRatio * (bodyR * 2);
+        const waveAmp = 3.5 + swirlBoost * 9;
+
+        const liqGrad = ctx.createLinearGradient(0, liquidTop - 10, 0, bodyY + bodyR);
+        liqGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.78)`);
+        liqGrad.addColorStop(1, `rgba(${Math.max(15, r - 45)}, ${Math.max(15, g - 45)}, ${Math.max(25, b - 35)}, 0.95)`);
+
+        ctx.fillStyle = liqGrad;
+        ctx.beginPath();
+        ctx.moveTo(cx - bodyR - 10, bodyY + bodyR + 10);
+        for (let x = cx - bodyR - 10; x <= cx + bodyR + 10; x += 6) {
+          const waveY =
+            liquidTop +
+            Math.sin(x * 0.055 + t * (3.2 + swirlBoost * 4)) * waveAmp +
+            Math.cos(x * 0.03 - t * 2.1) * (waveAmp * 0.45);
+          ctx.lineTo(x, waveY);
+        }
+        ctx.lineTo(cx + bodyR + 10, bodyY + bodyR + 10);
+        ctx.closePath();
+        ctx.fill();
+
+        // Burbujas ascendentes dentro del líquido
+        bubbles.forEach((bub) => {
+          bub.y -= bub.speed * (1 + swirlBoost * 1.8);
+          if (bub.y < liquidTop + 6 || bub.y > bodyY + bodyR) {
+            bub.y = bodyY + bodyR - Math.random() * 14;
+            bub.x = cx + (Math.random() - 0.5) * bodyR * 1.35;
+          }
+          ctx.fillStyle = `rgba(255, 255, 255, ${total > 0 ? 0.42 : 0.14})`;
+          ctx.beginPath();
+          ctx.arc(bub.x + Math.sin(t * 3 + bub.phase) * 3, bub.y, bub.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+
+        // Contorno de cristal y reflejo especular
+        traceFlaskPath(cx, topY, neckW, bodyR, bodyY);
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
+        ctx.stroke();
+
+        // Boquilla superior
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.85)`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx - neckW - 5, topY);
+        ctx.lineTo(cx + neckW + 5, topY);
+        ctx.stroke();
+
+        // Brillo curvo de vidrio
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, bodyY, bodyR - 10, Math.PI * 0.72, Math.PI * 1.15);
+        ctx.stroke();
+
+        requestAnimationFrame(renderFlask);
+      }
+
+      window.addEventListener('resize', resizeFlaskCanvas);
+      resizeFlaskCanvas();
+      updateAlchemyUI();
+      requestAnimationFrame(renderFlask);
+    });
+  </script>
+</body>
+</html>
