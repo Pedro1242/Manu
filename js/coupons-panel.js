@@ -63,6 +63,17 @@
     { id: 50, cat: 'Expansión ∞', emoji: '♾️', title: 'Pase Dorado del Infinito', desc: 'El cupón supremo: combina dos cupones cualquiera o úsalo para un plan especial.' }
   ];
 
+  function getCurrentPageDayLabel() {
+    const match = window.location.pathname.match(/\/(nov-(\d+)|dia-(\d+))\.html$/i);
+    if (match) {
+      if (match[2]) return `Nov ${Number(match[2])}`;
+      if (match[3]) return `Día ${Number(match[3])}`;
+    }
+    const dayAttr = document.getElementById('dailyQuestionBox')?.dataset?.dayId;
+    if (dayAttr) return dayAttr;
+    return 'Calendario';
+  }
+
   function normalizeText(str) {
     return String(str || '')
       .toLowerCase()
@@ -78,7 +89,6 @@
   }
 
   function parseSheetDateTimeCO(str) {
-    // Ejemplos: "13/12/2026 04:30:12 p. m." o "13/12/2026, 4:30:12 p. m."
     const match = String(str || '').match(
       /(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i
     );
@@ -118,7 +128,8 @@
       evento: evento,
       numero: `#${String(ticketNumber).padStart(2, '0')}`,
       categoria: coupon.cat,
-      titulo: coupon.title
+      titulo: coupon.title,
+      dia: getCurrentPageDayLabel()
     };
 
     try {
@@ -132,7 +143,7 @@
     } catch (err) {}
   }
 
-  // Modal compartido de vista previa/descarga PNG (funciona tanto en cada día como en el calendario)
+  // Modal compartido de vista previa/descarga PNG
   let sharedModalReady = false;
   let currentModalBlob = null;
   let currentModalDataUrl = '';
@@ -362,7 +373,7 @@
     }
   }
 
-  /* ================= VISOR GLOBAL DE CUPONES PARA EL CALENDARIO ================= */
+  /* ================= VISOR GLOBAL DE CUPONES (CALENDARIO Y ACCESO DIRECTO) ================= */
   window.openGlobalCouponsModal = async function () {
     ensureSharedImageModal();
 
@@ -492,7 +503,8 @@
 
   let simulatedOffsetMs = 0;
   let isSyncingFromSheet = !isPreviewMode;
-  let sheetUnlockedExtra = []; // Cupones en Sheets cuyo título no esté en COUPONS_DECK
+  let todayScratchedIds = []; // Solo los IDs raspados HOY (máx 2)
+  let totalHistoricalCount = 0;
 
   function getNow() {
     return Date.now() + simulatedOffsetMs;
@@ -531,7 +543,7 @@
   }
 
   function loadState() {
-    const defaultState = { u: [], d: '', c: 0, n: 0, t: {}, p: null };
+    const defaultState = { u: [], td: [], d: '', c: 0, n: 0, t: {}, p: null };
     try {
       const rawLocal = localStorage.getItem(STORAGE_KEY);
       const rawCookie = readCookie(COOKIE_KEY);
@@ -540,6 +552,7 @@
       const parsed = JSON.parse(chosen);
       return {
         u: Array.isArray(parsed.u) ? parsed.u : [],
+        td: Array.isArray(parsed.td) ? parsed.td : [],
         d: typeof parsed.d === 'string' ? parsed.d : '',
         c: Number(parsed.c) || 0,
         n: Number(parsed.n) || 0,
@@ -567,9 +580,12 @@
       state.d = today;
       state.c = 0;
       state.n = 0;
+      state.td = [];
+      todayScratchedIds = [];
       saveState(state);
       return true;
     }
+    todayScratchedIds = Array.isArray(state.td) ? [...state.td] : [];
     return false;
   }
 
@@ -581,7 +597,6 @@
   function getNextCouponCandidate() {
     const unlockedSet = new Set(state.u);
 
-    // Si el candidato pendiente ya fue desbloqueado en Sheets, descartarlo
     if (state.p !== null && !unlockedSet.has(state.p)) {
       const existing = COUPONS_DECK.find((item) => item.id === state.p);
       if (existing) return existing;
@@ -599,6 +614,7 @@
   async function syncWithGoogleSheet() {
     if (isPreviewMode) {
       isSyncingFromSheet = false;
+      totalHistoricalCount = state.u.length;
       renderAll();
       return;
     }
@@ -613,9 +629,9 @@
       syncDailyRollover();
       const mergedIds = [];
       const mergedSeen = new Set();
-      const extras = [];
+      let extraCount = 0;
 
-      // 1. Primero respetamos el orden cronológico de todos los cupones en la hoja
+      // 1. Registrar todos los históricos de la hoja para excluirlos del sorteo
       sheetData.unlockedCoupons.forEach((item) => {
         const match = findCouponInDeckByTitle(item.titulo);
         if (match) {
@@ -625,11 +641,10 @@
           }
           state.t[match.id] = formatShortFromSheet(item);
         } else if (item.titulo) {
-          extras.push(item);
+          extraCount += 1;
         }
       });
 
-      // 2. Añadimos cualquier cupón local reciente que aún no hubiera terminado de reflejarse
       state.u.forEach((localId) => {
         if (!mergedSeen.has(localId)) {
           mergedSeen.add(localId);
@@ -638,20 +653,42 @@
       });
 
       state.u = mergedIds;
-      sheetUnlockedExtra = extras;
+      totalHistoricalCount = mergedIds.length + extraCount;
 
-      // Si el cupón pendiente de raspar ya salió en la hoja, forzamos elegir otro nuevo
       if (state.p !== null && mergedSeen.has(state.p)) {
         state.p = null;
       }
 
-      // 3. Sincronizamos el contador diario de hoy con la hoja
-      const sheetTodayCount = Number(sheetData.todayScratchedCount || 0);
+      // 2. Identificar exclusivamente los raspados de HOY
+      const sheetTodayIds = [];
+      if (Array.isArray(sheetData.todayUnlocked)) {
+        sheetData.todayUnlocked.forEach((item) => {
+          const match = findCouponInDeckByTitle(item.titulo);
+          if (match && !sheetTodayIds.includes(match.id)) {
+            sheetTodayIds.push(match.id);
+            state.t[match.id] = formatShortFromSheet(item);
+          }
+        });
+      }
+
+      state.td.forEach((localTodayId) => {
+        if (!sheetTodayIds.includes(localTodayId)) {
+          sheetTodayIds.push(localTodayId);
+        }
+      });
+
+      state.td = sheetTodayIds;
+      todayScratchedIds = [...sheetTodayIds];
+
+      const sheetTodayCount = Math.max(
+        Number(sheetData.todayScratchedCount || 0),
+        sheetTodayIds.length
+      );
       if (sheetTodayCount > state.c) {
         state.c = sheetTodayCount;
       }
 
-      // Reconstruir el temporizador de 6h si hoy lleva 1 raspado y no estaba en memoria local
+      // 3. Reconstruir el temporizador de 6h si hoy lleva 1 raspado
       if (state.c === 1 && Array.isArray(sheetData.todayUnlocked) && sheetData.todayUnlocked.length > 0) {
         const firstTodayTs = parseSheetDateTimeCO(sheetData.todayUnlocked[0].fechaHora);
         if (firstTodayTs && (!state.n || state.n < firstTodayTs)) {
@@ -660,6 +697,8 @@
       }
 
       saveState(state);
+    } else {
+      totalHistoricalCount = state.u.length;
     }
 
     renderAll();
@@ -671,7 +710,7 @@
         <span class="coupons-eyebrow">03 • Recompensas del Infinito ∞</span>
         <h2 class="coupons-title">Tu Cuponera Oficial</h2>
         <p class="coupons-subtitle">
-          Tienes acceso a <strong>2 cupones sorpresa por día</strong> (se habilita uno nuevo cada 6 horas). Los que ya reclamaste quedan guardados en tu billetera y mañana seguirás descubriendo entre los restantes ✨
+          Tienes acceso a <strong>2 cupones sorpresa por día</strong> (se habilita uno nuevo cada 6 horas). Los que ya reclamaste quedan guardados en tu Cuponera del calendario ✨
         </p>
       </div>
 
@@ -685,9 +724,18 @@
 
       <div class="coupon-unlock-arena" id="cpnUnlockArena"></div>
 
-      <div class="wallet-header">
-        <h3 class="wallet-title">🎟️ Mi Billetera de Cupones</h3>
-        <span class="wallet-counter" id="cpnWalletCount">0 usados • 50 restantes</span>
+      <div class="wallet-header" style="flex-wrap:wrap;gap:10px;">
+        <h3 class="wallet-title">🎟️ Cupones Raspados Hoy</h3>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="wallet-counter" id="cpnWalletCount">0 / 2 hoy • 50 restantes</span>
+          <button
+            type="button"
+            id="openAllCouponsFromDayBtn"
+            style="padding:7px 14px;border-radius:999px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);color:#7dd3fc;font-size:0.8rem;font-weight:700;cursor:pointer;"
+          >
+            Ver toda mi Cuponera →
+          </button>
+        </div>
       </div>
       <div class="wallet-grid" id="cpnWalletGrid"></div>
 
@@ -711,6 +759,13 @@
   const unlockArena = document.getElementById('cpnUnlockArena');
   const walletCount = document.getElementById('cpnWalletCount');
   const walletGrid = document.getElementById('cpnWalletGrid');
+  const openAllBtn = document.getElementById('openAllCouponsFromDayBtn');
+
+  if (openAllBtn) {
+    openAllBtn.addEventListener('click', () => {
+      if (window.openGlobalCouponsModal) window.openGlobalCouponsModal();
+    });
+  }
 
   let activeScratchCouponId = null;
 
@@ -725,6 +780,12 @@
     if (!state.u.includes(coupon.id)) {
       state.u.push(coupon.id);
     }
+    if (!state.td.includes(coupon.id)) {
+      state.td.push(coupon.id);
+    }
+    todayScratchedIds = [...state.td];
+    totalHistoricalCount = Math.max(totalHistoricalCount + 1, state.u.length);
+
     state.t[coupon.id] = formatShortDate(now);
     state.c += 1;
     state.p = null;
@@ -871,10 +932,10 @@
       unlockArena.innerHTML = `
         <div class="cooldown-lock-card">
           <span class="cooldown-lock-icon">🔒</span>
-          <h3 class="cooldown-lock-title">Cuponera deshabilitada por hoy (2 / 2 reclamados)</h3>
+          <h3 class="cooldown-lock-title">Ya reclamaste tus 2 cupones de hoy</h3>
           <div class="cooldown-big-clock" id="cpnLiveClock">${formatDuration(remainingToTomorrow)}</div>
           <p class="cooldown-lock-sub">
-            Tus cupones reclamados siguen guardados en tu billetera de abajo para descargarlos. Mañana se habilita de nuevo al azar entre los <strong>${remainingCount} cupones restantes</strong> ∞
+            Pasadas estas horas se habilitará un nuevo cupón al azar entre los <strong>${remainingCount} cupones restantes</strong>. Todos tus anteriores están en <strong>🎟️ Cuponera</strong> ∞
           </p>
         </div>
       `;
@@ -893,7 +954,7 @@
           <h3 class="cooldown-lock-title">Recargando energía para tu 2.º cupón de hoy</h3>
           <div class="cooldown-big-clock" id="cpnLiveClock">${formatDuration(waitMs)}</div>
           <p class="cooldown-lock-sub">
-            Cada cupón tarda 6 horas en recargarse (máximo 2 al día). Ya tienes el primero listo en tu billetera y quedan <strong>${remainingCount}</strong> por descubrir ✨
+            Ya raspaste 1 cupón hoy (lo ves justo abajo para descargarlo). En cuanto termine el contador podrás raspar el segundo entre los <strong>${remainingCount} restantes</strong> ✨
           </p>
         </div>
       `;
@@ -938,23 +999,27 @@
 
   function renderWallet() {
     const remainingCount = getRemainingDeck().length;
-    const totalUsed = state.u.length + sheetUnlockedExtra.length;
-    walletCount.textContent = `${totalUsed} ${totalUsed === 1 ? 'usado' : 'usados'} • ${remainingCount} restantes`;
+    const totalUsed = Math.max(totalHistoricalCount, state.u.length);
+    walletCount.textContent = `${todayScratchedIds.length} / ${MAX_PER_DAY} hoy • ${remainingCount} restantes`;
 
-    if (totalUsed === 0) {
+    if (openAllBtn) {
+      openAllBtn.textContent = `Ver toda mi Cuponera (${totalUsed}) →`;
+    }
+
+    if (todayScratchedIds.length === 0) {
       walletGrid.innerHTML = `
         <div class="wallet-empty-msg">
-          Aún no has raspado tu primer cupón. Desliza tu dedo arriba para desbloquearlo ✦
+          Aún no has raspado cupones hoy. Desliza tu dedo arriba para descubrir el primero (tus <strong>${totalUsed}</strong> cupones anteriores están guardados en <strong>Ver toda mi Cuponera</strong>) ✦
         </div>
       `;
       return;
     }
 
-    const reversedIds = [...state.u].reverse();
-    const deckCardsHtml = reversedIds.map((id) => {
+    const reversedTodayIds = [...todayScratchedIds].reverse();
+    walletGrid.innerHTML = reversedTodayIds.map((id) => {
       const cpn = COUPONS_DECK.find((item) => item.id === id) || COUPONS_DECK[0];
-      const ticketNum = state.u.indexOf(id) + 1;
-      const unlockedLabel = state.t[id] || 'Registrado';
+      const ticketNum = Math.max(1, state.u.indexOf(id) + 1);
+      const unlockedLabel = state.t[id] || 'Hoy';
 
       return `
         <article class="coupon-ticket-item">
@@ -976,30 +1041,6 @@
       `;
     }).join('');
 
-    const extraCardsHtml = [...sheetUnlockedExtra].reverse().map((ext, i) => {
-      const ticketNum = state.u.length + sheetUnlockedExtra.length - i;
-      return `
-        <article class="coupon-ticket-item">
-          <div>
-            <div class="coupon-ticket-top">
-              <span class="coupon-ticket-emoji">🎟️</span>
-              <span class="coupon-ticket-num">Cupón #${String(ticketNum).padStart(2, '0')}</span>
-            </div>
-            <h4 class="coupon-ticket-name">${ext.titulo}</h4>
-            <p class="coupon-ticket-desc">${ext.categoria || 'Cupón oficial desbloqueado'}</p>
-          </div>
-          <div class="coupon-ticket-footer">
-            <span class="coupon-unlocked-date">Desbloqueado: ${formatShortFromSheet(ext)}</span>
-            <button type="button" class="download-coupon-btn" data-ext-idx="${i}" data-dl-num="${ticketNum}">
-              ⬇️ Descargar imagen PNG
-            </button>
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    walletGrid.innerHTML = deckCardsHtml + extraCardsHtml;
-
     walletGrid.querySelectorAll('.download-coupon-btn[data-dl-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = Number(btn.dataset.dlId);
@@ -1007,22 +1048,6 @@
         const cpn = COUPONS_DECK.find((item) => item.id === id) || COUPONS_DECK[0];
         const label = state.t[id] || formatShortDate(getNow());
         generateCouponImage(cpn, num, label, true);
-      });
-    });
-
-    const reversedExtras = [...sheetUnlockedExtra].reverse();
-    walletGrid.querySelectorAll('.download-coupon-btn[data-ext-idx]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const ext = reversedExtras[Number(btn.dataset.extIdx)];
-        const num = Number(btn.dataset.dlNum);
-        const cpnObj = {
-          id: num,
-          cat: ext.categoria || 'Infinito ∞',
-          emoji: '🎟️',
-          title: ext.titulo,
-          desc: 'Cupón oficial desbloqueado en el Calendario del Infinito.'
-        };
-        generateCouponImage(cpnObj, num, formatShortFromSheet(ext), true);
       });
     });
   }
@@ -1071,7 +1096,9 @@
     document.getElementById('devResetBtn').addEventListener('click', () => {
       simulatedOffsetMs = 0;
       activeScratchCouponId = null;
-      state = { u: [], d: '', c: 0, n: 0, t: {}, p: null };
+      todayScratchedIds = [];
+      totalHistoricalCount = 0;
+      state = { u: [], td: [], d: '', c: 0, n: 0, t: {}, p: null };
       saveState(state);
       renderAll();
     });
