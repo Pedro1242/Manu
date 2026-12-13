@@ -5,6 +5,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-13-cuponera',
+    date: '13 Dic • Hoy',
+    category: 'mejora',
+    title: 'Cuponera Oficial sincronizada y visor en el calendario 🎟️',
+    message: 'Ya puedes consultar todos tus cupones raspados desde el botón "🎟️ Cuponera" en el calendario, volver a descargar tus tarjetas y descubrir cupones nuevos sin repeticiones.',
+    link: 'index.html?calendario=1',
+    linkText: 'Ver en el calendario →'
+  },
+  {
     id: 'notif-2026-12-13-dia12-polygraph',
     date: '13 Dic • Hoy',
     category: 'mejora',
