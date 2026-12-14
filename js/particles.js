@@ -94,9 +94,10 @@ function renderLoop() {
 }
 renderLoop();
 
-// ================= EASTER EGG: SATORU CHIBI AL TOCAR +5 VECES (50 FRASES) =================
+// ================= EASTER EGG: SATORU CHIBI AL TOCAR +5 VECES (100 FRASES) =================
 (function initGojoEasterEgg() {
   const GOJO_LINES = [
+    // --- PRIMERAS 50 FRASES ---
     '¿Tocas tanto la pantalla porque me buscabas? Tranquila, Manu, ya llegó el más fuerte a desearte feliz cumple ∞',
     'Con mis Seis Ojos puedo ver muchas cosas... y confirmo que la sonrisa de Manu es más poderosa que mi Vacío Inconmensurable.',
     'Pedro me pidió que vigilara este calendario, pero entre tú y yo: él se la pasa pensando en ti 24/7.',
@@ -146,7 +147,59 @@ renderLoop();
     'Si la vida es un viaje largo, qué buen acierto haber coincidido contigo en el camino.',
     'Hoy no hay límites, ni barreras, ni relojes que valgan: ¡a celebrar tus 20 como se debe!',
     'Pedro me prohibió ponerme demasiado cursi, así que solo diré: gracias por existir, Manu ∞',
-    'Has desbloqueado mi frase número 50. Premio: un abrazo infinito acumulable para cuando nos veamos ✦'
+    'Has desbloqueado mi frase número 50. Premio: un abrazo infinito acumulable para cuando nos veamos ✦',
+
+    // --- NUEVAS 50 FRASES (51 A 100) ---
+    '¿Sigues invocándome? A este paso voy a pedir sueldo extra en dulces por cuidar tanto este calendario.',
+    'Mis Seis Ojos detectan que cada día que abres un sobre aquí, a Pedro se le alegra la jornada entera.',
+    'Diciembre tiene 24 días, pero según mis cálculos el mejor regalo de este mes ya está leyendo esto.',
+    'Si me bajara la venda ahora mismo, lo primero que vería sería a Manu picando la pantalla por curiosidad.',
+    'Técnica Maldita: Azul Infinito. Efecto inmediato: atraer todas las cosas bonitas hacia ti este diciembre.',
+    'Entre tanto código, música y minijuegos, Pedro dejó una verdad escondida: le encantas más de lo que admite.',
+    '¿Ya revisaste tus cupones hoy? Porque el más fuerte certifica que ninguno tiene fecha de vencimiento para consentirte.',
+    'Ni Sukuna con veinte dedos podría contra la buena vibra que traes cuando te ríes sin parar.',
+    'Dato clasificado de la preparatoria de Jujutsu: el punto débil de Pedro se llama Manu.',
+    'Si el frío de diciembre pega fuerte, recuerda que siempre tienes reservado un abrazo con energía ilimitada.',
+    'Otra invocación exitosa. Debería cobrarte una salchipapa por cada vez que me haces salir de la esquina.',
+    'Mis Seis Ojos no fallan: detrás de cada pantalla de este calendario hay horas de Pedro pensando qué te gustaría.',
+    '¿Sabes qué tiene más alcance que mi Vacío Inconmensurable? Las ganas de verte sonreír cada vez que entras aquí.',
+    '¡Ey! Si sigues tocando así vas a romper la barrera entre el anime y la vida real.',
+    'En el universo de Jujutsu existen objetos malditos, y luego está este calendario, que es puro cariño nivel Especial.',
+    'Confesión número dos: Pedro probó cada botón mil veces preguntándose qué cara pondrías al descubrirlo.',
+    'Cuando caminas con tus audífonos y música a todo volumen, hasta mi Infinito se hace a un lado para dejarte pasar.',
+    'Aviso del departamento de hechicería: exceso de estilo detectado en la dueña de este calendario.',
+    'Faltan pocos sobres para el 24 y el cuento final ya va tomando forma con cada pista que guardas.',
+    'Si alguien pregunta quién manda en este dominio, diles que Manu tiene autorización VIP permanente.',
+    'Yo seré el hechicero más fuerte, pero el que se lució programando este universo para ti fue otro.',
+    '¿Un toque más? Está bien, hoy estoy de buen humor y te regalo otra dosis de suerte infinita ✦',
+    'Dicen que el azul representa lo infinito... con razón es tu color favorito, te queda perfecto.',
+    'Si pudiera usar teletransportación como técnica, ya te habría llevado directo por tu antojo favorito.',
+    'Nota mental de Gojo: recordarle a Pedro que ningún algoritmo supera el brillo de verte feliz.',
+    '¡Cuidado! Estás a punto de activar la Expansión de Dominio: Noche de Risas y Cero Estrés.',
+    'He visto muchas técnicas en mi vida, pero ninguna tan efectiva como tu forma de alegrar cualquier momento.',
+    '¿Creías que ya habías visto todas mis frases? Por favor, soy Satoru Gojo: mi repertorio es infinito.',
+    'Cada pista que respondes en los sobres es un pedacito más de la historia que se arma para el 24.',
+    'Entre tú y yo, Pedro se pone más nervioso esperando tu reacción que enfrentando a una maldición de Grado Especial.',
+    'Ni con seis ojos alcanzaría a contar todas las razones por las que eres tan especial en esta historia.',
+    'Si el día se pone pesado, activa la Técnica Inversa: ponte tus audífonos, sube el volumen y respira hondo.',
+    'Hoy el pronóstico de Satoru anuncia: 100% de probabilidad de buena música, antojos ricos y mensajes bonitos.',
+    '¿Sabías que cada vez que sonríes frente a la pantalla sube el nivel de energía de todo este sitio?',
+    'No es por presumir, pero soy el único personaje de anime con pase libre en el calendario de Manu ∞',
+    'Si este diciembre fuera una película, esta sería la parte donde todo empieza a ponerse todavía mejor.',
+    '¡Alto ahí, exploradora! Ya casi llegas al centenar de frases; tu nivel de curiosidad es oficialmente Grado Especial.',
+    'Pedro quiso poner un guardián en la página y eligió al mejor. Aunque admito que tú te robas todo el protagonismo.',
+    'A veces las mejores aventuras empiezan con una charla sin reloj y un plan improvisado.',
+    'Teoría confirmada por el más fuerte: no existe barrera capaz de frenar lo bonito que se está construyendo aquí.',
+    '¿Otro saludo mío? Claro, mientras sigas abriendo sobres yo sigo apareciendo con estilo.',
+    'Un buen chocolate, buena música y alguien que te quiera bonito: fórmula aprobada por Satoru Gojo.',
+    'Si el infinito tuviera nombre propio en este calendario, sin duda llevaría las letras de Manu.',
+    'Pedro dice que todavía quedan sorpresas guardadas en los próximos días... y yo ya las vi todas con mis Seis Ojos.',
+    'No importa cuántas veces toques la pantalla, siempre voy a tener una frase lista para sacarte una sonrisa.',
+    'En el cielo y en la tierra, no hay nadie con mejor vibra para cerrar este año con broche de oro.',
+    '¿Ya canjeaste alguno de tus cupones o los estás coleccionando todos como tesoros de Grado Especial?',
+    'Si me pidieras un consejo de hechicero: disfruta cada día de este calendario como si fuera único.',
+    'Ya casi llegamos a la frase cien... Pedro se pasó con tanto código, pero todo sea por verte sonreír.',
+    '¡Frase número 100 desbloqueada! Nivel leyenda alcanzado: te ganaste un abrazo doble y tu antojo favorito ∞✦'
   ];
 
   const basePath = window.location.pathname.includes('/dias/') ? '../' : '';
