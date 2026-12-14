@@ -14,11 +14,76 @@
     dia: { label: 'Nuevo Día', cls: 'notif-cat-dia' }
   };
 
+  const MONTHS_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
   let allNotifications = Array.isArray(window.CALENDAR_NOTIFICATIONS)
-    ? [...window.CALENDAR_NOTIFICATIONS]
+    ? window.CALENDAR_NOTIFICATIONS.map((item, idx) => ({
+        ...item,
+        _isCloudIg: false,
+        _baseOrder: idx
+      }))
     : [];
   let activeFilter = 'all';
   let toastAlreadyShown = false;
+
+  function getDayTimestamp(item) {
+    // 1. Si viene fecha ISO/Date explícita (ej. posts de Instagram en la nube)
+    if (item._rawDate) {
+      const parsed = new Date(item._rawDate);
+      if (!Number.isNaN(parsed.getTime())) {
+        return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()).getTime();
+      }
+    }
+
+    // 2. Extraer YYYY-MM-DD del ID manual (ej. 'notif-2026-12-13-gojo-frases')
+    const idMatch = String(item.id || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (idMatch) {
+      return new Date(Number(idMatch[1]), Number(idMatch[2]) - 1, Number(idMatch[3])).getTime();
+    }
+
+    // 3. Fallback: leer '13 Dic' desde item.date
+    const dateMatch = String(item.date || '').match(/(\d{1,2})\s+([A-Za-zÁÉÍÓÚáéíóú]{3})/);
+    if (dateMatch) {
+      const day = Number(dateMatch[1]);
+      const monIdx = MONTHS_ES.findIndex((m) => m.toLowerCase() === dateMatch[2].toLowerCase());
+      if (monIdx >= 0) {
+        return new Date(2026, monIdx, day).getTime();
+      }
+    }
+
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  }
+
+  function formatCloudDate(rawDate) {
+    if (!rawDate) return 'Instagram Privado';
+    const parsed = new Date(rawDate);
+    if (Number.isNaN(parsed.getTime())) return String(rawDate);
+
+    const day = String(parsed.getDate()).padStart(2, '0');
+    const mon = MONTHS_ES[parsed.getMonth()];
+    const now = new Date();
+    const isToday =
+      parsed.getDate() === now.getDate() &&
+      parsed.getMonth() === now.getMonth() &&
+      parsed.getFullYear() === now.getFullYear();
+
+    return isToday ? `${day} ${mon} • Hoy` : `${day} ${mon}`;
+  }
+
+  function sortNotifications() {
+    allNotifications.sort((a, b) => {
+      const dayDiff = getDayTimestamp(b) - getDayTimestamp(a);
+      if (dayDiff !== 0) return dayDiff;
+
+      // En el mismo día, las mejoras/días manuales van antes que las fotos de IG
+      if (Boolean(a._isCloudIg) !== Boolean(b._isCloudIg)) {
+        return a._isCloudIg ? 1 : -1;
+      }
+
+      return (a._baseOrder ?? 0) - (b._baseOrder ?? 0);
+    });
+  }
 
   function getReadSet() {
     try {
@@ -246,6 +311,7 @@
   }
 
   function refreshNotificationUI() {
+    sortNotifications();
     const unread = getUnreadNotifications();
     const badge = document.getElementById('notifUnreadBadge');
     const orbBtn = document.getElementById('notifOrbBtn');
@@ -295,20 +361,22 @@
       const posts = Array.isArray(data?.posts) ? data.posts : Array.isArray(data) ? data : [];
       if (posts.length === 0) return;
 
-      // Toma las 5 más recientes en orden inverso para que la última quede arriba del todo
-      const recentPosts = posts.slice(0, 5).reverse();
+      const recentPosts = posts.slice(0, 5);
       let addedNew = false;
 
-      recentPosts.forEach((post) => {
+      recentPosts.forEach((post, idx) => {
         const postId = post.id || post.postId || post.timestamp;
         if (!postId) return;
 
         const cloudNotifId = `ig-cloud-${postId}`;
         if (!allNotifications.some((n) => n.id === cloudNotifId)) {
           const isVideo = post.mediaType === 'drive-video' || post.mediaType === 'local-video';
-          allNotifications.unshift({
+          allNotifications.push({
             id: cloudNotifId,
-            date: post.createdAt || 'Instagram Privado',
+            date: formatCloudDate(post.createdAt),
+            _rawDate: post.createdAt || new Date().toISOString(),
+            _isCloudIg: true,
+            _baseOrder: idx,
             category: 'instagram',
             title: isVideo
               ? 'Nuevo video en nuestro Instagram 🎬'
