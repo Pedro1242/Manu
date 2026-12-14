@@ -1357,8 +1357,8 @@
       const audioToggleBtn = document.getElementById('audioToggle');
       const BG_AUDIO_CANDIDATES = [
         '../assets/audio/f1-theme.mp3',
-        '../assets/audio/f1/f1-theme.mp3',
         '../assets/audio/f1-theme.m4a',
+        '../assets/audio/f1-theme.webm',
         '../assets/audio/f1-theme.ogg',
         '../assets/audio/f1-theme.wav'
       ];
@@ -2750,7 +2750,7 @@
           id: 'simply-lovely',
           tag: 'CH 01 • VICTORIA DOMINANTE',
           title: '"Simply Lovely!"',
-          audio: '../assets/audio/f1/max-simply-lovely.mp3',
+          audioBase: '../assets/audio/max-simply-lovely',
           spokenText: 'Haha! Yes boys! Simply lovely! What a car today, thank you everyone!',
           lang: 'en-US',
           transcript: '🎙️ Max Verstappen: "Haha! Yes boys! Simply lovely! What a car today, thank you everyone!" — Tras cruzar la meta liderando de principio a fin.'
@@ -2759,7 +2759,7 @@
           id: 'haha-yes',
           tag: 'CH 02 • BANDERA A CUADROS',
           title: '"Haha! Yes boys, unbelievable!"',
-          audio: '../assets/audio/f1/max-haha-yes.mp3',
+          audioBase: '../assets/audio/max-haha-yes',
           spokenText: 'Haha! Yes boys! That was unbelievable! Let us keep this momentum going!',
           lang: 'en-US',
           transcript: '🎙️ Max Verstappen: "Haha! Yes boys! That was unbelievable! Let\'s keep this momentum going!"'
@@ -2768,7 +2768,7 @@
           id: 'not-second',
           tag: 'CH 03 • MENTALIDAD CAMPEÓN',
           title: '"I\'m not here to finish second"',
-          audio: '../assets/audio/f1/max-not-fourth.mp3',
+          audioBase: '../assets/audio/max-not-fourth',
           spokenText: 'I am not here to finish second. I am going for the win!',
           lang: 'en-US',
           transcript: '🎙️ Max Verstappen: "I am not here to finish second. I\'m going for the win!" — Mentalidad pura de campeón antes de atacar por el liderato.'
@@ -2777,7 +2777,7 @@
           id: 'box-box',
           tag: 'CH 04 • ESTRATEGIA UNDERCUT',
           title: '"Box, box — Push now, Max!"',
-          audio: '../assets/audio/f1/max-box-box.mp3',
+          audioBase: '../assets/audio/max-box-box',
           spokenText: 'Box, box Max. Push hard on the in-lap! Copy, tyres feel ready, pushing now!',
           lang: 'en-US',
           transcript: '🎧 GP (Ingeniero): "Box, box Max. Push hard on the in-lap, we have the undercut." — 🎙️ Max: "Copy, tyres feel ready, pushing now!"'
@@ -2786,7 +2786,7 @@
           id: 'no-orders',
           tag: 'CH 05 • RADIO HISTÓRICA',
           title: '"No! Don\'t ask me that again"',
-          audio: '../assets/audio/f1/max-no-again.mp3',
+          audioBase: '../assets/audio/max-no-again',
           spokenText: 'I told you already last time, do not ask that again to me, OK? Are we clear about that?',
           lang: 'en-US',
           transcript: '🎙️ Max Verstappen: "I told you already last time, don\'t ask that again to me, OK? Are we clear about that? I gave my reasons and I stand by it."'
@@ -2795,7 +2795,7 @@
           id: 'manu-vip',
           tag: 'CH 06 • FRECUENCIA ESPECIAL ∞',
           title: '"Mensaje de Paddock para Manu"',
-          audio: '../assets/audio/f1/max-manu-vip.mp3',
+          audioBase: '../assets/audio/max-manu-vip',
           spokenText: 'Box, box Manu! Tienes vuelta rápida del calendario y acceso VIP en el garaje del número uno. Simply lovely!',
           lang: 'es-ES',
           transcript: '📻 Red Bull Pit-Wall: "Box, box Manu! Tienes vuelta rápida del calendario y acceso VIP en el garaje del #1. Simply lovely!"'
@@ -2807,6 +2807,7 @@
       const radioWaveBars = document.getElementById('radioWaveBars');
       const maxRadioAudio = document.getElementById('maxRadioAudio');
       let selectedRadioClip = MAX_RADIO_CLIPS[0];
+      let radioPlaybackSeq = 0;
 
       function playPitWallSquelch() {
         try {
@@ -2879,6 +2880,11 @@
 
           const clip = MAX_RADIO_CLIPS.find((c) => c.id === btn.dataset.clipId) || MAX_RADIO_CLIPS[0];
           selectedRadioClip = clip;
+          const currentSeq = ++radioPlaybackSeq;
+
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
 
           playPitWallSquelch();
           radioTranscript.innerHTML = clip.transcript;
@@ -2888,22 +2894,34 @@
             dayBgMusic.volume = 0.12;
           }
 
+          const audioExts = ['.mp3', '.m4a', '.webm', '.ogg', '.wav'];
+          let extIdx = 0;
+
+          function tryNextRadioFormat() {
+            if (currentSeq !== radioPlaybackSeq) return;
+            if (extIdx >= audioExts.length) {
+              speakRadioClipFallback(clip);
+              return;
+            }
+            maxRadioAudio.src = clip.audioBase + audioExts[extIdx++];
+            const playPromise = maxRadioAudio.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(() => {
+                tryNextRadioFormat();
+              });
+            }
+          }
+
           maxRadioAudio.pause();
-          maxRadioAudio.src = clip.audio;
+          maxRadioAudio.onerror = () => tryNextRadioFormat();
           maxRadioAudio.onended = () => {
+            if (currentSeq !== radioPlaybackSeq) return;
             playPitWallSquelch();
             radioWaveBars.classList.remove('transmitting');
             if (dayBgMusic && !userMutedBg) dayBgMusic.volume = 0.42;
           };
 
-          const playPromise = maxRadioAudio.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(() => {
-              speakRadioClipFallback(clip);
-            });
-          } else {
-            speakRadioClipFallback(clip);
-          }
+          tryNextRadioFormat();
         });
       });
 
