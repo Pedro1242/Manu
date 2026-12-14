@@ -17,16 +17,20 @@
       --f1-accent: #ff1e3c;
       --f1-gold: #fcd34d;
       --f1-glow: rgba(30, 65, 255, 0.38);
-      --f1-card-bg: rgba(10, 15, 34, 0.86);
+      --f1-card-bg: rgba(10, 15, 34, 0.88);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
+    html,
     body.f1-day-body {
-      margin: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
       min-height: 100vh;
+      display: block !important;
       color: #f8fafc;
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #060914;
@@ -48,7 +52,7 @@
       pointer-events: none;
     }
 
-    /* Fondo dinámico principal autoajustable (sin estiramiento ni recortes bruscos) */
+    /* Fondo dinámico principal autoajustable */
     .f1-team-backdrop {
       position: fixed;
       inset: 0;
@@ -80,6 +84,60 @@
       pointer-events: none;
     }
 
+    /* Botón flotante de música */
+    .sound-orb {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      left: auto !important;
+      z-index: 99990;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      background: rgba(11, 16, 36, 0.88);
+      backdrop-filter: blur(10px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sound-orb:hover {
+      transform: scale(1.06);
+      border-color: var(--f1-accent);
+    }
+
+    .sound-orb.playing {
+      border-color: #10b981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+    }
+
+    .sound-orb .sound-waves {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .sound-orb .sound-waves span {
+      width: 3px;
+      height: 6px;
+      border-radius: 3px;
+      background: #94a3b8;
+      transition: height 0.2s ease, background 0.2s ease;
+    }
+
+    .sound-orb.playing .sound-waves span {
+      background: #10b981;
+      animation: radioBounce 0.55s infinite alternate;
+    }
+
+    .sound-orb.playing .sound-waves span:nth-child(2) { animation-delay: 0.15s; }
+    .sound-orb.playing .sound-waves span:nth-child(3) { animation-delay: 0.3s; }
+
     /* ================= SUPERVENTANA DE LARGADA + SELECTOR DE 22 PILOTOS ================= */
     .race-launch-overlay {
       position: fixed;
@@ -103,6 +161,7 @@
     .launch-console-card {
       width: 100%;
       max-width: 980px;
+      margin: 0 auto;
       background: rgba(11, 16, 36, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-top: 3px solid var(--f1-accent);
@@ -148,12 +207,16 @@
       color: #cbd5e1;
     }
 
-    /* Filtro de 11 escuderías */
+    /* Filtro de 11 escuderías sin scroll vertical */
     .team-filter-pills {
       display: flex;
+      align-items: center;
       gap: 6px;
       overflow-x: auto;
+      overflow-y: hidden;
       padding: 6px 2px 10px;
+      min-height: 44px;
+      flex-shrink: 0;
       scrollbar-width: thin;
     }
 
@@ -180,7 +243,7 @@
     /* Grid de selección de 22 pilotos */
     .drivers-selector-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 10px;
       margin: 6px 0 14px;
       overflow-y: auto;
@@ -288,7 +351,7 @@
     #launchLightsCanvas {
       width: 100%;
       max-width: 480px;
-      height: 98px;
+      height: 96px;
       display: block;
       margin: 0 auto;
     }
@@ -334,11 +397,12 @@
       cursor: not-allowed;
     }
 
-    /* ================= LAYOUT PRINCIPAL DE LA PÁGINA ================= */
-    .f1-page-container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 24px 16px 80px;
+    /* ================= LAYOUT PRINCIPAL CENTRADO EN PC Y MÓVIL ================= */
+    main.f1-page-container {
+      width: 100% !important;
+      max-width: 1020px !important;
+      margin: 0 auto !important;
+      padding: 24px 18px 80px !important;
       position: relative;
       z-index: 2;
     }
@@ -350,6 +414,7 @@
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 22px;
+      padding-right: 48px;
     }
 
     .back-calendar-link,
@@ -360,7 +425,7 @@
       padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.82);
       color: #f8fafc;
       text-decoration: none;
       font-size: 0.85rem;
@@ -376,7 +441,7 @@
       transform: translateY(-1px);
     }
 
-    /* Hero Card del Piloto y Escudería (optimizado para retratos 256x256) */
+    /* Hero Card del Piloto y Escudería */
     .f1-hero-banner {
       display: grid;
       grid-template-columns: 175px 1fr;
@@ -589,31 +654,21 @@
       flex-wrap: wrap;
     }
 
-    .gp-controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr 1fr;
+    .gp-controls-main {
+      display: flex;
       gap: 10px;
       margin-top: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .gp-controls-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .gp-tap-gas-btn {
-        grid-column: 1 / -1;
-        order: -1;
-      }
+      flex-wrap: wrap;
     }
 
     .gp-ctrl-btn {
-      padding: 14px 12px;
+      padding: 15px 18px;
       border-radius: 16px;
       border: 1px solid rgba(148, 163, 184, 0.3);
       background: rgba(15, 23, 42, 0.9);
       color: #ffffff;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
@@ -622,13 +677,15 @@
     }
 
     .gp-ctrl-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
 
     .gp-tap-gas-btn {
+      flex: 2;
+      min-width: 220px;
       background: linear-gradient(135deg, var(--f1-primary), var(--f1-accent));
       border-color: rgba(255, 255, 255, 0.35);
-      font-size: 0.95rem;
+      font-size: 1rem;
       box-shadow: 0 8px 24px var(--f1-glow);
     }
 
@@ -642,7 +699,7 @@
     .gp-drs-btn {
       flex: 1;
       min-width: 150px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 14px;
       border: 1px solid rgba(16, 185, 129, 0.35);
       background: rgba(6, 78, 59, 0.35);
@@ -663,7 +720,7 @@
     .gp-pit-btn {
       flex: 1;
       min-width: 150px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 14px;
       border: 1px solid rgba(245, 158, 11, 0.4);
       background: rgba(120, 53, 15, 0.35);
@@ -938,6 +995,87 @@
       font-weight: 600;
       color: #38bdf8;
     }
+
+    /* ================= ESTILOS DE BÓVEDA DE PISTAS Y CUPONERA ================= */
+    #dailyQuestionBox,
+    #infinityCouponsPanel {
+      background: var(--f1-card-bg);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      color: #f8fafc;
+    }
+
+    #dailyQuestionBox h2,
+    #dailyQuestionBox h3,
+    #infinityCouponsPanel h2,
+    #infinityCouponsPanel h3 {
+      font-family: 'Cinzel', serif;
+      color: #ffffff;
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+
+    #dailyQuestionBox p,
+    #infinityCouponsPanel p {
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin: 6px 0 12px;
+    }
+
+    #dailyQuestionBox input[type="text"],
+    #dailyQuestionBox textarea,
+    #infinityCouponsPanel input[type="text"] {
+      width: 100%;
+      max-width: 520px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(5, 9, 22, 0.9);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin: 6px 8px 10px 0;
+    }
+
+    #dailyQuestionBox button,
+    #infinityCouponsPanel button {
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, var(--f1-primary), var(--f1-accent));
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 6px 8px 6px 0;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    #dailyQuestionBox button:hover,
+    #infinityCouponsPanel button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px var(--f1-glow);
+    }
+
+    #infinityCouponsPanel canvas {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 18px;
+      margin: 14px 0;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Ocultar icono de imagen rota si el modal de cupón aún no tiene src cargado */
+    img[alt="Cupón oficial para descargar"]:not([src]),
+    img[alt="Cupón oficial para descargar"][src=""] {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="f1-day-body">
@@ -1030,7 +1168,7 @@
       <span class="activity-eyebrow">Actividad 01 • Circuito en Vivo</span>
       <h2 class="activity-heading">Gran Premio del Infinito (Toca para Acelerar)</h2>
       <p class="activity-desc">
-        Toca repetidamente la pista o el botón <strong>⚡ Acelerar</strong> para subir revoluciones. Usa <strong>⬅️ Interior</strong> y <strong>➡️ Exterior</strong> para hacer sobrepasos, activa <strong>🚀 DRS</strong> en recta y entra a <strong>🔧 Pits</strong> cuando tus llantas bajen del 45%.
+        Toca repetidamente la pista o el botón <strong>⚡ Acelerar</strong> para subir revoluciones. Los <strong>adelantamientos son automáticos</strong> cuando superas la velocidad de tus rivales; activa <strong>🚀 DRS</strong> en recta y entra a <strong>🔧 Pits</strong> cuando tus llantas bajen del 45%.
       </p>
 
       <div class="gp-hud-bar">
@@ -1067,10 +1205,8 @@
         </button>
       </div>
 
-      <div class="gp-controls-grid">
-        <button type="button" class="gp-ctrl-btn" id="gpLaneLeftBtn">⬅️ Carril Interior</button>
+      <div class="gp-controls-main">
         <button type="button" class="gp-ctrl-btn gp-tap-gas-btn" id="gpTapGasBtn">⚡ TOCA PARA ACELERAR</button>
-        <button type="button" class="gp-ctrl-btn" id="gpLaneRightBtn">Carril Exterior ➡️</button>
       </div>
 
       <div class="gp-tactical-row">
@@ -1084,7 +1220,7 @@
       <span class="activity-eyebrow">Actividad 02 • Telemetría de Fan</span>
       <h2 class="activity-heading" id="triviaDynamicTitle">¿Qué tanto sabes de Max Verstappen?</h2>
       <p class="activity-desc">
-        Responde las 5 preguntas sobre tu piloto elegido y deja tu mensaje de paddock. Todo se guarda en nuestra hoja de cálculo ∞
+        Responde las 5 preguntas sobre tu piloto elegido y deja tu mensaje de paddock.
       </p>
 
       <div id="driverTriviaContainer"></div>
@@ -1101,7 +1237,7 @@
           maxlength="220"
         />
         <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <button type="button" class="f1-action-btn" id="saveTriviaBtn">Guardar resultado en Sheets ✦</button>
+          <button type="button" class="f1-action-btn" id="saveTriviaBtn">Guardar mis respuestas ✦</button>
           <span class="save-feedback-status" id="triviaSaveFeedback"></span>
         </div>
       </div>
@@ -1112,7 +1248,7 @@
       <span class="activity-eyebrow">Actividad 03 • Reflejos de Parrilla</span>
       <h2 class="activity-heading">Test Oficial de Arranque FIA</h2>
       <p class="activity-desc">
-        Los pilotos de F1 reaccionan en alrededor de <strong>0.200 s (200 ms)</strong>. Pulsa <strong>Preparar</strong>, espera a que se apaguen las 5 luces rojas y presiona <strong>¡ACELERAR YA!</strong> al instante.
+        Los pilotos de F1 reaccionan en alrededor de <strong>0.200 s (200 ms)</strong>. Pulsa <strong>Preparar Semáforo</strong>, espera a que se apaguen las 5 luces rojas y presiona <strong>¡ACELERAR YA!</strong> al instante.
       </p>
 
       <div class="reaction-arena">
@@ -1137,7 +1273,7 @@
       <span class="activity-eyebrow">Actividad 04 • Pit-Wall Exclusivo #1</span>
       <h2 class="activity-heading">Consola Team Radio: Max Verstappen & Setup</h2>
       <p class="activity-desc">
-        Sintoniza las comunicaciones icónicas de <strong>Max Verstappen</strong> en el muro de boxes y calibra tu monoplaza ideal para guardar tu perfil de piloto.
+        Sintoniza las comunicaciones icónicas de <strong>Max Verstappen</strong> en el muro de boxes y calibra tu monoplaza ideal.
       </p>
 
       <div class="max-radio-console">
@@ -1183,7 +1319,7 @@
         <span id="setupArchetypeBadge" style="font-size:0.9rem;color:#fcd34d;font-weight:700;">
           Estilo actual: Modo Verstappen Attack (Alta carga + Máximo ERS)
         </span>
-        <button type="button" class="f1-action-btn" id="saveSetupBtn">Guardar Setup y Radio en Sheets ✦</button>
+        <button type="button" class="f1-action-btn" id="saveSetupBtn">Guardar configuración ✦</button>
       </div>
       <div class="save-feedback-status" id="setupSaveFeedback"></div>
     </section>
@@ -1215,6 +1351,64 @@
           });
         } catch (err) {}
       }
+
+      /* ================= CONTROL DE MÚSICA DE FONDO F1 ================= */
+      const dayBgMusic = document.getElementById('dayBgMusic');
+      const audioToggleBtn = document.getElementById('audioToggle');
+      const BG_AUDIO_CANDIDATES = [
+        '../assets/audio/f1-theme.mp3',
+        '../assets/audio/f1/f1-theme.mp3',
+        '../assets/audio/f1-theme.m4a',
+        '../assets/audio/f1-theme.ogg',
+        '../assets/audio/f1-theme.wav'
+      ];
+      let bgCandidateIdx = 0;
+      let userMutedBg = false;
+
+      if (dayBgMusic) {
+        dayBgMusic.addEventListener('error', () => {
+          bgCandidateIdx += 1;
+          if (bgCandidateIdx < BG_AUDIO_CANDIDATES.length) {
+            dayBgMusic.src = BG_AUDIO_CANDIDATES[bgCandidateIdx];
+            dayBgMusic.load();
+            if (!userMutedBg) {
+              dayBgMusic.play().catch(() => {});
+            }
+          }
+        });
+
+        dayBgMusic.addEventListener('play', () => {
+          if (audioToggleBtn) audioToggleBtn.classList.add('playing');
+        });
+
+        dayBgMusic.addEventListener('pause', () => {
+          if (audioToggleBtn) audioToggleBtn.classList.remove('playing');
+        });
+      }
+
+      function ensureBgMusicPlays() {
+        if (!dayBgMusic || userMutedBg) return;
+        dayBgMusic.volume = 0.42;
+        if (dayBgMusic.paused) {
+          dayBgMusic.play().catch(() => {});
+        }
+      }
+
+      if (audioToggleBtn && dayBgMusic) {
+        audioToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (dayBgMusic.paused) {
+            userMutedBg = false;
+            dayBgMusic.volume = 0.42;
+            dayBgMusic.play().catch(() => {});
+          } else {
+            userMutedBg = true;
+            dayBgMusic.pause();
+          }
+        });
+      }
+
+      document.addEventListener('pointerdown', ensureBgMusicPlays, { once: true });
 
       /* ================= 11 ESCUDERÍAS OFICIALES ================= */
       const TEAMS_META = {
@@ -1374,9 +1568,8 @@
         }
       };
 
-      /* ================= 22 PILOTOS DE LA PARRILLA (.avif excepto perez.png) ================= */
+      /* ================= 22 PILOTOS DE LA PARRILLA ================= */
       const DRIVERS_LIST = [
-        // 1. Red Bull Racing
         {
           id: 'verstappen',
           name: 'Max Verstappen',
@@ -1407,7 +1600,6 @@
             { q: '¿Qué cualidad destaca más en el estilo de manejo de Hadjar?', options: ['Vuelta rápida en clasificación', 'Ahorro extremo', 'Solo lluvia', 'Conducción conservadora'], correct: 0 }
           ]
         },
-        // 2. Scuderia Ferrari
         {
           id: 'leclerc',
           name: 'Charles Leclerc',
@@ -1438,7 +1630,6 @@
             { q: '¿Qué lema motivacional lleva Lewis Hamilton en sus cascos?', options: ['"Still I Rise"', '"Keep Pushing"', '"Never Give Up"', '"Full Send"'], correct: 0 }
           ]
         },
-        // 3. Mercedes-AMG
         {
           id: 'russell',
           name: 'George Russell',
@@ -1469,7 +1660,6 @@
             { q: '¿De qué ciudad italiana es originario Kimi Antonelli?', options: ['Bolonia', 'Milán', 'Roma', 'Módena'], correct: 0 }
           ]
         },
-        // 4. McLaren
         {
           id: 'norris',
           name: 'Lando Norris',
@@ -1500,7 +1690,6 @@
             { q: '¿De qué ciudad australiana es originario Piastri?', options: ['Melbourne', 'Sídney', 'Perth', 'Brisbane'], correct: 0 }
           ]
         },
-        // 5. Aston Martin
         {
           id: 'alonso',
           name: 'Fernando Alonso',
@@ -1531,7 +1720,6 @@
             { q: '¿Con qué escudería debutó Lance Stroll en la F1?', options: ['Williams', 'Force India', 'Sauber', 'Haas'], correct: 0 }
           ]
         },
-        // 6. Alpine
         {
           id: 'gasly',
           name: 'Pierre Gasly',
@@ -1562,7 +1750,6 @@
             { q: '¿De qué provincia argentina es originario Franco Colapinto?', options: ['Buenos Aires (Pilar)', 'Córdoba', 'Santa Fe', 'Mendoza'], correct: 0 }
           ]
         },
-        // 7. Williams
         {
           id: 'sainz',
           name: 'Carlos Sainz',
@@ -1593,7 +1780,6 @@
             { q: '¿Qué mascota o animal suele aparecer en los diseños especiales de casco de Albon?', options: ['Pandas y gatos', 'Dragones', 'Tiburones', 'Águilas'], correct: 0 }
           ]
         },
-        // 8. Racing Bulls
         {
           id: 'lawson',
           name: 'Liam Lawson',
@@ -1624,7 +1810,6 @@
             { q: '¿De qué equipo es piloto en la parrilla de F1?', options: ['Racing Bulls', 'Haas', 'Audi', 'Alpine'], correct: 0 }
           ]
         },
-        // 9. Haas F1 Team
         {
           id: 'ocon',
           name: 'Esteban Ocon',
@@ -1655,7 +1840,6 @@
             { q: '¿En qué circuito de F2 ganó las dos carreras del fin de semana en Bakú 2023?', options: ['Bakú', 'Monza', 'Mónaco', 'Spa'], correct: 0 }
           ]
         },
-        // 10. Audi F1 Team
         {
           id: 'hulkenberg',
           name: 'Nico Hülkenberg',
@@ -1686,7 +1870,6 @@
             { q: '¿De qué ciudad brasileña es Gabriel Bortoleto?', options: ['São Paulo', 'Río de Janeiro', 'Brasilia', 'Curitiba'], correct: 0 }
           ]
         },
-        // 11. Cadillac F1 Team
         {
           id: 'perez',
           name: 'Sergio "Checo" Pérez',
@@ -1741,7 +1924,6 @@
       let selectedDriverKey = 'verstappen';
       let activeTeamFilter = 'all';
       let currentBgNaturalSize = null;
-      let currentBgUrl = '';
 
       /* ================= AUTOAJUSTE INTELIGENTE DE FONDOS DE ESCUDERÍA ================= */
       const backdropBlurEl = document.getElementById('f1TeamBackdropBlur');
@@ -1760,8 +1942,6 @@
         const aspectMismatch = Math.max(imgAspect / viewAspect, viewAspect / imgAspect);
         const isTooSmallForScreen = imgW < viewW * 0.72 || imgH < viewH * 0.72;
 
-        // Si la proporción difiere mucho de la pantalla (ej. foto cuadrada/vertical en PC o ultrawide en móvil)
-        // o si la imagen es pequeña, activa contain centrado sobre la capa ambiental desenfocada.
         if (aspectMismatch > 1.55 || isTooSmallForScreen) {
           backdropMainEl.classList.add('fit-contain-mode');
         } else {
@@ -1779,7 +1959,6 @@
           const probe = new Image();
 
           probe.onload = function () {
-            currentBgUrl = candidateUrl;
             currentBgNaturalSize = {
               width: probe.naturalWidth || 1280,
               height: probe.naturalHeight || 720
@@ -1806,6 +1985,35 @@
 
       window.addEventListener('resize', evaluateBackdropFit);
 
+      /* ================= CARGA ROBUSTA DE RETRATO DE PILOTO ================= */
+      function bindDriverPortraitFallback(imgEl, driverId, onAllFail) {
+        if (!imgEl) return;
+        const capId = driverId.charAt(0).toUpperCase() + driverId.slice(1);
+        const candidates = [
+          `../assets/img/f1/pilotos/${driverId}.avif`,
+          `../assets/img/f1/pilotos/${driverId}.png`,
+          `../assets/img/f1/pilotos/${driverId}.jpg`,
+          `../assets/img/f1/pilotos/${driverId}.webp`,
+          `../assets/img/f1/pilotos/${capId}.avif`,
+          `../assets/img/f1/pilotos/${capId}.png`,
+          `../assets/img/f1/${driverId}.avif`,
+          `../assets/img/f1/${driverId}.png`
+        ];
+        let idx = 0;
+        imgEl.onerror = function () {
+          idx += 1;
+          if (idx < candidates.length) {
+            this.src = candidates[idx];
+          } else if (typeof onAllFail === 'function') {
+            onAllFail(this);
+          }
+        };
+        imgEl.onload = function () {
+          this.style.display = 'block';
+        };
+        imgEl.src = driverId === 'perez' ? candidates[1] : candidates[0];
+      }
+
       /* ================= APLICAR TEMA DINÁMICO DE ESCUDERÍA ================= */
       function applyDriverTheme(driverKey) {
         const d = DRIVERS_MAP[driverKey] || DRIVERS_MAP.verstappen;
@@ -1822,22 +2030,10 @@
 
         const heroImg = document.getElementById('heroDriverImg');
         if (heroImg) {
-          const fallbackExts = ['.avif', '.png', '.jpg', '.webp'];
-          let attempt = 0;
-
-          heroImg.onerror = function () {
-            attempt += 1;
-            if (attempt < fallbackExts.length) {
-              this.src = `../assets/img/f1/pilotos/${d.id}${fallbackExts[attempt]}`;
-            } else {
-              this.style.display = 'none';
-            }
-          };
-          heroImg.onload = function () {
-            this.style.display = 'block';
-          };
           heroImg.alt = d.name;
-          heroImg.src = d.portrait;
+          bindDriverPortraitFallback(heroImg, d.id, (el) => {
+            el.style.display = 'none';
+          });
         }
 
         document.getElementById('heroDriverNum').textContent = d.number;
@@ -1897,11 +2093,7 @@
               style="--card-accent:${d.accent};--card-primary:${d.primary};--card-glow:${d.glow};"
             >
               <div class="driver-avatar-box">
-                <img
-                  src="${d.portrait}"
-                  alt="${d.name}"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
-                />
+                <img data-avatar-driver="${d.id}" alt="${d.name}" />
                 <span class="driver-avatar-fallback" style="display:none;">${d.number}</span>
               </div>
               <div class="driver-pick-meta">
@@ -1912,6 +2104,14 @@
             </button>
           `;
         }).join('');
+
+        driversGrid.querySelectorAll('img[data-avatar-driver]').forEach((imgEl) => {
+          const drvId = imgEl.dataset.avatarDriver;
+          bindDriverPortraitFallback(imgEl, drvId, (el) => {
+            el.style.display = 'none';
+            if (el.nextElementSibling) el.nextElementSibling.style.display = 'block';
+          });
+        });
 
         driversGrid.querySelectorAll('.driver-pick-card').forEach((card) => {
           card.addEventListener('click', () => {
@@ -1931,7 +2131,7 @@
         const dpr = window.devicePixelRatio || 1;
         const rect = canvas.getBoundingClientRect();
         const w = Math.max(280, rect.width || 480);
-        const h = Math.max(88, rect.height || 98);
+        const h = Math.max(88, rect.height || 96);
 
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
@@ -2014,7 +2214,6 @@
       const launchLightsCanvas = document.getElementById('launchLightsCanvas');
       const gantryStatusText = document.getElementById('gantryStatusText');
       const startRaceSequenceBtn = document.getElementById('startRaceSequenceBtn');
-      const dayBgMusic = document.getElementById('dayBgMusic');
 
       requestAnimationFrame(() => drawFiaGantry(launchLightsCanvas, 0, false));
 
@@ -2025,10 +2224,7 @@
         launchSequenceRunning = true;
         startRaceSequenceBtn.disabled = true;
 
-        if (dayBgMusic) {
-          dayBgMusic.volume = 0.45;
-          dayBgMusic.play().catch(() => {});
-        }
+        ensureBgMusicPlays();
 
         let lit = 0;
         gantryStatusText.textContent = '🔴 Encendiendo luces de parrilla...';
@@ -2064,7 +2260,7 @@
         launchOverlay.classList.remove('hidden-overlay');
       });
 
-      /* ================= ACTIVIDAD 01: GRAN PREMIO DEL INFINITO (JUEGO EN CANVAS) ================= */
+      /* ================= ACTIVIDAD 01: GRAN PREMIO CON ADELANTAMIENTOS AUTOMÁTICOS ================= */
       const gpCanvas = document.getElementById('gpRaceCanvas');
       const hudPos = document.getElementById('hudPos');
       const hudLap = document.getElementById('hudLap');
@@ -2085,7 +2281,8 @@
           finished: false,
           playerProgress: 0.02,
           playerLap: 1,
-          playerLane: 1,
+          targetLane: 1,
+          visualLane: 1,
           playerSpeed: 0,
           tireHealth: 100,
           drsCharge: 40,
@@ -2095,23 +2292,25 @@
           lastRank: 6,
           recentTaps: [],
           rivals: [
-            { name: 'LEC', color: '#ef4444', lane: 0, totalDist: 0.14, baseSpeed: 0.105 },
-            { name: 'NOR', color: '#f97316', lane: 2, totalDist: 0.11, baseSpeed: 0.102 },
-            { name: 'RUS', color: '#2dd4bf', lane: 1, totalDist: 0.08, baseSpeed: 0.099 },
-            { name: 'ALO', color: '#10b981', lane: 0, totalDist: 0.06, baseSpeed: 0.096 },
-            { name: 'PER', color: '#fbbf24', lane: 2, totalDist: 0.04, baseSpeed: 0.093 }
+            { name: 'LEC', color: '#ef4444', lane: 0, totalDist: 0.15, baseSpeed: 0.104 },
+            { name: 'NOR', color: '#f97316', lane: 2, totalDist: 0.12, baseSpeed: 0.101 },
+            { name: 'RUS', color: '#2dd4bf', lane: 1, totalDist: 0.09, baseSpeed: 0.098 },
+            { name: 'ALO', color: '#10b981', lane: 0, totalDist: 0.065, baseSpeed: 0.095 },
+            { name: 'PER', color: '#fbbf24', lane: 2, totalDist: 0.045, baseSpeed: 0.092 }
           ],
           driverColor: driver.carColor,
           driverStripe: driver.carStripe,
           driverTag: driver.number
         };
-        gpEngineerMsg.textContent = '📻 Ingeniero: Toca la pista o "⚡ Toca para acelerar" para lanzar el monoplaza.';
+        gpEngineerMsg.textContent = '📻 Ingeniero: Toca la pista o "⚡ Toca para acelerar". ¡Los adelantamientos son automáticos!';
       }
 
       resetGpRace();
 
       function registerPlayerTapAcceleration() {
         if (!gpState || gpState.finished) return;
+        ensureBgMusicPlays();
+
         const driver = DRIVERS_MAP[selectedDriverKey] || DRIVERS_MAP.verstappen;
         gpState.driverColor = driver.carColor;
         gpState.driverStripe = driver.carStripe;
@@ -2119,7 +2318,7 @@
 
         if (!gpState.started) {
           gpState.started = true;
-          gpEngineerMsg.textContent = '📻 Ingeniero: ¡Buena salida! Mantén el ritmo de toques y busca el rebufo.';
+          gpEngineerMsg.textContent = '📻 Ingeniero: ¡Gran salida! Acelera con ritmo, el auto buscará hueco automático al rebasar.';
         }
 
         if (gpState.inPitTimer > 0) return;
@@ -2128,31 +2327,17 @@
         gpState.recentTaps.push(now);
         gpState.recentTaps = gpState.recentTaps.filter((t) => now - t < 2000);
 
-        const tireFactor = 0.55 + 0.45 * (gpState.tireHealth / 100);
-        const impulse = 0.026 * tireFactor;
-        const maxCap = gpState.drsActiveTimer > 0 ? 0.22 : 0.175;
+        const tireFactor = 0.58 + 0.42 * (gpState.tireHealth / 100);
+        const impulse = 0.027 * tireFactor;
+        const maxCap = gpState.drsActiveTimer > 0 ? 0.225 : 0.18;
         gpState.playerSpeed = Math.min(maxCap, gpState.playerSpeed + impulse);
-        gpState.drsCharge = Math.min(100, gpState.drsCharge + 4.5);
-      }
-
-      function changePlayerLane(delta) {
-        if (!gpState || gpState.finished || gpState.inPitTimer > 0) return;
-        gpState.playerLane = Math.max(0, Math.min(2, gpState.playerLane + delta));
+        gpState.drsCharge = Math.min(100, gpState.drsCharge + 4.8);
       }
 
       document.getElementById('gpTapGasBtn').addEventListener('click', registerPlayerTapAcceleration);
-      document.getElementById('gpLaneLeftBtn').addEventListener('click', () => changePlayerLane(-1));
-      document.getElementById('gpLaneRightBtn').addEventListener('click', () => changePlayerLane(1));
       document.getElementById('gpRestartBtn').addEventListener('click', resetGpRace);
 
-      gpCanvas.addEventListener('pointerdown', (e) => {
-        const rect = gpCanvas.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / rect.width;
-        if (relX < 0.25) {
-          changePlayerLane(-1);
-        } else if (relX > 0.75) {
-          changePlayerLane(1);
-        }
+      gpCanvas.addEventListener('pointerdown', () => {
         registerPlayerTapAcceleration();
       });
 
@@ -2161,22 +2346,22 @@
         if (gpState.drsCharge >= 100 && gpState.drsActiveTimer <= 0) {
           gpState.drsCharge = 0;
           gpState.drsActiveTimer = 3.2;
-          gpState.playerSpeed = Math.min(0.22, gpState.playerSpeed + 0.045);
-          gpEngineerMsg.textContent = '🚀 ¡DRS ABIERTO! Velocidad punta activada en recta.';
+          gpState.playerSpeed = Math.min(0.225, gpState.playerSpeed + 0.048);
+          gpEngineerMsg.textContent = '🚀 ¡DRS ABIERTO! Velocidad punta activada para adelantamientos.';
         }
       });
 
       gpPitBtn.addEventListener('click', () => {
         if (!gpState || !gpState.started || gpState.finished || gpState.inPitTimer > 0) return;
-        gpState.inPitTimer = 2.1;
-        gpState.playerLane = 0;
-        gpEngineerMsg.textContent = '🔧 BOX, BOX! Mecánicos cambiando neumáticos en 2.1 segundos...';
+        gpState.inPitTimer = 2.0;
+        gpState.targetLane = 0;
+        gpEngineerMsg.textContent = '🔧 BOX, BOX! Cambio ultrarrápido de neumáticos en 2.0 segundos...';
       });
 
-      function getTrackPoint(progress, laneIndex, w, h) {
+      function getTrackPoint(progress, laneFloat, w, h) {
         const cx = w / 2;
         const cy = h / 2;
-        const laneOffset = (laneIndex - 1) * 20;
+        const laneOffset = (laneFloat - 1) * 20;
         const rx = w * 0.37 + laneOffset;
         const ry = h * 0.33 + laneOffset * 0.85;
         const angle = progress * Math.PI * 2 - Math.PI / 2;
@@ -2198,39 +2383,57 @@
             if (gpState.inPitTimer > 0) {
               gpState.inPitTimer -= dt;
               gpState.playerSpeed = 0.035;
+              gpState.targetLane = 0;
               if (gpState.inPitTimer <= 0) {
                 gpState.inPitTimer = 0;
                 gpState.tireHealth = 100;
                 gpState.drsCharge = 100;
-                gpEngineerMsg.textContent = '🟢 ¡Fuera de pits con neumáticos nuevos al 100% y DRS listo!';
+                gpState.targetLane = 1;
+                gpEngineerMsg.textContent = '🟢 ¡Fuera de pits con neumáticos al 100% y DRS listo!';
               }
             } else {
-              const drag = gpState.drsActiveTimer > 0 ? 0.042 : 0.062;
+              const drag = gpState.drsActiveTimer > 0 ? 0.042 : 0.06;
               gpState.playerSpeed = Math.max(0.025, gpState.playerSpeed - drag * dt);
 
               if (gpState.drsActiveTimer > 0) {
                 gpState.drsActiveTimer -= dt;
               }
 
-              gpState.tireHealth = Math.max(15, gpState.tireHealth - (gpState.playerSpeed * 16) * dt);
+              gpState.tireHealth = Math.max(15, gpState.tireHealth - (gpState.playerSpeed * 15) * dt);
             }
 
             gpState.playerProgress += gpState.playerSpeed * dt;
             gpState.playerLap = Math.min(TOTAL_LAPS, Math.floor(gpState.playerProgress) + 1);
 
-            const tapPaceFactor = Math.min(1.22, Math.max(0.84, 0.86 + gpState.recentTaps.length * 0.032));
+            const tapPaceFactor = Math.min(1.2, Math.max(0.84, 0.86 + gpState.recentTaps.length * 0.03));
+            let nearestAheadRival = null;
+            let smallestAheadGap = 999;
+
             gpState.rivals.forEach((rv) => {
               const distGap = gpState.playerProgress - rv.totalDist;
-              const rubberBand = distGap > 0.18 ? 1.14 : (distGap < -0.22 ? 0.86 : 1.0);
+              const rubberBand = distGap > 0.2 ? 1.13 : (distGap < -0.24 ? 0.86 : 1.0);
               const speed = rv.baseSpeed * tapPaceFactor * rubberBand;
               rv.totalDist += speed * dt;
 
-              const loopDiff = Math.abs((gpState.playerProgress % 1) - (rv.totalDist % 1));
-              if (gpState.inPitTimer <= 0 && rv.lane === gpState.playerLane && loopDiff < 0.022 && gpState.playerSpeed > speed) {
-                gpState.playerSpeed *= 0.86;
-                gpEngineerMsg.textContent = `⚠️ ¡Tráfico con ${rv.name}! Cambia al carril interior o exterior para rebasar.`;
+              // Detectar rival justo adelante en pista para maniobra automática de adelantamiento
+              const aheadDelta = (rv.totalDist % 1) - (gpState.playerProgress % 1);
+              const normalizedAhead = aheadDelta < -0.5 ? aheadDelta + 1 : aheadDelta;
+              if (normalizedAhead > 0 && normalizedAhead < 0.075 && normalizedAhead < smallestAheadGap) {
+                smallestAheadGap = normalizedAhead;
+                nearestAheadRival = rv;
               }
             });
+
+            // Maniobra automática de cambio de carril limpio al acercarse a un rival
+            if (gpState.inPitTimer <= 0) {
+              if (nearestAheadRival && gpState.targetLane === nearestAheadRival.lane) {
+                const candidateLanes = [0, 1, 2].filter((l) => l !== nearestAheadRival.lane);
+                gpState.targetLane = candidateLanes[0];
+              }
+              gpState.visualLane += (gpState.targetLane - gpState.visualLane) * Math.min(1, dt * 8);
+            } else {
+              gpState.visualLane += (0 - gpState.visualLane) * Math.min(1, dt * 8);
+            }
 
             let rank = 1;
             gpState.rivals.forEach((rv) => {
@@ -2238,8 +2441,10 @@
             });
 
             if (rank < gpState.lastRank) {
-              gpState.overtakes += (gpState.lastRank - rank);
-              gpEngineerMsg.textContent = `🔥 ¡Gran sobrepaso! Subiste a P${rank}.`;
+              const gained = gpState.lastRank - rank;
+              gpState.overtakes += gained;
+              gpState.playerSpeed = Math.min(0.225, gpState.playerSpeed + 0.01);
+              gpEngineerMsg.textContent = `🔥 ¡Adelantamiento automático limpio! Subiste a P${rank}.`;
             }
             gpState.lastRank = rank;
 
@@ -2347,7 +2552,7 @@
             drawF1Car(ctx, pt.x, pt.y, pt.angle, rv.color, '#ffffff', rv.name, false);
           });
 
-          const pPt = getTrackPoint(gpState.playerProgress % 1, gpState.playerLane, w, h);
+          const pPt = getTrackPoint(gpState.playerProgress % 1, gpState.visualLane, w, h);
           drawF1Car(
             ctx,
             pPt.x,
@@ -2455,7 +2660,7 @@
         const summary = `Piloto: ${driver.name} (${driver.team}) | Puntaje Trivia: ${score}/${total}${note ? ' | Nota de Manu: ' + note : ''}`;
         postToSheets('dia13_trivia_f1', `Trivia F1 (${driver.name})`, summary);
 
-        triviaSaveFeedback.textContent = `✓ ¡Guardado en Sheets! Obtuviste ${score}/${total} sobre ${driver.name}.`;
+        triviaSaveFeedback.textContent = `✓ ¡Respuestas guardadas! Obtuviste ${score}/${total} sobre ${driver.name}.`;
       });
 
       /* ================= ACTIVIDAD 03: TEST DE REACCIÓN DE LARGADA ================= */
@@ -2535,17 +2740,19 @@
             'Test de Reflejos de Largada F1',
             `Tiempo: ${secondsStr} | Mejor marca: ${(bestReactionMs / 1000).toFixed(3)} s`
           );
-          reactionSaveFeedback.textContent = '✓ Marca registrada en Google Sheets.';
+          reactionSaveFeedback.textContent = '✓ ¡Tiempo registrado en tu telemetría!';
         }
       });
 
-      /* ================= ACTIVIDAD 04: TEAM RADIO MAX VERSTAPPEN & SETUP ================= */
+      /* ================= ACTIVIDAD 04: TEAM RADIO MAX VERSTAPPEN CON VOZ REAL ================= */
       const MAX_RADIO_CLIPS = [
         {
           id: 'simply-lovely',
           tag: 'CH 01 • VICTORIA DOMINANTE',
           title: '"Simply Lovely!"',
           audio: '../assets/audio/f1/max-simply-lovely.mp3',
+          spokenText: 'Haha! Yes boys! Simply lovely! What a car today, thank you everyone!',
+          lang: 'en-US',
           transcript: '🎙️ Max Verstappen: "Haha! Yes boys! Simply lovely! What a car today, thank you everyone!" — Tras cruzar la meta liderando de principio a fin.'
         },
         {
@@ -2553,6 +2760,8 @@
           tag: 'CH 02 • BANDERA A CUADROS',
           title: '"Haha! Yes boys, unbelievable!"',
           audio: '../assets/audio/f1/max-haha-yes.mp3',
+          spokenText: 'Haha! Yes boys! That was unbelievable! Let us keep this momentum going!',
+          lang: 'en-US',
           transcript: '🎙️ Max Verstappen: "Haha! Yes boys! That was unbelievable! Let\'s keep this momentum going!"'
         },
         {
@@ -2560,6 +2769,8 @@
           tag: 'CH 03 • MENTALIDAD CAMPEÓN',
           title: '"I\'m not here to finish second"',
           audio: '../assets/audio/f1/max-not-fourth.mp3',
+          spokenText: 'I am not here to finish second. I am going for the win!',
+          lang: 'en-US',
           transcript: '🎙️ Max Verstappen: "I am not here to finish second. I\'m going for the win!" — Mentalidad pura de campeón antes de atacar por el liderato.'
         },
         {
@@ -2567,6 +2778,8 @@
           tag: 'CH 04 • ESTRATEGIA UNDERCUT',
           title: '"Box, box — Push now, Max!"',
           audio: '../assets/audio/f1/max-box-box.mp3',
+          spokenText: 'Box, box Max. Push hard on the in-lap! Copy, tyres feel ready, pushing now!',
+          lang: 'en-US',
           transcript: '🎧 GP (Ingeniero): "Box, box Max. Push hard on the in-lap, we have the undercut." — 🎙️ Max: "Copy, tyres feel ready, pushing now!"'
         },
         {
@@ -2574,6 +2787,8 @@
           tag: 'CH 05 • RADIO HISTÓRICA',
           title: '"No! Don\'t ask me that again"',
           audio: '../assets/audio/f1/max-no-again.mp3',
+          spokenText: 'I told you already last time, do not ask that again to me, OK? Are we clear about that?',
+          lang: 'en-US',
           transcript: '🎙️ Max Verstappen: "I told you already last time, don\'t ask that again to me, OK? Are we clear about that? I gave my reasons and I stand by it."'
         },
         {
@@ -2581,6 +2796,8 @@
           tag: 'CH 06 • FRECUENCIA ESPECIAL ∞',
           title: '"Mensaje de Paddock para Manu"',
           audio: '../assets/audio/f1/max-manu-vip.mp3',
+          spokenText: 'Box, box Manu! Tienes vuelta rápida del calendario y acceso VIP en el garaje del número uno. Simply lovely!',
+          lang: 'es-ES',
           transcript: '📻 Red Bull Pit-Wall: "Box, box Manu! Tienes vuelta rápida del calendario y acceso VIP en el garaje del #1. Simply lovely!"'
         }
       ];
@@ -2591,9 +2808,61 @@
       const maxRadioAudio = document.getElementById('maxRadioAudio');
       let selectedRadioClip = MAX_RADIO_CLIPS[0];
 
-      function playRadioStaticEffect() {
-        playF1Beep(1150, 0.06);
-        setTimeout(() => playF1Beep(760, 0.08), 70);
+      function playPitWallSquelch() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+
+          // Doble tono telemétrico de radio F1
+          [1180, 840].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.075);
+            gain.gain.setValueAtTime(0.08, now + i * 0.075);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.065);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.075);
+            osc.stop(now + i * 0.075 + 0.07);
+          });
+        } catch (e) {}
+      }
+
+      function speakRadioClipFallback(clip) {
+        if (!('speechSynthesis' in window)) {
+          setTimeout(() => {
+            radioWaveBars.classList.remove('transmitting');
+            if (dayBgMusic && !userMutedBg) dayBgMusic.volume = 0.42;
+          }, 2600);
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(clip.spokenText);
+        utter.lang = clip.lang || 'en-US';
+        utter.rate = 1.04;
+        utter.pitch = 0.96;
+
+        const voices = window.speechSynthesis.getVoices();
+        const langPrefix = (clip.lang || 'en').slice(0, 2);
+        const preferredVoice = voices.find((v) => v.lang.toLowerCase().startsWith(langPrefix) && /male|david|mark|daniel|jorge|pablo|google/i.test(v.name))
+          || voices.find((v) => v.lang.toLowerCase().startsWith(langPrefix));
+        if (preferredVoice) utter.voice = preferredVoice;
+
+        utter.onend = () => {
+          playPitWallSquelch();
+          radioWaveBars.classList.remove('transmitting');
+          if (dayBgMusic && !userMutedBg) dayBgMusic.volume = 0.42;
+        };
+        utter.onerror = () => {
+          radioWaveBars.classList.remove('transmitting');
+          if (dayBgMusic && !userMutedBg) dayBgMusic.volume = 0.42;
+        };
+
+        window.speechSynthesis.speak(utter);
       }
 
       radioGrid.innerHTML = MAX_RADIO_CLIPS.map((clip) => `
@@ -2611,16 +2880,30 @@
           const clip = MAX_RADIO_CLIPS.find((c) => c.id === btn.dataset.clipId) || MAX_RADIO_CLIPS[0];
           selectedRadioClip = clip;
 
-          playRadioStaticEffect();
+          playPitWallSquelch();
           radioTranscript.innerHTML = clip.transcript;
           radioWaveBars.classList.add('transmitting');
 
+          if (dayBgMusic && !dayBgMusic.paused) {
+            dayBgMusic.volume = 0.12;
+          }
+
           maxRadioAudio.pause();
           maxRadioAudio.src = clip.audio;
-          maxRadioAudio.play().catch(() => {
-            setTimeout(() => radioWaveBars.classList.remove('transmitting'), 2400);
-          });
-          maxRadioAudio.onended = () => radioWaveBars.classList.remove('transmitting');
+          maxRadioAudio.onended = () => {
+            playPitWallSquelch();
+            radioWaveBars.classList.remove('transmitting');
+            if (dayBgMusic && !userMutedBg) dayBgMusic.volume = 0.42;
+          };
+
+          const playPromise = maxRadioAudio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              speakRadioClipFallback(clip);
+            });
+          } else {
+            speakRadioClipFallback(clip);
+          }
         });
       });
 
@@ -2655,7 +2938,7 @@
         const driver = DRIVERS_MAP[selectedDriverKey] || DRIVERS_MAP.verstappen;
         const answerText = `Piloto: ${driver.name} | Setup: ${st.styleName} (Aero ${st.aero}%, Agresividad ${st.aggro}%, ERS ${st.ers}%) | Radio Max favorita: ${selectedRadioClip.title}`;
         postToSheets('dia13_setup_radio_f1', 'Configurador Monoplaza & Team Radio Max', answerText);
-        document.getElementById('setupSaveFeedback').textContent = '✓ Configuración y radio de Max guardadas en Google Sheets.';
+        document.getElementById('setupSaveFeedback').textContent = '✓ ¡Configuración de monoplaza guardada!';
       });
 
       applyDriverTheme('verstappen');
