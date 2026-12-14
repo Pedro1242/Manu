@@ -5,6 +5,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-13-gojo-frases',
+    date: '13 Dic • Hoy',
+    category: 'mejora',
+    title: '¡50 frases nuevas para Satoru Gojo! ∞✨',
+    message: 'El Gojo escondido del calendario ahora tiene 100 frases distintas. Toca varias veces la pantalla para invocarlo y descubrir todas sus ocurrencias.',
+    link: 'index.html?calendario=1',
+    linkText: 'Probar en el calendario →'
+  },
+  {
     id: 'notif-2026-12-13-dia13',
     date: '13 Dic • Hoy',
     category: 'dia',
