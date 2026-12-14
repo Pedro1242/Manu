@@ -17,7 +17,7 @@
       --f1-accent: #ff1e3c;
       --f1-gold: #fcd34d;
       --f1-glow: rgba(30, 65, 255, 0.38);
-      --f1-card-bg: rgba(10, 15, 34, 0.88);
+      --f1-card-bg: rgba(10, 15, 34, 0.86);
     }
 
     *, *::before, *::after {
@@ -38,16 +38,16 @@
       transition: background 0.6s ease;
     }
 
-    /* Capa ambiental desenfocada que rellena bordes sin deformar */
+    /* Capa ambiental desenfocada que rellena bordes sin deformar (z-index: 0 para no quedar detrás del body) */
     .f1-team-backdrop-blur {
       position: fixed;
       inset: -24px;
-      z-index: -3;
+      z-index: 0;
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
-      filter: blur(26px) saturate(1.25) brightness(0.62);
-      opacity: 0.42;
+      filter: blur(26px) saturate(1.25) brightness(0.75);
+      opacity: 0.55;
       transition: background-image 0.7s ease, opacity 0.6s ease;
       pointer-events: none;
     }
@@ -56,12 +56,12 @@
     .f1-team-backdrop {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: 0;
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
-      opacity: 0.38;
-      filter: saturate(1.12) contrast(1.04);
+      opacity: 0.62;
+      filter: saturate(1.15) contrast(1.05);
       transition: background-image 0.7s ease, opacity 0.6s ease;
       pointer-events: none;
     }
@@ -75,12 +75,19 @@
     .f1-team-gradient-overlay {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 1;
       background:
-        radial-gradient(circle at 18% 15%, var(--f1-glow), transparent 48%),
-        radial-gradient(circle at 85% 80%, rgba(255, 30, 60, 0.16), transparent 50%),
-        linear-gradient(180deg, rgba(5, 8, 20, 0.72) 0%, rgba(7, 11, 26, 0.90) 65%, #050814 100%);
+        radial-gradient(circle at 18% 15%, var(--f1-glow), transparent 52%),
+        radial-gradient(circle at 85% 80%, rgba(255, 30, 60, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(5, 8, 20, 0.38) 0%, rgba(7, 11, 26, 0.68) 65%, rgba(5, 8, 20, 0.90) 100%);
       transition: background 0.6s ease;
+      pointer-events: none;
+    }
+
+    #cursedCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
       pointer-events: none;
     }
 
@@ -143,7 +150,7 @@
       position: fixed;
       inset: 0;
       z-index: 99995;
-      background: radial-gradient(circle at top, #111836 0%, #050814 78%);
+      background: radial-gradient(circle at top, rgba(17, 24, 54, 0.94) 0%, rgba(5, 8, 20, 0.97) 78%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1576,7 +1583,7 @@
           number: '#1',
           teamId: 'redbull',
           portrait: '../assets/img/f1/pilotos/verstappen.avif',
-          bio: 'Velocidad pura desde la primera curva, adelantamientos al límite y mentalidad de campeón mundial.',
+          bio: 'Velocisión pura desde la primera curva, adelantamientos al límite y mentalidad de campeón mundial.',
           trivia: [
             { q: '¿Con qué número debutó Max Verstappen en la Fórmula 1 antes de usar el #1?', options: ['#33', '#17', '#22', '#77'], correct: 0 },
             { q: '¿En qué Gran Premio ganó Max su primera carrera en F1 con apenas 18 años?', options: ['GP de Mónaco', 'GP de España 2016', 'GP de Bélgica', 'GP de Países Bajos'], correct: 1 },
@@ -1950,7 +1957,7 @@
       }
 
       function applySmartTeamBackdrop(bgBasePath) {
-        const extensions = ['.jpg', '.webp', '.png', '.avif'];
+        const extensions = ['.jpg', '.JPG', '.jpeg', '.webp', '.png', '.avif'];
         let extIdx = 0;
 
         function tryLoadNextExtension() {
@@ -1989,16 +1996,33 @@
       function bindDriverPortraitFallback(imgEl, driverId, onAllFail) {
         if (!imgEl) return;
         const capId = driverId.charAt(0).toUpperCase() + driverId.slice(1);
-        const candidates = [
-          `../assets/img/f1/pilotos/${driverId}.avif`,
-          `../assets/img/f1/pilotos/${driverId}.png`,
-          `../assets/img/f1/pilotos/${driverId}.jpg`,
-          `../assets/img/f1/pilotos/${driverId}.webp`,
-          `../assets/img/f1/pilotos/${capId}.avif`,
-          `../assets/img/f1/pilotos/${capId}.png`,
-          `../assets/img/f1/${driverId}.avif`,
-          `../assets/img/f1/${driverId}.png`
-        ];
+        const candidates = driverId === 'perez'
+          ? [
+              `../assets/img/f1/pilotos/perez.png`,
+              `../assets/img/f1/pilotos/perez.avif`,
+              `../assets/img/f1/pilotos/perez.jpg`,
+              `../assets/img/f1/pilotos/perez.jpeg`,
+              `../assets/img/f1/pilotos/perez.webp`
+            ]
+          : [
+              `../assets/img/f1/pilotos/${driverId}.avif`,
+              `../assets/img/f1/pilotos/${driverId}.png`,
+              `../assets/img/f1/pilotos/${driverId}.jpg`,
+              `../assets/img/f1/pilotos/${driverId}.jpeg`,
+              `../assets/img/f1/pilotos/${driverId}.webp`,
+              `../assets/img/f1/pilotos/${capId}.avif`,
+              `../assets/img/f1/pilotos/${capId}.png`,
+              `../assets/img/f1/pilotos/${capId}.jpg`,
+              ...(driverId === 'verstappen'
+                ? [
+                    `../assets/img/f1/pilotos/max.avif`,
+                    `../assets/img/f1/pilotos/max.png`,
+                    `../assets/img/f1/pilotos/max.jpg`,
+                    `../assets/img/f1/pilotos/max.jpeg`
+                  ]
+                : [])
+            ];
+
         let idx = 0;
         imgEl.onerror = function () {
           idx += 1;
@@ -2011,7 +2035,7 @@
         imgEl.onload = function () {
           this.style.display = 'block';
         };
-        imgEl.src = driverId === 'perez' ? candidates[1] : candidates[0];
+        imgEl.src = candidates[0];
       }
 
       /* ================= APLICAR TEMA DINÁMICO DE ESCUDERÍA ================= */
@@ -2415,7 +2439,6 @@
               const speed = rv.baseSpeed * tapPaceFactor * rubberBand;
               rv.totalDist += speed * dt;
 
-              // Detectar rival justo adelante en pista para maniobra automática de adelantamiento
               const aheadDelta = (rv.totalDist % 1) - (gpState.playerProgress % 1);
               const normalizedAhead = aheadDelta < -0.5 ? aheadDelta + 1 : aheadDelta;
               if (normalizedAhead > 0 && normalizedAhead < 0.075 && normalizedAhead < smallestAheadGap) {
@@ -2424,7 +2447,6 @@
               }
             });
 
-            // Maniobra automática de cambio de carril limpio al acercarse a un rival
             if (gpState.inPitTimer <= 0) {
               if (nearestAheadRival && gpState.targetLane === nearestAheadRival.lane) {
                 const candidateLanes = [0, 1, 2].filter((l) => l !== nearestAheadRival.lane);
@@ -2816,7 +2838,6 @@
           const ctx = new AudioCtx();
           const now = ctx.currentTime;
 
-          // Doble tono telemétrico de radio F1
           [1180, 840].forEach((freq, i) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();

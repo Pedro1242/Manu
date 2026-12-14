@@ -1,0 +1,10 @@
+[33mcommit e94d8229aff9af14d5786d210741cb8e7710ecf0[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Pedro1242 <pedro1242_5@hotmail.com>
+Date:   Sun Dec 13 13:55:33 2026 -0500
+
+    fix(itadori): orbe compacto no invasivo solo en pagina principal y calendario
+
+ css/itadori-feedback.css | 91 [32m++++++++++++++++++++++++++++++++++++[m[31m------------[m
+ index.html               |  2 [32m++[m
+ js/itadori-feedback.js   | 38 [32m++++++++++++++++++[m[31m--[m
+ 3 files changed, 106 insertions(+), 25 deletions(-)
