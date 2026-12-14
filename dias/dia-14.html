@@ -1044,7 +1044,7 @@
 
     .kiss-media-frame {
       width: 100%;
-      max-height: 360px;
+      max-height: 420px;
       min-height: 210px;
       border-radius: 18px;
       overflow: hidden;
@@ -1060,8 +1060,9 @@
 
     .kiss-media-frame img.kiss-full-photo {
       width: 100%;
-      max-height: 360px;
+      max-height: 420px;
       object-fit: cover;
+      object-position: center 22%;
       display: block;
     }
 
@@ -1749,12 +1750,13 @@
         next();
       }
 
-      // Fondo opcional: assets/img/tvd/bg-mystic-falls.jpg / .png / .webp
+      // Fondo opcional: assets/img/tvd/bg-mystic-falls.jpg / .png / .webp / .avif
       probeAsset(
         [
           '../assets/img/tvd/bg-mystic-falls.jpg',
           '../assets/img/tvd/bg-mystic-falls.png',
           '../assets/img/tvd/bg-mystic-falls.webp',
+          '../assets/img/tvd/bg-mystic-falls.avif',
           '../assets/img/tvd/mystic-falls.png'
         ],
         (url) => {
@@ -1769,7 +1771,8 @@
         [
           '../assets/img/tvd/bonnie.png',
           '../assets/img/tvd/bonnie.webp',
-          '../assets/img/tvd/bonnie.jpg'
+          '../assets/img/tvd/bonnie.jpg',
+          '../assets/img/tvd/bonnie.avif'
         ],
         (url) => {
           document.getElementById('bonnieAvatarSlot').innerHTML = `<img src="${url}" alt="Bonnie Bennett" />`;
@@ -1781,7 +1784,8 @@
         [
           '../assets/img/tvd/caroline.png',
           '../assets/img/tvd/caroline.webp',
-          '../assets/img/tvd/caroline.jpg'
+          '../assets/img/tvd/caroline.jpg',
+          '../assets/img/tvd/caroline.avif'
         ],
         (url) => {
           document.getElementById('carolineAvatarSlot').innerHTML = `<img src="${url}" alt="Caroline Forbes" />`;
@@ -1795,7 +1799,7 @@
       let kissStefanPhotoUrl = null;
 
       probeAsset(
-        ['../assets/img/tvd/damon.png', '../assets/img/tvd/damon.webp', '../assets/img/tvd/damon.jpg'],
+        ['../assets/img/tvd/damon.png', '../assets/img/tvd/damon.webp', '../assets/img/tvd/damon.jpg', '../assets/img/tvd/damon.avif'],
         (url) => {
           damonPhotoUrl = url;
           document.getElementById('kissDamonAvatar').innerHTML = `<img src="${url}" alt="Damon Salvatore" />`;
@@ -1803,21 +1807,22 @@
       );
 
       probeAsset(
-        ['../assets/img/tvd/stefan.png', '../assets/img/tvd/stefan.webp', '../assets/img/tvd/stefan.jpg'],
+        ['../assets/img/tvd/stefan.png', '../assets/img/tvd/stefan.webp', '../assets/img/tvd/stefan.jpg', '../assets/img/tvd/stefan.avif'],
         (url) => {
           stefanPhotoUrl = url;
           document.getElementById('kissStefanAvatar').innerHTML = `<img src="${url}" alt="Stefan Salvatore" />`;
         }
       );
 
-      // Imágenes personalizadas para los 2 finales de beso (cuando las agregues a assets/img/tvd/)
+      // Imágenes personalizadas para los 2 finales de beso (incluye .jpg, .png, .webp y .avif)
       probeAsset(
         [
-          '../assets/img/tvd/kiss-damon.png',
           '../assets/img/tvd/kiss-damon.jpg',
+          '../assets/img/tvd/kiss-damon.png',
           '../assets/img/tvd/kiss-damon.webp',
-          '../assets/img/tvd/damon-kiss.png',
-          '../assets/img/tvd/damon-kiss.jpg'
+          '../assets/img/tvd/kiss-damon.avif',
+          '../assets/img/tvd/damon-kiss.jpg',
+          '../assets/img/tvd/damon-kiss.png'
         ],
         (url) => {
           kissDamonPhotoUrl = url;
@@ -1826,11 +1831,13 @@
 
       probeAsset(
         [
-          '../assets/img/tvd/kiss-stefan.png',
+          '../assets/img/tvd/kiss-stefan.avif',
           '../assets/img/tvd/kiss-stefan.jpg',
+          '../assets/img/tvd/kiss-stefan.png',
           '../assets/img/tvd/kiss-stefan.webp',
-          '../assets/img/tvd/stefan-kiss.png',
-          '../assets/img/tvd/stefan-kiss.jpg'
+          '../assets/img/tvd/stefan-kiss.avif',
+          '../assets/img/tvd/stefan-kiss.jpg',
+          '../assets/img/tvd/stefan-kiss.png'
         ],
         (url) => {
           kissStefanPhotoUrl = url;
@@ -2053,7 +2060,7 @@
       const rCtx = ringCanvas.getContext('2d');
       let customRingPng = null;
 
-      probeAsset(['../assets/img/tvd/daylight-ring.png'], (url) => {
+      probeAsset(['../assets/img/tvd/daylight-ring.png', '../assets/img/tvd/daylight-ring.avif'], (url) => {
         const img = new Image();
         img.onload = () => (customRingPng = img);
         img.src = url;
@@ -2741,7 +2748,7 @@
               <div class="kiss-fallback-visual">
                 <img src="${avatarSrc}" onerror="this.style.display='none'" alt="Damon Salvatore" />
                 <strong style="font-family:'Cinzel', serif; color:#fda4af; font-size:1rem;">💋 Escena Desbloqueada: Damon & Manu</strong>
-                <span style="font-size:0.76rem; color:#94a3b8;">Cuando guardes tu imagen como <code>assets/img/tvd/kiss-damon.png</code> (o <code>.jpg</code>) aparecerá aquí automáticamente.</span>
+                <span style="font-size:0.76rem; color:#94a3b8;">Cuando guardes tu imagen como <code>assets/img/tvd/kiss-damon.jpg</code> aparecerá aquí automáticamente.</span>
               </div>
             `;
           }
@@ -2760,7 +2767,7 @@
               <div class="kiss-fallback-visual">
                 <img src="${avatarSrc}" style="border-color:#38bdf8;" onerror="this.style.display='none'" alt="Stefan Salvatore" />
                 <strong style="font-family:'Cinzel', serif; color:#7dd3fc; font-size:1rem;">💋 Escena Desbloqueada: Stefan & Manu</strong>
-                <span style="font-size:0.76rem; color:#94a3b8;">Cuando guardes tu imagen como <code>assets/img/tvd/kiss-stefan.png</code> (o <code>.jpg</code>) aparecerá aquí automáticamente.</span>
+                <span style="font-size:0.76rem; color:#94a3b8;">Cuando guardes tu imagen como <code>assets/img/tvd/kiss-stefan.avif</code> aparecerá aquí automáticamente.</span>
               </div>
             `;
           }
