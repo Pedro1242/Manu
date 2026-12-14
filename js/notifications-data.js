@@ -5,6 +5,16 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-13-dia13',
+    date: '13 Dic • Hoy',
+    category: 'dia',
+    title: '¡Lights out en el Día 13! Gran Premio F1 🏎️🏁',
+    message: 'Elige entre los 22 pilotos y 11 escuderías, corre el Gran Premio del Infinito, mide tus reflejos en el semáforo FIA y sintoniza la radio de Max Verstappen.',
+    link: 'dias/dia-13.html',
+    linkText: 'Correr Día 13 →',
+    highlightDay: '13'
+  },
+  {
     id: 'notif-2026-12-13-cuponera',
     date: '13 Dic • Hoy',
     category: 'mejora',
