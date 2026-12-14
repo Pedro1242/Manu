@@ -18,6 +18,7 @@
     ? [...window.CALENDAR_NOTIFICATIONS]
     : [];
   let activeFilter = 'all';
+  let toastAlreadyShown = false;
 
   function getReadSet() {
     try {
@@ -55,7 +56,6 @@
     return allNotifications.filter((n) => !readSet.has(n.id));
   }
 
-  // Construcción de la interfaz flotante
   function mountNotificationShell() {
     if (document.getElementById('notifOrbBtn')) return;
 
@@ -217,7 +217,6 @@
     });
   }
 
-  // Marca con insignia "✦ Nuevo" los portales del calendario que tengan avisos sin leer
   function syncCalendarDayBadges() {
     const grid = document.getElementById('calendarGrid');
     if (!grid) return;
@@ -267,6 +266,7 @@
   }
 
   function showInitialToastIfNeeded() {
+    if (toastAlreadyShown) return;
     const unread = getUnreadNotifications();
     if (unread.length === 0) return;
 
@@ -274,6 +274,7 @@
     const textEl = document.getElementById('notifToastText');
     if (!toast || !textEl) return;
 
+    toastAlreadyShown = true;
     textEl.textContent =
       unread.length === 1
         ? `Novedad: ${unread[0].title}`
@@ -282,37 +283,50 @@
     setTimeout(() => {
       toast.classList.add('visible');
       setTimeout(() => toast.classList.remove('visible'), 5200);
-    }, 900);
+    }, 600);
   }
 
-  // Revisa si hay publicaciones nuevas en la hoja del Instagram Privado (Día 4)
+  // Sincroniza automáticamente las publicaciones subidas al Instagram Privado (Día 4)
   async function checkCloudInstagramUpdates() {
     if (!CLOUD_URL || !CLOUD_URL.startsWith('https://script.google.com/')) return;
     try {
-      const res = await fetch(`${CLOUD_URL}?action=getInstagram`);
+      const res = await fetch(`${CLOUD_URL}?action=getInsta&t=${Date.now()}`);
       const data = await res.json();
       const posts = Array.isArray(data?.posts) ? data.posts : Array.isArray(data) ? data : [];
       if (posts.length === 0) return;
 
-      const latest = posts[0];
-      const postId = latest.id || latest.postId || latest.timestamp;
-      if (!postId) return;
+      // Toma las 5 más recientes en orden inverso para que la última quede arriba del todo
+      const recentPosts = posts.slice(0, 5).reverse();
+      let addedNew = false;
 
-      const cloudNotifId = `ig-cloud-${postId}`;
-      if (!allNotifications.some((n) => n.id === cloudNotifId)) {
-        allNotifications.unshift({
-          id: cloudNotifId,
-          date: 'Instagram Privado',
-          category: 'instagram',
-          title: 'Nueva publicación en nuestro Instagram 📸',
-          message: latest.caption
-            ? `“${String(latest.caption).slice(0, 90)}” — Entra al Día 4 para verla.`
-            : 'Hay una foto recién subida en el perfil privado del Día 4.',
-          link: 'dias/dia-4.html',
-          linkText: 'Ver en Instagram →',
-          highlightDay: '4'
-        });
+      recentPosts.forEach((post) => {
+        const postId = post.id || post.postId || post.timestamp;
+        if (!postId) return;
+
+        const cloudNotifId = `ig-cloud-${postId}`;
+        if (!allNotifications.some((n) => n.id === cloudNotifId)) {
+          const isVideo = post.mediaType === 'drive-video' || post.mediaType === 'local-video';
+          allNotifications.unshift({
+            id: cloudNotifId,
+            date: post.createdAt || 'Instagram Privado',
+            category: 'instagram',
+            title: isVideo
+              ? 'Nuevo video en nuestro Instagram 🎬'
+              : 'Nueva foto en nuestro Instagram 📸',
+            message: post.caption
+              ? `“${String(post.caption).slice(0, 95)}” — Entra al Día 4 para verla.`
+              : 'Hay una publicación recién subida en el perfil privado del Día 4.',
+            link: 'dias/dia-4.html',
+            linkText: 'Ver en Instagram →',
+            highlightDay: '4'
+          });
+          addedNew = true;
+        }
+      });
+
+      if (addedNew) {
         refreshNotificationUI();
+        showInitialToastIfNeeded();
       }
     } catch {}
   }
@@ -323,7 +337,6 @@
     showInitialToastIfNeeded();
     checkCloudInstagramUpdates();
 
-    // Observa cuando calendar.js dibuja o actualiza las tarjetas para poner las insignias
     const grid = document.getElementById('calendarGrid');
     if (grid && typeof MutationObserver !== 'undefined') {
       const obs = new MutationObserver(() => syncCalendarDayBadges());
