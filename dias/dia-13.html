@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
   <link rel="stylesheet" href="../css/itadori-feedback.css" />
   <style>
     :root {
@@ -1003,81 +1005,6 @@
       color: #38bdf8;
     }
 
-    /* ================= ESTILOS DE BÓVEDA DE PISTAS Y CUPONERA ================= */
-    #dailyQuestionBox,
-    #infinityCouponsPanel {
-      background: var(--f1-card-bg);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 24px;
-      padding: 24px;
-      margin-bottom: 26px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(12px);
-      color: #f8fafc;
-    }
-
-    #dailyQuestionBox h2,
-    #dailyQuestionBox h3,
-    #infinityCouponsPanel h2,
-    #infinityCouponsPanel h3 {
-      font-family: 'Cinzel', serif;
-      color: #ffffff;
-      margin-top: 4px;
-      margin-bottom: 10px;
-    }
-
-    #dailyQuestionBox p,
-    #infinityCouponsPanel p {
-      color: #cbd5e1;
-      line-height: 1.55;
-      margin: 6px 0 12px;
-    }
-
-    #dailyQuestionBox input[type="text"],
-    #dailyQuestionBox textarea,
-    #infinityCouponsPanel input[type="text"] {
-      width: 100%;
-      max-width: 520px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      background: rgba(5, 9, 22, 0.9);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      margin: 6px 8px 10px 0;
-    }
-
-    #dailyQuestionBox button,
-    #infinityCouponsPanel button {
-      padding: 11px 20px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: linear-gradient(135deg, var(--f1-primary), var(--f1-accent));
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin: 6px 8px 6px 0;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    #dailyQuestionBox button:hover,
-    #infinityCouponsPanel button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px var(--f1-glow);
-    }
-
-    #infinityCouponsPanel canvas {
-      display: block;
-      width: 100%;
-      max-width: 560px;
-      border-radius: 18px;
-      margin: 14px 0;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-
     /* Ocultar icono de imagen rota si el modal de cupón aún no tiene src cargado */
     img[alt="Cupón oficial para descargar"]:not([src]),
     img[alt="Cupón oficial para descargar"][src=""] {
@@ -1331,11 +1258,11 @@
       <div class="save-feedback-status" id="setupSaveFeedback"></div>
     </section>
 
-    <!-- BÓVEDA DE PISTAS DEL CUENTO DEL 24 DE DICIEMBRE -->
-    <div id="dailyQuestionBox" data-day-id="dia-13"></div>
-
     <!-- CUPONERA DEL INFINITO -->
     <div id="infinityCouponsPanel"></div>
+
+    <!-- BÓVEDA DE PISTAS DEL CUENTO DEL 24 DE DICIEMBRE -->
+    <div id="dailyQuestionBox" data-day-id="dia-13"></div>
   </main>
 
   <script defer src="../js/particles.js"></script>
@@ -1583,7 +1510,7 @@
           number: '#1',
           teamId: 'redbull',
           portrait: '../assets/img/f1/pilotos/verstappen.avif',
-          bio: 'Velocisión pura desde la primera curva, adelantamientos al límite y mentalidad de campeón mundial.',
+          bio: 'Velocidad pura desde la primera curva, adelantamientos al límite y mentalidad de campeón mundial.',
           trivia: [
             { q: '¿Con qué número debutó Max Verstappen en la Fórmula 1 antes de usar el #1?', options: ['#33', '#17', '#22', '#77'], correct: 0 },
             { q: '¿En qué Gran Premio ganó Max su primera carrera en F1 con apenas 18 años?', options: ['GP de Mónaco', 'GP de España 2016', 'GP de Bélgica', 'GP de Países Bajos'], correct: 1 },
