@@ -44,7 +44,7 @@
         #05040a;
     }
 
-    /* Fondo dinámico opcional desde assets/img/tvd/bg-mystic-falls.png */
+    /* Fondo dinámico opcional desde assets/img/tvd/bg-mystic-falls.jpg */
     .tvd-bg-backdrop {
       position: fixed;
       inset: 0;
@@ -256,6 +256,11 @@
       min-height: 18px;
     }
 
+    @keyframes tvdReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     /* =====================================================================
        ACTIVIDAD 01: GRIMORIO BENNETT — FORJA TU ANILLO SOLAR (LAPISLÁZULI)
        ===================================================================== */
@@ -442,11 +447,6 @@
 
     .ring-result-card.visible {
       display: block;
-    }
-
-    @keyframes tvdReveal {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .ring-save-bar {
@@ -861,6 +861,386 @@
       line-height: 1.45;
     }
 
+    /* =====================================================================
+       ACTIVIDAD 04: EL JUEGO DEL BESO SALVATORE (2 FINALES: DAMON vs STEFAN)
+       ===================================================================== */
+    .kiss-duel-section {
+      border-color: rgba(244, 63, 94, 0.45);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.88),
+        0 0 46px rgba(225, 29, 72, 0.28);
+    }
+
+    .kiss-scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: rgba(10, 8, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 18px;
+    }
+
+    .kiss-contender {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .kiss-contender.stefan-side {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .kiss-avatar-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      border: 2px solid #fb7185;
+      background: rgba(225, 29, 72, 0.2);
+    }
+
+    .kiss-contender.stefan-side .kiss-avatar-circle {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .kiss-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .kiss-meter-wrap {
+      flex: 1;
+    }
+
+    .kiss-meter-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .kiss-meter-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .kiss-meter-fill-damon {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #be123c, #fb7185);
+      transition: width 0.35s ease;
+    }
+
+    .kiss-meter-fill-stefan {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+      transition: width 0.35s ease;
+    }
+
+    .kiss-round-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+
+    .kiss-stage-box {
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(22, 11, 28, 0.95), rgba(12, 16, 34, 0.95));
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      text-align: left;
+    }
+
+    .kiss-choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .kiss-choice-card {
+      appearance: none;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 17px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 10, 22, 0.9);
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .kiss-choice-card.damon-opt:hover {
+      transform: translateY(-2px);
+      border-color: #fb7185;
+      box-shadow: 0 10px 26px rgba(225, 29, 72, 0.28);
+    }
+
+    .kiss-choice-card.stefan-opt:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.28);
+    }
+
+    .kiss-choice-card strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .kiss-choice-card span {
+      display: block;
+      font-size: 0.77rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    .kiss-ending-showcase {
+      margin-top: 18px;
+      padding: 22px 20px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(32, 10, 26, 0.97), rgba(12, 18, 42, 0.97));
+      border: 2px solid #fb7185;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 36px rgba(225, 29, 72, 0.34);
+      display: none;
+      animation: tvdReveal 0.5s ease forwards;
+      text-align: left;
+    }
+
+    .kiss-ending-showcase.visible {
+      display: block;
+    }
+
+    .kiss-ending-showcase.stefan-theme {
+      border-color: #38bdf8;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 36px rgba(56, 189, 248, 0.34);
+    }
+
+    .kiss-media-frame {
+      width: 100%;
+      max-height: 360px;
+      min-height: 210px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: radial-gradient(circle at 50% 40%, rgba(225, 29, 72, 0.28), rgba(6, 5, 14, 0.98));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+      position: relative;
+    }
+
+    .kiss-media-frame img.kiss-full-photo {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .kiss-fallback-visual {
+      padding: 24px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kiss-fallback-visual img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid #fb7185;
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.45);
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 05: EL COMITÉ DE CAROLINE FORBES (MINIJUEGO ARCADE)
+       ===================================================================== */
+    .caroline-section {
+      border-color: rgba(251, 191, 36, 0.36);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(251, 191, 36, 0.18);
+    }
+
+    .caroline-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .caroline-stat-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .caroline-canvas-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.16), rgba(7, 6, 16, 0.98));
+    }
+
+    #carolineGameCanvas {
+      width: 100%;
+      height: 310px;
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 06: LA BÓVEDA DE LOS ORIGINALES (MEMORIA RÚNICA)
+       ===================================================================== */
+    .vault-section {
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .runes-pad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 620px;
+      margin: 0 auto 18px;
+    }
+
+    .rune-pad-btn {
+      appearance: none;
+      padding: 20px 10px;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      background: rgba(10, 12, 26, 0.9);
+      color: #ffffff;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .rune-pad-btn .rune-icon {
+      font-size: 1.85rem;
+    }
+
+    .rune-pad-btn.lit,
+    .rune-pad-btn:active {
+      transform: scale(1.05);
+      border-color: var(--pad-color, #38bdf8);
+      background: radial-gradient(circle, var(--pad-glow, rgba(56, 189, 248, 0.45)), rgba(15, 23, 42, 0.95));
+      box-shadow: 0 0 28px var(--pad-glow, rgba(56, 189, 248, 0.6));
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 07: ORÁCULO DE MYSTIC FALLS & DIARIO DE LOS SALVATORE
+       ===================================================================== */
+    .quiz-tvd-card {
+      padding: 20px 18px;
+      border-radius: 22px;
+      background: var(--tvd-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .quiz-tvd-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quiz-tvd-opt {
+      appearance: none;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: rgba(8, 10, 20, 0.88);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-tvd-opt:hover {
+      border-color: #fb7185;
+      transform: translateY(-1px);
+    }
+
+    .salvatore-diary-box {
+      padding: 20px 18px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(28, 16, 22, 0.94), rgba(14, 14, 28, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      text-align: left;
+    }
+
+    .salvatore-diary-box textarea {
+      width: 100%;
+      min-height: 92px;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      background: rgba(6, 6, 14, 0.92);
+      color: #f8fafc;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    .salvatore-diary-box textarea:focus {
+      border-color: #fbbf24;
+    }
+
     @media (max-width: 820px) {
       .ring-forge-grid,
       .compulsion-arena {
@@ -872,6 +1252,9 @@
       #ringForgeCanvas {
         height: 215px;
       }
+      .kiss-scoreboard {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 600px) {
@@ -881,8 +1264,13 @@
       }
       .compulsion-choices-row,
       .ball-options-grid,
-      .ball-album-grid {
+      .ball-album-grid,
+      .kiss-choices-grid,
+      .quiz-tvd-options {
         grid-template-columns: 1fr;
+      }
+      .runes-pad-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
       .tvd-section {
         padding: 22px 16px;
@@ -895,7 +1283,7 @@
 </head>
 <body>
 
-  <!-- Fondo atmosférico opcional (assets/img/tvd/bg-mystic-falls.png) -->
+  <!-- Fondo atmosférico opcional (assets/img/tvd/bg-mystic-falls.jpg) -->
   <div class="tvd-bg-backdrop" id="tvdBgBackdrop" aria-hidden="true"></div>
   <div class="tvd-bg-vignette" aria-hidden="true"></div>
 
@@ -950,7 +1338,7 @@
         <span class="tvd-eyebrow">Actividad 01 • Grimorio de Bonnie Bennett</span>
         <h2 class="tvd-heading">Forja tu Anillo Solar de Lapislázuli</h2>
         <p class="tvd-lead">
-          En Mystic Falls ningún vampiro camina bajo el sol sin un anillo encantado con <strong>Lapislázuli Azul Infinito</strong> y verbena. Elige tus cuatro componentes mágicos y canaliza el hechizo.
+          En Mystic Falls ningún vampiro camina bajo el sol sin un anillo encantado con <strong>Lapislázuli Azul Infinito</strong> y verbena. Elige tus componentes mágicos y canaliza el hechizo.
         </p>
       </div>
 
@@ -959,7 +1347,7 @@
           <div class="witch-avatar-mini" id="bonnieAvatarSlot">🔮</div>
           <div>
             <strong>Grimorio de los Bennett • Página XIV</strong>
-            <span>Combina gema, hierba protectora, don especial y esencia nocturna</span>
+            <span>Combina gema, hierba protectora y don especial</span>
           </div>
         </div>
         <button type="button" class="tvd-chip-btn active" id="toggleTvdSfxBtn">🔊 Efectos Mágicos: ON</button>
@@ -1087,13 +1475,13 @@
         </span>
         <h2 class="tvd-heading">Una Noche de Invierno en Mystic Falls</h2>
         <p class="tvd-lead">
-          El termómetro baja, suena música envolvente y empieza el Baile de los Fundadores. Tus 3 decisiones definen qué final desbloqueas en la historia de hoy.
+          El termómetro baja, suena música envolvente y empieza el Baile de los Fundadores. Tus decisiones definen qué final desbloqueas en la historia de hoy.
         </p>
       </div>
 
       <div class="ball-progress-bar">
         <span style="font-size:0.82rem; font-weight:700; color:#e9d5ff;" id="ballStepLabel">
-          Capítulo 1 de 3 • Llegada a la Mansión Lockwood
+          Capítulo 1 de 2 • Llegada a la Mansión Lockwood
         </span>
         <button type="button" class="tvd-chip-btn" id="restartBallBtn">↺ Reiniciar Historia</button>
       </div>
@@ -1128,6 +1516,207 @@
       <div class="ball-album-grid" id="ballAlbumGrid"></div>
     </section>
 
+    <!-- ===================================================================
+         ACTIVIDAD 04: EL JUEGO DEL BESO SALVATORE (2 FINALES: DAMON vs STEFAN)
+         =================================================================== -->
+    <section class="tvd-section kiss-duel-section" aria-label="El Juego del Beso Salvatore">
+      <div style="text-align:center;">
+        <span class="tvd-eyebrow" style="color:#fda4af; border-color:rgba(244,63,94,0.45);">
+          Actividad 04 • Duelo de Corazones Salvatore
+        </span>
+        <h2 class="tvd-heading">Medianoche en Wickery: ¿Damon o Stefan?</h2>
+        <p class="tvd-lead">
+          Supera las <strong>5 tentaciones de medianoche</strong>. Cada elección inclina la balanza hacia uno de los hermanos Salvatore y desbloquea uno de los <strong>2 finales secretos de beso</strong>.
+        </p>
+      </div>
+
+      <div class="kiss-scoreboard">
+        <div class="kiss-contender damon-side">
+          <div class="kiss-avatar-circle" id="kissDamonAvatar">🖤</div>
+          <div class="kiss-meter-wrap">
+            <div class="kiss-meter-label">
+              <span>Damon</span>
+              <span id="damonScorePct">50%</span>
+            </div>
+            <div class="kiss-meter-track">
+              <div class="kiss-meter-fill-damon" id="damonMeterFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kiss-round-badge" id="kissRoundBadge">RONDA 1 / 5</div>
+
+        <div class="kiss-contender stefan-side">
+          <div class="kiss-avatar-circle" id="kissStefanAvatar">📖</div>
+          <div class="kiss-meter-wrap">
+            <div class="kiss-meter-label">
+              <span id="stefanScorePct">50%</span>
+              <span>Stefan</span>
+            </div>
+            <div class="kiss-meter-track">
+              <div class="kiss-meter-fill-stefan" id="stefanMeterFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kiss-stage-box" id="kissStageBox">
+        <span class="ball-chapter-tag" style="color:#fda4af;" id="kissMomentTag">TENTACIÓN I • LA CHIMENEA DE LA MANSIÓN</span>
+        <h3 class="ball-scene-title" id="kissMomentTitle"></h3>
+        <p class="ball-scene-text" id="kissMomentPrompt"></p>
+        <div class="kiss-choices-grid" id="kissChoicesGrid"></div>
+      </div>
+
+      <div class="kiss-ending-showcase" id="kissEndingShowcase">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span style="font-size:0.75rem; font-weight:700; letter-spacing:1.6px; color:#fda4af;" id="kissEndingLabel">
+            FINAL ROMÁNTICO DESBLOQUEADO
+          </span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span style="font-size:0.75rem; font-weight:700; color:#fde68a;" id="kissCollectionBadge">
+              Finales: 0 / 2
+            </span>
+            <button type="button" class="tvd-chip-btn" id="restartKissDuelBtn">↺ Jugar por el otro final</button>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Cinzel', serif; font-size:1.35rem; color:#ffffff;" id="kissEndingTitle"></h3>
+
+        <div class="kiss-media-frame" id="kissMediaFrame"></div>
+
+        <p style="font-size:0.93rem; color:#e2e8f0; line-height:1.68;" id="kissEndingNarrative"></p>
+        <div class="tvd-status-msg" id="kissSaveStatus"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 05: EL COMITÉ DE CAROLINE FORBES (MINIJUEGO DE REFLEJOS)
+         =================================================================== -->
+    <section class="tvd-section caroline-section" aria-label="El Comité de Caroline Forbes">
+      <div style="text-align:center;">
+        <span class="tvd-eyebrow" style="color:#fde68a; border-color:rgba(251,191,36,0.42);">
+          Actividad 05 • Misión de Caroline Forbes
+        </span>
+        <h2 class="tvd-heading">Salva la Gala de Invierno de Mystic Falls</h2>
+        <p class="tvd-lead">
+          ¡Katherine Pierce está saboteando la gala! Toca los talismanes buenos (<strong>💠 Lapislázuli, 🌿 Verbena, 👑 Tiara</strong>) antes de que caigan y evita las <strong>🗡️ Dagas de Plata</strong>.
+        </p>
+      </div>
+
+      <div class="caroline-hud">
+        <div class="grimoire-guide-mini">
+          <div class="witch-avatar-mini" id="carolineAvatarSlot" style="border-color:#fbbf24;">👑</div>
+          <div>
+            <strong>Caroline Forbes • Directora del Comité</strong>
+            <span id="carolineLiveTip">“¡Todo tiene que quedar perfecto antes de que suenen las campanas!”</span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+          <span class="caroline-stat-pill" id="carolineScoreHud">Puntos: 0</span>
+          <span class="caroline-stat-pill" id="carolineTimeHud">Tiempo: 25s</span>
+          <button type="button" class="tvd-primary-btn" id="startCarolineGameBtn" style="padding:8px 18px; font-size:0.78rem;">
+            ▶ Iniciar Gala
+          </button>
+        </div>
+      </div>
+
+      <div class="caroline-canvas-wrap">
+        <canvas id="carolineGameCanvas"></canvas>
+      </div>
+      <div class="tvd-status-msg" id="carolineSaveStatus" style="text-align:center;"></div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 06: LA BÓVEDA DE LOS ORIGINALES (MEMORIA RÚNICA)
+         =================================================================== -->
+    <section class="tvd-section vault-section" aria-label="La Bóveda de los Originales">
+      <div style="text-align:center;">
+        <span class="tvd-eyebrow" style="color:#7dd3fc; border-color:rgba(56,189,248,0.4);">
+          Actividad 06 • El Cofre de Klaus Mikaelson
+        </span>
+        <h2 class="tvd-heading">Descifra el Sello de los Originales</h2>
+        <p class="tvd-lead">
+          Observa la secuencia de <strong>4 runas ancestrales</strong> y repítela en el mismo orden para abrir la bóveda de Nueva Orleans y revelar el juramento <em>Always and Forever ∞</em>.
+        </p>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:18px;">
+        <span class="tvd-chip-btn active" id="vaultLevelBadge">Nivel 1 de 4</span>
+        <button type="button" class="tvd-primary-btn" id="startVaultSeqBtn" style="padding:9px 20px; font-size:0.8rem;">
+          ✦ Activar Secuencia Rúnica
+        </button>
+      </div>
+
+      <div class="runes-pad-grid" id="runesPadGrid">
+        <button type="button" class="rune-pad-btn" data-rune="0" style="--pad-color:#fb7185; --pad-glow:rgba(225,29,72,0.5);">
+          <span class="rune-icon">🔥</span>
+          <span>Fuego Bennett</span>
+        </button>
+        <button type="button" class="rune-pad-btn" data-rune="1" style="--pad-color:#38bdf8; --pad-glow:rgba(56,189,248,0.5);">
+          <span class="rune-icon">🌙</span>
+          <span>Luna Llena</span>
+        </button>
+        <button type="button" class="rune-pad-btn" data-rune="2" style="--pad-color:#fbbf24; --pad-glow:rgba(251,191,36,0.5);">
+          <span class="rune-icon">🗡️</span>
+          <span>Daga Ceniza</span>
+        </button>
+        <button type="button" class="rune-pad-btn" data-rune="3" style="--pad-color:#c084fc; --pad-glow:rgba(168,85,247,0.5);">
+          <span class="rune-icon">🐺</span>
+          <span>Sangre Híbrida</span>
+        </button>
+      </div>
+
+      <div class="compulsion-outcome-box" id="vaultStatusBox" style="max-width:620px; margin:0 auto; text-align:center;">
+        Pulsa <strong>“Activar Secuencia Rúnica”</strong> para memorizar los destellos de la bóveda.
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 07: ORÁCULO DE MYSTIC FALLS & DIARIO DE LOS SALVATORE
+         =================================================================== -->
+    <section class="tvd-section" aria-label="Oráculo de Mystic Falls y Diario Salvatore">
+      <div style="text-align:center;">
+        <span class="tvd-eyebrow" style="color:#fda4af;">Actividad 07 • Identidad & Archivo Eterno</span>
+        <h2 class="tvd-heading">¿Qué Protagonista Eres Hoy + Diario Salvatore?</h2>
+        <p class="tvd-lead">
+          Responde 4 preguntas rápidas sobre tu vibra de esta noche para descubrir tu alter-ego en Mystic Falls y deja una página escrita en el diario de los hermanos Salvatore.
+        </p>
+      </div>
+
+      <div class="quiz-tvd-card" id="tvdQuizCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-size:0.74rem; font-weight:700; letter-spacing:1.4px; color:#7dd3fc;" id="tvdQuizStepLabel">
+            PREGUNTA 1 DE 4
+          </span>
+          <button type="button" class="tvd-chip-btn" id="resetTvdQuizBtn">↺ Reiniciar Test</button>
+        </div>
+        <h3 style="font-family:'Cinzel', serif; font-size:1.15rem; color:#ffffff;" id="tvdQuizQuestion"></h3>
+        <div class="quiz-tvd-options" id="tvdQuizOptions"></div>
+        <div id="tvdQuizResultBox" style="margin-top:14px; display:none;"></div>
+      </div>
+
+      <div class="salvatore-diary-box">
+        <h3 style="font-family:'Cinzel', serif; font-size:1.08rem; color:#fde68a; margin-bottom:4px;">
+          📖 Querido Diario… (Página del 14 de Diciembre)
+        </h3>
+        <p style="font-size:0.84rem; color:#cbd5e1;">
+          Escribe una nota, deseo o recuerdo especial de hoy para guardarlo junto a los diarios de Stefan en la biblioteca Salvatore:
+        </p>
+        <textarea
+          id="salvatoreDiaryInput"
+          maxlength="320"
+          placeholder="Querido diario: hoy en Mystic Falls descubrí que..."
+        ></textarea>
+        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span class="tvd-status-msg" id="diarySaveStatus" style="margin-top:0; color:#fde68a;"></span>
+          <button type="button" class="tvd-primary-btn" id="saveDiaryBtn" style="padding:10px 22px; font-size:0.8rem;">
+            Sellar Página en el Diario
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- CUPONERA OFICIAL DEL CALENDARIO -->
     <div id="infinityCouponsPanel"></div>
 
@@ -1160,12 +1749,12 @@
         next();
       }
 
-      // Fondo opcional: assets/img/tvd/bg-mystic-falls.png (o .jpg / .webp)
+      // Fondo opcional: assets/img/tvd/bg-mystic-falls.jpg / .png / .webp
       probeAsset(
         [
+          '../assets/img/tvd/bg-mystic-falls.jpg',
           '../assets/img/tvd/bg-mystic-falls.png',
           '../assets/img/tvd/bg-mystic-falls.webp',
-          '../assets/img/tvd/bg-mystic-falls.jpg',
           '../assets/img/tvd/mystic-falls.png'
         ],
         (url) => {
@@ -1183,8 +1772,68 @@
           '../assets/img/tvd/bonnie.jpg'
         ],
         (url) => {
-          const slot = document.getElementById('bonnieAvatarSlot');
-          slot.innerHTML = `<img src="${url}" alt="Bonnie Bennett" />`;
+          document.getElementById('bonnieAvatarSlot').innerHTML = `<img src="${url}" alt="Bonnie Bennett" />`;
+        }
+      );
+
+      // Avatar opcional de Caroline Forbes: assets/img/tvd/caroline.png
+      probeAsset(
+        [
+          '../assets/img/tvd/caroline.png',
+          '../assets/img/tvd/caroline.webp',
+          '../assets/img/tvd/caroline.jpg'
+        ],
+        (url) => {
+          document.getElementById('carolineAvatarSlot').innerHTML = `<img src="${url}" alt="Caroline Forbes" />`;
+        }
+      );
+
+      // Avatares del duelo de beso
+      let damonPhotoUrl = null;
+      let stefanPhotoUrl = null;
+      let kissDamonPhotoUrl = null;
+      let kissStefanPhotoUrl = null;
+
+      probeAsset(
+        ['../assets/img/tvd/damon.png', '../assets/img/tvd/damon.webp', '../assets/img/tvd/damon.jpg'],
+        (url) => {
+          damonPhotoUrl = url;
+          document.getElementById('kissDamonAvatar').innerHTML = `<img src="${url}" alt="Damon Salvatore" />`;
+        }
+      );
+
+      probeAsset(
+        ['../assets/img/tvd/stefan.png', '../assets/img/tvd/stefan.webp', '../assets/img/tvd/stefan.jpg'],
+        (url) => {
+          stefanPhotoUrl = url;
+          document.getElementById('kissStefanAvatar').innerHTML = `<img src="${url}" alt="Stefan Salvatore" />`;
+        }
+      );
+
+      // Imágenes personalizadas para los 2 finales de beso (cuando las agregues a assets/img/tvd/)
+      probeAsset(
+        [
+          '../assets/img/tvd/kiss-damon.png',
+          '../assets/img/tvd/kiss-damon.jpg',
+          '../assets/img/tvd/kiss-damon.webp',
+          '../assets/img/tvd/damon-kiss.png',
+          '../assets/img/tvd/damon-kiss.jpg'
+        ],
+        (url) => {
+          kissDamonPhotoUrl = url;
+        }
+      );
+
+      probeAsset(
+        [
+          '../assets/img/tvd/kiss-stefan.png',
+          '../assets/img/tvd/kiss-stefan.jpg',
+          '../assets/img/tvd/kiss-stefan.webp',
+          '../assets/img/tvd/stefan-kiss.png',
+          '../assets/img/tvd/stefan-kiss.jpg'
+        ],
+        (url) => {
+          kissStefanPhotoUrl = url;
         }
       );
 
@@ -1206,7 +1855,6 @@
         return audioCtx;
       }
 
-      // Verificar si existe assets/audio/tvd-theme.mp3
       const audioCandidates = [
         '../assets/audio/tvd-theme.mp3',
         '../assets/audio/mystic-falls.mp3',
@@ -1232,10 +1880,10 @@
         const ctx = ensureAudioCtx();
         if (!ctx || synthDroneTimer) return;
         const chords = [
-          [220.0, 261.63, 329.63], // Am
-          [174.61, 220.0, 261.63], // F
-          [130.81, 196.0, 246.94], // Cmaj7
-          [164.81, 246.94, 329.63] // Em
+          [220.0, 261.63, 329.63],
+          [174.61, 220.0, 261.63],
+          [130.81, 196.0, 246.94],
+          [164.81, 246.94, 329.63]
         ];
         let step = 0;
 
@@ -1292,27 +1940,28 @@
 
       function playMysticSfx(type = 'spell') {
         if (!sfxEnabled) return;
-        const optionalFile = type === 'spell' ? '../assets/audio/tvd-spell.mp3' : '../assets/audio/tvd-compulsion.mp3';
-        const sfxAudio = new Audio(optionalFile);
-        sfxAudio.volume = 0.6;
-        sfxAudio.play().catch(() => {
-          const ctx = ensureAudioCtx();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          const freqs = type === 'spell' ? [523.25, 659.25, 783.99, 1046.5] : [311.13, 233.08, 174.61];
-          freqs.forEach((f, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type === 'spell' ? 'sine' : 'triangle';
-            osc.frequency.setValueAtTime(f, now + idx * 0.06);
-            gain.gain.setValueAtTime(0.001, now + idx * 0.06);
-            gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.06 + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.06 + 0.34);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + idx * 0.06);
-            osc.stop(now + idx * 0.06 + 0.36);
-          });
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const presets = {
+          spell: [523.25, 659.25, 783.99, 1046.5],
+          compulsion: [311.13, 233.08, 174.61],
+          kiss: [440.0, 554.37, 659.25, 880.0],
+          bad: [196.0, 146.83]
+        };
+        const freqs = presets[type] || presets.spell;
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === 'compulsion' || type === 'bad' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+          gain.gain.linearRampToValueAtTime(0.075, now + idx * 0.06 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.06 + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.36);
         });
       }
 
@@ -1400,7 +2049,6 @@
         });
       }
 
-      // Canvas 2D del Anillo Solar con runas orbitales
       const ringCanvas = document.getElementById('ringForgeCanvas');
       const rCtx = ringCanvas.getContext('2d');
       let customRingPng = null;
@@ -1437,7 +2085,6 @@
         const cy = h * 0.52;
         const gemColor = selectedSpell.gem.color || '#38bdf8';
 
-        // Aura mágica radial
         const auraR = 95 + spellSurge * 28;
         const grad = rCtx.createRadialGradient(cx, cy, 10, cx, cy, auraR);
         grad.addColorStop(0, gemColor + '55');
@@ -1448,7 +2095,6 @@
         rCtx.arc(cx, cy, auraR, 0, Math.PI * 2);
         rCtx.fill();
 
-        // Círculo rúnico giratorio de Bonnie
         rCtx.save();
         rCtx.translate(cx, cy);
         rCtx.rotate(t * (0.45 + spellSurge));
@@ -1472,12 +2118,10 @@
           const floatY = Math.sin(t * 2.4) * 5;
           rCtx.drawImage(customRingPng, cx - 64, cy - 64 + floatY, 128, 128);
         } else {
-          // Dibujo 3D estilizado del anillo de plata + gema engastada
           const floatY = Math.sin(t * 2.4) * 4;
           rCtx.save();
           rCtx.translate(cx, cy + floatY);
 
-          // Aro metálico elíptico
           rCtx.strokeStyle = '#cbd5e1';
           rCtx.lineWidth = 10;
           rCtx.beginPath();
@@ -1490,13 +2134,11 @@
           rCtx.ellipse(0, 12, 44, 34, 0, Math.PI * 0.1, Math.PI * 0.9);
           rCtx.stroke();
 
-          // Engaste de la piedra
           rCtx.fillStyle = '#1e293b';
           rCtx.beginPath();
           rCtx.ellipse(0, -20, 21, 15, 0, 0, Math.PI * 2);
           rCtx.fill();
 
-          // Gema principal (Lapislázuli Azul Infinito)
           const gemGrad = rCtx.createRadialGradient(-5, -24, 2, 0, -20, 18);
           gemGrad.addColorStop(0, '#ffffff');
           gemGrad.addColorStop(0.35, gemColor);
@@ -1719,7 +2361,6 @@
         });
       }
 
-      // Canvas del Ojo de Compulsión Hipnótica
       const eyeCanvas = document.getElementById('compulsionEyeCanvas');
       const eCtx = eyeCanvas.getContext('2d');
 
@@ -1744,7 +2385,6 @@
         const cy = h * 0.5;
         const charColor = VAMP_CHARACTERS[activeVampIdx].color;
 
-        // Ondas hipnóticas concéntricas
         for (let i = 0; i < 4; i++) {
           const phase = ((t * 0.8 + i * 0.25) % 1);
           const rad = 18 + phase * (62 + eyePulse * 18);
@@ -1755,7 +2395,6 @@
           eCtx.stroke();
         }
 
-        // Contorno del ojo
         eCtx.save();
         eCtx.beginPath();
         eCtx.moveTo(cx - 56, cy);
@@ -1769,7 +2408,6 @@
         eCtx.stroke();
         eCtx.clip();
 
-        // Iris brillante
         const irisR = 20 + Math.sin(t * 4) * 1.5 + eyePulse * 3;
         const irisGrad = eCtx.createRadialGradient(cx, cy, 4, cx, cy, irisR);
         irisGrad.addColorStop(0, '#05040a');
@@ -1780,7 +2418,6 @@
         eCtx.arc(cx, cy, irisR, 0, Math.PI * 2);
         eCtx.fill();
 
-        // Pupila y destello
         eCtx.fillStyle = '#030308';
         eCtx.beginPath();
         eCtx.arc(cx, cy, 8, 0, Math.PI * 2);
@@ -1985,10 +2622,635 @@
       document.getElementById('restartBallBtn').addEventListener('click', resetBallStory);
       document.getElementById('replayBallFromEndBtn').addEventListener('click', resetBallStory);
 
-      // Inicialización general del Día 14
+      // =========================================================================
+      // ACTIVIDAD 04: EL JUEGO DEL BESO SALVATORE (2 FINALES: DAMON vs STEFAN)
+      // =========================================================================
+      const KISS_ROUNDS = [
+        {
+          tag: 'TENTACIÓN I • FRENTE A LA CHIMENEA',
+          title: 'El Primer Acercamiento de la Noche',
+          prompt: 'La nieve cae afuera de la Mansión Salvatore. Ambos hermanos se acercan al mismo tiempo con una copa en la mano. ¿A quién le sostienes la mirada?',
+          damonChoice: {
+            title: '🖤 Seguirle el juego peligroso a Damon',
+            sub: 'Sonreír de lado y desafiarlo a acercarse un paso más.'
+          },
+          stefanChoice: {
+            title: '📖 Tomar la mano de Stefan con calma',
+            sub: 'Agradecer su detalle y quedarte junto a él mirando el fuego.'
+          }
+        },
+        {
+          tag: 'TENTACIÓN II • LA PISTA DE BAILE',
+          title: 'Una Canción Lenta a Media Luz',
+          prompt: 'Suena tu canción favorita en todo el salón. Alguien te toma de la cintura antes de que puedas reaccionar.',
+          damonChoice: {
+            title: '🔥 Pegarte más a Damon sin soltar su mirada',
+            sub: '“Si vas a bailar conmigo, hazlo bien, Salvatore.”'
+          },
+          stefanChoice: {
+            title: '💙 Apoyar tu cabeza en el hombro de Stefan',
+            sub: 'Dejar que el mundo entero desaparezca al compás de la música.'
+          }
+        },
+        {
+          tag: 'TENTACIÓN III • LLUVIA EN EL BALCÓN',
+          title: 'El Secreto que Nadie Más Sabe',
+          prompt: 'Salen al balcón a tomar aire frío. Uno de ellos te entrega su chaqueta para cubrirte de la brisa helada.',
+          damonChoice: {
+            title: '🥀 Confesarle a Damon que te encanta su lado impredecible',
+            sub: 'Él te aparta un mechón de cabello con una sonrisa irresistible.'
+          },
+          stefanChoice: {
+            title: '✨ Decirle a Stefan que contigo siempre se siente seguro',
+            sub: 'Sus ojos brillan con una ternura imposible de fingir.'
+          }
+        },
+        {
+          tag: 'TENTACIÓN IV • EL PUENTE WICKERY',
+          title: 'A Dos Centímetros de Distancia',
+          prompt: 'El reloj marca las 11:58 PM. La distancia entre tus labios y los suyos es apenas un suspiro en el aire frío.',
+          damonChoice: {
+            title: '⚡ Tirar suavemente de la chaqueta de Damon',
+            sub: 'Romper cualquier excusa y acercarlo hacia ti.'
+          },
+          stefanChoice: {
+            title: '💫 Acariciar la mejilla de Stefan despacio',
+            sub: 'Dejar que el momento hable por sí solo.'
+          }
+        },
+        {
+          tag: 'TENTACIÓN V • CAMPANADAS DE MEDIANOCHE',
+          title: 'El Último Segundo del 14 de Diciembre',
+          prompt: 'Suena la primera campanada de medianoche en Mystic Falls. Este instante sella el final de tu historia:',
+          damonChoice: {
+            title: '💋 Rendirse al beso apasionado de Damon',
+            sub: 'Fuego, lluvia y un beso que detiene el tiempo.'
+          },
+          stefanChoice: {
+            title: '💋 Entregarse al beso eterno de Stefan',
+            sub: 'Dulzura, promesas reales y un beso bajo las estrellas.'
+          }
+        }
+      ];
+
+      let kissRoundIdx = 0;
+      let damonPoints = 0;
+      let stefanPoints = 0;
+      const unlockedKissEndings = new Set(
+        JSON.parse(localStorage.getItem('d14_tvd_kiss_endings') || '[]')
+      );
+
+      function updateKissMeters() {
+        const total = damonPoints + stefanPoints;
+        const dPct = total === 0 ? 50 : Math.round((damonPoints / total) * 100);
+        const sPct = 100 - dPct;
+        document.getElementById('damonScorePct').textContent = `${dPct}%`;
+        document.getElementById('stefanScorePct').textContent = `${sPct}%`;
+        document.getElementById('damonMeterFill').style.width = `${dPct}%`;
+        document.getElementById('stefanMeterFill').style.width = `${sPct}%`;
+      }
+
+      async function showKissEnding() {
+        const isDamonWinner = damonPoints >= stefanPoints;
+        const winnerKey = isDamonWinner ? 'damon' : 'stefan';
+        unlockedKissEndings.add(winnerKey);
+        localStorage.setItem('d14_tvd_kiss_endings', JSON.stringify(Array.from(unlockedKissEndings)));
+
+        const showcase = document.getElementById('kissEndingShowcase');
+        showcase.classList.toggle('stefan-theme', !isDamonWinner);
+        showcase.classList.add('visible');
+
+        document.getElementById('kissRoundBadge').textContent = 'FINAL ALCANZADO';
+        document.getElementById('kissCollectionBadge').textContent = `Finales: ${unlockedKissEndings.size} / 2`;
+        document.getElementById('kissStageBox').style.display = 'none';
+
+        const frame = document.getElementById('kissMediaFrame');
+
+        if (isDamonWinner) {
+          document.getElementById('kissEndingLabel').textContent = 'FINAL 1 DE 2 • BESO CON DAMON SALVATORE';
+          document.getElementById('kissEndingLabel').style.color = '#fb7185';
+          document.getElementById('kissEndingTitle').textContent = '💋 Beso bajo la Lluvia con Damon Salvatore';
+          document.getElementById('kissEndingNarrative').textContent =
+            'Damon te toma del rostro bajo la llovizna fría de Mystic Falls, susurra “Siempre fuiste tú, Manu” y te besa con esa intensidad que hace que todo alrededor desaparezca. Un beso eléctrico, inolvidable e imposible de olvidar.';
+
+          if (kissDamonPhotoUrl) {
+            frame.innerHTML = `<img src="${kissDamonPhotoUrl}" class="kiss-full-photo" alt="Beso con Damon Salvatore" />`;
+          } else {
+            const avatarSrc = damonPhotoUrl || '../assets/img/tvd/damon.png';
+            frame.innerHTML = `
+              <div class="kiss-fallback-visual">
+                <img src="${avatarSrc}" onerror="this.style.display='none'" alt="Damon Salvatore" />
+                <strong style="font-family:'Cinzel', serif; color:#fda4af; font-size:1rem;">💋 Escena Desbloqueada: Damon & Manu</strong>
+                <span style="font-size:0.76rem; color:#94a3b8;">Cuando guardes tu imagen como <code>assets/img/tvd/kiss-damon.png</code> (o <code>.jpg</code>) aparecerá aquí automáticamente.</span>
+              </div>
+            `;
+          }
+        } else {
+          document.getElementById('kissEndingLabel').textContent = 'FINAL 2 DE 2 • BESO CON STEFAN SALVATORE';
+          document.getElementById('kissEndingLabel').style.color = '#38bdf8';
+          document.getElementById('kissEndingTitle').textContent = '💋 Beso Eterno bajo las Estrellas con Stefan Salvatore';
+          document.getElementById('kissEndingNarrative').textContent =
+            'Stefan rodea tu cintura con delicadeza junto al Puente Wickery, te mira como si fueras lo más valioso del mundo y te da un beso lento, cálido y profundo que detiene el frío de diciembre por completo.';
+
+          if (kissStefanPhotoUrl) {
+            frame.innerHTML = `<img src="${kissStefanPhotoUrl}" class="kiss-full-photo" alt="Beso con Stefan Salvatore" />`;
+          } else {
+            const avatarSrc = stefanPhotoUrl || '../assets/img/tvd/stefan.png';
+            frame.innerHTML = `
+              <div class="kiss-fallback-visual">
+                <img src="${avatarSrc}" style="border-color:#38bdf8;" onerror="this.style.display='none'" alt="Stefan Salvatore" />
+                <strong style="font-family:'Cinzel', serif; color:#7dd3fc; font-size:1rem;">💋 Escena Desbloqueada: Stefan & Manu</strong>
+                <span style="font-size:0.76rem; color:#94a3b8;">Cuando guardes tu imagen como <code>assets/img/tvd/kiss-stefan.png</code> (o <code>.jpg</code>) aparecerá aquí automáticamente.</span>
+              </div>
+            `;
+          }
+        }
+
+        playMysticSfx('kiss');
+        const statusEl = document.getElementById('kissSaveStatus');
+        statusEl.textContent = 'Guardando final romántico...';
+        const labelSave = isDamonWinner ? 'Final Beso con Damon Salvatore' : 'Final Beso con Stefan Salvatore';
+        const ok =
+          typeof saveDayAnswer === 'function'
+            ? await saveDayAnswer('dia-14-beso-salvatore', 'Juego del Beso Mystic Falls Día 14', `${labelSave} (${unlockedKissEndings.size}/2 finales)`)
+            : false;
+
+        statusEl.textContent = ok
+          ? `✓ ${labelSave} registrado en la nube.`
+          : `✓ ${labelSave} guardado en este navegador.`;
+      }
+
+      function renderKissRound() {
+        updateKissMeters();
+        if (kissRoundIdx >= KISS_ROUNDS.length) {
+          showKissEnding();
+          return;
+        }
+
+        document.getElementById('kissStageBox').style.display = 'block';
+        document.getElementById('kissEndingShowcase').classList.remove('visible');
+        document.getElementById('kissRoundBadge').textContent = `RONDA ${kissRoundIdx + 1} / ${KISS_ROUNDS.length}`;
+
+        const r = KISS_ROUNDS[kissRoundIdx];
+        document.getElementById('kissMomentTag').textContent = r.tag;
+        document.getElementById('kissMomentTitle').textContent = r.title;
+        document.getElementById('kissMomentPrompt').textContent = r.prompt;
+
+        const grid = document.getElementById('kissChoicesGrid');
+        grid.innerHTML = `
+          <button type="button" class="kiss-choice-card damon-opt" id="pickDamonKissBtn">
+            <strong>${r.damonChoice.title}</strong>
+            <span>${r.damonChoice.sub}</span>
+          </button>
+          <button type="button" class="kiss-choice-card stefan-opt" id="pickStefanKissBtn">
+            <strong>${r.stefanChoice.title}</strong>
+            <span>${r.stefanChoice.sub}</span>
+          </button>
+        `;
+
+        document.getElementById('pickDamonKissBtn').addEventListener('click', () => {
+          damonPoints++;
+          kissRoundIdx++;
+          playMysticSfx('spell');
+          renderKissRound();
+        });
+
+        document.getElementById('pickStefanKissBtn').addEventListener('click', () => {
+          stefanPoints++;
+          kissRoundIdx++;
+          playMysticSfx('spell');
+          renderKissRound();
+        });
+      }
+
+      document.getElementById('restartKissDuelBtn').addEventListener('click', () => {
+        kissRoundIdx = 0;
+        damonPoints = 0;
+        stefanPoints = 0;
+        renderKissRound();
+      });
+
+      // =========================================================================
+      // ACTIVIDAD 05: EL COMITÉ DE CAROLINE FORBES (ARCADE DE REFLEJOS)
+      // =========================================================================
+      const cCanvas = document.getElementById('carolineGameCanvas');
+      const cCtx = cCanvas.getContext('2d');
+      let cGameRunning = false;
+      let cScore = 0;
+      let cTimeLeft = 25;
+      let cItems = [];
+      let cPopups = [];
+      let cTimerInterval = null;
+      let cSpawnAccumulator = 0;
+      let cLastTs = 0;
+
+      const CAROLINE_LOOT = [
+        { emoji: '💠', label: '+15', pts: 15, good: true },
+        { emoji: '🌿', label: '+10', pts: 10, good: true },
+        { emoji: '👑', label: '+25', pts: 25, good: true },
+        { emoji: '🥂', label: '+12', pts: 12, good: true },
+        { emoji: '🗡️', label: '-15', pts: -15, good: false }
+      ];
+
+      function resizeCarolineCanvas() {
+        const rect = cCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cCanvas.width = Math.max(280, rect.width) * dpr;
+        cCanvas.height = Math.max(280, rect.height) * dpr;
+        cCtx.setTransform(1, 0, 0, 1, 0, 0);
+        cCtx.scale(dpr, dpr);
+      }
+
+      function drawCarolineIdleScreen() {
+        const rect = cCanvas.getBoundingClientRect();
+        const w = rect.width || 600;
+        const h = rect.height || 310;
+        cCtx.clearRect(0, 0, w, h);
+        cCtx.fillStyle = '#f8fafc';
+        cCtx.font = '700 18px Cinzel, serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('Gala de Invierno • Comité Caroline Forbes', w / 2, h / 2 - 14);
+        cCtx.fillStyle = '#94a3b8';
+        cCtx.font = '500 13px Plus Jakarta Sans, sans-serif';
+        cCtx.fillText('Pulsa "Iniciar Gala" y toca los talismanes antes de que caigan', w / 2, h / 2 + 14);
+      }
+
+      async function finishCarolineGame() {
+        cGameRunning = false;
+        clearInterval(cTimerInterval);
+        document.getElementById('startCarolineGameBtn').disabled = false;
+        document.getElementById('startCarolineGameBtn').textContent = '↺ Repetir Gala';
+
+        const rank =
+          cScore >= 160
+            ? 'Reina Absoluta de Mystic Falls 👑'
+            : cScore >= 90
+            ? 'Mano Derecha de Caroline Forbes ✨'
+            : 'Invitada VIP de la Mansión Lockwood 🥂';
+
+        document.getElementById('carolineLiveTip').textContent = `“¡Lo lograste! ${cScore} pts • Rango: ${rank}”`;
+        const statusEl = document.getElementById('carolineSaveStatus');
+        statusEl.textContent = 'Guardando puntaje de la gala...';
+
+        const ok =
+          typeof saveDayAnswer === 'function'
+            ? await saveDayAnswer('dia-14-gala-caroline', 'Gala Caroline Forbes Día 14', `${cScore} pts (${rank})`)
+            : false;
+
+        statusEl.textContent = ok
+          ? `✓ Récord (${cScore} pts) guardado en la nube.`
+          : `✓ Récord (${cScore} pts) guardado en este navegador.`;
+      }
+
+      function stepCarolineGame(ts) {
+        if (!cGameRunning) return;
+        const dt = Math.min(0.05, (ts - cLastTs) / 1000 || 0.016);
+        cLastTs = ts;
+
+        const rect = cCanvas.getBoundingClientRect();
+        const w = rect.width || 600;
+        const h = rect.height || 310;
+
+        cSpawnAccumulator += dt;
+        if (cSpawnAccumulator >= 0.52) {
+          cSpawnAccumulator = 0;
+          const template = CAROLINE_LOOT[Math.floor(Math.random() * CAROLINE_LOOT.length)];
+          cItems.push({
+            ...template,
+            x: 34 + Math.random() * (w - 68),
+            y: -24,
+            vy: 120 + Math.random() * 115,
+            r: 25
+          });
+        }
+
+        cCtx.clearRect(0, 0, w, h);
+
+        for (let i = cItems.length - 1; i >= 0; i--) {
+          const it = cItems[i];
+          it.y += it.vy * dt;
+
+          cCtx.save();
+          cCtx.beginPath();
+          cCtx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+          cCtx.fillStyle = it.good ? 'rgba(56, 189, 248, 0.16)' : 'rgba(225, 29, 72, 0.22)';
+          cCtx.fill();
+          cCtx.lineWidth = 1.5;
+          cCtx.strokeStyle = it.good ? 'rgba(125, 211, 252, 0.55)' : 'rgba(251, 113, 133, 0.65)';
+          cCtx.stroke();
+
+          cCtx.font = '24px sans-serif';
+          cCtx.textAlign = 'center';
+          cCtx.textBaseline = 'middle';
+          cCtx.fillText(it.emoji, it.x, it.y + 1);
+          cCtx.restore();
+
+          if (it.y - it.r > h) {
+            cItems.splice(i, 1);
+          }
+        }
+
+        for (let i = cPopups.length - 1; i >= 0; i--) {
+          const p = cPopups[i];
+          p.y -= 38 * dt;
+          p.alpha -= 1.4 * dt;
+          if (p.alpha <= 0) {
+            cPopups.splice(i, 1);
+            continue;
+          }
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0, p.alpha);
+          cCtx.font = '700 15px Plus Jakarta Sans, sans-serif';
+          cCtx.fillStyle = p.color;
+          cCtx.textAlign = 'center';
+          cCtx.fillText(p.text, p.x, p.y);
+          cCtx.restore();
+        }
+
+        requestAnimationFrame(stepCarolineGame);
+      }
+
+      cCanvas.addEventListener('pointerdown', (e) => {
+        if (!cGameRunning) return;
+        const rect = cCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        for (let i = cItems.length - 1; i >= 0; i--) {
+          const it = cItems[i];
+          const dist = Math.hypot(px - it.x, py - it.y);
+          if (dist <= it.r + 12) {
+            cScore = Math.max(0, cScore + it.pts);
+            document.getElementById('carolineScoreHud').textContent = `Puntos: ${cScore}`;
+            playMysticSfx(it.good ? 'spell' : 'bad');
+            cPopups.push({
+              x: it.x,
+              y: it.y,
+              text: it.label,
+              color: it.good ? '#7dd3fc' : '#fb7185',
+              alpha: 1
+            });
+            cItems.splice(i, 1);
+            break;
+          }
+        }
+      });
+
+      document.getElementById('startCarolineGameBtn').addEventListener('click', (e) => {
+        cScore = 0;
+        cTimeLeft = 25;
+        cItems = [];
+        cPopups = [];
+        cGameRunning = true;
+        cLastTs = performance.now();
+        e.currentTarget.disabled = true;
+        document.getElementById('carolineScoreHud').textContent = 'Puntos: 0';
+        document.getElementById('carolineTimeHud').textContent = 'Tiempo: 25s';
+        document.getElementById('carolineLiveTip').textContent = '“¡Atrapa las tiaras y el lapislázuli! ¡Cuidado con las dagas!”';
+
+        clearInterval(cTimerInterval);
+        cTimerInterval = setInterval(() => {
+          cTimeLeft--;
+          document.getElementById('carolineTimeHud').textContent = `Tiempo: ${cTimeLeft}s`;
+          if (cTimeLeft <= 0) {
+            finishCarolineGame();
+          }
+        }, 1000);
+
+        requestAnimationFrame(stepCarolineGame);
+      });
+
+      // =========================================================================
+      // ACTIVIDAD 06: LA BÓVEDA DE LOS ORIGINALES (MEMORIA RÚNICA)
+      // =========================================================================
+      let vaultLevel = 1;
+      let vaultSequence = [];
+      let userVaultInput = [];
+      let isVaultShowing = false;
+      let isVaultAccepting = false;
+
+      const runeButtons = Array.from(document.querySelectorAll('.rune-pad-btn'));
+      const vaultStatusBox = document.getElementById('vaultStatusBox');
+
+      function flashRunePad(idx) {
+        const btn = runeButtons[idx];
+        if (!btn) return;
+        btn.classList.add('lit');
+        playMysticSfx('spell');
+        setTimeout(() => btn.classList.remove('lit'), 380);
+      }
+
+      async function playVaultSequence() {
+        if (isVaultShowing) return;
+        isVaultShowing = true;
+        isVaultAccepting = false;
+        userVaultInput = [];
+        vaultStatusBox.innerHTML = 'Observa atentamente las runas de la bóveda...';
+
+        const len = vaultLevel + 2; // Nivel 1 = 3 runas ... Nivel 4 = 6 runas
+        vaultSequence = Array.from({ length: len }, () => Math.floor(Math.random() * 4));
+
+        for (let i = 0; i < vaultSequence.length; i++) {
+          await new Promise((r) => setTimeout(r, 520));
+          flashRunePad(vaultSequence[i]);
+        }
+
+        await new Promise((r) => setTimeout(r, 420));
+        isVaultShowing = false;
+        isVaultAccepting = true;
+        vaultStatusBox.innerHTML = `Tu turno: repite las <strong>${vaultSequence.length} runas</strong> en orden.`;
+      }
+
+      runeButtons.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.rune);
+          flashRunePad(idx);
+          if (!isVaultAccepting) return;
+
+          userVaultInput.push(idx);
+          const pos = userVaultInput.length - 1;
+
+          if (userVaultInput[pos] !== vaultSequence[pos]) {
+            isVaultAccepting = false;
+            playMysticSfx('bad');
+            vaultStatusBox.innerHTML = '❌ El sello de Klaus rechazó la combinación. Pulsa <strong>“Activar Secuencia Rúnica”</strong> para reintentar.';
+            return;
+          }
+
+          if (userVaultInput.length === vaultSequence.length) {
+            isVaultAccepting = false;
+            if (vaultLevel < 4) {
+              vaultLevel++;
+              document.getElementById('vaultLevelBadge').textContent = `Nivel ${vaultLevel} de 4`;
+              vaultStatusBox.innerHTML = `✨ ¡Sello superado! Pulsa <strong>“Activar Secuencia Rúnica”</strong> para el Nivel ${vaultLevel}.`;
+            } else {
+              playMysticSfx('kiss');
+              vaultStatusBox.innerHTML = `
+                <strong style="color:#fde68a;">👑 ¡BÓVEDA DE LOS ORIGINALES ABIERTA!</strong><br/>
+                Reliquia revelada: <em>“Always and Forever ∞ — Ninguna maldición puede romper lo que es real.”</em>
+              `;
+              if (typeof saveDayAnswer === 'function') {
+                await saveDayAnswer('dia-14-boveda', 'Bóveda de los Originales Día 14', 'Bóveda de Klaus abierta (4/4 niveles)');
+              }
+            }
+          }
+        });
+      });
+
+      document.getElementById('startVaultSeqBtn').addEventListener('click', playVaultSequence);
+
+      // =========================================================================
+      // ACTIVIDAD 07: ORÁCULO DE MYSTIC FALLS & DIARIO DE LOS SALVATORE
+      // =========================================================================
+      const TVD_QUIZ = [
+        {
+          q: '1. Es una noche helada en Mystic Falls y no tienes afán de nada. ¿Qué plan eliges?',
+          opts: [
+            { text: '🎧 Audífonos al máximo y música envolvente', role: 'bonnie' },
+            { text: '🍟 Escapada al Mystic Grill por papas con queso', role: 'damon' },
+            { text: '👑 Organizar una noche inolvidable con cada detalle', role: 'caroline' },
+            { text: '📖 Un momento tranquilo con alguien de total confianza', role: 'elena' }
+          ]
+        },
+        {
+          q: '2. Si tu anillo de lapislázuli te concediera un poder ahora mismo, ¿cuál pides?',
+          opts: [
+            { text: '⚡ Teletransportarme sin condiciones adonde quiera', role: 'damon' },
+            { text: '🔮 Magia Bennett para proteger a los míos', role: 'bonnie' },
+            { text: '🌿 Inmunidad total contra cualquier compulsión', role: 'caroline' },
+            { text: '💫 Detener el reloj cuando el momento es perfecto', role: 'elena' }
+          ]
+        },
+        {
+          q: '3. Descubres que alguien cercano guarda un secreto sobrenatural. ¿Cómo reaccionas?',
+          opts: [
+            { text: '😏 Le sigo la corriente con sarcasmo inteligente', role: 'damon' },
+            { text: '🛡️ Me vuelvo su cómplice más leal al instante', role: 'bonnie' },
+            { text: '✨ Hago preguntas hasta entender toda la historia', role: 'caroline' },
+            { text: '🤍 Lo miro a los ojos y le demuestro que puede confiar', role: 'elena' }
+          ]
+        },
+        {
+          q: '4. ¿Qué frase llevaría grabada tu diario en la biblioteca Salvatore?',
+          opts: [
+            { text: '“Cuando es real, nunca le das la espalda.”', role: 'damon' },
+            { text: '“La magia más fuerte siempre nace del corazón.”', role: 'bonnie' },
+            { text: '“Brillar con luz propia incluso en la oscuridad.”', role: 'caroline' },
+            { text: '“Siempre y por siempre ∞.”', role: 'elena' }
+          ]
+        }
+      ];
+
+      const TVD_ROLES = {
+        damon: {
+          title: '🖤 Alma Rebelde estilo Damon Salvatore',
+          desc: 'Magnética, directa, con humor afilado y un corazón enorme cuando alguien se gana tu lealtad de verdad.'
+        },
+        bonnie: {
+          title: '🔮 Bruja Poderosa estilo Bonnie Bennett',
+          desc: 'Intuitiva, protectora y la pieza clave que siempre tiene el hechizo exacto cuando más importa.'
+        },
+        caroline: {
+          title: '👑 Estrella Radiante estilo Caroline Forbes',
+          desc: 'Detallista, imparable y capaz de convertir cualquier noche común en un recuerdo digno de gala.'
+        },
+        elena: {
+          title: '💙 Corazón Auténtico estilo Elena Gilbert',
+          desc: 'Empática, valiente y el centro emocional que une las mejores historias de Mystic Falls.'
+        }
+      };
+
+      let quizIdx = 0;
+      const quizTally = { damon: 0, bonnie: 0, caroline: 0, elena: 0 };
+
+      function renderTvdQuiz() {
+        const resBox = document.getElementById('tvdQuizResultBox');
+        const optsBox = document.getElementById('tvdQuizOptions');
+
+        if (quizIdx >= TVD_QUIZ.length) {
+          document.getElementById('tvdQuizStepLabel').textContent = 'ORÁCULO COMPLETADO';
+          document.getElementById('tvdQuizQuestion').textContent = 'Tu esencia en Mystic Falls esta noche:';
+          optsBox.innerHTML = '';
+
+          const topKey = Object.keys(quizTally).reduce((a, b) => (quizTally[a] >= quizTally[b] ? a : b));
+          const winner = TVD_ROLES[topKey];
+          resBox.style.display = 'block';
+          resBox.innerHTML = `
+            <div style="padding:16px; border-radius:16px; background:rgba(56,189,248,0.12); border:1px solid #38bdf8;">
+              <strong style="font-family:'Cinzel', serif; font-size:1.1rem; color:#ffffff; display:block; margin-bottom:4px;">
+                ${winner.title}
+              </strong>
+              <span style="font-size:0.88rem; color:#e2e8f0; line-height:1.55;">${winner.desc}</span>
+            </div>
+          `;
+          if (typeof saveDayAnswer === 'function') {
+            saveDayAnswer('dia-14-oraculo', 'Oráculo Mystic Falls Día 14', winner.title);
+          }
+          return;
+        }
+
+        resBox.style.display = 'none';
+        const item = TVD_QUIZ[quizIdx];
+        document.getElementById('tvdQuizStepLabel').textContent = `PREGUNTA ${quizIdx + 1} DE ${TVD_QUIZ.length}`;
+        document.getElementById('tvdQuizQuestion').textContent = item.q;
+        optsBox.innerHTML = '';
+
+        item.opts.forEach((o) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'quiz-tvd-opt';
+          b.textContent = o.text;
+          b.addEventListener('click', () => {
+            quizTally[o.role]++;
+            quizIdx++;
+            playMysticSfx('spell');
+            renderTvdQuiz();
+          });
+          optsBox.appendChild(b);
+        });
+      }
+
+      document.getElementById('resetTvdQuizBtn').addEventListener('click', () => {
+        quizIdx = 0;
+        Object.keys(quizTally).forEach((k) => (quizTally[k] = 0));
+        renderTvdQuiz();
+      });
+
+      // Diario de los Salvatore
+      const savedDiary = localStorage.getItem('d14_tvd_diary');
+      if (savedDiary) {
+        document.getElementById('salvatoreDiaryInput').value = savedDiary;
+      }
+
+      document.getElementById('saveDiaryBtn').addEventListener('click', async () => {
+        const text = document.getElementById('salvatoreDiaryInput').value.trim();
+        const statusEl = document.getElementById('diarySaveStatus');
+        if (!text) {
+          document.getElementById('salvatoreDiaryInput').focus();
+          return;
+        }
+        playMysticSfx('spell');
+        localStorage.setItem('d14_tvd_diary', text);
+        statusEl.textContent = 'Sellando página con cera carmesí...';
+
+        const ok =
+          typeof saveDayAnswer === 'function'
+            ? await saveDayAnswer('dia-14-diario', 'Diario Salvatore Día 14', text)
+            : false;
+
+        statusEl.textContent = ok
+          ? '✓ Página archivada en el Diario Salvatore (nube).'
+          : '✓ Página archivada en este navegador.';
+      });
+
+      // =========================================================================
+      // INICIALIZACIÓN GENERAL DEL DÍA 14
+      // =========================================================================
       window.addEventListener('resize', () => {
         resizeRingCanvas();
         resizeEyeCanvas();
+        resizeCarolineCanvas();
+        if (!cGameRunning) drawCarolineIdleScreen();
       });
 
       renderSpellSelectors();
@@ -2001,6 +3263,13 @@
 
       renderBallAlbum();
       renderBallChapter();
+
+      renderKissRound();
+
+      resizeCarolineCanvas();
+      drawCarolineIdleScreen();
+
+      renderTvdQuiz();
     });
   </script>
 </body>
