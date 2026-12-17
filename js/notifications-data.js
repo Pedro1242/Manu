@@ -1,12 +1,32 @@
 // ================= LISTA DE NOVEDADES Y ACTUALIZACIONES =================
-// Para avisar de algo nuevo, agrega un objeto al inicio de este arreglo con un "id" único.
+// Para avisar de algo nuevo, agrega un objeto al inicio de este arreglo con un "id" único
+// usando el prefijo YYYY-MM-DD (ej. 'notif-2026-12-16-dia16') para calcular la fecha ("Hoy"/"Ayer") automáticamente.
 // Categorías disponibles: 'instagram' | 'foto' | 'mejora' | 'dia'
-// highlightDay (opcional): número del día en el calendario (ej. '4', '10', '12') para ponerle insignia "Nuevo".
+// highlightDay (opcional): número del día en el calendario (ej. '4', '14', '15') para ponerle insignia "Nuevo"
+//                          y evitar spoilers antes de su hora de desbloqueo.
+// action (opcional): 'openCoupons' para abrir la Cuponera sin recargar la página.
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-15-dia15',
+    category: 'dia',
+    title: '¡Supernaturaldle disponible en el Día 15! 🔥🪽',
+    message: 'Pon a prueba tus conocimientos de cazadora con 4 modos de juego (Clásico, Frase Icónica, Expediente y Reliquia) con 28 personajes de Supernatural.',
+    link: 'dias/dia-15.html',
+    linkText: 'Jugar Día 15 →',
+    highlightDay: '15'
+  },
+  {
+    id: 'notif-2026-12-14-dia14',
+    category: 'dia',
+    title: 'Crónicas de Mystic Falls en el Día 14 🧛‍♀️✨',
+    message: 'Entra a la biblioteca Salvatore, juega las 7 actividades interactivas de The Vampire Diaries y sella tu página en el diario.',
+    link: 'dias/dia-14.html',
+    linkText: 'Explorar Día 14 →',
+    highlightDay: '14'
+  },
+  {
     id: 'notif-2026-12-13-gojo-frases',
-    date: '13 Dic • Hoy',
     category: 'mejora',
     title: '¡50 frases nuevas para Satoru Gojo! ∞✨',
     message: 'El Gojo escondido del calendario ahora tiene 100 frases distintas. Toca varias veces la pantalla para invocarlo y descubrir todas sus ocurrencias.',
@@ -15,7 +35,6 @@ window.CALENDAR_NOTIFICATIONS = [
   },
   {
     id: 'notif-2026-12-13-dia13',
-    date: '13 Dic • Hoy',
     category: 'dia',
     title: '¡Lights out en el Día 13! Gran Premio F1 🏎️🏁',
     message: 'Elige entre los 22 pilotos y 11 escuderías, corre el Gran Premio del Infinito, mide tus reflejos en el semáforo FIA y sintoniza la radio de Max Verstappen.',
@@ -25,16 +44,14 @@ window.CALENDAR_NOTIFICATIONS = [
   },
   {
     id: 'notif-2026-12-13-cuponera',
-    date: '13 Dic • Hoy',
     category: 'mejora',
     title: 'Cuponera Oficial sincronizada y visor en el calendario 🎟️',
     message: 'Ya puedes consultar todos tus cupones raspados desde el botón "🎟️ Cuponera" en el calendario, volver a descargar tus tarjetas y descubrir cupones nuevos sin repeticiones.',
-    link: 'index.html?calendario=1',
-    linkText: 'Ver en el calendario →'
+    action: 'openCoupons',
+    linkText: 'Abrir Cuponera →'
   },
   {
     id: 'notif-2026-12-13-dia12-polygraph',
-    date: '13 Dic • Hoy',
     category: 'mejora',
     title: 'Nueva actividad en el Día 12: Polígrafo Winchester 🕵️‍♂️',
     message: 'Se añadió el detector de verdad de los Hombres de Letras con medidor EMF y modo libre para poner a prueba cualquier excusa.',
@@ -44,7 +61,6 @@ window.CALENDAR_NOTIFICATIONS = [
   },
   {
     id: 'notif-2026-12-13-dia12',
-    date: '13 Dic • Hoy',
     category: 'dia',
     title: 'Nuevo laboratorio disponible en el Día 12 🧪',
     message: 'Ya puedes entrar al Día 12 y probar la Mesa de Destilación Sensorial con sonido ambiental en vivo.',
@@ -54,7 +70,6 @@ window.CALENDAR_NOTIFICATIONS = [
   },
   {
     id: 'notif-2026-12-12-dia10',
-    date: '12 Dic',
     category: 'mejora',
     title: 'Actividad mejorada en el Día 10 🎸',
     message: 'Se añadieron la pedalera de efectos en vivo, el constructor de setlist y la ruleta rockera al álbum.',
@@ -64,7 +79,6 @@ window.CALENDAR_NOTIFICATIONS = [
   },
   {
     id: 'notif-2026-12-11-dia11',
-    date: '11 Dic',
     category: 'foto',
     title: 'Galería orbital y reactor en el Día 11 ∞',
     message: 'Se renovó el Día 11 con carrusel orbital 3D y el reactor Pulso del Infinito.',
@@ -74,7 +88,6 @@ window.CALENDAR_NOTIFICATIONS = [
   },
   {
     id: 'notif-2026-12-04-ig',
-    date: '04 Dic',
     category: 'instagram',
     title: 'Nuestro Instagram Privado está activo 📸',
     message: 'Recuerda que en el Día 4 tienes nuestro feed privado para ver fotos nuevas, dejar likes y comentar.',

@@ -7,6 +7,9 @@
       ? CLOUD_API_URL
       : 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
 
+  const isPreviewMode = () =>
+    new URLSearchParams(window.location.search).get('preview') === '1';
+
   const CATEGORY_LABELS = {
     instagram: { label: 'Instagram', cls: 'notif-cat-instagram' },
     foto: { label: 'Nueva Foto', cls: 'notif-cat-foto' },
@@ -25,50 +28,93 @@
     : [];
   let activeFilter = 'all';
   let toastAlreadyShown = false;
+  let toastHideTimer = null;
+  let calendarVisible = false;
 
-  function getDayTimestamp(item) {
-    // 1. Si viene fecha ISO/Date explícita (ej. posts de Instagram en la nube)
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function sanitizeLink(url) {
+    const clean = String(url || '').trim();
+    if (!clean) return '';
+    if (/^(javascript|data|vbscript):/i.test(clean)) return '';
+    return clean;
+  }
+
+  function getItemDateObj(item) {
     if (item._rawDate) {
       const parsed = new Date(item._rawDate);
-      if (!Number.isNaN(parsed.getTime())) {
-        return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()).getTime();
-      }
+      if (!Number.isNaN(parsed.getTime())) return parsed;
     }
 
-    // 2. Extraer YYYY-MM-DD del ID manual (ej. 'notif-2026-12-13-gojo-frases')
+    if (item.isoDate) {
+      const parsed = new Date(item.isoDate);
+      if (!Number.isNaN(parsed.getTime())) return parsed;
+    }
+
     const idMatch = String(item.id || '').match(/(\d{4})-(\d{2})-(\d{2})/);
     if (idMatch) {
-      return new Date(Number(idMatch[1]), Number(idMatch[2]) - 1, Number(idMatch[3])).getTime();
+      return new Date(Number(idMatch[1]), Number(idMatch[2]) - 1, Number(idMatch[3]));
     }
 
-    // 3. Fallback: leer '13 Dic' desde item.date
     const dateMatch = String(item.date || '').match(/(\d{1,2})\s+([A-Za-zÁÉÍÓÚáéíóú]{3})/);
     if (dateMatch) {
       const day = Number(dateMatch[1]);
       const monIdx = MONTHS_ES.findIndex((m) => m.toLowerCase() === dateMatch[2].toLowerCase());
       if (monIdx >= 0) {
-        return new Date(2026, monIdx, day).getTime();
+        return new Date(2026, monIdx, day);
       }
     }
 
+    return null;
+  }
+
+  function getDayTimestamp(item) {
+    const dt = getItemDateObj(item);
+    if (dt) {
+      return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
+    }
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   }
 
-  function formatCloudDate(rawDate) {
-    if (!rawDate) return 'Instagram Privado';
-    const parsed = new Date(rawDate);
-    if (Number.isNaN(parsed.getTime())) return String(rawDate);
+  function formatDisplayDate(item) {
+    const parsed = getItemDateObj(item);
+    if (!parsed) {
+      return item.date || (item._isCloudIg ? 'Instagram Privado' : '');
+    }
 
     const day = String(parsed.getDate()).padStart(2, '0');
     const mon = MONTHS_ES[parsed.getMonth()];
     const now = new Date();
-    const isToday =
-      parsed.getDate() === now.getDate() &&
-      parsed.getMonth() === now.getMonth() &&
-      parsed.getFullYear() === now.getFullYear();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const itemStart = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()).getTime();
+    const diffDays = Math.round((todayStart - itemStart) / (1000 * 60 * 60 * 24));
 
-    return isToday ? `${day} ${mon} • Hoy` : `${day} ${mon}`;
+    if (diffDays === 0) return `${day} ${mon} • Hoy`;
+    if (diffDays === 1) return `${day} ${mon} • Ayer`;
+    return `${day} ${mon}`;
+  }
+
+  function isNotificationUnlocked(item) {
+    if (isPreviewMode()) return true;
+    const rawDay = String(item.highlightDay || '').trim();
+    if (!rawDay) return true;
+    const dayNum = Number(rawDay);
+    if (!Number.isInteger(dayNum) || dayNum < 1 || dayNum > 24) return true;
+    const padded = String(dayNum).padStart(2, '0');
+    const unlockDate = new Date(`2026-12-${padded}T10:00:00-05:00`);
+    return new Date() >= unlockDate;
+  }
+
+  function getVisibleNotifications() {
+    return allNotifications.filter(isNotificationUnlocked);
   }
 
   function sortNotifications() {
@@ -76,7 +122,6 @@
       const dayDiff = getDayTimestamp(b) - getDayTimestamp(a);
       if (dayDiff !== 0) return dayDiff;
 
-      // En el mismo día, las mejoras/días manuales van antes que las fotos de IG
       if (Boolean(a._isCloudIg) !== Boolean(b._isCloudIg)) {
         return a._isCloudIg ? 1 : -1;
       }
@@ -111,14 +156,29 @@
 
   function markAllAsRead() {
     const readSet = getReadSet();
-    allNotifications.forEach((n) => readSet.add(n.id));
+    getVisibleNotifications().forEach((n) => readSet.add(n.id));
     saveReadSet(readSet);
     refreshNotificationUI();
   }
 
   function getUnreadNotifications() {
     const readSet = getReadSet();
-    return allNotifications.filter((n) => !readSet.has(n.id));
+    return getVisibleNotifications().filter((n) => !readSet.has(n.id));
+  }
+
+  function isCalendarActive() {
+    const stage = document.getElementById('calendarStage');
+    if (!stage) return true;
+    return stage.classList.contains('active');
+  }
+
+  function updateOrbVisibility() {
+    const orbBtn = document.getElementById('notifOrbBtn');
+    if (!orbBtn) return;
+    const active = isCalendarActive();
+    calendarVisible = active;
+    orbBtn.style.opacity = active ? '' : '0';
+    orbBtn.style.pointerEvents = active ? '' : 'none';
   }
 
   function mountNotificationShell() {
@@ -156,6 +216,9 @@
     const drawer = document.createElement('aside');
     drawer.id = 'notifDrawer';
     drawer.className = 'notif-drawer';
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.setAttribute('aria-hidden', 'true');
     drawer.setAttribute('aria-label', 'Centro de novedades');
     drawer.innerHTML = `
       <div class="notif-drawer-header">
@@ -188,13 +251,19 @@
       toast.classList.remove('visible');
       backdrop.classList.add('open');
       drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
       renderNotificationList();
     };
 
     const closeDrawer = () => {
       backdrop.classList.remove('open');
       drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
     };
+
+    window.__closeNotifDrawer = closeDrawer;
 
     orbBtn.addEventListener('click', openDrawer);
     toast.addEventListener('click', openDrawer);
@@ -216,6 +285,8 @@
         renderNotificationList();
       });
     });
+
+    updateOrbVisibility();
   }
 
   function renderNotificationList() {
@@ -223,7 +294,8 @@
     if (!container) return;
 
     const readSet = getReadSet();
-    const filtered = allNotifications.filter((item) => {
+    const visibleItems = getVisibleNotifications();
+    const filtered = visibleItems.filter((item) => {
       const isUnread = !readSet.has(item.id);
       if (activeFilter === 'unread') return isUnread;
       if (activeFilter === 'media') return item.category === 'instagram' || item.category === 'foto';
@@ -244,25 +316,31 @@
     filtered.forEach((item) => {
       const isUnread = !readSet.has(item.id);
       const cat = CATEGORY_LABELS[item.category] || CATEGORY_LABELS.mejora;
+      const safeHref = sanitizeLink(item.link);
+      const dateText = formatDisplayDate(item);
+      const hasAction = Boolean(item.action);
+
+      let actionMarkup = '<span></span>';
+      if (hasAction) {
+        actionMarkup = `<button type="button" class="notif-go-link" data-notif-action="${escapeHtml(item.action)}" data-notif-id="${escapeHtml(item.id)}">${escapeHtml(item.linkText || 'Abrir →')}</button>`;
+      } else if (safeHref) {
+        actionMarkup = `<a href="${escapeHtml(safeHref)}" class="notif-go-link" data-notif-id="${escapeHtml(item.id)}">${escapeHtml(item.linkText || 'Ver ahora →')}</a>`;
+      }
 
       const card = document.createElement('article');
       card.className = `notif-item ${isUnread ? 'unread' : ''}`;
       card.innerHTML = `
         <div class="notif-item-meta">
-          <span class="notif-cat-pill ${cat.cls}">${cat.label}</span>
-          <span class="notif-date-label">${item.date || ''}</span>
+          <span class="notif-cat-pill ${cat.cls}">${escapeHtml(cat.label)}</span>
+          <span class="notif-date-label">${escapeHtml(dateText)}</span>
         </div>
-        <h3 class="notif-item-title">${item.title}</h3>
-        <p class="notif-item-msg">${item.message}</p>
+        <h3 class="notif-item-title">${escapeHtml(item.title)}</h3>
+        <p class="notif-item-msg">${escapeHtml(item.message)}</p>
         <div class="notif-item-actions">
-          ${
-            item.link
-              ? `<a href="${item.link}" class="notif-go-link" data-notif-id="${item.id}">${item.linkText || 'Ver ahora →'}</a>`
-              : '<span></span>'
-          }
+          ${actionMarkup}
           ${
             isUnread
-              ? `<button type="button" class="notif-read-toggle" data-mark-id="${item.id}">Marcar leída</button>`
+              ? `<button type="button" class="notif-read-toggle" data-mark-id="${escapeHtml(item.id)}">Marcar leída</button>`
               : '<span style="font-size:0.7rem; color:#64748b;">✓ Leída</span>'
           }
         </div>
@@ -270,7 +348,32 @@
 
       const linkEl = card.querySelector('.notif-go-link');
       if (linkEl) {
-        linkEl.addEventListener('click', () => markAsRead(item.id));
+        linkEl.addEventListener('click', (e) => {
+          markAsRead(item.id);
+
+          if (item.action === 'openCoupons') {
+            e.preventDefault();
+            if (window.__closeNotifDrawer) window.__closeNotifDrawer();
+            if (typeof window.openGlobalCouponsModal === 'function') {
+              window.openGlobalCouponsModal();
+            }
+            return;
+          }
+
+          // Evitar recargar index.html si ya estamos en el calendario (mantiene la música sonando)
+          const isSameCalendarLink =
+            safeHref === 'index.html?calendario=1' &&
+            Boolean(document.getElementById('calendarStage'));
+
+          if (isSameCalendarLink) {
+            e.preventDefault();
+            const envStage = document.getElementById('envelopeStage');
+            const calStage = document.getElementById('calendarStage');
+            if (envStage) envStage.style.display = 'none';
+            if (calStage) calStage.classList.add('active');
+            if (window.__closeNotifDrawer) window.__closeNotifDrawer();
+          }
+        });
       }
 
       const markBtn = card.querySelector('.notif-read-toggle');
@@ -315,6 +418,7 @@
     const unread = getUnreadNotifications();
     const badge = document.getElementById('notifUnreadBadge');
     const orbBtn = document.getElementById('notifOrbBtn');
+    const drawer = document.getElementById('notifDrawer');
 
     if (badge && orbBtn) {
       if (unread.length > 0) {
@@ -327,29 +431,42 @@
       }
     }
 
-    renderNotificationList();
+    if (drawer && drawer.classList.contains('open')) {
+      renderNotificationList();
+    }
     syncCalendarDayBadges();
   }
 
-  function showInitialToastIfNeeded() {
-    if (toastAlreadyShown) return;
-    const unread = getUnreadNotifications();
-    if (unread.length === 0) return;
+  function showToastMessage(text, delayMs = 600) {
+    if (!isCalendarActive()) return;
+    const drawer = document.getElementById('notifDrawer');
+    if (drawer && drawer.classList.contains('open')) return;
 
     const toast = document.getElementById('notifToastBanner');
     const textEl = document.getElementById('notifToastText');
     if (!toast || !textEl) return;
 
-    toastAlreadyShown = true;
-    textEl.textContent =
-      unread.length === 1
-        ? `Novedad: ${unread[0].title}`
-        : `Tienes ${unread.length} novedades sin revisar hoy ✦`;
+    clearTimeout(toastHideTimer);
+    textEl.textContent = text;
 
     setTimeout(() => {
+      if (drawer && drawer.classList.contains('open')) return;
       toast.classList.add('visible');
-      setTimeout(() => toast.classList.remove('visible'), 5200);
-    }, 600);
+      toastHideTimer = setTimeout(() => toast.classList.remove('visible'), 5200);
+    }, delayMs);
+  }
+
+  function showInitialToastIfNeeded() {
+    if (toastAlreadyShown || !isCalendarActive()) return;
+    const unread = getUnreadNotifications();
+    if (unread.length === 0) return;
+
+    toastAlreadyShown = true;
+    const msg =
+      unread.length === 1
+        ? `Novedad: ${unread[0].title}`
+        : `Tienes ${unread.length} novedades sin revisar ✦`;
+    showToastMessage(msg, 600);
   }
 
   // Sincroniza automáticamente las publicaciones subidas al Instagram Privado (Día 4)
@@ -361,8 +478,10 @@
       const posts = Array.isArray(data?.posts) ? data.posts : Array.isArray(data) ? data : [];
       if (posts.length === 0) return;
 
+      const readSet = getReadSet();
       const recentPosts = posts.slice(0, 5);
       let addedNew = false;
+      let newlyUnreadIg = 0;
 
       recentPosts.forEach((post, idx) => {
         const postId = post.id || post.postId || post.timestamp;
@@ -373,7 +492,6 @@
           const isVideo = post.mediaType === 'drive-video' || post.mediaType === 'local-video';
           allNotifications.push({
             id: cloudNotifId,
-            date: formatCloudDate(post.createdAt),
             _rawDate: post.createdAt || new Date().toISOString(),
             _isCloudIg: true,
             _baseOrder: idx,
@@ -389,12 +507,22 @@
             highlightDay: '4'
           });
           addedNew = true;
+          if (!readSet.has(cloudNotifId)) newlyUnreadIg += 1;
         }
       });
 
       if (addedNew) {
         refreshNotificationUI();
-        showInitialToastIfNeeded();
+        if (!toastAlreadyShown) {
+          showInitialToastIfNeeded();
+        } else if (newlyUnreadIg > 0) {
+          showToastMessage(
+            newlyUnreadIg === 1
+              ? 'Nueva publicación en nuestro Instagram 📸'
+              : `${newlyUnreadIg} nuevas publicaciones en Instagram 📸`,
+            300
+          );
+        }
       }
     } catch {}
   }
@@ -404,6 +532,18 @@
     refreshNotificationUI();
     showInitialToastIfNeeded();
     checkCloudInstagramUpdates();
+
+    const calStage = document.getElementById('calendarStage');
+    if (calStage && typeof MutationObserver !== 'undefined') {
+      const stageObs = new MutationObserver(() => {
+        const wasVisible = calendarVisible;
+        updateOrbVisibility();
+        if (!wasVisible && calendarVisible) {
+          showInitialToastIfNeeded();
+        }
+      });
+      stageObs.observe(calStage, { attributes: true, attributeFilter: ['class'] });
+    }
 
     const grid = document.getElementById('calendarGrid');
     if (grid && typeof MutationObserver !== 'undefined') {
