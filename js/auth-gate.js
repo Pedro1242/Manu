@@ -11,6 +11,30 @@
   const assetPrefix = isDayPage ? '../' : '';
   const escudoSrc = `${assetPrefix}assets/img/login/escudo.webp`;
 
+  function setManuFavicon(themeId, explicitPath) {
+    try {
+      const id = String(themeId || '').trim().toLowerCase();
+      const relPath = explicitPath
+        ? (/^(https?:|data:|\/|\.\.\/)/i.test(explicitPath) ? explicitPath : `${assetPrefix}${explicitPath}`)
+        : `${assetPrefix}assets/img/${id === 'thor' ? 'favicon-thor.svg' : 'favicon.svg'}`;
+      let link = document.querySelector('link[rel="icon"]');
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+      }
+      link.type = 'image/svg+xml';
+      link.href = relPath;
+    } catch {}
+  }
+
+  window.setManuFavicon = setManuFavicon;
+  try {
+    setManuFavicon(localStorage.getItem('manu_active_theme_id_v1') || 'gojo');
+  } catch {
+    setManuFavicon('gojo');
+  }
+
   function getSavedSiteVersion() {
     try { return localStorage.getItem(SITE_VERSION_KEY) || ''; } catch { return ''; }
   }

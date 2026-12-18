@@ -57,7 +57,9 @@
       if (active && active.id && CONSTRUCTION_GUARDS[active.id]) return active.id;
     }
 
-    const domTheme = String(document.documentElement?.dataset?.indexTheme || '').trim().toLowerCase();
+    const domTheme = String(
+      document.body?.dataset?.indexTheme || document.documentElement?.dataset?.indexTheme || ''
+    ).trim().toLowerCase();
     if (domTheme && CONSTRUCTION_GUARDS[domTheme]) return domTheme;
 
     try {

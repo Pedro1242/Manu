@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bgThor" cx="50%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#153775"/>
+      <stop offset="55%" stop-color="#09193c"/>
+      <stop offset="100%" stop-color="#030816"/>
+    </radialGradient>
+    <linearGradient id="ringThor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="boltThor" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgThor)" stroke="url(#ringThor)" stroke-width="2.5"/>
+
+  <!-- Aura eléctrica azul -->
+  <polygon
+    points="36,9 17,34 30,34 26,55 47,28 34,28"
+    fill="#38bdf8"
+    stroke="#60a5fa"
+    stroke-width="6"
+    stroke-linejoin="round"
+    opacity="0.34"
+  />
+
+  <!-- Rayo principal de Asgard -->
+  <polygon
+    points="36,9 17,34 30,34 26,55 47,28 34,28"
+    fill="url(#boltThor)"
+    stroke="#fef9c3"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Chispa eléctrica -->
+  <circle cx="48" cy="15" r="2.2" fill="#7dd3fc" opacity="0.95"/>
+  <circle cx="15" cy="48" r="1.9" fill="#fde047" opacity="0.9"/>
+</svg>

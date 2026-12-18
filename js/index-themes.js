@@ -10,6 +10,7 @@ window.INDEX_THEMES = [
     eyebrow: 'Expansión de Dominio • Diciembre',
     whisper: 'Un fragmento del Infinito para ti',
     badgeEmoji: '∞',
+    favicon: 'assets/img/favicon.svg',
     avatarCandidates: ['assets/img/mini satoru.gif'],
     introImgCandidates: ['assets/img/satoru.gif'],
     bgImageCandidates: [],
@@ -38,6 +39,7 @@ window.INDEX_THEMES = [
     eyebrow: 'Tormenta de Asgard • Diciembre',
     whisper: 'Un destello de Asgard para ti ⚡',
     badgeEmoji: '⚡',
+    favicon: 'assets/img/favicon-thor.svg',
     avatarCandidates: [
       'assets/img/themes/thor/thor-avatar.gif',
       'assets/img/themes/thor/thor-avatar.webp',
@@ -213,8 +215,23 @@ window.INDEX_THEMES = [
     if (!theme) return;
     activeThemeId = theme.id;
     document.body.dataset.indexTheme = theme.id;
+    document.documentElement.dataset.indexTheme = theme.id;
     if (!isDayPage) {
       try { localStorage.setItem(ACTIVE_KEY, theme.id); } catch {}
+    }
+
+    // 0. Favicon dinámico en la pestaña del navegador
+    if (typeof window.setManuFavicon === 'function') {
+      window.setManuFavicon(theme.id, theme.favicon);
+    } else if (theme.favicon) {
+      let link = document.querySelector('link[rel="icon"]');
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/svg+xml';
+        document.head.appendChild(link);
+      }
+      link.href = assetPrefix + theme.favicon;
     }
 
     const hasOwnBackdrop = isDayPage && Boolean(
