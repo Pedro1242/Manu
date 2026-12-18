@@ -8,6 +8,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-17-dia4-ig-v2',
+    category: 'instagram',
+    title: '¡Nuestro Instagram Privado mejorado en el Día 4! 📸✨',
+    message: 'Ahora la nota, ubicaciones, favoritos y reacciones a historias se sincronizan en vivo; además tiene doble toque ❤️ en celular, visor en pantalla completa, historias pausables y botón de actualizar.',
+    link: 'dias/dia-4.html',
+    linkText: 'Abrir Instagram →',
+    highlightDay: '4'
+  },
+  {
     id: 'notif-2026-12-17-dia10-hero',
     category: 'mejora',
     title: '¡Nightmare Hero y Boleto VIP en el Día 10! 🎸🔥',
