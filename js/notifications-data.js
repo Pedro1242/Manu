@@ -8,6 +8,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-16-dia16',
+    category: 'dia',
+    title: '¡Tormenta sobre Asgard en el Día 16! ⚡🔨',
+    message: 'Edición especial de Thor (Chris Hemsworth): levanta el Mjölnir, corona a tu Thor Supremo, forja el Stormbreaker, abre el Bifrost, derrota a Hela y descarga tu Certificado de Asgard en PNG.',
+    link: 'dias/dia-16.html',
+    linkText: 'Entrar al Día 16 →',
+    highlightDay: '16'
+  },
+  {
     id: 'notif-2026-12-17-multiverso-temas',
     category: 'mejora',
     title: '¡Nuevo Multiverso de Temáticas en el Calendario! ⚡∞',

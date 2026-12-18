@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>16 de Diciembre • Tormenta sobre Asgard ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,7 +58,137 @@
     }
 
     .thor-bg-backdrop.loaded {
-      opacity: 0.44;
+      opacity: 0.56;
+    }
+
+    /* Barra global de 5 Runas de Asgard */
+    .asgard-runes-card {
+      position: relative;
+      z-index: 2;
+      max-width: 940px;
+      margin: 0 auto 30px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(10, 18, 40, 0.92), rgba(20, 14, 34, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .asgard-runes-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .asgard-rune-pill {
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.72);
+      color: #94a3b8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .asgard-rune-pill .rune-glyph {
+      font-size: 1.3rem;
+      filter: grayscale(1);
+      opacity: 0.55;
+    }
+
+    .asgard-rune-pill.lit {
+      border-color: #fbbf24;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.18), rgba(251, 191, 36, 0.22));
+      color: #fef3c7;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+    }
+
+    .asgard-rune-pill.lit .rune-glyph {
+      filter: none;
+      opacity: 1;
+    }
+
+    /* Poster elegante cuando falta foto en torneo */
+    .thor-poster-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 28%, var(--era-glow, rgba(56, 189, 248, 0.35)), transparent 65%),
+        linear-gradient(155deg, #0b1430 0%, #050816 100%);
+    }
+
+    .thor-poster-art .poster-emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.4rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid var(--era-accent, #38bdf8);
+      box-shadow: 0 0 26px var(--era-glow, rgba(56, 189, 248, 0.45));
+    }
+
+    .thor-poster-art .poster-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--era-accent, #7dd3fc);
+    }
+
+    /* Canvas de chispas en la Forja */
+    #forgeSparkCanvas {
+      width: 100%;
+      height: 140px;
+      display: block;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      background: radial-gradient(circle at 50% 85%, rgba(249, 115, 22, 0.26), rgba(5, 8, 20, 0.96) 72%);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+
+    /* Portal Bifrost animado en Canvas */
+    #bifrostPortalCanvas {
+      width: 100%;
+      height: 145px;
+      display: block;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      background: #040714;
+      border: 1px solid rgba(168, 85, 247, 0.34);
+    }
+
+    .thor-diff-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .thor-chip-btn,
+    .thor-primary-btn,
+    .thor-contender-card,
+    .realm-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .thor-bg-vignette {
@@ -810,13 +940,29 @@
 
     @media (max-width: 600px) {
       .thor-section {
-        padding: 22px 16px;
+        padding: 18px 13px;
+        border-radius: 20px;
+        margin-bottom: 26px;
+      }
+      .asgard-runes-card {
+        padding: 14px 12px;
+      }
+      .asgard-runes-row {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+      }
+      .asgard-rune-pill {
+        padding: 8px 3px;
+        font-size: 0.62rem;
       }
       .thor-music-pill {
         display: none;
       }
       .thor-photo-box {
-        height: 245px;
+        height: 235px;
+      }
+      #thorArcadeCanvas {
+        height: 295px;
       }
     }
   </style>
@@ -854,23 +1000,44 @@
     </div>
 
     <header class="day-hero-header">
-      <div class="gojo-cameo-arch float-gentle">
+      <div class="gojo-cameo-arch float-gentle" style="border-color:rgba(56,189,248,0.65); box-shadow:0 0 28px rgba(56,189,248,0.4);">
         <img
-          src="../assets/img/mini satoru2.gif"
-          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
-          alt="Satoru Gojo"
+          src="../assets/img/themes/thor/thor-avatar.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru2.gif';"
+          alt="Thor • Dios del Trueno"
         />
       </div>
       <div class="thor-hero-badge">16 de Diciembre • Reino de Asgard ⚡</div>
       <h1 class="day-title thor-title">Tormenta sobre Asgard</h1>
       <p class="day-intro-lead">
-        Hoy el cielo se tiñe de <strong>Azul Infinito</strong> eléctrico y el Bifrost se abre en tu honor, Manu. Edición 100% exclusiva de <strong>Thor (Chris Hemsworth)</strong>: dignidad, rayos, forja estelar y torneo supremo.
+        Hoy el cielo se tiñe de <strong>Azul Infinito</strong> eléctrico y el Bifrost se abre en tu honor, Manu. Edición 100% exclusiva de <strong>Thor (Chris Hemsworth)</strong>: dignidad, rayos, forja estelar, batalla contra Hela y torneo supremo.
       </p>
       <div class="thor-quote-banner">
         “Quien sostenga este martillo, si es digno, poseerá el poder de Thor.” — Inscripción de Odín
       </div>
       <div class="thor-storm-hint">✦ Tip: toca cualquier parte del fondo para invocar un relámpago azul</div>
     </header>
+
+    <!-- PROGRESO GLOBAL: LAS 5 RUNAS DE ASGARD + CERTIFICADO PNG -->
+    <section class="asgard-runes-card" aria-label="Progreso Runas de Asgard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span style="font-size:0.74rem; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#fbbf24;">
+          ⚡ Runas de Asgard Desbloqueadas
+        </span>
+        <strong style="font-size:0.84rem; color:#e0f2fe;" id="asgardRunesCounter">0 / 5 Runas</strong>
+      </div>
+      <div class="asgard-runes-row" id="asgardRunesRow">
+        <div class="asgard-rune-pill" data-rune="mjolnir"><span class="rune-glyph">🔨</span><span>Dignidad</span></div>
+        <div class="asgard-rune-pill" data-rune="duel"><span class="rune-glyph">👑</span><span>Supremo</span></div>
+        <div class="asgard-rune-pill" data-rune="forge"><span class="rune-glyph">🪓</span><span>Forja</span></div>
+        <div class="asgard-rune-pill" data-rune="bifrost"><span class="rune-glyph">🌈</span><span>Bifrost</span></div>
+        <div class="asgard-rune-pill" data-rune="arcade"><span class="rune-glyph">⚡</span><span>Tormenta</span></div>
+      </div>
+      <button type="button" class="thor-primary-btn" id="downloadAsgardCertBtn" style="padding:10px 20px; font-size:0.8rem;">
+        🏅 Descargar Certificado «Digna del Trueno» (PNG)
+      </button>
+      <div class="thor-status-msg" id="asgardCertFeedback"></div>
+    </section>
 
     <!-- ===================================================================
          ACTIVIDAD 01: PRUEBA DE DIGNIDAD — LEVANTA EL MJÖLNIR
@@ -980,6 +1147,7 @@
       </div>
 
       <div class="nidavellir-stage">
+        <canvas id="forgeSparkCanvas"></canvas>
         <div class="forge-hits-row">
           <span class="forge-hit-pip" id="forgePip0">Golpe 1 • Fundición</span>
           <span class="forge-hit-pip" id="forgePip1">Golpe 2 • Temple</span>
@@ -1049,6 +1217,7 @@
       <div class="realms-grid" id="realmsGrid"></div>
 
       <div class="bifrost-stage-card" id="bifrostStageCard">
+        <canvas id="bifrostPortalCanvas"></canvas>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <span style="font-size:0.74rem; font-weight:700; letter-spacing:1.6px; color:#7dd3fc;" id="realmTagLabel">
             PUENTE BIFROST LISTO
@@ -1082,11 +1251,18 @@
         </p>
       </div>
 
+      <div class="thor-diff-row" id="thorArcadeDiffGroup">
+        <button type="button" class="thor-chip-btn" data-adiff="relaxed">🟢 Asgard</button>
+        <button type="button" class="thor-chip-btn active" data-adiff="warrior">🟡 Ragnarok</button>
+        <button type="button" class="thor-chip-btn" data-adiff="god">🔴 Dios del Trueno</button>
+      </div>
+
       <div class="arcade-hud">
-        <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
           <span class="arcade-stat" id="arcadeScoreHud">Puntos: 0</span>
           <span class="arcade-stat" id="arcadeComboHud" style="color:#fde68a;">Combo: x1</span>
-          <span class="arcade-stat" id="arcadeTimeHud">Tiempo: 25s</span>
+          <span class="arcade-stat" id="arcadeLivesHud" style="color:#fb7185;">Puente: ❤️❤️❤️</span>
+          <span class="arcade-stat" id="arcadeTimeHud">Tiempo: 30s</span>
         </div>
         <button type="button" class="thor-primary-btn" id="startThorArcadeBtn" style="padding:8px 18px; font-size:0.78rem;">
           ⚡ Iniciar Tormenta
@@ -1131,13 +1307,14 @@
         next();
       }
 
-      // Fondo opcional de Asgard
+      // Fondo de Asgard (prioriza assets/img/thor/bg-asgard y usa assets/img/themes/thor/thor-bg.jpg ya existente)
       probeAsset(
         [
           '../assets/img/thor/bg-asgard.jpg',
           '../assets/img/thor/bg-asgard.png',
           '../assets/img/thor/bg-asgard.webp',
-          '../assets/img/thor/bg-asgard.avif'
+          '../assets/img/themes/thor/thor-bg.jpg',
+          '../assets/img/themes/thor/thor-bg.webp'
         ],
         (url) => {
           const bg = document.getElementById('thorBgBackdrop');
@@ -1145,6 +1322,107 @@
           bg.classList.add('loaded');
         }
       );
+
+      // ================= SISTEMA DE 5 RUNAS DE ASGARD + CERTIFICADO PNG =================
+      const RUNES_KEY = 'd16_asgard_runes_v1';
+      let unlockedRunes = new Set();
+      try {
+        const rawR = JSON.parse(localStorage.getItem(RUNES_KEY) || '[]');
+        if (Array.isArray(rawR)) unlockedRunes = new Set(rawR);
+      } catch (e) {}
+
+      function renderAsgardRunes() {
+        const countEl = document.getElementById('asgardRunesCounter');
+        const pills = document.querySelectorAll('#asgardRunesRow .asgard-rune-pill');
+        pills.forEach((p) => {
+          p.classList.toggle('lit', unlockedRunes.has(p.dataset.rune));
+        });
+        if (countEl) {
+          countEl.textContent = unlockedRunes.size >= 5
+            ? '5 / 5 Runas • ¡REINA DEL TRUENO! 👑'
+            : `${unlockedRunes.size} / 5 Runas`;
+        }
+      }
+
+      function unlockAsgardRune(runeKey) {
+        if (!runeKey || unlockedRunes.has(runeKey)) return;
+        unlockedRunes.add(runeKey);
+        try { localStorage.setItem(RUNES_KEY, JSON.stringify([...unlockedRunes])); } catch (e) {}
+        renderAsgardRunes();
+      }
+      renderAsgardRunes();
+
+      document.getElementById('downloadAsgardCertBtn').addEventListener('click', () => {
+        const c = document.createElement('canvas');
+        c.width = 920;
+        c.height = 520;
+        const g = c.getContext('2d');
+
+        const bg = g.createLinearGradient(0, 0, 920, 520);
+        bg.addColorStop(0, '#04091a');
+        bg.addColorStop(0.5, '#0b1938');
+        bg.addColorStop(1, '#1c1428');
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 920, 520);
+
+        const glow = g.createRadialGradient(460, 140, 20, 460, 180, 380);
+        glow.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = glow;
+        g.fillRect(0, 0, 920, 520);
+
+        // Marco dorado real de Asgard
+        g.strokeStyle = '#fbbf24';
+        g.lineWidth = 4;
+        g.strokeRect(20, 20, 880, 480);
+        g.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+        g.lineWidth = 1.5;
+        g.strokeRect(32, 32, 856, 456);
+
+        g.textAlign = 'center';
+        g.fillStyle = '#7dd3fc';
+        g.font = '700 15px "Plus Jakarta Sans", sans-serif';
+        g.fillText('DECRETO REAL DE LOS NUEVE REINOS • 16 DE DICIEMBRE ∞', 460, 78);
+
+        g.fillStyle = '#fbbf24';
+        g.font = '700 40px Cinzel, Georgia, serif';
+        g.fillText('OFICIALMENTE DIGNA DEL TRUENO', 460, 136);
+
+        g.fillStyle = '#ffffff';
+        g.font = '700 46px Cinzel, Georgia, serif';
+        g.fillText('⚡ MANU ∞ ⚡', 460, 204);
+
+        g.fillStyle = '#cbd5e1';
+        g.font = 'italic 22px "Cormorant Garamond", Georgia, serif';
+        g.fillText('“Quien sostenga este martillo, si es digna, poseerá el poder de Thor.”', 460, 252);
+
+        const champName = localStorage.getItem('d16_thor_champ') || 'Thor (Chris Hemsworth)';
+        const axeName = localStorage.getItem('d16_stormbreaker') || 'Stormbreaker de Manu ∞';
+        const stats = [
+          `Runas de Asgard: ${unlockedRunes.size} / 5`,
+          `Thor Supremo: ${champName}`,
+          `Arma Forjada: ${axeName}`
+        ];
+        stats.forEach((line, idx) => {
+          const y = 312 + idx * 42;
+          g.fillStyle = 'rgba(56, 189, 248, 0.12)';
+          g.fillRect(150, y - 24, 620, 34);
+          g.fillStyle = '#e0f2fe';
+          g.font = '600 17px "Plus Jakarta Sans", sans-serif';
+          g.fillText(line, 460, y);
+        });
+
+        g.fillStyle = '#fbbf24';
+        g.font = '700 14px Cinzel, Georgia, serif';
+        g.fillText('SELLADO POR ODÍN, THOR & PEDRO • CALENDARIO DEL INFINITO 2026', 460, 466);
+
+        const link = document.createElement('a');
+        link.download = 'certificado-asgard-manu-dia16.png';
+        link.href = c.toDataURL('image/png');
+        link.click();
+
+        document.getElementById('asgardCertFeedback').textContent = '🏅 ¡Certificado de Asgard descargado en PNG!';
+      });
 
       // Stormbreaker PNG opcional
       probeAsset(
@@ -1159,13 +1437,14 @@
         }
       );
 
-      // Audio Web API + MP3 opcional (assets/audio/thor-theme.mp3)
+      // Audio Web API + Playlist MP3 (thor-theme.mp3 + thor-theme2.mp3) con arranque al primer toque
       const bgMusicEl = document.getElementById('dayBgMusic');
       const soundOrbBtn = document.getElementById('soundOrbBtn');
       const musicPillEl = document.getElementById('thorMusicPill');
       let audioCtx = null;
       let sfxEnabled = true;
       let isMusicPlaying = false;
+      let userMutedMusic = false;
       let usingCustomMp3 = false;
       let epicSynthTimer = null;
 
@@ -1177,26 +1456,46 @@
         return audioCtx;
       }
 
-      const audioCandidates = [
+      const thorPlaylist = [
         '../assets/audio/thor-theme.mp3',
-        '../assets/audio/asgard.mp3',
-        '../assets/audio/thor.mp3'
+        '../assets/audio/thor-theme2.mp3'
       ];
-      let audioIdx = 0;
-      function probeMusic() {
-        if (audioIdx >= audioCandidates.length) return;
-        const src = audioCandidates[audioIdx++];
-        const probe = new Audio();
-        probe.preload = 'metadata';
-        probe.onloadedmetadata = () => {
-          usingCustomMp3 = true;
-          bgMusicEl.src = src;
-          bgMusicEl.volume = 0.65;
-        };
-        probe.onerror = probeMusic;
-        probe.src = src;
+      let thorTrackIdx = 0;
+
+      bgMusicEl.loop = false;
+      bgMusicEl.src = thorPlaylist[0];
+      bgMusicEl.volume = 0.62;
+      usingCustomMp3 = true;
+
+      bgMusicEl.addEventListener('ended', () => {
+        if (userMutedMusic) return;
+        thorTrackIdx = (thorTrackIdx + 1) % thorPlaylist.length;
+        bgMusicEl.src = thorPlaylist[thorTrackIdx];
+        bgMusicEl.play().catch(() => {});
+      });
+
+      bgMusicEl.addEventListener('error', () => {
+        if (thorTrackIdx === 1) {
+          thorTrackIdx = 0;
+          bgMusicEl.src = thorPlaylist[0];
+          if (!userMutedMusic) bgMusicEl.play().catch(() => {});
+        } else {
+          usingCustomMp3 = false;
+        }
+      });
+
+      function autoStartThorMusic() {
+        if (isMusicPlaying || userMutedMusic) return;
+        if (usingCustomMp3) {
+          bgMusicEl.play().then(() => {
+            isMusicPlaying = true;
+            soundOrbBtn.classList.add('playing');
+            musicPillEl.classList.add('active');
+            musicPillEl.textContent = '⚡ Asgard OST • Sonando';
+          }).catch(() => {});
+        }
       }
-      probeMusic();
+      document.addEventListener('pointerdown', autoStartThorMusic, { once: true });
 
       function startEpicSynth() {
         const ctx = ensureAudioCtx();
@@ -1238,8 +1537,10 @@
         }
       }
 
-      soundOrbBtn.addEventListener('click', () => {
+      soundOrbBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         isMusicPlaying = !isMusicPlaying;
+        userMutedMusic = !isMusicPlaying;
         soundOrbBtn.classList.toggle('playing', isMusicPlaying);
         musicPillEl.classList.toggle('active', isMusicPlaying);
 
@@ -1429,6 +1730,7 @@
         mjolnirWorthy = true;
         mjolnirCharge = 100;
         localStorage.setItem('d16_thor_worthy', '1');
+        unlockAsgardRune('mjolnir');
         document.getElementById('mjolnirPctLabel').textContent = '100%';
         document.getElementById('mjolnirBarFill').style.width = '100%';
         document.getElementById('mjolnirStateHint').textContent = '¡Digna! Mjölnir levita cargado de rayos azules ⚡';
@@ -1473,6 +1775,7 @@
       mCanvas.addEventListener('pointerdown', () => addMjolnirCharge(14));
 
       if (mjolnirWorthy) {
+        unlockAsgardRune('mjolnir');
         document.getElementById('mjolnirPctLabel').textContent = '100%';
         document.getElementById('mjolnirBarFill').style.width = '100%';
         document.getElementById('mjolnirStateHint').textContent = '¡Digna! Mjölnir levita cargado de rayos azules ⚡';
@@ -1539,27 +1842,65 @@
         if (customMjolnirPng) {
           mCtx.drawImage(customMjolnirPng, -62, -62, 124, 124);
         } else {
-          // Mango
-          mCtx.fillStyle = '#78350f';
-          mCtx.strokeStyle = '#fbbf24';
-          mCtx.lineWidth = 2;
-          mCtx.fillRect(-7, 14, 14, 48);
-          mCtx.strokeRect(-7, 14, 14, 48);
+          // Correa de cuero inferior
+          mCtx.strokeStyle = '#92400e';
+          mCtx.lineWidth = 3.2;
+          mCtx.beginPath();
+          mCtx.ellipse(0, 68, 9, 13, 0, 0, Math.PI * 2);
+          mCtx.stroke();
 
-          // Cabeza metálica Uru
-          const metalGrad = mCtx.createLinearGradient(-46, -34, 46, 18);
-          metalGrad.addColorStop(0, '#94a3b8');
-          metalGrad.addColorStop(0.5, '#e2e8f0');
-          metalGrad.addColorStop(1, '#475569');
+          // Mango de cuero con anillos dorados asgardianos
+          const gripGrad = mCtx.createLinearGradient(-8, 12, 8, 12);
+          gripGrad.addColorStop(0, '#451a03');
+          gripGrad.addColorStop(0.5, '#92400e');
+          gripGrad.addColorStop(1, '#451a03');
+          mCtx.fillStyle = gripGrad;
+          mCtx.fillRect(-7.5, 14, 15, 48);
+          mCtx.fillStyle = '#fbbf24';
+          mCtx.fillRect(-9, 14, 18, 4.5);
+          mCtx.fillRect(-9, 57, 18, 5);
+          mCtx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          mCtx.lineWidth = 1.4;
+          for (let gy = 22; gy <= 52; gy += 7) {
+            mCtx.beginPath();
+            mCtx.moveTo(-7.5, gy);
+            mCtx.lineTo(7.5, gy + 3);
+            mCtx.stroke();
+          }
+
+          // Cabeza metálica Uru con biseles 3D
+          const metalGrad = mCtx.createLinearGradient(-52, -36, 52, 22);
+          metalGrad.addColorStop(0, '#64748b');
+          metalGrad.addColorStop(0.35, '#f1f5f9');
+          metalGrad.addColorStop(0.65, '#94a3b8');
+          metalGrad.addColorStop(1, '#334155');
           mCtx.fillStyle = metalGrad;
           mCtx.shadowColor = '#38bdf8';
-          mCtx.shadowBlur = 10 + mjolnirCharge * 0.22;
+          mCtx.shadowBlur = 12 + mjolnirCharge * 0.25;
           mCtx.beginPath();
-          mCtx.roundRect(-48, -32, 96, 48, 8);
+          mCtx.moveTo(-44, -34);
+          mCtx.lineTo(44, -34);
+          mCtx.lineTo(52, -24);
+          mCtx.lineTo(52, 8);
+          mCtx.lineTo(44, 18);
+          mCtx.lineTo(-44, 18);
+          mCtx.lineTo(-52, 8);
+          mCtx.lineTo(-52, -24);
+          mCtx.closePath();
           mCtx.fill();
+
+          // Borde metálico brillante + grabados laterales
+          mCtx.shadowBlur = 0;
+          mCtx.strokeStyle = mjolnirWorthy ? '#fbbf24' : 'rgba(125, 211, 252, 0.7)';
+          mCtx.lineWidth = 1.8;
+          mCtx.stroke();
+          mCtx.strokeStyle = 'rgba(15, 23, 42, 0.45)';
+          mCtx.strokeRect(-38, -26, 76, 36);
 
           // Runa brillante en el centro
           mCtx.fillStyle = mjolnirWorthy ? '#fbbf24' : '#38bdf8';
+          mCtx.shadowColor = mjolnirWorthy ? '#fbbf24' : '#38bdf8';
+          mCtx.shadowBlur = 12;
           mCtx.font = '700 15px Cinzel, serif';
           mCtx.textAlign = 'center';
           mCtx.fillText(mjolnirWorthy ? 'MANU ∞' : '⚡', 0, -3);
@@ -1593,6 +1934,7 @@
           fileHint: 'thor-clasico.jpg',
           candidates: [
             '../assets/img/thor/thor-clasico.jpg',
+            '../assets/img/thor/thor-clasico.jpeg',
             '../assets/img/thor/thor-clasico.png',
             '../assets/img/thor/thor-clasico.webp',
             '../assets/img/thor/thor-clasico.avif'
@@ -1607,6 +1949,7 @@
           fileHint: 'thor-ragnarok.jpg',
           candidates: [
             '../assets/img/thor/thor-ragnarok.jpg',
+            '../assets/img/thor/thor-ragnarok.jpeg',
             '../assets/img/thor/thor-ragnarok.png',
             '../assets/img/thor/thor-ragnarok.webp',
             '../assets/img/thor/thor-ragnarok.avif'
@@ -1621,6 +1964,7 @@
           fileHint: 'thor-infinity.jpg',
           candidates: [
             '../assets/img/thor/thor-infinity.jpg',
+            '../assets/img/thor/thor-infinity.jpeg',
             '../assets/img/thor/thor-infinity.png',
             '../assets/img/thor/thor-infinity.webp',
             '../assets/img/thor/thor-infinity.avif'
@@ -1635,6 +1979,7 @@
           fileHint: 'thor-love.jpg',
           candidates: [
             '../assets/img/thor/thor-love.jpg',
+            '../assets/img/thor/thor-love.jpeg',
             '../assets/img/thor/thor-love.png',
             '../assets/img/thor/thor-love.webp',
             '../assets/img/thor/thor-love.avif'
@@ -1649,6 +1994,7 @@
           fileHint: 'thor-training.jpg',
           candidates: [
             '../assets/img/thor/thor-training.jpg',
+            '../assets/img/thor/thor-training.jpeg',
             '../assets/img/thor/thor-training.png',
             '../assets/img/thor/thor-training.webp',
             '../assets/img/thor/thor-training.avif'
@@ -1663,6 +2009,7 @@
           fileHint: 'chris-casual.jpg',
           candidates: [
             '../assets/img/thor/chris-casual.jpg',
+            '../assets/img/thor/chris-casual.jpeg',
             '../assets/img/thor/chris-casual.png',
             '../assets/img/thor/chris-casual.webp',
             '../assets/img/thor/chris-casual.avif'
@@ -1679,16 +2026,27 @@
         if (era.imgUrl) {
           return `<img src="${era.imgUrl}" alt="${era.name}" />`;
         }
+        const palettes = {
+          'thor-clasico': ['#fbbf24', 'rgba(251,191,36,0.34)', 'ASGARD • 2011'],
+          'thor-ragnarok': ['#38bdf8', 'rgba(56,189,248,0.38)', 'SAKAAR • 2017'],
+          'thor-infinity': ['#60a5fa', 'rgba(37,99,235,0.42)', 'WAKANDA • 2018'],
+          'thor-love': ['#f43f5e', 'rgba(244,63,94,0.36)', 'NEW ASGARD • 2022'],
+          'thor-training': ['#f97316', 'rgba(249,115,22,0.36)', 'MODO DIOS'],
+          'chris-casual': ['#34d399', 'rgba(52,211,153,0.34)', 'BYRON BAY • AUSTRALIA']
+        };
+        const [acc, glow, tag] = palettes[era.id] || ['#38bdf8', 'rgba(56,189,248,0.34)', 'CHRIS HEMSWORTH'];
         return `
-          <div class="thor-photo-fallback">
-            <span class="big-icon">${era.icon}</span>
-            <strong style="font-family:'Cinzel', serif; font-size:0.94rem;">${era.name}</strong>
-            <code>assets/img/thor/${era.fileHint}</code>
+          <div class="thor-poster-art" style="--era-accent:${acc}; --era-glow:${glow};">
+            <div class="poster-emblem">${era.icon}</div>
+            <span class="poster-tag">${tag}</span>
+            <strong style="font-family:'Cinzel', serif; font-size:1.02rem; color:#ffffff;">${era.name}</strong>
           </div>
         `;
       }
 
       async function showThorChampion(era) {
+        localStorage.setItem('d16_thor_champ', era.name);
+        unlockAsgardRune('duel');
         document.getElementById('thorDuelArena').style.display = 'none';
         document.getElementById('duelRoundLabel').textContent = 'Torneo Finalizado • Trono de Asgard';
         document.getElementById('champTitle').textContent = `${era.icon} ${era.name}`;
@@ -1777,8 +2135,108 @@
       });
 
       // =========================================================================
-      // ACTIVIDAD 03: LA FORJA DE NIDAVELLIR — TEMPLA EL STORMBREAKER
+      // ACTIVIDAD 03: LA FORJA DE NIDAVELLIR — TEMPLA EL STORMBREAKER (+ CHISPAS)
       // =========================================================================
+      const forgeSparkCanvas = document.getElementById('forgeSparkCanvas');
+      const fCtx = forgeSparkCanvas ? forgeSparkCanvas.getContext('2d') : null;
+      let forgeSparks = [];
+      let forgeHeatGlow = 0.25;
+
+      function spawnForgeBurst(count = 26, hitSuccess = true) {
+        if (!forgeSparkCanvas) return;
+        const rect = forgeSparkCanvas.getBoundingClientRect();
+        const cx = (rect.width || 420) / 2;
+        const cy = (rect.height || 140) * 0.58;
+        forgeHeatGlow = hitSuccess ? 1 : 0.45;
+        for (let i = 0; i < count; i++) {
+          const ang = -Math.PI + Math.random() * Math.PI * 1.3 - 0.15;
+          const spd = 70 + Math.random() * 190;
+          forgeSparks.push({
+            x: cx + (Math.random() - 0.5) * 40,
+            y: cy + (Math.random() - 0.5) * 14,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 45,
+            color: hitSuccess ? (i % 3 === 0 ? '#38bdf8' : '#fbbf24') : '#ef4444',
+            life: 0.55 + Math.random() * 0.45
+          });
+        }
+      }
+
+      function renderForgeCanvas() {
+        if (forgeSparkCanvas && fCtx) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = forgeSparkCanvas.getBoundingClientRect();
+          const w = Math.max(240, rect.width || 420);
+          const h = Math.max(120, rect.height || 140);
+          if (forgeSparkCanvas.width !== Math.round(w * dpr) || forgeSparkCanvas.height !== Math.round(h * dpr)) {
+            forgeSparkCanvas.width = Math.round(w * dpr);
+            forgeSparkCanvas.height = Math.round(h * dpr);
+          }
+          fCtx.save();
+          fCtx.scale(dpr, dpr);
+          fCtx.clearRect(0, 0, w, h);
+
+          forgeHeatGlow = Math.max(0.2 + forgeHits * 0.2, forgeHeatGlow - 0.025);
+          const cx = w / 2;
+          const cy = h * 0.62;
+
+          // Brillo de estrella de Nidavellir
+          const g = fCtx.createRadialGradient(cx, cy, 8, cx, cy, 110);
+          g.addColorStop(0, `rgba(251, 191, 36, ${forgeHeatGlow * 0.55})`);
+          g.addColorStop(0.55, `rgba(249, 115, 22, ${forgeHeatGlow * 0.25})`);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          fCtx.fillStyle = g;
+          fCtx.fillRect(0, 0, w, h);
+
+          // Yunque asgardiano
+          fCtx.fillStyle = '#1e293b';
+          fCtx.beginPath();
+          fCtx.roundRect(cx - 75, cy + 16, 150, 22, 6);
+          fCtx.fill();
+
+          // Silueta de Stormbreaker al rojo vivo según golpes acertados
+          fCtx.save();
+          fCtx.translate(cx, cy);
+          fCtx.fillStyle = forgeHits >= 3 ? '#38bdf8' : forgeHits >= 2 ? '#fbbf24' : '#f97316';
+          fCtx.shadowColor = forgeHits >= 3 ? '#38bdf8' : '#fbbf24';
+          fCtx.shadowBlur = 10 + forgeHits * 8;
+          // Mango Groot
+          fCtx.fillStyle = '#78350f';
+          fCtx.fillRect(-58, -4, 110, 8);
+          // Hoja de hacha + martillo Uru
+          fCtx.fillStyle = forgeHits >= 3 ? '#e0f2fe' : '#fed7aa';
+          fCtx.beginPath();
+          fCtx.moveTo(22, -26);
+          fCtx.quadraticCurveTo(56, -24, 62, 0);
+          fCtx.quadraticCurveTo(56, 24, 22, 26);
+          fCtx.lineTo(14, 12);
+          fCtx.lineTo(14, -12);
+          fCtx.closePath();
+          fCtx.fill();
+          fCtx.fillRect(-6, -15, 20, 30);
+          fCtx.restore();
+
+          // Chispas
+          for (let i = forgeSparks.length - 1; i >= 0; i--) {
+            const sp = forgeSparks[i];
+            sp.x += sp.vx * 0.016;
+            sp.y += sp.vy * 0.016;
+            sp.vy += 260 * 0.016;
+            sp.life -= 0.018;
+            if (sp.life <= 0) { forgeSparks.splice(i, 1); continue; }
+            fCtx.globalAlpha = Math.max(0, sp.life);
+            fCtx.fillStyle = sp.color;
+            fCtx.beginPath();
+            fCtx.arc(sp.x, sp.y, 2.5, 0, Math.PI * 2);
+            fCtx.fill();
+          }
+          fCtx.globalAlpha = 1;
+          fCtx.restore();
+        }
+        requestAnimationFrame(renderForgeCanvas);
+      }
+      requestAnimationFrame(renderForgeCanvas);
+
       let forgeHits = 0;
       let cursorPos = 10;
       let cursorDir = 1;
@@ -1815,7 +2273,8 @@
         requestAnimationFrame(animateForgeCursor);
       }
 
-      document.getElementById('strikeUruBtn').addEventListener('click', () => {
+      document.getElementById('strikeUruBtn').addEventListener('pointerdown', (e) => {
+        e.preventDefault();
         if (forgeDone) return;
         const cfg = FORGE_ZONES[forgeHits];
         const msgEl = document.getElementById('forgeFeedbackMsg');
@@ -1823,10 +2282,12 @@
         if (cursorPos >= cfg.left && cursorPos <= cfg.left + cfg.width) {
           forgeHits++;
           playThorSfx('forge');
+          spawnForgeBurst(34, true);
           updateForgeZoneUI();
 
           if (forgeHits >= 3) {
             forgeDone = true;
+            unlockAsgardRune('forge');
             document.getElementById('strikeUruBtn').disabled = true;
             msgEl.textContent = '🔥 ¡PERFECTO! El metal Uru ha sido templado con fuego estelar.';
             document.getElementById('stormbreakerResult').classList.add('visible');
@@ -1836,6 +2297,7 @@
           }
         } else {
           playThorSfx('bad');
+          spawnForgeBurst(10, false);
           msgEl.textContent = '❌ Casi… espera a que el pulso cruce la franja dorada.';
         }
       });
@@ -1926,7 +2388,60 @@
         document.getElementById('realmsVisitedCount').textContent = `Reinos visitados: ${visitedRealms.size} / ${REALMS.length}`;
       }
 
+      const bifrostCanvas = document.getElementById('bifrostPortalCanvas');
+      const bfCtx = bifrostCanvas ? bifrostCanvas.getContext('2d') : null;
+      let bifrostSpeed = 1;
+      let bifrostAccent = '#38bdf8';
+
+      function renderBifrostPortal(ts) {
+        if (bifrostCanvas && bfCtx) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = bifrostCanvas.getBoundingClientRect();
+          const w = Math.max(240, rect.width || 560);
+          const h = Math.max(120, rect.height || 145);
+          if (bifrostCanvas.width !== Math.round(w * dpr) || bifrostCanvas.height !== Math.round(h * dpr)) {
+            bifrostCanvas.width = Math.round(w * dpr);
+            bifrostCanvas.height = Math.round(h * dpr);
+          }
+          bifrostSpeed = Math.max(1, bifrostSpeed - 0.08);
+          const t = ts * 0.0012 * bifrostSpeed;
+          const cx = w / 2;
+          const cy = h / 2;
+
+          bfCtx.save();
+          bfCtx.scale(dpr, dpr);
+          bfCtx.fillStyle = '#040714';
+          bfCtx.fillRect(0, 0, w, h);
+
+          const rings = ['#38bdf8', '#a855f7', '#f43f5e', '#fbbf24', '#34d399', bifrostAccent];
+          for (let i = 0; i < 8; i++) {
+            const rad = ((i * 26 + t * 55) % (Math.max(w, h) * 0.56)) + 10;
+            bfCtx.save();
+            bfCtx.globalAlpha = Math.max(0.08, 1 - rad / (Math.max(w, h) * 0.56));
+            bfCtx.strokeStyle = rings[i % rings.length];
+            bfCtx.lineWidth = 2.6;
+            bfCtx.beginPath();
+            bfCtx.ellipse(cx, cy, rad * 1.45, rad * 0.65, Math.sin(t + i) * 0.14, 0, Math.PI * 2);
+            bfCtx.stroke();
+            bfCtx.restore();
+          }
+
+          const core = bfCtx.createRadialGradient(cx, cy, 4, cx, cy, 52);
+          core.addColorStop(0, '#ffffff');
+          core.addColorStop(0.35, bifrostAccent);
+          core.addColorStop(1, 'rgba(0,0,0,0)');
+          bfCtx.fillStyle = core;
+          bfCtx.beginPath();
+          bfCtx.arc(cx, cy, 52, 0, Math.PI * 2);
+          bfCtx.fill();
+          bfCtx.restore();
+        }
+        requestAnimationFrame(renderBifrostPortal);
+      }
+      requestAnimationFrame(renderBifrostPortal);
+
       function triggerBifrostFlash() {
+        bifrostSpeed = 4.2;
         const flash = document.getElementById('bifrostWarpFlash');
         flash.classList.add('active');
         setTimeout(() => flash.classList.remove('active'), 360);
@@ -1947,12 +2462,14 @@
           realmsGridEl.querySelectorAll('.realm-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
 
+          bifrostAccent = realm.accent || '#38bdf8';
           triggerBifrostFlash();
           playThorSfx('bifrost');
 
           visitedRealms.add(realm.id);
           localStorage.setItem('d16_bifrost_realms', JSON.stringify(Array.from(visitedRealms)));
           updateVisitedLabel();
+          if (visitedRealms.size >= REALMS.length) unlockAsgardRune('bifrost');
 
           document.getElementById('realmTagLabel').textContent = realm.tag;
           document.getElementById('realmTitle').textContent = `${realm.emoji} ${realm.title}`;
@@ -1978,35 +2495,58 @@
       updateVisitedLabel();
 
       // =========================================================================
-      // ACTIVIDAD 05: ARCADE "INVOCA EL RAYO" — DEFENSA DEL PUENTE DE ASGARD
+      // ACTIVIDAD 05: ARCADE "DEFIENDE EL PUENTE DE ASGARD" (OLEADAS + JEFE HELA)
       // =========================================================================
       const aCanvas = document.getElementById('thorArcadeCanvas');
       const aCtx = aCanvas.getContext('2d');
+      const ARCADE_DIFFS = {
+        relaxed: { label: 'Asgard', speedMult: 0.78, spawnRate: 0.78, bossHp: 5 },
+        warrior: { label: 'Ragnarok', speedMult: 1.0, spawnRate: 0.58, bossHp: 7 },
+        god: { label: 'Dios del Trueno', speedMult: 1.28, spawnRate: 0.44, bossHp: 9 }
+      };
+      let arcadeDiffKey = 'warrior';
       let aRunning = false;
       let aScore = 0;
       let aCombo = 1;
-      let aTime = 25;
+      let aLives = 3;
+      let aTime = 30;
       let aTargets = [];
       let aBolts = [];
       let aPopups = [];
+      let aSparks = [];
+      let aBoss = null;
+      let aBossSpawned = false;
       let aTimer = null;
       let aSpawnAcc = 0;
       let aLastTs = 0;
 
+      document.querySelectorAll('#thorArcadeDiffGroup [data-adiff]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#thorArcadeDiffGroup [data-adiff]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          arcadeDiffKey = btn.dataset.adiff || 'warrior';
+        });
+      });
+
       const ARCADE_TYPES = [
-        { emoji: '💀', pts: 15, good: true, label: '+15' },
-        { emoji: '🛸', pts: 20, good: true, label: '+20' },
-        { emoji: '⚡', pts: 30, good: true, label: '+30' },
-        { emoji: '🛡️', pts: -15, good: false, label: '-15' }
+        { emoji: '💀', pts: 15, good: true, speed: 52 },
+        { emoji: '🛸', pts: 20, good: true, speed: 68 },
+        { emoji: '⚡', pts: 30, good: true, speed: 84 },
+        { emoji: '🛡️', pts: -15, good: false, speed: 56 }
       ];
 
       function resizeArcadeCanvas() {
         const rect = aCanvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         aCanvas.width = Math.max(280, rect.width) * dpr;
-        aCanvas.height = Math.max(290, rect.height) * dpr;
+        aCanvas.height = Math.max(280, rect.height) * dpr;
         aCtx.setTransform(1, 0, 0, 1, 0, 0);
         aCtx.scale(dpr, dpr);
+      }
+
+      function updateArcadeLivesHud() {
+        const el = document.getElementById('arcadeLivesHud');
+        if (el) el.textContent = `Puente: ${aLives > 0 ? '❤️'.repeat(aLives) : '💥'}`;
       }
 
       function drawArcadeIdle() {
@@ -2017,36 +2557,52 @@
         aCtx.fillStyle = '#ffffff';
         aCtx.font = '700 18px Cinzel, serif';
         aCtx.textAlign = 'center';
-        aCtx.fillText('Batalla del Puente de Asgard ⚡', w / 2, h / 2 - 14);
+        aCtx.fillText('Defensa del Puente de Asgard ⚡', w / 2, h / 2 - 14);
         aCtx.fillStyle = '#94a3b8';
         aCtx.font = '500 13px Plus Jakarta Sans, sans-serif';
-        aCtx.fillText('Pulsa "Iniciar Tormenta" y toca a los enemigos para lanzarles un rayo', w / 2, h / 2 + 14);
+        aCtx.fillText('Frena a los enemigos antes de que lleguen al Puente Arcoíris y derrota a Hela', w / 2, h / 2 + 14);
       }
 
-      async function finishArcade() {
+      async function finishArcade(reason = 'time') {
         aRunning = false;
         clearInterval(aTimer);
+        unlockAsgardRune('arcade');
         const btn = document.getElementById('startThorArcadeBtn');
         btn.disabled = false;
         btn.textContent = '↺ Invocar Otra Tormenta';
 
+        const diffLabel = (ARCADE_DIFFS[arcadeDiffKey] || ARCADE_DIFFS.warrior).label;
         const rank =
-          aScore >= 260
+          aScore >= 360
             ? 'Diosa Suprema del Trueno ⚡👑'
-            : aScore >= 140
+            : aScore >= 200
             ? 'Defensora Oficial de Asgard 🛡️'
             : 'Guerrera del Bifrost 🌈';
 
         const statusEl = document.getElementById('thorArcadeSaveStatus');
-        statusEl.textContent = `¡Tormenta completada! ${aScore} pts • ${rank}. Guardando...`;
+        const endMsg = reason === 'lives'
+          ? `💥 El puente resistió hasta ${aScore} pts • ${rank}.`
+          : `🏆 ¡Tormenta completada! ${aScore} pts • ${rank}.`;
+        statusEl.textContent = `${endMsg} Guardando...`;
 
+        if (typeof saveGameResult === 'function') {
+          saveGameResult('Día 16', `Defiende Asgard (${diffLabel})`, `${aScore} pts (${rank})`, aBossSpawned && !aBoss ? 'Hela derrotada 👑' : 'Batalla completada');
+        }
         const ok =
           typeof saveDayAnswer === 'function'
-            ? await saveDayAnswer('dia-16-rayo-arcade', 'Arcade Invoca el Rayo Día 16', `${aScore} pts (${rank})`)
+            ? await saveDayAnswer('dia-16-rayo-arcade', 'Arcade Invoca el Rayo Día 16', `${aScore} pts (${rank} • ${diffLabel})`)
             : false;
         statusEl.textContent = ok
-          ? `✓ Récord (${aScore} pts • ${rank}) guardado en la nube.`
+          ? `✓ Récord (${aScore} pts • ${rank}) guardado en Juegos y en la nube.`
           : `✓ Récord (${aScore} pts • ${rank}) guardado en este navegador.`;
+      }
+
+      function spawnArcadeExplosion(x, y, color = '#7dd3fc', count = 14) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 45 + Math.random() * 140;
+          aSparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, color, life: 0.45 });
+        }
       }
 
       function stepArcade(ts) {
@@ -2057,46 +2613,106 @@
         const rect = aCanvas.getBoundingClientRect();
         const w = rect.width || 620;
         const h = rect.height || 330;
+        const cfg = ARCADE_DIFFS[arcadeDiffKey] || ARCADE_DIFFS.warrior;
+
+        // Invocar Jefe Final Hela en los últimos 11s
+        if (!aBossSpawned && aTime <= 11) {
+          aBossSpawned = true;
+          aBoss = {
+            x: w / 2,
+            y: 66,
+            vx: 95 * cfg.speedMult,
+            r: 36,
+            hp: cfg.bossHp,
+            maxHp: cfg.bossHp
+          };
+          playThorSfx('boom');
+          aPopups.push({ x: w / 2, y: 118, text: '👑 ¡APARECIÓ HELA! ¡ATÁCALA CON RAYOS!', color: '#fbbf24', alpha: 1.5 });
+        }
 
         aSpawnAcc += dt;
-        if (aSpawnAcc >= 0.62 && aTargets.length < 7) {
+        if (aSpawnAcc >= cfg.spawnRate && aTargets.length < 7) {
           aSpawnAcc = 0;
           const tpl = ARCADE_TYPES[Math.floor(Math.random() * ARCADE_TYPES.length)];
           aTargets.push({
             ...tpl,
-            x: 42 + Math.random() * (w - 84),
-            y: 55 + Math.random() * (h - 105),
-            r: 26,
-            life: 2.3 + Math.random() * 0.9,
-            maxLife: 3.0
+            x: 38 + Math.random() * (w - 76),
+            y: -18,
+            vx: (Math.random() - 0.5) * 44,
+            vy: tpl.speed * cfg.speedMult,
+            r: 25
           });
         }
 
         aCtx.clearRect(0, 0, w, h);
 
-        // Dibujar puente arcoíris sutil en el fondo inferior
+        // Puente arcoíris en la base
         const bridgeGrad = aCtx.createLinearGradient(0, h - 22, w, h - 22);
-        bridgeGrad.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
-        bridgeGrad.addColorStop(0.35, 'rgba(168, 85, 247, 0.25)');
-        bridgeGrad.addColorStop(0.7, 'rgba(251, 191, 36, 0.25)');
-        bridgeGrad.addColorStop(1, 'rgba(52, 211, 153, 0.25)');
+        bridgeGrad.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+        bridgeGrad.addColorStop(0.35, 'rgba(168, 85, 247, 0.35)');
+        bridgeGrad.addColorStop(0.7, 'rgba(251, 191, 36, 0.35)');
+        bridgeGrad.addColorStop(1, 'rgba(52, 211, 153, 0.35)');
         aCtx.fillStyle = bridgeGrad;
-        aCtx.fillRect(0, h - 20, w, 20);
+        aCtx.fillRect(0, h - 22, w, 22);
 
-        // Objetivos activos
+        // Jefe Hela moviéndose arriba
+        if (aBoss) {
+          aBoss.x += aBoss.vx * dt;
+          if (aBoss.x < 46 || aBoss.x > w - 46) aBoss.vx *= -1;
+
+          aCtx.save();
+          aCtx.beginPath();
+          aCtx.arc(aBoss.x, aBoss.y, aBoss.r, 0, Math.PI * 2);
+          aCtx.fillStyle = 'rgba(16, 185, 129, 0.24)';
+          aCtx.fill();
+          aCtx.lineWidth = 3;
+          aCtx.strokeStyle = '#34d399';
+          aCtx.shadowColor = '#10b981';
+          aCtx.shadowBlur = 20;
+          aCtx.stroke();
+
+          aCtx.font = '32px sans-serif';
+          aCtx.textAlign = 'center';
+          aCtx.textBaseline = 'middle';
+          aCtx.fillText('👑', aBoss.x, aBoss.y + 1);
+
+          // Barra de vida de Hela
+          const bw = 72;
+          aCtx.shadowBlur = 0;
+          aCtx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+          aCtx.fillRect(aBoss.x - bw / 2, aBoss.y - 48, bw, 8);
+          aCtx.fillStyle = '#34d399';
+          aCtx.fillRect(aBoss.x - bw / 2, aBoss.y - 48, bw * (aBoss.hp / aBoss.maxHp), 8);
+          aCtx.restore();
+        }
+
+        // Enemigos descendiendo hacia el puente
         for (let i = aTargets.length - 1; i >= 0; i--) {
           const tg = aTargets[i];
-          tg.life -= dt;
-          if (tg.life <= 0) {
+          tg.x += tg.vx * dt;
+          tg.y += tg.vy * dt;
+          if (tg.x < 28 || tg.x > w - 28) tg.vx *= -1;
+
+          if (tg.y >= h - 28) {
             aTargets.splice(i, 1);
+            if (tg.good) {
+              aLives = Math.max(0, aLives - 1);
+              aCombo = 1;
+              updateArcadeLivesHud();
+              playThorSfx('bad');
+              aPopups.push({ x: tg.x, y: h - 38, text: '💥 -1 PUENTE', color: '#fb7185', alpha: 1 });
+              if (aLives <= 0) {
+                finishArcade('lives');
+                return;
+              }
+            }
             continue;
           }
-          const alpha = Math.min(1, tg.life * 1.4);
+
           aCtx.save();
-          aCtx.globalAlpha = alpha;
           aCtx.beginPath();
           aCtx.arc(tg.x, tg.y, tg.r, 0, Math.PI * 2);
-          aCtx.fillStyle = tg.good ? 'rgba(56, 189, 248, 0.16)' : 'rgba(239, 68, 68, 0.22)';
+          aCtx.fillStyle = tg.good ? 'rgba(56, 189, 248, 0.18)' : 'rgba(239, 68, 68, 0.22)';
           aCtx.fill();
           aCtx.lineWidth = 2;
           aCtx.strokeStyle = tg.good ? '#7dd3fc' : '#f87171';
@@ -2109,14 +2725,26 @@
           aCtx.restore();
         }
 
+        // Chispas
+        for (let i = aSparks.length - 1; i >= 0; i--) {
+          const sp = aSparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.life -= dt;
+          if (sp.life <= 0) { aSparks.splice(i, 1); continue; }
+          aCtx.globalAlpha = Math.max(0, sp.life / 0.45);
+          aCtx.fillStyle = sp.color;
+          aCtx.beginPath();
+          aCtx.arc(sp.x, sp.y, 2.8, 0, Math.PI * 2);
+          aCtx.fill();
+        }
+        aCtx.globalAlpha = 1;
+
         // Rayos que caen desde arriba
         for (let i = aBolts.length - 1; i >= 0; i--) {
           const b = aBolts[i];
           b.alpha -= 3.2 * dt;
-          if (b.alpha <= 0) {
-            aBolts.splice(i, 1);
-            continue;
-          }
+          if (b.alpha <= 0) { aBolts.splice(i, 1); continue; }
           aCtx.save();
           aCtx.globalAlpha = b.alpha;
           aCtx.strokeStyle = '#38bdf8';
@@ -2136,14 +2764,11 @@
         for (let i = aPopups.length - 1; i >= 0; i--) {
           const p = aPopups[i];
           p.y -= 42 * dt;
-          p.alpha -= 1.5 * dt;
-          if (p.alpha <= 0) {
-            aPopups.splice(i, 1);
-            continue;
-          }
+          p.alpha -= 1.3 * dt;
+          if (p.alpha <= 0) { aPopups.splice(i, 1); continue; }
           aCtx.save();
-          aCtx.globalAlpha = Math.max(0, p.alpha);
-          aCtx.font = '700 15px Plus Jakarta Sans, sans-serif';
+          aCtx.globalAlpha = Math.min(1, Math.max(0, p.alpha));
+          aCtx.font = '700 14px Plus Jakarta Sans, sans-serif';
           aCtx.fillStyle = p.color;
           aCtx.textAlign = 'center';
           aCtx.fillText(p.text, p.x, p.y);
@@ -2154,6 +2779,7 @@
       }
 
       aCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
         if (!aRunning) return;
         const rect = aCanvas.getBoundingClientRect();
         const px = e.clientX - rect.left;
@@ -2161,21 +2787,44 @@
 
         aBolts.push({ pts: buildJaggedPath(px + (Math.random() - 0.5) * 60, 0, px, py, 9, 26), alpha: 1 });
 
+        // Revisar golpe al Jefe Hela
+        if (aBoss && Math.hypot(px - aBoss.x, py - aBoss.y) <= aBoss.r + 16) {
+          aBoss.hp -= 1;
+          aScore += 25;
+          aCombo = Math.min(5, aCombo + 1);
+          playThorSfx('thunder');
+          spawnArcadeExplosion(aBoss.x, aBoss.y, '#34d399', 16);
+          if (aBoss.hp <= 0) {
+            aScore += 150;
+            playThorSfx('boom');
+            spawnArcadeExplosion(aBoss.x, aBoss.y, '#fbbf24', 32);
+            aPopups.push({ x: aBoss.x, y: aBoss.y, text: '⚡ ¡HELA DERROTADA +150!', color: '#fde047', alpha: 1.5 });
+            aBoss = null;
+          } else {
+            aPopups.push({ x: aBoss.x, y: aBoss.y - 12, text: '+25 ⚡', color: '#6ee7b7', alpha: 1 });
+          }
+          document.getElementById('arcadeScoreHud').textContent = `Puntos: ${aScore}`;
+          document.getElementById('arcadeComboHud').textContent = `Combo: x${aCombo}`;
+          return;
+        }
+
         let hitAny = false;
         for (let i = aTargets.length - 1; i >= 0; i--) {
           const tg = aTargets[i];
-          if (Math.hypot(px - tg.x, py - tg.y) <= tg.r + 14) {
+          if (Math.hypot(px - tg.x, py - tg.y) <= tg.r + 16) {
             hitAny = true;
             if (tg.good) {
               const gained = Math.round(tg.pts * (1 + (aCombo - 1) * 0.25));
               aScore += gained;
               aCombo = Math.min(5, aCombo + 1);
               playThorSfx('thunder');
+              spawnArcadeExplosion(tg.x, tg.y, '#7dd3fc', 14);
               aPopups.push({ x: tg.x, y: tg.y, text: `+${gained} ⚡`, color: '#7dd3fc', alpha: 1 });
             } else {
               aScore = Math.max(0, aScore + tg.pts);
               aCombo = 1;
               playThorSfx('bad');
+              spawnArcadeExplosion(tg.x, tg.y, '#f87171', 10);
               aPopups.push({ x: tg.x, y: tg.y, text: '-15 🛡️', color: '#f87171', alpha: 1 });
             }
             aTargets.splice(i, 1);
@@ -2195,24 +2844,29 @@
       document.getElementById('startThorArcadeBtn').addEventListener('click', (e) => {
         aScore = 0;
         aCombo = 1;
-        aTime = 25;
+        aLives = 3;
+        aTime = 30;
         aTargets = [];
         aBolts = [];
         aPopups = [];
+        aSparks = [];
+        aBoss = null;
+        aBossSpawned = false;
         aRunning = true;
         aLastTs = performance.now();
         e.currentTarget.disabled = true;
 
         document.getElementById('arcadeScoreHud').textContent = 'Puntos: 0';
         document.getElementById('arcadeComboHud').textContent = 'Combo: x1';
-        document.getElementById('arcadeTimeHud').textContent = 'Tiempo: 25s';
+        updateArcadeLivesHud();
+        document.getElementById('arcadeTimeHud').textContent = 'Tiempo: 30s';
         document.getElementById('thorArcadeSaveStatus').textContent = '';
 
         clearInterval(aTimer);
         aTimer = setInterval(() => {
           aTime--;
           document.getElementById('arcadeTimeHud').textContent = `Tiempo: ${aTime}s`;
-          if (aTime <= 0) finishArcade();
+          if (aTime <= 0) finishArcade('time');
         }, 1000);
 
         requestAnimationFrame(stepArcade);
