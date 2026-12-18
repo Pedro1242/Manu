@@ -1,12 +1,71 @@
 /* ================= PORTAL DE ACCESO (MANU) + ESCUDO DE MODO PRUEBAS (PEDRO) ================= */
 (function () {
   const AUTH_STORAGE_KEY = 'manu_portal_auth_v1'; // 'manu' | 'test'
+  const SITE_VERSION_KEY = 'manu_site_version_v1';
   const MANU_TOKEN = 'TWljYW5Hb2pv'; // MicanGojo
   const TEST_TOKEN = 'UGVkcm9EZXY='; // PedroDev
 
   const isDayPage = /\/dias\//i.test(window.location.pathname);
   const assetPrefix = isDayPage ? '../' : '';
   const escudoSrc = `${assetPrefix}assets/img/login/escudo.webp`;
+
+  function getSavedSiteVersion() {
+    try { return localStorage.getItem(SITE_VERSION_KEY) || ''; } catch { return ''; }
+  }
+
+  function withSiteVersion(rawUrl) {
+    const str = String(rawUrl || '').trim();
+    const v = getSavedSiteVersion();
+    if (!str || !v || /^(https?:|mailto:|tel:|#|javascript:)/i.test(str)) return str;
+    try {
+      const [pathPart, hashPart] = str.split('#');
+      const [base, query] = pathPart.split('?');
+      const params = new URLSearchParams(query || '');
+      params.set('v', v);
+      return `${base}?${params.toString()}${hashPart ? '#' + hashPart : ''}`;
+    } catch {
+      return str;
+    }
+  }
+
+  window.getManuSiteVersion = getSavedSiteVersion;
+  window.withSiteVersion = withSiteVersion;
+
+  function patchInternalLinksVersion() {
+    const v = getSavedSiteVersion();
+    if (!v) return;
+    document.querySelectorAll('a.day-portal, a.notif-go-link, a.back-portal-btn').forEach((a) => {
+      const raw = a.getAttribute('href');
+      if (!raw) return;
+      a.setAttribute('href', withSiteVersion(raw));
+    });
+  }
+
+  function checkSiteVersionUpdate() {
+    if (!/^https?:/i.test(window.location.protocol)) return;
+    const nativeFetch = window.__MANU_NATIVE_FETCH__ || window.fetch.bind(window);
+    nativeFetch(`${assetPrefix}version.json?t=${Date.now()}`, { cache: 'no-store' })
+      .then((res) => (res && res.ok ? res.json() : null))
+      .then((data) => {
+        const remoteV = data && data.v ? String(data.v).trim() : '';
+        if (!remoteV) return;
+        const savedV = getSavedSiteVersion();
+        try { localStorage.setItem(SITE_VERSION_KEY, remoteV); } catch {}
+        patchInternalLinksVersion();
+
+        if (savedV && savedV !== remoteV) {
+          let alreadyReloaded = '';
+          try { alreadyReloaded = sessionStorage.getItem('manu_reloaded_v') || ''; } catch {}
+          if (alreadyReloaded !== remoteV) {
+            try { sessionStorage.setItem('manu_reloaded_v', remoteV); } catch {}
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('v', remoteV);
+            window.location.replace(nextUrl.toString());
+          }
+        }
+      })
+      .catch(() => {});
+  }
 
   function decodeToken(b64) {
     try { return atob(b64); } catch { return ''; }
@@ -51,6 +110,7 @@
     window.__MANU_FETCH_SHIELDED__ = true;
 
     const nativeFetch = window.fetch.bind(window);
+    window.__MANU_NATIVE_FETCH__ = nativeFetch;
     window.fetch = function (input, init) {
       try {
         const url = typeof input === 'string' ? input : (input && input.url) || '';
@@ -175,6 +235,7 @@
           <button type="button" class="auth-back-manu-btn" id="authBackManuBtn" style="display:none;">
             ← Volver a Manu
           </button>
+          ${isModal ? '<button type="button" class="auth-back-manu-btn" id="authLogoutBtn" style="color:#fda4af;">Cerrar sesión</button>' : ''}
         </div>
       </div>
     `;
@@ -254,6 +315,15 @@
       modalClose.addEventListener('click', () => portal.remove());
     }
 
+    const logoutBtn = document.getElementById('authLogoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        setAuthRole('');
+        window.__MANU_TEST_MODE__ = false;
+        window.location.reload();
+      });
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const entered = passInput.value.trim();
@@ -312,10 +382,17 @@
         <img src="${escudoSrc}" alt="Modo Dev" />
         <span class="pedro-test-label">Modo Dev</span>
         <span class="pedro-test-count" id="pedroTestBlockedCount">🛡️ ${blockedWritesCount}</span>
+        <button type="button" class="pedro-test-btn" id="pedroForceRefreshBtn" title="Recargar página sin caché">↻</button>
         <button type="button" class="pedro-test-btn" id="pedroClearTestBtn" title="Limpiar caché local">🧹 Limpiar</button>
         <button type="button" class="pedro-test-btn" id="pedroExitTestBtn" title="Salir de Modo Dev">Salir</button>
       `;
       document.body.appendChild(banner);
+
+      document.getElementById('pedroForceRefreshBtn').addEventListener('click', () => {
+        const freshUrl = new URL(window.location.href);
+        freshUrl.searchParams.set('v', String(Date.now()));
+        window.location.replace(freshUrl.toString());
+      });
 
       document.getElementById('pedroClearTestBtn').addEventListener('click', () => {
         clearTestLocalSandbox();
@@ -350,5 +427,7 @@
       document.documentElement.classList.remove('auth-locked');
       mountRoleWidgets();
     }
+    patchInternalLinksVersion();
+    checkSiteVersionUpdate();
   });
 })();

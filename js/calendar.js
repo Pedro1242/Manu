@@ -190,7 +190,7 @@ function buildAdventCalendar() {
 
   NOVEMBER_DAYS.forEach((item, idx) => {
     const portal = document.createElement('a');
-    portal.href = item.file;
+    portal.href = typeof window.withSiteVersion === 'function' ? window.withSiteVersion(item.file) : item.file;
     portal.className = `day-portal ${item.specialClass}`;
     portal.style.animationDelay = `${idx * 0.2}s`;
 
@@ -213,7 +213,7 @@ function buildAdventCalendar() {
     };
 
     const portal = document.createElement('a');
-    portal.href = item.file;
+    portal.href = typeof window.withSiteVersion === 'function' ? window.withSiteVersion(item.file) : item.file;
     portal.className = 'day-portal';
     portal.style.animationDelay = `${(day % 6) * 0.25}s`;
 

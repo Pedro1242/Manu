@@ -371,7 +371,8 @@
       if (hasAction) {
         actionMarkup = `<button type="button" class="notif-go-link" data-notif-action="${escapeHtml(item.action)}" data-notif-id="${escapeHtml(item.id)}">${escapeHtml(item.linkText || 'Abrir →')}</button>`;
       } else if (safeHref) {
-        actionMarkup = `<a href="${escapeHtml(safeHref)}" class="notif-go-link" data-notif-id="${escapeHtml(item.id)}">${escapeHtml(item.linkText || 'Ver ahora →')}</a>`;
+        const versionedHref = typeof window.withSiteVersion === 'function' ? window.withSiteVersion(safeHref) : safeHref;
+        actionMarkup = `<a href="${escapeHtml(versionedHref)}" class="notif-go-link" data-notif-id="${escapeHtml(item.id)}">${escapeHtml(item.linkText || 'Ver ahora →')}</a>`;
       }
 
       const card = document.createElement('article');
