@@ -8,6 +8,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-17-dia17',
+    category: 'dia',
+    title: '¡Operación Five-0: Honolulu en el Día 17! 🌺🚨',
+    message: 'Especial de Hawaii Five-0 con Steve McGarrett: resuelve el Expediente del Zafiro, corona a tu Steve Supremo, supera la Sala de Interrogatorios, derrota a Wo Fat con el Camaro Turbo y forja tu Placa Five-0 en HD.',
+    link: 'dias/dia-17.html',
+    linkText: 'Entrar al Día 17 →',
+    highlightDay: '17'
+  },
+  {
     id: 'notif-2026-12-18-thor-chibi',
     category: 'mejora',
     title: '¡Llegó Thor Chibi con 100 frases nuevas! ⚡🔨',
