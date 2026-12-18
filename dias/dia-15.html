@@ -1463,7 +1463,7 @@
         <span class="spn-mode-eyebrow grace">Actividad 04 • Radar del Búnker</span>
         <h2 class="spn-arena-title">Detector EMF Nivel 5</h2>
         <p class="spn-arena-desc">
-          Desliza tu dedo o cursor sobre el plano del Búnker. Cuando los 5 LEDs lleguen a <strong>EMF Nivel 5 🔴</strong>, toca <em>«Capturar anomalía»</em> para encontrar las 5 reliquias ocultas y desbloquear el <strong>Clip 04</strong>.
+          Desliza tu dedo o cursor sobre el plano del Búnker. Cuando los 5 LEDs lleguen a <strong>EMF Nivel 5 🔴</strong>, <strong>haz clic justo ahí</strong> (o toca <em>«Capturar anomalía»</em>) para encontrar las 5 reliquias ocultas y desbloquear el <strong>Clip 04</strong>.
         </p>
       </div>
 
@@ -2800,6 +2800,14 @@
         });
 
         emfProbeRing.style.borderColor = currentEmfLevel === 5 ? '#ef4444' : currentEmfLevel >= 3 ? '#facc15' : '#38bdf8';
+        emfRadarBox.style.cursor = currentEmfLevel === 5 ? 'pointer' : 'crosshair';
+        if (state.emfFoundIds.length < EMF_TARGETS.length) {
+          emfCaptureBtn.textContent = currentEmfLevel === 5
+            ? '⚡ ¡NIVEL 5! Haz clic en el mapa o aquí'
+            : '⚡ Capturar anomalía (busca Nivel 5)';
+        } else {
+          emfCaptureBtn.textContent = '✅ ¡5 / 5 Anomalías capturadas!';
+        }
 
         const now = performance.now();
         const interval = currentEmfLevel === 5 ? 160 : currentEmfLevel === 4 ? 320 : 650;
@@ -2809,14 +2817,7 @@
         }
       }
 
-      function handleEmfPointer(e) {
-        const rect = emfRadarBox.getBoundingClientRect();
-        updateEmfReading((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
-      }
-      emfRadarBox.addEventListener('pointermove', handleEmfPointer);
-      emfRadarBox.addEventListener('pointerdown', handleEmfPointer);
-
-      emfCaptureBtn.addEventListener('click', () => {
+      function tryCaptureEmf(silentIfMiss = false) {
         startDayMusic();
         if (state.emfFoundIds.length >= EMF_TARGETS.length) {
           emfFeedback.textContent = '¡Ya encontraste las 5 reliquias del Búnker! 📡';
@@ -2833,11 +2834,25 @@
             grantAchievement('ach-emf');
             unlockClip('clip-04-pudding-tuesday', true);
           }
-        } else {
+        } else if (!silentIfMiss) {
           playSfx('miss');
           emfFeedback.textContent = `Señal en Nivel ${currentEmfLevel}. Sigue moviéndote hasta alcanzar Nivel 5 🔴.`;
         }
+      }
+
+      function handleEmfPointer(e) {
+        const rect = emfRadarBox.getBoundingClientRect();
+        updateEmfReading((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
+      }
+      emfRadarBox.addEventListener('pointermove', handleEmfPointer);
+      emfRadarBox.addEventListener('pointerdown', (e) => {
+        handleEmfPointer(e);
+        if (currentEmfLevel === 5) {
+          tryCaptureEmf(true);
+        }
       });
+
+      emfCaptureBtn.addEventListener('click', () => tryCaptureEmf(false));
       renderEmfUI();
 
       // =========================================================================
