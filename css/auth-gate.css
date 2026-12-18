@@ -379,31 +379,54 @@ html.auth-locked body > *:not(#manuAuthPortal) {
   padding: 4px 6px;
 }
 
-/* Botón discreto inferior en página cuando Manu está logueada (acceso rápido de Pedro) */
+/* Firma secreta discreta al pie del calendario en index.html (nunca flotante) */
+.pedro-stealth-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 0 22px;
+  margin-top: 8px;
+}
+
 .pedro-stealth-crest {
-  position: fixed;
-  right: 12px;
-  bottom: 12px;
-  z-index: 940;
-  width: 34px;
-  height: 34px;
+  position: relative;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(148, 163, 184, 0.26);
-  background: rgba(6, 10, 24, 0.74);
-  padding: 4px;
-  opacity: 0.34;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(6, 10, 24, 0.56);
+  padding: 5px;
+  opacity: 0.28;
   cursor: pointer;
   touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.25s ease, transform 0.2s ease, border-color 0.2s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .pedro-stealth-crest:hover {
-  opacity: 0.95;
-  transform: scale(1.08);
-  border-color: rgba(251, 191, 36, 0.65);
+  opacity: 0.72;
+  transform: scale(1.06);
+  border-color: rgba(251, 191, 36, 0.48);
+}
+
+.pedro-stealth-crest.tap-pulse {
+  opacity: 0.92;
+  transform: scale(1.1);
+  border-color: rgba(56, 189, 248, 0.78);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+.pedro-stealth-crest.charging {
+  opacity: 1;
+  transform: scale(1.14);
+  border-color: rgba(251, 191, 36, 0.92);
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.65), 0 0 12px rgba(56, 189, 248, 0.45);
 }
 
 .pedro-stealth-crest img {
@@ -412,6 +435,7 @@ html.auth-locked body > *:not(#manuAuthPortal) {
   object-fit: contain;
   border-radius: 50%;
   display: block;
+  pointer-events: none;
 }
 
 /* Barra flotante compacta cuando el Modo Pruebas está activo */

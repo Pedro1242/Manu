@@ -481,10 +481,16 @@
 
   function mountRoleWidgets() {
     const role = getAuthRole();
+    const oldFooter = document.getElementById('pedroStealthFooter');
     const oldCrest = document.getElementById('pedroStealthCrest');
     const oldBanner = document.getElementById('pedroTestBanner');
+    if (oldFooter) oldFooter.remove();
     if (oldCrest) oldCrest.remove();
     if (oldBanner) oldBanner.remove();
+
+    // En las páginas de días (/dias/*.html) no montamos ningún elemento visual de Modo Dev
+    // para mantener los juegos y recuerdos 100% limpios (la protección invisible sigue activa).
+    if (isDayPage) return;
 
     if (role === 'test') {
       const banner = document.createElement('div');
@@ -518,19 +524,87 @@
         window.location.reload();
       });
     } else if (role === 'manu') {
+      const footer = document.createElement('footer');
+      footer.id = 'pedroStealthFooter';
+      footer.className = 'pedro-stealth-footer';
+      footer.setAttribute('data-no-gojo', '1');
+
       const crest = document.createElement('button');
       crest.id = 'pedroStealthCrest';
       crest.type = 'button';
       crest.className = 'pedro-stealth-crest';
       crest.setAttribute('data-no-gojo', '1');
-      crest.title = 'Modo Dev';
-      crest.innerHTML = `<img src="${escudoSrc}" alt="Modo Dev" />`;
-      crest.addEventListener('click', () => {
+      crest.setAttribute('aria-label', 'Sello ∞');
+      crest.innerHTML = `<img src="${escudoSrc}" alt="∞" draggable="false" />`;
+
+      let lastTapTs = 0;
+      let holdTimer = null;
+      let triggeredByHold = false;
+
+      const triggerDevPortal = () => {
+        crest.classList.remove('charging', 'tap-pulse');
         openAuthPortal({ isModal: true, startInTest: true });
+      };
+
+      const cancelHold = () => {
+        if (holdTimer) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+        crest.classList.remove('charging');
+      };
+
+      crest.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      crest.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        triggeredByHold = false;
+        crest.classList.add('charging');
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          triggeredByHold = true;
+          triggerDevPortal();
+        }, 850);
       });
-      document.body.appendChild(crest);
+
+      crest.addEventListener('pointerup', (e) => {
+        e.stopPropagation();
+        cancelHold();
+      });
+      crest.addEventListener('pointerleave', cancelHold);
+      crest.addEventListener('pointercancel', cancelHold);
+
+      crest.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (triggeredByHold) {
+          triggeredByHold = false;
+          return;
+        }
+        const now = Date.now();
+        if (now - lastTapTs <= 420) {
+          lastTapTs = 0;
+          triggerDevPortal();
+        } else {
+          lastTapTs = now;
+          crest.classList.add('tap-pulse');
+          setTimeout(() => crest.classList.remove('tap-pulse'), 420);
+        }
+      });
+
+      footer.appendChild(crest);
+      const calendarStage = document.getElementById('calendarStage');
+      (calendarStage || document.body).appendChild(footer);
     }
   }
+
+  // Atajo secreto en PC: Ctrl + Shift + P abre el portal de Modo Dev desde cualquier parte
+  document.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey && e.shiftKey && String(e.key || '').toLowerCase() === 'p')) return;
+    if (!getAuthRole()) return;
+    if (document.getElementById('manuAuthPortal')) return;
+    e.preventDefault();
+    openAuthPortal({ isModal: true, startInTest: true });
+  });
 
   window.addEventListener('DOMContentLoaded', () => {
     currentRole = getAuthRole();
