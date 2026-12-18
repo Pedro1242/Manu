@@ -10,11 +10,11 @@ window.CHIBI_COMPANIONS.thor = {
   glowColor: 'rgba(251, 191, 36, 0.42)',
   waveColors: ['#38bdf8', '#fbbf24', '#f59e0b', '#e0f2fe'],
   imageCandidates: [
+    'assets/img/thor/thor-chibi.png',
+    'assets/img/thor/thor-chibi.webp',
     'assets/img/themes/thor/thor-chibi.webp',
     'assets/img/themes/thor/thor-chibi.png',
     'assets/img/themes/thor/thor-chibi.gif',
-    'assets/img/thor/thor-chibi.webp',
-    'assets/img/thor/thor-chibi.png',
     'assets/img/themes/thor/thor-avatar.gif'
   ],
   lines: [
