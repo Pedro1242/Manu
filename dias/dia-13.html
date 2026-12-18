@@ -1831,7 +1831,13 @@
             mode: 'no-cors',
             keepalive: true,
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ dayId, question, answer })
+            body: JSON.stringify({
+              tipo: 'juego',
+              dia: 'Día 13',
+              juego: question,
+              resultado: answer,
+              detalle: dayId
+            })
           });
         } catch (err) {}
       }

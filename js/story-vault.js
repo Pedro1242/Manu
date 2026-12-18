@@ -276,6 +276,29 @@ async function saveDayAnswer(dayId, questionText, answerText) {
   }
 }
 
+async function saveGameResult(dia, juego, resultado, detalle = '') {
+  if (!hasCloudConfigured()) return true;
+  try {
+    await fetch(CLOUD_API_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        tipo: 'juego',
+        dia: String(dia || 'Calendario'),
+        juego: String(juego || 'Minijuego'),
+        resultado: String(resultado || ''),
+        detalle: String(detalle || '')
+      })
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+window.saveGameResult = saveGameResult;
+
 function initDailyQuestionBox() {
   if (document.body.classList.contains('is-under-construction')) return;
 
