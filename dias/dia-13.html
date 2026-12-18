@@ -64,7 +64,7 @@
       inset: 0;
       z-index: 0;
       background-size: cover;
-      background-position: center center;
+      background-position: center 64%;
       background-repeat: no-repeat;
       opacity: 0.62;
       filter: saturate(1.15) contrast(1.05);
@@ -74,6 +74,7 @@
 
     .f1-team-backdrop.fit-contain-mode {
       background-size: contain;
+      background-position: center center;
       -webkit-mask-image: radial-gradient(ellipse 88% 84% at center, #000 62%, transparent 100%);
       mask-image: radial-gradient(ellipse 88% 84% at center, #000 62%, transparent 100%);
     }
@@ -1574,36 +1575,40 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 64px 0 156px;
+      padding: 68px 24px 168px;
     }
 
     .team-showcase-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: auto;
+      height: auto;
+      max-width: min(92vw, 1080px);
+      max-height: 100%;
+      object-fit: contain;
       object-position: center;
-      transform: scale(1);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 26px 72px rgba(0, 0, 0, 0.82), 0 0 42px var(--f1-glow);
+      transform: scale(0.985);
       transition: transform 5.2s ease-out;
     }
 
     .team-showcase-overlay.active .team-showcase-photo {
-      transform: scale(1.06);
+      transform: scale(1.025);
     }
 
     @media (max-width: 768px) {
       .team-showcase-photo {
-        object-fit: contain;
-        max-height: 100%;
+        max-width: 94vw;
         border-radius: 14px;
-        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72);
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.78), 0 0 28px var(--f1-glow);
       }
 
       .team-showcase-photo-wrap {
-        padding: 62px 10px 168px;
+        padding: 62px 10px 172px;
       }
 
       .team-showcase-overlay.active .team-showcase-photo {
-        transform: scale(1.02);
+        transform: scale(1.018);
       }
     }
 
@@ -3026,6 +3031,16 @@
         const bgUrl = currentResolvedBgUrl || `${d.bgBase}.jpg`;
 
         showcaseBgBlur.style.backgroundImage = `url('${bgUrl}')`;
+        showcaseTeamPhoto.style.maxWidth = '';
+        showcaseTeamPhoto.onload = () => {
+          const natW = showcaseTeamPhoto.naturalWidth || 0;
+          if (natW > 0 && natW < 820) {
+            // Evita estirar fotos más pequeñas (Audi, Alpine, Haas) para que nunca se vean pixeladas
+            showcaseTeamPhoto.style.maxWidth = `${Math.min(1080, Math.round(natW * 1.38))}px`;
+          } else {
+            showcaseTeamPhoto.style.maxWidth = '';
+          }
+        };
         showcaseTeamPhoto.src = bgUrl;
         showcaseTeamPhoto.alt = d.team;
         bindDriverPortraitFallback(showcaseDriverImg, d.id, (el) => {
