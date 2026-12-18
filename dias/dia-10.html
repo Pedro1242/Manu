@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>10 de Diciembre • Nightmare &amp; Beyond | Edición Rock</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -932,6 +932,163 @@
       white-space: nowrap;
     }
 
+    /* ================= VISUALIZADOR DE ESPECTRO EN ÁLBUM ================= */
+    .d10-spectrum-canvas {
+      width: 100%;
+      height: 46px;
+      display: block;
+      margin: 10px 0 8px;
+      border-radius: 10px;
+      background: rgba(5, 4, 12, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ================= MINIJUEGO ARCADE: NIGHTMARE HERO (4 CUERDAS) ================= */
+    .d10-gh-toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .d10-gh-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .d10-gh-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(9, 7, 18, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .d10-gh-pill strong {
+      color: var(--d10-secondary);
+    }
+
+    .d10-gh-stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 175, 55, 0.4);
+      background: #06040d;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 24px var(--d10-glow);
+    }
+
+    #d10GhCanvas {
+      width: 100%;
+      height: 310px;
+      display: block;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .d10-gh-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: rgba(6, 4, 13, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .d10-gh-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .d10-gh-pads {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 520px;
+      margin: 10px auto 0;
+    }
+
+    .d10-gh-pad {
+      appearance: none;
+      padding: 15px 6px;
+      border-radius: 14px;
+      border: 2px solid var(--pad-color, #dc2626);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 8, 18, 0.92));
+      color: #ffffff;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      transition: transform 0.06s ease, box-shadow 0.08s ease, background 0.08s ease;
+    }
+
+    .d10-gh-pad small {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.65rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .d10-gh-pad.pressed {
+      transform: scale(0.94);
+      background: var(--pad-color, #dc2626);
+      box-shadow: 0 0 24px var(--pad-color, #dc2626);
+    }
+
+    #d10WheelCanvas {
+      width: 260px;
+      height: 260px;
+      display: block;
+      border-radius: 50%;
+      box-shadow: 0 0 30px var(--d10-glow);
+    }
+
+    .d10-pad-btn,
+    .d10-btn,
+    .d10-btn-ghost,
+    .d10-ctrl-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .d10-player-expand-btn {
+      display: none;
+      appearance: none;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--d10-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     @media (max-width: 860px) {
       .d10-hero-grid,
       .d10-setlist-layout,
@@ -939,7 +1096,7 @@
         grid-template-columns: 1fr;
       }
       .d10-vinyl-showcase {
-        max-width: 280px;
+        max-width: 260px;
         margin: 0 auto;
       }
       .d10-track-grid,
@@ -949,15 +1106,37 @@
         grid-template-columns: 1fr 1fr;
       }
       .d10-floating-player {
-        grid-template-columns: 1fr;
-        gap: 7px;
-        padding: 9px 12px;
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+        padding: 8px 12px;
+        bottom: 8px;
       }
-      .d10-vol-right {
+      .d10-floating-player .d10-scrubber,
+      .d10-floating-player .d10-vol-right {
+        display: none;
+      }
+      .d10-floating-player.expanded {
+        grid-template-columns: 1fr;
+      }
+      .d10-floating-player.expanded .d10-scrubber {
+        display: grid;
+      }
+      .d10-floating-player.expanded .d10-vol-right {
+        display: flex;
         justify-content: center;
       }
+      .d10-player-expand-btn {
+        display: inline-grid;
+        place-items: center;
+      }
       body {
-        padding-bottom: 185px;
+        padding-bottom: 92px;
+      }
+      #d10GhCanvas {
+        height: 265px;
+      }
+      .d10-gh-pad {
+        padding: 16px 4px;
       }
     }
 
@@ -1032,12 +1211,54 @@
             Elige una pista y deja que suene mientras bajas
           </h2>
           <div class="d10-track-grid" id="d10TrackGrid"></div>
+          <canvas id="d10SpectrumCanvas" class="d10-spectrum-canvas"></canvas>
           <div class="d10-status-bar">
             <span id="d10AudioStatus">🎧 Listo para reproducir</span>
-            <span>↓ Desliza para explorar el cuento y las 5 actividades</span>
+            <span>↓ Desliza para el duelo de guitarras y actividades</span>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ACTIVIDAD ESTELAR: MINIJUEGO ARCADE NIGHTMARE HERO (4 CUERDAS) -->
+    <section class="d10-section" id="secNightmareHero" aria-label="Nightmare Hero duelo de guitarras">
+      <span class="d10-eyebrow">Minijuego Arcade • 4 Cuerdas</span>
+      <h2 class="d10-heading">Nightmare Hero: Duelo de Guitarras 🎸</h2>
+      <p class="d10-lead">
+        Toca cada cuerda cuando la nota brillante cruce la línea dorada (en celular usa los <strong>4 botones de colores</strong>; en PC las teclas <strong>D • F • J • K</strong>). ¡Arma combos y rompe el escenario!
+      </p>
+
+      <div class="d10-gh-toolbar" id="d10GhDiffGroup">
+        <button type="button" class="d10-btn-ghost" data-gh-diff="easy">🟢 Fácil</button>
+        <button type="button" class="d10-btn-ghost active" data-gh-diff="rock">🟡 Rockero</button>
+        <button type="button" class="d10-btn-ghost" data-gh-diff="synyster">🔴 Solo Synyster</button>
+      </div>
+
+      <div class="d10-gh-hud">
+        <span class="d10-gh-pill">🔥 Puntos: <strong id="d10GhScore">0</strong></span>
+        <span class="d10-gh-pill">⚡ Combo: <strong id="d10GhCombo">0 (x1)</strong></span>
+        <span class="d10-gh-pill">🎯 Precisión: <strong id="d10GhAcc">100%</strong></span>
+        <span class="d10-gh-pill">⏱️ Tiempo: <strong id="d10GhTime">40s</strong></span>
+      </div>
+
+      <div class="d10-gh-stage-wrap">
+        <canvas id="d10GhCanvas"></canvas>
+        <div class="d10-gh-overlay" id="d10GhOverlay">
+          <h3 style="font-family:'Cinzel',serif; color:#fde047; font-size:1.2rem; margin:0;" id="d10GhOverlayTitle">Escenario Listo 🎸</h3>
+          <p style="font-size:0.84rem; color:#e2e8f0; max-width:360px; margin:0;" id="d10GhOverlaySub">
+            Dura 40 segundos. Si le das play al álbum de arriba, las notas caen mientras suena Avenged Sevenfold 🔥
+          </p>
+          <button type="button" class="d10-btn" id="d10GhStartBtn">🎸 ¡Empezar Concierto!</button>
+        </div>
+      </div>
+
+      <div class="d10-gh-pads" id="d10GhPads">
+        <button type="button" class="d10-gh-pad" data-lane="0" style="--pad-color:#ef4444;">I<small>D</small></button>
+        <button type="button" class="d10-gh-pad" data-lane="1" style="--pad-color:#facc15;">II<small>F</small></button>
+        <button type="button" class="d10-gh-pad" data-lane="2" style="--pad-color:#38bdf8;">III<small>J</small></button>
+        <button type="button" class="d10-gh-pad" data-lane="3" style="--pad-color:#a855f7;">IV<small>K</small></button>
+      </div>
+      <div class="d10-feedback-line" id="d10GhFeedback" style="text-align:center;"></div>
     </section>
 
     <!-- EL CUENTO DEL DÍA -->
@@ -1143,7 +1364,10 @@
             <span>PASE OFICIAL</span>
           </div>
           <ol class="d10-ticket-list" id="d10TicketList"></ol>
-          <button type="button" class="d10-btn" id="d10SaveSetlistBtn">Generar y Guardar Boleto</button>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="d10-btn" id="d10SaveSetlistBtn" style="flex:1;">Guardar Boleto</button>
+            <button type="button" class="d10-btn-ghost" id="d10DownloadTicketBtn" style="flex:1;">🎟️ Descargar PNG</button>
+          </div>
           <div class="d10-feedback-line" id="d10SetlistFeedback"></div>
         </div>
       </div>
@@ -1183,9 +1407,7 @@
       <div class="d10-roulette-layout">
         <div class="d10-wheel-wrap">
           <div class="d10-wheel-pointer"></div>
-          <div class="d10-wheel-disc" id="d10WheelDisc">
-            <div class="d10-wheel-center">A7X</div>
-          </div>
+          <canvas id="d10WheelCanvas" width="260" height="260"></canvas>
         </div>
 
         <div class="d10-roulette-card">
@@ -1253,6 +1475,7 @@
         <button type="button" class="d10-ctrl-btn" id="d10BtnPrev" title="Pista anterior">&#9664;&#9664;</button>
         <button type="button" class="d10-ctrl-btn play-main" id="d10BtnPlay" title="Reproducir / Pausar">&#9654;</button>
         <button type="button" class="d10-ctrl-btn" id="d10BtnNext" title="Siguiente pista">&#9654;&#9654;</button>
+        <button type="button" class="d10-player-expand-btn" id="d10PlayerExpandBtn" title="Expandir controles">▲</button>
       </div>
       <div class="d10-scrubber">
         <span id="d10TimeCur">00:00</span>
@@ -1667,12 +1890,384 @@
       }
 
       document.querySelectorAll('.d10-pad-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
           btn.classList.add('hit');
-          setTimeout(() => btn.classList.remove('hit'), 260);
+          setTimeout(() => btn.classList.remove('hit'), 220);
           playSoundboardFx(btn.dataset.fx);
         });
       });
+
+      // =========================================================================
+      // 2.5. MINIJUEGO ARCADE: NIGHTMARE HERO (4 CUERDAS)
+      // =========================================================================
+      const ghCanvas = document.getElementById('d10GhCanvas');
+      const ghCtx = ghCanvas ? ghCanvas.getContext('2d') : null;
+      const ghOverlay = document.getElementById('d10GhOverlay');
+      const ghOverlayTitle = document.getElementById('d10GhOverlayTitle');
+      const ghOverlaySub = document.getElementById('d10GhOverlaySub');
+      const ghStartBtn = document.getElementById('d10GhStartBtn');
+      const ghScoreEl = document.getElementById('d10GhScore');
+      const ghComboEl = document.getElementById('d10GhCombo');
+      const ghAccEl = document.getElementById('d10GhAcc');
+      const ghTimeEl = document.getElementById('d10GhTime');
+      const ghFeedbackEl = document.getElementById('d10GhFeedback');
+      const ghPads = Array.from(document.querySelectorAll('.d10-gh-pad'));
+
+      const GH_LANE_COLORS = ['#ef4444', '#facc15', '#38bdf8', '#a855f7'];
+      const GH_LANE_FREQS = [293.66, 349.23, 440.0, 523.25]; // D4, F4, A4, C5 (acorde rock Dm7)
+      const GH_DIFFS = {
+        easy: { label: 'Fácil', speed: 215, interval: 0.72, doubleChance: 0.06 },
+        rock: { label: 'Rockero', speed: 290, interval: 0.50, doubleChance: 0.14 },
+        synyster: { label: 'Solo Synyster', speed: 365, interval: 0.36, doubleChance: 0.24 }
+      };
+
+      let ghDiffKey = 'rock';
+      let ghRunning = false;
+      let ghScore = 0;
+      let ghCombo = 0;
+      let ghMaxCombo = 0;
+      let ghHits = 0;
+      let ghMisses = 0;
+      let ghTimeLeft = 40;
+      let ghSpawnTimer = 0;
+      let ghNotes = [];
+      let ghSparks = [];
+      let ghFloatTexts = [];
+      let ghLaneFlash = [0, 0, 0, 0];
+      let ghLastTs = performance.now();
+
+      document.querySelectorAll('#d10GhDiffGroup [data-gh-diff]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#d10GhDiffGroup [data-gh-diff]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          ghDiffKey = btn.dataset.ghDiff || 'rock';
+        });
+      });
+
+      function playGuitarNoteSfx(laneIdx, hit = true) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const dest = masterGain || ctx.destination;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = hit ? 'triangle' : 'sawtooth';
+        osc.frequency.setValueAtTime(hit ? GH_LANE_FREQS[laneIdx] : 110, now);
+        g.gain.setValueAtTime(hit ? 0.14 : 0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + (hit ? 0.18 : 0.12));
+        osc.connect(g);
+        g.connect(dest);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      }
+
+      function updateGhHud() {
+        const mult = ghCombo >= 20 ? 4 : ghCombo >= 10 ? 3 : ghCombo >= 5 ? 2 : 1;
+        const total = ghHits + ghMisses;
+        const acc = total > 0 ? Math.round((ghHits / total) * 100) : 100;
+        ghScoreEl.textContent = ghScore.toLocaleString('es-CO');
+        ghComboEl.textContent = `${ghCombo} (x${mult})`;
+        ghAccEl.textContent = `${acc}%`;
+        ghTimeEl.textContent = `${Math.max(0, Math.ceil(ghTimeLeft))}s`;
+      }
+
+      function startNightmareHero() {
+        ghRunning = true;
+        ghScore = 0;
+        ghCombo = 0;
+        ghMaxCombo = 0;
+        ghHits = 0;
+        ghMisses = 0;
+        ghTimeLeft = 40;
+        ghSpawnTimer = 0.25;
+        ghNotes = [];
+        ghSparks = [];
+        ghFloatTexts = [];
+        ghLaneFlash = [0, 0, 0, 0];
+        ghFeedbackEl.textContent = '';
+        ghOverlay.classList.add('hidden');
+        updateGhHud();
+        if (audio.paused && mp3Available) {
+          togglePlayPause();
+        }
+      }
+
+      function finishNightmareHero() {
+        ghRunning = false;
+        const total = ghHits + ghMisses;
+        const acc = total > 0 ? Math.round((ghHits / total) * 100) : 100;
+        const rank = ghScore >= 5500 ? '🏆 DIOSA DEL SOLO (S+)' : ghScore >= 3200 ? '🔥 ESTRELLA DE ESTADIO (A)' : '🎸 GUITARRISTA EN ESCENA (B)';
+        ghOverlayTitle.textContent = rank;
+        ghOverlaySub.textContent = `Puntaje: ${ghScore.toLocaleString('es-CO')} pts • Precisión: ${acc}% • Mejor combo: ${ghMaxCombo}`;
+        ghStartBtn.textContent = '🎸 Tocar otra vez';
+        ghOverlay.classList.remove('hidden');
+
+        const diffLabel = (GH_DIFFS[ghDiffKey] || GH_DIFFS.rock).label;
+        const trackName = ALBUM_TRACKS[currentTrackIdx]?.title || 'Nightmare';
+        if (typeof saveGameResult === 'function') {
+          saveGameResult(
+            'Día 10',
+            `Nightmare Hero (${diffLabel})`,
+            `${ghScore} pts | Precisión ${acc}% | Combo máx ${ghMaxCombo}`,
+            `Pista: ${trackName} • ${rank}`
+          );
+          ghFeedbackEl.textContent = '✓ Puntaje guardado en la hoja Juegos.';
+        }
+      }
+
+      function triggerGhLane(laneIdx) {
+        if (laneIdx < 0 || laneIdx > 3) return;
+        ghLaneFlash[laneIdx] = 1;
+        const padEl = ghPads[laneIdx];
+        if (padEl) {
+          padEl.classList.add('pressed');
+          setTimeout(() => padEl.classList.remove('pressed'), 120);
+        }
+        if (!ghRunning || !ghCanvas) return;
+
+        const rect = ghCanvas.getBoundingClientRect();
+        const w = Math.max(260, rect.width || 480);
+        const h = Math.max(220, rect.height || 310);
+        const hitY = h - 42;
+        const laneW = w / 4;
+        const cx = laneW * laneIdx + laneW / 2;
+
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        for (let i = 0; i < ghNotes.length; i++) {
+          const n = ghNotes[i];
+          if (n.lane !== laneIdx) continue;
+          const dist = Math.abs(n.y - hitY);
+          if (dist < 46 && dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+
+        if (bestIdx >= 0) {
+          ghNotes.splice(bestIdx, 1);
+          ghHits += 1;
+          ghCombo += 1;
+          if (ghCombo > ghMaxCombo) ghMaxCombo = ghCombo;
+          const mult = ghCombo >= 20 ? 4 : ghCombo >= 10 ? 3 : ghCombo >= 5 ? 2 : 1;
+          const isPerfect = bestDist <= 20;
+          ghScore += (isPerfect ? 120 : 75) * mult;
+          burstEnergy = 0.7;
+          playGuitarNoteSfx(laneIdx, true);
+
+          ghFloatTexts.push({
+            x: cx,
+            y: hitY - 18,
+            text: isPerfect ? 'PERFECTO! 🔥' : 'BIEN! ⚡',
+            color: isPerfect ? '#fde047' : '#38bdf8',
+            life: 0.65
+          });
+          for (let s = 0; s < 10; s++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 45 + Math.random() * 110;
+            ghSparks.push({
+              x: cx,
+              y: hitY,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 30,
+              color: GH_LANE_COLORS[laneIdx],
+              life: 0.42
+            });
+          }
+        } else {
+          ghMisses += 1;
+          ghCombo = 0;
+          playGuitarNoteSfx(laneIdx, false);
+          ghFloatTexts.push({ x: cx, y: hitY - 14, text: 'FALLO', color: '#fb7185', life: 0.45 });
+        }
+        updateGhHud();
+      }
+
+      ghStartBtn.addEventListener('click', startNightmareHero);
+      ghPads.forEach((pad) => {
+        pad.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          triggerGhLane(Number(pad.dataset.lane));
+        });
+      });
+
+      const GH_KEY_MAP = { KeyD: 0, KeyF: 1, KeyJ: 2, KeyK: 3 };
+      window.addEventListener('keydown', (e) => {
+        if (!ghRunning || e.repeat) return;
+        if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (Object.prototype.hasOwnProperty.call(GH_KEY_MAP, e.code)) {
+          e.preventDefault();
+          triggerGhLane(GH_KEY_MAP[e.code]);
+        }
+      });
+
+      function renderNightmareHero(now) {
+        const dt = Math.min(0.05, (now - ghLastTs) / 1000);
+        ghLastTs = now;
+
+        if (ghCanvas && ghCtx) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = ghCanvas.getBoundingClientRect();
+          const w = Math.max(260, rect.width || 480);
+          const h = Math.max(220, rect.height || 310);
+          if (ghCanvas.width !== Math.round(w * dpr) || ghCanvas.height !== Math.round(h * dpr)) {
+            ghCanvas.width = Math.round(w * dpr);
+            ghCanvas.height = Math.round(h * dpr);
+          }
+
+          const laneW = w / 4;
+          const hitY = h - 42;
+
+          if (ghRunning) {
+            const cfg = GH_DIFFS[ghDiffKey] || GH_DIFFS.rock;
+            ghTimeLeft -= dt;
+            if (ghTimeLeft <= 0) {
+              ghTimeLeft = 0;
+              updateGhHud();
+              finishNightmareHero();
+            } else {
+              ghSpawnTimer -= dt;
+              if (ghSpawnTimer <= 0) {
+                ghSpawnTimer = cfg.interval * (0.85 + Math.random() * 0.3);
+                const lane = Math.floor(Math.random() * 4);
+                ghNotes.push({ lane, y: -16 });
+                if (Math.random() < cfg.doubleChance) {
+                  const lane2 = (lane + 1 + Math.floor(Math.random() * 3)) % 4;
+                  ghNotes.push({ lane: lane2, y: -16 });
+                }
+              }
+
+              for (let i = ghNotes.length - 1; i >= 0; i--) {
+                ghNotes[i].y += cfg.speed * dt;
+                if (ghNotes[i].y > h + 16) {
+                  ghNotes.splice(i, 1);
+                  ghMisses += 1;
+                  ghCombo = 0;
+                }
+              }
+              updateGhHud();
+            }
+          }
+
+          for (let l = 0; l < 4; l++) ghLaneFlash[l] = Math.max(0, ghLaneFlash[l] - dt * 5);
+          for (let i = ghSparks.length - 1; i >= 0; i--) {
+            ghSparks[i].x += ghSparks[i].vx * dt;
+            ghSparks[i].y += ghSparks[i].vy * dt;
+            ghSparks[i].life -= dt;
+            if (ghSparks[i].life <= 0) ghSparks.splice(i, 1);
+          }
+          for (let i = ghFloatTexts.length - 1; i >= 0; i--) {
+            ghFloatTexts[i].y -= 34 * dt;
+            ghFloatTexts[i].life -= dt;
+            if (ghFloatTexts[i].life <= 0) ghFloatTexts.splice(i, 1);
+          }
+
+          ghCtx.save();
+          ghCtx.scale(dpr, dpr);
+
+          // Fondo diapasón rockero
+          const bg = ghCtx.createLinearGradient(0, 0, 0, h);
+          bg.addColorStop(0, '#070511');
+          bg.addColorStop(1, '#140c24');
+          ghCtx.fillStyle = bg;
+          ghCtx.fillRect(0, 0, w, h);
+
+          // 4 carriles y cuerdas
+          for (let l = 0; l < 4; l++) {
+            const x0 = l * laneW;
+            const cx = x0 + laneW / 2;
+
+            if (ghLaneFlash[l] > 0) {
+              ghCtx.fillStyle = GH_LANE_COLORS[l];
+              ghCtx.globalAlpha = ghLaneFlash[l] * 0.22;
+              ghCtx.fillRect(x0, 0, laneW, h);
+              ghCtx.globalAlpha = 1;
+            }
+
+            // Cuerda metálica central
+            ghCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+            ghCtx.lineWidth = 2;
+            ghCtx.beginPath();
+            ghCtx.moveTo(cx, 0);
+            ghCtx.lineTo(cx, h);
+            ghCtx.stroke();
+
+            // Separador de carril
+            if (l > 0) {
+              ghCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+              ghCtx.lineWidth = 1;
+              ghCtx.beginPath();
+              ghCtx.moveTo(x0, 0);
+              ghCtx.lineTo(x0, h);
+              ghCtx.stroke();
+            }
+          }
+
+          // Línea dorada de impacto
+          ghCtx.strokeStyle = 'rgba(212, 175, 55, 0.72)';
+          ghCtx.lineWidth = 3;
+          ghCtx.beginPath();
+          ghCtx.moveTo(0, hitY);
+          ghCtx.lineTo(w, hitY);
+          ghCtx.stroke();
+
+          // Aros receptores en la línea de impacto
+          for (let l = 0; l < 4; l++) {
+            const cx = l * laneW + laneW / 2;
+            ghCtx.beginPath();
+            ghCtx.arc(cx, hitY, 17, 0, Math.PI * 2);
+            ghCtx.fillStyle = ghLaneFlash[l] > 0.1 ? GH_LANE_COLORS[l] : 'rgba(9, 7, 18, 0.9)';
+            ghCtx.fill();
+            ghCtx.lineWidth = 2.6;
+            ghCtx.strokeStyle = GH_LANE_COLORS[l];
+            ghCtx.stroke();
+          }
+
+          // Notas cayendo
+          ghNotes.forEach((n) => {
+            const cx = n.lane * laneW + laneW / 2;
+            const col = GH_LANE_COLORS[n.lane];
+            ghCtx.save();
+            ghCtx.shadowColor = col;
+            ghCtx.shadowBlur = 14;
+            ghCtx.fillStyle = col;
+            ghCtx.beginPath();
+            ghCtx.arc(cx, n.y, 14, 0, Math.PI * 2);
+            ghCtx.fill();
+            ghCtx.fillStyle = '#ffffff';
+            ghCtx.beginPath();
+            ghCtx.arc(cx, n.y, 5.5, 0, Math.PI * 2);
+            ghCtx.fill();
+            ghCtx.restore();
+          });
+
+          // Chispas de acierto
+          ghSparks.forEach((sp) => {
+            ghCtx.globalAlpha = Math.max(0, sp.life / 0.42);
+            ghCtx.fillStyle = sp.color;
+            ghCtx.beginPath();
+            ghCtx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
+            ghCtx.fill();
+          });
+          ghCtx.globalAlpha = 1;
+
+          // Textos flotantes
+          ghFloatTexts.forEach((ft) => {
+            ghCtx.save();
+            ghCtx.globalAlpha = Math.max(0, ft.life / 0.65);
+            ghCtx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+            ghCtx.textAlign = 'center';
+            ghCtx.fillStyle = ft.color;
+            ghCtx.fillText(ft.text, ft.x, ft.y);
+            ghCtx.restore();
+          });
+
+          ghCtx.restore();
+        }
+        requestAnimationFrame(renderNightmareHero);
+      }
+      requestAnimationFrame(renderNightmareHero);
 
       // =========================================================================
       // 3. ACTIVIDAD 2: ARMA TU SETLIST DE 5 CANCIONES
@@ -1722,6 +2317,99 @@
         setlistSlotsEl.appendChild(row);
       });
       renderSetlistTicket();
+
+      document.getElementById('d10DownloadTicketBtn').addEventListener('click', () => {
+        const tCanvas = document.createElement('canvas');
+        tCanvas.width = 920;
+        tCanvas.height = 460;
+        const c = tCanvas.getContext('2d');
+
+        // Fondo pase VIP rockero
+        const bg = c.createLinearGradient(0, 0, 920, 460);
+        bg.addColorStop(0, '#090612');
+        bg.addColorStop(0.55, '#1a0c1b');
+        bg.addColorStop(1, '#2d0c16');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, 920, 460);
+
+        // Marco dorado doble
+        c.strokeStyle = '#d4af37';
+        c.lineWidth = 4;
+        c.strokeRect(18, 18, 884, 424);
+        c.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+        c.lineWidth = 1.5;
+        c.strokeRect(28, 28, 864, 404);
+
+        // Línea punteada de talón VIP
+        c.setLineDash([8, 8]);
+        c.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+        c.beginPath();
+        c.moveTo(670, 28);
+        c.lineTo(670, 432);
+        c.stroke();
+        c.setLineDash([]);
+
+        // Encabezado
+        c.fillStyle = '#d4af37';
+        c.font = '700 16px "Plus Jakarta Sans", sans-serif';
+        c.fillText('NIGHTMARE & BEYOND TOUR • 10 DE DICIEMBRE ∞', 52, 68);
+
+        c.fillStyle = '#ffffff';
+        c.font = '700 34px Cinzel, Georgia, serif';
+        c.fillText('PASE VIP • SETLIST DE MANU', 52, 112);
+
+        // Lista de 5 canciones elegidas
+        savedSetlist.forEach((trackIdx, i) => {
+          const t = ALBUM_TRACKS[trackIdx] || ALBUM_TRACKS[0];
+          const y = 166 + i * 48;
+          c.fillStyle = 'rgba(255, 255, 255, 0.06)';
+          c.fillRect(52, y - 24, 588, 36);
+          c.fillStyle = '#d4af37';
+          c.font = '700 17px Cinzel, Georgia, serif';
+          c.fillText(`0${i + 1}.`, 66, y);
+          c.fillStyle = '#ffffff';
+          c.font = '700 18px "Plus Jakarta Sans", sans-serif';
+          c.fillText(t.title, 110, y);
+          c.fillStyle = '#94a3b8';
+          c.font = '500 14px "Plus Jakarta Sans", sans-serif';
+          c.fillText(SETLIST_ROLES[i].slice(3), 315, y);
+        });
+
+        // Talón derecho con código de barras
+        c.textAlign = 'center';
+        c.fillStyle = '#ef4444';
+        c.font = '700 22px Cinzel, Georgia, serif';
+        c.fillText('AVENGED', 782, 96);
+        c.fillStyle = '#d4af37';
+        c.fillText('SEVENFOLD', 782, 124);
+
+        c.fillStyle = '#e2e8f0';
+        c.font = '700 15px "Plus Jakarta Sans", sans-serif';
+        c.fillText('ACCESO BACKSTAGE', 782, 174);
+        c.fillStyle = '#94a3b8';
+        c.font = '500 13px "Plus Jakarta Sans", sans-serif';
+        c.fillText('FILA 01 • ASIENTO ∞', 782, 198);
+
+        // Código de barras estilizado
+        const bars = [4, 2, 6, 2, 3, 5, 2, 4, 2, 6, 3, 2, 5, 2, 4, 3, 6, 2, 3, 4];
+        let bx = 708;
+        c.fillStyle = '#f8fafc';
+        bars.forEach((bw, idx) => {
+          if (idx % 2 === 0) c.fillRect(bx, 240, bw * 2, 110);
+          bx += bw * 2 + 3;
+        });
+        c.fillStyle = '#d4af37';
+        c.font = '700 13px monospace';
+        c.fillText('MANU-A7X-10122026', 782, 376);
+
+        const link = document.createElement('a');
+        link.download = 'boleto-vip-manu-dia10.png';
+        link.href = tCanvas.toDataURL('image/png');
+        link.click();
+
+        const fb = document.getElementById('d10SetlistFeedback');
+        fb.textContent = '🎟️ ¡Boleto VIP descargado en PNG!';
+      });
 
       document.getElementById('d10SaveSetlistBtn').addEventListener('click', async () => {
         const fb = document.getElementById('d10SetlistFeedback');
@@ -1843,6 +2531,9 @@
           if (typeof saveDayAnswer === 'function') {
             await saveDayAnswer('dia-10-trivia', 'Trivia A7X Día 10', `${triviaScore}/5 aciertos (${rank})`);
           }
+          if (typeof saveGameResult === 'function') {
+            saveGameResult('Día 10', 'Trivia Backstage A7X', `${triviaScore}/5 aciertos`, rank);
+          }
         }
       });
 
@@ -1854,38 +2545,154 @@
       renderTriviaQuestion();
 
       // =========================================================================
-      // 5. ACTIVIDAD 4: RULETA CANCIÓN + PLAN RELAJADO
+      // 5. ACTIVIDAD 4: RULETA CANVAS CON NOMBRES + SONIDO TIC-TIC
       // =========================================================================
-      let wheelRotation = 0;
-      let lastSpinTrackIdx = 0;
-      const wheelDiscEl = document.getElementById('d10WheelDisc');
+      const WHEEL_COLORS = ['#dc2626', '#2563eb', '#b45309', '#9333ea', '#334155', '#0284c7'];
+      const wheelCanvas = document.getElementById('d10WheelCanvas');
+      const wheelCtx = wheelCanvas ? wheelCanvas.getContext('2d') : null;
       const spinBtn = document.getElementById('d10SpinBtn');
       const playSpinBtn = document.getElementById('d10PlaySpinTrackBtn');
+      let wheelAngleRad = 0;
+      let wheelSpinning = false;
+      let lastSpinTrackIdx = 0;
 
-      spinBtn.addEventListener('click', async () => {
+      function playWheelTick() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(980, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.035);
+        g.gain.setValueAtTime(0.09, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        osc.connect(g);
+        g.connect(masterGain || ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.045);
+      }
+
+      function drawRouletteWheel(angleRad) {
+        if (!wheelCanvas || !wheelCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const size = 260;
+        if (wheelCanvas.width !== size * dpr) {
+          wheelCanvas.width = size * dpr;
+          wheelCanvas.height = size * dpr;
+        }
+        const cx = size / 2;
+        const cy = size / 2;
+        const r = size / 2 - 5;
+        const slice = (Math.PI * 2) / ALBUM_TRACKS.length;
+
+        wheelCtx.save();
+        wheelCtx.scale(dpr, dpr);
+        wheelCtx.clearRect(0, 0, size, size);
+
+        ALBUM_TRACKS.forEach((t, idx) => {
+          const start = angleRad + idx * slice - Math.PI / 2;
+          const end = start + slice;
+
+          wheelCtx.beginPath();
+          wheelCtx.moveTo(cx, cy);
+          wheelCtx.arc(cx, cy, r, start, end);
+          wheelCtx.closePath();
+          wheelCtx.fillStyle = WHEEL_COLORS[idx % WHEEL_COLORS.length];
+          wheelCtx.fill();
+          wheelCtx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+          wheelCtx.lineWidth = 1.5;
+          wheelCtx.stroke();
+
+          // Nombre de la canción en cada gajo
+          wheelCtx.save();
+          wheelCtx.translate(cx, cy);
+          wheelCtx.rotate(start + slice / 2);
+          wheelCtx.fillStyle = '#ffffff';
+          wheelCtx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
+          wheelCtx.textAlign = 'right';
+          wheelCtx.textBaseline = 'middle';
+          const shortTitle = t.title.length > 13 ? t.title.slice(0, 12) + '…' : t.title;
+          wheelCtx.fillText(shortTitle, r - 12, 0);
+          wheelCtx.restore();
+        });
+
+        // Aro dorado exterior
+        wheelCtx.beginPath();
+        wheelCtx.arc(cx, cy, r, 0, Math.PI * 2);
+        wheelCtx.strokeStyle = '#d4af37';
+        wheelCtx.lineWidth = 4;
+        wheelCtx.stroke();
+
+        // Centro A7X
+        wheelCtx.beginPath();
+        wheelCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+        wheelCtx.fillStyle = '#090710';
+        wheelCtx.fill();
+        wheelCtx.strokeStyle = '#d4af37';
+        wheelCtx.lineWidth = 2.2;
+        wheelCtx.stroke();
+
+        wheelCtx.fillStyle = '#d4af37';
+        wheelCtx.font = '700 11px Cinzel, Georgia, serif';
+        wheelCtx.textAlign = 'center';
+        wheelCtx.textBaseline = 'middle';
+        wheelCtx.fillText('A7X', cx, cy + 0.5);
+
+        wheelCtx.restore();
+      }
+      drawRouletteWheel(wheelAngleRad);
+
+      spinBtn.addEventListener('click', () => {
+        if (wheelSpinning) return;
+        wheelSpinning = true;
         spinBtn.disabled = true;
+
         const chosenIdx = Math.floor(Math.random() * ALBUM_TRACKS.length);
         lastSpinTrackIdx = chosenIdx;
-        const sliceAngle = 360 / ALBUM_TRACKS.length;
-        const targetAngle = 360 - (chosenIdx * sliceAngle + sliceAngle / 2);
-        wheelRotation += 1440 + ((targetAngle - (wheelRotation % 360) + 360) % 360);
-        wheelDiscEl.style.transform = `rotate(${wheelRotation}deg)`;
+        const slice = (Math.PI * 2) / ALBUM_TRACKS.length;
+        const targetMod = (Math.PI * 2 - (chosenIdx * slice + slice / 2) + Math.PI * 2) % (Math.PI * 2);
+        const currentMod = ((wheelAngleRad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const delta = ((targetMod - currentMod + Math.PI * 2) % (Math.PI * 2)) + Math.PI * 2 * 5;
 
-        setTimeout(async () => {
-          const track = ALBUM_TRACKS[chosenIdx];
-          document.getElementById('d10RouletteTag').textContent = `Pista ${track.id} • ${track.album}`;
-          document.getElementById('d10RouletteTitle').textContent = `${track.title}`;
-          document.getElementById('d10RouletteDesc').textContent = `Plan sugerido: ${track.plan}`;
-          playSpinBtn.style.display = 'inline-block';
-          spinBtn.disabled = false;
-          burstEnergy = 1;
+        const startAngle = wheelAngleRad;
+        const duration = 3600;
+        const startTs = performance.now();
+        let lastSliceTick = Math.floor(startAngle / slice);
 
-          const fb = document.getElementById('d10RouletteFeedback');
-          if (typeof saveDayAnswer === 'function') {
-            const ok = await saveDayAnswer('dia-10-ruleta', 'Ruleta Día 10', `${track.title}: ${track.plan}`);
-            if (ok) fb.textContent = '✓ Resultado guardado.';
+        function animateWheel(now) {
+          const t = Math.min(1, (now - startTs) / duration);
+          const eased = 1 - Math.pow(1 - t, 3.4);
+          wheelAngleRad = startAngle + delta * eased;
+          drawRouletteWheel(wheelAngleRad);
+
+          const curSliceTick = Math.floor(wheelAngleRad / slice);
+          if (curSliceTick !== lastSliceTick) {
+            lastSliceTick = curSliceTick;
+            playWheelTick();
           }
-        }, 3850);
+
+          if (t < 1) {
+            requestAnimationFrame(animateWheel);
+          } else {
+            wheelSpinning = false;
+            const track = ALBUM_TRACKS[chosenIdx];
+            document.getElementById('d10RouletteTag').textContent = `Pista ${track.id} • ${track.album}`;
+            document.getElementById('d10RouletteTitle').textContent = `${track.title}`;
+            document.getElementById('d10RouletteDesc').textContent = `Plan sugerido: ${track.plan}`;
+            playSpinBtn.style.display = 'inline-block';
+            spinBtn.disabled = false;
+            burstEnergy = 1;
+
+            const fb = document.getElementById('d10RouletteFeedback');
+            if (typeof saveDayAnswer === 'function') {
+              saveDayAnswer('dia-10-ruleta', 'Ruleta Día 10', `${track.title}: ${track.plan}`).then((ok) => {
+                if (ok) fb.textContent = '✓ Resultado guardado.';
+              });
+            }
+          }
+        }
+        requestAnimationFrame(animateWheel);
       });
 
       playSpinBtn.addEventListener('click', () => {
@@ -2055,6 +2862,45 @@
         }
         ctx2d.globalAlpha = 1;
 
+        // Visualizador de espectro en vivo dentro del álbum
+        const specCanvas = document.getElementById('d10SpectrumCanvas');
+        if (specCanvas) {
+          const sDpr = Math.min(window.devicePixelRatio || 1, 2);
+          const sRect = specCanvas.getBoundingClientRect();
+          const sw = Math.max(200, sRect.width || 420);
+          const sh = Math.max(36, sRect.height || 46);
+          if (specCanvas.width !== Math.round(sw * sDpr) || specCanvas.height !== Math.round(sh * sDpr)) {
+            specCanvas.width = Math.round(sw * sDpr);
+            specCanvas.height = Math.round(sh * sDpr);
+          }
+          const sCtx = specCanvas.getContext('2d');
+          sCtx.save();
+          sCtx.scale(sDpr, sDpr);
+          sCtx.clearRect(0, 0, sw, sh);
+          const barCount = 32;
+          const gap = 3;
+          const bw = (sw - gap * (barCount + 1)) / barCount;
+          const playing = !audio.paused;
+          for (let b = 0; b < barCount; b++) {
+            let amp = 0.12;
+            if (analyser && freqBins && playing) {
+              amp = Math.max(0.12, (freqBins[Math.min(freqBins.length - 1, b * 2)] || 0) / 255);
+            } else if (playing) {
+              amp = 0.2 + 0.65 * Math.abs(Math.sin(t * 4.2 + b * 0.45)) * (0.6 + energy.bass * 0.6);
+            } else {
+              amp = 0.1 + 0.08 * Math.abs(Math.sin(t * 1.6 + b * 0.35)) + burstEnergy * 0.35;
+            }
+            const bh = Math.max(4, Math.min(sh - 6, amp * (sh - 6)));
+            const bx = gap + b * (bw + gap);
+            const barGrad = sCtx.createLinearGradient(0, sh, 0, sh - bh);
+            barGrad.addColorStop(0, customVinylCoreColor || track.theme.primary);
+            barGrad.addColorStop(1, track.theme.secondary);
+            sCtx.fillStyle = barGrad;
+            sCtx.fillRect(bx, sh - bh - 3, bw, bh);
+          }
+          sCtx.restore();
+        }
+
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
           seekBar.value = Math.round((audio.currentTime / audio.duration) * 1000);
           timeCurrentEl.textContent = formatTime(audio.currentTime);
@@ -2069,6 +2915,15 @@
         const m = Math.floor(sec / 60).toString().padStart(2, '0');
         const s = Math.floor(sec % 60).toString().padStart(2, '0');
         return `${m}:${s}`;
+      }
+
+      const floatingPlayerEl = document.querySelector('.d10-floating-player');
+      const playerExpandBtn = document.getElementById('d10PlayerExpandBtn');
+      if (floatingPlayerEl && playerExpandBtn) {
+        playerExpandBtn.addEventListener('click', () => {
+          const isExp = floatingPlayerEl.classList.toggle('expanded');
+          playerExpandBtn.textContent = isExp ? '▼' : '▲';
+        });
       }
 
       btnPlay.addEventListener('click', togglePlayPause);

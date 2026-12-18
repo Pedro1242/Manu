@@ -8,6 +8,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-17-dia10-hero',
+    category: 'mejora',
+    title: '¡Nightmare Hero y Boleto VIP en el Día 10! 🎸🔥',
+    message: 'Se añadió el minijuego de guitarra de 4 cuerdas, ruleta con nombres y sonido, boleto VIP descargable en PNG, visualizador de espectro y reproductor compacto en celular.',
+    link: 'dias/dia-10.html',
+    linkText: 'Jugar Día 10 →',
+    highlightDay: '10'
+  },
+  {
     id: 'notif-2026-12-17-dia13-gp-v2',
     category: 'mejora',
     title: '¡Gran Premio F1 renovado en el Día 13! 🏎️🔥',
