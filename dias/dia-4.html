@@ -65,6 +65,7 @@
 
     /* ================= INSTAGRAM APP SHELL ================= */
     .ig-app-frame {
+      position: relative;
       border-radius: 26px;
       background: #000000;
       border: 1.5px solid rgba(255, 255, 255, 0.14);
@@ -72,6 +73,23 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
       color: #f5f5f5;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .ig-who-inline-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 64px 16px 20px;
+      border-radius: 24px;
+    }
+
+    .ig-who-inline-overlay.open {
+      display: flex;
     }
 
     /* Top Nav */
@@ -1495,6 +1513,27 @@
             <img class="ig-dock-avatar" id="igDockAvatar" src="" alt="Perfil" />
           </button>
         </div>
+        <!-- SELECTOR DE IDENTIDAD SOLO DENTRO DEL PANEL DE IG -->
+        <div class="ig-who-inline-overlay open" id="igWhoModalBackdrop">
+          <div class="ig-modal-card" style="text-align:center;">
+            <h3 class="ig-modal-title">¿Quién está entrando hoy? ✨</h3>
+            <p style="font-size:0.82rem; color:#a1a1aa; margin:0 0 6px; line-height:1.45;">
+              La cuenta sigue siendo <strong>pedro.y.manu</strong>, pero elige quién eres para firmar tus fotos, comentarios y ❤️.
+            </p>
+            <div class="ig-who-grid">
+              <button type="button" class="ig-who-card manu" data-who="Manu">
+                <span class="ig-who-emoji">💖</span>
+                <span class="ig-who-name">Soy Manu</span>
+                <span class="ig-who-sub">Entrar como Manu</span>
+              </button>
+              <button type="button" class="ig-who-card pedro" data-who="Pedro">
+                <span class="ig-who-emoji">💙</span>
+                <span class="ig-who-name">Soy Pedro</span>
+                <span class="ig-who-sub">Entrar como Pedro</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1630,28 +1669,6 @@
       <button type="button" class="ig-option-row-btn danger" id="optDeletePostBtn" style="display:none;">🗑️ Eliminar publicación</button>
       <div class="ig-modal-actions" style="margin-top:8px;">
         <button type="button" class="ig-btn-cancel" id="closePostOptionsBtn">Cerrar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL SELECTOR DE IDENTIDAD SIN CONTRASEÑA (PEDRO / MANU) -->
-  <div class="ig-modal-backdrop" id="igWhoModalBackdrop">
-    <div class="ig-modal-card" style="text-align:center;">
-      <h3 class="ig-modal-title">¿Quién está entrando hoy? ✨</h3>
-      <p style="font-size:0.82rem; color:#a1a1aa; margin:0 0 6px; line-height:1.45;">
-        La cuenta sigue siendo <strong>pedro.y.manu</strong>, pero así sabemos quién publica, comenta y da ❤️.
-      </p>
-      <div class="ig-who-grid">
-        <button type="button" class="ig-who-card manu" data-who="Manu">
-          <span class="ig-who-emoji">💖</span>
-          <span class="ig-who-name">Soy Manu</span>
-          <span class="ig-who-sub">Publicar y dar ❤️ como Manu</span>
-        </button>
-        <button type="button" class="ig-who-card pedro" data-who="Pedro">
-          <span class="ig-who-emoji">💙</span>
-          <span class="ig-who-name">Soy Pedro</span>
-          <span class="ig-who-sub">Publicar y dar ❤️ como Pedro</span>
-        </button>
       </div>
     </div>
   </div>
@@ -1935,6 +1952,7 @@
       function setActiveIdentity(who) {
         const clean = who === 'Pedro' ? 'Pedro' : 'Manu';
         chosenIdentity = clean;
+        sessionIdentityPicked = true;
         igState.commentAuthor = clean;
         try { localStorage.setItem(IG_IDENTITY_KEY, clean); } catch (e) {}
         persistLocalIg();
@@ -1954,17 +1972,19 @@
         btn.addEventListener('click', () => setActiveIdentity(btn.dataset.who));
       });
 
+      let sessionIdentityPicked = false;
+
       if (igWhoModalBackdrop) {
         igWhoModalBackdrop.addEventListener('click', (e) => {
-          if (e.target === igWhoModalBackdrop && chosenIdentity) {
+          if (e.target === igWhoModalBackdrop && sessionIdentityPicked) {
             igWhoModalBackdrop.classList.remove('open');
           }
         });
       }
 
       updateIdentityUI();
-      if (!chosenIdentity && igWhoModalBackdrop) {
-        setTimeout(() => igWhoModalBackdrop.classList.add('open'), 450);
+      if (igWhoModalBackdrop) {
+        igWhoModalBackdrop.classList.add('open');
       }
 
       function persistLocalIg() {
