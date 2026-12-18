@@ -2,6 +2,7 @@
   'use strict';
 
   const READ_STORAGE_KEY = 'manu_notif_read_ids_v1';
+  const CLOUD_READ_DAY_ID = '_sys_notif_read';
   const CLOUD_URL =
     typeof CLOUD_API_URL !== 'undefined'
       ? CLOUD_API_URL
@@ -145,11 +146,62 @@
     } catch {}
   }
 
+  let cloudSyncTimer = null;
+
+  function pushReadSetToCloud(set) {
+    if (!CLOUD_URL || !CLOUD_URL.startsWith('https://script.google.com/')) return;
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      const payload = JSON.stringify([...set]);
+      fetch(CLOUD_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          dayId: CLOUD_READ_DAY_ID,
+          question: '[Sistema] Notificaciones leídas',
+          answer: payload
+        })
+      }).catch(() => {});
+    }, 350);
+  }
+
+  async function syncReadSetFromCloud() {
+    if (!CLOUD_URL || !CLOUD_URL.startsWith('https://script.google.com/')) return;
+    try {
+      const res = await fetch(`${CLOUD_URL}?t=${Date.now()}`);
+      const cloudData = await res.json();
+      const rawAnswer = cloudData && cloudData[CLOUD_READ_DAY_ID] ? cloudData[CLOUD_READ_DAY_ID].answer : '';
+      if (!rawAnswer) {
+        const localSet = getReadSet();
+        if (localSet.size > 0) pushReadSetToCloud(localSet);
+        return;
+      }
+
+      const parsed = JSON.parse(rawAnswer);
+      if (!Array.isArray(parsed)) return;
+
+      const localSet = getReadSet();
+      const beforeSize = localSet.size;
+      parsed.forEach((id) => {
+        if (typeof id === 'string' && id) localSet.add(id);
+      });
+
+      if (localSet.size !== beforeSize) {
+        saveReadSet(localSet);
+        refreshNotificationUI();
+      } else if (localSet.size > parsed.length) {
+        // Si este dispositivo tenía leídas que aún no estaban en la nube, súbelas
+        pushReadSetToCloud(localSet);
+      }
+    } catch {}
+  }
+
   function markAsRead(id) {
     const readSet = getReadSet();
     if (!readSet.has(id)) {
       readSet.add(id);
       saveReadSet(readSet);
+      pushReadSetToCloud(readSet);
       refreshNotificationUI();
     }
   }
@@ -158,6 +210,7 @@
     const readSet = getReadSet();
     getVisibleNotifications().forEach((n) => readSet.add(n.id));
     saveReadSet(readSet);
+    pushReadSetToCloud(readSet);
     refreshNotificationUI();
   }
 
@@ -530,8 +583,14 @@
   window.addEventListener('DOMContentLoaded', () => {
     mountNotificationShell();
     refreshNotificationUI();
-    showInitialToastIfNeeded();
-    checkCloudInstagramUpdates();
+
+    // Primero sincronizamos leídas desde la nube, luego revisamos IG y mostramos toast si hay sin leer
+    syncReadSetFromCloud()
+      .catch(() => {})
+      .finally(() => {
+        showInitialToastIfNeeded();
+        checkCloudInstagramUpdates();
+      });
 
     const calStage = document.getElementById('calendarStage');
     if (calStage && typeof MutationObserver !== 'undefined') {

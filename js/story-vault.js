@@ -288,7 +288,9 @@ function initDailyQuestionBox() {
 
   const localSaved = getLocalAnswers();
   const currentAnswer = localSaved[dayId]?.answer || '';
-  const totalSaved = Object.keys(localSaved).length;
+  const countStoryClues = (obj) =>
+    Object.keys(obj || {}).filter((k) => Object.prototype.hasOwnProperty.call(STORY_QUESTIONS, k)).length;
+  const totalSaved = countStoryClues(localSaved);
 
   container.innerHTML = `
     <div class="story-prompt-card">
@@ -324,7 +326,7 @@ function initDailyQuestionBox() {
 
   fetchAllAnswers().then((cloudSaved) => {
     const cloudAnswer = cloudSaved[dayId]?.answer;
-    const count = Object.keys(cloudSaved).length;
+    const count = countStoryClues(cloudSaved);
     if (cloudAnswer && !input.value) {
       input.value = cloudAnswer;
       saveBtn.textContent = 'Actualizar pista ✦';
@@ -346,7 +348,7 @@ function initDailyQuestionBox() {
     saveBtn.textContent = 'Guardando...';
 
     await saveDayAnswer(dayId, config.question, val);
-    const updatedCount = Object.keys(getLocalAnswers()).length;
+    const updatedCount = countStoryClues(getLocalAnswers());
 
     saveBtn.disabled = false;
     saveBtn.textContent = 'Actualizar pista ✦';
