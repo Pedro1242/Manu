@@ -222,6 +222,7 @@
     } catch {}
     try {
       document.cookie = 'manu_cpn_test_v3=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+      document.cookie = 'manu_cpn_prod_v3=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     } catch {}
   }
 

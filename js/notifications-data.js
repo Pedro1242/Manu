@@ -8,6 +8,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-18-dia18',
+    category: 'dia',
+    title: '¡Escapada a Brasil: Atardecer en Río en el Día 18! 🇧🇷🌴',
+    message: 'Aterrizamos en Copacabana: controla la hora dorada sobre el Pan de Azúcar y el Cristo, toca 3 tambores en Copacabana Beat, juega Altinha en la arena, arma tu tarde en Ipanema y descarga tu Postal desde Río en PNG.',
+    link: 'dias/dia-18.html',
+    linkText: 'Volar a Río →',
+    highlightDay: '18'
+  },
+  {
     id: 'notif-2026-12-17-dia17',
     category: 'dia',
     title: '¡Operación Five-0: Honolulu en el Día 17! 🌺🚨',
