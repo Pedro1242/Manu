@@ -286,7 +286,12 @@ window.INDEX_THEMES = [
       window.setIndexPlaylist(theme.playlist, Boolean(options.switchAudioNow));
     }
 
-    // 6. Actualizar estado visual del selector si está montado
+    // 6. Sincronizar compañero chibi (Gojo / Thor / futuros)
+    if (typeof window.setActiveChibiCompanion === 'function') {
+      window.setActiveChibiCompanion(theme.id);
+    }
+
+    // 7. Actualizar estado visual del selector si está montado
     if (!isDayPage) {
       renderThemeModalCards();
     }

@@ -8,6 +8,14 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-18-thor-chibi',
+    category: 'mejora',
+    title: '¡Llegó Thor Chibi con 100 frases nuevas! ⚡🔨',
+    message: 'Cuando el calendario esté en temática de Thor (o dentro del Día 16), toca varias veces la pantalla para invocar a Thor Chibi y descubrir sus 100 frases asgardianas hechas para ti.',
+    link: 'index.html?calendario=1',
+    linkText: 'Invocar a Thor →'
+  },
+  {
     id: 'notif-2026-12-18-nov30-santuario',
     category: 'mejora',
     title: '¡Nuevo Santuario del León Blanco en el 30 de Nov! 🦁✨',
