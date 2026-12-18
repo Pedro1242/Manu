@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>17 de Diciembre • Operación Five-0: Honolulu ∞</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    :root {
+      --h50-ocean: #06b6d4;
+      --h50-cyan: #38bdf8;
+      --h50-gold: #fbbf24;
+      --h50-sunset: #f97316;
+      --h50-alert: #ef4444;
+      --h50-panel: rgba(6, 16, 30, 0.90);
+      --h50-card: rgba(10, 24, 44, 0.92);
+      --h50-border: rgba(6, 182, 212, 0.30);
+      --h50-glow: rgba(6, 182, 212, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 16% 14%, rgba(6, 182, 212, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 84% 22%, rgba(251, 191, 36, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(14, 116, 144, 0.20) 0%, transparent 52%),
+        #030914;
+    }
+
+    /* Fondo dinámico opcional desde assets/img/five0/bg-honolulu.jpg */
+    .h50-bg-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      filter: saturate(1.18) contrast(1.06) brightness(0.52);
+      transition: opacity 0.9s ease;
+      pointer-events: none;
+    }
+
+    .h50-bg-backdrop.loaded {
+      opacity: 0.44;
+    }
+
+    .h50-bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 20%, transparent 15%, rgba(3, 9, 20, 0.86) 95%),
+        linear-gradient(180deg, rgba(3, 9, 20, 0.42) 0%, rgba(3, 9, 20, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    /* Botón flotante de música */
+    .sound-orb {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 60;
+      border-color: rgba(6, 182, 212, 0.55);
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.30);
+    }
+
+    .sound-orb.playing {
+      border-color: #fbbf24;
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.50);
+    }
+
+    .h50-music-pill {
+      position: fixed;
+      top: 26px;
+      left: 72px;
+      z-index: 59;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(6, 16, 30, 0.88);
+      border: 1px solid rgba(6, 182, 212, 0.40);
+      backdrop-filter: blur(10px);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #a5f3fc;
+      pointer-events: none;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .h50-music-pill.active {
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+    }
+
+    /* Hero Five-0 */
+    .h50-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(251, 191, 36, 0.18));
+      border: 1px solid rgba(6, 182, 212, 0.52);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 12px;
+    }
+
+    .day-title.h50-title {
+      background: linear-gradient(125deg, #ffffff 18%, #67e8f9 52%, #fde68a 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 34px rgba(6, 182, 212, 0.30);
+    }
+
+    .h50-quote-banner {
+      max-width: 660px;
+      margin: 18px auto 0;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(8, 20, 38, 0.80);
+      border: 1px solid rgba(6, 182, 212, 0.32);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #cffafe;
+      letter-spacing: 0.02em;
+    }
+
+    /* Secciones */
+    .h50-section {
+      position: relative;
+      z-index: 2;
+      max-width: 940px;
+      margin: 0 auto 42px;
+      padding: 28px 22px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, var(--h50-panel), rgba(6, 15, 32, 0.95));
+      border: 1px solid var(--h50-border);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.84),
+        0 0 38px var(--h50-glow);
+      backdrop-filter: blur(18px);
+    }
+
+    .h50-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.10);
+      border: 1px solid rgba(6, 182, 212, 0.40);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 10px;
+    }
+
+    .h50-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.42rem, 2.8vw, 1.98rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .h50-lead {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 660px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+
+    .h50-chip-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .h50-chip-btn:hover {
+      border-color: #22d3ee;
+      background: rgba(6, 182, 212, 0.16);
+    }
+
+    .h50-chip-btn.active {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+    }
+
+    .h50-primary-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: linear-gradient(135deg, #0891b2, #0369a1 55%, #d97706);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.30);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .h50-primary-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(6, 182, 212, 0.48);
+    }
+
+    .h50-primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .h50-status-msg {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #67e8f9;
+      min-height: 18px;
+    }
+
+    .h50-input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .h50-input-row input {
+      flex: 1;
+      min-width: 210px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(6, 182, 212, 0.40);
+      background: rgba(4, 10, 22, 0.92);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .h50-input-row input:focus {
+      border-color: #fbbf24;
+    }
+
+    @keyframes h50Reveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 01: MESA TÁCTICA FIVE-0 — EXPEDIENTE HONOLULU
+       ===================================================================== */
+    .smart-table-shell {
+      border-radius: 22px;
+      padding: 18px;
+      background:
+        linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 50% 20%, rgba(6, 182, 212, 0.16), rgba(4, 10, 22, 0.97) 75%);
+      background-size: 26px 26px, 26px 26px, 100% 100%;
+      border: 1.5px solid rgba(6, 182, 212, 0.42);
+      box-shadow: inset 0 0 36px rgba(6, 182, 212, 0.14);
+    }
+
+    .table-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(6, 182, 212, 0.24);
+      margin-bottom: 16px;
+    }
+
+    .clues-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .clue-node-btn {
+      appearance: none;
+      padding: 14px 10px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(6, 182, 212, 0.28);
+      background: rgba(8, 20, 38, 0.88);
+      color: #e2e8f0;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .clue-node-btn:hover {
+      transform: translateY(-2px);
+      border-color: #22d3ee;
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.28);
+    }
+
+    .clue-node-btn.inspected {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .clue-node-btn.active {
+      border-color: #fbbf24;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.30);
+    }
+
+    .clue-node-btn .clue-ico {
+      font-size: 1.6rem;
+    }
+
+    .clue-node-btn strong {
+      font-size: 0.8rem;
+      color: #ffffff;
+    }
+
+    .clue-node-btn span {
+      font-size: 0.68rem;
+      color: #67e8f9;
+    }
+
+    .clue-viewer-box {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(4, 12, 26, 0.90);
+      border: 1px solid rgba(6, 182, 212, 0.32);
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .suspects-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .suspect-card-btn {
+      appearance: none;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 18, 36, 0.92);
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .suspect-card-btn:hover:not(:disabled) {
+      border-color: #fbbf24;
+      transform: translateY(-2px);
+    }
+
+    .suspect-card-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .suspect-card-btn strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+
+    .suspect-card-btn span {
+      display: block;
+      font-size: 0.73rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .case-closed-card {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(10, 32, 54, 0.96), rgba(44, 28, 10, 0.95));
+      border: 1.5px solid #fbbf24;
+      text-align: left;
+      display: none;
+      animation: h50Reveal 0.45s ease forwards;
+    }
+
+    .case-closed-card.visible {
+      display: block;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 02: TORNEO "EL STEVE MCGARRETT DEFINITIVO" (1 VS 1)
+       ===================================================================== */
+    .steve-duel-section {
+      border-color: rgba(251, 191, 36, 0.38);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.85), 0 0 42px rgba(251, 191, 36, 0.16);
+    }
+
+    .duel-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      margin-bottom: 18px;
+    }
+
+    .steve-duel-arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .steve-contender-card {
+      appearance: none;
+      text-align: left;
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--h50-card);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .steve-contender-card:hover {
+      transform: translateY(-4px);
+      border-color: #22d3ee;
+      box-shadow: 0 16px 36px rgba(6, 182, 212, 0.28);
+    }
+
+    .steve-photo-box {
+      width: 100%;
+      height: 295px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, rgba(6, 182, 212, 0.24), rgba(5, 11, 24, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .steve-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+
+    .steve-photo-fallback {
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .steve-photo-fallback .big-icon {
+      font-size: 3rem;
+    }
+
+    .steve-photo-fallback code {
+      font-size: 0.7rem;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.12);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .steve-vs-badge {
+      align-self: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #06b6d4, #fbbf24);
+      color: #030914;
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(6, 182, 212, 0.45);
+    }
+
+    .steve-champion-card {
+      padding: 22px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(10, 28, 54, 0.97), rgba(44, 28, 12, 0.96));
+      border: 2px solid #fbbf24;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85), 0 0 38px rgba(251, 191, 36, 0.28);
+      display: none;
+      animation: h50Reveal 0.45s ease forwards;
+      text-align: center;
+    }
+
+    .steve-champion-card.visible {
+      display: block;
+    }
+
+    .steve-champion-frame {
+      max-width: 420px;
+      height: 345px;
+      margin: 14px auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.65);
+      background: rgba(5, 11, 22, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .steve-champion-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 03: SALA DE INTERROGATORIOS FIVE-0 (MCGARRETT vs DANNO)
+       ===================================================================== */
+    .interrogation-section {
+      border-color: rgba(249, 115, 22, 0.36);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.84), 0 0 38px rgba(249, 115, 22, 0.16);
+    }
+
+    .interrogation-card {
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--h50-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+    }
+
+    .interrogation-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.24rem;
+      color: #ffffff;
+      border-left: 3px solid #fbbf24;
+      padding: 12px 15px;
+      background: rgba(251, 191, 36, 0.08);
+      border-radius: 0 14px 14px 0;
+      margin: 12px 0 16px;
+    }
+
+    .interrogation-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .interrogation-btn {
+      appearance: none;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 14, 28, 0.92);
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .interrogation-btn:hover {
+      transform: translateY(-2px);
+      border-color: #22d3ee;
+    }
+
+    .interrogation-btn.danno-style:hover {
+      border-color: #fbbf24;
+    }
+
+    .interrogation-btn strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+
+    .interrogation-btn span {
+      display: block;
+      font-size: 0.74rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .interrogation-result {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(4, 10, 22, 0.88);
+      border: 1px dashed rgba(6, 182, 212, 0.36);
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .warrant-box {
+      margin-top: 18px;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(14, 26, 48, 0.96), rgba(38, 22, 10, 0.94));
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      text-align: left;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 04: ARCADE "PERSECUCIÓN EN LA COSTA DE HONOLULU"
+       ===================================================================== */
+    .chase-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(6, 182, 212, 0.34);
+      margin-bottom: 14px;
+    }
+
+    .chase-stat {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #a5f3fc;
+    }
+
+    .chase-canvas-wrap {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(6, 182, 212, 0.42);
+      background: radial-gradient(circle at 50% 45%, rgba(6, 182, 212, 0.18), rgba(3, 10, 22, 0.98));
+    }
+
+    #oahuChaseCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 05: PLACA OFICIAL FIVE-0 — AGENTE ESPECIAL MANU ∞
+       ===================================================================== */
+    .badge-section {
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    .badge-forge-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .badge-canvas-stage {
+      border-radius: 22px;
+      padding: 14px;
+      background: radial-gradient(circle at 50% 40%, rgba(251, 191, 36, 0.16), rgba(4, 10, 22, 0.98) 76%);
+      border: 1.5px solid rgba(251, 191, 36, 0.38);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #five0BadgeCanvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+    }
+
+    .badge-form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .badge-field-card {
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--h50-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .badge-field-card label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+
+    .badge-field-card input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(6, 182, 212, 0.36);
+      background: rgba(4, 10, 22, 0.92);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .badge-field-card input:focus {
+      border-color: #fbbf24;
+    }
+
+    .rank-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .clues-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .suspects-row,
+      .steve-duel-arena,
+      .badge-forge-grid {
+        grid-template-columns: 1fr;
+      }
+      .steve-vs-badge {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .interrogation-choices {
+        grid-template-columns: 1fr;
+      }
+      .h50-section {
+        padding: 22px 16px;
+      }
+      .h50-music-pill {
+        display: none;
+      }
+      .steve-photo-box {
+        height: 245px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="h50-bg-backdrop" id="h50BgBackdrop" aria-hidden="true"></div>
+  <div class="h50-bg-vignette" aria-hidden="true"></div>
+
+  <canvas id="cursedCanvas"></canvas>
+
+  <!-- Botón flotante de música (assets/audio/hawaii-theme.mp3 + respaldo surf-rock) -->
+  <button type="button" class="sound-orb" id="soundOrbBtn" aria-label="Activar o pausar música de Hawaii Five-0">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+  <div class="h50-music-pill" id="h50MusicPill">🌺 Hawaii Five-0 OST</div>
+  <audio id="dayBgMusic" loop preload="none"></audio>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">🌺</div>
+    <div class="floating-icon icon-2">🛡️</div>
+    <div class="floating-icon icon-3">🌊</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="gojo-cameo-arch float-gentle">
+        <img
+          src="../assets/img/mini satoru2.gif"
+          onerror="this.onerror=null;this.src='../assets/img/mini satoru.gif';"
+          alt="Satoru Gojo"
+        />
+      </div>
+      <div class="h50-hero-badge">17 de Diciembre • Unidad Five-0 • Oahu 🌺</div>
+      <h1 class="day-title h50-title">Operación Five-0: Honolulu</h1>
+      <p class="day-intro-lead">
+        Pedido oficial del buzón concedido al instante, Manu. Bienvenida al cuartel del Palacio Iolani junto al comandante <strong>Steve McGarrett</strong>: hoy resolvemos un caso en Hawaii con placa en mano y el Camaro listo.
+      </p>
+      <div class="h50-quote-banner">
+        “Inmunidad total y medios ilimitados. Tus reglas, mi isla… Book ’em, Danno.” — Steve McGarrett
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         ACTIVIDAD 01: MESA TÁCTICA FIVE-0 — EXPEDIENTE HONOLULU
+         =================================================================== -->
+    <section class="h50-section" aria-label="Mesa Táctica Five-0 Expediente Honolulu">
+      <div style="text-align:center;">
+        <span class="h50-eyebrow">Actividad 01 • Palacio Iolani HQ</span>
+        <h2 class="h50-heading">Mesa Táctica Five-0: El Robo del Zafiro de Oahu</h2>
+        <p class="h50-lead">
+          Alguien robó el <strong>Zafiro Azul Infinito</strong> del museo de Honolulu. Inspecciona las <strong>4 evidencias</strong> en la pantalla inteligente de Steve para desbloquear la orden de captura.
+        </p>
+      </div>
+
+      <div class="smart-table-shell">
+        <div class="table-topbar">
+          <div>
+            <strong style="font-family:'Cinzel', serif; font-size:0.95rem; color:#ffffff;">
+              EXPEDIENTE #50-1712 • OAHU
+            </strong>
+            <span style="display:block; font-size:0.75rem; color:#67e8f9;" id="cluesCounterLabel">
+              Evidencias analizadas: 0 / 4
+            </span>
+          </div>
+          <button type="button" class="h50-chip-btn active" id="toggleH50SfxBtn">🔊 Radio y SFX: ON</button>
+        </div>
+
+        <div class="clues-grid" id="cluesGrid"></div>
+
+        <div class="clue-viewer-box" id="clueViewerBox">
+          <span style="font-size:0.72rem; font-weight:700; letter-spacing:1.4px; color:#fbbf24;">INFORME FORENSE</span>
+          <h3 style="font-family:'Cinzel', serif; font-size:1.06rem; color:#ffffff; margin:4px 0;">
+            Toca cada evidencia arriba para proyectarla en la mesa
+          </h3>
+          <p style="font-size:0.86rem; color:#cbd5e1; line-height:1.6;">
+            Steve McGarrett: “Revisa las cuatro pistas con calma, Manu. Cuando tengas claro quién estuvo en el muelle de Waikiki, señálalo abajo.”
+          </p>
+        </div>
+
+        <div style="text-align:left;">
+          <span style="font-size:0.74rem; font-weight:700; letter-spacing:1.5px; color:#67e8f9;">
+            PASO FINAL • SEÑALA AL CULPABLE PARA ACTIVAR “BOOK ’EM, DANNO!”
+          </span>
+          <div class="suspects-row" id="suspectsRow"></div>
+          <div class="h50-status-msg" id="caseAttemptMsg"></div>
+        </div>
+
+        <div class="case-closed-card" id="caseClosedCard">
+          <span style="font-size:0.74rem; font-weight:700; letter-spacing:1.8px; color:#fbbf24;">
+            ★ CASO CERRADO • BOOK ’EM, DANNO! ★
+          </span>
+          <h3 style="font-family:'Cinzel', serif; font-size:1.25rem; color:#ffffff; margin:5px 0;">
+            ¡Sospechoso Interceptado en el Muelle de Waikiki!
+          </h3>
+          <p style="font-size:0.88rem; color:#e2e8f0; line-height:1.6;">
+            <strong>Victor Kono</strong> cayó con las manos en la masa justo antes de subir a su lancha. Steve guarda la pistola, te sonríe y dice: <em>“Gran instinto, compañera. Te ganaste unas malasadas en Kamekona’s y una vuelta en el Camaro.”</em>
+          </p>
+          <div class="h50-status-msg" id="caseSaveStatus" style="color:#fde68a;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 02: TORNEO "EL STEVE MCGARRETT DEFINITIVO" (1 VS 1)
+         =================================================================== -->
+    <section class="h50-section steve-duel-section" aria-label="Torneo El Steve McGarrett Definitivo">
+      <div style="text-align:center;">
+        <span class="h50-eyebrow" style="color:#fde68a; border-color:rgba(251,191,36,0.45);">
+          Actividad 02 • Edición Alex O’Loughlin
+        </span>
+        <h2 class="h50-heading">El Steve McGarrett Definitivo (1 vs. 1)</h2>
+        <p class="h50-lead">
+          6 versiones icónicas del comandante McGarrett en <strong>5 duelos directos</strong>. Toca tu favorito en cada ronda hasta elegir al Steve supremo de Honolulu.
+        </p>
+      </div>
+
+      <div class="duel-topbar">
+        <span style="font-size:0.82rem; font-weight:700; color:#fde68a;" id="steveDuelLabel">
+          Duelo 1 de 5 • El ganador defiende el título
+        </span>
+        <button type="button" class="h50-chip-btn" id="restartSteveDuelBtn">↺ Reiniciar Torneo</button>
+      </div>
+
+      <div class="steve-duel-arena" id="steveDuelArena"></div>
+
+      <div class="steve-champion-card" id="steveChampionCard">
+        <span style="font-size:0.74rem; font-weight:700; letter-spacing:2px; color:#fbbf24;">
+          🏆 COMANDANTE SUPREMO DE OAHU
+        </span>
+        <h3 style="font-family:'Cinzel', serif; font-size:1.42rem; color:#ffffff; margin-top:6px;" id="steveChampTitle"></h3>
+        <p style="font-size:0.88rem; color:#cbd5e1; margin-top:4px;" id="steveChampSub"></p>
+        <div class="steve-champion-frame" id="steveChampFrame"></div>
+        <div style="margin-top:12px;">
+          <button type="button" class="h50-chip-btn" id="replaySteveDuelBtn">↺ Repetir torneo</button>
+        </div>
+        <div class="h50-status-msg" id="steveDuelSaveStatus" style="color:#fde68a;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 03: SALA DE INTERROGATORIOS FIVE-0 & ORDEN POLICIAL
+         =================================================================== -->
+    <section class="h50-section interrogation-section" aria-label="Sala de Interrogatorios Five-0">
+      <div style="text-align:center;">
+        <span class="h50-eyebrow" style="color:#fdba74; border-color:rgba(249,115,22,0.45);">
+          Actividad 03 • Sala de Interrogatorios
+        </span>
+        <h2 class="h50-heading">¿Estilo McGarrett o Estilo Danno?</h2>
+        <p class="h50-lead">
+          Toma el mando del interrogatorio en 3 situaciones clásicas de Honolulu y decide si actúas como <strong>Steve (acción sin frenos)</strong> o como <strong>Danny (sarcasmo y protocolo)</strong>.
+        </p>
+      </div>
+
+      <div class="interrogation-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:0.74rem; font-weight:700; letter-spacing:1.4px; color:#67e8f9;" id="interrStepLabel">
+            ESCENA 1 DE 3
+          </span>
+          <span style="font-size:0.74rem; font-weight:700; color:#fde68a;" id="interrStyleBadge">
+            PERFIL: EN EVALUACIÓN
+          </span>
+        </div>
+
+        <blockquote class="interrogation-quote" id="interrPromptText"></blockquote>
+        <div class="interrogation-choices" id="interrChoicesGrid"></div>
+        <div class="interrogation-result" id="interrOutcomeBox">
+          Elige tu táctica policial arriba para ver la reacción del equipo Five-0…
+        </div>
+      </div>
+
+      <!-- Orden policial personalizada para Pedro -->
+      <div class="warrant-box">
+        <h3 style="font-family:'Cinzel', serif; font-size:1.1rem; color:#fde68a; margin-bottom:5px;">
+          🚔 Orden de Captura / Citación Oficial Five-0 para Pedro
+        </h3>
+        <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.55;">
+          Como Agente Especial en Oahu tienes inmunidad total de la Gobernadora. Escribe una citación oficial, antojo o plan obligatorio que Pedro deba cumplir bajo ley hawaiana:
+        </p>
+        <div class="h50-input-row">
+          <input
+            type="text"
+            id="five0WarrantInput"
+            maxlength="140"
+            placeholder="Ej. Citación oficial: noche de maratón de Hawaii Five-0 con papas con queso..."
+          />
+          <button type="button" class="h50-primary-btn" id="sendWarrantBtn" style="padding:10px 20px; font-size:0.8rem;">
+            Emitir Orden Five-0
+          </button>
+        </div>
+        <div class="h50-status-msg" id="warrantSaveStatus" style="color:#fde68a;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 04: ARCADE "PERSECUCIÓN EN LA COSTA DE HONOLULU"
+         =================================================================== -->
+    <section class="h50-section" aria-label="Arcade Persecución en Honolulu">
+      <div style="text-align:center;">
+        <span class="h50-eyebrow">Actividad 04 • Radar Táctico de Oahu</span>
+        <h2 class="h50-heading">Persecución en la Costa de Honolulu</h2>
+        <p class="h50-lead">
+          ¡Alerta en la autopista H-1! Toca los objetivos fugitivos (<strong>🚤 Lancha, 🚁 Helicóptero, 💎 Evidencia</strong>) antes de que escapen del radar. ¡No interceptes a las <strong>🐢 Tortugas</strong> ni <strong>🏄 Surfistas</strong>!
+        </p>
+      </div>
+
+      <div class="chase-hud">
+        <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+          <span class="chase-stat" id="chaseScoreHud">Puntos: 0</span>
+          <span class="chase-stat" id="chaseComboHud" style="color:#fde68a;">Combo: x1</span>
+          <span class="chase-stat" id="chaseTimeHud">Tiempo: 25s</span>
+        </div>
+        <button type="button" class="h50-primary-btn" id="startChaseBtn" style="padding:8px 18px; font-size:0.78rem;">
+          🚨 Iniciar Persecución
+        </button>
+      </div>
+
+      <div class="chase-canvas-wrap">
+        <canvas id="oahuChaseCanvas"></canvas>
+      </div>
+      <div class="h50-status-msg" id="chaseSaveStatus" style="text-align:center;"></div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 05: PLACA OFICIAL FIVE-0 — AGENTE ESPECIAL MANU ∞
+         =================================================================== -->
+    <section class="h50-section badge-section" aria-label="Placa Oficial Agente Especial Manu">
+      <div style="text-align:center;">
+        <span class="h50-eyebrow" style="color:#fde68a; border-color:rgba(251,191,36,0.45);">
+          Actividad 05 • Credencial Oficial de Hawaii
+        </span>
+        <h2 class="h50-heading">Forja tu Placa Oficial Five-0</h2>
+        <p class="h50-lead">
+          Steve te entrega oficialmente tu propia placa dorada de la <strong>Unidad Five-0</strong>. Personaliza tu rango, nombre clave y amuleto/lema de operativo, descárgala como imagen y guárdala en el archivo.
+        </p>
+      </div>
+
+      <div class="badge-forge-grid">
+        <div class="badge-canvas-stage">
+          <canvas id="five0BadgeCanvas"></canvas>
+          <button type="button" class="h50-chip-btn active" id="downloadBadgeBtn">
+            ⬇️ Descargar mi Placa PNG
+          </button>
+        </div>
+
+        <div class="badge-form-col">
+          <div class="badge-field-card">
+            <label>1. Rango en la Unidad Five-0</label>
+            <div class="rank-chips-row" id="rankChipsRow"></div>
+          </div>
+
+          <div class="badge-field-card">
+            <label for="badgeCodenameInput">2. Nombre Clave en Radio</label>
+            <input type="text" id="badgeCodenameInput" maxlength="28" value="AGENTE MANU ∞" />
+          </div>
+
+          <div class="badge-field-card">
+            <label for="badgeMottoInput">3. Lema o Amuleto de Suerte</label>
+            <input type="text" id="badgeMottoInput" maxlength="42" placeholder="Ej. Aloha & Justicia • Siempre Lista" value="Aloha & Infinito ∞" />
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="h50-primary-btn" id="saveBadgeBtn">
+              🛡️ Registrar Placa Five-0
+            </button>
+          </div>
+          <div class="h50-status-msg" id="badgeSaveStatus" style="color:#fde68a;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL DEL CALENDARIO -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA / PISTA DEL DÍA 17 -->
+    <div id="dailyQuestionBox" data-day-id="dia-17"></div>
+  </main>
+
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/story-vault.js"></script>
+  <script defer src="../js/coupons-panel.js"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      // =========================================================================
+      // 0. CARGA AUTOMÁTICA DE IMÁGENES Y AUDIO (assets/img/five0 & audio)
+      // =========================================================================
+      function probeAsset(candidates, onSuccess) {
+        let idx = 0;
+        function next() {
+          if (idx >= candidates.length) return;
+          const url = candidates[idx++];
+          const img = new Image();
+          img.onload = () => onSuccess(url);
+          img.onerror = next;
+          img.src = url;
+        }
+        next();
+      }
+
+      probeAsset(
+        [
+          '../assets/img/five0/bg-honolulu.jpg',
+          '../assets/img/five0/bg-honolulu.png',
+          '../assets/img/five0/bg-honolulu.webp',
+          '../assets/img/five0/bg-honolulu.avif'
+        ],
+        (url) => {
+          const bg = document.getElementById('h50BgBackdrop');
+          bg.style.backgroundImage = `url('${url}')`;
+          bg.classList.add('loaded');
+        }
+      );
+
+      // Audio Web API + MP3 opcional (assets/audio/hawaii-theme.mp3)
+      const bgMusicEl = document.getElementById('dayBgMusic');
+      const soundOrbBtn = document.getElementById('soundOrbBtn');
+      const musicPillEl = document.getElementById('h50MusicPill');
+      let audioCtx = null;
+      let sfxEnabled = true;
+      let isMusicPlaying = false;
+      let usingCustomMp3 = false;
+      let surfSynthTimer = null;
+
+      function ensureAudioCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      const audioCandidates = [
+        '../assets/audio/hawaii-theme.mp3',
+        '../assets/audio/five0-theme.mp3',
+        '../assets/audio/hawaii.mp3'
+      ];
+      let audioIdx = 0;
+      function probeMusic() {
+        if (audioIdx >= audioCandidates.length) return;
+        const src = audioCandidates[audioIdx++];
+        const test = new Audio();
+        test.preload = 'metadata';
+        test.onloadedmetadata = () => {
+          usingCustomMp3 = true;
+          bgMusicEl.src = src;
+          bgMusicEl.volume = 0.65;
+        };
+        test.onerror = probeMusic;
+        test.src = src;
+      }
+      probeMusic();
+
+      function startSurfRockSynth() {
+        const ctx = ensureAudioCtx();
+        if (!ctx || surfSynthTimer) return;
+        // Riff rítmico estilo surf/policial
+        const riff = [261.63, 311.13, 349.23, 392.0, 466.16, 392.0, 349.23, 311.13];
+        let step = 0;
+        const playBeat = () => {
+          if (!isMusicPlaying) return;
+          const now = ctx.currentTime;
+          const freq = riff[step % riff.length];
+          step++;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        };
+        playBeat();
+        surfSynthTimer = setInterval(playBeat, 380);
+      }
+
+      function stopSurfRockSynth() {
+        if (surfSynthTimer) {
+          clearInterval(surfSynthTimer);
+          surfSynthTimer = null;
+        }
+      }
+
+      soundOrbBtn.addEventListener('click', () => {
+        isMusicPlaying = !isMusicPlaying;
+        soundOrbBtn.classList.toggle('playing', isMusicPlaying);
+        musicPillEl.classList.toggle('active', isMusicPlaying);
+
+        if (isMusicPlaying) {
+          if (usingCustomMp3 && bgMusicEl.src) {
+            bgMusicEl.play().catch(() => startSurfRockSynth());
+            musicPillEl.textContent = '🌺 Hawaii Five-0 OST • Sonando';
+          } else {
+            startSurfRockSynth();
+            musicPillEl.textContent = '🎸 Surf Police Synth • Sonando';
+          }
+        } else {
+          bgMusicEl.pause();
+          stopSurfRockSynth();
+          musicPillEl.textContent = '🌺 Hawaii Five-0 OST';
+        }
+      });
+
+      function playH50Sfx(type = 'ping') {
+        if (!sfxEnabled) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const presets = {
+          ping: [587.33, 880.0],
+          siren: [659.25, 880.0, 659.25, 880.0],
+          success: [523.25, 659.25, 783.99, 1046.5],
+          bad: [220.0, 164.81]
+        };
+        const freqs = presets[type] || presets.ping;
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === 'bad' ? 'sawtooth' : 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.065);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+          gain.gain.linearRampToValueAtTime(0.075, now + idx * 0.065 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.065 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.065);
+          osc.stop(now + idx * 0.065 + 0.30);
+        });
+      }
+
+      document.getElementById('toggleH50SfxBtn').addEventListener('click', (e) => {
+        sfxEnabled = !sfxEnabled;
+        e.currentTarget.classList.toggle('active', sfxEnabled);
+        e.currentTarget.textContent = sfxEnabled ? '🔊 Radio y SFX: ON' : '🔇 Radio y SFX: OFF';
+      });
+
+      // =========================================================================
+      // ACTIVIDAD 01: MESA TÁCTICA FIVE-0 — EXPEDIENTE HONOLULU
+      // =========================================================================
+      const CASE_CLUES = [
+        {
+          id: 'c1',
+          icon: '📡',
+          title: 'Radar Waikiki',
+          sub: '02:14 AM',
+          reportTitle: 'Pista 01 • Señal de Lancha en el Muelle 7',
+          reportText: 'El radar de la Guardia Costera detectó una lancha rápida con motor modificado saliendo sin luces del Muelle 7 justo 4 minutos después de la alarma del museo.'
+        },
+        {
+          id: 'c2',
+          icon: '📱',
+          title: 'Llamada',
+          sub: 'Torre Diamond Head',
+          reportTitle: 'Pista 02 • Audio Interceptado',
+          reportText: 'Una llamada desde un teléfono desechable dijo: “Tengo el Zafiro Azul Infinito. Mantén el motor encendido en el Muelle 7 y trae un sombrero de capitán”.'
+        },
+        {
+          id: 'c3',
+          icon: '🧪',
+          title: 'Laboratorio',
+          sub: 'Rastro en vitrina',
+          reportTitle: 'Pista 03 • Residuo Químico',
+          reportText: 'Fong encontró grasa marina de motor fuera de borda y arena volcánica negra en la vitrina rota. El culpable trabaja diariamente cerca de embarcaciones.'
+        },
+        {
+          id: 'c4',
+          icon: '🎥',
+          title: 'Cámara H-1',
+          sub: 'Silueta captada',
+          reportTitle: 'Pista 04 • Fotograma de Seguridad',
+          reportText: 'La cámara de salida muestra a un hombre con tatuaje de ancla en la muñeca izquierda subiendo a una camioneta rumbo al puerto de Waikiki.'
+        }
+      ];
+
+      const CASE_SUSPECTS = [
+        {
+          id: 's1',
+          name: 'Marcus Vance',
+          info: 'Corredor de bolsa en el centro de Honolulu. Coartada verificada en hotel.',
+          guilty: false
+        },
+        {
+          id: 's2',
+          name: 'Victor Kono',
+          info: 'Mecánico de lanchas en el Muelle 7 con tatuaje de ancla en la muñeca.',
+          guilty: true
+        },
+        {
+          id: 's3',
+          name: 'Elena Sato',
+          info: 'Curadora del museo. Sin licencia náutica ni conexión con el muelle.',
+          guilty: false
+        }
+      ];
+
+      const inspectedClues = new Set();
+      let caseSolved = false;
+      const cluesGridEl = document.getElementById('cluesGrid');
+      const suspectsRowEl = document.getElementById('suspectsRow');
+
+      function renderSuspects() {
+        const ready = inspectedClues.size === CASE_CLUES.length;
+        suspectsRowEl.innerHTML = '';
+        CASE_SUSPECTS.forEach((s) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suspect-card-btn';
+          btn.disabled = !ready || caseSolved;
+          btn.innerHTML = `
+            <strong>${s.name}</strong>
+            <span>${s.info}</span>
+          `;
+          btn.addEventListener('click', async () => {
+            const msgEl = document.getElementById('caseAttemptMsg');
+            if (!s.guilty) {
+              playH50Sfx('bad');
+              msgEl.style.color = '#f87171';
+              msgEl.textContent = `❌ Danny dice: “Espera, ${s.name} no encaja con la lancha ni el tatuaje del Muelle 7. Revisa las pistas.”`;
+              return;
+            }
+            caseSolved = true;
+            playH50Sfx('siren');
+            msgEl.style.color = '#34d399';
+            msgEl.textContent = '✓ ¡Bingo! Orden de captura emitida contra Victor Kono.';
+            document.getElementById('caseClosedCard').classList.add('visible');
+            renderSuspects();
+
+            const saveEl = document.getElementById('caseSaveStatus');
+            saveEl.textContent = 'Archivando expediente en el cuartel Five-0...';
+            const ok =
+              typeof saveDayAnswer === 'function'
+                ? await saveDayAnswer('dia-17-caso-oahu', 'Mesa Táctica Five-0 Día 17', 'Caso Zafiro de Oahu resuelto • Book em Danno! (Victor Kono)')
+                : false;
+            saveEl.textContent = ok
+              ? '✓ Expediente cerrado y guardado en la nube.'
+              : '✓ Expediente guardado en este navegador.';
+          });
+          suspectsRowEl.appendChild(btn);
+        });
+      }
+
+      CASE_CLUES.forEach((clue) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'clue-node-btn';
+        btn.innerHTML = `
+          <span class="clue-ico">${clue.icon}</span>
+          <strong>${clue.title}</strong>
+          <span>${clue.sub}</span>
+        `;
+        btn.addEventListener('click', () => {
+          playH50Sfx('ping');
+          inspectedClues.add(clue.id);
+          cluesGridEl.querySelectorAll('.clue-node-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('inspected', 'active');
+
+          document.getElementById('cluesCounterLabel').textContent =
+            inspectedClues.size === CASE_CLUES.length
+              ? 'Evidencias analizadas: 4 / 4 — ¡Ya puedes señalar al culpable!'
+              : `Evidencias analizadas: ${inspectedClues.size} / 4`;
+
+          document.getElementById('clueViewerBox').innerHTML = `
+            <span style="font-size:0.72rem; font-weight:700; letter-spacing:1.4px; color:#fbbf24;">EVIDENCIA PROYECTADA EN MESA</span>
+            <h3 style="font-family:'Cinzel', serif; font-size:1.06rem; color:#ffffff; margin:4px 0;">${clue.reportTitle}</h3>
+            <p style="font-size:0.86rem; color:#e2e8f0; line-height:1.6;">${clue.reportText}</p>
+          `;
+          renderSuspects();
+        });
+        cluesGridEl.appendChild(btn);
+      });
+      renderSuspects();
+
+      // =========================================================================
+      // ACTIVIDAD 02: TORNEO "EL STEVE MCGARRETT DEFINITIVO" (1 VS 1)
+      // =========================================================================
+      const STEVE_ERAS = [
+        {
+          id: 'steve-tactico',
+          name: 'Steve Modo Navy SEAL',
+          sub: 'Chaleco táctico, placa al frente y 100% adrenalina en operativo.',
+          icon: '🛡️',
+          fileHint: 'steve-tactico.jpg',
+          candidates: [
+            '../assets/img/five0/steve-tactico.jpg',
+            '../assets/img/five0/steve-tactico.png',
+            '../assets/img/five0/steve-tactico.webp',
+            '../assets/img/five0/steve-tactico.avif'
+          ],
+          imgUrl: null
+        },
+        {
+          id: 'steve-playa',
+          name: 'Steve Surfer en Waikiki',
+          sub: 'Saliendo del mar de Honolulu al amanecer sin camiseta y cero estrés.',
+          icon: '🌊',
+          fileHint: 'steve-playa.jpg',
+          candidates: [
+            '../assets/img/five0/steve-playa.jpg',
+            '../assets/img/five0/steve-playa.png',
+            '../assets/img/five0/steve-playa.webp',
+            '../assets/img/five0/steve-playa.avif'
+          ],
+          imgUrl: null
+        },
+        {
+          id: 'steve-camaro',
+          name: 'Steve en el Camaro Plateado',
+          sub: 'Gafas oscuras, motor rugiendo y discutiendo con Danny en el asiento del copiloto.',
+          icon: '🚘',
+          fileHint: 'steve-camaro.jpg',
+          candidates: [
+            '../assets/img/five0/steve-camaro.jpg',
+            '../assets/img/five0/steve-camaro.png',
+            '../assets/img/five0/steve-camaro.webp',
+            '../assets/img/five0/steve-camaro.avif'
+          ],
+          imgUrl: null
+        },
+        {
+          id: 'steve-traje',
+          name: 'Steve Elegante de Gala',
+          sub: 'Traje impecable, mirada intensa y porte de comandante de élite.',
+          icon: '🕴️',
+          fileHint: 'steve-traje.jpg',
+          candidates: [
+            '../assets/img/five0/steve-traje.jpg',
+            '../assets/img/five0/steve-traje.png',
+            '../assets/img/five0/steve-traje.webp',
+            '../assets/img/five0/steve-traje.avif'
+          ],
+          imgUrl: null
+        },
+        {
+          id: 'steve-cuartel',
+          name: 'Steve en la Mesa Táctica',
+          sub: 'Concentrado resolviendo el caso en el Palacio Iolani.',
+          icon: '🔎',
+          fileHint: 'steve-cuartel.jpg',
+          candidates: [
+            '../assets/img/five0/steve-cuartel.jpg',
+            '../assets/img/five0/steve-cuartel.png',
+            '../assets/img/five0/steve-cuartel.webp',
+            '../assets/img/five0/steve-cuartel.avif'
+          ],
+          imgUrl: null
+        },
+        {
+          id: 'steve-aloha',
+          name: 'Steve Sonrisa Aloha',
+          sub: 'Su lado más relajado, protector y encantador frente al Pacífico.',
+          icon: '🌺',
+          fileHint: 'steve-aloha.jpg',
+          candidates: [
+            '../assets/img/five0/steve-aloha.jpg',
+            '../assets/img/five0/steve-aloha.png',
+            '../assets/img/five0/steve-aloha.webp',
+            '../assets/img/five0/steve-aloha.avif'
+          ],
+          imgUrl: null
+        }
+      ];
+
+      let sReigning = 0;
+      let sChallenger = 1;
+      let sRound = 1;
+
+      function buildSteveMedia(era) {
+        if (era.imgUrl) {
+          return `<img src="${era.imgUrl}" alt="${era.name}" />`;
+        }
+        return `
+          <div class="steve-photo-fallback">
+            <span class="big-icon">${era.icon}</span>
+            <strong style="font-family:'Cinzel', serif; font-size:0.95rem;">${era.name}</strong>
+            <code>assets/img/five0/${era.fileHint}</code>
+          </div>
+        `;
+      }
+
+      async function showSteveChampion(era) {
+        document.getElementById('steveDuelArena').style.display = 'none';
+        document.getElementById('steveDuelLabel').textContent = 'Torneo Finalizado • Ganador de Oahu';
+        document.getElementById('steveChampTitle').textContent = `${era.icon} ${era.name}`;
+        document.getElementById('steveChampSub').textContent = era.sub;
+        document.getElementById('steveChampFrame').innerHTML = buildSteveMedia(era);
+        document.getElementById('steveChampionCard').classList.add('visible');
+
+        playH50Sfx('success');
+        const statusEl = document.getElementById('steveDuelSaveStatus');
+        statusEl.textContent = 'Guardando a tu Steve McGarrett favorito...';
+        const ok =
+          typeof saveDayAnswer === 'function'
+            ? await saveDayAnswer('dia-17-steve-supremo', 'Torneo Steve McGarrett Día 17', era.name)
+            : false;
+        statusEl.textContent = ok
+          ? `✓ “${era.name}” coronado en la nube.`
+          : `✓ “${era.name}” guardado en este navegador.`;
+      }
+
+      function renderSteveDuel() {
+        const arena = document.getElementById('steveDuelArena');
+        if (sChallenger >= STEVE_ERAS.length) {
+          showSteveChampion(STEVE_ERAS[sReigning]);
+          return;
+        }
+        arena.style.display = 'grid';
+        document.getElementById('steveChampionCard').classList.remove('visible');
+        document.getElementById('steveDuelLabel').textContent = `Duelo ${sRound} de ${STEVE_ERAS.length - 1} • Toca a tu favorito`;
+
+        const left = STEVE_ERAS[sReigning];
+        const right = STEVE_ERAS[sChallenger];
+
+        arena.innerHTML = `
+          <button type="button" class="steve-contender-card" id="pickLeftSteve">
+            <div class="steve-photo-box">${buildSteveMedia(left)}</div>
+            <strong style="font-family:'Cinzel', serif; font-size:1rem;">${left.name}</strong>
+            <span style="font-size:0.8rem; color:#94a3b8; line-height:1.45;">${left.sub}</span>
+          </button>
+
+          <div class="steve-vs-badge">VS</div>
+
+          <button type="button" class="steve-contender-card" id="pickRightSteve">
+            <div class="steve-photo-box">${buildSteveMedia(right)}</div>
+            <strong style="font-family:'Cinzel', serif; font-size:1rem;">${right.name}</strong>
+            <span style="font-size:0.8rem; color:#94a3b8; line-height:1.45;">${right.sub}</span>
+          </button>
+        `;
+
+        document.getElementById('pickLeftSteve').addEventListener('click', () => {
+          sChallenger++;
+          sRound++;
+          playH50Sfx('ping');
+          renderSteveDuel();
+        });
+
+        document.getElementById('pickRightSteve').addEventListener('click', () => {
+          sReigning = sChallenger;
+          sChallenger++;
+          sRound++;
+          playH50Sfx('ping');
+          renderSteveDuel();
+        });
+      }
+
+      function resetSteveDuel() {
+        sReigning = 0;
+        sChallenger = 1;
+        sRound = 1;
+        renderSteveDuel();
+      }
+
+      document.getElementById('restartSteveDuelBtn').addEventListener('click', resetSteveDuel);
+      document.getElementById('replaySteveDuelBtn').addEventListener('click', resetSteveDuel);
+
+      STEVE_ERAS.forEach((era) => {
+        probeAsset(era.candidates, (url) => {
+          era.imgUrl = url;
+          if (sChallenger < STEVE_ERAS.length) {
+            renderSteveDuel();
+          } else if (STEVE_ERAS[sReigning].id === era.id) {
+            document.getElementById('steveChampFrame').innerHTML = buildSteveMedia(era);
+          }
+        });
+      });
+
+      // =========================================================================
+      // ACTIVIDAD 03: SALA DE INTERROGATORIOS FIVE-0 (MCGARRETT vs DANNO)
+      // =========================================================================
+      const INTERR_SCENES = [
+        {
+          prompt: 'El sospechoso se niega a hablar y pide un abogado mientras sonríe confiado. Steve te mira esperando tu señal:',
+          steveTitle: '⚡ Táctica McGarrett (Sin rodeos)',
+          steveSub: 'Apagar la cámara dos segundos y hablarle mirándolo fijo a los ojos.',
+          steveReply: 'Steve asiente satisfecho: “Sabía que te iba a gustar trabajar a mi manera. El tipo ya empezó a sudar.”',
+          dannoTitle: '🗣️ Táctica Danno (Psicológica y sarcástica)',
+          dannoSub: 'Acorralarlo con ironía hasta que se contradiga solo.',
+          dannoReply: 'Danny aplaude: “¡Gracias! Por fin alguien con sentido común en esta isla que no tira gente de los tejados.”'
+        },
+        {
+          prompt: 'El fugitivo huye en moto por la costa de Oahu y el Camaro está encendido justo frente a ti:',
+          steveTitle: '🚘 Acelerar a fondo y tomar el atajo por la arena',
+          steveSub: 'Estilo SEAL: si hay camino, bien; si no, lo inventamos.',
+          steveReply: 'Steve sonríe mientras rugen los cilindros: “Agárrate, Manu. Danny se va a quejar toda la semana de la arena en el tapete.”',
+          dannoTitle: '📡 Coordinar bloqueo táctico con Chin y Kono',
+          dannoSub: 'Rodearlo limpio sin rayar la pintura del auto.',
+          dannoReply: 'Danny respira aliviado: “¡Maravilloso! Cero daños al coche y el arresto más limpio de la temporada.”'
+        },
+        {
+          prompt: 'Caso cerrado antes del atardecer. El equipo Five-0 pregunta cómo celebramos esta victoria en Honolulu:',
+          steveTitle: '🌊 Surf al atardecer y cena en el puesto de Kamekona',
+          steveSub: 'Brisa marina, risas y buenas historias junto al Pacífico.',
+          steveReply: 'Steve levanta su bebida: “Aloha, compañera. Esta isla siempre será tu casa.”',
+          dannoTitle: '🍟 Papas con queso, aire acondicionado y música a tope',
+          dannoSub: 'Cero arena en los zapatos y máxima comodidad.',
+          dannoReply: 'Danny sonríe triunfante: “Manu oficialmente es mi persona favorita de toda la unidad Five-0.”'
+        }
+      ];
+
+      let interrIdx = 0;
+      let steveStylePts = 0;
+      let dannoStylePts = 0;
+
+      function renderInterrogation() {
+        const sc = INTERR_SCENES[interrIdx];
+        document.getElementById('interrStepLabel').textContent = `ESCENA ${interrIdx + 1} DE ${INTERR_SCENES.length}`;
+        const badgeText =
+          steveStylePts > dannoStylePts
+            ? 'PERFIL: 100% ESTILO MCGARRETT ⚡'
+            : dannoStylePts > steveStylePts
+            ? 'PERFIL: DUPLA CON DANNO 🗣️'
+            : 'PERFIL: EQUILIBRIO FIVE-0 🛡️';
+        document.getElementById('interrStyleBadge').textContent = badgeText;
+        document.getElementById('interrPromptText').textContent = sc.prompt;
+
+        const grid = document.getElementById('interrChoicesGrid');
+        grid.innerHTML = `
+          <button type="button" class="interrogation-btn" id="chooseSteveTactic">
+            <strong>${sc.steveTitle}</strong>
+            <span>${sc.steveSub}</span>
+          </button>
+          <button type="button" class="interrogation-btn danno-style" id="chooseDannoTactic">
+            <strong>${sc.dannoTitle}</strong>
+            <span>${sc.dannoSub}</span>
+          </button>
+        `;
+
+        document.getElementById('chooseSteveTactic').addEventListener('click', () => {
+          steveStylePts++;
+          playH50Sfx('ping');
+          document.getElementById('interrOutcomeBox').innerHTML = `
+            <strong style="color:#67e8f9;">Reacción de Steve:</strong> ${sc.steveReply}
+            <div style="margin-top:8px;">
+              <button type="button" class="h50-chip-btn" id="nextInterrBtn">Siguiente escena →</button>
+            </div>
+          `;
+          document.getElementById('nextInterrBtn').addEventListener('click', () => {
+            interrIdx = (interrIdx + 1) % INTERR_SCENES.length;
+            renderInterrogation();
+          });
+        });
+
+        document.getElementById('chooseDannoTactic').addEventListener('click', () => {
+          dannoStylePts++;
+          playH50Sfx('ping');
+          document.getElementById('interrOutcomeBox').innerHTML = `
+            <strong style="color:#fde68a;">Reacción de Danny:</strong> ${sc.dannoReply}
+            <div style="margin-top:8px;">
+              <button type="button" class="h50-chip-btn" id="nextInterrBtn2">Siguiente escena →</button>
+            </div>
+          `;
+          document.getElementById('nextInterrBtn2').addEventListener('click', () => {
+            interrIdx = (interrIdx + 1) % INTERR_SCENES.length;
+            renderInterrogation();
+          });
+        });
+      }
+
+      document.getElementById('sendWarrantBtn').addEventListener('click', async () => {
+        const input = document.getElementById('five0WarrantInput');
+        const text = input.value.trim();
+        const statusEl = document.getElementById('warrantSaveStatus');
+        if (!text) {
+          input.focus();
+          return;
+        }
+        playH50Sfx('siren');
+        localStorage.setItem('d17_five0_warrant', text);
+        statusEl.textContent = 'Transmitiendo orden oficial por frecuencia Five-0...';
+
+        const ok =
+          typeof saveDayAnswer === 'function'
+            ? await saveDayAnswer('dia-17-orden-five0', 'Orden Oficial Five-0 Día 17', text)
+            : false;
+        statusEl.textContent = ok
+          ? '✓ Orden oficial sellada en la nube. Cumplimiento obligatorio bajo ley de Oahu.'
+          : '✓ Orden oficial guardada en este navegador.';
+      });
+
+      // =========================================================================
+      // ACTIVIDAD 04: ARCADE "PERSECUCIÓN EN LA COSTA DE HONOLULU"
+      // =========================================================================
+      const chCanvas = document.getElementById('oahuChaseCanvas');
+      const chCtx = chCanvas.getContext('2d');
+      let chRunning = false;
+      let chScore = 0;
+      let chCombo = 1;
+      let chTime = 25;
+      let chTargets = [];
+      let chPopups = [];
+      let chPings = [];
+      let chTimer = null;
+      let chSpawnAcc = 0;
+      let chLastTs = 0;
+
+      const CHASE_OBJECTS = [
+        { emoji: '🚤', pts: 15, good: true },
+        { emoji: '🚁', pts: 20, good: true },
+        { emoji: '💎', pts: 30, good: true },
+        { emoji: '🐢', pts: -15, good: false },
+        { emoji: '🏄', pts: -15, good: false }
+      ];
+
+      function resizeChaseCanvas() {
+        const rect = chCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        chCanvas.width = Math.max(280, rect.width) * dpr;
+        chCanvas.height = Math.max(290, rect.height) * dpr;
+        chCtx.setTransform(1, 0, 0, 1, 0, 0);
+        chCtx.scale(dpr, dpr);
+      }
+
+      function drawChaseIdle() {
+        const rect = chCanvas.getBoundingClientRect();
+        const w = rect.width || 620;
+        const h = rect.height || 330;
+        chCtx.clearRect(0, 0, w, h);
+        chCtx.fillStyle = '#ffffff';
+        chCtx.font = '700 18px Cinzel, serif';
+        chCtx.textAlign = 'center';
+        chCtx.fillText('Radar Táctico de Honolulu • Unidad Five-0', w / 2, h / 2 - 14);
+        chCtx.fillStyle = '#94a3b8';
+        chCtx.font = '500 13px Plus Jakarta Sans, sans-serif';
+        chCtx.fillText('Pulsa "Iniciar Persecución" y toca los fugitivos en el radar', w / 2, h / 2 + 14);
+      }
+
+      async function finishChase() {
+        chRunning = false;
+        clearInterval(chTimer);
+        const btn = document.getElementById('startChaseBtn');
+        btn.disabled = false;
+        btn.textContent = '↺ Repetir Persecución';
+
+        const rank =
+          chScore >= 250
+            ? 'Comandante Leyenda de Oahu 🏆🌺'
+            : chScore >= 130
+            ? 'Socia Oficial de Steve McGarrett 🛡️'
+            : 'Agente Destacada en Waikiki 🌊';
+
+        const statusEl = document.getElementById('chaseSaveStatus');
+        statusEl.textContent = `Operativo finalizado: ${chScore} pts • ${rank}. Guardando...`;
+        const ok =
+          typeof saveDayAnswer === 'function'
+            ? await saveDayAnswer('dia-17-persecucion-oahu', 'Persecución Honolulu Día 17', `${chScore} pts (${rank})`)
+            : false;
+        statusEl.textContent = ok
+          ? `✓ Récord (${chScore} pts • ${rank}) guardado en la nube.`
+          : `✓ Récord (${chScore} pts • ${rank}) guardado en este navegador.`;
+      }
+
+      function stepChase(ts) {
+        if (!chRunning) return;
+        const dt = Math.min(0.05, (ts - chLastTs) / 1000 || 0.016);
+        chLastTs = ts;
+
+        const rect = chCanvas.getBoundingClientRect();
+        const w = rect.width || 620;
+        const h = rect.height || 330;
+
+        chSpawnAcc += dt;
+        if (chSpawnAcc >= 0.58 && chTargets.length < 7) {
+          chSpawnAcc = 0;
+          const tpl = CHASE_OBJECTS[Math.floor(Math.random() * CHASE_OBJECTS.length)];
+          const fromLeft = Math.random() > 0.5;
+          chTargets.push({
+            ...tpl,
+            x: fromLeft ? -24 : w + 24,
+            y: 46 + Math.random() * (h - 92),
+            vx: (fromLeft ? 1 : -1) * (105 + Math.random() * 125),
+            r: 25
+          });
+        }
+
+        chCtx.clearRect(0, 0, w, h);
+
+        // Líneas de radar concéntricas
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        chCtx.save();
+        chCtx.strokeStyle = 'rgba(6, 182, 212, 0.16)';
+        chCtx.lineWidth = 1;
+        [55, 110, 165].forEach((rad) => {
+          chCtx.beginPath();
+          chCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+          chCtx.stroke();
+        });
+        const sweepAngle = (ts * 0.0022) % (Math.PI * 2);
+        chCtx.strokeStyle = 'rgba(56, 189, 248, 0.36)';
+        chCtx.lineWidth = 2;
+        chCtx.beginPath();
+        chCtx.moveTo(cx, cy);
+        chCtx.lineTo(cx + Math.cos(sweepAngle) * 220, cy + Math.sin(sweepAngle) * 220);
+        chCtx.stroke();
+        chCtx.restore();
+
+        // Objetivos
+        for (let i = chTargets.length - 1; i >= 0; i--) {
+          const tg = chTargets[i];
+          tg.x += tg.vx * dt;
+          if (tg.x < -50 || tg.x > w + 50) {
+            chTargets.splice(i, 1);
+            continue;
+          }
+          chCtx.save();
+          chCtx.beginPath();
+          chCtx.arc(tg.x, tg.y, tg.r, 0, Math.PI * 2);
+          chCtx.fillStyle = tg.good ? 'rgba(6, 182, 212, 0.18)' : 'rgba(251, 191, 36, 0.18)';
+          chCtx.fill();
+          chCtx.lineWidth = 2;
+          chCtx.strokeStyle = tg.good ? '#22d3ee' : '#fbbf24';
+          chCtx.stroke();
+
+          chCtx.font = '24px sans-serif';
+          chCtx.textAlign = 'center';
+          chCtx.textBaseline = 'middle';
+          chCtx.fillText(tg.emoji, tg.x, tg.y + 1);
+          chCtx.restore();
+        }
+
+        // Ondas de intercepción
+        for (let i = chPings.length - 1; i >= 0; i--) {
+          const p = chPings[i];
+          p.r += 95 * dt;
+          p.alpha -= 2.4 * dt;
+          if (p.alpha <= 0) {
+            chPings.splice(i, 1);
+            continue;
+          }
+          chCtx.save();
+          chCtx.globalAlpha = Math.max(0, p.alpha);
+          chCtx.strokeStyle = p.color;
+          chCtx.lineWidth = 2.2;
+          chCtx.beginPath();
+          chCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          chCtx.stroke();
+          chCtx.restore();
+        }
+
+        // Popups
+        for (let i = chPopups.length - 1; i >= 0; i--) {
+          const pop = chPopups[i];
+          pop.y -= 40 * dt;
+          pop.alpha -= 1.4 * dt;
+          if (pop.alpha <= 0) {
+            chPopups.splice(i, 1);
+            continue;
+          }
+          chCtx.save();
+          chCtx.globalAlpha = Math.max(0, pop.alpha);
+          chCtx.font = '700 15px Plus Jakarta Sans, sans-serif';
+          chCtx.fillStyle = pop.color;
+          chCtx.textAlign = 'center';
+          chCtx.fillText(pop.text, pop.x, pop.y);
+          chCtx.restore();
+        }
+
+        requestAnimationFrame(stepChase);
+      }
+
+      chCanvas.addEventListener('pointerdown', (e) => {
+        if (!chRunning) return;
+        const rect = chCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        chPings.push({ x: px, y: py, r: 10, color: '#22d3ee', alpha: 0.9 });
+
+        let hit = false;
+        for (let i = chTargets.length - 1; i >= 0; i--) {
+          const tg = chTargets[i];
+          if (Math.hypot(px - tg.x, py - tg.y) <= tg.r + 14) {
+            hit = true;
+            if (tg.good) {
+              const pts = Math.round(tg.pts * (1 + (chCombo - 1) * 0.25));
+              chScore += pts;
+              chCombo = Math.min(5, chCombo + 1);
+              playH50Sfx('ping');
+              chPopups.push({ x: tg.x, y: tg.y, text: `+${pts} 🚨`, color: '#67e8f9', alpha: 1 });
+            } else {
+              chScore = Math.max(0, chScore + tg.pts);
+              chCombo = 1;
+              playH50Sfx('bad');
+              chPopups.push({ x: tg.x, y: tg.y, text: '-15 ¡Civil!', color: '#f87171', alpha: 1 });
+            }
+            chTargets.splice(i, 1);
+            break;
+          }
+        }
+        if (!hit) chCombo = 1;
+
+        document.getElementById('chaseScoreHud').textContent = `Puntos: ${chScore}`;
+        document.getElementById('chaseComboHud').textContent = `Combo: x${chCombo}`;
+      });
+
+      document.getElementById('startChaseBtn').addEventListener('click', (e) => {
+        chScore = 0;
+        chCombo = 1;
+        chTime = 25;
+        chTargets = [];
+        chPopups = [];
+        chPings = [];
+        chRunning = true;
+        chLastTs = performance.now();
+        e.currentTarget.disabled = true;
+
+        document.getElementById('chaseScoreHud').textContent = 'Puntos: 0';
+        document.getElementById('chaseComboHud').textContent = 'Combo: x1';
+        document.getElementById('chaseTimeHud').textContent = 'Tiempo: 25s';
+        document.getElementById('chaseSaveStatus').textContent = '';
+
+        clearInterval(chTimer);
+        chTimer = setInterval(() => {
+          chTime--;
+          document.getElementById('chaseTimeHud').textContent = `Tiempo: ${chTime}s`;
+          if (chTime <= 0) finishChase();
+        }, 1000);
+
+        requestAnimationFrame(stepChase);
+      });
+
+      // =========================================================================
+      // ACTIVIDAD 05: PLACA OFICIAL FIVE-0 — AGENTE ESPECIAL MANU ∞
+      // =========================================================================
+      const BADGE_RANKS = ['AGENTE ESPECIAL', 'COMANDANTE VIP', 'DETECTIVE ELITE', 'SOCIA DE MCGARRETT'];
+      let selectedRank = BADGE_RANKS[0];
+
+      const rankRowEl = document.getElementById('rankChipsRow');
+      BADGE_RANKS.forEach((rank, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'h50-chip-btn' + (idx === 0 ? ' active' : '');
+        b.textContent = rank;
+        b.addEventListener('click', () => {
+          selectedRank = rank;
+          rankRowEl.querySelectorAll('.h50-chip-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          playH50Sfx('ping');
+          drawFive0Badge();
+        });
+        rankRowEl.appendChild(b);
+      });
+
+      const badgeCanvas = document.getElementById('five0BadgeCanvas');
+      const bgCtx = badgeCanvas.getContext('2d');
+
+      function drawFive0Badge() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = 310;
+        const h = 295;
+        badgeCanvas.width = w * dpr;
+        badgeCanvas.height = h * dpr;
+        bgCtx.setTransform(1, 0, 0, 1, 0, 0);
+        bgCtx.scale(dpr, dpr);
+
+        bgCtx.clearRect(0, 0, w, h);
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+
+        // Resplandor dorado detrás del escudo
+        const aura = bgCtx.createRadialGradient(cx, cy, 18, cx, cy, 132);
+        aura.addColorStop(0, 'rgba(251, 191, 36, 0.32)');
+        aura.addColorStop(0.65, 'rgba(6, 182, 212, 0.14)');
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        bgCtx.fillStyle = aura;
+        bgCtx.beginPath();
+        bgCtx.arc(cx, cy, 132, 0, Math.PI * 2);
+        bgCtx.fill();
+
+        // Forma del escudo policial metálico
+        bgCtx.save();
+        bgCtx.beginPath();
+        bgCtx.moveTo(cx, 24);
+        bgCtx.bezierCurveTo(cx + 42, 24, cx + 88, 36, cx + 102, 54);
+        bgCtx.bezierCurveTo(cx + 106, 152, cx + 72, 232, cx, 272);
+        bgCtx.bezierCurveTo(cx - 72, 232, cx - 106, 152, cx - 102, 54);
+        bgCtx.bezierCurveTo(cx - 88, 36, cx - 42, 24, cx, 24);
+        bgCtx.closePath();
+
+        const goldGrad = bgCtx.createLinearGradient(cx - 95, 24, cx + 95, 272);
+        goldGrad.addColorStop(0, '#fef08a');
+        goldGrad.addColorStop(0.35, '#f59e0b');
+        goldGrad.addColorStop(0.65, '#fde047');
+        goldGrad.addColorStop(1, '#92400e');
+        bgCtx.fillStyle = goldGrad;
+        bgCtx.shadowColor = 'rgba(251, 191, 36, 0.45)';
+        bgCtx.shadowBlur = 18;
+        bgCtx.fill();
+
+        bgCtx.lineWidth = 3;
+        bgCtx.strokeStyle = '#fffbeb';
+        bgCtx.stroke();
+
+        // Escudo interior azul marino
+        bgCtx.beginPath();
+        bgCtx.moveTo(cx, 38);
+        bgCtx.bezierCurveTo(cx + 35, 38, cx + 74, 48, cx + 86, 63);
+        bgCtx.bezierCurveTo(cx + 89, 146, cx + 60, 214, cx, 252);
+        bgCtx.bezierCurveTo(cx - 60, 214, cx - 89, 146, cx - 86, 63);
+        bgCtx.bezierCurveTo(cx - 74, 48, cx - 35, 38, cx, 38);
+        bgCtx.closePath();
+        bgCtx.fillStyle = '#07152b';
+        bgCtx.fill();
+        bgCtx.lineWidth = 2;
+        bgCtx.strokeStyle = '#38bdf8';
+        bgCtx.stroke();
+
+        // Textos grabados
+        bgCtx.shadowBlur = 0;
+        bgCtx.textAlign = 'center';
+
+        bgCtx.fillStyle = '#fde68a';
+        bgCtx.font = '700 11px Plus Jakarta Sans, sans-serif';
+        bgCtx.fillText('STATE OF HAWAII', cx, 72);
+
+        bgCtx.fillStyle = '#ffffff';
+        bgCtx.font = '900 22px Cinzel, serif';
+        bgCtx.fillText('FIVE-0', cx, 100);
+
+        // Banda central
+        bgCtx.fillStyle = 'rgba(6, 182, 212, 0.22)';
+        bgCtx.fillRect(cx - 72, 114, 144, 24);
+        bgCtx.fillStyle = '#67e8f9';
+        bgCtx.font = '700 10.5px Plus Jakarta Sans, sans-serif';
+        bgCtx.fillText(selectedRank, cx, 130);
+
+        const codename = (document.getElementById('badgeCodenameInput').value.trim() || 'AGENTE MANU ∞').slice(0, 22);
+        bgCtx.fillStyle = '#ffffff';
+        bgCtx.font = '700 14px Cinzel, serif';
+        bgCtx.fillText(codename, cx, 165);
+
+        const motto = (document.getElementById('badgeMottoInput').value.trim() || 'Aloha & Infinito ∞').slice(0, 30);
+        bgCtx.fillStyle = '#cbd5e1';
+        bgCtx.font = 'italic 12px Cormorant Garamond, serif';
+        bgCtx.fillText(`“${motto}”`, cx, 190);
+
+        bgCtx.fillStyle = '#fbbf24';
+        bgCtx.font = '700 12px Plus Jakarta Sans, sans-serif';
+        bgCtx.fillText('★ PLACA #050-∞ ★', cx, 224);
+        bgCtx.restore();
+      }
+
+      document.getElementById('badgeCodenameInput').addEventListener('input', drawFive0Badge);
+      document.getElementById('badgeMottoInput').addEventListener('input', drawFive0Badge);
+
+      document.getElementById('downloadBadgeBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'Placa-Five0-Manu.png';
+        link.href = badgeCanvas.toDataURL('image/png');
+        link.click();
+        playH50Sfx('success');
+      });
+
+      document.getElementById('saveBadgeBtn').addEventListener('click', async () => {
+        const codename = document.getElementById('badgeCodenameInput').value.trim() || 'AGENTE MANU ∞';
+        const motto = document.getElementById('badgeMottoInput').value.trim() || 'Aloha & Infinito ∞';
+        const payload = `${selectedRank} | ${codename} | "${motto}"`;
+        localStorage.setItem('d17_five0_badge', payload);
+
+        const statusEl = document.getElementById('badgeSaveStatus');
+        statusEl.textContent = 'Registrando placa oficial en Honolulu...';
+        playH50Sfx('success');
+
+        const ok =
+          typeof saveDayAnswer === 'function'
+            ? await saveDayAnswer('dia-17-placa-five0', 'Placa Oficial Five-0 Día 17', payload)
+            : false;
+        statusEl.textContent = ok
+          ? '✓ Placa Five-0 registrada en la nube.'
+          : '✓ Placa Five-0 guardada en este navegador.';
+      });
+
+      // =========================================================================
+      // INICIALIZACIÓN GENERAL
+      // =========================================================================
+      window.addEventListener('resize', () => {
+        resizeChaseCanvas();
+        if (!chRunning) drawChaseIdle();
+      });
+
+      renderSteveDuel();
+      renderInterrogation();
+      resizeChaseCanvas();
+      drawChaseIdle();
+      drawFive0Badge();
+    });
+  </script>
+</body>
+</html>
