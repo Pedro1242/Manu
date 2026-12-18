@@ -108,7 +108,8 @@ window.CALENDAR_NOTIFICATIONS = [
     message: 'Juega Supernaturaldle (4 modos), sintoniza la Rockola del Impala 67, protege el Círculo de Sal, usa el Detector EMF Nivel 5, desbloquea 8 logros y abre la Bóveda VHS.',
     link: 'dias/dia-15.html',
     linkText: 'Entrar al Día 15 →',
-    highlightDay: '15'
+    highlightDay: '15',
+    unlockAt: '2099-12-31T00:00:00-05:00' // Pausada mientras se suben los archivos del Día 15
   },
   {
     id: 'notif-2026-12-14-dia14',

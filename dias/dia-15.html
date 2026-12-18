@@ -1183,7 +1183,7 @@
     }
   </style>
 </head>
-<body>
+<body data-construction="true">
 
   <audio id="dayBgMusic" loop preload="none"></audio>
   <audio id="impalaAudioPlayer" preload="none"></audio>
@@ -1549,7 +1549,9 @@
       'use strict';
       if (document.body.classList.contains('is-under-construction')) return;
 
-      const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
+      const isPreviewMode =
+        new URLSearchParams(window.location.search).get('preview') === '1' ||
+        window.__MANU_TEST_MODE__ === true;
 
       // =========================================================================
       // 1. CATÁLOGOS: PERSONAJES (28), CLIPS 30s (5), LOGROS (8) Y CASETES (5)
