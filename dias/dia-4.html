@@ -111,6 +111,82 @@
       color: #7dd3fc;
     }
 
+    .ig-user-switch-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #1c1c1e;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ig-user-switch-chip:hover {
+      background: #2c2c2e;
+      border-color: #38bdf8;
+    }
+
+    .ig-who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0 6px;
+    }
+
+    .ig-who-card {
+      padding: 18px 12px;
+      border-radius: 18px;
+      border: 1.5px solid #2c2c2e;
+      background: #1c1c1e;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ig-who-card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      background: #242429;
+    }
+
+    .ig-who-card.manu:hover,
+    .ig-who-card.manu.active {
+      border-color: #f472b6;
+      background: rgba(244, 114, 182, 0.15);
+    }
+
+    .ig-who-card.pedro:hover,
+    .ig-who-card.pedro.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .ig-who-emoji {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .ig-who-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .ig-who-sub {
+      font-size: 0.72rem;
+      color: #a1a1aa;
+    }
+
     .ig-nav-actions {
       display: flex;
       align-items: center;
@@ -1270,6 +1346,10 @@
           </div>
 
           <div class="ig-nav-actions">
+            <button type="button" class="ig-user-switch-chip" id="igWhoSwitchBtn" title="Cambiar entre Manu y Pedro">
+              💖 Manu ⇄
+            </button>
+
             <button type="button" class="ig-nav-icon-btn" id="refreshIgBtn" title="Actualizar feed">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="23 4 23 10 17 10"></polyline>
@@ -1554,6 +1634,28 @@
     </div>
   </div>
 
+  <!-- MODAL SELECTOR DE IDENTIDAD SIN CONTRASEÑA (PEDRO / MANU) -->
+  <div class="ig-modal-backdrop" id="igWhoModalBackdrop">
+    <div class="ig-modal-card" style="text-align:center;">
+      <h3 class="ig-modal-title">¿Quién está entrando hoy? ✨</h3>
+      <p style="font-size:0.82rem; color:#a1a1aa; margin:0 0 6px; line-height:1.45;">
+        La cuenta sigue siendo <strong>pedro.y.manu</strong>, pero así sabemos quién publica, comenta y da ❤️.
+      </p>
+      <div class="ig-who-grid">
+        <button type="button" class="ig-who-card manu" data-who="Manu">
+          <span class="ig-who-emoji">💖</span>
+          <span class="ig-who-name">Soy Manu</span>
+          <span class="ig-who-sub">Publicar y dar ❤️ como Manu</span>
+        </button>
+        <button type="button" class="ig-who-card pedro" data-who="Pedro">
+          <span class="ig-who-emoji">💙</span>
+          <span class="ig-who-name">Soy Pedro</span>
+          <span class="ig-who-sub">Publicar y dar ❤️ como Pedro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- VISOR LIGHTBOX PANTALLA COMPLETA -->
   <div class="ig-lightbox-backdrop" id="igLightboxBackdrop">
     <button type="button" class="ig-lightbox-close" id="closeLightboxBtn" aria-label="Cerrar">✕</button>
@@ -1785,6 +1887,7 @@
       ];
 
       const LOCAL_IG_KEY = 'manu_insta_pro_2026';
+      const IG_IDENTITY_KEY = 'manu_ig_identity_v1';
       let igState = {
         avatarUrl: '',
         bio: 'Salchipapas, trayectos en ruta, música a todo volumen y los mejores momentos guardados aquí.',
@@ -1804,6 +1907,65 @@
         const cached = JSON.parse(localStorage.getItem(LOCAL_IG_KEY) || 'null');
         if (cached) igState = { ...igState, ...cached };
       } catch (e) {}
+
+      let chosenIdentity = '';
+      try {
+        chosenIdentity = localStorage.getItem(IG_IDENTITY_KEY) || '';
+      } catch (e) {}
+      if (chosenIdentity === 'Pedro' || chosenIdentity === 'Manu') {
+        igState.commentAuthor = chosenIdentity;
+      }
+
+      const igWhoModalBackdrop = document.getElementById('igWhoModalBackdrop');
+      const igWhoSwitchBtn = document.getElementById('igWhoSwitchBtn');
+
+      function updateIdentityUI() {
+        const who = igState.commentAuthor === 'Pedro' ? 'Pedro' : 'Manu';
+        if (igWhoSwitchBtn) {
+          igWhoSwitchBtn.textContent = who === 'Pedro' ? '💙 Pedro ⇄' : '💖 Manu ⇄';
+        }
+        document.querySelectorAll('.ig-author-pill').forEach((p) => {
+          p.textContent = who;
+        });
+        document.querySelectorAll('.ig-who-card').forEach((card) => {
+          card.classList.toggle('active', card.dataset.who === who);
+        });
+      }
+
+      function setActiveIdentity(who) {
+        const clean = who === 'Pedro' ? 'Pedro' : 'Manu';
+        chosenIdentity = clean;
+        igState.commentAuthor = clean;
+        try { localStorage.setItem(IG_IDENTITY_KEY, clean); } catch (e) {}
+        persistLocalIg();
+        updateIdentityUI();
+        if (igWhoModalBackdrop) igWhoModalBackdrop.classList.remove('open');
+        renderMainView();
+      }
+
+      if (igWhoSwitchBtn) {
+        igWhoSwitchBtn.addEventListener('click', () => {
+          updateIdentityUI();
+          igWhoModalBackdrop.classList.add('open');
+        });
+      }
+
+      document.querySelectorAll('.ig-who-card').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveIdentity(btn.dataset.who));
+      });
+
+      if (igWhoModalBackdrop) {
+        igWhoModalBackdrop.addEventListener('click', (e) => {
+          if (e.target === igWhoModalBackdrop && chosenIdentity) {
+            igWhoModalBackdrop.classList.remove('open');
+          }
+        });
+      }
+
+      updateIdentityUI();
+      if (!chosenIdentity && igWhoModalBackdrop) {
+        setTimeout(() => igWhoModalBackdrop.classList.add('open'), 450);
+      }
 
       function persistLocalIg() {
         try {
@@ -1893,7 +2055,7 @@
       }
 
       async function syncInteractionToCloud(postId) {
-        const entry = igState.interactions[postId] || { likes: 1, comments: [] };
+        const entry = igState.interactions[postId] || { likes: 0, likedBy: [], comments: [] };
         persistLocalIg();
         try {
           await fetch(API_URL, {
@@ -1903,18 +2065,39 @@
               action: 'saveInstaInteraction',
               postId: postId,
               likes: entry.likes,
+              likedBy: Array.isArray(entry.likedBy) ? entry.likedBy : [],
               comments: entry.comments
             })
           });
         } catch (e) {}
       }
 
+      function formatLikedByHtml(inter) {
+        const list = Array.isArray(inter.likedBy) ? inter.likedBy.filter(Boolean) : [];
+        if (list.length >= 2) {
+          return `Les gusta a <strong>${list[0]}</strong> y <strong>${list[1]}</strong> ❤️`;
+        }
+        if (list.length === 1) {
+          return `Le gusta a <strong>${list[0]}</strong> ❤️`;
+        }
+        if ((inter.likes || 0) > 0) {
+          return `<strong>${inter.likes}</strong> Me gusta ❤️`;
+        }
+        return `<span style="color:#8e8e8e;">Sé el primero en dar ❤️</span>`;
+      }
+
       function buildPostElement(post) {
         if (!igState.interactions[post.id]) {
-          igState.interactions[post.id] = { likes: 1, likedByMe: false, comments: [] };
+          igState.interactions[post.id] = { likes: 0, likedBy: [], comments: [] };
         }
         const inter = igState.interactions[post.id];
+        if (!Array.isArray(inter.likedBy)) inter.likedBy = [];
+        const currentUser = igState.commentAuthor === 'Pedro' ? 'Pedro' : 'Manu';
+        const likedByCurrentUser = inter.likedBy.includes(currentUser);
         const isSaved = (igState.savedIds || []).includes(post.id);
+
+        const authorMeta = post.author ? `Publicado por ${post.author}` : '';
+        const placeText = [authorMeta, post.location || (!authorMeta ? 'Recuerdo guardado ✨' : '')].filter(Boolean).join(' • ');
 
         const article = document.createElement('article');
         article.className = 'ig-post';
@@ -1931,7 +2114,7 @@
                     <path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"></path>
                   </svg>
                 </span>
-                <span class="ig-post-place">${post.location || 'Recuerdo guardado ✨'}</span>
+                <span class="ig-post-place">${placeText}</span>
               </div>
             </div>
             <button type="button" class="ig-more-btn" aria-label="Más opciones">•••</button>
@@ -1945,7 +2128,7 @@
             <div class="ig-action-icons">
               <div class="ig-action-left">
                 <button type="button" class="ig-svg-btn like-btn" aria-label="Me gusta">
-                  ${inter.likedByMe
+                  ${likedByCurrentUser
                     ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="#ff3040"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
                     : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'}
                 </button>
@@ -1964,7 +2147,7 @@
             </div>
 
             <div class="ig-liked-by">
-              Les gusta a <strong>manu</strong> y <strong>${inter.likes} más</strong>
+              ${formatLikedByHtml(inter)}
             </div>
 
             <div class="ig-post-caption">
@@ -2036,21 +2219,32 @@
         const likedByLine = article.querySelector('.ig-liked-by');
 
         function handleLike(forceLike) {
-          if (forceLike && inter.likedByMe) {
+          const who = igState.commentAuthor === 'Pedro' ? 'Pedro' : 'Manu';
+          if (!Array.isArray(inter.likedBy)) inter.likedBy = [];
+          const alreadyLiked = inter.likedBy.includes(who);
+
+          if (forceLike && alreadyLiked) {
             heartPop.classList.add('active');
             setTimeout(() => heartPop.classList.remove('active'), 600);
             return;
           }
-          inter.likedByMe = forceLike ? true : !inter.likedByMe;
-          inter.likes = Math.max(1, inter.likes + (inter.likedByMe ? 1 : -1));
-          likeBtn.innerHTML = inter.likedByMe
+
+          if (alreadyLiked && !forceLike) {
+            inter.likedBy = inter.likedBy.filter((u) => u !== who);
+          } else if (!alreadyLiked) {
+            inter.likedBy.push(who);
+          }
+
+          const nowLiked = inter.likedBy.includes(who);
+          inter.likes = inter.likedBy.length;
+          likeBtn.innerHTML = nowLiked
             ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="#ff3040"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
             : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
-          likedByLine.innerHTML = `Les gusta a <strong>manu</strong> y <strong>${inter.likes} más</strong>`;
-          if (inter.likedByMe) {
+          likedByLine.innerHTML = formatLikedByHtml(inter);
+          if (nowLiked) {
             heartPop.classList.add('active');
             setTimeout(() => heartPop.classList.remove('active'), 600);
-            pushActivity(`${igState.commentAuthor} le dio ❤️ a "${post.location || 'un recuerdo'}"`);
+            pushActivity(`${who} le dio ❤️ a "${post.location || 'un recuerdo'}"`);
           }
           syncInteractionToCloud(post.id);
         }
@@ -2119,11 +2313,8 @@
         const authorPill = form.querySelector('.ig-author-pill');
 
         authorPill.addEventListener('click', () => {
-          igState.commentAuthor = igState.commentAuthor === 'Manu' ? 'Pedro' : 'Manu';
-          document.querySelectorAll('.ig-author-pill').forEach(p => {
-            p.textContent = igState.commentAuthor;
-          });
-          persistLocalIg();
+          updateIdentityUI();
+          igWhoModalBackdrop.classList.add('open');
         });
 
         article.querySelector('.comment-focus-btn').addEventListener('click', () => input.focus());
@@ -2679,7 +2870,8 @@
               mimeType: prepared.mimeType,
               fileName: pendingFile.name,
               caption: caption,
-              location: location
+              location: location,
+              author: igState.commentAuthor
             })
           });
           const data = await res.json();
@@ -2691,7 +2883,11 @@
             );
           }
 
-          igState.drivePosts.unshift({ ...data.post, location: data.post.location || location });
+          igState.drivePosts.unshift({
+            ...data.post,
+            location: data.post.location || location,
+            author: data.post.author || igState.commentAuthor
+          });
           pushActivity(`${igState.commentAuthor} publicó un nuevo recuerdo (${location}) 📸`);
           renderHeaderAndMeta();
           renderHighlightsRow();
@@ -2747,11 +2943,12 @@
           if (Array.isArray(cloud.posts)) igState.drivePosts = cloud.posts;
           if (cloud.interactions) {
             Object.keys(cloud.interactions).forEach((pid) => {
-              const prev = igState.interactions[pid] || { likedByMe: false };
+              const cloudInter = cloud.interactions[pid] || {};
+              const likedBy = Array.isArray(cloudInter.likedBy) ? cloudInter.likedBy : [];
               igState.interactions[pid] = {
-                likes: Math.max(1, cloud.interactions[pid].likes || 1),
-                likedByMe: prev.likedByMe,
-                comments: cloud.interactions[pid].comments || []
+                likes: likedBy.length > 0 ? likedBy.length : (cloudInter.likes || 0),
+                likedBy: likedBy,
+                comments: cloudInter.comments || []
               };
             });
           }
