@@ -1,24 +1,77 @@
 // ================= GUARDIA DE DÍA EN CONSTRUCCIÓN / SELLADO =================
 (function initDayConstructionGuard() {
-  const isPreview = new URLSearchParams(window.location.search).get('preview') === '1';
-  if (isPreview) return;
+  const params = new URLSearchParams(window.location.search);
+  const isPreview = params.get('preview') === '1';
+  const forceShowGate = params.get('showgate') === '1';
+  const isDevMode =
+    window.__MANU_TEST_MODE__ === true ||
+    Boolean(window.ManuAuth && typeof window.ManuAuth.isTestMode === 'function' && window.ManuAuth.isTestMode());
+
+  // En Modo Dev o ?preview=1 se salta el bloqueo automáticamente (salvo ?showgate=1 para probar la pantalla)
+  if ((isPreview || isDevMode) && !forceShowGate) return;
 
   const match = window.location.pathname.match(/\/(nov-(\d+)|dia-(\d+))\.html$/i);
-  if (!match) return;
+  if (!match && !forceShowGate) return;
 
   let unlockDate = null;
-  if (match[2]) {
+  if (match && match[2]) {
     const dayNum = String(match[2]).padStart(2, '0');
     unlockDate = new Date(`2026-11-${dayNum}T10:00:00-05:00`);
-  } else if (match[3]) {
+  } else if (match && match[3]) {
     const dayNum = String(match[3]).padStart(2, '0');
     unlockDate = new Date(`2026-12-${dayNum}T10:00:00-05:00`);
   }
 
   const forcedConstruction = document.body?.dataset?.construction === 'true';
-  const isLockedByDate = unlockDate && new Date() < unlockDate;
+  const isLockedByDate = Boolean(unlockDate && new Date() < unlockDate);
 
-  if (!forcedConstruction && !isLockedByDate) return;
+  if (!forcedConstruction && !isLockedByDate && !forceShowGate) return;
+
+  const CONSTRUCTION_GUARDS = {
+    gojo: {
+      themeClass: 'theme-gojo',
+      imgSrc: '../assets/img/satoru-man1.png',
+      imgAlt: 'Satoru Gojo avisando que la página está en construcción',
+      badge: 'Satoru Gojo • Zona en Construcción',
+      title: '¡Alto ahí, Manu! Esta página aún está en construcción 🚧',
+      text: 'Pedro me dejó cuidando esta entrada con mi banderín de Tokio porque todavía está preparando los últimos detalles de este capítulo. ¡Vuelve cuando llegue su día!',
+      symbol: '∞'
+    },
+    thor: {
+      themeClass: 'theme-thor',
+      imgSrc: '../assets/img/thor/thor-chibi.png',
+      imgAlt: 'Thor custodiando el portal con Mjölnir',
+      badge: 'Thor • Portal de Asgard Sellado',
+      title: '¡Alto ahí, Manu! Ni siquiera con Mjölnir se abre todavía ⚡',
+      text: 'Pedro me dejó custodiando este portal con mi martillo porque todavía está forjando los últimos detalles de este capítulo. ¡Vuelve cuando llegue la hora y lo abrimos con trueno!',
+      symbol: '⚡'
+    }
+  };
+
+  function resolveGuardKey() {
+    const forcedGuard = String(params.get('guard') || '').trim().toLowerCase();
+    if (forcedGuard && CONSTRUCTION_GUARDS[forcedGuard]) return forcedGuard;
+
+    if (window.IndexThemes && typeof window.IndexThemes.getActiveTheme === 'function') {
+      const active = window.IndexThemes.getActiveTheme();
+      if (active && active.id && CONSTRUCTION_GUARDS[active.id]) return active.id;
+    }
+
+    const domTheme = String(document.documentElement?.dataset?.indexTheme || '').trim().toLowerCase();
+    if (domTheme && CONSTRUCTION_GUARDS[domTheme]) return domTheme;
+
+    try {
+      const saved = String(localStorage.getItem('manu_active_theme_id_v1') || '').trim().toLowerCase();
+      if (saved && CONSTRUCTION_GUARDS[saved]) return saved;
+    } catch (e) {}
+
+    return 'gojo';
+  }
+
+  const guard = CONSTRUCTION_GUARDS[resolveGuardKey()] || CONSTRUCTION_GUARDS.gojo;
+  const backHref = typeof window.withSiteVersion === 'function'
+    ? window.withSiteVersion('../index.html?calendario=1')
+    : '../index.html?calendario=1';
 
   document.body.classList.add('is-under-construction');
 
@@ -30,25 +83,25 @@
   }
 
   const gate = document.createElement('div');
-  gate.className = 'construction-gate';
+  gate.className = `construction-gate ${guard.themeClass}`;
   gate.setAttribute('role', 'dialog');
   gate.setAttribute('aria-modal', 'true');
   gate.innerHTML = `
     <div class="construction-stage">
       <img
-        src="../assets/img/satoru-man1.png"
-        alt="Satoru Gojo avisando que la página está en construcción"
+        src="${guard.imgSrc}"
+        alt="${guard.imgAlt}"
         class="satoru-full-figure"
       />
       <div class="construction-bubble">
-        <span class="construction-badge">Satoru Gojo • Zona en Construcción</span>
-        <h1 class="construction-title">¡Alto ahí, Manu! Esta página aún está en construcción 🚧</h1>
+        <span class="construction-badge">${guard.badge}</span>
+        <h1 class="construction-title">${guard.title}</h1>
         <p class="construction-text">
-          Pedro me dejó cuidando esta entrada con mi banderín de Tokio porque todavía está preparando los últimos detalles de este capítulo. ¡Vuelve cuando llegue su día!
+          ${guard.text}
         </p>
         <div class="construction-countdown" id="constructionTimer" style="display:none;"></div>
         <br />
-        <a href="../index.html?calendario=1" class="construction-back-btn">← Volver al calendario</a>
+        <a href="${backHref}" class="construction-back-btn">← Volver al calendario</a>
       </div>
     </div>
   `;
@@ -70,7 +123,7 @@
       const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const m = Math.floor((diff / (1000 * 60)) % 60);
       const s = Math.floor((diff / 1000) % 60);
-      timerEl.textContent = `Se abre en ${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s ∞`;
+      timerEl.textContent = `Se abre en ${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s ${guard.symbol}`;
     };
 
     updateTimer();

@@ -719,6 +719,58 @@ body.is-under-construction .sound-orb {
   box-shadow: 0 0 26px rgba(168, 85, 247, 0.55);
 }
 
+/* Variante Asgard / Thor cuando el tema activo es Thor */
+.construction-gate.theme-thor {
+  align-items: center;
+  padding: 24px 20px;
+  background:
+    radial-gradient(circle at 28% 35%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 75% 65%, rgba(245, 158, 11, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 50% 35%, rgba(12, 26, 58, 0.92), rgba(3, 7, 18, 0.97));
+}
+
+.construction-gate.theme-thor .satoru-full-figure {
+  height: min(56vh, 410px);
+  filter:
+    drop-shadow(0 18px 34px rgba(0, 0, 0, 0.82))
+    drop-shadow(0 0 26px rgba(96, 165, 250, 0.45))
+    drop-shadow(0 0 42px rgba(245, 158, 11, 0.22));
+}
+
+.construction-gate.theme-thor .construction-bubble {
+  margin-bottom: 0;
+  background: linear-gradient(155deg, rgba(10, 24, 54, 0.95), rgba(30, 18, 12, 0.95));
+  border-color: rgba(250, 204, 21, 0.65);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.78),
+    0 0 34px rgba(56, 189, 248, 0.28),
+    0 0 18px rgba(245, 158, 11, 0.22);
+}
+
+.construction-gate.theme-thor .construction-bubble::before {
+  background: rgba(14, 24, 50, 0.96);
+  border-left-color: rgba(250, 204, 21, 0.65);
+  border-bottom-color: rgba(250, 204, 21, 0.65);
+}
+
+.construction-gate.theme-thor .construction-badge {
+  color: #facc15;
+}
+
+.construction-gate.theme-thor .construction-countdown {
+  border-color: rgba(250, 204, 21, 0.48);
+  color: #fef08a;
+}
+
+.construction-gate.theme-thor .construction-back-btn {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.42), rgba(245, 158, 11, 0.42));
+  border-color: rgba(250, 204, 21, 0.7);
+}
+
+.construction-gate.theme-thor .construction-back-btn:hover {
+  box-shadow: 0 0 26px rgba(250, 204, 21, 0.48);
+}
+
 @keyframes satoruIdleFloat {
   0% { transform: translateY(0); }
   100% { transform: translateY(-8px); }
@@ -751,8 +803,17 @@ body.is-under-construction .sound-orb {
     border-bottom: 1.5px solid rgba(56, 189, 248, 0.65);
   }
 
+  .construction-gate.theme-thor .construction-bubble::before {
+    border-right-color: rgba(250, 204, 21, 0.65);
+    border-bottom-color: rgba(250, 204, 21, 0.65);
+  }
+
   .satoru-full-figure {
     height: min(44vh, 330px);
+  }
+
+  .construction-gate.theme-thor .satoru-full-figure {
+    height: min(36vh, 260px);
   }
 }
 
