@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>29 de Noviembre • Señal de Vida ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -416,17 +416,168 @@
       background: rgba(56, 189, 248, 0.32);
     }
 
+    /* Selector de dificultad + acciones de juego y aura */
+    .game-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .game-diff-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(6, 10, 24, 0.78);
+      color: #cbd5e1;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .game-diff-btn.active {
+      border-color: var(--aura-accent);
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+      box-shadow: 0 0 14px var(--aura-glow);
+    }
+
+    .overlay-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .game-action-btn {
+      touch-action: manipulation;
+    }
+
+    .game-action-btn.secondary {
+      border-color: rgba(192, 132, 252, 0.65);
+      background: rgba(168, 85, 247, 0.18);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.26);
+    }
+
+    .game-action-btn.secondary:hover {
+      box-shadow: 0 0 26px rgba(192, 132, 252, 0.5);
+    }
+
+    .aura-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .download-aura-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 180, 254, 0.65);
+      background: rgba(168, 85, 247, 0.2);
+      color: #f5d0fe;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.25s ease;
+    }
+
+    .download-aura-btn:hover {
+      background: rgba(168, 85, 247, 0.36);
+    }
+
+    /* Foto clicable + Visor Lightbox */
+    .nov29-photo-card .landscape-frame {
+      cursor: zoom-in;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .nov29-photo-card .landscape-frame:hover {
+      transform: translateY(-3px) scale(1.012);
+    }
+
+    .nov29-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(3, 6, 16, 0.93);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 16px;
+    }
+
+    .nov29-lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .nov29-lightbox-backdrop img {
+      max-width: 94vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+
+    .nov29-lightbox-caption {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      text-align: center;
+      max-width: 520px;
+    }
+
+    .nov29-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
     @media (max-width: 600px) {
+      .top-return-bar {
+        padding-left: 48px;
+      }
+
       .nov29-letter-card {
         padding: 26px 20px;
       }
 
       .signal-game-section {
-        padding: 22px 16px;
+        padding: 22px 14px;
       }
 
       .game-arena-wrapper {
         height: 330px;
+      }
+
+      .hud-pill {
+        padding: 8px 6px;
+      }
+
+      .hud-pill strong {
+        font-size: 1rem;
+      }
+
+      .game-action-btn {
+        padding: 11px 18px;
+        font-size: 0.86rem;
       }
     }
   </style>
@@ -506,7 +657,7 @@
     </article>
 
     <!-- MINI-JUEGO INTERACTIVO -->
-    <section class="signal-game-section" id="signalGameSection" aria-label="Mini-juego Mandando una Señal">
+    <section class="signal-game-section" id="signalGameSection" data-no-gojo="1" aria-label="Mini-juego Mandando una Señal">
       <div class="game-header">
         <span class="game-badge">🎮 Mini-Juego • Conexión a la Distancia</span>
         <h2 class="game-title">Atrapa las 15 Señales de Vida</h2>
@@ -515,9 +666,15 @@
         </p>
       </div>
 
+      <div class="game-mode-bar" id="gameDiffBar" aria-label="Dificultad del juego">
+        <button type="button" class="game-diff-btn" data-diff="relaxed">🌙 Relajado</button>
+        <button type="button" class="game-diff-btn active" data-diff="normal">✨ Normal</button>
+        <button type="button" class="game-diff-btn" data-diff="storm">☄️ Lluvia de Estrellas</button>
+      </div>
+
       <div class="game-hud">
         <div class="hud-pill">
-          <span>Señales</span>
+          <span id="hudPrimaryLabel">Señales</span>
           <strong id="hudSignals">0 / 15</strong>
         </div>
         <div class="hud-pill">
@@ -550,7 +707,10 @@
             <span class="legend-pill">🟣 Señal ∞ +30</span>
             <span class="legend-pill">💤 Sueño (esquívalo)</span>
           </div>
-          <button type="button" class="game-action-btn" id="startGameBtn">Iniciar misión ✨</button>
+          <div class="overlay-actions-row">
+            <button type="button" class="game-action-btn" id="startGameBtn">Iniciar misión (15) ✨</button>
+            <button type="button" class="game-action-btn secondary" id="startInfiniteBtn">Modo Infinito (30s) ∞</button>
+          </div>
         </div>
       </div>
 
@@ -570,9 +730,14 @@
           <p class="aura-meaning-text" id="auraMeaningText">
             Toca un color para ver cómo transforma la energía de tu orbe.
           </p>
-          <button type="button" class="apply-aura-btn" id="applyAuraToStoryBtn">
-            Usar este color en mi Pista 02 ↓
-          </button>
+          <div class="aura-actions-row">
+            <button type="button" class="apply-aura-btn" id="applyAuraToStoryBtn">
+              Usar este color en mi Pista 02 ↓
+            </button>
+            <button type="button" class="download-aura-btn" id="downloadAuraCardBtn">
+              ⬇ Descargar Tarjeta de Aura PNG
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -580,6 +745,13 @@
     <!-- PREGUNTA DEL DÍA PARA EL CUENTO FINAL -->
     <div id="dailyQuestionBox" data-day-id="nov-29"></div>
   </main>
+
+  <!-- VISOR LIGHTBOX PARA FOTO DEL RECUERDO -->
+  <div class="nov29-lightbox-backdrop" id="nov29Lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="nov29-lightbox-close" id="nov29LightboxClose" aria-label="Cerrar">✕</button>
+    <img id="nov29LightboxImg" src="" alt="Recuerdo ampliado" />
+    <div class="nov29-lightbox-caption" id="nov29LightboxCaption"></div>
+  </div>
 
   <script defer src="../js/particles.js?v=3"></script>
   <script defer src="../js/index-themes.js?v=4"></script>
@@ -628,6 +800,7 @@
 
     function removeUnlockListeners() {
       document.removeEventListener('click', startDayMusic);
+      document.removeEventListener('pointerdown', startDayMusic);
       document.removeEventListener('touchstart', startDayMusic);
       document.removeEventListener('keydown', startDayMusic);
     }
@@ -639,6 +812,7 @@
 
     window.addEventListener('DOMContentLoaded', () => startDayMusic());
     document.addEventListener('click', startDayMusic);
+    document.addEventListener('pointerdown', startDayMusic);
     document.addEventListener('touchstart', startDayMusic, { passive: true });
     document.addEventListener('keydown', startDayMusic);
 
@@ -665,9 +839,12 @@
     const ctx = canvas.getContext('2d');
     const gameOverlay = document.getElementById('gameOverlay');
     const startGameBtn = document.getElementById('startGameBtn');
+    const startInfiniteBtn = document.getElementById('startInfiniteBtn');
+    const gameDiffBar = document.getElementById('gameDiffBar');
     const overlayIcon = document.getElementById('overlayIcon');
     const overlayHeading = document.getElementById('overlayHeading');
     const overlayDesc = document.getElementById('overlayDesc');
+    const hudPrimaryLabel = document.getElementById('hudPrimaryLabel');
     const hudSignals = document.getElementById('hudSignals');
     const hudScore = document.getElementById('hudScore');
     const hudBest = document.getElementById('hudBest');
@@ -676,7 +853,15 @@
     const unlockedRewardBox = document.getElementById('unlockedRewardBox');
 
     const BEST_SCORE_KEY = 'manu_nov29_best_score';
+    const UNLOCKED_KEY = 'manu_nov29_unlocked_v1';
     const TARGET_SIGNALS = 15;
+    const INFINITE_DURATION = 30;
+
+    const DIFF_PRESETS = {
+      relaxed: { label: 'Relajado', speedMult: 0.78, spawnBase: 0.96, sleepChance: 0.14 },
+      normal:  { label: 'Normal',   speedMult: 1.0,  spawnBase: 0.80, sleepChance: 0.22 },
+      storm:   { label: 'Lluvia de Estrellas', speedMult: 1.32, spawnBase: 0.56, sleepChance: 0.26 }
+    };
 
     const WHISPERS = [
       '✨ ¡Primera señal recibida! La conexión empieza a brillar...',
@@ -689,15 +874,80 @@
     let bestScore = Number(localStorage.getItem(BEST_SCORE_KEY) || 0);
     hudBest.textContent = bestScore;
 
+    let currentDiff = 'normal';
+    let currentMode = 'mission'; // 'mission' | 'infinite'
     let gameRunning = false;
     let signalsCaught = 0;
+    let maxComboReached = 1;
     let score = 0;
     let combo = 1;
-    let rewardUnlocked = false;
+    let timeLeft = INFINITE_DURATION;
+    let rewardUnlocked = localStorage.getItem(UNLOCKED_KEY) === '1';
     let items = [];
     let bursts = [];
+    let radarRings = [];
+    let trailPoints = [];
+    let bgStars = [];
+    let shakeTimer = 0;
     let spawnTimer = 0;
     let lastTime = 0;
+    let canvasW = 600;
+    let canvasH = 370;
+
+    // Si ya desbloqueó la sorpresa antes, mantenerla accesible
+    if (rewardUnlocked) {
+      unlockedRewardBox.classList.add('visible');
+    }
+
+    // Sintetizador suave de efectos (Web Audio API)
+    let sfxCtx = null;
+    function getSfxCtx() {
+      try {
+        if (!sfxCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) sfxCtx = new AC();
+        }
+        if (sfxCtx && sfxCtx.state === 'suspended') sfxCtx.resume();
+      } catch {}
+      return sfxCtx;
+    }
+
+    function playTone(freq, duration, type, volume, delay = 0) {
+      const ac = getSfxCtx();
+      if (!ac) return;
+      try {
+        const now = ac.currentTime + delay;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch {}
+    }
+
+    function playSignalSfx(kind, curCombo) {
+      const step = Math.min(5, curCombo || 1) - 1;
+      if (kind === 'sleep') {
+        playTone(170, 0.22, 'triangle', 0.08, 0);
+        playTone(125, 0.24, 'sine', 0.07, 0.07);
+      } else if (kind === 'purple') {
+        playTone(587 + step * 40, 0.16, 'sine', 0.09, 0);
+        playTone(880 + step * 50, 0.24, 'triangle', 0.08, 0.06);
+      } else if (kind === 'win') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          playTone(f, 0.28, 'sine', 0.09, idx * 0.08);
+        });
+      } else {
+        const base = kind === 'red' ? 493.88 : 440;
+        playTone(base + step * 55, 0.15, 'sine', 0.085, 0);
+      }
+    }
 
     const collector = {
       x: 0,
@@ -708,16 +958,38 @@
       active: false
     };
 
+    function seedBgStars() {
+      bgStars = [];
+      for (let i = 0; i < 42; i++) {
+        bgStars.push({
+          x: Math.random() * canvasW,
+          y: Math.random() * canvasH,
+          r: 0.7 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+          speed: 1.2 + Math.random() * 2.2
+        });
+      }
+    }
+
     function resizeGameCanvas() {
       const rect = canvas.parentElement.getBoundingClientRect();
+      canvasW = Math.max(240, rect.width);
+      canvasH = Math.max(220, rect.height);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+      canvas.width = canvasW * dpr;
+      canvas.height = canvasH * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      seedBgStars();
+
       if (!collector.active) {
-        collector.x = rect.width / 2;
-        collector.y = rect.height * 0.72;
+        collector.x = canvasW / 2;
+        collector.y = canvasH * 0.72;
+        collector.targetX = collector.x;
+        collector.targetY = collector.y;
+      } else {
+        collector.x = Math.min(canvasW - 24, Math.max(24, collector.x));
+        collector.y = Math.min(canvasH - 24, Math.max(24, collector.y));
         collector.targetX = collector.x;
         collector.targetY = collector.y;
       }
@@ -726,35 +998,50 @@
     window.addEventListener('resize', resizeGameCanvas);
     resizeGameCanvas();
 
+    if (gameDiffBar) {
+      gameDiffBar.querySelectorAll('.game-diff-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentDiff = btn.dataset.diff || 'normal';
+          gameDiffBar.querySelectorAll('.game-diff-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (!gameRunning) {
+            const p = DIFF_PRESETS[currentDiff] || DIFF_PRESETS.normal;
+            gameWhisper.textContent = `Dificultad seleccionada: ${p.label} ✨`;
+          }
+        });
+      });
+    }
+
     function spawnItem() {
-      const rect = canvas.parentElement.getBoundingClientRect();
+      const preset = DIFF_PRESETS[currentDiff] || DIFF_PRESETS.normal;
       const roll = Math.random();
       let type = 'blue';
 
-      if (roll < 0.22) type = 'sleep';
-      else if (roll < 0.42) type = 'purple';
-      else if (roll < 0.70) type = 'red';
+      if (roll < preset.sleepChance) type = 'sleep';
+      else if (roll < preset.sleepChance + 0.22) type = 'purple';
+      else if (roll < preset.sleepChance + 0.50) type = 'red';
 
       const configs = {
-        blue: { color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.75)', points: 10, radius: 17, symbol: '✦' },
-        red: { color: '#fb7185', glow: 'rgba(244, 63, 94, 0.75)', points: 15, radius: 17, symbol: '✦' },
+        blue:   { color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.75)', points: 10, radius: 17, symbol: '✦' },
+        red:    { color: '#fb7185', glow: 'rgba(244, 63, 94, 0.75)',  points: 15, radius: 17, symbol: '✦' },
         purple: { color: '#c084fc', glow: 'rgba(168, 85, 247, 0.85)', points: 30, radius: 20, symbol: '∞' },
-        sleep: { color: '#94a3b8', glow: 'rgba(100, 116, 139, 0.4)', points: 0, radius: 19, symbol: '💤' }
+        sleep:  { color: '#94a3b8', glow: 'rgba(100, 116, 139, 0.4)', points: 0,  radius: 19, symbol: '💤' }
       };
 
       const cfg = configs[type];
+      const ramp = Math.min(20, signalsCaught) * 3.5;
       items.push({
         type,
         ...cfg,
-        x: 28 + Math.random() * Math.max(40, rect.width - 56),
+        x: 28 + Math.random() * Math.max(40, canvasW - 56),
         y: -24,
-        vy: 95 + Math.random() * 85 + signalsCaught * 4,
-        vx: (Math.random() - 0.5) * 45,
+        vy: (92 + Math.random() * 82 + ramp) * preset.speedMult,
+        vx: (Math.random() - 0.5) * 48 * preset.speedMult,
         wobble: Math.random() * Math.PI * 2
       });
     }
 
-    function createBurst(x, y, color, text) {
+    function createBurst(x, y, color, text, withRadar) {
       for (let i = 0; i < 14; i++) {
         const angle = (Math.PI * 2 * i) / 14;
         const speed = 45 + Math.random() * 95;
@@ -765,15 +1052,18 @@
           vy: Math.sin(angle) * speed,
           alpha: 1,
           color,
-          size: 3 + Math.random() * 3
+          size: 2.5 + Math.random() * 3
         });
+      }
+      if (withRadar) {
+        radarRings.push({ x, y, r: 14, maxR: 72, alpha: 0.9, color });
       }
       if (text) {
         bursts.push({
           x,
           y: y - 10,
           vx: 0,
-          vy: -38,
+          vy: -40,
           alpha: 1,
           color: '#ffffff',
           label: text
@@ -782,10 +1072,19 @@
     }
 
     function updateGameHUD() {
-      hudSignals.textContent = `${Math.min(signalsCaught, TARGET_SIGNALS)} / ${TARGET_SIGNALS}`;
+      if (currentMode === 'infinite') {
+        hudPrimaryLabel.textContent = 'Tiempo';
+        hudSignals.textContent = `${Math.max(0, Math.ceil(timeLeft))}s • ${signalsCaught}📡`;
+        const pct = Math.max(0, Math.min(100, (timeLeft / INFINITE_DURATION) * 100));
+        signalProgressFill.style.width = `${pct}%`;
+      } else {
+        hudPrimaryLabel.textContent = 'Señales';
+        hudSignals.textContent = `${Math.min(signalsCaught, TARGET_SIGNALS)} / ${TARGET_SIGNALS}`;
+        const pct = Math.min(100, (signalsCaught / TARGET_SIGNALS) * 100);
+        signalProgressFill.style.width = `${pct}%`;
+      }
+
       hudScore.textContent = `${score} • x${combo}`;
-      const pct = Math.min(100, (signalsCaught / TARGET_SIGNALS) * 100);
-      signalProgressFill.style.width = `${pct}%`;
 
       if (score > bestScore) {
         bestScore = score;
@@ -794,10 +1093,24 @@
       }
     }
 
+    function reportGameResultToSheet(modeLabel) {
+      if (typeof window.saveGameResult === 'function') {
+        const preset = DIFF_PRESETS[currentDiff] || DIFF_PRESETS.normal;
+        window.saveGameResult(
+          '29 Nov',
+          `Señal en la Noche (${modeLabel})`,
+          `${score} pts`,
+          `Dificultad: ${preset.label} | Señales: ${signalsCaught} | Racha máx: x${maxComboReached} | Récord: ${bestScore}`
+        );
+      }
+    }
+
     function handleCatch(item) {
       if (item.type === 'sleep') {
         combo = 1;
-        createBurst(item.x, item.y, '#94a3b8', '💤 Racha reiniciada');
+        shakeTimer = 0.24;
+        playSignalSfx('sleep', combo);
+        createBurst(item.x, item.y, '#94a3b8', '💤 Racha reiniciada', false);
         gameWhisper.textContent = '💤 ¡Cuidado con el sueño! Tu racha volvió a x1.';
         updateGameHUD();
         return;
@@ -807,66 +1120,101 @@
       score += gained;
       signalsCaught += 1;
       combo = Math.min(5, combo + 1);
+      if (combo > maxComboReached) maxComboReached = combo;
 
-      createBurst(item.x, item.y, item.color, `+${gained}`);
+      playSignalSfx(item.type, combo);
+      createBurst(item.x, item.y, item.color, `+${gained}`, true);
 
-      if (signalsCaught === 1) gameWhisper.textContent = WHISPERS[0];
-      else if (signalsCaught === 5) gameWhisper.textContent = WHISPERS[1];
-      else if (signalsCaught === 9) gameWhisper.textContent = WHISPERS[2];
-      else if (signalsCaught === 12) gameWhisper.textContent = WHISPERS[3];
+      if (currentMode === 'mission') {
+        if (signalsCaught === 1) gameWhisper.textContent = WHISPERS[0];
+        else if (signalsCaught === 5) gameWhisper.textContent = WHISPERS[1];
+        else if (signalsCaught === 9) gameWhisper.textContent = WHISPERS[2];
+        else if (signalsCaught === 12) gameWhisper.textContent = WHISPERS[3];
+      } else if (combo === 5) {
+        gameWhisper.textContent = '🔥 ¡Racha x5 al máximo! Sigue atrapando señales ∞';
+      }
 
       updateGameHUD();
 
-      if (signalsCaught >= TARGET_SIGNALS) {
+      if (currentMode === 'mission' && signalsCaught >= TARGET_SIGNALS) {
         completeMission();
       }
     }
 
     function completeMission() {
       gameRunning = false;
+      const firstUnlock = !rewardUnlocked;
       rewardUnlocked = true;
-      gameWhisper.textContent = WHISPERS[4];
+      try { localStorage.setItem(UNLOCKED_KEY, '1'); } catch {}
+      playSignalSfx('win', 5);
       unlockedRewardBox.classList.add('visible');
 
-      overlayIcon.textContent = '📡∞✨';
-      overlayHeading.textContent = `¡Señal Conectada! (${score} pts)`;
-      overlayDesc.textContent =
-        'Desbloqueaste tu mensaje secreto y tu Laboratorio de Aura aquí abajo. Si quieres superar tu récord, puedes volver a jugar cuando quieras.';
-      startGameBtn.textContent = 'Jugar de nuevo ↻';
+      if (currentMode === 'infinite') {
+        reportGameResultToSheet('Modo Infinito 30s');
+        gameWhisper.textContent = `∞ ¡Tiempo cumplido! Atrapaste ${signalsCaught} señales y sumaste ${score} pts.`;
+        overlayIcon.textContent = '☄️∞✨';
+        overlayHeading.textContent = `¡Modo Infinito: ${score} pts!`;
+        overlayDesc.textContent =
+          `Atrapaste ${signalsCaught} señales en 30 segundos (racha máxima x${maxComboReached}). Tu puntaje ya quedó guardado en el registro.`;
+      } else {
+        reportGameResultToSheet('Misión 15 Señales');
+        gameWhisper.textContent = WHISPERS[4];
+        overlayIcon.textContent = '📡∞✨';
+        overlayHeading.textContent = `¡Señal Conectada! (${score} pts)`;
+        overlayDesc.textContent =
+          'Desbloqueaste tu mensaje secreto y tu Laboratorio de Aura aquí abajo. Ahora también puedes probar el Modo Infinito (30s) para superar tu récord.';
+      }
+
+      startGameBtn.textContent = 'Misión (15) de nuevo ↻';
+      if (startInfiniteBtn) startInfiniteBtn.textContent = 'Modo Infinito (30s) ∞';
       gameOverlay.classList.remove('hidden');
 
-      setTimeout(() => {
-        unlockedRewardBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 350);
+      if (firstUnlock || currentMode === 'mission') {
+        setTimeout(() => {
+          unlockedRewardBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 350);
+      }
     }
 
-    function startMission() {
+    function startMission(mode) {
+      currentMode = mode === 'infinite' ? 'infinite' : 'mission';
       startDayMusic();
+      getSfxCtx();
       resizeGameCanvas();
       signalsCaught = 0;
       score = 0;
       combo = 1;
+      maxComboReached = 1;
+      timeLeft = INFINITE_DURATION;
       items = [];
       bursts = [];
+      radarRings = [];
+      trailPoints = [];
+      shakeTimer = 0;
       spawnTimer = 0;
       gameRunning = true;
       collector.active = true;
       gameOverlay.classList.add('hidden');
-      gameWhisper.textContent = 'Atrapa los destellos luminosos y esquiva las nubes 💤';
+      gameWhisper.textContent = currentMode === 'infinite'
+        ? '☄️ Modo Infinito activo: atrapa todas las señales que puedas en 30s ∞'
+        : 'Atrapa los destellos luminosos y esquiva las nubes 💤';
       updateGameHUD();
       lastTime = performance.now();
       requestAnimationFrame(gameLoop);
     }
 
-    startGameBtn.addEventListener('click', startMission);
+    startGameBtn.addEventListener('click', () => startMission('mission'));
+    if (startInfiniteBtn) {
+      startInfiniteBtn.addEventListener('click', () => startMission('infinite'));
+    }
 
     function moveCollectorFromPointer(clientX, clientY, allowDirectTap) {
       const rect = canvas.getBoundingClientRect();
       const px = clientX - rect.left;
       const py = clientY - rect.top;
 
-      collector.targetX = Math.max(24, Math.min(rect.width - 24, px));
-      collector.targetY = Math.max(24, Math.min(rect.height - 24, py));
+      collector.targetX = Math.max(24, Math.min(canvasW - 24, px));
+      collector.targetY = Math.max(24, Math.min(canvasH - 24, py));
       collector.active = true;
 
       // Permite también tocar directamente un orbe en pantalla
@@ -874,7 +1222,7 @@
         for (let i = items.length - 1; i >= 0; i--) {
           const it = items[i];
           const dist = Math.hypot(it.x - px, it.y - py);
-          if (dist <= it.radius + 26) {
+          if (dist <= it.radius + 28) {
             items.splice(i, 1);
             handleCatch(it);
             break;
@@ -899,16 +1247,75 @@
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const rect = canvas.parentElement.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (currentMode === 'infinite') {
+        timeLeft -= dt;
+        updateGameHUD();
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          completeMission();
+          return;
+        }
+      }
 
-      // Suavizado del orbe recolector
+      ctx.save();
+      ctx.clearRect(0, 0, canvasW, canvasH);
+
+      // Micro-vibración si chocó con 💤
+      if (shakeTimer > 0) {
+        shakeTimer = Math.max(0, shakeTimer - dt);
+        const mag = shakeTimer * 24;
+        ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+      }
+
+      // Estrellas nocturnas titilantes
+      for (let s = 0; s < bgStars.length; s++) {
+        const st = bgStars[s];
+        st.phase += dt * st.speed;
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(st.phase));
+        ctx.fillStyle = `rgba(226, 232, 240, ${a.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Suavizado del orbe recolector + estela luminosa
       collector.x += (collector.targetX - collector.x) * Math.min(1, dt * 16);
       collector.y += (collector.targetY - collector.y) * Math.min(1, dt * 16);
+      trailPoints.push({ x: collector.x, y: collector.y, alpha: 0.55 });
+      if (trailPoints.length > 14) trailPoints.shift();
 
-      // Generación de señales
+      for (let t = 0; t < trailPoints.length; t++) {
+        const tp = trailPoints[t];
+        const ratio = (t + 1) / trailPoints.length;
+        ctx.beginPath();
+        ctx.arc(tp.x, tp.y, collector.radius * 0.55 * ratio, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(56, 189, 248, ${(0.22 * ratio).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Ondas de radar expansivas al atrapar señales
+      for (let r = radarRings.length - 1; r >= 0; r--) {
+        const ring = radarRings[r];
+        ring.r += dt * 150;
+        ring.alpha -= dt * 1.9;
+        if (ring.alpha <= 0 || ring.r >= ring.maxR) {
+          radarRings.splice(r, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ring.alpha);
+        ctx.beginPath();
+        ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
+        ctx.strokeStyle = ring.color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Generación de señales según dificultad
+      const preset = DIFF_PRESETS[currentDiff] || DIFF_PRESETS.normal;
       spawnTimer += dt;
-      const spawnInterval = Math.max(0.45, 0.85 - signalsCaught * 0.02);
+      const spawnInterval = Math.max(0.32, preset.spawnBase - Math.min(18, signalsCaught) * 0.016);
       if (spawnTimer >= spawnInterval) {
         spawnTimer = 0;
         spawnItem();
@@ -923,7 +1330,7 @@
 
         // Rebote suave en bordes laterales
         if (it.x < 22) { it.x = 22; it.vx = Math.abs(it.vx); }
-        if (it.x > rect.width - 22) { it.x = rect.width - 22; it.vx = -Math.abs(it.vx); }
+        if (it.x > canvasW - 22) { it.x = canvasW - 22; it.vx = -Math.abs(it.vx); }
 
         // Colisión con el recolector
         const dist = Math.hypot(it.x - collector.x, it.y - collector.y);
@@ -933,7 +1340,7 @@
           continue;
         }
 
-        if (it.y > rect.height + 30) {
+        if (it.y > canvasH + 30) {
           items.splice(i, 1);
           continue;
         }
@@ -1011,6 +1418,8 @@
         ctx.restore();
       }
 
+      ctx.restore();
+
       if (gameRunning) {
         requestAnimationFrame(gameLoop);
       }
@@ -1086,6 +1495,161 @@
         storyInput.focus();
         storyInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
+    });
+
+    // ================= 4. DESCARGAR TARJETA DE AURA EN PNG =================
+    const downloadAuraCardBtn = document.getElementById('downloadAuraCardBtn');
+    if (downloadAuraCardBtn) {
+      downloadAuraCardBtn.addEventListener('click', () => {
+        const w = 900;
+        const h = 1160;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const g = c.getContext('2d');
+
+        // Fondo nocturno celestial
+        const bg = g.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#050816');
+        bg.addColorStop(0.5, '#0d1532');
+        bg.addColorStop(1, '#120a24');
+        g.fillStyle = bg;
+        g.fillRect(0, 0, w, h);
+
+        // Resplandor ambiental del aura elegida
+        const halo = g.createRadialGradient(w / 2, 430, 30, w / 2, 430, 380);
+        halo.addColorStop(0, selectedAura.glow);
+        halo.addColorStop(1, 'rgba(5, 8, 22, 0)');
+        g.fillStyle = halo;
+        g.fillRect(0, 0, w, h);
+
+        // Estrellas decorativas
+        for (let i = 0; i < 65; i++) {
+          const sx = (Math.sin(i * 19.7) * 0.5 + 0.5) * w;
+          const sy = (Math.cos(i * 31.3) * 0.5 + 0.5) * h;
+          g.fillStyle = `rgba(255, 255, 255, ${(0.2 + (i % 5) * 0.12).toFixed(2)})`;
+          g.beginPath();
+          g.arc(sx, sy, 1 + (i % 3), 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // Marco interior
+        g.strokeStyle = selectedAura.hex;
+        g.globalAlpha = 0.55;
+        g.lineWidth = 3;
+        g.strokeRect(42, 42, w - 84, h - 84);
+        g.globalAlpha = 1;
+
+        // Encabezado
+        g.textAlign = 'center';
+        g.fillStyle = selectedAura.hex;
+        g.font = '700 22px "Plus Jakarta Sans", sans-serif';
+        g.fillText('29 DE NOVIEMBRE  •  SEÑAL EN LA NOCHE ∞', w / 2, 126);
+
+        g.fillStyle = '#ffffff';
+        g.font = '700 44px "Cinzel", serif';
+        g.fillText('AURA DE MANU', w / 2, 192);
+
+        // Orbe luminoso + anillos
+        g.save();
+        g.strokeStyle = 'rgba(255,255,255,0.22)';
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.arc(w / 2, 430, 175, 0, Math.PI * 2);
+        g.stroke();
+        g.beginPath();
+        g.arc(w / 2, 430, 215, 0, Math.PI * 2);
+        g.stroke();
+
+        const orb = g.createRadialGradient(w / 2 - 42, 430 - 46, 14, w / 2, 430, 136);
+        orb.addColorStop(0, '#ffffff');
+        orb.addColorStop(0.42, selectedAura.hex);
+        orb.addColorStop(1, '#090d1f');
+        g.shadowColor = selectedAura.hex;
+        g.shadowBlur = 55;
+        g.fillStyle = orb;
+        g.beginPath();
+        g.arc(w / 2, 430, 136, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        // Nombre del aura
+        g.fillStyle = '#ffffff';
+        g.font = '700 42px "Cinzel", serif';
+        g.fillText(selectedAura.name.toUpperCase(), w / 2, 710);
+
+        // Línea divisoria
+        g.fillStyle = selectedAura.hex;
+        g.fillRect(w / 2 - 64, 738, 128, 3);
+
+        // Texto de significado con salto de línea
+        g.fillStyle = '#e2e8f0';
+        g.font = '400 28px "Plus Jakarta Sans", sans-serif';
+        const words = selectedAura.meaning.split(' ');
+        const lines = [];
+        let line = '';
+        words.forEach((word) => {
+          const test = line ? `${line} ${word}` : word;
+          if (g.measureText(test).width > 680) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = test;
+          }
+        });
+        if (line) lines.push(line);
+        lines.forEach((ln, idx) => {
+          g.fillText(ln, w / 2, 804 + idx * 42);
+        });
+
+        // Pie de firma
+        g.fillStyle = '#cbd5e1';
+        g.font = '600 22px "Plus Jakarta Sans", sans-serif';
+        g.fillText(`Récord de señales: ${bestScore} pts  •  Señal 100% conectada`, w / 2, 1020);
+        g.fillStyle = selectedAura.hex;
+        g.font = '700 22px "Cinzel", serif';
+        g.fillText('CON CARIÑO, PEDRO ∞', w / 2, 1072);
+
+        const slug = selectedAura.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+        const link = document.createElement('a');
+        link.download = `aura-manu-${slug}.png`;
+        link.href = c.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    // ================= 5. VISOR LIGHTBOX PARA FOTO DEL RECUERDO =================
+    const nov29Lightbox = document.getElementById('nov29Lightbox');
+    const nov29LightboxImg = document.getElementById('nov29LightboxImg');
+    const nov29LightboxCaption = document.getElementById('nov29LightboxCaption');
+    const nov29LightboxClose = document.getElementById('nov29LightboxClose');
+
+    function closeNov29Lightbox() {
+      if (!nov29Lightbox) return;
+      nov29Lightbox.classList.remove('open');
+      nov29Lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.nov29-photo-card .landscape-frame img').forEach((imgEl) => {
+      imgEl.addEventListener('click', () => {
+        if (!nov29Lightbox) return;
+        nov29LightboxImg.src = imgEl.src;
+        nov29LightboxImg.alt = imgEl.alt || 'Recuerdo';
+        const cap = document.querySelector('.nov29-photo-caption')?.textContent || '';
+        nov29LightboxCaption.textContent = cap;
+        nov29Lightbox.classList.add('open');
+        nov29Lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    if (nov29LightboxClose) nov29LightboxClose.addEventListener('click', closeNov29Lightbox);
+    if (nov29Lightbox) {
+      nov29Lightbox.addEventListener('click', (e) => {
+        if (e.target === nov29Lightbox) closeNov29Lightbox();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNov29Lightbox();
     });
   </script>
 </body>
