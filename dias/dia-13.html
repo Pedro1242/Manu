@@ -1531,6 +1531,225 @@
       }
     }
 
+    /* ================= PANTALLA DE TRANSICIÓN DE ESCUDERÍA (5s) ================= */
+    .team-showcase-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 960;
+      background: #040712;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+      overflow: hidden;
+    }
+
+    .team-showcase-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .team-showcase-blur {
+      position: absolute;
+      inset: -28px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(26px) brightness(0.45) saturate(1.3);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+
+    .team-showcase-photo-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 0 156px;
+    }
+
+    .team-showcase-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1);
+      transition: transform 5.2s ease-out;
+    }
+
+    .team-showcase-overlay.active .team-showcase-photo {
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 768px) {
+      .team-showcase-photo {
+        object-fit: contain;
+        max-height: 100%;
+        border-radius: 14px;
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72);
+      }
+
+      .team-showcase-photo-wrap {
+        padding: 62px 10px 168px;
+      }
+
+      .team-showcase-overlay.active .team-showcase-photo {
+        transform: scale(1.02);
+      }
+    }
+
+    .team-showcase-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 7, 18, 0.78) 0%,
+        rgba(4, 7, 18, 0.04) 20%,
+        rgba(4, 7, 18, 0.04) 68%,
+        rgba(4, 7, 18, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+
+    .team-showcase-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+    }
+
+    .team-showcase-kicker {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(6, 11, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--f1-gold);
+    }
+
+    .team-showcase-skip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      touch-action: manipulation;
+    }
+
+    .team-showcase-bottom {
+      position: relative;
+      z-index: 3;
+      width: min(680px, calc(100% - 24px));
+      margin: 0 auto 20px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(6, 11, 26, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .team-showcase-driver-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .team-showcase-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--f1-accent);
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .team-showcase-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .team-showcase-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .team-showcase-team {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--f1-gold);
+    }
+
+    .team-showcase-name {
+      margin: 2px 0 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-showcase-pct {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .team-showcase-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .team-showcase-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--f1-primary), var(--f1-accent), var(--f1-gold));
+      box-shadow: 0 0 14px var(--f1-glow);
+    }
+
+    .team-showcase-status {
+      margin-top: 7px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     .save-feedback-status {
       margin-top: 10px;
       font-size: 0.84rem;
@@ -1556,6 +1775,40 @@
   <div class="f1-team-backdrop-blur" id="f1TeamBackdropBlur"></div>
   <div class="f1-team-backdrop" id="f1TeamBackdrop"></div>
   <div class="f1-team-gradient-overlay"></div>
+
+  <!-- Pantalla de transición 5s para apreciar la foto completa de la escudería -->
+  <div class="team-showcase-overlay" id="teamShowcaseOverlay" aria-hidden="true">
+    <div class="team-showcase-blur" id="showcaseBgBlur"></div>
+    <div class="team-showcase-photo-wrap">
+      <img class="team-showcase-photo" id="showcaseTeamPhoto" alt="Escudería F1 seleccionada" />
+    </div>
+    <div class="team-showcase-vignette"></div>
+
+    <div class="team-showcase-top">
+      <span class="team-showcase-kicker" id="showcaseTeamKicker">ESCUDERÍA OFICIAL • DÍA 13 ∞</span>
+      <button type="button" class="team-showcase-skip" id="showcaseSkipBtn">Saltar →</button>
+    </div>
+
+    <div class="team-showcase-bottom">
+      <div class="team-showcase-driver-row">
+        <div class="team-showcase-avatar">
+          <img id="showcaseDriverImg" alt="Piloto" />
+        </div>
+        <div class="team-showcase-meta">
+          <div class="team-showcase-team" id="showcaseTeamName">Oracle Red Bull Racing</div>
+          <h3 class="team-showcase-name" id="showcaseDriverName">#1 Max Verstappen</h3>
+        </div>
+        <span class="team-showcase-pct" id="showcasePctLabel">0%</span>
+      </div>
+      <div class="team-showcase-bar-track">
+        <div class="team-showcase-bar-fill" id="showcaseBarFill"></div>
+      </div>
+      <div class="team-showcase-status">
+        <span id="showcaseStatusText">🔧 Calibrando telemetría de pista...</span>
+        <span id="showcaseEngineText">Red Bull Ford</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Control flotante de sonido -->
   <button class="sound-orb" id="audioToggle" aria-label="Controlar música F1" title="Música F1">
@@ -2414,6 +2667,7 @@
       let selectedDriverKey = 'verstappen';
       let activeTeamFilter = 'all';
       let currentBgNaturalSize = null;
+      let currentResolvedBgUrl = '';
 
       /* ================= AUTOAJUSTE INTELIGENTE DE FONDOS DE ESCUDERÍA ================= */
       const backdropBlurEl = document.getElementById('f1TeamBackdropBlur');
@@ -2453,6 +2707,7 @@
               width: probe.naturalWidth || 1280,
               height: probe.naturalHeight || 720
             };
+            currentResolvedBgUrl = candidateUrl;
 
             if (backdropBlurEl) {
               backdropBlurEl.style.backgroundImage = `url('${candidateUrl}')`;
@@ -2735,6 +2990,85 @@
         } catch (e) {}
       }
 
+      /* ================= TRANSICIÓN CINEMÁTICA DE ESCUDERÍA (5 SEGUNDOS) ================= */
+      const teamShowcaseOverlay = document.getElementById('teamShowcaseOverlay');
+      const showcaseBgBlur = document.getElementById('showcaseBgBlur');
+      const showcaseTeamPhoto = document.getElementById('showcaseTeamPhoto');
+      const showcaseDriverImg = document.getElementById('showcaseDriverImg');
+      const showcaseTeamKicker = document.getElementById('showcaseTeamKicker');
+      const showcaseTeamName = document.getElementById('showcaseTeamName');
+      const showcaseDriverName = document.getElementById('showcaseDriverName');
+      const showcasePctLabel = document.getElementById('showcasePctLabel');
+      const showcaseBarFill = document.getElementById('showcaseBarFill');
+      const showcaseStatusText = document.getElementById('showcaseStatusText');
+      const showcaseEngineText = document.getElementById('showcaseEngineText');
+      const showcaseSkipBtn = document.getElementById('showcaseSkipBtn');
+
+      let showcaseRafId = null;
+
+      function closeTeamShowcase() {
+        if (showcaseRafId) {
+          cancelAnimationFrame(showcaseRafId);
+          showcaseRafId = null;
+        }
+        teamShowcaseOverlay.classList.remove('active');
+        teamShowcaseOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      showcaseSkipBtn.addEventListener('click', closeTeamShowcase);
+
+      function startTeamShowcaseTransition() {
+        const d = DRIVERS_MAP[selectedDriverKey] || DRIVERS_MAP.verstappen;
+        const bgUrl = currentResolvedBgUrl || `${d.bgBase}.jpg`;
+
+        showcaseBgBlur.style.backgroundImage = `url('${bgUrl}')`;
+        showcaseTeamPhoto.src = bgUrl;
+        showcaseTeamPhoto.alt = d.team;
+        bindDriverPortraitFallback(showcaseDriverImg, d.id, (el) => {
+          el.style.display = 'none';
+        });
+
+        showcaseTeamKicker.textContent = `ESCUDERÍA OFICIAL • ${d.teamShort.toUpperCase()} ∞`;
+        showcaseTeamName.textContent = d.team;
+        showcaseDriverName.textContent = `${d.number} ${d.name}`;
+        showcaseEngineText.textContent = d.engine;
+        showcaseBarFill.style.width = '0%';
+        showcasePctLabel.textContent = '0%';
+
+        teamShowcaseOverlay.classList.add('active');
+        teamShowcaseOverlay.setAttribute('aria-hidden', 'false');
+
+        const DURATION_MS = 5000;
+        const startTs = performance.now();
+
+        function tickShowcase(now) {
+          const elapsed = now - startTs;
+          const pct = Math.min(100, Math.round((elapsed / DURATION_MS) * 100));
+          showcaseBarFill.style.width = `${pct}%`;
+          showcasePctLabel.textContent = `${pct}%`;
+
+          if (pct < 26) {
+            showcaseStatusText.textContent = `🔧 Calibrando telemetría de ${d.teamShort}...`;
+          } else if (pct < 56) {
+            showcaseStatusText.textContent = `🔥 Calentando neumáticos de ${d.name}...`;
+          } else if (pct < 86) {
+            showcaseStatusText.textContent = `🚀 Activando mapa de potencia ${d.engine}...`;
+          } else {
+            showcaseStatusText.textContent = '🏁 ¡Pista despejada! Entrando al paddock...';
+          }
+
+          if (elapsed < DURATION_MS) {
+            showcaseRafId = requestAnimationFrame(tickShowcase);
+          } else {
+            showcaseRafId = null;
+            setTimeout(closeTeamShowcase, 260);
+          }
+        }
+
+        if (showcaseRafId) cancelAnimationFrame(showcaseRafId);
+        showcaseRafId = requestAnimationFrame(tickShowcase);
+      }
+
       /* ================= SUPERVENTANA DE INICIO DE CARRERA ================= */
       const launchOverlay = document.getElementById('raceLaunchOverlay');
       const launchLightsCanvas = document.getElementById('launchLightsCanvas');
@@ -2774,7 +3108,8 @@
                 launchOverlay.classList.add('hidden-overlay');
                 launchSequenceRunning = false;
                 startRaceSequenceBtn.disabled = false;
-              }, 750);
+                startTeamShowcaseTransition();
+              }, 700);
             }, randomHoldMs);
           }
         }, 650);
