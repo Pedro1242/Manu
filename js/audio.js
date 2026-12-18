@@ -11,7 +11,15 @@ const DEFAULT_FALLBACK_TRACK = 'assets/audio/intro-jjk.mp3';
 let currentTrack = 0;
 let isPlaying = false;
 let userPaused = false;
+let playlistConfigured = false;
+let pendingAutoPlay = false;
 const TARGET_VOLUME = 0.8;
+
+function isAuthLocked() {
+  if (document.documentElement.classList.contains('auth-locked')) return true;
+  const portal = document.getElementById('manuAuthPortal');
+  return Boolean(portal && !portal.classList.contains('auth-is-modal'));
+}
 
 function fadeInAudio() {
   bgMusic.volume = 0.45;
@@ -35,11 +43,24 @@ function updateAudioUI(playing) {
 }
 
 function startMusic(e) {
+  if (isAuthLocked()) return;
+  if (e && e.target && e.target.closest && e.target.closest('#manuAuthPortal')) return;
   if (e && audioToggle.contains(e.target)) return;
   if (isPlaying || userPaused) return;
 
+  // Esperar a que js/index-themes.js defina el personaje activo antes de reproducir
+  if (!playlistConfigured) {
+    pendingAutoPlay = true;
+    return;
+  }
+
+  if (!bgMusic.getAttribute('src')) {
+    bgMusic.src = playlist[currentTrack] || DEFAULT_FALLBACK_TRACK;
+  }
+
   bgMusic.play()
     .then(() => {
+      pendingAutoPlay = false;
       fadeInAudio();
       updateAudioUI(true);
       removeUnlockListeners();
@@ -54,9 +75,9 @@ function removeUnlockListeners() {
   document.removeEventListener('keydown', startMusic);
 }
 
-// Al terminar intro-jjk.mp3, cambia automáticamente a intro2-jjk.mp3 (y viceversa)
+// Al terminar una pista, cambia automáticamente a la siguiente del personaje activo
 bgMusic.addEventListener('ended', () => {
-  if (userPaused) return;
+  if (userPaused || isAuthLocked()) return;
 
   currentTrack = (currentTrack + 1) % playlist.length;
   bgMusic.src = playlist[currentTrack];
@@ -69,6 +90,7 @@ bgMusic.addEventListener('ended', () => {
 
 // Si falta alguno de los archivos MP3, avisa y hace fallback suave sin romper el audio
 bgMusic.addEventListener('error', () => {
+  if (isAuthLocked() || !bgMusic.getAttribute('src')) return;
   const failed = playlist[currentTrack];
   console.warn('No se encontró la pista:', failed);
   if (currentTrack + 1 < playlist.length) {
@@ -89,26 +111,38 @@ bgMusic.addEventListener('error', () => {
 // Permite que js/index-themes.js cambie la banda sonora según el personaje activo
 window.setIndexPlaylist = function (newTracks, switchNow = false) {
   if (!Array.isArray(newTracks) || newTracks.length === 0) return;
-  const sameFirst = playlist[0] === newTracks[0];
+  const firstTrack = newTracks[0];
+  const currentSrcAttr = bgMusic.getAttribute('src') || '';
+  const sameTrackLoaded = playlistConfigured && playlist[0] === firstTrack && currentSrcAttr === firstTrack;
+
   playlist = [...newTracks];
   currentTrack = 0;
+  playlistConfigured = true;
 
-  if (!sameFirst || switchNow) {
-    const wasPlaying = isPlaying || switchNow;
+  if (isAuthLocked()) {
+    bgMusic.pause();
+    updateAudioUI(false);
+    return;
+  }
+
+  if (!sameTrackLoaded || switchNow) {
+    const shouldPlay = isPlaying || switchNow || pendingAutoPlay;
     bgMusic.src = playlist[0];
     bgMusic.load();
-    if (wasPlaying && !userPaused) {
+    if (shouldPlay && !userPaused) {
       bgMusic.play()
         .then(() => {
+          pendingAutoPlay = false;
           fadeInAudio();
           updateAudioUI(true);
+          removeUnlockListeners();
         })
         .catch(() => updateAudioUI(false));
     }
   }
 };
 
-// Intento automático al cargar + respaldo en el primer clic
+// Intento automático al cargar + respaldo en el primer clic (nunca mientras esté el Login activo)
 window.addEventListener('DOMContentLoaded', () => startMusic());
 document.addEventListener('click', startMusic);
 document.addEventListener('keydown', startMusic);
@@ -120,12 +154,16 @@ if (envelopeEl) {
 // Control manual desde el botón superior izquierdo
 audioToggle.addEventListener('click', (e) => {
   e.stopPropagation();
+  if (isAuthLocked()) return;
   if (isPlaying) {
     bgMusic.pause();
     userPaused = true;
     updateAudioUI(false);
   } else {
     userPaused = false;
+    if (!bgMusic.getAttribute('src')) {
+      bgMusic.src = playlist[currentTrack] || DEFAULT_FALLBACK_TRACK;
+    }
     bgMusic.play()
       .then(() => {
         bgMusic.volume = TARGET_VOLUME;

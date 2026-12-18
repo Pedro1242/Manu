@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/auth-gate.css?v=1" />
-  <script src="js/auth-gate.js?v=5"></script>
+  <script src="js/auth-gate.js?v=6"></script>
   <link rel="stylesheet" href="css/envelope.css" />
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/notifications.css" />
@@ -375,8 +375,8 @@
 </head>
 <body>
 
-  <!-- Audio de fondo (Intros Jujutsu Kaisen) -->
-  <audio id="bgMusic" src="assets/audio/intro-jjk.mp3" preload="auto"></audio>
+  <!-- Audio de fondo (asignado dinámicamente por js/index-themes.js según el personaje activo) -->
+  <audio id="bgMusic" preload="none"></audio>
 
   <!-- Control flotante minimalista de sonido -->
   <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música">
@@ -480,9 +480,9 @@
     <div class="calendar-grid" id="calendarGrid"></div>
   </section>
 
-  <script defer src="js/audio.js?v=3"></script>
+  <script defer src="js/audio.js?v=4"></script>
   <script defer src="js/particles.js?v=4"></script>
-  <script defer src="js/index-themes.js?v=4"></script>
+  <script defer src="js/index-themes.js?v=5"></script>
   <script defer src="js/calendar.js?v=3"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/notifications-data.js?v=6"></script>

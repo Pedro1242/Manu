@@ -190,6 +190,15 @@ window.INDEX_THEMES = [
       return pinned || themes[0];
     }
 
+    if (document.documentElement.classList.contains('auth-locked')) {
+      try {
+        const savedId = localStorage.getItem(ACTIVE_KEY) || localStorage.getItem(LAST_KEY) || '';
+        const lockedMatch = themes.find((t) => t.id === savedId);
+        if (lockedMatch) return lockedMatch;
+      } catch {}
+      return themes[0];
+    }
+
     const mode = getSavedMode();
     if (mode !== 'random') {
       const exact = themes.find((t) => t.id === mode);

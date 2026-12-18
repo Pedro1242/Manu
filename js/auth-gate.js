@@ -279,6 +279,16 @@
     portal.setAttribute('role', 'dialog');
     portal.setAttribute('aria-modal', 'true');
 
+    // Evita que clics o teclas en el login disparen música de fondo o chibis detrás del portal
+    portal.addEventListener('click', (e) => e.stopPropagation());
+    portal.addEventListener('pointerdown', (e) => e.stopPropagation());
+    portal.addEventListener('keydown', (e) => e.stopPropagation());
+    if (!isModal) {
+      document.querySelectorAll('audio').forEach((a) => {
+        try { a.pause(); } catch {}
+      });
+    }
+
     portal.innerHTML = `
       <div class="auth-stars-bg" aria-hidden="true"></div>
       <div class="auth-portal-card" id="authPortalCard">
