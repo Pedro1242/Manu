@@ -3,7 +3,9 @@
   // URL oficial de Google Apps Script
   const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
 
-  const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
+  const isPreviewMode =
+    new URLSearchParams(window.location.search).get('preview') === '1' ||
+    window.__MANU_TEST_MODE__ === true;
   const STORAGE_KEY = isPreviewMode ? 'manu_coupons_test_sandbox_v3' : 'manu_coupons_wallet_v3';
   const COOKIE_KEY = isPreviewMode ? 'manu_cpn_test_v3' : 'manu_cpn_prod_v3';
   const COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 horas exactas

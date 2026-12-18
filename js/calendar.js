@@ -3,7 +3,9 @@ const calendarGrid = document.getElementById('calendarGrid');
 // Cambia a true (o abre index.html?calendario=1&preview=1) si quieres probar días futuros en tu PC
 const TEST_UNLOCK_ALL = false;
 const isPreviewMode = () =>
-  TEST_UNLOCK_ALL || new URLSearchParams(window.location.search).get('preview') === '1';
+  TEST_UNLOCK_ALL ||
+  new URLSearchParams(window.location.search).get('preview') === '1' ||
+  window.__MANU_TEST_MODE__ === true;
 
 const NOVEMBER_DAYS = [
   {
