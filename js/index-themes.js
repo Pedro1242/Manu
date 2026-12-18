@@ -90,10 +90,20 @@ window.INDEX_THEMES = [
 
   const MODE_KEY = 'manu_index_theme_mode_v1'; // 'random' | themeId
   const LAST_KEY = 'manu_index_last_theme_v1';
+  const ACTIVE_KEY = 'manu_active_theme_id_v1';
+  const isDayPage = window.location.pathname.includes('/dias/');
+  const assetPrefix = isDayPage ? '../' : '';
   const themes = Array.isArray(window.INDEX_THEMES) ? window.INDEX_THEMES : [];
   if (!themes.length) return;
 
   let activeThemeId = themes[0].id;
+
+  function withPrefix(list) {
+    return (Array.isArray(list) ? list : []).filter(Boolean).map((p) => {
+      if (/^(https?:|data:|\/|\.\.\/)/i.test(p)) return p;
+      return assetPrefix + p;
+    });
+  }
 
   function makeSvgFallbackAvatar(theme) {
     const emoji = theme.badgeEmoji || '✦';
@@ -166,6 +176,18 @@ window.INDEX_THEMES = [
   }
 
   function pickInitialTheme() {
+    if (isDayPage) {
+      let currentId = '';
+      try {
+        currentId = localStorage.getItem(ACTIVE_KEY) || localStorage.getItem(LAST_KEY) || '';
+      } catch {}
+      const match = themes.find((t) => t.id === currentId);
+      if (match) return match;
+      const mode = getSavedMode();
+      const pinned = themes.find((t) => t.id === mode);
+      return pinned || themes[0];
+    }
+
     const mode = getSavedMode();
     if (mode !== 'random') {
       const exact = themes.find((t) => t.id === mode);
@@ -191,6 +213,9 @@ window.INDEX_THEMES = [
     if (!theme) return;
     activeThemeId = theme.id;
     document.body.dataset.indexTheme = theme.id;
+    if (!isDayPage) {
+      try { localStorage.setItem(ACTIVE_KEY, theme.id); } catch {}
+    }
 
     // 1. Paleta CSS y fondo
     const root = document.documentElement.style;
@@ -208,27 +233,39 @@ window.INDEX_THEMES = [
     }
 
     // 2. Fondo fotográfico opcional
-    applyBackgroundPhoto(theme.bgImageCandidates);
+    applyBackgroundPhoto(withPrefix(theme.bgImageCandidates));
 
     // 3. Avatar superior y figura de intro
     const fallbackSvg = makeSvgFallbackAvatar(theme);
     const headerImg = document.querySelector('.header-cameo img');
     if (headerImg) {
       headerImg.alt = theme.name;
-      loadImageWithCandidates(headerImg, theme.avatarCandidates, fallbackSvg);
+      loadImageWithCandidates(headerImg, withPrefix(theme.avatarCandidates), fallbackSvg);
     }
+
+    const dayCameoImg = document.querySelector('.gojo-cameo-arch img');
+    if (isDayPage && dayCameoImg) {
+      dayCameoImg.alt = theme.name;
+      const dayCandidates = theme.id === 'gojo'
+        ? ['assets/img/mini satoru2.gif', 'assets/img/mini satoru.gif']
+        : theme.avatarCandidates;
+      loadImageWithCandidates(dayCameoImg, withPrefix(dayCandidates), fallbackSvg);
+    }
+
     const introImg = document.querySelector('.satoru-intro-aura img');
     if (introImg) {
       introImg.alt = theme.name;
-      loadImageWithCandidates(introImg, theme.introImgCandidates, fallbackSvg);
+      loadImageWithCandidates(introImg, withPrefix(theme.introImgCandidates), fallbackSvg);
     }
 
     // 4. Textos de ambiente e íconos flotantes
-    const eyebrowEl = document.querySelector('.calendar-eyebrow');
-    if (eyebrowEl && theme.eyebrow) eyebrowEl.textContent = theme.eyebrow;
+    if (!isDayPage) {
+      const eyebrowEl = document.querySelector('.calendar-eyebrow');
+      if (eyebrowEl && theme.eyebrow) eyebrowEl.textContent = theme.eyebrow;
 
-    const whisperEl = document.querySelector('.whisper-text');
-    if (whisperEl && theme.whisper) whisperEl.textContent = theme.whisper;
+      const whisperEl = document.querySelector('.whisper-text');
+      if (whisperEl && theme.whisper) whisperEl.textContent = theme.whisper;
+    }
 
     const icons = theme.floatingIcons || ['∞', '✦', '✦', '∞'];
     for (let i = 0; i < 4; i++) {
@@ -236,13 +273,15 @@ window.INDEX_THEMES = [
       if (el && icons[i]) el.textContent = icons[i];
     }
 
-    // 5. Banda sonora del personaje
-    if (typeof window.setIndexPlaylist === 'function' && Array.isArray(theme.playlist)) {
+    // 5. Banda sonora del personaje (solo en index.html; en /dias/ se respeta la música de cada día)
+    if (!isDayPage && typeof window.setIndexPlaylist === 'function' && Array.isArray(theme.playlist)) {
       window.setIndexPlaylist(theme.playlist, Boolean(options.switchAudioNow));
     }
 
     // 6. Actualizar estado visual del selector si está montado
-    renderThemeModalCards();
+    if (!isDayPage) {
+      renderThemeModalCards();
+    }
   }
 
   function renderThemeModalCards() {
@@ -377,7 +416,16 @@ window.INDEX_THEMES = [
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    mountThemeSelector();
+    if (!document.getElementById('indexThemeBgPhoto')) {
+      const bgDiv = document.createElement('div');
+      bgDiv.id = 'indexThemeBgPhoto';
+      bgDiv.className = 'index-theme-bg-photo';
+      bgDiv.setAttribute('aria-hidden', 'true');
+      document.body.prepend(bgDiv);
+    }
+    if (!isDayPage) {
+      mountThemeSelector();
+    }
     const initial = pickInitialTheme();
     applyTheme(initial, { switchAudioNow: false });
   });

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>28 de Noviembre • Para Manu ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,6 +10,163 @@
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/animations.css" />
   <link rel="stylesheet" href="../css/day-page.css" />
+  <style>
+    /* Fondo sutil sincronizado con la temática activa del calendario */
+    .index-theme-bg-photo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      filter: brightness(0.58) saturate(1.1);
+      transition: opacity 0.65s ease;
+      pointer-events: none;
+    }
+
+    .index-theme-bg-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 28%, rgba(4, 8, 22, 0.35) 0%, rgba(3, 6, 16, 0.82) 100%);
+    }
+
+    .index-theme-bg-photo.visible {
+      opacity: 0.62;
+    }
+
+    /* Ondas animadas para el Mini Podcast */
+    .podcast-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .podcast-live-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+      opacity: 0.35;
+      transition: opacity 0.25s ease;
+    }
+
+    .podcast-live-bars.playing {
+      opacity: 1;
+    }
+
+    .podcast-live-bars span {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      border-radius: 2px;
+      background: var(--gojo-cyan, #38bdf8);
+      transform-origin: bottom;
+      animation: nov28PodWave 0.72s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    .podcast-live-bars.playing span {
+      animation-play-state: running;
+    }
+
+    .podcast-live-bars span:nth-child(2) { animation-delay: 0.18s; background: var(--hollow-purple, #a855f7); }
+    .podcast-live-bars span:nth-child(3) { animation-delay: 0.36s; }
+    .podcast-live-bars span:nth-child(4) { animation-delay: 0.52s; background: var(--hollow-purple, #a855f7); }
+
+    @keyframes nov28PodWave {
+      from { transform: scaleY(0.25); }
+      to { transform: scaleY(1); }
+    }
+
+    /* Fotos clicables para abrir Lightbox en pantalla completa */
+    .landscape-frame,
+    .portrait-arch-frame {
+      cursor: zoom-in;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .landscape-frame:hover,
+    .portrait-arch-frame:hover {
+      transform: translateY(-3px) scale(1.012);
+    }
+
+    .nov28-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(3, 6, 16, 0.93);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 16px;
+    }
+
+    .nov28-lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .nov28-lightbox-backdrop img {
+      max-width: 94vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+
+    .nov28-lightbox-caption {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      text-align: center;
+      max-width: 520px;
+    }
+
+    .nov28-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .top-return-bar {
+        padding-left: 48px;
+      }
+
+      .live-counter-box {
+        padding: 16px 12px;
+      }
+
+      .counter-units {
+        gap: 8px;
+      }
+
+      .time-orb {
+        padding: 10px 6px;
+      }
+
+      .time-orb strong {
+        font-size: 1.28rem;
+      }
+
+      .time-orb span {
+        font-size: 0.62rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -84,7 +241,12 @@
       <button class="podcast-play-btn" id="podcastPlayBtn" aria-label="Reproducir podcast">▶</button>
       <div class="podcast-info">
         <div class="podcast-meta">
-          <span class="podcast-title">🎙️ Mini Podcast • Para tu cumpleaños</span>
+          <span class="podcast-title-wrap">
+            <span class="podcast-title">🎙️ Mini Podcast • Para tu cumpleaños</span>
+            <span class="podcast-live-bars" id="podcastLiveBars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+          </span>
           <span class="podcast-timer" id="podcastTimer">0:00 / 3:31</span>
         </div>
         <input type="range" class="podcast-seek" id="podcastSeek" value="0" min="0" max="100" step="0.1" />
@@ -193,7 +355,15 @@
     <div id="dailyQuestionBox" data-day-id="nov-28"></div>
   </main>
 
-  <script defer src="../js/particles.js"></script>
+  <!-- VISOR LIGHTBOX PARA FOTOS DEL RECORRIDO -->
+  <div class="nov28-lightbox-backdrop" id="nov28Lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="nov28-lightbox-close" id="nov28LightboxClose" aria-label="Cerrar">✕</button>
+    <img id="nov28LightboxImg" src="" alt="Recuerdo ampliado" />
+    <div class="nov28-lightbox-caption" id="nov28LightboxCaption"></div>
+  </div>
+
+  <script defer src="../js/particles.js?v=3"></script>
+  <script defer src="../js/index-themes.js?v=3"></script>
   <script defer src="../js/story-vault.js"></script>
   <script>
     // ================= 1. CONTADOR EN TIEMPO REAL =================
@@ -287,6 +457,7 @@
 
     function removeUnlockListeners() {
       document.removeEventListener('click', startDayMusic);
+      document.removeEventListener('pointerdown', startDayMusic);
       document.removeEventListener('keydown', startDayMusic);
     }
 
@@ -350,6 +521,7 @@
 
     window.addEventListener('DOMContentLoaded', () => startDayMusic());
     document.addEventListener('click', startDayMusic);
+    document.addEventListener('pointerdown', startDayMusic);
     document.addEventListener('keydown', startDayMusic);
 
     audioToggle.addEventListener('click', (e) => {
@@ -446,14 +618,18 @@
       }
     });
 
+    const podcastLiveBars = document.getElementById('podcastLiveBars');
+
     podcastAudio.addEventListener('play', () => {
       if (!dayVideo.paused) dayVideo.pause();
       podcastPlayBtn.textContent = '❚❚';
+      if (podcastLiveBars) podcastLiveBars.classList.add('playing');
       syncPodcastBackground();
     });
 
     podcastAudio.addEventListener('pause', () => {
       podcastPlayBtn.textContent = '▶';
+      if (podcastLiveBars) podcastLiveBars.classList.remove('playing');
       podcastBgMusic.pause();
       dayBgMusic.volume = TARGET_VOLUME;
     });
@@ -501,6 +677,40 @@
     }, { threshold: 0.15 });
 
     document.querySelectorAll('.journey-step').forEach((step) => observer.observe(step));
+
+    // ================= 6. VISOR LIGHTBOX AL TOCAR LAS FOTOS =================
+    const nov28Lightbox = document.getElementById('nov28Lightbox');
+    const nov28LightboxImg = document.getElementById('nov28LightboxImg');
+    const nov28LightboxCaption = document.getElementById('nov28LightboxCaption');
+    const nov28LightboxClose = document.getElementById('nov28LightboxClose');
+
+    function closeNov28Lightbox() {
+      if (!nov28Lightbox) return;
+      nov28Lightbox.classList.remove('open');
+      nov28Lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.landscape-frame img, .portrait-arch-frame img').forEach((imgEl) => {
+      imgEl.addEventListener('click', () => {
+        if (!nov28Lightbox) return;
+        nov28LightboxImg.src = imgEl.src;
+        nov28LightboxImg.alt = imgEl.alt || 'Recuerdo';
+        const stepHeading = imgEl.closest('.journey-step')?.querySelector('.step-heading')?.textContent || '';
+        nov28LightboxCaption.textContent = stepHeading;
+        nov28Lightbox.classList.add('open');
+        nov28Lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    if (nov28LightboxClose) nov28LightboxClose.addEventListener('click', closeNov28Lightbox);
+    if (nov28Lightbox) {
+      nov28Lightbox.addEventListener('click', (e) => {
+        if (e.target === nov28Lightbox) closeNov28Lightbox();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNov28Lightbox();
+    });
   </script>
 </body>
 </html>
