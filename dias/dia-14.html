@@ -57,13 +57,14 @@
       background-position: center center;
       background-repeat: no-repeat;
       opacity: 0;
-      filter: saturate(1.1) contrast(1.08) brightness(0.55);
+      filter: blur(1.8px) saturate(1.12) contrast(1.08) brightness(0.48);
+      transform: scale(1.03);
       transition: opacity 0.9s ease;
       pointer-events: none;
     }
 
     .tvd-bg-backdrop.loaded {
-      opacity: 0.42;
+      opacity: 0.44;
     }
 
     .tvd-bg-vignette {
@@ -150,6 +151,82 @@
       font-size: 1.15rem;
       color: #fecdd3;
       letter-spacing: 0.02em;
+    }
+
+    /* Barra de Sellos / Navegación rápida Mystic Falls (7 actividades) */
+    .tvd-seals-dock {
+      max-width: 940px;
+      margin: 0 auto 28px;
+      padding: 12px 14px;
+      border-radius: 22px;
+      background: rgba(11, 9, 20, 0.84);
+      border: 1px solid rgba(244, 63, 94, 0.24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .tvd-seals-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fda4af;
+      padding: 0 4px;
+    }
+
+    .tvd-seals-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tvd-seal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      touch-action: manipulation;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .tvd-seal-pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 113, 133, 0.6);
+      color: #fff;
+    }
+
+    .tvd-seal-pill.done {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(56, 189, 248, 0.24));
+      color: #e0f2fe;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+
+    .tvd-chip-btn,
+    .tvd-primary-btn,
+    .vamp-char-card,
+    .comp-choice-btn,
+    .ball-option-btn,
+    .kiss-choice-card,
+    .rune-pad-btn,
+    .quiz-tvd-opt {
+      touch-action: manipulation;
     }
 
     /* Contenedores principales de sección */
@@ -1179,6 +1256,20 @@
       box-shadow: 0 0 28px var(--pad-glow, rgba(56, 189, 248, 0.6));
     }
 
+    .rune-pad-btn.wrong {
+      border-color: #f43f5e !important;
+      background: rgba(225, 29, 72, 0.34) !important;
+      box-shadow: 0 0 24px rgba(244, 63, 94, 0.65) !important;
+      animation: tvdRuneShake 0.36s ease;
+    }
+
+    @keyframes tvdRuneShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
     /* =====================================================================
        ACTIVIDAD 07: ORÁCULO DE MYSTIC FALLS & DIARIO DE LOS SALVATORE
        ===================================================================== */
@@ -1263,6 +1354,9 @@
     }
 
     @media (max-width: 600px) {
+      .top-return-bar {
+        padding-left: 52px;
+      }
       .brothers-roster,
       .spell-options-row {
         grid-template-columns: 1fr;
@@ -1282,6 +1376,13 @@
       }
       .tvd-music-pill {
         display: none;
+      }
+      .tvd-seals-dock {
+        padding: 10px 10px;
+      }
+      .tvd-seal-pill {
+        padding: 6px 10px;
+        font-size: 0.72rem;
       }
     }
   </style>
@@ -1335,10 +1436,27 @@
       </div>
     </header>
 
+    <!-- BARRA DE SELLOS Y NAVEGACIÓN RÁPIDA DE MYSTIC FALLS -->
+    <nav class="tvd-seals-dock" aria-label="Progreso de Mystic Falls">
+      <div class="tvd-seals-head">
+        <span>✦ Crónica de Mystic Falls</span>
+        <span id="tvdSealsCount">0 / 7 sellos</span>
+      </div>
+      <div class="tvd-seals-row">
+        <a href="#sec-anillo" class="tvd-seal-pill" data-seal="anillo">💍 Anillo</a>
+        <a href="#sec-compulsion" class="tvd-seal-pill" data-seal="compulsion">👁️ Compulsión</a>
+        <a href="#sec-baile" class="tvd-seal-pill" data-seal="baile">🏛️ Baile</a>
+        <a href="#sec-beso" class="tvd-seal-pill" data-seal="beso">💋 Beso</a>
+        <a href="#sec-gala" class="tvd-seal-pill" data-seal="gala">👑 Gala</a>
+        <a href="#sec-boveda" class="tvd-seal-pill" data-seal="boveda">🔐 Bóveda</a>
+        <a href="#sec-diario" class="tvd-seal-pill" data-seal="diario">📖 Diario</a>
+      </div>
+    </nav>
+
     <!-- ===================================================================
          ACTIVIDAD 01: GRIMORIO BENNETT — FORJA TU ANILLO SOLAR
          =================================================================== -->
-    <section class="tvd-section" aria-label="Grimorio Bennett Forja tu Anillo Solar">
+    <section id="sec-anillo" class="tvd-section" aria-label="Grimorio Bennett Forja tu Anillo Solar">
       <div style="text-align:center;">
         <span class="tvd-eyebrow">Actividad 01 • Grimorio de Bonnie Bennett</span>
         <h2 class="tvd-heading">Forja tu Anillo Solar de Lapislázuli</h2>
@@ -1359,8 +1477,8 @@
       </div>
 
       <div class="ring-forge-grid">
-        <div class="ring-altar-stage">
-          <canvas id="ringForgeCanvas" title="Toca el anillo para liberar chispas arcanas"></canvas>
+        <div class="ring-altar-stage" data-no-gojo="1">
+          <canvas id="ringForgeCanvas" data-no-gojo="1" style="touch-action:manipulation;" title="Toca el anillo para liberar chispas arcanas"></canvas>
           <div class="ring-altar-readout">
             <strong id="ringPreviewTitle">Anillo de Lapislázuli Infinito</strong>
             <span id="ringPreviewSub">Toca el altar o pulsa "Canalizar Hechizo"</span>
@@ -1408,7 +1526,7 @@
     <!-- ===================================================================
          ACTIVIDAD 02: LA COMPULSIÓN DE MYSTIC FALLS (DAMON, STEFAN & KLAUS)
          =================================================================== -->
-    <section class="tvd-section compulsion-section" aria-label="La Compulsión de Mystic Falls">
+    <section id="sec-compulsion" class="tvd-section compulsion-section" aria-label="La Compulsión de Mystic Falls">
       <div style="text-align:center;">
         <span class="tvd-eyebrow">Actividad 02 • Mirada Hipnótica</span>
         <h2 class="tvd-heading">Prueba de Compulsión y Verbena</h2>
@@ -1473,7 +1591,7 @@
     <!-- ===================================================================
          ACTIVIDAD 03: NOCHE EN MYSTIC FALLS — BAILE DE LOS FUNDADORES
          =================================================================== -->
-    <section class="tvd-section ball-section" aria-label="Noche en Mystic Falls Baile de los Fundadores">
+    <section id="sec-baile" class="tvd-section ball-section" aria-label="Noche en Mystic Falls Baile de los Fundadores">
       <div style="text-align:center;">
         <span class="tvd-eyebrow" style="color:#d8b4fe; border-color:rgba(192,132,252,0.4);">
           Actividad 03 • Crónica Interactiva
@@ -1524,7 +1642,7 @@
     <!-- ===================================================================
          ACTIVIDAD 04: EL JUEGO DEL BESO SALVATORE (2 FINALES: DAMON vs STEFAN)
          =================================================================== -->
-    <section class="tvd-section kiss-duel-section" aria-label="El Juego del Beso Salvatore">
+    <section id="sec-beso" class="tvd-section kiss-duel-section" aria-label="El Juego del Beso Salvatore">
       <div style="text-align:center;">
         <span class="tvd-eyebrow" style="color:#fda4af; border-color:rgba(244,63,94,0.45);">
           Actividad 04 • Duelo de Corazones Salvatore
@@ -1597,7 +1715,7 @@
     <!-- ===================================================================
          ACTIVIDAD 05: EL COMITÉ DE CAROLINE FORBES (MINIJUEGO DE REFLEJOS)
          =================================================================== -->
-    <section class="tvd-section caroline-section" aria-label="El Comité de Caroline Forbes">
+    <section id="sec-gala" class="tvd-section caroline-section" aria-label="El Comité de Caroline Forbes">
       <div style="text-align:center;">
         <span class="tvd-eyebrow" style="color:#fde68a; border-color:rgba(251,191,36,0.42);">
           Actividad 05 • Misión de Caroline Forbes
@@ -1626,8 +1744,8 @@
         </div>
       </div>
 
-      <div class="caroline-canvas-wrap">
-        <canvas id="carolineGameCanvas"></canvas>
+      <div class="caroline-canvas-wrap" data-no-gojo="1">
+        <canvas id="carolineGameCanvas" data-no-gojo="1"></canvas>
       </div>
       <div class="tvd-status-msg" id="carolineSaveStatus" style="text-align:center;"></div>
     </section>
@@ -1635,7 +1753,7 @@
     <!-- ===================================================================
          ACTIVIDAD 06: LA BÓVEDA DE LOS ORIGINALES (MEMORIA RÚNICA)
          =================================================================== -->
-    <section class="tvd-section vault-section" aria-label="La Bóveda de los Originales">
+    <section id="sec-boveda" class="tvd-section vault-section" aria-label="La Bóveda de los Originales">
       <div style="text-align:center;">
         <span class="tvd-eyebrow" style="color:#7dd3fc; border-color:rgba(56,189,248,0.4);">
           Actividad 06 • El Cofre de Klaus Mikaelson
@@ -1653,7 +1771,7 @@
         </button>
       </div>
 
-      <div class="runes-pad-grid" id="runesPadGrid">
+      <div class="runes-pad-grid" id="runesPadGrid" data-no-gojo="1">
         <button type="button" class="rune-pad-btn" data-rune="0" style="--pad-color:#fb7185; --pad-glow:rgba(225,29,72,0.5);">
           <span class="rune-icon">🔥</span>
           <span>Fuego Bennett</span>
@@ -1680,7 +1798,7 @@
     <!-- ===================================================================
          ACTIVIDAD 07: ORÁCULO DE MYSTIC FALLS & DIARIO DE LOS SALVATORE
          =================================================================== -->
-    <section class="tvd-section" aria-label="Oráculo de Mystic Falls y Diario Salvatore">
+    <section id="sec-diario" class="tvd-section" aria-label="Oráculo de Mystic Falls y Diario Salvatore">
       <div style="text-align:center;">
         <span class="tvd-eyebrow" style="color:#fda4af;">Actividad 07 • Identidad & Archivo Eterno</span>
         <h2 class="tvd-heading">¿Qué Protagonista Eres Hoy + Diario Salvatore?</h2>
@@ -1738,6 +1856,34 @@
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
+      if (document.body.classList.contains('is-under-construction')) return;
+
+      // =========================================================================
+      // BARRA DE SELLOS DE MYSTIC FALLS (7 ACTIVIDADES)
+      // =========================================================================
+      const TVD_SEALS_KEY = 'd14_tvd_seals_v1';
+      let tvdSeals = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(TVD_SEALS_KEY) || '[]');
+        if (Array.isArray(saved)) tvdSeals = new Set(saved);
+      } catch {}
+
+      function renderTvdSeals() {
+        const countEl = document.getElementById('tvdSealsCount');
+        if (countEl) countEl.textContent = `${tvdSeals.size} / 7 sellos`;
+        document.querySelectorAll('.tvd-seal-pill[data-seal]').forEach((el) => {
+          el.classList.toggle('done', tvdSeals.has(el.dataset.seal));
+        });
+      }
+
+      function markTvdSeal(id) {
+        if (!id || tvdSeals.has(id)) return;
+        tvdSeals.add(id);
+        try { localStorage.setItem(TVD_SEALS_KEY, JSON.stringify(Array.from(tvdSeals))); } catch {}
+        renderTvdSeals();
+      }
+
+      renderTvdSeals();
 
       // =========================================================================
       // 0. CARGA AUTOMÁTICA DE IMÁGENES OPCIONALES Y MÚSICA (assets/img/tvd & audio)
@@ -1856,6 +2002,7 @@
       let audioCtx = null;
       let sfxEnabled = true;
       let isMusicPlaying = false;
+      let userPausedMusic = false;
       let synthDroneTimer = null;
       let usingCustomMp3 = false;
 
@@ -1930,25 +2077,94 @@
         }
       }
 
-      soundOrbBtn.addEventListener('click', () => {
-        isMusicPlaying = !isMusicPlaying;
-        soundOrbBtn.classList.toggle('playing', isMusicPlaying);
-        musicPillEl.classList.toggle('active', isMusicPlaying);
+      function startTvdMusic(fromUserClick = false) {
+        if (userPausedMusic && !fromUserClick) return;
+        if (isMusicPlaying) return;
+        if (document.documentElement.classList.contains('auth-locked')) return;
 
+        if (usingCustomMp3 && bgMusicEl.src) {
+          bgMusicEl.volume = 0.25;
+          bgMusicEl.play()
+            .then(() => {
+              isMusicPlaying = true;
+              soundOrbBtn.classList.add('playing');
+              musicPillEl.classList.add('active');
+              musicPillEl.textContent = '🎵 Mystic Falls OST • Sonando';
+              let v = 0.25;
+              const fade = setInterval(() => {
+                if (!isMusicPlaying || bgMusicEl.paused) { clearInterval(fade); return; }
+                v = Math.min(0.65, v + 0.05);
+                bgMusicEl.volume = v;
+                if (v >= 0.65) clearInterval(fade);
+              }, 110);
+            })
+            .catch(() => {
+              if (fromUserClick) {
+                isMusicPlaying = true;
+                soundOrbBtn.classList.add('playing');
+                musicPillEl.classList.add('active');
+                startGothicSynthMusic();
+                musicPillEl.textContent = '🎹 Piano Nocturno • Sonando';
+              }
+            });
+        } else if (fromUserClick) {
+          isMusicPlaying = true;
+          soundOrbBtn.classList.add('playing');
+          musicPillEl.classList.add('active');
+          startGothicSynthMusic();
+          musicPillEl.textContent = '🎹 Piano Nocturno • Sonando';
+        }
+      }
+
+      document.addEventListener('pointerdown', function unlockTvdAudio(e) {
+        if (e.target && e.target.closest && e.target.closest('#soundOrbBtn, #manuAuthPortal')) return;
+        startTvdMusic(false);
         if (isMusicPlaying) {
-          if (usingCustomMp3 && bgMusicEl.src) {
-            bgMusicEl.play().catch(() => startGothicSynthMusic());
-            musicPillEl.textContent = '🎵 Mystic Falls OST • Sonando';
-          } else {
-            startGothicSynthMusic();
-            musicPillEl.textContent = '🎹 Piano Nocturno • Sonando';
-          }
-        } else {
+          document.removeEventListener('pointerdown', unlockTvdAudio);
+        }
+      }, { passive: true });
+
+      soundOrbBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isMusicPlaying) {
+          isMusicPlaying = false;
+          userPausedMusic = true;
+          soundOrbBtn.classList.remove('playing');
+          musicPillEl.classList.remove('active');
           bgMusicEl.pause();
           stopGothicSynthMusic();
           musicPillEl.textContent = '🎵 Mystic Falls OST';
+        } else {
+          userPausedMusic = false;
+          startTvdMusic(true);
         }
       });
+
+      function playRuneTone(runeIdx) {
+        if (!sfxEnabled) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const freqs = [329.63, 440.0, 554.37, 659.25];
+        const f = freqs[runeIdx % freqs.length];
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const over = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        over.type = 'sine';
+        osc.frequency.setValueAtTime(f, now);
+        over.frequency.setValueAtTime(f * 2, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
+        osc.connect(gain);
+        over.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        over.start(now);
+        osc.stop(now + 0.36);
+        over.stop(now + 0.36);
+      }
 
       function playMysticSfx(type = 'spell') {
         if (!sfxEnabled) return;
@@ -2128,7 +2344,21 @@
 
         if (customRingPng) {
           const floatY = Math.sin(t * 2.4) * 5;
-          rCtx.drawImage(customRingPng, cx - 64, cy - 64 + floatY, 128, 128);
+          rCtx.save();
+          rCtx.shadowColor = gemColor;
+          rCtx.shadowBlur = 20 + spellSurge * 18;
+          rCtx.drawImage(customRingPng, cx - 66, cy - 66 + floatY, 132, 132);
+          rCtx.restore();
+          if (spellSurge > 0.15) {
+            rCtx.save();
+            rCtx.strokeStyle = gemColor;
+            rCtx.globalAlpha = Math.min(0.75, spellSurge * 0.45);
+            rCtx.lineWidth = 2;
+            rCtx.beginPath();
+            rCtx.arc(cx, cy + floatY, 64 + (1.8 - spellSurge) * 32, 0, Math.PI * 2);
+            rCtx.stroke();
+            rCtx.restore();
+          }
         } else {
           const floatY = Math.sin(t * 2.4) * 4;
           rCtx.save();
@@ -2178,6 +2408,7 @@
         document.getElementById('ringFinalLore').textContent = lore;
 
         const card = document.getElementById('ringResultCard');
+        markTvdSeal('anillo');
         card.classList.add('visible');
         card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
@@ -2454,6 +2685,7 @@
         }
 
         eyePulse = 1.9;
+        markTvdSeal('compulsion');
         playMysticSfx('compulsion');
         statusEl.textContent = 'Transmitiendo orden hipnótica...';
         localStorage.setItem('d14_tvd_compulsion', orderText);
@@ -2576,6 +2808,7 @@
 
         const endCard = document.getElementById('ballEndingCard');
         endCard.classList.add('visible');
+        markTvdSeal('baile');
 
         const statusEl = document.getElementById('ballSaveStatus');
         statusEl.textContent = 'Registrando crónica en la nube...';
@@ -2786,6 +3019,7 @@
           typeof saveDayAnswer === 'function'
             ? await saveDayAnswer('dia-14-beso-salvatore', 'Juego del Beso Mystic Falls Día 14', `${labelSave} (${unlockedKissEndings.size}/2 finales)`)
             : false;
+        markTvdSeal('beso');
 
         statusEl.textContent = ok
           ? `✓ ${labelSave} registrado en la nube.`
@@ -2877,21 +3111,41 @@
         const rect = cCanvas.getBoundingClientRect();
         const w = rect.width || 600;
         const h = rect.height || 310;
+        const compact = w < 440;
         cCtx.clearRect(0, 0, w, h);
+
+        // Estrellas suaves de gala invernal
+        for (let i = 0; i < 22; i++) {
+          const sx = ((i * 97) % 100) / 100 * w;
+          const sy = ((i * 53) % 100) / 100 * h;
+          cCtx.fillStyle = i % 2 === 0 ? 'rgba(125,211,252,0.28)' : 'rgba(251,191,36,0.25)';
+          cCtx.beginPath();
+          cCtx.arc(sx, sy, 1.6, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+
         cCtx.fillStyle = '#f8fafc';
-        cCtx.font = '700 18px Cinzel, serif';
+        cCtx.font = compact ? '700 15px Cinzel, serif' : '700 18px Cinzel, serif';
         cCtx.textAlign = 'center';
-        cCtx.fillText('Gala de Invierno • Comité Caroline Forbes', w / 2, h / 2 - 14);
-        cCtx.fillStyle = '#94a3b8';
-        cCtx.font = '500 13px Plus Jakarta Sans, sans-serif';
-        cCtx.fillText('Pulsa "Iniciar Gala" y toca los talismanes antes de que caigan', w / 2, h / 2 + 14);
+        cCtx.fillText('Gala de Invierno • Mystic Falls', w / 2, h / 2 - 18);
+        cCtx.fillStyle = '#cbd5e1';
+        cCtx.font = compact ? '500 11.5px Plus Jakarta Sans, sans-serif' : '500 13px Plus Jakarta Sans, sans-serif';
+        cCtx.fillText('Pulsa "Iniciar Gala" y toca los talismanes buenos', w / 2, h / 2 + 8);
+        cCtx.fillStyle = '#fda4af';
+        cCtx.font = compact ? '500 11px Plus Jakarta Sans, sans-serif' : '500 12px Plus Jakarta Sans, sans-serif';
+        cCtx.fillText('Evita las dagas de plata • Encadena rachas x2 / x3 ✨', w / 2, h / 2 + 28);
       }
+
+      let cCombo = 0;
+      let cMaxCombo = 0;
+      let cSparks = [];
 
       async function finishCarolineGame() {
         cGameRunning = false;
         clearInterval(cTimerInterval);
         document.getElementById('startCarolineGameBtn').disabled = false;
         document.getElementById('startCarolineGameBtn').textContent = '↺ Repetir Gala';
+        markTvdSeal('gala');
 
         const rank =
           cScore >= 160
@@ -2900,9 +3154,13 @@
             ? 'Mano Derecha de Caroline Forbes ✨'
             : 'Invitada VIP de la Mansión Lockwood 🥂';
 
-        document.getElementById('carolineLiveTip').textContent = `“¡Lo lograste! ${cScore} pts • Rango: ${rank}”`;
+        document.getElementById('carolineLiveTip').textContent = `“¡Lo lograste! ${cScore} pts (racha x${cMaxCombo}) • ${rank}”`;
         const statusEl = document.getElementById('carolineSaveStatus');
         statusEl.textContent = 'Guardando puntaje de la gala...';
+
+        if (typeof saveGameResult === 'function') {
+          saveGameResult('Día 14', 'Gala Caroline Forbes', `${cScore} pts`, `${rank} • Racha máx x${cMaxCombo}`);
+        }
 
         const ok =
           typeof saveDayAnswer === 'function'
@@ -2924,7 +3182,7 @@
         const h = rect.height || 310;
 
         cSpawnAccumulator += dt;
-        if (cSpawnAccumulator >= 0.52) {
+        if (cSpawnAccumulator >= 0.50) {
           cSpawnAccumulator = 0;
           const template = CAROLINE_LOOT[Math.floor(Math.random() * CAROLINE_LOOT.length)];
           cItems.push({
@@ -2938,6 +3196,17 @@
 
         cCtx.clearRect(0, 0, w, h);
 
+        // Cielo estrellado animado de la gala
+        for (let s = 0; s < 18; s++) {
+          const sx = ((s * 107) % 100) / 100 * w;
+          const sy = ((s * 61) % 100) / 100 * h;
+          const a = 0.16 + 0.16 * Math.sin(ts * 0.002 + s);
+          cCtx.fillStyle = s % 2 === 0 ? `rgba(125,211,252,${a})` : `rgba(251,191,36,${a})`;
+          cCtx.beginPath();
+          cCtx.arc(sx, sy, 1.5, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+
         for (let i = cItems.length - 1; i >= 0; i--) {
           const it = cItems[i];
           it.y += it.vy * dt;
@@ -2945,10 +3214,10 @@
           cCtx.save();
           cCtx.beginPath();
           cCtx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
-          cCtx.fillStyle = it.good ? 'rgba(56, 189, 248, 0.16)' : 'rgba(225, 29, 72, 0.22)';
+          cCtx.fillStyle = it.good ? 'rgba(56, 189, 248, 0.18)' : 'rgba(225, 29, 72, 0.24)';
           cCtx.fill();
-          cCtx.lineWidth = 1.5;
-          cCtx.strokeStyle = it.good ? 'rgba(125, 211, 252, 0.55)' : 'rgba(251, 113, 133, 0.65)';
+          cCtx.lineWidth = 1.6;
+          cCtx.strokeStyle = it.good ? 'rgba(125, 211, 252, 0.62)' : 'rgba(251, 113, 133, 0.7)';
           cCtx.stroke();
 
           cCtx.font = '24px sans-serif';
@@ -2960,6 +3229,21 @@
           if (it.y - it.r > h) {
             cItems.splice(i, 1);
           }
+        }
+
+        for (let i = cSparks.length - 1; i >= 0; i--) {
+          const sp = cSparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.alpha -= 2.2 * dt;
+          if (sp.alpha <= 0) { cSparks.splice(i, 1); continue; }
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0, sp.alpha);
+          cCtx.fillStyle = sp.color;
+          cCtx.beginPath();
+          cCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          cCtx.fill();
+          cCtx.restore();
         }
 
         for (let i = cPopups.length - 1; i >= 0; i--) {
@@ -2979,6 +3263,15 @@
           cCtx.restore();
         }
 
+        if (cCombo >= 3) {
+          cCtx.save();
+          cCtx.fillStyle = '#fde68a';
+          cCtx.font = '700 13px Plus Jakarta Sans, sans-serif';
+          cCtx.textAlign = 'right';
+          cCtx.fillText(`🔥 Racha x${cCombo}`, w - 14, 24);
+          cCtx.restore();
+        }
+
         requestAnimationFrame(stepCarolineGame);
       }
 
@@ -2991,14 +3284,42 @@
         for (let i = cItems.length - 1; i >= 0; i--) {
           const it = cItems[i];
           const dist = Math.hypot(px - it.x, py - it.y);
-          if (dist <= it.r + 12) {
-            cScore = Math.max(0, cScore + it.pts);
+          if (dist <= it.r + 14) {
+            let earned = it.pts;
+            let popupText = it.label;
+            if (it.good) {
+              cCombo++;
+              cMaxCombo = Math.max(cMaxCombo, cCombo);
+              if (cCombo >= 6) {
+                earned = Math.round(it.pts * 1.5);
+                popupText = `+${earned} ✨ x${cCombo}`;
+              } else if (cCombo >= 3) {
+                earned = it.pts + 5;
+                popupText = `+${earned} ✨`;
+              }
+            } else {
+              cCombo = 0;
+            }
+            cScore = Math.max(0, cScore + earned);
             document.getElementById('carolineScoreHud').textContent = `Puntos: ${cScore}`;
             playMysticSfx(it.good ? 'spell' : 'bad');
+            for (let k = 0; k < 8; k++) {
+              const ang = (Math.PI * 2 * k) / 8 + Math.random() * 0.4;
+              const spd = 45 + Math.random() * 75;
+              cSparks.push({
+                x: it.x,
+                y: it.y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                r: 2 + Math.random() * 2,
+                color: it.good ? '#7dd3fc' : '#fb7185',
+                alpha: 1
+              });
+            }
             cPopups.push({
               x: it.x,
               y: it.y,
-              text: it.label,
+              text: popupText,
               color: it.good ? '#7dd3fc' : '#fb7185',
               alpha: 1
             });
@@ -3010,9 +3331,12 @@
 
       document.getElementById('startCarolineGameBtn').addEventListener('click', (e) => {
         cScore = 0;
+        cCombo = 0;
+        cMaxCombo = 0;
         cTimeLeft = 25;
         cItems = [];
         cPopups = [];
+        cSparks = [];
         cGameRunning = true;
         cLastTs = performance.now();
         e.currentTarget.disabled = true;
@@ -3048,16 +3372,19 @@
         const btn = runeButtons[idx];
         if (!btn) return;
         btn.classList.add('lit');
-        playMysticSfx('spell');
+        playRuneTone(idx);
         setTimeout(() => btn.classList.remove('lit'), 380);
       }
+
+      const startVaultBtn = document.getElementById('startVaultSeqBtn');
 
       async function playVaultSequence() {
         if (isVaultShowing) return;
         isVaultShowing = true;
         isVaultAccepting = false;
+        if (startVaultBtn) startVaultBtn.disabled = true;
         userVaultInput = [];
-        vaultStatusBox.innerHTML = 'Observa atentamente las runas de la bóveda...';
+        vaultStatusBox.innerHTML = 'Observa y escucha atentamente las runas de la bóveda...';
 
         const len = vaultLevel + 2; // Nivel 1 = 3 runas ... Nivel 4 = 6 runas
         vaultSequence = Array.from({ length: len }, () => Math.floor(Math.random() * 4));
@@ -3070,12 +3397,14 @@
         await new Promise((r) => setTimeout(r, 420));
         isVaultShowing = false;
         isVaultAccepting = true;
+        if (startVaultBtn) startVaultBtn.disabled = false;
         vaultStatusBox.innerHTML = `Tu turno: repite las <strong>${vaultSequence.length} runas</strong> en orden.`;
       }
 
       runeButtons.forEach((btn) => {
         btn.addEventListener('click', async () => {
           const idx = Number(btn.dataset.rune);
+          if (isVaultShowing) return;
           flashRunePad(idx);
           if (!isVaultAccepting) return;
 
@@ -3084,6 +3413,8 @@
 
           if (userVaultInput[pos] !== vaultSequence[pos]) {
             isVaultAccepting = false;
+            btn.classList.add('wrong');
+            setTimeout(() => btn.classList.remove('wrong'), 420);
             playMysticSfx('bad');
             vaultStatusBox.innerHTML = '❌ El sello de Klaus rechazó la combinación. Pulsa <strong>“Activar Secuencia Rúnica”</strong> para reintentar.';
             return;
@@ -3097,10 +3428,14 @@
               vaultStatusBox.innerHTML = `✨ ¡Sello superado! Pulsa <strong>“Activar Secuencia Rúnica”</strong> para el Nivel ${vaultLevel}.`;
             } else {
               playMysticSfx('kiss');
+              markTvdSeal('boveda');
               vaultStatusBox.innerHTML = `
                 <strong style="color:#fde68a;">👑 ¡BÓVEDA DE LOS ORIGINALES ABIERTA!</strong><br/>
                 Reliquia revelada: <em>“Always and Forever ∞ — Ninguna maldición puede romper lo que es real.”</em>
               `;
+              if (typeof saveGameResult === 'function') {
+                saveGameResult('Día 14', 'Bóveda de los Originales', '4/4 niveles', 'Bóveda de Klaus abierta');
+              }
               if (typeof saveDayAnswer === 'function') {
                 await saveDayAnswer('dia-14-boveda', 'Bóveda de los Originales Día 14', 'Bóveda de Klaus abierta (4/4 niveles)');
               }
@@ -3242,6 +3577,7 @@
           return;
         }
         playMysticSfx('spell');
+        markTvdSeal('diario');
         localStorage.setItem('d14_tvd_diary', text);
         statusEl.textContent = 'Sellando página con cera carmesí...';
 
