@@ -1,9 +1,11 @@
-/* ================= PORTAL DE ACCESO (MANU) + ESCUDO DE MODO PRUEBAS (PEDRO) ================= */
+/* ================= PORTAL DE ACCESO NIVEL 2 (MINI-JWT FIRMADO EN APPS SCRIPT) + MODO DEV ================= */
 (function () {
-  const AUTH_STORAGE_KEY = 'manu_portal_auth_v1'; // 'manu' | 'test'
+  const AUTH_API_URL =
+    'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
+
+  const AUTH_ROLE_KEY = 'manu_portal_auth_v1';   // 'manu' | 'test'
+  const AUTH_TOKEN_KEY = 'manu_portal_token_v2'; // Token HMAC-SHA256 firmado por Apps Script
   const SITE_VERSION_KEY = 'manu_site_version_v1';
-  const MANU_TOKEN = 'TWljYW5Hb2pv'; // MicanGojo
-  const TEST_TOKEN = 'UGVkcm9EZXY='; // PedroDev
 
   const isDayPage = /\/dias\//i.test(window.location.pathname);
   const assetPrefix = isDayPage ? '../' : '';
@@ -41,6 +43,126 @@
     });
   }
 
+  function getStoredToken() {
+    try {
+      const t = String(localStorage.getItem(AUTH_TOKEN_KEY) || '').trim();
+      return t.indexOf('.') > 0 ? t : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function getAuthRole() {
+    try {
+      const role = localStorage.getItem(AUTH_ROLE_KEY);
+      const token = getStoredToken();
+      if ((role === 'manu' || role === 'test') && token) return role;
+      return '';
+    } catch {
+      return '';
+    }
+  }
+
+  function saveAuthSession(role, token) {
+    try {
+      if (role && token) {
+        localStorage.setItem(AUTH_ROLE_KEY, role);
+        localStorage.setItem(AUTH_TOKEN_KEY, token);
+      } else {
+        localStorage.removeItem(AUTH_ROLE_KEY);
+        localStorage.removeItem(AUTH_TOKEN_KEY);
+      }
+    } catch {}
+  }
+
+  let currentRole = getAuthRole();
+  let blockedWritesCount = 0;
+
+  // 1. Ocultar vista antes del primer pintado si no tiene sesión firmada válida
+  if (!currentRole) {
+    document.documentElement.classList.add('auth-locked');
+  }
+
+  window.__MANU_TEST_MODE__ = currentRole === 'test';
+
+  function updateBlockedBadge() {
+    const el = document.getElementById('pedroTestBlockedCount');
+    if (el) {
+      el.textContent = `🛡️ ${blockedWritesCount}`;
+    }
+  }
+
+  // 2. Puente global de fetch: inyecta token firmado en GET/POST y bloquea escrituras en Modo Dev
+  function installGlobalFetchBridge() {
+    if (window.__MANU_FETCH_BRIDGED__ || typeof window.fetch !== 'function') return;
+    window.__MANU_FETCH_BRIDGED__ = true;
+
+    const nativeFetch = window.fetch.bind(window);
+    window.__MANU_NATIVE_FETCH__ = nativeFetch;
+
+    window.fetch = function (input, init) {
+      try {
+        const url = typeof input === 'string' ? input : (input && input.url) || '';
+        const isAppsScript = url.indexOf('script.google.com') !== -1;
+
+        if (isAppsScript) {
+          const method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+          const token = getStoredToken();
+
+          if (method === 'GET') {
+            if (token) {
+              const targetUrl = new URL(url, window.location.href);
+              if (!targetUrl.searchParams.has('token')) {
+                targetUrl.searchParams.set('token', token);
+              }
+              const nextInput = typeof input === 'string'
+                ? targetUrl.toString()
+                : new Request(targetUrl.toString(), input);
+              return nativeFetch(nextInput, init);
+            }
+            return nativeFetch(input, init);
+          }
+
+          if (method === 'POST') {
+            let parsedBody = null;
+            if (init && typeof init.body === 'string') {
+              try { parsedBody = JSON.parse(init.body); } catch {}
+            }
+
+            // El login viaja libre para obtener el token firmado
+            if (parsedBody && parsedBody.action === 'authLogin') {
+              return nativeFetch(input, init);
+            }
+
+            // En Modo Dev se bloquean localmente todos los envíos POST al servidor
+            if (window.__MANU_TEST_MODE__) {
+              blockedWritesCount += 1;
+              updateBlockedBadge();
+              console.info('[Modo Dev 🛡️] Envío interceptado localmente:', parsedBody || url);
+              return Promise.resolve(
+                new Response(
+                  JSON.stringify({ ok: true, simulated: true, testMode: true }),
+                  { status: 200, headers: { 'Content-Type': 'application/json' } }
+                )
+              );
+            }
+
+            // En sesión real de Manu, adjunta automáticamente el token firmado
+            if (parsedBody && token) {
+              parsedBody.authToken = token;
+              const nextInit = { ...init, body: JSON.stringify(parsedBody) };
+              return nativeFetch(input, nextInit);
+            }
+          }
+        }
+      } catch {}
+
+      return nativeFetch(input, init);
+    };
+  }
+
+  installGlobalFetchBridge();
+
   function checkSiteVersionUpdate() {
     if (!/^https?:/i.test(window.location.protocol)) return;
     const nativeFetch = window.__MANU_NATIVE_FETCH__ || window.fetch.bind(window);
@@ -67,78 +189,6 @@
       .catch(() => {});
   }
 
-  function decodeToken(b64) {
-    try { return atob(b64); } catch { return ''; }
-  }
-
-  function getAuthRole() {
-    try {
-      const val = localStorage.getItem(AUTH_STORAGE_KEY);
-      return val === 'manu' || val === 'test' ? val : '';
-    } catch {
-      return '';
-    }
-  }
-
-  function setAuthRole(role) {
-    try {
-      if (role) localStorage.setItem(AUTH_STORAGE_KEY, role);
-      else localStorage.removeItem(AUTH_STORAGE_KEY);
-    } catch {}
-  }
-
-  let currentRole = getAuthRole();
-  let blockedWritesCount = 0;
-
-  // 1. Bloquear vista antes del primer pintado si no está autenticada
-  if (!currentRole) {
-    document.documentElement.classList.add('auth-locked');
-  }
-
-  // 2. Activar bandera y escudo global de fetch cuando está en Modo Pruebas
-  window.__MANU_TEST_MODE__ = currentRole === 'test';
-
-  function updateBlockedBadge() {
-    const el = document.getElementById('pedroTestBlockedCount');
-    if (el) {
-      el.textContent = `🛡️ ${blockedWritesCount}`;
-    }
-  }
-
-  function installFetchTestShield() {
-    if (window.__MANU_FETCH_SHIELDED__ || typeof window.fetch !== 'function') return;
-    window.__MANU_FETCH_SHIELDED__ = true;
-
-    const nativeFetch = window.fetch.bind(window);
-    window.__MANU_NATIVE_FETCH__ = nativeFetch;
-    window.fetch = function (input, init) {
-      try {
-        const url = typeof input === 'string' ? input : (input && input.url) || '';
-        const method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
-        const isSheetsPost = url.indexOf('script.google.com') !== -1 && method === 'POST';
-
-        if (window.__MANU_TEST_MODE__ && isSheetsPost) {
-          blockedWritesCount += 1;
-          updateBlockedBadge();
-          console.info('[Modo Pruebas 🛡️] Envío a Google Sheets bloqueado:', init && init.body ? init.body : url);
-
-          return Promise.resolve(
-            new Response(
-              JSON.stringify({ ok: true, simulated: true, testMode: true }),
-              { status: 200, headers: { 'Content-Type': 'application/json' } }
-            )
-          );
-        }
-      } catch {}
-
-      return nativeFetch(input, init);
-    };
-  }
-
-  if (window.__MANU_TEST_MODE__) {
-    installFetchTestShield();
-  }
-
   function getActiveAvatarSrc() {
     let activeTheme = 'gojo';
     try {
@@ -152,7 +202,9 @@
 
   function clearTestLocalSandbox() {
     const keepKeys = new Set([
-      AUTH_STORAGE_KEY,
+      AUTH_ROLE_KEY,
+      AUTH_TOKEN_KEY,
+      SITE_VERSION_KEY,
       'manu_index_theme_mode_v1',
       'manu_active_theme_id_v1',
       'manu_index_last_theme_v1'
@@ -171,6 +223,21 @@
     try {
       document.cookie = 'manu_cpn_test_v3=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     } catch {}
+  }
+
+  async function verifyLoginWithServer(role, password) {
+    const nativeFetch = window.__MANU_NATIVE_FETCH__ || window.fetch.bind(window);
+    const res = await nativeFetch(AUTH_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'authLogin',
+        role: role,
+        password: password
+      })
+    });
+    const data = await res.json();
+    return data;
   }
 
   function openAuthPortal(options = {}) {
@@ -318,50 +385,61 @@
     const logoutBtn = document.getElementById('authLogoutBtn');
     if (logoutBtn) {
       logoutBtn.addEventListener('click', () => {
-        setAuthRole('');
+        saveAuthSession('', '');
         window.__MANU_TEST_MODE__ = false;
         window.location.reload();
       });
     }
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const entered = passInput.value.trim();
-      const expected = mode === 'test' ? decodeToken(TEST_TOKEN) : decodeToken(MANU_TOKEN);
+      if (!entered) return;
 
-      if (entered === expected) {
-        feedbackMsg.classList.add('ok');
-        if (mode === 'test') {
-          setAuthRole('test');
-          window.__MANU_TEST_MODE__ = true;
-          installFetchTestShield();
-          feedbackMsg.textContent = '⚡ Modo Dev activado...';
-          setTimeout(() => {
-            window.location.reload();
-          }, 420);
-        } else {
-          setAuthRole('manu');
-          window.__MANU_TEST_MODE__ = false;
-          feedbackMsg.textContent = '✨ ¡Bienvenida, Manu! Abriendo tu universo...';
-          if (typeof window.emitCursedWave === 'function') {
-            window.emitCursedWave(window.innerWidth / 2, window.innerHeight / 2, 32);
+      const prevBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verificando...';
+      feedbackMsg.classList.remove('ok');
+      feedbackMsg.textContent = '';
+
+      try {
+        const result = await verifyLoginWithServer(mode, entered);
+
+        if (result && result.ok && result.token) {
+          feedbackMsg.classList.add('ok');
+          saveAuthSession(result.role || mode, result.token);
+          window.__MANU_TEST_MODE__ = (result.role || mode) === 'test';
+
+          if (window.__MANU_TEST_MODE__) {
+            feedbackMsg.textContent = '⚡ Modo Dev activado...';
+            setTimeout(() => {
+              window.location.reload();
+            }, 380);
+          } else {
+            feedbackMsg.textContent = '✨ ¡Bienvenida, Manu! Abriendo tu universo...';
+            setTimeout(() => {
+              window.location.reload();
+            }, 420);
           }
-          portal.classList.add('auth-exiting');
-          document.documentElement.classList.remove('auth-locked');
-          setTimeout(() => {
-            portal.remove();
-            mountRoleWidgets();
-          }, 460);
+        } else {
+          feedbackMsg.classList.remove('ok');
+          feedbackMsg.textContent = (result && result.error) || (
+            mode === 'test'
+              ? 'Clave incorrecta.'
+              : 'Esa no es la clave secreta. Intenta de nuevo ✦'
+          );
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+          passInput.select();
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevBtnText;
         }
-      } else {
+      } catch (err) {
         feedbackMsg.classList.remove('ok');
-        feedbackMsg.textContent = mode === 'test'
-          ? 'Clave incorrecta.'
-          : 'Esa no es la clave secreta. Intenta de nuevo ✦';
-        card.classList.remove('shake');
-        void card.offsetWidth;
-        card.classList.add('shake');
-        passInput.select();
+        feedbackMsg.textContent = 'No se pudo conectar con el servidor de acceso. Intenta en un momento.';
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevBtnText;
       }
     });
   }
@@ -400,7 +478,7 @@
       });
 
       document.getElementById('pedroExitTestBtn').addEventListener('click', () => {
-        setAuthRole('');
+        saveAuthSession('', '');
         window.__MANU_TEST_MODE__ = false;
         window.location.reload();
       });
