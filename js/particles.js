@@ -12,18 +12,27 @@ window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
 // Partículas ambientales constantes (movimiento lento tipo Vacío Inconmensurable)
+let currentParticlePalette = ['rgba(56, 189, 248, 0.55)', 'rgba(168, 85, 247, 0.45)', 'rgba(255, 255, 255, 0.35)'];
+
 function initAmbientParticles(count = 45) {
-  const palette = ['rgba(56, 189, 248, 0.55)', 'rgba(168, 85, 247, 0.45)', 'rgba(255, 255, 255, 0.35)'];
   ambientParticles = Array.from({ length: count }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
     r: Math.random() * 2.2 + 0.8,
     vx: (Math.random() - 0.5) * 0.25,
     vy: -Math.random() * 0.35 - 0.1,
-    color: palette[Math.floor(Math.random() * palette.length)]
+    color: currentParticlePalette[Math.floor(Math.random() * currentParticlePalette.length)]
   }));
 }
 initAmbientParticles();
+
+window.setParticlePalette = function (palette) {
+  if (!Array.isArray(palette) || palette.length === 0) return;
+  currentParticlePalette = [...palette];
+  ambientParticles.forEach((p, idx) => {
+    p.color = currentParticlePalette[idx % currentParticlePalette.length];
+  });
+};
 
 // Destello suave al interactuar con el sobre o los botones
 window.emitCursedWave = function (x, y, amount = 35) {

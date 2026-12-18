@@ -8,6 +8,14 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-17-multiverso-temas',
+    category: 'mejora',
+    title: '¡Nuevo Multiverso de Temáticas en el Calendario! ⚡∞',
+    message: 'Ahora el calendario cambia aleatoriamente entre Satoru Gojo y Thor (con su propia música, colores y partículas). Toca el personaje de arriba para cambiarlo cuando quieras.',
+    link: 'index.html?calendario=1',
+    linkText: 'Probar temáticas →'
+  },
+  {
     id: 'notif-2026-12-17-dia4-ig-v2',
     category: 'instagram',
     title: '¡Nuestro Instagram Privado mejorado en el Día 4! 📸✨',

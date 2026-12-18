@@ -1,0 +1,380 @@
+// ================= SISTEMA MODULAR DE PERSONAJES Y TEMÁTICAS DEL INDEX =================
+// Para agregar un personaje nuevo (hasta 10+), solo añade un objeto a window.INDEX_THEMES.
+// Al cargar index.html en modo "Aleatorio" (por defecto), elige uno al azar sin repetir el último.
+
+window.INDEX_THEMES = [
+  {
+    id: 'gojo',
+    name: 'Satoru Gojo',
+    subtitle: 'Jujutsu Kaisen • Vacío Inconmensurable',
+    eyebrow: 'Expansión de Dominio • Diciembre',
+    whisper: 'Un fragmento del Infinito para ti',
+    badgeEmoji: '∞',
+    avatarCandidates: ['assets/img/mini satoru.gif'],
+    introImgCandidates: ['assets/img/satoru.gif'],
+    bgImageCandidates: [],
+    playlist: ['assets/audio/intro-jjk.mp3', 'assets/audio/intro2-jjk.mp3'],
+    floatingIcons: ['∞', '✦', '✦', '∞'],
+    colors: {
+      cyan: '#38bdf8',
+      blue: '#2563eb',
+      purple: '#a855f7',
+      red: '#f43f5e',
+      bodyBg:
+        'radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.16) 0%, transparent 45%), ' +
+        'radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.16) 0%, transparent 50%), ' +
+        'radial-gradient(circle at 50% 50%, #0a0f24 0%, #04060e 100%)',
+      particles: [
+        'rgba(56, 189, 248, 0.55)',
+        'rgba(168, 85, 247, 0.45)',
+        'rgba(255, 255, 255, 0.35)'
+      ]
+    }
+  },
+  {
+    id: 'thor',
+    name: 'Thor',
+    subtitle: 'Chris Hemsworth • Dios del Trueno',
+    eyebrow: 'Tormenta de Asgard • Diciembre',
+    whisper: 'Un destello de Asgard para ti ⚡',
+    badgeEmoji: '⚡',
+    avatarCandidates: [
+      'assets/img/themes/thor-avatar.gif',
+      'assets/img/themes/thor-avatar.webp',
+      'assets/img/themes/thor-avatar.png',
+      'assets/img/themes/thor-avatar.jpg',
+      'assets/img/themes/thor.gif',
+      'assets/img/themes/thor.jpg'
+    ],
+    introImgCandidates: [
+      'assets/img/themes/thor-intro.gif',
+      'assets/img/themes/thor-avatar.gif',
+      'assets/img/themes/thor-avatar.webp',
+      'assets/img/themes/thor-avatar.png',
+      'assets/img/themes/thor-avatar.jpg'
+    ],
+    bgImageCandidates: [
+      'assets/img/themes/thor-bg.jpg',
+      'assets/img/themes/thor-bg.webp',
+      'assets/img/themes/thor-bg.png'
+    ],
+    playlist: [
+      'assets/audio/thor-theme.mp3',
+      'assets/audio/thor-theme2.mp3'
+    ],
+    floatingIcons: ['⚡', '🔨', '✦', '⚡'],
+    colors: {
+      cyan: '#60a5fa',
+      blue: '#1d4ed8',
+      purple: '#f59e0b',
+      red: '#dc2626',
+      bodyBg:
+        'radial-gradient(circle at 22% 20%, rgba(56, 189, 248, 0.24) 0%, transparent 46%), ' +
+        'radial-gradient(circle at 78% 76%, rgba(245, 158, 11, 0.18) 0%, transparent 48%), ' +
+        'radial-gradient(circle at 50% 50%, #07132b 0%, #030712 100%)',
+      particles: [
+        'rgba(96, 165, 250, 0.68)',
+        'rgba(250, 204, 21, 0.56)',
+        'rgba(224, 242, 254, 0.50)'
+      ]
+    }
+  }
+];
+
+(function initIndexThemeSystem() {
+  'use strict';
+
+  const MODE_KEY = 'manu_index_theme_mode_v1'; // 'random' | themeId
+  const LAST_KEY = 'manu_index_last_theme_v1';
+  const themes = Array.isArray(window.INDEX_THEMES) ? window.INDEX_THEMES : [];
+  if (!themes.length) return;
+
+  let activeThemeId = themes[0].id;
+
+  function makeSvgFallbackAvatar(theme) {
+    const emoji = theme.badgeEmoji || '✦';
+    const c1 = theme.colors?.blue || '#1d4ed8';
+    const c2 = theme.colors?.purple || '#f59e0b';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="160" height="160" rx="80" fill="url(#g)"/><text x="80" y="96" font-size="68" text-anchor="middle">${emoji}</text></svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
+  function loadImageWithCandidates(imgEl, candidates, fallbackDataUrl) {
+    if (!imgEl) return;
+    const list = Array.isArray(candidates) ? candidates.filter(Boolean) : [];
+    let idx = 0;
+
+    function tryNext() {
+      if (idx >= list.length) {
+        imgEl.onerror = null;
+        if (fallbackDataUrl) imgEl.src = fallbackDataUrl;
+        return;
+      }
+      imgEl.src = list[idx++];
+    }
+
+    imgEl.onerror = tryNext;
+    tryNext();
+  }
+
+  function applyBackgroundPhoto(candidates) {
+    const bgLayer = document.getElementById('indexThemeBgPhoto');
+    if (!bgLayer) return;
+
+    const list = Array.isArray(candidates) ? candidates.filter(Boolean) : [];
+    if (list.length === 0) {
+      bgLayer.style.backgroundImage = '';
+      bgLayer.classList.remove('visible');
+      return;
+    }
+
+    let idx = 0;
+    function tryNext() {
+      if (idx >= list.length) {
+        bgLayer.style.backgroundImage = '';
+        bgLayer.classList.remove('visible');
+        return;
+      }
+      const url = list[idx++];
+      const probe = new Image();
+      probe.onload = () => {
+        bgLayer.style.backgroundImage = `url('${url}')`;
+        bgLayer.classList.add('visible');
+      };
+      probe.onerror = tryNext;
+      probe.src = url;
+    }
+    tryNext();
+  }
+
+  function getSavedMode() {
+    try {
+      return localStorage.getItem(MODE_KEY) || 'random';
+    } catch {
+      return 'random';
+    }
+  }
+
+  function setSavedMode(mode) {
+    try {
+      localStorage.setItem(MODE_KEY, mode);
+    } catch {}
+  }
+
+  function pickInitialTheme() {
+    const mode = getSavedMode();
+    if (mode !== 'random') {
+      const exact = themes.find((t) => t.id === mode);
+      if (exact) return exact;
+    }
+
+    if (themes.length === 1) return themes[0];
+
+    let lastId = '';
+    try {
+      lastId = localStorage.getItem(LAST_KEY) || '';
+    } catch {}
+
+    const pool = themes.filter((t) => t.id !== lastId);
+    const chosen = pool[Math.floor(Math.random() * pool.length)] || themes[0];
+    try {
+      localStorage.setItem(LAST_KEY, chosen.id);
+    } catch {}
+    return chosen;
+  }
+
+  function applyTheme(theme, options = {}) {
+    if (!theme) return;
+    activeThemeId = theme.id;
+    document.body.dataset.indexTheme = theme.id;
+
+    // 1. Paleta CSS y fondo
+    const root = document.documentElement.style;
+    if (theme.colors) {
+      root.setProperty('--gojo-cyan', theme.colors.cyan);
+      root.setProperty('--gojo-blue', theme.colors.blue);
+      root.setProperty('--hollow-purple', theme.colors.purple);
+      root.setProperty('--reversal-red', theme.colors.red);
+      if (theme.colors.bodyBg) {
+        document.body.style.background = theme.colors.bodyBg;
+      }
+      if (typeof window.setParticlePalette === 'function' && Array.isArray(theme.colors.particles)) {
+        window.setParticlePalette(theme.colors.particles);
+      }
+    }
+
+    // 2. Fondo fotográfico opcional
+    applyBackgroundPhoto(theme.bgImageCandidates);
+
+    // 3. Avatar superior y figura de intro
+    const fallbackSvg = makeSvgFallbackAvatar(theme);
+    const headerImg = document.querySelector('.header-cameo img');
+    if (headerImg) {
+      headerImg.alt = theme.name;
+      loadImageWithCandidates(headerImg, theme.avatarCandidates, fallbackSvg);
+    }
+    const introImg = document.querySelector('.satoru-intro-aura img');
+    if (introImg) {
+      introImg.alt = theme.name;
+      loadImageWithCandidates(introImg, theme.introImgCandidates, fallbackSvg);
+    }
+
+    // 4. Textos de ambiente e íconos flotantes
+    const eyebrowEl = document.querySelector('.calendar-eyebrow');
+    if (eyebrowEl && theme.eyebrow) eyebrowEl.textContent = theme.eyebrow;
+
+    const whisperEl = document.querySelector('.whisper-text');
+    if (whisperEl && theme.whisper) whisperEl.textContent = theme.whisper;
+
+    const icons = theme.floatingIcons || ['∞', '✦', '✦', '∞'];
+    for (let i = 0; i < 4; i++) {
+      const el = document.querySelector(`.floating-icon.icon-${i + 1}`);
+      if (el && icons[i]) el.textContent = icons[i];
+    }
+
+    // 5. Banda sonora del personaje
+    if (typeof window.setIndexPlaylist === 'function' && Array.isArray(theme.playlist)) {
+      window.setIndexPlaylist(theme.playlist, Boolean(options.switchAudioNow));
+    }
+
+    // 6. Actualizar estado visual del selector si está montado
+    renderThemeModalCards();
+  }
+
+  function renderThemeModalCards() {
+    const grid = document.getElementById('themeSelectorGrid');
+    const randomBtn = document.getElementById('themeRandomModeBtn');
+    if (!grid) return;
+
+    const currentMode = getSavedMode();
+    if (randomBtn) {
+      randomBtn.classList.toggle('active', currentMode === 'random');
+      randomBtn.textContent = currentMode === 'random'
+        ? '🎲 Aleatorio al entrar: ACTIVADO'
+        : '🎲 Activar modo aleatorio al entrar';
+    }
+
+    grid.innerHTML = '';
+    themes.forEach((theme) => {
+      const isSelected = theme.id === activeThemeId;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `theme-pick-card ${isSelected ? 'active' : ''}`;
+      card.innerHTML = `
+        <div class="theme-pick-avatar">
+          <img alt="${theme.name}" />
+        </div>
+        <div class="theme-pick-info">
+          <strong>${theme.badgeEmoji || '✦'} ${theme.name}</strong>
+          <span>${theme.subtitle}</span>
+        </div>
+        <span class="theme-pick-status">${isSelected ? 'Activo' : 'Elegir'}</span>
+      `;
+      loadImageWithCandidates(card.querySelector('img'), theme.avatarCandidates, makeSvgFallbackAvatar(theme));
+      card.addEventListener('click', () => {
+        setSavedMode(theme.id);
+        applyTheme(theme, { switchAudioNow: true });
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function mountThemeSelector() {
+    const cameo = document.querySelector('.header-cameo');
+    if (cameo) {
+      cameo.setAttribute('role', 'button');
+      cameo.setAttribute('tabindex', '0');
+      cameo.setAttribute('title', 'Toca para cambiar de personaje y música');
+      cameo.classList.add('theme-cameo-clickable');
+
+      if (!cameo.querySelector('.cameo-switch-hint')) {
+        const hint = document.createElement('span');
+        hint.className = 'cameo-switch-hint';
+        hint.textContent = '✨';
+        cameo.appendChild(hint);
+      }
+
+      const openModal = (e) => {
+        e.stopPropagation();
+        const modal = document.getElementById('themeSelectorModal');
+        if (modal) {
+          renderThemeModalCards();
+          modal.classList.add('open');
+        }
+      };
+      cameo.addEventListener('click', openModal);
+      cameo.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(e);
+        }
+      });
+    }
+
+    if (!document.getElementById('indexThemeBgPhoto')) {
+      const bgDiv = document.createElement('div');
+      bgDiv.id = 'indexThemeBgPhoto';
+      bgDiv.className = 'index-theme-bg-photo';
+      bgDiv.setAttribute('aria-hidden', 'true');
+      document.body.prepend(bgDiv);
+    }
+
+    if (!document.getElementById('themeSelectorModal')) {
+      const modal = document.createElement('div');
+      modal.id = 'themeSelectorModal';
+      modal.className = 'theme-modal-backdrop';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.innerHTML = `
+        <div class="theme-modal-card">
+          <div class="theme-modal-header">
+            <div>
+              <span class="theme-modal-eyebrow">Multiverso del Calendario ∞</span>
+              <h3 class="theme-modal-title">Elige tu Personaje &amp; Música</h3>
+            </div>
+            <button type="button" class="theme-modal-close" id="closeThemeModalBtn" aria-label="Cerrar">✕</button>
+          </div>
+          <p class="theme-modal-desc">
+            Cambia la temática, las partículas y la banda sonora del calendario al instante.
+          </p>
+          <div class="theme-modal-mode-row">
+            <button type="button" class="theme-random-btn" id="themeRandomModeBtn">🎲 Aleatorio al entrar</button>
+            <button type="button" class="theme-surprise-btn" id="themeSurpriseBtn">⚡ Sorpréndeme</button>
+          </div>
+          <div class="theme-selector-grid" id="themeSelectorGrid"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const closeModal = () => modal.classList.remove('open');
+      modal.querySelector('#closeThemeModalBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      modal.querySelector('#themeRandomModeBtn').addEventListener('click', () => {
+        const cur = getSavedMode();
+        if (cur === 'random') {
+          setSavedMode(activeThemeId);
+        } else {
+          setSavedMode('random');
+        }
+        renderThemeModalCards();
+      });
+
+      modal.querySelector('#themeSurpriseBtn').addEventListener('click', () => {
+        const pool = themes.length > 1 ? themes.filter((t) => t.id !== activeThemeId) : themes;
+        const pick = pool[Math.floor(Math.random() * pool.length)] || themes[0];
+        setSavedMode('random');
+        try { localStorage.setItem(LAST_KEY, pick.id); } catch {}
+        applyTheme(pick, { switchAudioNow: true });
+      });
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    mountThemeSelector();
+    const initial = pickInitialTheme();
+    applyTheme(initial, { switchAudioNow: false });
+  });
+})();

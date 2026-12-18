@@ -122,6 +122,239 @@
       background: rgba(15, 23, 42, 0.7);
       color: #e2e8f0;
     }
+
+    /* ================= SELECTOR DE PERSONAJES Y TEMÁTICAS DEL INDEX ================= */
+    .index-theme-bg-photo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      filter: brightness(0.32) saturate(1.15);
+      transition: opacity 0.65s ease;
+      pointer-events: none;
+    }
+
+    .index-theme-bg-photo.visible {
+      opacity: 0.48;
+    }
+
+    .theme-cameo-clickable {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .theme-cameo-clickable:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+    }
+
+    .cameo-switch-hint {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gojo-blue, #2563eb), var(--hollow-purple, #a855f7));
+      border: 2px solid #04060e;
+      color: #ffffff;
+      font-size: 0.72rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .theme-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      background: rgba(3, 6, 16, 0.84);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .theme-modal-backdrop.open {
+      display: flex;
+    }
+
+    .theme-modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(10, 16, 36, 0.97), rgba(17, 13, 36, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      padding: 20px;
+      color: #f8fafc;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    }
+
+    .theme-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .theme-modal-eyebrow {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gojo-cyan, #38bdf8);
+      margin-bottom: 3px;
+    }
+
+    .theme-modal-title {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .theme-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.75);
+      color: #e2e8f0;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .theme-modal-desc {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .theme-modal-mode-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .theme-random-btn,
+    .theme-surprise-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-random-btn.active {
+      border-color: rgba(56, 189, 248, 0.8);
+      background: rgba(14, 165, 233, 0.22);
+      color: #bae6fd;
+    }
+
+    .theme-surprise-btn {
+      border-color: rgba(250, 204, 21, 0.5);
+      color: #fde68a;
+    }
+
+    .theme-selector-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .theme-pick-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-pick-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .theme-pick-card.active {
+      border-color: var(--gojo-cyan, #38bdf8);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(168, 85, 247, 0.2));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .theme-pick-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: #0b1120;
+      flex-shrink: 0;
+    }
+
+    .theme-pick-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .theme-pick-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .theme-pick-info strong {
+      display: block;
+      font-size: 0.94rem;
+      color: #ffffff;
+    }
+
+    .theme-pick-info span {
+      display: block;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .theme-pick-status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .theme-pick-card.active .theme-pick-status {
+      background: rgba(56, 189, 248, 0.26);
+      color: #e0f2fe;
+    }
   </style>
 </head>
 <body>
@@ -233,6 +466,7 @@
 
   <script defer src="js/audio.js"></script>
   <script defer src="js/particles.js"></script>
+  <script defer src="js/index-themes.js"></script>
   <script defer src="js/calendar.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/notifications-data.js"></script>

@@ -2,10 +2,11 @@ const bgMusic = document.getElementById('bgMusic');
 const audioToggle = document.getElementById('audioToggle');
 const envelopeEl = document.getElementById('envelope');
 
-const playlist = [
+let playlist = [
   'assets/audio/intro-jjk.mp3',
   'assets/audio/intro2-jjk.mp3'
 ];
+const DEFAULT_FALLBACK_TRACK = 'assets/audio/intro-jjk.mp3';
 
 let currentTrack = 0;
 let isPlaying = false;
@@ -66,18 +67,46 @@ bgMusic.addEventListener('ended', () => {
     .catch((err) => console.error('Error al cambiar de intro:', err));
 });
 
-// Si falta alguno de los archivos MP3, avisa y vuelve a la pista principal si estaba en la 2
+// Si falta alguno de los archivos MP3, avisa y hace fallback suave sin romper el audio
 bgMusic.addEventListener('error', () => {
-  console.warn('No se encontró la pista:', playlist[currentTrack]);
-  if (currentTrack !== 0) {
+  const failed = playlist[currentTrack];
+  console.warn('No se encontró la pista:', failed);
+  if (currentTrack + 1 < playlist.length) {
+    currentTrack += 1;
+    bgMusic.src = playlist[currentTrack];
+    if (!userPaused) bgMusic.play().catch(() => {});
+  } else if (failed !== DEFAULT_FALLBACK_TRACK) {
+    playlist = [DEFAULT_FALLBACK_TRACK];
     currentTrack = 0;
-    bgMusic.src = playlist[0];
-    bgMusic.play().catch(() => {});
+    bgMusic.src = DEFAULT_FALLBACK_TRACK;
+    if (!userPaused) bgMusic.play().catch(() => {});
   } else {
     audioToggle.style.borderColor = '#f43f5e';
     audioToggle.title = 'No se encontró assets/audio/intro-jjk.mp3';
   }
 });
+
+// Permite que js/index-themes.js cambie la banda sonora según el personaje activo
+window.setIndexPlaylist = function (newTracks, switchNow = false) {
+  if (!Array.isArray(newTracks) || newTracks.length === 0) return;
+  const sameFirst = playlist[0] === newTracks[0];
+  playlist = [...newTracks];
+  currentTrack = 0;
+
+  if (!sameFirst || switchNow) {
+    const wasPlaying = isPlaying || switchNow;
+    bgMusic.src = playlist[0];
+    bgMusic.load();
+    if (wasPlaying && !userPaused) {
+      bgMusic.play()
+        .then(() => {
+          fadeInAudio();
+          updateAudioUI(true);
+        })
+        .catch(() => updateAudioUI(false));
+    }
+  }
+};
 
 // Intento automático al cargar + respaldo en el primer clic
 window.addEventListener('DOMContentLoaded', () => startMusic());
