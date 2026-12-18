@@ -39,21 +39,25 @@ window.INDEX_THEMES = [
     whisper: 'Un destello de Asgard para ti ⚡',
     badgeEmoji: '⚡',
     avatarCandidates: [
-      'assets/img/themes/thor-avatar.gif',
-      'assets/img/themes/thor-avatar.webp',
-      'assets/img/themes/thor-avatar.png',
-      'assets/img/themes/thor-avatar.jpg',
-      'assets/img/themes/thor.gif',
-      'assets/img/themes/thor.jpg'
-    ],
-    introImgCandidates: [
-      'assets/img/themes/thor-intro.gif',
+      'assets/img/themes/thor/thor-avatar.gif',
+      'assets/img/themes/thor/thor-avatar.webp',
+      'assets/img/themes/thor/thor-avatar.png',
+      'assets/img/themes/thor/thor-avatar.jpg',
       'assets/img/themes/thor-avatar.gif',
       'assets/img/themes/thor-avatar.webp',
       'assets/img/themes/thor-avatar.png',
       'assets/img/themes/thor-avatar.jpg'
     ],
+    introImgCandidates: [
+      'assets/img/themes/thor/thor-intro.gif',
+      'assets/img/themes/thor/thor-avatar.gif',
+      'assets/img/themes/thor-intro.gif',
+      'assets/img/themes/thor-avatar.gif'
+    ],
     bgImageCandidates: [
+      'assets/img/themes/thor/thor-bg.jpg',
+      'assets/img/themes/thor/thor-bg.webp',
+      'assets/img/themes/thor/thor-bg.png',
       'assets/img/themes/thor-bg.jpg',
       'assets/img/themes/thor-bg.webp',
       'assets/img/themes/thor-bg.png'
