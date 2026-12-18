@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Día 13 • Gran Premio del Infinito F1 ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -995,7 +995,397 @@
 
     .setup-slider-box input[type="range"] {
       width: 100%;
+      height: 28px;
       accent-color: var(--f1-accent);
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .setup-slider-box input[type="range"]::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .setup-slider-box input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* Respuesta táctil instantánea sin zoom accidental */
+    #gpRaceCanvas,
+    .gp-tap-gas-btn,
+    .gp-drs-btn,
+    .gp-pit-btn,
+    .reaction-btn-start,
+    .reaction-btn-gas,
+    .trivia-opt-btn,
+    .radio-freq-btn,
+    .team-pill-btn,
+    .driver-pick-card,
+    .launch-cta-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* ================= OPTIMIZACIÓN MÓVIL (CELULARES) ================= */
+    @media (max-width: 640px) {
+      .sound-orb {
+        width: 40px;
+        height: 40px;
+        top: 12px;
+        right: 12px;
+      }
+
+      .f1-page-container {
+        padding: 12px 10px 72px;
+      }
+
+      .top-nav-bar {
+        gap: 8px;
+        margin-bottom: 14px;
+        padding-right: 48px;
+      }
+
+      .back-btn-f1,
+      .switch-driver-btn {
+        padding: 8px 11px;
+        font-size: 0.74rem;
+        line-height: 1.2;
+      }
+
+      /* Superventana inicial sin doble scroll incómodo */
+      .race-launch-overlay {
+        padding: 8px;
+        align-items: center;
+      }
+
+      .launch-console-card {
+        padding: 14px 12px;
+        border-radius: 18px;
+        max-height: 96dvh;
+      }
+
+      .launch-badge {
+        font-size: 0.62rem;
+        padding: 4px 10px;
+        margin-bottom: 6px;
+      }
+
+      .launch-title {
+        font-size: 1.02rem;
+        line-height: 1.2;
+      }
+
+      .launch-subtitle {
+        font-size: 0.78rem;
+        margin: 4px 0 10px;
+      }
+
+      /* Filtros de escudería en 1 sola fila deslizable */
+      .team-filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 6px;
+        margin-bottom: 10px;
+        padding: 2px 2px 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .team-filter-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .team-pill-btn {
+        flex: 0 0 auto;
+        padding: 6px 11px;
+        font-size: 0.72rem;
+      }
+
+      /* Pilotos en 2 columnas compactas */
+      .drivers-selector-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        max-height: 36dvh;
+        padding: 4px 2px;
+        margin-bottom: 10px;
+      }
+
+      .driver-pick-card {
+        padding: 7px 8px;
+        gap: 7px;
+        border-radius: 12px;
+      }
+
+      .driver-avatar-box {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+      }
+
+      .driver-pick-num {
+        font-size: 0.66rem;
+      }
+
+      .driver-pick-name {
+        font-size: 0.75rem;
+        line-height: 1.15;
+      }
+
+      .driver-pick-team {
+        font-size: 0.64rem;
+      }
+
+      .gantry-box {
+        padding: 8px 10px;
+        margin: 4px 0 10px;
+        border-radius: 14px;
+      }
+
+      #launchLightsCanvas {
+        height: 66px;
+      }
+
+      .gantry-status-text {
+        font-size: 0.72rem;
+        margin-top: 6px;
+      }
+
+      .launch-cta-btn {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.86rem;
+      }
+
+      /* Banner del piloto */
+      .f1-hero-banner {
+        padding: 16px 14px;
+        border-radius: 18px;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .hero-portrait-frame {
+        width: 112px;
+        height: 112px;
+        border-radius: 16px;
+      }
+
+      .hero-driver-name {
+        font-size: 1.35rem;
+      }
+
+      .hero-driver-bio {
+        font-size: 0.84rem;
+      }
+
+      .spec-chip {
+        font-size: 0.72rem;
+        padding: 4px 8px;
+      }
+
+      /* Tarjetas de actividades */
+      .f1-activity-card {
+        padding: 15px 12px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+      }
+
+      .activity-kicker {
+        font-size: 0.64rem;
+        padding: 4px 10px;
+      }
+
+      .activity-title {
+        font-size: 1.05rem;
+      }
+
+      .activity-desc {
+        font-size: 0.84rem;
+        margin-bottom: 12px;
+      }
+
+      /* Actividad 01: Gran Premio cabe completo en 1 pantalla */
+      .gp-hud-bar {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+
+      .gp-hud-box {
+        padding: 6px 3px;
+        border-radius: 10px;
+      }
+
+      .gp-hud-label {
+        font-size: 0.52rem;
+        letter-spacing: 0.01em;
+      }
+
+      .gp-hud-val {
+        font-size: 0.72rem;
+        white-space: nowrap;
+      }
+
+      #gpRaceCanvas {
+        height: 220px;
+        border-radius: 14px;
+      }
+
+      .gp-engineer-banner {
+        margin: 8px 0;
+        padding: 8px 10px;
+        font-size: 0.77rem;
+        min-height: 36px;
+        border-radius: 10px;
+      }
+
+      .gp-controls-bar {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .gp-tap-gas-btn {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 14px;
+        font-size: 0.9rem;
+        border-radius: 14px;
+      }
+
+      #gpRestartBtn {
+        width: 100%;
+        padding: 9px 12px;
+        font-size: 0.76rem;
+      }
+
+      .gp-tactical-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .gp-drs-btn,
+      .gp-pit-btn {
+        min-width: 0;
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 0.74rem;
+        border-radius: 12px;
+      }
+
+      /* Actividad 02: Trivia */
+      .trivia-question-block {
+        padding: 12px;
+      }
+
+      .trivia-q-title {
+        font-size: 0.88rem;
+      }
+
+      .trivia-options-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .trivia-opt-btn {
+        padding: 12px 13px;
+        font-size: 0.86rem;
+      }
+
+      .trivia-save-btn {
+        width: 100%;
+        padding: 13px 16px;
+      }
+
+      /* Actividad 03: Test de reflejos FIA */
+      .reaction-arena {
+        padding: 14px 10px;
+      }
+
+      #reactionTestCanvas {
+        height: 86px;
+      }
+
+      .reaction-time-readout {
+        font-size: 1.5rem;
+        margin: 10px 0 4px;
+      }
+
+      .reaction-controls {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .reaction-btn-start {
+        width: 100%;
+        padding: 12px 16px;
+      }
+
+      .reaction-btn-gas {
+        width: 100%;
+        padding: 18px 16px;
+        font-size: 1rem;
+      }
+
+      /* Actividad 04: Team Radio & Setup */
+      .radio-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .radio-freq-btn {
+        padding: 11px 12px;
+      }
+
+      .radio-transcript-screen {
+        padding: 12px;
+        font-size: 0.84rem;
+      }
+
+      .setup-sliders-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .setup-slider-box {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .drivers-selector-grid {
+        gap: 6px;
+      }
+
+      .driver-pick-card {
+        padding: 6px;
+        gap: 6px;
+      }
+
+      .driver-avatar-box {
+        width: 32px;
+        height: 32px;
+      }
+
+      .gp-hud-val {
+        font-size: 0.66rem;
+      }
+
+      #gpRaceCanvas {
+        height: 200px;
+      }
     }
 
     .save-feedback-status {
@@ -2081,8 +2471,8 @@
         if (!canvas) return;
         const dpr = window.devicePixelRatio || 1;
         const rect = canvas.getBoundingClientRect();
-        const w = Math.max(280, rect.width || 480);
-        const h = Math.max(88, rect.height || 96);
+        const w = Math.max(220, rect.width || 480);
+        const h = Math.max(64, rect.height || 96);
 
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
@@ -2142,11 +2532,27 @@
         ctx.restore();
       }
 
-      function playF1Beep(freq = 440, duration = 0.12) {
+      let sharedAudioCtx = null;
+      function getSharedAudioCtx() {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
+          if (!AudioCtx) return null;
+          if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+            sharedAudioCtx = new AudioCtx();
+          }
+          if (sharedAudioCtx.state === 'suspended') {
+            sharedAudioCtx.resume().catch(() => {});
+          }
+          return sharedAudioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playF1Beep(freq = 440, duration = 0.12) {
+        try {
+          const ctx = getSharedAudioCtx();
+          if (!ctx) return;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sawtooth';
@@ -2285,14 +2691,20 @@
         gpState.drsCharge = Math.min(100, gpState.drsCharge + 4.8);
       }
 
-      document.getElementById('gpTapGasBtn').addEventListener('click', registerPlayerTapAcceleration);
+      const gpTapGasBtn = document.getElementById('gpTapGasBtn');
+      gpTapGasBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        registerPlayerTapAcceleration();
+      });
       document.getElementById('gpRestartBtn').addEventListener('click', resetGpRace);
 
-      gpCanvas.addEventListener('pointerdown', () => {
+      gpCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
         registerPlayerTapAcceleration();
       });
 
-      gpDrsBtn.addEventListener('click', () => {
+      gpDrsBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
         if (!gpState || gpState.finished || gpState.inPitTimer > 0) return;
         if (gpState.drsCharge >= 100 && gpState.drsActiveTimer <= 0) {
           gpState.drsCharge = 0;
@@ -2302,23 +2714,34 @@
         }
       });
 
-      gpPitBtn.addEventListener('click', () => {
+      gpPitBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
         if (!gpState || !gpState.started || gpState.finished || gpState.inPitTimer > 0) return;
         gpState.inPitTimer = 2.0;
         gpState.targetLane = 0;
         gpEngineerMsg.textContent = '🔧 BOX, BOX! Cambio ultrarrápido de neumáticos en 2.0 segundos...';
       });
 
+      function getTrackMetrics(w, h) {
+        const scale = Math.max(0.58, Math.min(1, Math.min(w / 620, h / 320)));
+        const trackWidth = Math.round(60 * scale);
+        const curbOffset = Math.round(trackWidth / 2 + 4);
+        const laneStep = Math.round(19 * scale);
+        const rx = Math.max(64, Math.min(w * 0.37, w / 2 - curbOffset - 10));
+        const ry = Math.max(46, Math.min(h * 0.33, h / 2 - curbOffset - 10));
+        const carScale = Math.max(0.72, Math.min(1, w / 520));
+        return { cx: w / 2, cy: h / 2, rx, ry, trackWidth, curbOffset, laneStep, scale, carScale };
+      }
+
       function getTrackPoint(progress, laneFloat, w, h) {
-        const cx = w / 2;
-        const cy = h / 2;
-        const laneOffset = (laneFloat - 1) * 20;
-        const rx = w * 0.37 + laneOffset;
-        const ry = h * 0.33 + laneOffset * 0.85;
+        const m = getTrackMetrics(w, h);
+        const laneOffset = (laneFloat - 1) * m.laneStep;
+        const rx = m.rx + laneOffset;
+        const ry = m.ry + laneOffset * 0.85;
         const angle = progress * Math.PI * 2 - Math.PI / 2;
         return {
-          x: cx + Math.cos(angle) * rx,
-          y: cy + Math.sin(angle) * ry,
+          x: m.cx + Math.cos(angle) * rx,
+          y: m.cy + Math.sin(angle) * ry,
           angle: angle + Math.PI / 2
         };
       }
@@ -2436,8 +2859,8 @@
 
           const dpr = window.devicePixelRatio || 1;
           const rect = gpCanvas.getBoundingClientRect();
-          const w = Math.max(300, rect.width || 760);
-          const h = Math.max(260, rect.height || 360);
+          const w = Math.max(260, rect.width || 760);
+          const h = Math.max(190, rect.height || 360);
           if (gpCanvas.width !== Math.round(w * dpr) || gpCanvas.height !== Math.round(h * dpr)) {
             gpCanvas.width = Math.round(w * dpr);
             gpCanvas.height = Math.round(h * dpr);
@@ -2450,55 +2873,57 @@
           ctx.fillStyle = '#070d1c';
           ctx.fillRect(0, 0, w, h);
 
-          const cx = w / 2;
-          const cy = h / 2;
-          const rx = w * 0.37;
-          const ry = h * 0.33;
+          const m = getTrackMetrics(w, h);
+          const { cx, cy, rx, ry, trackWidth, curbOffset, laneStep, scale, carScale } = m;
 
           ctx.beginPath();
-          ctx.ellipse(cx, cy, rx + 34, ry + 30, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx, cy, rx + curbOffset, ry + curbOffset * 0.88, 0, 0, Math.PI * 2);
           ctx.strokeStyle = '#ef4444';
-          ctx.lineWidth = 7;
-          ctx.setLineDash([16, 16]);
+          ctx.lineWidth = Math.max(4, 7 * scale);
+          ctx.setLineDash([14 * scale, 14 * scale]);
           ctx.stroke();
           ctx.setLineDash([]);
 
           ctx.beginPath();
           ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
           ctx.strokeStyle = '#1e293b';
-          ctx.lineWidth = 62;
+          ctx.lineWidth = trackWidth;
           ctx.stroke();
 
-          [-10, 10].forEach((offset) => {
+          [-laneStep * 0.5, laneStep * 0.5].forEach((offset) => {
             ctx.beginPath();
             ctx.ellipse(cx, cy, rx + offset, ry + offset * 0.85, 0, 0, Math.PI * 2);
             ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
             ctx.lineWidth = 1.2;
-            ctx.setLineDash([8, 10]);
+            ctx.setLineDash([8 * scale, 10 * scale]);
             ctx.stroke();
             ctx.setLineDash([]);
           });
 
+          const pitRx = Math.max(24, rx - trackWidth * 0.72);
+          const pitRy = Math.max(18, ry - trackWidth * 0.62);
           ctx.beginPath();
-          ctx.ellipse(cx, cy, rx - 46, ry - 40, 0, -Math.PI * 0.85, -Math.PI * 0.15);
+          ctx.ellipse(cx, cy, pitRx, pitRy, 0, -Math.PI * 0.85, -Math.PI * 0.15);
           ctx.strokeStyle = '#f59e0b';
-          ctx.lineWidth = 6;
+          ctx.lineWidth = Math.max(4, 6 * scale);
           ctx.stroke();
           ctx.fillStyle = '#fcd34d';
-          ctx.font = '700 11px Orbitron, sans-serif';
+          ctx.font = `700 ${Math.max(8, Math.round(11 * scale))}px Orbitron, sans-serif`;
           ctx.textAlign = 'center';
-          ctx.fillText('PIT LANE', cx, cy - ry + 48);
+          ctx.fillText('PIT LANE', cx, cy - pitRy + Math.max(11, 14 * scale));
 
+          const finishH = trackWidth;
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(cx - 4, cy - ry - 30, 8, 60);
+          ctx.fillRect(cx - 4, cy - ry - finishH / 2, 8, finishH);
           ctx.fillStyle = '#0f172a';
-          for (let sy = 0; sy < 60; sy += 10) {
-            ctx.fillRect(cx - 4 + (sy % 20 === 0 ? 0 : 4), cy - ry - 30 + sy, 4, 5);
+          const sq = Math.max(4, Math.round(5 * scale));
+          for (let sy = 0; sy < finishH; sy += sq * 2) {
+            ctx.fillRect(cx - 4 + (sy % (sq * 4) === 0 ? 0 : 4), cy - ry - finishH / 2 + sy, 4, sq);
           }
 
           gpState.rivals.forEach((rv) => {
             const pt = getTrackPoint(rv.totalDist % 1, rv.lane, w, h);
-            drawF1Car(ctx, pt.x, pt.y, pt.angle, rv.color, '#ffffff', rv.name, false);
+            drawF1Car(ctx, pt.x, pt.y, pt.angle, rv.color, '#ffffff', rv.name, false, carScale);
           });
 
           const pPt = getTrackPoint(gpState.playerProgress % 1, gpState.visualLane, w, h);
@@ -2510,7 +2935,8 @@
             gpState.driverColor,
             gpState.driverStripe,
             gpState.driverTag,
-            true
+            true,
+            carScale
           );
 
           ctx.restore();
@@ -2519,10 +2945,11 @@
         requestAnimationFrame(updateAndRenderGp);
       }
 
-      function drawF1Car(ctx, x, y, angle, bodyColor, stripeColor, label, isPlayer) {
+      function drawF1Car(ctx, x, y, angle, bodyColor, stripeColor, label, isPlayer, carScale = 1) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(angle);
+        ctx.scale(carScale, carScale);
 
         if (isPlayer) {
           ctx.shadowColor = '#facc15';
@@ -2547,9 +2974,9 @@
         ctx.restore();
 
         ctx.fillStyle = isPlayer ? '#facc15' : '#e2e8f0';
-        ctx.font = '800 10px Orbitron, sans-serif';
+        ctx.font = `800 ${Math.max(8, Math.round(10 * carScale))}px Orbitron, sans-serif`;
         ctx.textAlign = 'center';
-        ctx.fillText(label, x, y - 13);
+        ctx.fillText(label, x, y - Math.round(13 * carScale));
       }
 
       requestAnimationFrame(updateAndRenderGp);
@@ -2659,7 +3086,8 @@
         }
       });
 
-      triggerGasReactionBtn.addEventListener('click', () => {
+      triggerGasReactionBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
         if (reactionPhase === 'staging' || reactionPhase === 'waiting') {
           clearReactionTimers();
           reactionPhase = 'idle';
@@ -2760,9 +3188,8 @@
 
       function playPitWallSquelch() {
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
+          const ctx = getSharedAudioCtx();
+          if (!ctx) return;
           const now = ctx.currentTime;
 
           [1180, 840].forEach((freq, i) => {

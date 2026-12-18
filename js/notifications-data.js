@@ -10,10 +10,10 @@ window.CALENDAR_NOTIFICATIONS = [
   {
     id: 'notif-2026-12-15-dia15',
     category: 'dia',
-    title: '¡Supernaturaldle disponible en el Día 15! 🔥🪽',
-    message: 'Pon a prueba tus conocimientos de cazadora con 4 modos de juego (Clásico, Frase Icónica, Expediente y Reliquia) con 28 personajes de Supernatural.',
+    title: '¡Especial Supernatural en el Día 15! 🔥🪽',
+    message: 'Juega Supernaturaldle (4 modos), sintoniza la Rockola del Impala 67, protege el Círculo de Sal, usa el Detector EMF Nivel 5, desbloquea 8 logros y abre la Bóveda VHS.',
     link: 'dias/dia-15.html',
-    linkText: 'Jugar Día 15 →',
+    linkText: 'Entrar al Día 15 →',
     highlightDay: '15'
   },
   {

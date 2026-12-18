@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>15 de Diciembre • Supernaturaldle ∞</title>
+  <title>15 de Diciembre • Búnker Supernatural &amp; Supernaturaldle ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,6 +19,7 @@
       --spn-blood: #dc2626;
       --spn-rose: #fb7185;
       --spn-grace: #38bdf8;
+      --spn-emerald: #22c55e;
       --spn-steel: #94a3b8;
       --spn-bg: #07070c;
       --spn-panel: rgba(13, 12, 20, 0.92);
@@ -92,10 +93,10 @@
       box-shadow: 0 0 24px rgba(56, 189, 248, 0.48);
     }
 
-    /* ================= HERO SUPERNATURALDLE ================= */
+    /* ================= HERO & NAVEGACIÓN DE SECCIONES ================= */
     .spn-hero-crest {
-      width: 96px;
-      height: 96px;
+      width: 94px;
+      height: 94px;
       margin: 0 auto 14px;
       border-radius: 50%;
       display: grid;
@@ -103,12 +104,11 @@
       background: radial-gradient(circle, rgba(245, 158, 11, 0.22), rgba(13, 12, 20, 0.94) 72%);
       border: 2px solid rgba(245, 158, 11, 0.58);
       box-shadow: 0 0 32px rgba(245, 158, 11, 0.28), inset 0 0 18px rgba(220, 38, 38, 0.24);
-      position: relative;
     }
 
     .spn-hero-crest svg {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       color: var(--spn-gold);
       filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.55));
     }
@@ -124,9 +124,9 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin: 0 auto 24px;
-      max-width: 720px;
+      gap: 9px;
+      margin: 0 auto 18px;
+      max-width: 820px;
     }
 
     .spn-stat-pill {
@@ -135,9 +135,9 @@
       gap: 7px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(16, 15, 25, 0.88);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      font-size: 0.8rem;
+      background: rgba(16, 15, 25, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 0.79rem;
       color: #e2e8f0;
       font-weight: 600;
     }
@@ -146,81 +146,36 @@
       color: var(--spn-gold);
     }
 
-    /* ================= SELECTOR DE MODOS ================= */
-    .spn-mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      max-width: 820px;
-      margin: 0 auto 22px;
-    }
-
-    .spn-mode-btn {
-      position: relative;
-      padding: 13px 10px;
-      border-radius: 18px;
-      background: rgba(16, 15, 26, 0.88);
-      border: 1.5px solid rgba(148, 163, 184, 0.24);
-      color: #cbd5e1;
-      font-family: inherit;
-      cursor: pointer;
+    .spn-quick-nav {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 auto 26px;
+      max-width: 860px;
     }
 
-    .spn-mode-btn:hover {
+    .spn-nav-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(18, 17, 30, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .spn-nav-pill:hover {
       transform: translateY(-2px);
-      border-color: rgba(245, 158, 11, 0.55);
-      color: #ffffff;
-    }
-
-    .spn-mode-btn.active {
-      background: linear-gradient(155deg, rgba(245, 158, 11, 0.22), rgba(153, 27, 27, 0.26));
       border-color: var(--spn-amber);
+      background: rgba(245, 158, 11, 0.16);
       color: #ffffff;
-      box-shadow: 0 8px 26px rgba(245, 158, 11, 0.2);
     }
 
-    .spn-mode-btn.completed::after {
-      content: '✓';
-      position: absolute;
-      top: 7px;
-      right: 9px;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: #16a34a;
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-    }
-
-    .spn-mode-icon {
-      font-size: 1.35rem;
-    }
-
-    .spn-mode-name {
-      font-size: 0.84rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    .spn-mode-sub {
-      font-size: 0.69rem;
-      color: #94a3b8;
-    }
-
-    .spn-mode-btn.active .spn-mode-sub {
-      color: #fde68a;
-    }
-
-    /* ================= PANEL PRINCIPAL DEL JUEGO ================= */
-    .spn-arena-card {
+    /* ================= TARJETAS DE SECCIÓN COMUNES ================= */
+    .spn-section-card {
       max-width: 920px;
       margin: 0 auto 28px;
       padding: 24px 18px 26px;
@@ -229,6 +184,14 @@
       border: 1.5px solid var(--spn-border);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(10px);
+    }
+
+    .spn-section-card.grace-border {
+      border-color: rgba(56, 189, 248, 0.34);
+    }
+
+    .spn-section-card.blood-border {
+      border-color: rgba(220, 38, 38, 0.36);
     }
 
     .spn-arena-header {
@@ -250,9 +213,21 @@
       margin-bottom: 8px;
     }
 
+    .spn-mode-eyebrow.grace {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #bae6fd;
+    }
+
+    .spn-mode-eyebrow.blood {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(248, 113, 113, 0.44);
+      color: #fecaca;
+    }
+
     .spn-arena-title {
       font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+      font-size: clamp(1.25rem, 2.6vw, 1.72rem);
       color: #ffffff;
       margin-bottom: 6px;
     }
@@ -260,15 +235,298 @@
     .spn-arena-desc {
       font-size: 0.88rem;
       color: #cbd5e1;
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
       line-height: 1.55;
     }
 
-    /* ================= TARJETA DE RETO (FRASE / SILUETA / RELIQUIA) ================= */
+    .spn-action-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--spn-amber);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(220, 38, 38, 0.34));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .spn-action-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+    }
+
+    .spn-action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .spn-action-btn.grace {
+      border-color: var(--spn-grace);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(99, 102, 241, 0.34));
+    }
+
+    .spn-action-btn.subtle {
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.82);
+    }
+
+    /* ================= BÓVEDA DE ESCENAS (CLIPS 30s) & LOGROS ================= */
+    .spn-vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .spn-clip-card {
+      padding: 13px 11px;
+      border-radius: 16px;
+      background: rgba(12, 12, 22, 0.86);
+      border: 1.5px dashed rgba(148, 163, 184, 0.28);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .spn-clip-card.unlocked {
+      border-style: solid;
+      border-color: rgba(245, 158, 11, 0.56);
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.16), rgba(20, 18, 34, 0.94));
+      cursor: pointer;
+    }
+
+    .spn-clip-card.unlocked:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.18);
+    }
+
+    .spn-clip-icon {
+      font-size: 1.65rem;
+    }
+
+    .spn-clip-title {
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: #fde68a;
+      line-height: 1.3;
+    }
+
+    .spn-clip-card:not(.unlocked) .spn-clip-title {
+      color: #94a3b8;
+    }
+
+    .spn-clip-sub {
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .spn-clip-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+    }
+
+    .spn-clip-card.unlocked .spn-clip-badge {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+
+    .spn-achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .spn-ach-item {
+      padding: 10px 9px;
+      border-radius: 14px;
+      background: rgba(11, 11, 20, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.58;
+      transition: all 0.25s ease;
+    }
+
+    .spn-ach-item.earned {
+      opacity: 1;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(22, 19, 36, 0.94));
+      border-color: rgba(251, 191, 36, 0.52);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.14);
+    }
+
+    .spn-ach-emoji {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .spn-ach-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .spn-ach-name {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fef3c7;
+      line-height: 1.2;
+    }
+
+    .spn-ach-desc {
+      font-size: 0.66rem;
+      color: #94a3b8;
+      line-height: 1.25;
+    }
+
+    /* ================= TOAST DE LOGRO DESBLOQUEADO ================= */
+    .spn-ach-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 140%);
+      z-index: 120;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(20, 16, 32, 0.98), rgba(45, 22, 14, 0.98));
+      border: 1.5px solid var(--spn-amber);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85), 0 0 24px rgba(245, 158, 11, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      max-width: min(440px, calc(100vw - 28px));
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .spn-ach-toast.show {
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    /* ================= MODAL REPRODUCTOR DE ESCENAS 30s ================= */
+    .spn-clip-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(4, 4, 10, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .spn-clip-modal-backdrop.open {
+      display: flex;
+    }
+
+    .spn-clip-modal-box {
+      width: 100%;
+      max-width: 620px;
+      padding: 20px 18px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, #100f1b, #1d1424);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9);
+      text-align: center;
+    }
+
+    .spn-clip-video-wrap {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #05050a;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      margin: 12px 0;
+    }
+
+    .spn-clip-video-wrap video {
+      width: 100%;
+      max-height: 360px;
+      display: block;
+      background: #000;
+    }
+
+    .spn-clip-placeholder {
+      padding: 28px 18px;
+      background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.16), #080812 75%);
+    }
+
+    /* ================= ACTIVIDAD 1: SUPERNATURALDLE ================= */
+    .spn-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+
+    .spn-mode-btn {
+      position: relative;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: rgba(16, 15, 26, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      color: #cbd5e1;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .spn-mode-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #ffffff;
+    }
+
+    .spn-mode-btn.active {
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.22), rgba(153, 27, 27, 0.26));
+      border-color: var(--spn-amber);
+      color: #ffffff;
+    }
+
+    .spn-mode-btn.completed::after {
+      content: '✓';
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .spn-mode-icon { font-size: 1.3rem; }
+    .spn-mode-name { font-size: 0.82rem; font-weight: 800; }
+    .spn-mode-sub { font-size: 0.68rem; color: #94a3b8; }
+    .spn-mode-btn.active .spn-mode-sub { color: #fde68a; }
+
     .spn-prompt-stage {
       max-width: 640px;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       padding: 18px 16px;
       border-radius: 20px;
       background: linear-gradient(160deg, rgba(24, 20, 34, 0.94), rgba(14, 12, 22, 0.96));
@@ -277,32 +535,26 @@
       display: none;
     }
 
-    .spn-prompt-stage.visible {
-      display: block;
-    }
+    .spn-prompt-stage.visible { display: block; }
 
     .spn-quote-text {
       font-family: var(--font-display);
-      font-size: clamp(1.06rem, 2.3vw, 1.32rem);
+      font-size: clamp(1.04rem, 2.2vw, 1.28rem);
       color: #fef3c7;
       line-height: 1.55;
       margin-bottom: 8px;
     }
 
-    .spn-prompt-meta {
-      font-size: 0.78rem;
-      color: #94a3b8;
-    }
+    .spn-prompt-meta { font-size: 0.78rem; color: #94a3b8; }
 
     .spn-silhouette-frame {
-      width: 190px;
-      height: 190px;
+      width: 185px;
+      height: 185px;
       margin: 0 auto 12px;
       border-radius: 22px;
       overflow: hidden;
       border: 2px solid rgba(245, 158, 11, 0.48);
       background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.16), #090910 78%);
-      position: relative;
       display: grid;
       place-items: center;
     }
@@ -319,23 +571,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      text-align: center;
     }
 
-    .spn-dossier-icon {
-      font-size: 2.5rem;
-      filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.45));
-    }
-
-    .spn-dossier-tag {
-      font-size: 0.68rem;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: var(--spn-gold);
-      font-weight: 800;
-    }
+    .spn-dossier-icon { font-size: 2.4rem; }
+    .spn-dossier-tag { font-size: 0.68rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--spn-gold); font-weight: 800; }
 
     .spn-dossier-clues {
       display: flex;
@@ -354,10 +594,9 @@
       color: #fde68a;
     }
 
-    /* ================= PISTAS PROGRESIVAS ================= */
     .spn-hints-bar {
       max-width: 680px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -371,10 +610,9 @@
       background: rgba(22, 18, 32, 0.86);
       color: #fde68a;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
     }
 
     .spn-hint-btn:disabled {
@@ -382,11 +620,6 @@
       cursor: not-allowed;
       border-color: rgba(148, 163, 184, 0.24);
       color: #94a3b8;
-    }
-
-    .spn-hint-btn:not(:disabled):hover {
-      background: rgba(245, 158, 11, 0.2);
-      transform: translateY(-1px);
     }
 
     .spn-hint-output {
@@ -403,21 +636,15 @@
       display: none;
     }
 
-    .spn-hint-output.visible {
-      display: block;
-    }
+    .spn-hint-output.visible { display: block; }
 
-    /* ================= BUSCADOR CON AUTOCOMPLETADO ================= */
     .spn-search-wrap {
       position: relative;
       max-width: 520px;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
     }
 
-    .spn-search-row {
-      display: flex;
-      gap: 8px;
-    }
+    .spn-search-row { display: flex; gap: 8px; }
 
     .spn-search-input {
       flex: 1;
@@ -427,20 +654,13 @@
       background: rgba(10, 10, 18, 0.94);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 500;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .spn-search-input:focus {
       border-color: var(--spn-gold);
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
-    }
-
-    .spn-search-input:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
     }
 
     .spn-submit-btn {
@@ -450,21 +670,10 @@
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.36), rgba(220, 38, 38, 0.38));
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .spn-submit-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
-    }
-
-    .spn-submit-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
     }
 
     .spn-dropdown {
@@ -472,7 +681,7 @@
       top: calc(100% + 6px);
       left: 0;
       right: 0;
-      max-height: 280px;
+      max-height: 270px;
       overflow-y: auto;
       border-radius: 16px;
       background: rgba(12, 12, 22, 0.98);
@@ -482,9 +691,7 @@
       display: none;
     }
 
-    .spn-dropdown.open {
-      display: block;
-    }
+    .spn-dropdown.open { display: block; }
 
     .spn-dd-item {
       width: 100%;
@@ -499,11 +706,6 @@
       gap: 11px;
       cursor: pointer;
       text-align: left;
-      transition: background 0.14s ease;
-    }
-
-    .spn-dd-item:last-child {
-      border-bottom: none;
     }
 
     .spn-dd-item:hover,
@@ -519,38 +721,14 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 0.82rem;
-      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      position: relative;
     }
 
-    .spn-dd-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .spn-dd-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .spn-dd-meta { display: flex; flex-direction: column; gap: 2px; }
+    .spn-dd-name { font-size: 0.88rem; font-weight: 700; color: #ffffff; }
+    .spn-dd-sub { font-size: 0.72rem; color: #94a3b8; }
 
-    .spn-dd-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .spn-dd-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .spn-dd-sub {
-      font-size: 0.72rem;
-      color: #94a3b8;
-    }
-
-    /* ================= LEYENDA DE COLORES ================= */
     .spn-legend-row {
       display: flex;
       justify-content: center;
@@ -561,36 +739,14 @@
       color: #cbd5e1;
     }
 
-    .spn-legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .spn-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 4px;
-      display: inline-block;
-    }
-
+    .spn-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .spn-dot { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
     .spn-dot.green { background: #16a34a; }
     .spn-dot.yellow { background: #d97706; }
     .spn-dot.red { background: #b91c1c; }
 
-    /* ================= TABLA DE INTENTOS CLÁSICO ================= */
-    .spn-board-scroll {
-      width: 100%;
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
-
-    .spn-board-grid {
-      min-width: 680px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .spn-board-scroll { width: 100%; overflow-x: auto; padding-bottom: 6px; }
+    .spn-board-grid { min-width: 680px; display: flex; flex-direction: column; gap: 8px; }
 
     .spn-grid-head,
     .spn-guess-row {
@@ -625,7 +781,7 @@
       line-height: 1.28;
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      animation: spnTileFlip 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: spnTileFlip 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
       word-break: break-word;
     }
 
@@ -634,28 +790,10 @@
       100% { opacity: 1; transform: rotateX(0deg) scale(1); }
     }
 
-    .spn-cell.char-cell {
-      background: rgba(18, 17, 29, 0.96);
-      border-color: rgba(245, 158, 11, 0.36);
-      gap: 5px;
-    }
-
-    .spn-cell.match-exact {
-      background: var(--tile-green);
-      border-color: rgba(74, 222, 128, 0.55);
-      box-shadow: inset 0 0 14px rgba(34, 197, 94, 0.22);
-    }
-
-    .spn-cell.match-partial {
-      background: var(--tile-yellow);
-      border-color: rgba(251, 191, 36, 0.58);
-      box-shadow: inset 0 0 14px rgba(245, 158, 11, 0.22);
-    }
-
-    .spn-cell.match-miss {
-      background: var(--tile-red);
-      border-color: rgba(248, 113, 113, 0.42);
-    }
+    .spn-cell.char-cell { background: rgba(18, 17, 29, 0.96); border-color: rgba(245, 158, 11, 0.36); gap: 5px; }
+    .spn-cell.match-exact { background: var(--tile-green); border-color: rgba(74, 222, 128, 0.55); }
+    .spn-cell.match-partial { background: var(--tile-yellow); border-color: rgba(251, 191, 36, 0.58); }
+    .spn-cell.match-miss { background: var(--tile-red); border-color: rgba(248, 113, 113, 0.42); }
 
     .spn-cell-portrait {
       width: 44px;
@@ -664,39 +802,14 @@
       overflow: hidden;
       display: grid;
       place-items: center;
-      font-size: 0.9rem;
-      font-weight: 800;
       border: 1.5px solid rgba(255, 255, 255, 0.22);
     }
 
-    .spn-cell-portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .spn-cell-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .spn-cell-charname { font-size: 0.72rem; color: #fef3c7; }
+    .spn-arrow-hint { display: inline-block; margin-top: 3px; font-size: 0.85rem; color: #fef08a; }
 
-    .spn-cell-charname {
-      font-size: 0.72rem;
-      color: #fef3c7;
-    }
-
-    .spn-arrow-hint {
-      display: inline-block;
-      margin-top: 3px;
-      font-size: 0.85rem;
-      color: #fef08a;
-    }
-
-    /* ================= LISTA SIMPLE PARA MODOS FRASE / SILUETA / RELIQUIA ================= */
-    .spn-simple-guesses {
-      max-width: 520px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .spn-simple-guesses { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
     .spn-simple-pill {
       padding: 10px 14px;
       border-radius: 14px;
@@ -704,125 +817,325 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       animation: spnTileFlip 0.35s ease both;
     }
+    .spn-simple-pill.win { background: var(--tile-green); border: 1px solid rgba(74, 222, 128, 0.6); }
+    .spn-simple-pill.miss { background: var(--tile-red); border: 1px solid rgba(248, 113, 113, 0.45); }
+    .spn-simple-left { display: flex; align-items: center; gap: 10px; }
 
-    .spn-simple-pill.win {
-      background: var(--tile-green);
-      border: 1px solid rgba(74, 222, 128, 0.6);
-    }
-
-    .spn-simple-pill.miss {
-      background: var(--tile-red);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-    }
-
-    .spn-simple-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* ================= TARJETA DE VICTORIA ================= */
     .spn-victory-banner {
       display: none;
       max-width: 620px;
-      margin: 20px auto 0;
+      margin: 18px auto 0;
       padding: 20px 18px;
       border-radius: 22px;
       background: linear-gradient(155deg, rgba(21, 128, 61, 0.28), rgba(20, 18, 32, 0.96));
       border: 2px solid rgba(74, 222, 128, 0.6);
       text-align: center;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
     }
-
-    .spn-victory-banner.visible {
-      display: block;
-      animation: spnTileFlip 0.45s ease both;
-    }
-
+    .spn-victory-banner.visible { display: block; animation: spnTileFlip 0.42s ease both; }
     .spn-victory-portrait {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       margin: 0 auto 10px;
       border-radius: 18px;
       overflow: hidden;
       border: 2px solid var(--spn-gold);
       display: grid;
       place-items: center;
-      font-size: 2rem;
-      font-weight: 800;
+    }
+    .spn-victory-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .spn-victory-title { font-family: var(--font-display); font-size: 1.3rem; color: #fde68a; margin-bottom: 6px; }
+    .spn-victory-sub { font-size: 0.86rem; color: #e2e8f0; line-height: 1.5; margin-bottom: 14px; }
+    .spn-victory-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; }
+    .spn-share-feedback { margin-top: 10px; font-size: 0.8rem; color: #86efac; min-height: 18px; }
+    .spn-bottom-tools { margin-top: 16px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+    /* ================= ACTIVIDAD 2: ROCKOLA IMPALA 67 ================= */
+    .impala-deck-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: stretch;
     }
 
-    .spn-victory-portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .spn-victory-title {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      color: #fde68a;
-      margin-bottom: 6px;
-    }
-
-    .spn-victory-sub {
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .spn-victory-actions {
+    .impala-cassette-box,
+    .impala-trip-box {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(10, 10, 18, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.28);
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .spn-action-btn {
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1.5px solid var(--spn-amber);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(220, 38, 38, 0.34));
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.2s ease;
-    }
-
-    .spn-action-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
-    }
-
-    .spn-action-btn.subtle {
-      border-color: rgba(148, 163, 184, 0.4);
-      background: rgba(15, 23, 42, 0.8);
-    }
-
-    .spn-share-feedback {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: #86efac;
-      min-height: 18px;
-    }
-
-    .spn-bottom-tools {
-      margin-top: 16px;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 10px;
     }
 
-    /* ================= GUÍA DE IMÁGENES (SOLO ?preview=1) ================= */
+    .cassette-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cassette-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(20, 18, 32, 0.9);
+      color: #f8fafc;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .cassette-btn:hover {
+      border-color: var(--spn-amber);
+      transform: translateX(3px);
+    }
+
+    .cassette-btn.playing {
+      border-color: var(--spn-gold);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(220, 38, 38, 0.22));
+    }
+
+    .cassette-title { font-size: 0.84rem; font-weight: 700; color: #ffffff; display: block; }
+    .cassette-artist { font-size: 0.72rem; color: #94a3b8; display: block; }
+
+    .impala-choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .impala-chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: rgba(22, 18, 34, 0.88);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .impala-chip.selected {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: var(--spn-gold);
+      color: #ffffff;
+    }
+
+    .impala-pass-preview {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px dashed rgba(245, 158, 11, 0.42);
+      font-size: 0.8rem;
+      color: #fef3c7;
+      line-height: 1.5;
+    }
+
+    /* ================= ACTIVIDAD 3: CÍRCULO DE SAL (CANVAS) ================= */
+    .salt-hud {
+      max-width: 680px;
+      margin: 0 auto 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: rgba(10, 10, 18, 0.9);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+
+    .salt-canvas-wrap {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 158, 11, 0.42);
+      background: #080810;
+    }
+
+    .salt-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 680 / 340;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    .salt-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      text-align: center;
+      background: rgba(7, 7, 14, 0.76);
+      backdrop-filter: blur(5px);
+      transition: opacity 0.3s ease;
+    }
+
+    .salt-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ================= ACTIVIDAD 4: DETECTOR EMF NIVEL 5 ================= */
+    .emf-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .emf-radar-box {
+      position: relative;
+      height: 290px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08), transparent 65%),
+        repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.06) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.06) 0 1px, transparent 1px 32px),
+        #070a14;
+      border: 1.5px solid rgba(56, 189, 248, 0.38);
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .emf-probe-ring {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--spn-grace);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      left: 50%;
+      top: 50%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .emf-found-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(21, 128, 61, 0.9);
+      border: 1px solid #86efac;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .emf-meter-panel {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(10, 12, 22, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .emf-leds-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .emf-led {
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.12s ease;
+    }
+
+    .emf-led.on-1 { background: #22c55e; box-shadow: 0 0 12px #22c55e; }
+    .emf-led.on-2 { background: #84cc16; box-shadow: 0 0 12px #84cc16; }
+    .emf-led.on-3 { background: #facc15; box-shadow: 0 0 12px #facc15; }
+    .emf-led.on-4 { background: #f97316; box-shadow: 0 0 12px #f97316; }
+    .emf-led.on-5 { background: #ef4444; box-shadow: 0 0 16px #ef4444; }
+
+    .emf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* ================= ACTIVIDAD 5: DIARIO DE JOHN (BESTIARIO) ================= */
+    .bestiary-box {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(28, 21, 16, 0.94), rgba(14, 12, 20, 0.96));
+      border: 1.5px solid rgba(245, 158, 11, 0.36);
+    }
+
+    .bestiary-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .bestiary-opt-btn {
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      background: rgba(16, 14, 24, 0.9);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .bestiary-opt-btn:hover:not(:disabled) {
+      border-color: var(--spn-gold);
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    .bestiary-opt-btn.correct {
+      background: var(--tile-green);
+      border-color: #4ade80;
+    }
+
+    .bestiary-opt-btn.wrong {
+      background: var(--tile-red);
+      border-color: #f87171;
+    }
+
+    /* ================= GUÍA DE ARCHIVOS (?preview=1) ================= */
     .spn-dev-guide {
       max-width: 920px;
       margin: 0 auto 26px;
@@ -835,50 +1148,41 @@
       line-height: 1.55;
     }
 
-    .spn-dev-guide summary {
-      cursor: pointer;
-      font-weight: 800;
-      color: #7dd3fc;
-    }
-
+    .spn-dev-guide summary { cursor: pointer; font-weight: 800; color: #7dd3fc; }
     .spn-dev-grid {
-      margin-top: 12px;
+      margin-top: 10px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 7px;
     }
-
     .spn-dev-item {
       padding: 6px 9px;
       border-radius: 10px;
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.22);
       font-family: monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       display: flex;
       justify-content: space-between;
       gap: 6px;
     }
 
-    @media (max-width: 720px) {
-      .spn-mode-tabs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .spn-arena-card {
-        padding: 18px 12px 22px;
-      }
-      .spn-search-row {
-        flex-direction: column;
-      }
-      .spn-submit-btn {
-        padding: 12px 16px;
-      }
+    @media (max-width: 760px) {
+      .spn-mode-tabs { grid-template-columns: repeat(2, 1fr); }
+      .spn-achievements-grid { grid-template-columns: repeat(2, 1fr); }
+      .impala-deck-grid,
+      .emf-layout,
+      .bestiary-opts { grid-template-columns: 1fr; }
+      .spn-section-card { padding: 18px 12px 22px; }
+      .spn-search-row { flex-direction: column; }
+      .spn-submit-btn { padding: 12px 16px; }
     }
   </style>
 </head>
 <body>
 
   <audio id="dayBgMusic" loop preload="none"></audio>
+  <audio id="impalaAudioPlayer" preload="none"></audio>
 
   <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música Supernatural">
     <div class="sound-waves">
@@ -899,6 +1203,28 @@
     <div class="floating-icon icon-4">∞</div>
   </div>
 
+  <!-- TOAST DE LOGRO -->
+  <div class="spn-ach-toast" id="spnAchToast" role="status">
+    <span style="font-size:1.6rem;" id="achToastIcon">🏅</span>
+    <div>
+      <div style="font-size:0.68rem; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#fbbf24;">¡Logro desbloqueado!</div>
+      <div style="font-size:0.86rem; font-weight:700; color:#ffffff;" id="achToastText"></div>
+    </div>
+  </div>
+
+  <!-- MODAL REPRODUCTOR DE ESCENAS DE 30s -->
+  <div class="spn-clip-modal-backdrop" id="spnClipModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="spn-clip-modal-box">
+      <span class="spn-mode-eyebrow" id="clipModalEpisode">Archivo VHS • Búnker Winchester</span>
+      <h3 class="spn-arena-title" id="clipModalTitle" style="font-size:1.25rem; margin-bottom:4px;"></h3>
+      <p style="font-size:0.82rem; color:#cbd5e1;" id="clipModalDesc"></p>
+      <div class="spn-clip-video-wrap" id="clipModalBody"></div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="spn-action-btn subtle" id="clipModalCloseBtn">Cerrar archivo</button>
+      </div>
+    </div>
+  </div>
+
   <main class="day-wrapper">
     <div class="top-return-bar">
       <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
@@ -906,69 +1232,97 @@
 
     <header class="day-hero-header">
       <div class="spn-hero-crest float-gentle" aria-hidden="true">
-        <!-- Símbolo anti-posesión estilizado -->
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
           <circle cx="50" cy="50" r="40" />
           <circle cx="50" cy="50" r="32" stroke-dasharray="4 3" opacity="0.65" />
           <polygon points="50,12 62,84 18,38 82,38 38,84" stroke-linejoin="round" />
         </svg>
       </div>
-      <span class="day-eyebrow">15 de Diciembre • Día 15 • Búnker Winchester</span>
-      <h1 class="day-title spn-title">Supernaturaldle</h1>
+      <span class="day-eyebrow">15 de Diciembre • Día 15 • Búnker de los Hombres de Letras</span>
+      <h1 class="day-title spn-title">Especial Supernatural</h1>
       <p class="day-intro-lead">
-        <em>«Saving people, hunting things, the family business.»</em> Adivina al personaje secreto de <strong>Supernatural</strong> usando pistas de especie, bando, arma, temporada, frases icónicas y reliquias de caza 🔥🪽
+        <em>«Saving people, hunting things, the family business.»</em> Supera el <strong>Supernaturaldle</strong> y las 4 misiones del Búnker para ganar logros y desbloquear los <strong>5 fragmentos de episodio (30s)</strong> de tu bóveda secreta 🔥🪽
       </p>
     </header>
 
-    <!-- ESTADÍSTICAS DEL CAZADOR -->
-    <div class="spn-stats-strip" id="spnStatsStrip">
-      <span class="spn-stat-pill">🔥 Racha: <strong id="statStreak">0</strong></span>
-      <span class="spn-stat-pill">🏆 Aciertos totales: <strong id="statWins">0</strong></span>
-      <span class="spn-stat-pill">📋 Modos de hoy: <strong id="statDailyModes">0 / 4</strong></span>
+    <!-- ESTADÍSTICAS GLOBALES DEL DÍA 15 -->
+    <div class="spn-stats-strip">
+      <span class="spn-stat-pill">🔥 Racha DLE: <strong id="statStreak">0</strong></span>
+      <span class="spn-stat-pill">🏆 Aciertos DLE: <strong id="statWins">0</strong></span>
+      <span class="spn-stat-pill">🎬 Escenas 30s: <strong id="statClips">0 / 5</strong></span>
+      <span class="spn-stat-pill">🏅 Logros: <strong id="statAchievements">0 / 8</strong></span>
     </div>
 
-    <!-- SELECTOR DE LOS 4 MODOS -DLE -->
-    <nav class="spn-mode-tabs" id="spnModeTabs" aria-label="Modos de Supernaturaldle">
-      <button type="button" class="spn-mode-btn active" data-mode="classic">
-        <span class="spn-mode-icon">🎯</span>
-        <span class="spn-mode-name">Clásico</span>
-        <span class="spn-mode-sub">Atributos y colores</span>
-      </button>
-      <button type="button" class="spn-mode-btn" data-mode="quote">
-        <span class="spn-mode-icon">💬</span>
-        <span class="spn-mode-name">Frase Icónica</span>
-        <span class="spn-mode-sub">¿Quién lo dijo?</span>
-      </button>
-      <button type="button" class="spn-mode-btn" data-mode="image">
-        <span class="spn-mode-icon">🕵️</span>
-        <span class="spn-mode-name">Expediente</span>
-        <span class="spn-mode-sub">Retrato / silueta</span>
-      </button>
-      <button type="button" class="spn-mode-btn" data-mode="relic">
-        <span class="spn-mode-icon">🗡️</span>
-        <span class="spn-mode-name">Reliquia</span>
-        <span class="spn-mode-sub">Arma u objeto clave</span>
-      </button>
+    <!-- NAVEGACIÓN RÁPIDA -->
+    <nav class="spn-quick-nav" aria-label="Actividades del Día 15">
+      <a href="#secVault" class="spn-nav-pill">🎬 Bóveda &amp; Logros</a>
+      <a href="#secDle" class="spn-nav-pill">🎯 Supernaturaldle</a>
+      <a href="#secImpala" class="spn-nav-pill">🚗 Rockola Impala 67</a>
+      <a href="#secSalt" class="spn-nav-pill">🧂 Círculo de Sal</a>
+      <a href="#secEmf" class="spn-nav-pill">📡 Detector EMF</a>
+      <a href="#secBestiary" class="spn-nav-pill">📓 Diario de John</a>
     </nav>
 
-    <!-- ARENA PRINCIPAL DEL JUEGO -->
-    <section class="spn-arena-card" id="spnArenaCard">
+    <!-- SECCIÓN 0: BÓVEDA DE ESCENAS DESBLOQUEABLES (30s) & LOGROS -->
+    <section class="spn-section-card" id="secVault">
       <div class="spn-arena-header">
-        <span class="spn-mode-eyebrow" id="arenaEyebrow">Modo Clásico • Reto del Día 15</span>
-        <h2 class="spn-arena-title" id="arenaTitle">Adivina el Personaje de Supernatural</h2>
-        <p class="spn-arena-desc" id="arenaDesc">
-          Escribe cualquier personaje de la serie. Cada intento te dirá qué atributos coinciden en verde, cuáles coinciden parcialmente en amarillo y si debutó antes (▼) o después (▲).
+        <span class="spn-mode-eyebrow">Recompensas de Cazadora • Progreso Guardado</span>
+        <h2 class="spn-arena-title">Bóveda de Escenas (30s) &amp; Logros</h2>
+        <p class="spn-arena-desc">
+          Cada actividad que ganes abajo desbloquea un <strong>fragmento de 30 segundos</strong> de momentos legendarios de Supernatural y suma logros a tu historial de cazadora.
         </p>
       </div>
 
-      <!-- ESCENARIO DE RETO (USADO EN MODOS FRASE / EXPEDIENTE / RELIQUIA) -->
-      <div class="spn-prompt-stage" id="spnPromptStage"></div>
+      <div class="spn-vault-grid" id="spnClipsGrid"></div>
+      <div class="spn-achievements-grid" id="spnAchievementsGrid"></div>
 
-      <!-- PISTAS PROGRESIVAS -->
+      <div id="spnPlatinumMsg" style="display:none; margin-top:14px; padding:12px 14px; border-radius:14px; background:rgba(245, 158, 11, 0.14); border:1px solid rgba(251, 191, 36, 0.55); text-align:center; font-size:0.86rem; color:#fef3c7;">
+        👑 <strong>¡LEYENDA WINCHESTER DESBLOQUEADA!</strong> — Completaste toda la bóveda de Supernatural, Manu. Ni Crowley ni Lucifer podrían con este equipo ∞🔥
+      </div>
+
+      <div class="spn-bottom-tools">
+        <button type="button" class="spn-action-btn" id="spnSaveVaultBtn">📡 Guardar todos mis logros y progreso del Día 15</button>
+      </div>
+      <div class="spn-share-feedback" id="spnVaultFeedback" style="text-align:center;"></div>
+    </section>
+
+    <!-- ACTIVIDAD 01: SUPERNATURALDLE -->
+    <section class="spn-section-card" id="secDle">
+      <div class="spn-arena-header">
+        <span class="spn-mode-eyebrow" id="arenaEyebrow">Actividad 01 • Supernaturaldle • Clásico</span>
+        <h2 class="spn-arena-title" id="arenaTitle">Adivina el Personaje de Supernatural</h2>
+        <p class="spn-arena-desc" id="arenaDesc">
+          Escribe cualquier personaje de la serie. Gana una ronda para desbloquear el <strong>Clip 01</strong> de la bóveda.
+        </p>
+      </div>
+
+      <nav class="spn-mode-tabs" id="spnModeTabs" aria-label="Modos de Supernaturaldle">
+        <button type="button" class="spn-mode-btn active" data-mode="classic">
+          <span class="spn-mode-icon">🎯</span>
+          <span class="spn-mode-name">Clásico</span>
+          <span class="spn-mode-sub">Atributos y colores</span>
+        </button>
+        <button type="button" class="spn-mode-btn" data-mode="quote">
+          <span class="spn-mode-icon">💬</span>
+          <span class="spn-mode-name">Frase Icónica</span>
+          <span class="spn-mode-sub">¿Quién lo dijo?</span>
+        </button>
+        <button type="button" class="spn-mode-btn" data-mode="image">
+          <span class="spn-mode-icon">🕵️</span>
+          <span class="spn-mode-name">Expediente</span>
+          <span class="spn-mode-sub">Retrato / silueta</span>
+        </button>
+        <button type="button" class="spn-mode-btn" data-mode="relic">
+          <span class="spn-mode-icon">🗡️</span>
+          <span class="spn-mode-name">Reliquia</span>
+          <span class="spn-mode-sub">Arma u objeto clave</span>
+        </button>
+      </nav>
+
+      <div class="spn-prompt-stage" id="spnPromptStage"></div>
       <div class="spn-hints-bar" id="spnHintsBar"></div>
       <div class="spn-hint-output" id="spnHintOutput"></div>
 
-      <!-- BUSCADOR CON AUTOCOMPLETADO -->
       <div class="spn-search-wrap" id="spnSearchWrap">
         <div class="spn-search-row">
           <input
@@ -983,7 +1337,6 @@
         <div class="spn-dropdown" id="spnDropdown" role="listbox"></div>
       </div>
 
-      <!-- LEYENDA (MODO CLÁSICO) -->
       <div class="spn-legend-row" id="spnLegendRow">
         <span class="spn-legend-item"><span class="spn-dot green"></span> Exacto</span>
         <span class="spn-legend-item"><span class="spn-dot yellow"></span> Parcial</span>
@@ -991,7 +1344,6 @@
         <span class="spn-legend-item">▲ Temporada mayor • ▼ Temporada menor</span>
       </div>
 
-      <!-- TABLERO CLÁSICO -->
       <div class="spn-board-scroll" id="spnClassicWrap">
         <div class="spn-board-grid">
           <div class="spn-grid-head">
@@ -1007,10 +1359,8 @@
         </div>
       </div>
 
-      <!-- LISTA SIMPLE (MODOS FRASE / EXPEDIENTE / RELIQUIA) -->
       <div class="spn-simple-guesses" id="spnSimpleRows" style="display:none;"></div>
 
-      <!-- BANNER DE VICTORIA -->
       <div class="spn-victory-banner" id="spnVictoryBanner">
         <div class="spn-victory-portrait" id="victoryPortrait"></div>
         <h3 class="spn-victory-title" id="victoryTitle">¡Cacería completada!</h3>
@@ -1023,15 +1373,160 @@
         <div class="spn-share-feedback" id="spnShareFeedback"></div>
       </div>
 
-      <!-- CONTROLES INFERIORES -->
       <div class="spn-bottom-tools">
         <button type="button" class="spn-action-btn subtle" id="spnNewRandomBtn">🎲 Nuevo personaje al azar (Modo Infinito)</button>
-        <button type="button" class="spn-action-btn subtle" id="spnSaveVaultBtn">📡 Guardar mi récord del Día 15</button>
       </div>
-      <div class="spn-share-feedback" id="spnVaultFeedback" style="text-align:center;"></div>
     </section>
 
-    <!-- GUÍA DISCRETA DE IMÁGENES PARA PEDRO (SOLO EN ?preview=1) -->
+    <!-- ACTIVIDAD 02: ROCKOLA DEL IMPALA 1967 -->
+    <section class="spn-section-card" id="secImpala">
+      <div class="spn-arena-header">
+        <span class="spn-mode-eyebrow">Actividad 02 • Chevrolet Impala 1967</span>
+        <h2 class="spn-arena-title">Rockola de Baby: «Driver Picks the Music»</h2>
+        <p class="spn-arena-desc">
+          Elige un casete clásico de la guantera de Dean y arma tu plan de carretera para desbloquear el <strong>Clip 02</strong> (*Eye of the Tiger*).
+        </p>
+      </div>
+
+      <div class="impala-deck-grid">
+        <div class="impala-cassette-box">
+          <div style="font-size:0.78rem; font-weight:800; color:#fde68a; letter-spacing:1px; text-transform:uppercase;">
+            📼 Casetes de la Guantera
+          </div>
+          <div class="cassette-list" id="impalaCassetteList"></div>
+          <div style="font-size:0.75rem; color:#94a3b8;" id="impalaNowPlaying">
+            Toca cualquier casete para encender el estéreo del Impala.
+          </div>
+        </div>
+
+        <div class="impala-trip-box">
+          <div style="font-size:0.78rem; font-weight:800; color:#fde68a; letter-spacing:1px; text-transform:uppercase;">
+            🛣️ Configura tu Ruta Nocturna
+          </div>
+
+          <div>
+            <div style="font-size:0.74rem; color:#cbd5e1; margin-bottom:5px;">1. ¿Con quién vas adelante?</div>
+            <div class="impala-choice-row" data-trip-group="seat">
+              <button type="button" class="impala-chip selected" data-val="Piloto con Dean 🚗">Piloto con Dean 🚗</button>
+              <button type="button" class="impala-chip" data-val="Copiloto con Sam 💻">Copiloto con Sam 💻</button>
+              <button type="button" class="impala-chip" data-val="Atrás con Castiel 🪽">Atrás con Castiel 🪽</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.74rem; color:#cbd5e1; margin-bottom:5px;">2. Parada en cafetería de ruta:</div>
+            <div class="impala-choice-row" data-trip-group="snack">
+              <button type="button" class="impala-chip selected" data-val="Pie de Cereza 🥧">Pie de Cereza 🥧</button>
+              <button type="button" class="impala-chip" data-val="Café negro 2 AM ☕">Café negro 2 AM ☕</button>
+              <button type="button" class="impala-chip" data-val="Hamburguesa con tocino 🍔">Hamburguesa 🍔</button>
+            </div>
+          </div>
+
+          <div class="impala-pass-preview" id="impalaPassPreview"></div>
+
+          <button type="button" class="spn-action-btn" id="impalaLaunchBtn">🔥 Encender el Impala y desbloquear Clip 02</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 03: CÍRCULO DE SAL & CAZA DE ESPECTROS -->
+    <section class="spn-section-card blood-border" id="secSalt">
+      <div class="spn-arena-header">
+        <span class="spn-mode-eyebrow blood">Actividad 03 • Minijuego Arcade</span>
+        <h2 class="spn-arena-title">Defiende el Círculo de Sal</h2>
+        <p class="spn-arena-desc">
+          Toca los <strong>espectros y demonios de humo</strong> antes de que crucen el círculo de sal. Deja pasar las <strong>luces azules de Gracia</strong> para recargar escudo. Derrota 12 amenazas para desbloquear el <strong>Clip 03</strong>!
+        </p>
+      </div>
+
+      <div class="salt-hud">
+        <span id="saltKillsHud">👻 Ahuyentados: 0 / 12</span>
+        <span id="saltShieldHud">🧂 Sal del círculo: 3 / 3</span>
+        <span id="saltStatusHud">Trampa lista</span>
+      </div>
+
+      <div class="salt-canvas-wrap">
+        <canvas id="saltGameCanvas" width="680" height="340"></canvas>
+        <div class="salt-overlay" id="saltOverlay">
+          <h3 style="font-family:var(--font-display); color:#fde68a; font-size:1.18rem;" id="saltOverlayTitle">Trampa del Diablo Activada</h3>
+          <p style="font-size:0.84rem; color:#e2e8f0; max-width:440px;" id="saltOverlaySub">
+            Dispara sal gruesa tocando los espectros rojos/negros antes de que toquen el círculo central.
+          </p>
+          <button type="button" class="spn-action-btn" id="saltStartBtn">🧂 Empezar defensa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 04: DETECTOR EMF NIVEL 5 -->
+    <section class="spn-section-card grace-border" id="secEmf">
+      <div class="spn-arena-header">
+        <span class="spn-mode-eyebrow grace">Actividad 04 • Radar del Búnker</span>
+        <h2 class="spn-arena-title">Detector EMF Nivel 5</h2>
+        <p class="spn-arena-desc">
+          Desliza tu dedo o cursor sobre el plano del Búnker. Cuando los 5 LEDs lleguen a <strong>EMF Nivel 5 🔴</strong>, toca <em>«Capturar anomalía»</em> para encontrar las 5 reliquias ocultas y desbloquear el <strong>Clip 04</strong>.
+        </p>
+      </div>
+
+      <div class="emf-layout">
+        <div class="emf-radar-box" id="emfRadarBox">
+          <div class="emf-probe-ring" id="emfProbeRing"></div>
+        </div>
+
+        <div class="emf-meter-panel">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:0.74rem; font-weight:800; color:#bae6fd; text-transform:uppercase;">Nivel EMF</span>
+              <strong style="font-family:monospace; font-size:0.9rem; color:#fde68a;" id="emfLevelText">NIVEL 1</strong>
+            </div>
+            <div class="emf-leds-row" id="emfLedsRow">
+              <div class="emf-led"></div>
+              <div class="emf-led"></div>
+              <div class="emf-led"></div>
+              <div class="emf-led"></div>
+              <div class="emf-led"></div>
+            </div>
+          </div>
+
+          <div class="emf-list" id="emfRelicsList"></div>
+
+          <div>
+            <button type="button" class="spn-action-btn grace" id="emfCaptureBtn" style="width:100%;">
+              ⚡ Capturar anomalía (busca Nivel 5)
+            </button>
+            <div style="margin-top:7px; font-size:0.76rem; color:#bae6fd; text-align:center; min-height:18px;" id="emfFeedback">
+              Mueve el puntero sobre el mapa del Búnker...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 05: DIARIO DE JOHN WINCHESTER (BESTIARIO) -->
+    <section class="spn-section-card" id="secBestiary">
+      <div class="spn-arena-header">
+        <span class="spn-mode-eyebrow">Actividad 05 • Expedientes de Caza</span>
+        <h2 class="spn-arena-title">Diario de John Winchester: Bestiario</h2>
+        <p class="spn-arena-desc">
+          Identifica correctamente al menos <strong>4 de 5 casos sobrenaturales</strong> usando las notas del diario para desbloquear el <strong>Clip 05</strong>.
+        </p>
+      </div>
+
+      <div class="bestiary-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.78rem; font-weight:700; color:#fde68a;">
+          <span id="bestiaryStepHud">Caso 1 / 5</span>
+          <span id="bestiaryScoreHud">Aciertos: 0</span>
+        </div>
+        <h3 style="font-family:var(--font-display); font-size:1.08rem; color:#ffffff; margin-bottom:6px;" id="bestiaryTitle"></h3>
+        <p style="font-size:0.88rem; color:#e2e8f0; line-height:1.55;" id="bestiaryClue"></p>
+        <div class="bestiary-opts" id="bestiaryOpts"></div>
+        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span style="font-size:0.82rem; color:#fde68a;" id="bestiaryFeedback"></span>
+          <button type="button" class="spn-action-btn subtle" id="bestiaryNextBtn" style="display:none;">Siguiente caso ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUÍA COMPLETA DE ARCHIVOS PARA PEDRO (SOLO ?preview=1) -->
     <div id="spnDevGuideHost"></div>
 
     <!-- CUPONERA OFICIAL -->
@@ -1053,557 +1548,117 @@
       const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
 
       // =========================================================================
-      // 1. BASE DE DATOS OFICIAL DE PERSONAJES DE SUPERNATURAL (28 PERSONAJES)
-      //    Imágenes opcionales: coloca los archivos en assets/img/spn/<id>.avif (o .webp / .jpg / .png)
+      // 1. CATÁLOGOS: PERSONAJES (28), CLIPS 30s (5), LOGROS (8) Y CASETES (5)
       // =========================================================================
       const SPN_CHARACTERS = [
+        { id: 'dean-winchester', name: 'Dean Winchester', aliases: ['dean', 'ardilla', 'squirrel', 'impala'], gender: 'Masculino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Cazadores', 'Hombres de Letras'], weapon: 'Escopeta / Primera Hoja', firstSeason: 1, status: 'En el Cielo', quote: '«El conductor elige la música, el copiloto cierra la boca.»', quoteContext: 'T1E01 • Piloto — dentro del Impala 67', hint1: 'Ama el pie (pastel), el rock clásico y su Chevrolet Impala 1967.', hint2: 'Crowley lo llama cariñosamente «Ardilla».', relic: 'Chevrolet Impala 1967 negro («Baby») y la Marca de Caín', emoji: '🚗', accent: '#f59e0b' },
+        { id: 'sam-winchester', name: 'Sam Winchester', aliases: ['sam', 'sammy', 'alce', 'moose'], gender: 'Masculino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Cazadores', 'Hombres de Letras'], weapon: 'Cuchillo de Ruby / Investigación', firstSeason: 1, status: 'En el Cielo', quote: '«Si hay una llave, entonces debe haber una cerradura.»', quoteContext: 'El cerebro investigador de los Winchester', hint1: 'Estudiaba derecho en Stanford antes de volver a la caza.', hint2: 'Crowley siempre le dice «Alce» (Moose).', relic: 'Laptop de investigación y el Cuchillo mata-demonios de Ruby', emoji: '💻', accent: '#38bdf8' },
+        { id: 'castiel', name: 'Castiel', aliases: ['cas', 'cass', 'angel', 'gabardina', 'clarence'], gender: 'Masculino', species: 'Ángel', speciesGroup: 'celestial', affiliations: ['Cielo', 'Cazadores'], weapon: 'Espada de Ángel / Gracia', firstSeason: 4, status: 'En el Cielo', quote: '«Yo soy quien te sujetó con fuerza y te sacó de la perdición.»', quoteContext: 'T4E01 • Su entrada icónica en el granero', hint1: 'Usa casi siempre un traje con corbata azul y gabardina beige.', hint2: 'Gritó «¡Hey, Assbutt!» lanzando una bomba de fuego sagrado.', relic: 'Gabardina beige icónica y una Espada de Ángel', emoji: '🪽', accent: '#60a5fa' },
+        { id: 'bobby-singer', name: 'Bobby Singer', aliases: ['bobby', 'robert', 'idjits', 'idiotas'], gender: 'Masculino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Cazadores'], weapon: 'Escopeta / Sal / Libros', firstSeason: 1, status: 'En el Cielo', quote: '«La familia no termina en la sangre, muchacho.»', quoteContext: 'La figura paterna de Sam y Dean', hint1: 'Dirige un deshuesadero lleno de teléfonos para hacerse pasar por el FBI.', hint2: 'Su palabra favorita para regañar a los hermanos es «¡Idjits!».', relic: 'Gorra de camionero y una fila de teléfonos del FBI', emoji: '🧢', accent: '#d97706' },
+        { id: 'crowley', name: 'Crowley', aliases: ['fergus', 'rey del infierno', 'king of hell'], gender: 'Masculino', species: 'Demonio', speciesGroup: 'infernal', affiliations: ['Infierno', 'Aliados'], weapon: 'Pactos / Espada de Ángel', firstSeason: 5, status: 'Fallecido', quote: '«¡Hola, chicos!»', quoteContext: 'Su saludo elegante cada vez que aparece de la nada', hint1: 'Empezó como demonio de la encrucijada antes de tomar el trono del Infierno.', hint2: 'Su verdadero nombre humano era Fergus MacLeod y es hijo de Rowena.', relic: 'Trono del Infierno, traje negro impecable y whisky escocés', emoji: '👑', accent: '#dc2626' },
+        { id: 'jack-kline', name: 'Jack Kline', aliases: ['jack', 'nefilim', 'nephilim'], gender: 'Masculino', species: 'Nefilim', speciesGroup: 'celestial', affiliations: ['Cazadores', 'Cielo'], weapon: 'Poder Cósmico / Gracia', firstSeason: 12, status: 'Vivo', quote: '«Soy un Winchester.»', quoteContext: 'Adoptado por Sam, Dean y Castiel', hint1: 'Es hijo de Lucifer y de una mujer humana llamada Kelly.', hint2: 'Le encantan los turrones (nougat) y termina convirtiéndose en el nuevo Dios.', relic: 'Barra de turrón (nougat) y ojos dorados brillantes', emoji: '✨', accent: '#fbbf24' },
+        { id: 'lucifer', name: 'Lucifer', aliases: ['luci', 'satan', 'nick', 'diablo'], gender: 'Masculino', species: 'Arcángel', speciesGroup: 'celestial', affiliations: ['Infierno', 'Villanos'], weapon: 'Chasquido / Gracia de Arcángel', firstSeason: 5, status: 'Fallecido', quote: '«Nunca miento. Nunca he tenido que hacerlo.»', quoteContext: 'El ángel caído atrapado en la Jaula', hint1: 'Su recipiente verdadero destinado era Sam Winchester.', hint2: 'Es el padre biológico de Jack y hermano de Miguel y Gabriel.', relic: 'La Jaula del Infierno y los Cuatro Anillos de los Jinetes', emoji: '🔥', accent: '#ef4444' },
+        { id: 'rowena', name: 'Rowena MacLeod', aliases: ['rowena', 'bruja', 'reina del infierno'], gender: 'Femenino', species: 'Bruja', speciesGroup: 'humano', affiliations: ['Aliados', 'Infierno'], weapon: 'Magia / Libro de los Condenados', firstSeason: 10, status: 'Reina del Infierno', quote: '«La magia siempre tiene un precio, cariño.»', quoteContext: 'La bruja pelirroja más poderosa de la serie', hint1: 'Es la madre escocesa de Crowley.', hint2: 'Termina gobernando el Infierno con estilo al final de la serie.', relic: 'El Libro de los Condenados y bolsas de hechizos', emoji: '🔮', accent: '#a855f7' },
+        { id: 'john-winchester', name: 'John Winchester', aliases: ['john', 'papa', 'diario'], gender: 'Masculino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Cazadores'], weapon: 'El Colt / Diario de Caza', firstSeason: 1, status: 'En el Cielo', quote: '«Cuida de Sammy.»', quoteContext: 'El cazador que lo empezó todo tras el incendio del techo', hint1: 'Hizo un trato demoníaco para salvar la vida de Dean al inicio de la T2.', hint2: 'Dejó un diario de cuero lleno de pistas, coordenadas y bestiario.', relic: 'El Diario de Cazador de cuero y el revólver Colt', emoji: '📓', accent: '#b45309' },
+        { id: 'mary-winchester', name: 'Mary Winchester', aliases: ['mary', 'campbell', 'mama'], gender: 'Femenino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Cazadores'], weapon: 'Armas de fuego / Caza Campbell', firstSeason: 1, status: 'En el Cielo', quote: '«Nunca quise esta vida para ustedes.»', quoteContext: 'Criada en la familia cazadora Campbell', hint1: 'Su muerte en el techo de la guardería dio origen a toda la serie.', hint2: 'Amara la devolvió a la vida como regalo para Dean al final de la T11.', relic: 'Collar y legado de la familia cazadora Campbell', emoji: '🕯️', accent: '#f472b6' },
+        { id: 'gabriel', name: 'Gabriel', aliases: ['trickster', 'embaucador', 'loki', 'arcangel'], gender: 'Masculino', species: 'Arcángel', speciesGroup: 'celestial', affiliations: ['Cielo', 'Aliados'], weapon: 'Ilusiones / Espada de Arcángel', firstSeason: 2, status: 'Fallecido', quote: '«¡Es martes otra vez! ¡Día de tacos!»', quoteContext: 'El Trickster que atrapó a Sam y Dean en programas de TV', hint1: 'Fingió ser el dios nórdico Loki y el Embaucador para huir del Cielo.', hint2: 'Tiene una obsesión enorme con los dulces y las bromas cósmicas.', relic: 'Una montaña de dulces y el control remoto de «Changing Channels»', emoji: '🍭', accent: '#fb923c' },
+        { id: 'charlie-bradbury', name: 'Charlie Bradbury', aliases: ['charlie', 'celeste', 'hacker', 'moondor'], gender: 'Femenino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Aliados', 'Cazadores'], weapon: 'Hacking / Espada LARP', firstSeason: 7, status: 'En el Cielo', quote: '«Te amo. — Lo sé.»', quoteContext: 'La hermana menor geek que adoptaron Sam y Dean', hint1: 'Hackeó a los Leviatanes de Dick Roman mientras bailaba «Walking on Sunshine».', hint2: 'Viajó literalmente al mundo de Oz y ayudó a descifrar el Libro de los Condenados.', relic: 'Laptop de hacker, cómic geek y llave hacia la Tierra de Oz', emoji: '🛡️', accent: '#22c55e' },
+        { id: 'jody-mills', name: 'Jody Mills', aliases: ['jody', 'sheriff', 'sioux falls'], gender: 'Femenino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Cazadores', 'Aliados'], weapon: 'Escopeta / Placa de Sheriff', firstSeason: 5, status: 'Vivo', quote: '«En esta casa nos cuidamos entre todas.»', quoteContext: 'La sheriff de Sioux Falls y mentora de las Wayward Sisters', hint1: 'Acogió en su casa a Claire Novak y Alex como sus hijas adoptivas.', hint2: 'Es una de las aliadas humanas más queridas que sobrevive hasta el final.', relic: 'Placa de Sheriff de Sioux Falls y escopeta con munición de sal', emoji: '⭐', accent: '#0ea5e9' },
+        { id: 'kevin-tran', name: 'Kevin Tran', aliases: ['kevin', 'profeta', 'tabla'], gender: 'Masculino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Aliados'], weapon: 'Lectura de Tablas de Dios', firstSeason: 7, status: 'En el Cielo', quote: '«¡Soy un estudiante de honores, no un profeta!»', quoteContext: 'El profeta del Señor que tradujo la Tabla de los Demonios', hint1: 'Solo quería entrar a Princeton antes de que le cayera el destino de profeta.', hint2: 'Vivió escondido en un barco traduciendo las tablas para cerrar el Infierno.', relic: 'La Tabla de los Demonios y cuadernos de estudio', emoji: '📜', accent: '#14b8a6' },
+        { id: 'chuck-shurley', name: 'Chuck Shurley', aliases: ['chuck', 'dios', 'god', 'carver edlund'], gender: 'Masculino', species: 'Entidad Cósmica', speciesGroup: 'cosmico', affiliations: ['Cielo', 'Villanos'], weapon: 'Omnipotencia / Máquina de escribir', firstSeason: 4, status: 'Vivo', quote: '«Obviamente soy un dios… cruel y caprichoso.»', quoteContext: 'El escritor bajo el seudónimo Carver Edlund', hint1: 'Escribió los libros de «Supernatural» haciéndose pasar por un profeta.', hint2: 'Se revela como el Creador y el antagonista final de la temporada 15.', relic: 'Libro de Supernatural firmado por Carver Edlund y guitarra acústica', emoji: '✍️', accent: '#eab308' },
+        { id: 'amara', name: 'Amara (La Oscuridad)', aliases: ['amara', 'oscuridad', 'darkness'], gender: 'Femenino', species: 'Entidad Cósmica', speciesGroup: 'cosmico', affiliations: ['Neutral', 'Villanos'], weapon: 'Energía Primordial / Niebla Negra', firstSeason: 11, status: 'Fusionada con Jack', quote: '«Tú y yo estamos unidos, Dean.»', quoteContext: 'La hermana mayor de Dios liberada al romper la Marca de Caín', hint1: 'Existía antes de la creación del universo y fue encerrada con la Marca de Caín.', hint2: 'Resucitó a Mary Winchester como agradecimiento a Dean.', relic: 'La Marca de Caín (su cerradura) y niebla primordial', emoji: '🌑', accent: '#6366f1' },
+        { id: 'death', name: 'La Muerte (Original)', aliases: ['muerte', 'death', 'jinete', 'julian'], gender: 'Masculino', species: 'Entidad Cósmica', speciesGroup: 'cosmico', affiliations: ['Neutral'], weapon: 'Guadaña / Anillo de la Muerte', firstSeason: 5, status: 'Fallecido', quote: '«Al final, también cosecharé a Dios.»', quoteContext: 'Su entrada en cámara lenta con «O Death» en Chicago', hint1: 'El jinete más antiguo y elegante; adora la pizza y los pepinillos fritos.', hint2: 'Recuperó el alma de Sam de la Jaula y le prestó su anillo a Dean.', relic: 'Anillo pálido de la Muerte, Guadaña y una caja de pizza', emoji: '💀', accent: '#cbd5e1' },
+        { id: 'billie', name: 'Billie', aliases: ['billie', 'parca', 'reaper', 'nueva muerte'], gender: 'Femenino', species: 'Entidad Cósmica', speciesGroup: 'cosmico', affiliations: ['Neutral', 'Villanos'], weapon: 'Guadaña / Biblioteca de la Muerte', firstSeason: 11, status: 'Fallecido', quote: '«Lo que muere debe permanecer muerto.»', quoteContext: 'La parca que ascendió a ser la nueva Muerte', hint1: 'Odia que los Winchester rompan las reglas reviviendo una y otra vez.', hint2: 'Administra la sala de lectura donde están los libros de la muerte de cada ser.', relic: 'Los libros de la Biblioteca de la Muerte y la Guadaña', emoji: '⚖️', accent: '#94a3b8' },
+        { id: 'ruby', name: 'Ruby', aliases: ['ruby', 'demonio', 'cuchillo'], gender: 'Femenino', species: 'Demonio', speciesGroup: 'infernal', affiliations: ['Infierno', 'Villanos'], weapon: 'Cuchillo de Ruby / Manipulación', firstSeason: 3, status: 'Fallecido', quote: '«Yo soy la mejor amiga que tienes ahora mismo, Sam.»', quoteContext: 'Manipuló a Sam para romper el último sello', hint1: 'Le dio a los Winchester el famoso cuchillo capaz de matar demonios.', hint2: 'Alimentó a Sam con sangre demoníaca para potenciar sus poderes psíquicos.', relic: 'El Cuchillo mata-demonios de los kurdos', emoji: '🗡️', accent: '#be123c' },
+        { id: 'meg-masters', name: 'Meg Masters', aliases: ['meg', 'clarence', 'unicornio'], gender: 'Femenino', species: 'Demonio', speciesGroup: 'infernal', affiliations: ['Infierno', 'Aliados'], weapon: 'Espada de Ángel / Posesión', firstSeason: 1, status: 'Fallecido', quote: '«Cuando salgamos de esta, ordenaremos pizza y moveremos muebles, Clarence.»', quoteContext: 'De enemiga leal a Lucifer a aliada inesperada de Castiel', hint1: 'Llamaba a Castiel «Clarence» y lo cuidó en el hospital psiquiátrico.', hint2: 'Fue uno de los primeros demonios recurrentes de la Temporada 1.', relic: 'Collar negro y su apodo «Clarence» para Castiel', emoji: '🖤', accent: '#9f1239' },
+        { id: 'michael', name: 'Miguel (Michael)', aliases: ['miguel', 'michael', 'arcangel'], gender: 'Masculino', species: 'Arcángel', speciesGroup: 'celestial', affiliations: ['Cielo', 'Villanos'], weapon: 'Espada de Arcángel / Fuego', firstSeason: 5, status: 'Fallecido', quote: '«Soy un buen hijo. Obedezco órdenes.»', quoteContext: 'El arcángel primogénito y rival eterno de Lucifer', hint1: 'Su recipiente verdadero era Dean, aunque terminó poseyendo a Adam Milligan.', hint2: 'Una versión alterna suya del Mundo Apocalipsis poseyó a Dean en la T14.', relic: 'Espada de Arcángel y la Lanza de Miguel', emoji: '⚔️', accent: '#3b82f6' },
+        { id: 'metatron', name: 'Metatrón', aliases: ['metatron', 'escriba', 'marv'], gender: 'Masculino', species: 'Ángel', speciesGroup: 'celestial', affiliations: ['Cielo', 'Villanos'], weapon: 'Tabla de los Ángeles / Engaño', firstSeason: 8, status: 'Fallecido', quote: '«Las historias son lo único que importa.»', quoteContext: 'El escriba de Dios que provocó la caída de todos los ángeles', hint1: 'Engañó a Castiel para expulsar a todos los ángeles del Cielo al final de la T8.', hint2: 'Se sacrificó al final de la T11 tratando de frenar a Amara.', relic: 'La Tabla de los Ángeles y una biblioteca llena de novelas', emoji: '📚', accent: '#818cf8' },
+        { id: 'ellen-harvelle', name: 'Ellen Harvelle', aliases: ['ellen', 'roadhouse', 'harvelle'], gender: 'Femenino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Cazadores', 'Aliados'], weapon: 'Escopeta / Explosivos', firstSeason: 2, status: 'En el Cielo', quote: '«No puedes protegerlos de todo, pero puedes enseñarles a pelear.»', quoteContext: 'Dueña del bar de cazadores Harvelle’s Roadhouse', hint1: 'Es la madre de Jo Harvelle y amiga cercana de Bobby y John.', hint2: 'Se sacrificó junto a su hija frente a los perros del infierno en la T5.', relic: 'Llaves del Harvelle’s Roadhouse', emoji: '🥃', accent: '#ca8a04' },
+        { id: 'jo-harvelle', name: 'Jo Harvelle', aliases: ['jo', 'joanna', 'harvelle'], gender: 'Femenino', species: 'Humano', speciesGroup: 'humano', affiliations: ['Cazadores', 'Aliados'], weapon: 'Cuchillo de caza / Pistola', firstSeason: 2, status: 'En el Cielo', quote: '«Alguien tiene que activar la bomba, Dean.»', quoteContext: 'La joven cazadora valiente hija de Ellen', hint1: 'Quiso seguir los pasos de su padre William como cazadora pese a la oposición de su madre.', hint2: 'Tuvo un vínculo muy especial con Dean antes de su sacrificio en la T5.', relic: 'Cuchillo de caza heredado de su padre', emoji: '🔪', accent: '#f59e0b' },
+        { id: 'benny-lafitte', name: 'Benny Lafitte', aliases: ['benny', 'vampiro', 'purgatorio'], gender: 'Masculino', species: 'Vampiro', speciesGroup: 'monstruo', affiliations: ['Aliados'], weapon: 'Machete / Fuerza Vampírica', firstSeason: 8, status: 'En el Purgatorio', quote: '«Nunca te fallé allá abajo, hermano.»', quoteContext: 'El hermano de armas de Dean durante un año en el Purgatorio', hint1: 'Ayudó a Dean a sobrevivir y escapar del Purgatorio.', hint2: 'Se negó a volver a beber sangre humana, prefiriendo bolsas de banco de sangre.', relic: 'Machete de combate del Purgatorio', emoji: '🩸', accent: '#e11d48' },
+        { id: 'garth-fitzgerald', name: 'Garth Fitzgerald IV', aliases: ['garth', 'mr fizzles', 'hombre lobo'], gender: 'Masculino', species: 'Hombre Lobo', speciesGroup: 'monstruo', affiliations: ['Cazadores', 'Aliados'], weapon: 'Armas de caza / Mr. Fizzles', firstSeason: 7, status: 'Vivo', quote: '«¡Te han gartheado!»', quoteContext: 'El cazador más optimista (y ahora dentista licántropo)', hint1: 'Asumió temporalmente el puesto de Bobby contestando teléfonos de cazadores.', hint2: 'Usa una marioneta de calcetín llamada Mr. Fizzles para interrogar testigos.', relic: 'La marioneta de calcetín «Mr. Fizzles»', emoji: '🐺', accent: '#10b981' },
+        { id: 'azazel', name: 'Azazel (Ojos Amarillos)', aliases: ['azazel', 'ojos amarillos', 'yellow eyes'], gender: 'Masculino', species: 'Demonio', speciesGroup: 'infernal', affiliations: ['Infierno', 'Villanos'], weapon: 'Fuego / Sangre Demoníaca', firstSeason: 1, status: 'Fallecido', quote: '«¿Seguro que lo que trajiste de vuelta es 100 % puro Sam?»', quoteContext: 'El Príncipe del Infierno que inició la tragedia de los Winchester', hint1: 'Es el demonio de ojos amarillos que asesinó a Mary Winchester y Jessica.', hint2: 'Dean lo mató usando la última bala original del Colt al final de la T2.', relic: 'Ojos amarillos brillantes y la Puerta del Diablo en Wyoming', emoji: '👁️', accent: '#facc15' },
+        { id: 'raphael', name: 'Rafael (Raphael)', aliases: ['rafael', 'raphael', 'arcangel'], gender: 'Masculino', species: 'Arcángel', speciesGroup: 'celestial', affiliations: ['Cielo', 'Villanos'], weapon: 'Rayos / Gracia de Arcángel', firstSeason: 5, status: 'Fallecido', quote: '«El Apocalipsis no ha terminado; solo está en pausa.»', quoteContext: 'El arcángel tradicionalista rival de Castiel en la T6', hint1: 'Su llegada siempre produce apagones y relámpagos en toda la ciudad.', hint2: 'Fue destruido por Castiel cuando absorbió las almas del Purgatorio.', relic: 'Tormenta eléctrica angelical y Espada de Arcángel', emoji: '⚡', accent: '#06b6d4' }
+      ];
+
+      const SCENE_CLIPS = [
         {
-          id: 'dean-winchester',
-          name: 'Dean Winchester',
-          aliases: ['dean', 'ardilla', 'squirrel', 'cazador', 'impala'],
-          gender: 'Masculino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Cazadores', 'Hombres de Letras'],
-          weapon: 'Escopeta / Primera Hoja',
-          firstSeason: 1,
-          status: 'En el Cielo',
-          quote: '«El conductor elige la música, el copiloto cierra la boca.»',
-          quoteContext: 'Temporada 1 • Piloto — dentro del Impala 67',
-          hint1: 'Ama el pie (pastel), el rock clásico y su Chevrolet Impala 1967.',
-          hint2: 'Crowley lo llama cariñosamente «Ardilla».',
-          relic: 'Chevrolet Impala 1967 negro («Baby») y la Marca de Caín',
-          emoji: '🚗',
-          accent: '#f59e0b'
+          id: 'clip-01-carry-on',
+          file: 'clip-01-carry-on.mp4',
+          icon: '🚗',
+          title: 'The Road So Far',
+          episode: 'Himno de Temporada • Carry On Wayward Son',
+          unlockHint: 'Gana cualquier modo de Supernaturaldle',
+          quote: '«Carry on my wayward son, there’ll be peace when you are done…»'
         },
         {
-          id: 'sam-winchester',
-          name: 'Sam Winchester',
-          aliases: ['sam', 'sammy', 'alce', 'moose'],
-          gender: 'Masculino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Cazadores', 'Hombres de Letras'],
-          weapon: 'Cuchillo de Ruby / Investigación',
-          firstSeason: 1,
-          status: 'En el Cielo',
-          quote: '«Si hay una llave, entonces debe haber una cerradura.»',
-          quoteContext: 'El cerebro investigador de los Winchester',
-          hint1: 'Empezó estudiando derecho en Stanford antes de volver a la caza.',
-          hint2: 'Crowley siempre le dice «Alce» (Moose).',
-          relic: 'Laptop de investigación y el Cuchillo mata-demonios de Ruby',
-          emoji: '💻',
-          accent: '#38bdf8'
+          id: 'clip-02-eye-of-tiger',
+          file: 'clip-02-eye-of-tiger.mp4',
+          icon: '🎸',
+          title: 'Dean: Eye of the Tiger',
+          episode: 'T4E06 • Yellow Fever (Dentro del Impala)',
+          unlockHint: 'Enciende el Impala 67 en la Rockola',
+          quote: '«¡Rising up, back on the street!…» — Dean tocando guitarra aérea en Baby.'
         },
         {
-          id: 'castiel',
-          name: 'Castiel',
-          aliases: ['cas', 'cass', 'angel', 'gabardina', 'clarence'],
-          gender: 'Masculino',
-          species: 'Ángel',
-          speciesGroup: 'celestial',
-          affiliations: ['Cielo', 'Cazadores'],
-          weapon: 'Espada de Ángel / Gracia',
-          firstSeason: 4,
-          status: 'En el Cielo',
-          quote: '«Yo soy quien te sujetó con fuerza y te sacó de la perdición.»',
-          quoteContext: 'Temporada 4 • Su entrada icónica en el granero',
-          hint1: 'Usa casi siempre un traje con corbata azul y gabardina beige.',
-          hint2: 'Gritó «¡Hey, Assbutt!» lanzando una bomba de fuego sagrado.',
-          relic: 'Gabardina beige icónica y una Espada de Ángel',
-          emoji: '🪽',
-          accent: '#60a5fa'
+          id: 'clip-03-hey-assbutt',
+          file: 'clip-03-hey-assbutt.mp4',
+          icon: '🪽',
+          title: 'Castiel: «Hey, Assbutt!»',
+          episode: 'T5E22 • Swan Song / Entrada de Castiel',
+          unlockHint: 'Supera el Círculo de Sal (12 espectros)',
+          quote: '«¡Hey, Assbutt!» — Fuego sagrado directo contra Miguel.'
         },
         {
-          id: 'bobby-singer',
-          name: 'Bobby Singer',
-          aliases: ['bobby', 'robert', 'idjits', 'idiotas'],
-          gender: 'Masculino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Cazadores'],
-          weapon: 'Escopeta / Sal / Libros',
-          firstSeason: 1,
-          status: 'En el Cielo',
-          quote: '«La familia no termina en la sangre, muchacho.»',
-          quoteContext: 'La figura paterna de Sam y Dean',
-          hint1: 'Dirige un deshuesadero lleno de teléfonos para hacerse pasar por el FBI.',
-          hint2: 'Su palabra favorita para regañar a los hermanos es «¡Idjits!» (Idiotas).',
-          relic: 'Gorra de camionero y una fila de teléfonos del FBI',
-          emoji: '🧢',
-          accent: '#d97706'
+          id: 'clip-04-pudding-tuesday',
+          file: 'clip-04-pudding-tuesday.mp4',
+          icon: '🍮',
+          title: '¡Pudding! / Martes otra vez',
+          episode: 'T3E11 Mystery Spot / T5E11 Sam, Interrupted',
+          unlockHint: 'Encuentra las 5 reliquias con el Detector EMF',
+          quote: '«¡Es martes otra vez! ¡Heat of the Moment!»'
         },
         {
-          id: 'crowley',
-          name: 'Crowley',
-          aliases: ['fergus', 'rey del infierno', 'king of hell'],
-          gender: 'Masculino',
-          species: 'Demonio',
-          speciesGroup: 'infernal',
-          affiliations: ['Infierno', 'Aliados'],
-          weapon: 'Pactos / Espada de Ángel',
-          firstSeason: 5,
-          status: 'Fallecido',
-          quote: '«¡Hola, chicos!»',
-          quoteContext: 'Su saludo elegante cada vez que aparece de la nada',
-          hint1: 'Empezó como demonio de la encrucijada antes de tomar el trono del Infierno.',
-          hint2: 'Su verdadero nombre humano era Fergus MacLeod y es hijo de Rowena.',
-          relic: 'Trono del Infierno, traje negro impecable y un vaso de whisky escocés',
-          emoji: '👑',
-          accent: '#dc2626'
-        },
-        {
-          id: 'jack-kline',
-          name: 'Jack Kline',
-          aliases: ['jack', 'nefilim', 'nephilim'],
-          gender: 'Masculino',
-          species: 'Nefilim',
-          speciesGroup: 'celestial',
-          affiliations: ['Cazadores', 'Cielo'],
-          weapon: 'Poder Cósmico / Gracia',
-          firstSeason: 12,
-          status: 'Vivo',
-          quote: '«Soy un Winchester.»',
-          quoteContext: 'Adoptado por Sam, Dean y Castiel',
-          hint1: 'Es hijo de Lucifer y de una mujer humana llamada Kelly.',
-          hint2: 'Le encantan los turrones (nougat) y termina convirtiéndose en el nuevo Dios.',
-          relic: 'Barra de turrón (nougat) y ojos dorados brillantes',
-          emoji: '✨',
-          accent: '#fbbf24'
-        },
-        {
-          id: 'lucifer',
-          name: 'Lucifer',
-          aliases: ['luci', 'satan', 'nick', 'diablo'],
-          gender: 'Masculino',
-          species: 'Arcángel',
-          speciesGroup: 'celestial',
-          affiliations: ['Infierno', 'Villanos'],
-          weapon: 'Chasquido / Gracia de Arcángel',
-          firstSeason: 5,
-          status: 'Fallecido',
-          quote: '«Nunca miento. Nunca he tenido que hacerlo.»',
-          quoteContext: 'El ángel caído atrapado en la Jaula',
-          hint1: 'Su recipiente verdadero destinado era Sam Winchester.',
-          hint2: 'Es el padre biológico de Jack y hermano de Miguel y Gabriel.',
-          relic: 'La Jaula del Infierno y los Cuatro Anillos de los Jinetes',
-          emoji: '🔥',
-          accent: '#ef4444'
-        },
-        {
-          id: 'rowena',
-          name: 'Rowena MacLeod',
-          aliases: ['rowena', 'bruja', 'reina del infierno'],
-          gender: 'Femenino',
-          species: 'Bruja',
-          speciesGroup: 'humano',
-          affiliations: ['Aliados', 'Infierno'],
-          weapon: 'Magia / Libro de los Condenados',
-          firstSeason: 10,
-          status: 'Reina del Infierno',
-          quote: '«La magia siempre tiene un precio, cariño.»',
-          quoteContext: 'La bruja pelirroja más poderosa de la serie',
-          hint1: 'Es la madre escocesa de Crowley.',
-          hint2: 'Termina gobernando el Infierno con estilo al final de la serie.',
-          relic: 'El Libro de los Condenados y bolsas de hechizos',
-          emoji: '🔮',
-          accent: '#a855f7'
-        },
-        {
-          id: 'john-winchester',
-          name: 'John Winchester',
-          aliases: ['john', 'papa', 'diario'],
-          gender: 'Masculino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Cazadores'],
-          weapon: 'El Colt / Diario de Caza',
-          firstSeason: 1,
-          status: 'En el Cielo',
-          quote: '«Cuida de Sammy.»',
-          quoteContext: 'El cazador que lo empezó todo tras el incendio del techo',
-          hint1: 'Hizo un trato demoníaco para salvar la vida de Dean al inicio de la T2.',
-          hint2: 'Dejó un diario de cuero lleno de pistas, coordenadas y bestiario.',
-          relic: 'El Diario de Cazador de cuero y el revólver Colt',
-          emoji: '📓',
-          accent: '#b45309'
-        },
-        {
-          id: 'mary-winchester',
-          name: 'Mary Winchester',
-          aliases: ['mary', 'campbell', 'mama'],
-          gender: 'Femenino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Cazadores'],
-          weapon: 'Armas de fuego / Caza Campbell',
-          firstSeason: 1,
-          status: 'En el Cielo',
-          quote: '«Nunca quise esta vida para ustedes.»',
-          quoteContext: 'Criada en la familia cazadora Campbell',
-          hint1: 'Su muerte en el techo de la guardería dio origen a toda la serie.',
-          hint2: 'Amara la devolvió a la vida como regalo para Dean al final de la T11.',
-          relic: 'Collar y legado de la familia cazadora Campbell',
-          emoji: '🕯️',
-          accent: '#f472b6'
-        },
-        {
-          id: 'gabriel',
-          name: 'Gabriel',
-          aliases: ['trickster', 'embaucador', 'loki', 'arcangel'],
-          gender: 'Masculino',
-          species: 'Arcángel',
-          speciesGroup: 'celestial',
-          affiliations: ['Cielo', 'Aliados'],
-          weapon: 'Ilusiones / Espada de Arcángel',
-          firstSeason: 2,
-          status: 'Fallecido',
-          quote: '«¡Es martes otra vez! ¡Día de tacos!»',
-          quoteContext: 'El Trickster que atrapó a Sam y Dean en programas de TV',
-          hint1: 'Fingió ser el dios nórdico Loki y el Embaucador para huir del Cielo.',
-          hint2: 'Tiene una obsesión enorme con los dulces y las bromas cósmicas.',
-          relic: 'Una montaña de dulces y el control remoto de «Changing Channels»',
-          emoji: '🍭',
-          accent: '#fb923c'
-        },
-        {
-          id: 'charlie-bradbury',
-          name: 'Charlie Bradbury',
-          aliases: ['charlie', 'celeste', 'hacker', 'reina moondor'],
-          gender: 'Femenino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Aliados', 'Cazadores'],
-          weapon: 'Hacking / Espada LARP',
-          firstSeason: 7,
-          status: 'En el Cielo',
-          quote: '«Te amo. — Lo sé.»',
-          quoteContext: 'La hermana menor geek que adoptaron Sam y Dean',
-          hint1: 'Hackeó a los Leviatanes de Dick Roman mientras bailaba «Walking on Sunshine».',
-          hint2: 'Viajó literalmente al mundo de Oz y ayudó a descifrar el Libro de los Condenados.',
-          relic: 'Laptop de hacker, cómic geek y llave hacia la Tierra de Oz',
-          emoji: '🛡️',
-          accent: '#22c55e'
-        },
-        {
-          id: 'jody-mills',
-          name: 'Jody Mills',
-          aliases: ['jody', 'sheriff', 'sioux falls'],
-          gender: 'Femenino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Cazadores', 'Aliados'],
-          weapon: 'Escopeta / Placa de Sheriff',
-          firstSeason: 5,
-          status: 'Vivo',
-          quote: '«En esta casa nos cuidamos entre todas.»',
-          quoteContext: 'La sheriff de Sioux Falls y mentora de las Wayward Sisters',
-          hint1: 'Acogió en su casa a Claire Novak y Alex como sus hijas adoptivas.',
-          hint2: 'Es una de las aliadas humanas más queridas que sobrevive hasta el final.',
-          relic: 'Placa de Sheriff de Sioux Falls y escopeta con munición de sal',
-          emoji: '⭐',
-          accent: '#0ea5e9'
-        },
-        {
-          id: 'kevin-tran',
-          name: 'Kevin Tran',
-          aliases: ['kevin', 'profeta', 'tabla'],
-          gender: 'Masculino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Aliados'],
-          weapon: 'Lectura de Tablas de Dios',
-          firstSeason: 7,
-          status: 'En el Cielo',
-          quote: '«¡Soy un estudiante de honores, no un profeta!»',
-          quoteContext: 'El profeta del Señor que tradujo la Tabla de los Demonios',
-          hint1: 'Solo quería entrar a Princeton antes de que le cayera el destino de profeta.',
-          hint2: 'Vivió escondido en un barco traduciendo las tablas para cerrar el Infierno.',
-          relic: 'La Tabla de los Demonios y cuadernos de estudio',
-          emoji: '📜',
-          accent: '#14b8a6'
-        },
-        {
-          id: 'chuck-shurley',
-          name: 'Chuck Shurley',
-          aliases: ['chuck', 'dios', 'god', 'carver edlund'],
-          gender: 'Masculino',
-          species: 'Entidad Cósmica',
-          speciesGroup: 'cosmico',
-          affiliations: ['Cielo', 'Villanos'],
-          weapon: 'Omnipotencia / Máquina de escribir',
-          firstSeason: 4,
-          status: 'Vivo',
-          quote: '«Obviamente soy un dios… cruel y caprichoso.»',
-          quoteContext: 'El escritor bajo el seudónimo Carver Edlund',
-          hint1: 'Escribió los libros de «Supernatural» haciéndose pasar por un profeta.',
-          hint2: 'Se revela como el Creador y el antagonista final de la temporada 15.',
-          relic: 'Libro de Supernatural firmado por Carver Edlund y guitarra acústica',
-          emoji: '✍️',
-          accent: '#eab308'
-        },
-        {
-          id: 'amara',
-          name: 'Amara (La Oscuridad)',
-          aliases: ['amara', 'oscuridad', 'darkness'],
-          gender: 'Femenino',
-          species: 'Entidad Cósmica',
-          speciesGroup: 'cosmico',
-          affiliations: ['Neutral', 'Villanos'],
-          weapon: 'Energía Primordial / Niebla Negra',
-          firstSeason: 11,
-          status: 'Fusionada con Jack',
-          quote: '«Tú y yo estamos unidos, Dean.»',
-          quoteContext: 'La hermana mayor de Dios liberada al romper la Marca de Caín',
-          hint1: 'Existía antes de la creación del universo y fue encerrada con la Marca de Caín.',
-          hint2: 'Resucitó a Mary Winchester como agradecimiento a Dean.',
-          relic: 'La Marca de Caín (su cerradura) y niebla primordial',
-          emoji: '🌑',
-          accent: '#6366f1'
-        },
-        {
-          id: 'death',
-          name: 'La Muerte (Original)',
-          aliases: ['muerte', 'death', 'jinete', 'julian'],
-          gender: 'Masculino',
-          species: 'Entidad Cósmica',
-          speciesGroup: 'cosmico',
-          affiliations: ['Neutral'],
-          weapon: 'Guadaña / Anillo de la Muerte',
-          firstSeason: 5,
-          status: 'Fallecido',
-          quote: '«Al final, también cosecharé a Dios.»',
-          quoteContext: 'Su entrada en cámara lenta con «O Death» en Chicago',
-          hint1: 'El jinete más antiguo y elegante; adora la pizza y los pepinillos fritos.',
-          hint2: 'Recuperó el alma de Sam de la Jaula y le prestó su anillo a Dean.',
-          relic: 'Anillo pálido de la Muerte, Guadaña y una caja de pizza',
-          emoji: '💀',
-          accent: '#cbd5e1'
-        },
-        {
-          id: 'billie',
-          name: 'Billie',
-          aliases: ['billie', 'parca', 'reaper', 'nueva muerte'],
-          gender: 'Femenino',
-          species: 'Entidad Cósmica',
-          speciesGroup: 'cosmico',
-          affiliations: ['Neutral', 'Villanos'],
-          weapon: 'Guadaña / Biblioteca de la Muerte',
-          firstSeason: 11,
-          status: 'Fallecido',
-          quote: '«Lo que muere debe permanecer muerto.»',
-          quoteContext: 'La parca que ascendió a ser la nueva Muerte',
-          hint1: 'Odia que los Winchester rompan las reglas reviviendo una y otra vez.',
-          hint2: 'Administra la sala de lectura donde están los libros de la muerte de cada ser.',
-          relic: 'Los libros de la Biblioteca de la Muerte y la Guadaña',
-          emoji: '⚖️',
-          accent: '#94a3b8'
-        },
-        {
-          id: 'ruby',
-          name: 'Ruby',
-          aliases: ['ruby', 'demonio', 'cuchillo'],
-          gender: 'Femenino',
-          species: 'Demonio',
-          speciesGroup: 'infernal',
-          affiliations: ['Infierno', 'Villanos'],
-          weapon: 'Cuchillo de Ruby / Manipulación',
-          firstSeason: 3,
-          status: 'Fallecido',
-          quote: '«Yo soy la mejor amiga que tienes ahora mismo, Sam.»',
-          quoteContext: 'Manipuló a Sam para romper el último sello',
-          hint1: 'Le dio a los Winchester el famoso cuchillo capaz de matar demonios.',
-          hint2: 'Alimentó a Sam con sangre demoníaca para potenciar sus poderes psíquicos.',
-          relic: 'El Cuchillo mata-demonios de los kurdos',
-          emoji: '🗡️',
-          accent: '#be123c'
-        },
-        {
-          id: 'meg-masters',
-          name: 'Meg Masters',
-          aliases: ['meg', 'clarence', 'unicornio'],
-          gender: 'Femenino',
-          species: 'Demonio',
-          speciesGroup: 'infernal',
-          affiliations: ['Infierno', 'Aliados'],
-          weapon: 'Espada de Ángel / Posesión',
-          firstSeason: 1,
-          status: 'Fallecido',
-          quote: '«Cuando salgamos de esta, ordenaremos pizza y moveremos muebles, Clarence.»',
-          quoteContext: 'De enemiga leal a Lucifer a aliada inesperada de Castiel',
-          hint1: 'Llamaba a Castiel «Clarence» y lo cuidó cuando estuvo en el hospital psiquiátrico.',
-          hint2: 'Fue uno de los primeros demonios recurrentes de la Temporada 1.',
-          relic: 'Collar negro y su apodo «Clarence» para Castiel',
-          emoji: '🖤',
-          accent: '#9f1239'
-        },
-        {
-          id: 'michael',
-          name: 'Miguel (Michael)',
-          aliases: ['miguel', 'michael', 'arcangel'],
-          gender: 'Masculino',
-          species: 'Arcángel',
-          speciesGroup: 'celestial',
-          affiliations: ['Cielo', 'Villanos'],
-          weapon: 'Espada de Arcángel / Fuego',
-          firstSeason: 5,
-          status: 'Fallecido',
-          quote: '«Soy un buen hijo. Obedezco órdenes.»',
-          quoteContext: 'El arcángel primogénito y rival eterno de Lucifer',
-          hint1: 'Su recipiente verdadero era Dean, aunque terminó poseyendo a Adam Milligan.',
-          hint2: 'Una versión alterna suya del Mundo Apocalipsis poseyó a Dean en la T14.',
-          relic: 'Espada de Arcángel y la Lanza de Miguel',
-          emoji: '⚔️',
-          accent: '#3b82f6'
-        },
-        {
-          id: 'metatron',
-          name: 'Metatrón',
-          aliases: ['metatron', 'escriba', 'marv'],
-          gender: 'Masculino',
-          species: 'Ángel',
-          speciesGroup: 'celestial',
-          affiliations: ['Cielo', 'Villanos'],
-          weapon: 'Tabla de los Ángeles / Engaño',
-          firstSeason: 8,
-          status: 'Fallecido',
-          quote: '«Las historias son lo único que importa.»',
-          quoteContext: 'El escriba de Dios que provocó la caída de todos los ángeles',
-          hint1: 'Engañó a Castiel para expulsar a todos los ángeles del Cielo al final de la T8.',
-          hint2: 'Se sacrificó al final de la T11 tratando de frenar a Amara.',
-          relic: 'La Tabla de los Ángeles y una biblioteca llena de novelas',
-          emoji: '📚',
-          accent: '#818cf8'
-        },
-        {
-          id: 'ellen-harvelle',
-          name: 'Ellen Harvelle',
-          aliases: ['ellen', 'roadhouse', 'harvelle'],
-          gender: 'Femenino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Cazadores', 'Aliados'],
-          weapon: 'Escopeta / Explosivos',
-          firstSeason: 2,
-          status: 'En el Cielo',
-          quote: '«No puedes protegerlos de todo, pero puedes enseñarles a pelear.»',
-          quoteContext: 'Dueña del bar de cazadores Harvelle’s Roadhouse',
-          hint1: 'Es la madre de Jo Harvelle y amiga cercana de Bobby y John.',
-          hint2: 'Se sacrificó junto a su hija frente a los perros del infierno en la T5.',
-          relic: 'Llaves del Harvelle’s Roadhouse',
-          emoji: '🥃',
-          accent: '#ca8a04'
-        },
-        {
-          id: 'jo-harvelle',
-          name: 'Jo Harvelle',
-          aliases: ['jo', 'joanna', 'harvelle'],
-          gender: 'Femenino',
-          species: 'Humano',
-          speciesGroup: 'humano',
-          affiliations: ['Cazadores', 'Aliados'],
-          weapon: 'Cuchillo de caza / Pistola',
-          firstSeason: 2,
-          status: 'En el Cielo',
-          quote: '«Alguien tiene que activar la bomba, Dean.»',
-          quoteContext: 'La joven cazadora valiente hija de Ellen',
-          hint1: 'Quiso seguir los pasos de su padre William como cazadora pese a la oposición de su madre.',
-          hint2: 'Tuvo un vínculo muy especial con Dean antes de su sacrificio en la T5.',
-          relic: 'Cuchillo de caza heredado de su padre',
-          emoji: '🔪',
-          accent: '#f59e0b'
-        },
-        {
-          id: 'benny-lafitte',
-          name: 'Benny Lafitte',
-          aliases: ['benny', 'vampiro', 'purgatorio'],
-          gender: 'Masculino',
-          species: 'Vampiro',
-          speciesGroup: 'monstruo',
-          affiliations: ['Aliados'],
-          weapon: 'Machete / Fuerza Vampírica',
-          firstSeason: 8,
-          status: 'En el Purgatorio',
-          quote: '«Nunca te fallé allá abajo, hermano.»',
-          quoteContext: 'El hermano de armas de Dean durante un año en el Purgatorio',
-          hint1: 'Ayudó a Dean a sobrevivir y escapar del Purgatorio.',
-          hint2: 'Se negó a volver a beber sangre humana, prefiriendo bolsas de banco de sangre.',
-          relic: 'Machete de combate del Purgatorio',
-          emoji: '🩸',
-          accent: '#e11d48'
-        },
-        {
-          id: 'garth-fitzgerald',
-          name: 'Garth Fitzgerald IV',
-          aliases: ['garth', 'mr fizzles', 'hombre lobo'],
-          gender: 'Masculino',
-          species: 'Hombre Lobo',
-          speciesGroup: 'monstruo',
-          affiliations: ['Cazadores', 'Aliados'],
-          weapon: 'Armas de caza / Mr. Fizzles',
-          firstSeason: 7,
-          status: 'Vivo',
-          quote: '«¡Te han gartheado!»',
-          quoteContext: 'El cazador más optimista (y ahora dentista licántropo)',
-          hint1: 'Asumió temporalmente el puesto de Bobby contestando teléfonos de cazadores.',
-          hint2: 'Usa una marioneta de calcetín llamada Mr. Fizzles para interrogar testigos.',
-          relic: 'La marioneta de calcetín «Mr. Fizzles»',
-          emoji: '🐺',
-          accent: '#10b981'
-        },
-        {
-          id: 'azazel',
-          name: 'Azazel (Ojos Amarillos)',
-          aliases: ['azazel', 'ojos amarillos', 'yellow eyes'],
-          gender: 'Masculino',
-          species: 'Demonio',
-          speciesGroup: 'infernal',
-          affiliations: ['Infierno', 'Villanos'],
-          weapon: 'Fuego / Sangre Demoníaca',
-          firstSeason: 1,
-          status: 'Fallecido',
-          quote: '«¿Seguro que lo que trajiste de vuelta es 100 % puro Sam?»',
-          quoteContext: 'El Príncipe del Infierno que inició la tragedia de los Winchester',
-          hint1: 'Es el demonio de ojos amarillos que asesinó a Mary Winchester y Jessica.',
-          hint2: 'Dean lo mató usando la última bala original del Colt al final de la T2.',
-          relic: 'Ojos amarillos brillantes y la Puerta del Diablo en Wyoming',
-          emoji: '👁️',
-          accent: '#facc15'
-        },
-        {
-          id: 'raphael',
-          name: 'Rafael (Raphael)',
-          aliases: ['rafael', 'raphael', 'arcangel'],
-          gender: 'Masculino',
-          species: 'Arcángel',
-          speciesGroup: 'celestial',
-          affiliations: ['Cielo', 'Villanos'],
-          weapon: 'Rayos / Gracia de Arcángel',
-          firstSeason: 5,
-          status: 'Fallecido',
-          quote: '«El Apocalipsis no ha terminado; solo está en pausa.»',
-          quoteContext: 'El arcángel tradicionalista rival de Castiel en la T6',
-          hint1: 'Su llegada siempre produce apagones y relámpagos en toda la ciudad.',
-          hint2: 'Fue destruido por Castiel cuando absorbió las almas del Purgatorio.',
-          relic: 'Tormenta eléctrica angelical y Espada de Arcángel',
-          emoji: '⚡',
-          accent: '#06b6d4'
+          id: 'clip-05-family-business',
+          file: 'clip-05-family-business.mp4',
+          icon: '🔥',
+          title: 'The Family Business',
+          episode: 'Momento Icónico Winchester',
+          unlockHint: 'Acierta 4/5 casos del Diario de John',
+          quote: '«Saving people, hunting things, the family business.»'
         }
       ];
 
+      const ACHIEVEMENTS = [
+        { id: 'ach-dle-win', icon: '🎯', name: 'Cazadora de Sangre', desc: 'Gana una ronda de Supernaturaldle' },
+        { id: 'ach-dle-all4', icon: '👑', name: 'Oído de Búnker', desc: 'Completa los 4 modos del día' },
+        { id: 'ach-impala', icon: '🚗', name: 'Copiloto del Impala', desc: 'Arma tu ruta y pon un casete' },
+        { id: 'ach-salt', icon: '🧂', name: 'Círculo de Sal', desc: 'Ahuyenta 12 espectros sin caer' },
+        { id: 'ach-emf', icon: '📡', name: 'Señal EMF Nivel 5', desc: 'Halla las 5 reliquias del Búnker' },
+        { id: 'ach-bestiary', icon: '📓', name: 'Diario de John', desc: 'Acierta 4/5 casos del Bestiario' },
+        { id: 'ach-3clips', icon: '🎞️', name: 'Coleccionista VHS', desc: 'Desbloquea 3 clips de 30s' },
+        { id: 'ach-platinum', icon: '∞', name: 'Leyenda Winchester', desc: 'Desbloquea los 5 clips de 30s' }
+      ];
+
+      const IMPALA_CASSETTES = [
+        { id: 'carry-on-wayward-son', title: 'Carry On Wayward Son', artist: 'Kansas • Himno Supernatural', file: '../assets/audio/spn/carry-on-wayward-son.mp3', riff: [220, 246.94, 261.63, 220, 196, 220] },
+        { id: 'eye-of-the-tiger', title: 'Eye of the Tiger', artist: 'Survivor • Dean en el Impala', file: '../assets/audio/spn/eye-of-the-tiger.mp3', riff: [261.63, 261.63, 233.08, 261.63, 261.63, 196] },
+        { id: 'heat-of-the-moment', title: 'Heat of the Moment', artist: 'Asia • Despertador del Martes', file: '../assets/audio/spn/heat-of-the-moment.mp3', riff: [293.66, 329.63, 369.99, 392, 369.99, 329.63] },
+        { id: 'back-in-black', title: 'Back in Black', artist: 'AC/DC • Clásico de carretera', file: '../assets/audio/spn/back-in-black.mp3', riff: [164.81, 146.83, 220, 196, 164.81, 146.83] },
+        { id: 'o-death', title: 'O Death', artist: 'Jen Titus • Llegada de la Muerte', file: '../assets/audio/spn/o-death.mp3', riff: [146.83, 174.61, 164.81, 146.83, 130.81, 146.83] }
+      ];
+
       // =========================================================================
-      // 2. SISTEMA INTELIGENTE DE IMÁGENES OPCIONALES (assets/img/spn/<id>.*)
+      // 2. CARGA AUTOMÁTICA DE IMÁGENES, CLIPS DE VIDEO Y AUDIOS OPCIONALES
       // =========================================================================
       const IMAGE_EXTS = ['avif', 'webp', 'jpg', 'jpeg', 'png'];
-      const resolvedPortraitUrls = new Map(); // id -> url string | null
+      const resolvedPortraitUrls = new Map();
+      const resolvedClipUrls = new Map();
 
       function probeFirstImage(urls, callback) {
         let idx = 0;
         function tryNext() {
-          if (idx >= urls.length) {
-            callback(null);
-            return;
-          }
+          if (idx >= urls.length) { callback(null); return; }
           const candidate = urls[idx++];
           const img = new Image();
           img.onload = () => callback(candidate);
@@ -1613,44 +1668,50 @@
         tryNext();
       }
 
-      // Fondo opcional personalizado en assets/img/spn/bg-spn.*
-      probeFirstImage(
-        IMAGE_EXTS.map((ext) => `../assets/img/spn/bg-spn.${ext}`),
-        (url) => {
-          if (url) {
-            document.getElementById('spnBgPhoto').style.backgroundImage = `url('${url}')`;
-          }
-        }
-      );
+      probeFirstImage(IMAGE_EXTS.map((ext) => `../assets/img/spn/bg-spn.${ext}`), (url) => {
+        if (url) document.getElementById('spnBgPhoto').style.backgroundImage = `url('${url}')`;
+      });
 
-      // Precarga silenciosa de retratos para los 28 personajes (sin errores en UI si faltan)
       SPN_CHARACTERS.forEach((char) => {
-        const candidates = IMAGE_EXTS.map((ext) => `../assets/img/spn/${char.id}.${ext}`);
-        probeFirstImage(candidates, (foundUrl) => {
+        probeFirstImage(IMAGE_EXTS.map((ext) => `../assets/img/spn/${char.id}.${ext}`), (foundUrl) => {
           resolvedPortraitUrls.set(char.id, foundUrl);
-          if (foundUrl) {
-            refreshVisiblePortraits();
-          }
+          if (foundUrl) renderCurrentMode();
           if (isPreviewMode) renderDevGuide();
         });
       });
 
+      function probeClipUrl(clip) {
+        return new Promise((resolve) => {
+          if (resolvedClipUrls.has(clip.id)) {
+            resolve(resolvedClipUrls.get(clip.id));
+            return;
+          }
+          const url = `../assets/video/spn/${clip.file}`;
+          const vid = document.createElement('video');
+          vid.preload = 'metadata';
+          vid.onloadedmetadata = () => {
+            resolvedClipUrls.set(clip.id, url);
+            resolve(url);
+          };
+          vid.onerror = () => {
+            resolvedClipUrls.set(clip.id, null);
+            resolve(null);
+          };
+          vid.src = url;
+        });
+      }
+
+      if (isPreviewMode) {
+        Promise.all(SCENE_CLIPS.map(probeClipUrl)).then(() => renderDevGuide());
+      }
+
       function getInitials(name) {
-        return name
-          .replace(/\(.*?\)/g, '')
-          .trim()
-          .split(/\s+/)
-          .slice(0, 2)
-          .map((w) => w[0])
-          .join('')
-          .toUpperCase();
+        return name.replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
       }
 
       function portraitMarkup(char, extraStyle = '') {
         const url = resolvedPortraitUrls.get(char.id);
-        if (url) {
-          return `<img src="${url}" alt="${char.name}" style="${extraStyle}" />`;
-        }
+        if (url) return `<img src="${url}" alt="${char.name}" style="${extraStyle}" />`;
         return `
           <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%, ${char.accent}55, #12111e 80%);color:#fff;${extraStyle}">
             <span style="font-size:1.15em;line-height:1;">${char.emoji}</span>
@@ -1663,10 +1724,11 @@
       // 3. AUDIO DE FONDO + SFX WEB AUDIO
       // =========================================================================
       const dayBgMusic = document.getElementById('dayBgMusic');
+      const impalaAudioPlayer = document.getElementById('impalaAudioPlayer');
       const audioToggle = document.getElementById('audioToggle');
       const AUDIO_TRACKS = [
+        '../assets/audio/spn/carry-on-wayward-son.mp3',
         '../assets/audio/spn-theme.mp3',
-        '../assets/audio/carry-on.mp3',
         '../assets/audio/dia15.mp3',
         '../assets/audio/dreamon.mp3',
         '../assets/audio/hipnotizame.mp3'
@@ -1682,7 +1744,7 @@
           dayBgMusic.src = AUDIO_TRACKS[audioIdx];
           dayBgMusic.load();
           if (wantBgPlay && !userPausedBg) {
-            dayBgMusic.volume = 0.52;
+            dayBgMusic.volume = 0.48;
             dayBgMusic.play().then(() => {
               isBgPlaying = true;
               audioToggle.classList.add('playing');
@@ -1693,11 +1755,23 @@
       dayBgMusic.src = AUDIO_TRACKS[0];
       dayBgMusic.load();
 
+      function pauseAllBackgroundMusic() {
+        if (isBgPlaying) {
+          dayBgMusic.pause();
+          isBgPlaying = false;
+          audioToggle.classList.remove('playing');
+        }
+        if (!impalaAudioPlayer.paused) {
+          impalaAudioPlayer.pause();
+          document.querySelectorAll('.cassette-btn').forEach((b) => b.classList.remove('playing'));
+        }
+      }
+
       function startDayMusic(e) {
         if (e && audioToggle.contains(e.target)) return;
-        if (isBgPlaying || userPausedBg) return;
+        if (isBgPlaying || userPausedBg || !impalaAudioPlayer.paused) return;
         wantBgPlay = true;
-        dayBgMusic.volume = 0.52;
+        dayBgMusic.volume = 0.48;
         dayBgMusic.play().then(() => {
           isBgPlaying = true;
           audioToggle.classList.add('playing');
@@ -1717,93 +1791,87 @@
           audioToggle.classList.remove('playing');
         } else {
           userPausedBg = false;
+          if (!impalaAudioPlayer.paused) impalaAudioPlayer.pause();
           startDayMusic();
         }
       });
 
       let sfxCtx = null;
-      function playSfx(type) {
-        if (userPausedBg) return;
+      function getSfxCtx() {
+        if (userPausedBg) return null;
         try {
           if (!sfxCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
             if (Ctx) sfxCtx = new Ctx();
           }
-          if (!sfxCtx) return;
-          if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
-          const now = sfxCtx.currentTime;
+          if (sfxCtx && sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+          return sfxCtx;
+        } catch (e) {
+          return null;
+        }
+      }
 
-          if (type === 'win') {
-            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-              const o = sfxCtx.createOscillator();
-              const g = sfxCtx.createGain();
-              o.type = 'triangle';
-              o.frequency.setValueAtTime(f, now + idx * 0.065);
-              g.gain.setValueAtTime(0.0001, now + idx * 0.065);
-              g.gain.linearRampToValueAtTime(0.11, now + idx * 0.065 + 0.02);
-              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.45);
-              o.connect(g);
-              g.connect(sfxCtx.destination);
-              o.start(now + idx * 0.065);
-              o.stop(now + idx * 0.065 + 0.48);
-            });
-          } else if (type === 'flip') {
-            const o = sfxCtx.createOscillator();
-            const g = sfxCtx.createGain();
-            o.type = 'sine';
-            o.frequency.setValueAtTime(380, now);
-            o.frequency.exponentialRampToValueAtTime(520, now + 0.08);
-            g.gain.setValueAtTime(0.08, now);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-            o.connect(g);
-            g.connect(sfxCtx.destination);
-            o.start(now);
-            o.stop(now + 0.12);
-          } else if (type === 'miss') {
-            const o = sfxCtx.createOscillator();
-            const g = sfxCtx.createGain();
+      function playSfx(type, pitch = 1) {
+        const ctx = getSfxCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
             o.type = 'triangle';
-            o.frequency.setValueAtTime(220, now);
-            o.frequency.exponentialRampToValueAtTime(160, now + 0.14);
-            g.gain.setValueAtTime(0.08, now);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+            o.frequency.setValueAtTime(f, now + idx * 0.065);
+            g.gain.setValueAtTime(0.0001, now + idx * 0.065);
+            g.gain.linearRampToValueAtTime(0.11, now + idx * 0.065 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.45);
             o.connect(g);
-            g.connect(sfxCtx.destination);
-            o.start(now);
-            o.stop(now + 0.17);
-          }
-        } catch (e) {}
+            g.connect(ctx.destination);
+            o.start(now + idx * 0.065);
+            o.stop(now + idx * 0.065 + 0.48);
+          });
+        } else if (type === 'flip') {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(380 * pitch, now);
+          o.frequency.exponentialRampToValueAtTime(540 * pitch, now + 0.08);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(now);
+          o.stop(now + 0.12);
+        } else if (type === 'beep') {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'square';
+          o.frequency.setValueAtTime(420 * pitch, now);
+          g.gain.setValueAtTime(0.04, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(now);
+          o.stop(now + 0.055);
+        } else if (type === 'miss') {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(220, now);
+          o.frequency.exponentialRampToValueAtTime(145, now + 0.14);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(now);
+          o.stop(now + 0.17);
+        }
       }
 
       // =========================================================================
-      // 4. ESTADO PERSISTENTE Y OBJETIVOS DEL DÍA (SEMILLA DETERMINISTA POR MODO)
+      // 4. ESTADO PERSISTENTE UNIFICADO (LOGROS, CLIPS, DLE Y MISIONES)
       // =========================================================================
-      const STORAGE_KEY = 'manu_dia15_spndle_v1';
+      const STORAGE_KEY = 'manu_dia15_bunker_spn_v2';
       const MODES = ['classic', 'quote', 'image', 'relic'];
-      const MODE_META = {
-        classic: {
-          eyebrow: 'Modo Clásico • Atributos de Caza',
-          title: 'Adivina el Personaje de Supernatural',
-          desc: 'Escribe un personaje y compara sus 6 atributos: género, especie, bando, arma/poder, primera temporada y estado final.'
-        },
-        quote: {
-          eyebrow: 'Modo Frase Icónica • Quote-dle',
-          title: '¿Quién dijo esta frase?',
-          desc: 'Lee la cita de la serie y descubre qué personaje la pronunció. Tras 2 fallos puedes desbloquear el contexto.'
-        },
-        image: {
-          eyebrow: 'Modo Expediente • Silueta / Retrato',
-          title: 'Identifica el Expediente Winchester',
-          desc: 'Cada intento fallido aclara la foto (o revela una pista más del expediente clasificado de los Hombres de Letras).'
-        },
-        relic: {
-          eyebrow: 'Modo Reliquia • Armería del Búnker',
-          title: '¿De quién es esta reliquia o objeto clave?',
-          desc: 'Asocia el objeto, arma o rasgo legendario con su dueño en Supernatural.'
-        }
-      };
-
-      // Personajes iniciales del Reto del Día 15 (distintos en cada modo para mayor diversión)
       const DAILY_TARGETS = {
         classic: 'castiel',
         quote: 'dean-winchester',
@@ -1812,19 +1880,18 @@
       };
 
       function createDefaultModeState(mode) {
-        return {
-          targetId: DAILY_TARGETS[mode],
-          guesses: [],
-          won: false,
-          isInfinite: false,
-          dailySolved: false,
-          hintsOpened: []
-        };
+        return { targetId: DAILY_TARGETS[mode], guesses: [], won: false, isInfinite: false, dailySolved: false, hintsOpened: [] };
       }
 
-      let spnState = {
+      let state = {
         streak: 0,
         totalWins: 0,
+        unlockedClips: [],
+        achievements: [],
+        impala: { cassette: 'carry-on-wayward-son', seat: 'Piloto con Dean 🚗', snack: 'Pie de Cereza 🥧', completed: false },
+        saltWon: false,
+        emfFoundIds: [],
+        bestiaryBest: 0,
         modes: {
           classic: createDefaultModeState('classic'),
           quote: createDefaultModeState('quote'),
@@ -1835,41 +1902,207 @@
 
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (raw && raw.modes) {
-          spnState = {
-            streak: Number(raw.streak) || 0,
-            totalWins: Number(raw.totalWins) || 0,
+        if (raw && typeof raw === 'object') {
+          state = {
+            ...state,
+            ...raw,
+            impala: { ...state.impala, ...(raw.impala || {}) },
             modes: {
-              classic: { ...createDefaultModeState('classic'), ...(raw.modes.classic || {}) },
-              quote: { ...createDefaultModeState('quote'), ...(raw.modes.quote || {}) },
-              image: { ...createDefaultModeState('image'), ...(raw.modes.image || {}) },
-              relic: { ...createDefaultModeState('relic'), ...(raw.modes.relic || {}) }
+              classic: { ...createDefaultModeState('classic'), ...(raw.modes?.classic || {}) },
+              quote: { ...createDefaultModeState('quote'), ...(raw.modes?.quote || {}) },
+              image: { ...createDefaultModeState('image'), ...(raw.modes?.image || {}) },
+              relic: { ...createDefaultModeState('relic'), ...(raw.modes?.relic || {}) }
             }
           };
         }
       } catch (e) {}
 
       function persistState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(spnState));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
       // =========================================================================
-      // 5. REFERENCIAS DOM Y UTILIDADES DE COMPARACIÓN -DLE
+      // 5. MOTOR DE LOGROS Y BÓVEDA DE ESCENAS 30s
       // =========================================================================
-      const statStreak = document.getElementById('statStreak');
-      const statWins = document.getElementById('statWins');
-      const statDailyModes = document.getElementById('statDailyModes');
-      const modeTabsEl = document.getElementById('spnModeTabs');
+      const achToast = document.getElementById('spnAchToast');
+      const achToastIcon = document.getElementById('achToastIcon');
+      const achToastText = document.getElementById('achToastText');
+      let achToastTimer = null;
 
+      function showAchievementToast(icon, text) {
+        achToastIcon.textContent = icon;
+        achToastText.textContent = text;
+        achToast.classList.add('show');
+        clearTimeout(achToastTimer);
+        achToastTimer = setTimeout(() => achToast.classList.remove('show'), 4200);
+      }
+
+      function grantAchievement(achId) {
+        if (state.achievements.includes(achId)) return;
+        const ach = ACHIEVEMENTS.find((a) => a.id === achId);
+        if (!ach) return;
+        state.achievements.push(achId);
+        persistState();
+        showAchievementToast(ach.icon, `${ach.name} — ${ach.desc}`);
+        renderVaultAndAchievements();
+      }
+
+      function unlockClip(clipId, openImmediately = true) {
+        const isNew = !state.unlockedClips.includes(clipId);
+        if (isNew) {
+          state.unlockedClips.push(clipId);
+          persistState();
+          if (state.unlockedClips.length >= 3) grantAchievement('ach-3clips');
+          if (state.unlockedClips.length >= SCENE_CLIPS.length) grantAchievement('ach-platinum');
+          renderVaultAndAchievements();
+        }
+        if (openImmediately) {
+          openClipModal(clipId, isNew);
+        }
+      }
+
+      const clipModal = document.getElementById('spnClipModal');
+      const clipModalEpisode = document.getElementById('clipModalEpisode');
+      const clipModalTitle = document.getElementById('clipModalTitle');
+      const clipModalDesc = document.getElementById('clipModalDesc');
+      const clipModalBody = document.getElementById('clipModalBody');
+      const clipModalCloseBtn = document.getElementById('clipModalCloseBtn');
+
+      function closeClipModal() {
+        const activeVid = clipModalBody.querySelector('video');
+        if (activeVid) activeVid.pause();
+        clipModal.classList.remove('open');
+        clipModal.setAttribute('aria-hidden', 'true');
+      }
+
+      clipModalCloseBtn.addEventListener('click', closeClipModal);
+      clipModal.addEventListener('click', (e) => { if (e.target === clipModal) closeClipModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && clipModal.classList.contains('open')) closeClipModal(); });
+
+      async function openClipModal(clipId, justUnlocked = false) {
+        const clip = SCENE_CLIPS.find((c) => c.id === clipId);
+        if (!clip) return;
+
+        clipModalEpisode.textContent = justUnlocked
+          ? `🎬 ¡ESCENA DESBLOQUEADA! • ${clip.episode}`
+          : `📼 Archivo VHS • ${clip.episode}`;
+        clipModalTitle.textContent = `${clip.icon} ${clip.title}`;
+        clipModalDesc.textContent = clip.quote;
+        clipModalBody.innerHTML = `<div class="spn-clip-placeholder"><span style="color:#94a3b8; font-size:0.84rem;">Cargando cinta del Búnker...</span></div>`;
+
+        clipModal.classList.add('open');
+        clipModal.setAttribute('aria-hidden', 'false');
+
+        const url = await probeClipUrl(clip);
+        if (url) {
+          pauseAllBackgroundMusic();
+          clipModalBody.innerHTML = `
+            <video controls playsinline autoplay>
+              <source src="${url}" type="video/mp4" />
+            </video>
+          `;
+        } else {
+          clipModalBody.innerHTML = `
+            <div class="spn-clip-placeholder">
+              <div style="font-size:2.4rem; margin-bottom:8px;">${clip.icon}</div>
+              <div style="font-family:var(--font-display); font-size:1rem; color:#fde68a; margin-bottom:6px;">
+                Escena desbloqueada en tu Bóveda
+              </div>
+              <p style="font-size:0.82rem; color:#cbd5e1; max-width:440px; margin:0 auto; line-height:1.5;">
+                ¡Ya te ganaste este fragmento de 30s! ${isPreviewMode
+                  ? `Coloca el video en <code>assets/video/spn/${clip.file}</code> para reproducirlo aquí automáticamente.`
+                  : 'Pedro está cargando esta cinta en el archivo del Búnker — vuelve pronto para verla aquí mismo 🎬✨'}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      function renderVaultAndAchievements() {
+        document.getElementById('statStreak').textContent = String(state.streak);
+        document.getElementById('statWins').textContent = String(state.totalWins);
+        document.getElementById('statClips').textContent = `${state.unlockedClips.length} / ${SCENE_CLIPS.length}`;
+        document.getElementById('statAchievements').textContent = `${state.achievements.length} / ${ACHIEVEMENTS.length}`;
+
+        const clipsGrid = document.getElementById('spnClipsGrid');
+        clipsGrid.innerHTML = SCENE_CLIPS.map((clip, idx) => {
+          const unlocked = state.unlockedClips.includes(clip.id);
+          return `
+            <article class="spn-clip-card ${unlocked ? 'unlocked' : ''}" data-clip-id="${clip.id}">
+              <div>
+                <div class="spn-clip-icon">${unlocked ? clip.icon : '🔒'}</div>
+                <div class="spn-clip-title">${unlocked ? clip.title : `Escena 0${idx + 1} (30s)`}</div>
+                <p class="spn-clip-sub">${unlocked ? clip.episode : clip.unlockHint}</p>
+              </div>
+              <span class="spn-clip-badge">${unlocked ? '▶ Ver escena' : 'Bloqueada'}</span>
+            </article>
+          `;
+        }).join('');
+
+        clipsGrid.querySelectorAll('.spn-clip-card.unlocked').forEach((card) => {
+          card.addEventListener('click', () => openClipModal(card.dataset.clipId, false));
+        });
+
+        const achGrid = document.getElementById('spnAchievementsGrid');
+        achGrid.innerHTML = ACHIEVEMENTS.map((ach) => {
+          const earned = state.achievements.includes(ach.id);
+          return `
+            <div class="spn-ach-item ${earned ? 'earned' : ''}">
+              <span class="spn-ach-emoji">${earned ? ach.icon : '🔒'}</span>
+              <div class="spn-ach-info">
+                <span class="spn-ach-name">${ach.name}</span>
+                <span class="spn-ach-desc">${ach.desc}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('spnPlatinumMsg').style.display =
+          state.unlockedClips.length >= SCENE_CLIPS.length ? 'block' : 'none';
+      }
+
+      document.getElementById('spnSaveVaultBtn').addEventListener('click', async () => {
+        startDayMusic();
+        const btn = document.getElementById('spnSaveVaultBtn');
+        const fb = document.getElementById('spnVaultFeedback');
+        btn.disabled = true;
+        fb.textContent = 'Guardando tus logros del Búnker...';
+
+        const solvedModes = MODES.filter((m) => state.modes[m].dailySolved);
+        const summary = [
+          `DLE: ${solvedModes.length}/4 modos (${state.totalWins} aciertos)`,
+          `Clips 30s: ${state.unlockedClips.length}/${SCENE_CLIPS.length}`,
+          `Logros: ${state.achievements.length}/${ACHIEVEMENTS.length}`,
+          `Impala: ${state.impala.seat} + ${state.impala.snack}`,
+          `Sal: ${state.saltWon ? 'Sí' : 'No'} | EMF: ${state.emfFoundIds.length}/5 | Bestiario: ${state.bestiaryBest}/5`
+        ].join(' | ');
+
+        const ok = typeof saveDayAnswer === 'function'
+          ? await saveDayAnswer('dia-15-bunker-spn', 'Búnker Supernatural (Día 15)', summary)
+          : false;
+        btn.disabled = false;
+        fb.textContent = ok
+          ? '✓ ¡Todos tus logros y escenas del Día 15 quedaron guardados para Pedro! 🔥'
+          : '✓ Progreso guardado en este dispositivo.';
+      });
+
+      // =========================================================================
+      // 6. ACTIVIDAD 01: SUPERNATURALDLE (4 MODOS + INFINITO)
+      // =========================================================================
+      const MODE_META = {
+        classic: { eyebrow: 'Actividad 01 • Supernaturaldle • Clásico', title: 'Adivina el Personaje de Supernatural', desc: 'Compara 6 atributos: género, especie, bando, arma/poder, primera temporada y estado final.' },
+        quote: { eyebrow: 'Actividad 01 • Supernaturaldle • Frase Icónica', title: '¿Quién dijo esta frase?', desc: 'Lee la cita de la serie y descubre qué personaje la pronunció.' },
+        image: { eyebrow: 'Actividad 01 • Supernaturaldle • Expediente', title: 'Identifica el Expediente Winchester', desc: 'Cada intento fallido aclara la foto o revela un dato más del expediente clasificado.' },
+        relic: { eyebrow: 'Actividad 01 • Supernaturaldle • Reliquia', title: '¿De quién es esta reliquia u objeto clave?', desc: 'Asocia el objeto, arma o rasgo legendario con su dueño en Supernatural.' }
+      };
+
+      const modeTabsEl = document.getElementById('spnModeTabs');
       const arenaEyebrow = document.getElementById('arenaEyebrow');
       const arenaTitle = document.getElementById('arenaTitle');
       const arenaDesc = document.getElementById('arenaDesc');
       const promptStage = document.getElementById('spnPromptStage');
       const hintsBar = document.getElementById('spnHintsBar');
       const hintOutput = document.getElementById('spnHintOutput');
-
       const searchInput = document.getElementById('spnSearchInput');
       const submitBtn = document.getElementById('spnSubmitBtn');
       const dropdown = document.getElementById('spnDropdown');
@@ -1877,7 +2110,6 @@
       const classicWrap = document.getElementById('spnClassicWrap');
       const classicRows = document.getElementById('spnClassicRows');
       const simpleRows = document.getElementById('spnSimpleRows');
-
       const victoryBanner = document.getElementById('spnVictoryBanner');
       const victoryPortrait = document.getElementById('victoryPortrait');
       const victoryTitle = document.getElementById('victoryTitle');
@@ -1887,103 +2119,55 @@
       const playRandomBtn = document.getElementById('playRandomBtn');
       const spnShareFeedback = document.getElementById('spnShareFeedback');
       const spnNewRandomBtn = document.getElementById('spnNewRandomBtn');
-      const spnSaveVaultBtn = document.getElementById('spnSaveVaultBtn');
-      const spnVaultFeedback = document.getElementById('spnVaultFeedback');
 
       let currentMode = 'classic';
       let dropdownMatches = [];
       let highlightedIndex = 0;
 
       function normalizeStr(str) {
-        return String(str || '')
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .trim();
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
       }
-
       function getCharById(id) {
         return SPN_CHARACTERS.find((c) => c.id === id) || SPN_CHARACTERS[0];
       }
 
-      function evaluateClassicGuess(guessChar, targetChar) {
-        // 1. Género
-        const genderStatus = guessChar.gender === targetChar.gender ? 'exact' : 'miss';
-
-        // 2. Especie (exacta o mismo grupo, ej. Ángel / Arcángel / Nefilim)
+      function evaluateClassicGuess(g, t) {
+        const genderStatus = g.gender === t.gender ? 'exact' : 'miss';
         let speciesStatus = 'miss';
-        if (guessChar.species === targetChar.species) speciesStatus = 'exact';
-        else if (guessChar.speciesGroup === targetChar.speciesGroup) speciesStatus = 'partial';
+        if (g.species === t.species) speciesStatus = 'exact';
+        else if (g.speciesGroup === t.speciesGroup) speciesStatus = 'partial';
 
-        // 3. Bando / Afiliación (arreglo)
-        const gAff = guessChar.affiliations;
-        const tAff = targetChar.affiliations;
-        const overlap = gAff.filter((a) => tAff.includes(a));
+        const overlap = g.affiliations.filter((a) => t.affiliations.includes(a));
         let affStatus = 'miss';
-        if (overlap.length === gAff.length && overlap.length === tAff.length) affStatus = 'exact';
+        if (overlap.length === g.affiliations.length && overlap.length === t.affiliations.length) affStatus = 'exact';
         else if (overlap.length > 0) affStatus = 'partial';
 
-        // 4. Arma / Poder (exacto o palabra clave compartida)
         let weaponStatus = 'miss';
-        if (guessChar.weapon === targetChar.weapon) {
-          weaponStatus = 'exact';
-        } else {
-          const gWords = normalizeStr(guessChar.weapon).split(/[\s/]+/).filter((w) => w.length > 3);
-          const tWords = normalizeStr(targetChar.weapon).split(/[\s/]+/).filter((w) => w.length > 3);
-          if (gWords.some((w) => tWords.includes(w))) weaponStatus = 'partial';
+        if (g.weapon === t.weapon) weaponStatus = 'exact';
+        else {
+          const gw = normalizeStr(g.weapon).split(/[\s/]+/).filter((w) => w.length > 3);
+          const tw = normalizeStr(t.weapon).split(/[\s/]+/).filter((w) => w.length > 3);
+          if (gw.some((w) => tw.includes(w))) weaponStatus = 'partial';
         }
 
-        // 5. Primera Temporada (numérico con flecha)
         let seasonStatus = 'miss';
         let seasonArrow = '';
-        if (guessChar.firstSeason === targetChar.firstSeason) {
-          seasonStatus = 'exact';
-        } else if (guessChar.firstSeason < targetChar.firstSeason) {
-          seasonArrow = '▲'; // El objetivo debutó en temporada mayor
-        } else {
-          seasonArrow = '▼'; // El objetivo debutó en temporada menor
-        }
-
-        // 6. Estado final
-        const statusMatch = guessChar.status === targetChar.status ? 'exact' : 'miss';
+        if (g.firstSeason === t.firstSeason) seasonStatus = 'exact';
+        else if (g.firstSeason < t.firstSeason) seasonArrow = '▲';
+        else seasonArrow = '▼';
 
         return {
-          gender: { status: genderStatus, label: guessChar.gender },
-          species: { status: speciesStatus, label: guessChar.species },
-          affiliations: { status: affStatus, label: guessChar.affiliations.join(' • ') },
-          weapon: { status: weaponStatus, label: guessChar.weapon },
-          season: { status: seasonStatus, label: `T${guessChar.firstSeason}`, arrow: seasonArrow },
-          status: { status: statusMatch, label: guessChar.status }
+          gender: { status: genderStatus, label: g.gender },
+          species: { status: speciesStatus, label: g.species },
+          affiliations: { status: affStatus, label: g.affiliations.join(' • ') },
+          weapon: { status: weaponStatus, label: g.weapon },
+          season: { status: seasonStatus, label: `T${g.firstSeason}`, arrow: seasonArrow },
+          status: { status: g.status === t.status ? 'exact' : 'miss', label: g.status }
         };
       }
 
-      function statusToClass(s) {
-        if (s === 'exact') return 'match-exact';
-        if (s === 'partial') return 'match-partial';
-        return 'match-miss';
-      }
-
-      function statusToEmoji(s) {
-        if (s === 'exact') return '🟩';
-        if (s === 'partial') return '🟨';
-        return '🟥';
-      }
-
-      // =========================================================================
-      // 6. RENDERIZADO DE UI, PISTAS, TABLERO Y RETRATOS
-      // =========================================================================
-      function updateStatsUI() {
-        statStreak.textContent = String(spnState.streak);
-        statWins.textContent = String(spnState.totalWins);
-        const solvedDaily = MODES.filter((m) => spnState.modes[m].dailySolved).length;
-        statDailyModes.textContent = `${solvedDaily} / 4`;
-
-        modeTabsEl.querySelectorAll('.spn-mode-btn').forEach((btn) => {
-          const m = btn.dataset.mode;
-          btn.classList.toggle('active', m === currentMode);
-          btn.classList.toggle('completed', Boolean(spnState.modes[m].dailySolved));
-        });
-      }
+      const statusToClass = (s) => (s === 'exact' ? 'match-exact' : s === 'partial' ? 'match-partial' : 'match-miss');
+      const statusToEmoji = (s) => (s === 'exact' ? '🟩' : s === 'partial' ? '🟨' : '🟥');
 
       function renderPromptStage(modeState, targetChar) {
         if (currentMode === 'classic') {
@@ -1991,37 +2175,29 @@
           promptStage.innerHTML = '';
           return;
         }
-
         promptStage.classList.add('visible');
         const misses = modeState.guesses.filter((id) => id !== targetChar.id).length;
 
         if (currentMode === 'quote') {
           promptStage.innerHTML = `
             <p class="spn-quote-text">${targetChar.quote}</p>
-            <p class="spn-prompt-meta">
-              ${modeState.won ? `— <strong>${targetChar.name}</strong> (${targetChar.quoteContext})` : '¿Qué personaje de Supernatural dijo esta frase?'}
-            </p>
+            <p class="spn-prompt-meta">${modeState.won ? `— <strong>${targetChar.name}</strong> (${targetChar.quoteContext})` : '¿Qué personaje dijo esta frase?'}</p>
           `;
         } else if (currentMode === 'image') {
-          const portraitUrl = resolvedPortraitUrls.get(targetChar.id);
+          const url = resolvedPortraitUrls.get(targetChar.id);
           const blurPx = modeState.won ? 0 : Math.max(2, 18 - misses * 4);
           const bright = modeState.won ? 1 : Math.min(0.95, 0.45 + misses * 0.12);
-
-          if (portraitUrl) {
+          if (url) {
             promptStage.innerHTML = `
               <div class="spn-silhouette-frame">
-                <img src="${portraitUrl}" alt="Retrato misterioso" style="filter: blur(${blurPx}px) brightness(${bright}); transform: scale(${modeState.won ? 1 : 1.08});" />
+                <img src="${url}" alt="Retrato" style="filter: blur(${blurPx}px) brightness(${bright}); transform: scale(${modeState.won ? 1 : 1.08});" />
               </div>
-              <p class="spn-prompt-meta">
-                ${modeState.won
-                  ? `Retrato revelado: <strong>${targetChar.name}</strong>`
-                  : `Nivel de desenfoque: ${blurPx}px — cada intento aclara más la imagen.`}
-              </p>
+              <p class="spn-prompt-meta">${modeState.won ? `Retrato revelado: <strong>${targetChar.name}</strong>` : `Desenfoque: ${blurPx}px — cada intento aclara la imagen.`}</p>
             `;
           } else {
             const clues = [
               `Especie: ${targetChar.species}`,
-              misses >= 1 || modeState.won ? `Debut: Temporada ${targetChar.firstSeason}` : 'Debut: ???',
+              misses >= 1 || modeState.won ? `Debut: T${targetChar.firstSeason}` : 'Debut: ???',
               misses >= 2 || modeState.won ? `Bando: ${targetChar.affiliations[0]}` : 'Bando: ???',
               misses >= 3 || modeState.won ? `Género: ${targetChar.gender}` : 'Género: ???',
               misses >= 4 || modeState.won ? `Arma: ${targetChar.weapon}` : 'Arma: ???'
@@ -2033,72 +2209,50 @@
                   <span class="spn-dossier-tag">${modeState.won ? targetChar.name : 'Expediente Clasificado'}</span>
                 </div>
               </div>
-              <div class="spn-dossier-clues">
-                ${clues.map((c) => `<span class="spn-dossier-chip">${c}</span>`).join('')}
-              </div>
-              <p class="spn-prompt-meta" style="margin-top:8px;">
-                ${modeState.won
-                  ? `Expediente desclasificado: <strong>${targetChar.name}</strong>`
-                  : 'Cada intento fallido desbloquea un dato más del expediente (y cuando subas las fotos en assets/img/spn/ se mostrará el retrato con desenfoque automático).'}
-              </p>
+              <div class="spn-dossier-clues">${clues.map((c) => `<span class="spn-dossier-chip">${c}</span>`).join('')}</div>
             `;
           }
         } else if (currentMode === 'relic') {
           promptStage.innerHTML = `
-            <div style="font-size:2.3rem; margin-bottom:6px;">${targetChar.emoji}</div>
-            <p class="spn-quote-text" style="font-size:1.15rem;">${targetChar.relic}</p>
-            <p class="spn-prompt-meta">
-              ${modeState.won ? `Dueño confirmado: <strong>${targetChar.name}</strong>` : '¿A qué personaje de Supernatural pertenece esta reliquia u objeto clave?'}
-            </p>
+            <div style="font-size:2.2rem; margin-bottom:6px;">${targetChar.emoji}</div>
+            <p class="spn-quote-text" style="font-size:1.12rem;">${targetChar.relic}</p>
+            <p class="spn-prompt-meta">${modeState.won ? `Dueño confirmado: <strong>${targetChar.name}</strong>` : '¿A qué personaje pertenece esta reliquia?'}</p>
           `;
         }
       }
 
       function renderHints(modeState, targetChar) {
         const misses = modeState.guesses.filter((id) => id !== targetChar.id).length;
-        const hintDefs = currentMode === 'classic'
+        const defs = currentMode === 'classic'
           ? [
-              { id: 'h1', need: 3, label: '💡 Pista 1 (tras 3 intentos)', text: `Pista 1: ${targetChar.hint1}` },
-              { id: 'h2', need: 5, label: '💬 Pista 2: Frase (tras 5)', text: `Frase clave: ${targetChar.quote}` },
-              { id: 'h3', need: 7, label: '🗝️ Pista 3: Dato extra (tras 7)', text: `Pista final: ${targetChar.hint2}` }
+              { id: 'h1', need: 3, label: '💡 Pista 1 (3 fallos)', text: `Pista 1: ${targetChar.hint1}` },
+              { id: 'h2', need: 5, label: '💬 Frase (5 fallos)', text: `Frase clave: ${targetChar.quote}` },
+              { id: 'h3', need: 7, label: '🗝️ Extra (7 fallos)', text: `Pista final: ${targetChar.hint2}` }
             ]
           : [
-              { id: 'h1', need: 2, label: '💡 Pista 1 (tras 2 intentos)', text: `Pista 1: ${targetChar.hint1}` },
-              { id: 'h2', need: 4, label: '🗝️ Pista 2 (tras 4 intentos)', text: `Pista 2: ${targetChar.hint2} • Debutó en T${targetChar.firstSeason}` }
+              { id: 'h1', need: 2, label: '💡 Pista 1 (2 fallos)', text: `Pista 1: ${targetChar.hint1}` },
+              { id: 'h2', need: 4, label: '🗝️ Pista 2 (4 fallos)', text: `Pista 2: ${targetChar.hint2} • T${targetChar.firstSeason}` }
             ];
 
-        hintsBar.innerHTML = hintDefs.map((h) => {
-          const unlocked = misses >= h.need || modeState.won;
-          const opened = modeState.hintsOpened.includes(h.id);
-          return `
-            <button type="button" class="spn-hint-btn" data-hint-id="${h.id}" ${unlocked ? '' : 'disabled'}>
-              ${opened ? '✓ ' : (unlocked ? '🔓 ' : '🔒 ')}${h.label}
-            </button>
-          `;
+        hintsBar.innerHTML = defs.map((h) => {
+          const ok = misses >= h.need || modeState.won;
+          const open = modeState.hintsOpened.includes(h.id);
+          return `<button type="button" class="spn-hint-btn" data-hint-id="${h.id}" ${ok ? '' : 'disabled'}>${open ? '✓ ' : (ok ? '🔓 ' : '🔒 ')}${h.label}</button>`;
         }).join('');
 
         hintsBar.querySelectorAll('.spn-hint-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const hId = btn.dataset.hintId;
-            if (!modeState.hintsOpened.includes(hId)) {
-              modeState.hintsOpened.push(hId);
+            if (!modeState.hintsOpened.includes(btn.dataset.hintId)) {
+              modeState.hintsOpened.push(btn.dataset.hintId);
               persistState();
-            }
-            const found = hintDefs.find((x) => x.id === hId);
-            if (found) {
-              hintOutput.textContent = found.text;
-              hintOutput.classList.add('visible');
             }
             renderHints(modeState, targetChar);
           });
         });
 
-        const openedTexts = hintDefs
-          .filter((h) => modeState.hintsOpened.includes(h.id))
-          .map((h) => h.text);
-
-        if (openedTexts.length > 0) {
-          hintOutput.innerHTML = openedTexts.join('<br/>');
+        const texts = defs.filter((h) => modeState.hintsOpened.includes(h.id)).map((h) => h.text);
+        if (texts.length) {
+          hintOutput.innerHTML = texts.join('<br/>');
           hintOutput.classList.add('visible');
         } else {
           hintOutput.classList.remove('visible');
@@ -2106,95 +2260,17 @@
         }
       }
 
-      function renderGuesses(modeState, targetChar) {
-        const reversed = [...modeState.guesses].reverse();
-
-        if (currentMode === 'classic') {
-          legendRow.style.display = 'flex';
-          classicWrap.style.display = 'block';
-          simpleRows.style.display = 'none';
-
-          if (reversed.length === 0) {
-            classicRows.innerHTML = `
-              <div style="text-align:center; padding:18px 10px; color:#94a3b8; font-size:0.84rem;">
-                Aún no has lanzado tu primer intento. ¡Escribe un nombre arriba para empezar la cacería! 🔥
-              </div>
-            `;
-            return;
-          }
-
-          classicRows.innerHTML = reversed.map((gid) => {
-            const gChar = getCharById(gid);
-            const ev = evaluateClassicGuess(gChar, targetChar);
-            return `
-              <div class="spn-guess-row">
-                <div class="spn-cell char-cell">
-                  <div class="spn-cell-portrait">${portraitMarkup(gChar)}</div>
-                  <span class="spn-cell-charname">${gChar.name}</span>
-                </div>
-                <div class="spn-cell ${statusToClass(ev.gender.status)}" style="animation-delay:0.06s;">${ev.gender.label}</div>
-                <div class="spn-cell ${statusToClass(ev.species.status)}" style="animation-delay:0.12s;">${ev.species.label}</div>
-                <div class="spn-cell ${statusToClass(ev.affiliations.status)}" style="animation-delay:0.18s;">${ev.affiliations.label}</div>
-                <div class="spn-cell ${statusToClass(ev.weapon.status)}" style="animation-delay:0.24s;">${ev.weapon.label}</div>
-                <div class="spn-cell ${statusToClass(ev.season.status)}" style="animation-delay:0.30s;">
-                  <span>${ev.season.label}</span>
-                  ${ev.season.arrow ? `<span class="spn-arrow-hint">${ev.season.arrow}</span>` : ''}
-                </div>
-                <div class="spn-cell ${statusToClass(ev.status.status)}" style="animation-delay:0.36s;">${ev.status.label}</div>
-              </div>
-            `;
-          }).join('');
-        } else {
-          legendRow.style.display = 'none';
-          classicWrap.style.display = 'none';
-          simpleRows.style.display = 'flex';
-
-          simpleRows.innerHTML = reversed.map((gid) => {
-            const gChar = getCharById(gid);
-            const isWin = gChar.id === targetChar.id;
-            return `
-              <div class="spn-simple-pill ${isWin ? 'win' : 'miss'}">
-                <div class="spn-simple-left">
-                  <div class="spn-dd-avatar">${portraitMarkup(gChar)}</div>
-                  <span>${gChar.name}</span>
-                </div>
-                <span>${isWin ? '✓ ¡Exacto!' : '✕ No es'}</span>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
-      function renderVictory(modeState, targetChar) {
-        if (!modeState.won) {
-          victoryBanner.classList.remove('visible');
-          return;
-        }
-        victoryPortrait.innerHTML = portraitMarkup(targetChar);
-        victoryTitle.textContent = `¡Cacería exitosa! Era ${targetChar.name}`;
-        victorySub.innerHTML = `
-          Lo descubriste en <strong>${modeState.guesses.length} ${modeState.guesses.length === 1 ? 'intento' : 'intentos'}</strong>.
-          <br/><em>${targetChar.quote}</em>
-        `;
-        spnShareFeedback.textContent = '';
-
-        const nextPending = MODES.find((m) => m !== currentMode && !spnState.modes[m].dailySolved);
-        nextModeBtn.style.display = nextPending ? 'inline-block' : 'none';
-        if (nextPending) {
-          nextModeBtn.dataset.nextMode = nextPending;
-          nextModeBtn.textContent = `➡️ Ir a ${MODE_META[nextPending].eyebrow.split('•')[0].trim()}`;
-        }
-        victoryBanner.classList.add('visible');
-      }
-
       function renderCurrentMode() {
-        const modeState = spnState.modes[currentMode];
+        const modeState = state.modes[currentMode];
         const targetChar = getCharById(modeState.targetId);
         const meta = MODE_META[currentMode];
 
-        arenaEyebrow.textContent = modeState.isInfinite
-          ? `${meta.eyebrow.split('•')[0].trim()} • Modo Infinito 🎲`
-          : `${meta.eyebrow} • Día 15`;
+        modeTabsEl.querySelectorAll('.spn-mode-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.mode === currentMode);
+          btn.classList.toggle('completed', Boolean(state.modes[btn.dataset.mode].dailySolved));
+        });
+
+        arenaEyebrow.textContent = modeState.isInfinite ? `${meta.eyebrow} • Infinito 🎲` : meta.eyebrow;
         arenaTitle.textContent = meta.title;
         arenaDesc.textContent = meta.desc;
 
@@ -2203,96 +2279,105 @@
         searchInput.value = '';
         dropdown.classList.remove('open');
 
-        updateStatsUI();
         renderPromptStage(modeState, targetChar);
         renderHints(modeState, targetChar);
-        renderGuesses(modeState, targetChar);
-        renderVictory(modeState, targetChar);
+
+        const reversed = [...modeState.guesses].reverse();
+        if (currentMode === 'classic') {
+          legendRow.style.display = 'flex';
+          classicWrap.style.display = 'block';
+          simpleRows.style.display = 'none';
+          classicRows.innerHTML = reversed.length === 0
+            ? `<div style="text-align:center; padding:16px; color:#94a3b8; font-size:0.84rem;">Escribe un nombre arriba para iniciar la cacería 🔥</div>`
+            : reversed.map((gid) => {
+                const g = getCharById(gid);
+                const ev = evaluateClassicGuess(g, targetChar);
+                return `
+                  <div class="spn-guess-row">
+                    <div class="spn-cell char-cell"><div class="spn-cell-portrait">${portraitMarkup(g)}</div><span class="spn-cell-charname">${g.name}</span></div>
+                    <div class="spn-cell ${statusToClass(ev.gender.status)}">${ev.gender.label}</div>
+                    <div class="spn-cell ${statusToClass(ev.species.status)}">${ev.species.label}</div>
+                    <div class="spn-cell ${statusToClass(ev.affiliations.status)}">${ev.affiliations.label}</div>
+                    <div class="spn-cell ${statusToClass(ev.weapon.status)}">${ev.weapon.label}</div>
+                    <div class="spn-cell ${statusToClass(ev.season.status)}"><span>${ev.season.label}</span>${ev.season.arrow ? `<span class="spn-arrow-hint">${ev.season.arrow}</span>` : ''}</div>
+                    <div class="spn-cell ${statusToClass(ev.status.status)}">${ev.status.label}</div>
+                  </div>
+                `;
+              }).join('');
+        } else {
+          legendRow.style.display = 'none';
+          classicWrap.style.display = 'none';
+          simpleRows.style.display = 'flex';
+          simpleRows.innerHTML = reversed.map((gid) => {
+            const g = getCharById(gid);
+            const win = g.id === targetChar.id;
+            return `<div class="spn-simple-pill ${win ? 'win' : 'miss'}"><div class="spn-simple-left"><div class="spn-dd-avatar">${portraitMarkup(g)}</div><span>${g.name}</span></div><span>${win ? '✓ ¡Exacto!' : '✕ No es'}</span></div>`;
+          }).join('');
+        }
+
+        if (modeState.won) {
+          victoryPortrait.innerHTML = portraitMarkup(targetChar);
+          victoryTitle.textContent = `¡Cacería exitosa! Era ${targetChar.name}`;
+          victorySub.innerHTML = `Descubierto en <strong>${modeState.guesses.length} ${modeState.guesses.length === 1 ? 'intento' : 'intentos'}</strong>.<br/><em>${targetChar.quote}</em>`;
+          const nextPending = MODES.find((m) => m !== currentMode && !state.modes[m].dailySolved);
+          nextModeBtn.style.display = nextPending ? 'inline-block' : 'none';
+          if (nextPending) nextModeBtn.dataset.nextMode = nextPending;
+          victoryBanner.classList.add('visible');
+        } else {
+          victoryBanner.classList.remove('visible');
+        }
+        renderVaultAndAchievements();
       }
 
-      function refreshVisiblePortraits() {
-        renderCurrentMode();
-      }
-
-      // =========================================================================
-      // 7. LÓGICA DE AUTOCOMPLETADO Y ENVÍO DE INTENTOS
-      // =========================================================================
       function getFilteredCharacters(query) {
-        const modeState = spnState.modes[currentMode];
-        const guessedSet = new Set(modeState.guesses);
+        const guessed = new Set(state.modes[currentMode].guesses);
         const q = normalizeStr(query);
-
-        return SPN_CHARACTERS.filter((c) => {
-          if (guessedSet.has(c.id)) return false;
-          if (!q) return true;
-          if (normalizeStr(c.name).includes(q)) return true;
-          return c.aliases.some((al) => normalizeStr(al).includes(q));
-        }).slice(0, 8);
+        return SPN_CHARACTERS.filter((c) => !guessed.has(c.id) && (!q || normalizeStr(c.name).includes(q) || c.aliases.some((a) => normalizeStr(a).includes(q)))).slice(0, 8);
       }
 
       function renderDropdown() {
-        const modeState = spnState.modes[currentMode];
-        if (modeState.won) {
-          dropdown.classList.remove('open');
-          return;
-        }
+        if (state.modes[currentMode].won) { dropdown.classList.remove('open'); return; }
         dropdownMatches = getFilteredCharacters(searchInput.value);
         highlightedIndex = 0;
-
-        if (dropdownMatches.length === 0) {
-          dropdown.innerHTML = `<div style="padding:12px; text-align:center; font-size:0.82rem; color:#94a3b8;">No encontramos ese personaje (o ya lo intentaste).</div>`;
-          dropdown.classList.add('open');
-          return;
-        }
-
-        dropdown.innerHTML = dropdownMatches.map((c, idx) => `
-          <button type="button" class="spn-dd-item ${idx === highlightedIndex ? 'highlighted' : ''}" data-char-id="${c.id}">
-            <div class="spn-dd-avatar">${portraitMarkup(c)}</div>
-            <div class="spn-dd-meta">
-              <span class="spn-dd-name">${c.name}</span>
-              <span class="spn-dd-sub">${c.species} • T${c.firstSeason}</span>
-            </div>
-          </button>
-        `).join('');
-
-        dropdown.querySelectorAll('.spn-dd-item').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            submitGuessById(btn.dataset.charId);
-          });
-        });
+        dropdown.innerHTML = dropdownMatches.length === 0
+          ? `<div style="padding:12px; text-align:center; font-size:0.82rem; color:#94a3b8;">No encontrado o ya intentado.</div>`
+          : dropdownMatches.map((c, idx) => `
+              <button type="button" class="spn-dd-item ${idx === 0 ? 'highlighted' : ''}" data-char-id="${c.id}">
+                <div class="spn-dd-avatar">${portraitMarkup(c)}</div>
+                <div class="spn-dd-meta"><span class="spn-dd-name">${c.name}</span><span class="spn-dd-sub">${c.species} • T${c.firstSeason}</span></div>
+              </button>
+            `).join('');
+        dropdown.querySelectorAll('.spn-dd-item').forEach((b) => b.addEventListener('click', () => submitGuessById(b.dataset.charId)));
         dropdown.classList.add('open');
       }
 
       function submitGuessById(charId) {
         startDayMusic();
-        const modeState = spnState.modes[currentMode];
+        const modeState = state.modes[currentMode];
         if (modeState.won || !charId || modeState.guesses.includes(charId)) return;
-
         const targetChar = getCharById(modeState.targetId);
         modeState.guesses.push(charId);
 
         if (charId === targetChar.id) {
           modeState.won = true;
-          if (!modeState.isInfinite) {
-            modeState.dailySolved = true;
-          }
-          spnState.totalWins += 1;
-          spnState.streak += 1;
+          if (!modeState.isInfinite) modeState.dailySolved = true;
+          state.totalWins += 1;
+          state.streak += 1;
           playSfx('win');
-          if (window.emitCursedWave) {
-            window.emitCursedWave(window.innerWidth / 2, window.innerHeight * 0.45, 34);
-          }
+          if (window.emitCursedWave) window.emitCursedWave(window.innerWidth / 2, window.innerHeight * 0.45, 32);
+          grantAchievement('ach-dle-win');
+          if (MODES.every((m) => state.modes[m].dailySolved)) grantAchievement('ach-dle-all4');
+          const firstTimeClip = !state.unlockedClips.includes('clip-01-carry-on');
+          unlockClip('clip-01-carry-on', firstTimeClip);
         } else {
           playSfx(currentMode === 'classic' ? 'flip' : 'miss');
         }
-
         persistState();
         renderCurrentMode();
       }
 
       searchInput.addEventListener('input', renderDropdown);
       searchInput.addEventListener('focus', renderDropdown);
-
       searchInput.addEventListener('keydown', (e) => {
         if (!dropdown.classList.contains('open') || dropdownMatches.length === 0) return;
         if (e.key === 'ArrowDown') {
@@ -2305,8 +2390,7 @@
           dropdown.querySelectorAll('.spn-dd-item').forEach((el, i) => el.classList.toggle('highlighted', i === highlightedIndex));
         } else if (e.key === 'Enter') {
           e.preventDefault();
-          const chosen = dropdownMatches[highlightedIndex];
-          if (chosen) submitGuessById(chosen.id);
+          if (dropdownMatches[highlightedIndex]) submitGuessById(dropdownMatches[highlightedIndex].id);
         } else if (e.key === 'Escape') {
           dropdown.classList.remove('open');
         }
@@ -2314,125 +2398,586 @@
 
       submitBtn.addEventListener('click', () => {
         const list = getFilteredCharacters(searchInput.value);
-        if (list.length > 0) {
-          submitGuessById(list[0].id);
-        } else {
-          searchInput.focus();
-        }
+        if (list.length) submitGuessById(list[0].id);
       });
+      document.addEventListener('click', (e) => { if (!document.getElementById('spnSearchWrap').contains(e.target)) dropdown.classList.remove('open'); });
+      modeTabsEl.querySelectorAll('.spn-mode-btn').forEach((btn) => btn.addEventListener('click', () => { currentMode = btn.dataset.mode; renderCurrentMode(); }));
 
-      document.addEventListener('click', (e) => {
-        if (!document.getElementById('spnSearchWrap').contains(e.target)) {
-          dropdown.classList.remove('open');
-        }
-      });
-
-      // Cambio de modo
-      modeTabsEl.querySelectorAll('.spn-mode-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          currentMode = btn.dataset.mode;
-          renderCurrentMode();
-        });
-      });
-
-      // Iniciar nueva ronda aleatoria (Modo Infinito)
       function startRandomRound() {
-        startDayMusic();
-        const modeState = spnState.modes[currentMode];
-        const candidates = SPN_CHARACTERS.filter((c) => c.id !== modeState.targetId);
-        const pick = candidates[Math.floor(Math.random() * candidates.length)] || SPN_CHARACTERS[0];
-        spnState.modes[currentMode] = {
-          targetId: pick.id,
-          guesses: [],
-          won: false,
-          isInfinite: true,
-          dailySolved: modeState.dailySolved,
-          hintsOpened: []
-        };
+        const cur = state.modes[currentMode];
+        const pool = SPN_CHARACTERS.filter((c) => c.id !== cur.targetId);
+        const pick = pool[Math.floor(Math.random() * pool.length)] || SPN_CHARACTERS[0];
+        state.modes[currentMode] = { targetId: pick.id, guesses: [], won: false, isInfinite: true, dailySolved: cur.dailySolved, hintsOpened: [] };
         persistState();
         renderCurrentMode();
-        searchInput.focus();
       }
-
       playRandomBtn.addEventListener('click', startRandomRound);
       spnNewRandomBtn.addEventListener('click', startRandomRound);
+      nextModeBtn.addEventListener('click', () => { if (nextModeBtn.dataset.nextMode) { currentMode = nextModeBtn.dataset.nextMode; renderCurrentMode(); } });
 
-      nextModeBtn.addEventListener('click', () => {
-        const nxt = nextModeBtn.dataset.nextMode;
-        if (nxt && MODES.includes(nxt)) {
-          currentMode = nxt;
-          renderCurrentMode();
-        }
-      });
-
-      // Copiar resultado estilo Wordle/LoLdle
       copyResultBtn.addEventListener('click', async () => {
-        const modeState = spnState.modes[currentMode];
+        const modeState = state.modes[currentMode];
         const targetChar = getCharById(modeState.targetId);
-        const lines = [
-          `🔥 Supernaturaldle • Día 15 (${MODE_META[currentMode].eyebrow.split('•')[0].trim()})`,
-          `Acerté en ${modeState.guesses.length} ${modeState.guesses.length === 1 ? 'intento' : 'intentos'}!`
-        ];
-
+        const lines = [`🔥 Supernaturaldle • Día 15 (${currentMode})`, `Acerté en ${modeState.guesses.length} intentos!`];
         if (currentMode === 'classic') {
           modeState.guesses.forEach((gid) => {
             const ev = evaluateClassicGuess(getCharById(gid), targetChar);
-            lines.push(
-              statusToEmoji(ev.gender.status) +
-              statusToEmoji(ev.species.status) +
-              statusToEmoji(ev.affiliations.status) +
-              statusToEmoji(ev.weapon.status) +
-              statusToEmoji(ev.season.status) +
-              statusToEmoji(ev.status.status)
-            );
+            lines.push(statusToEmoji(ev.gender.status) + statusToEmoji(ev.species.status) + statusToEmoji(ev.affiliations.status) + statusToEmoji(ev.weapon.status) + statusToEmoji(ev.season.status) + statusToEmoji(ev.status.status));
           });
         } else {
           lines.push(modeState.guesses.map((gid) => (gid === targetChar.id ? '🟩' : '🟥')).join(''));
         }
-
-        const shareText = lines.join('\n');
         try {
-          await navigator.clipboard.writeText(shareText);
-          spnShareFeedback.textContent = '✓ ¡Resultado copiado al portapapeles! Ya puedes pegarlo por WhatsApp.';
-        } catch (err) {
-          spnShareFeedback.textContent = shareText;
+          await navigator.clipboard.writeText(lines.join('\n'));
+          spnShareFeedback.textContent = '✓ ¡Copiado! Listo para pegar en WhatsApp.';
+        } catch {
+          spnShareFeedback.textContent = lines.join(' ');
         }
       });
 
-      // Guardar récord en Google Sheets vía story-vault.js
-      spnSaveVaultBtn.addEventListener('click', async () => {
-        startDayMusic();
-        spnSaveVaultBtn.disabled = true;
-        spnVaultFeedback.textContent = 'Guardando tu progreso de cazadora...';
-        const solvedDaily = MODES.filter((m) => spnState.modes[m].dailySolved);
-        const summary = `Modos del día: ${solvedDaily.length}/4 (${solvedDaily.join(', ') || 'ninguno aún'}) | Aciertos totales: ${spnState.totalWins} | Racha: ${spnState.streak}`;
-        const ok = typeof saveDayAnswer === 'function'
-          ? await saveDayAnswer('dia-15-spndle', 'Supernaturaldle (Día 15)', summary)
-          : false;
-        spnSaveVaultBtn.disabled = false;
-        spnVaultFeedback.textContent = ok
-          ? '✓ ¡Tu récord de Supernaturaldle quedó guardado para Pedro! 🔥'
-          : '✓ Guardado en este dispositivo.';
+      // =========================================================================
+      // 7. ACTIVIDAD 02: ROCKOLA IMPALA 1967
+      // =========================================================================
+      const cassetteListEl = document.getElementById('impalaCassetteList');
+      const impalaNowPlaying = document.getElementById('impalaNowPlaying');
+      const impalaPassPreview = document.getElementById('impalaPassPreview');
+
+      function playSynthRiff(notes) {
+        const ctx = getSfxCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        notes.forEach((freq, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sawtooth';
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 1200;
+          o.frequency.setValueAtTime(freq, now + i * 0.16);
+          g.gain.setValueAtTime(0.0001, now + i * 0.16);
+          g.gain.linearRampToValueAtTime(0.09, now + i * 0.16 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.22);
+          o.connect(filter);
+          filter.connect(g);
+          g.connect(ctx.destination);
+          o.start(now + i * 0.16);
+          o.stop(now + i * 0.16 + 0.24);
+        });
+      }
+
+      function updateImpalaPreview() {
+        const track = IMPALA_CASSETTES.find((c) => c.id === state.impala.cassette) || IMPALA_CASSETTES[0];
+        impalaPassPreview.innerHTML = `
+          🚗 <strong>Ruta Impala 67:</strong> ${state.impala.seat}<br/>
+          🥧 <strong>Parada:</strong> ${state.impala.snack}<br/>
+          📼 <strong>Casete:</strong> ${track.title} (${track.artist})
+        `;
+      }
+
+      cassetteListEl.innerHTML = IMPALA_CASSETTES.map((c) => `
+        <button type="button" class="cassette-btn ${state.impala.cassette === c.id ? 'playing' : ''}" data-cas-id="${c.id}">
+          <div><span class="cassette-title">📼 ${c.title}</span><span class="cassette-artist">${c.artist}</span></div>
+          <span>▶</span>
+        </button>
+      `).join('');
+
+      cassetteListEl.querySelectorAll('.cassette-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cas = IMPALA_CASSETTES.find((c) => c.id === btn.dataset.casId);
+          if (!cas) return;
+          state.impala.cassette = cas.id;
+          persistState();
+          updateImpalaPreview();
+
+          cassetteListEl.querySelectorAll('.cassette-btn').forEach((b) => b.classList.toggle('playing', b === btn));
+          pauseAllBackgroundMusic();
+          impalaAudioPlayer.src = cas.file;
+          impalaAudioPlayer.volume = 0.6;
+          impalaAudioPlayer.play().then(() => {
+            impalaNowPlaying.textContent = `🎵 Sonando en Baby: ${cas.title} — ${cas.artist}`;
+          }).catch(() => {
+            playSynthRiff(cas.riff);
+            impalaNowPlaying.textContent = `🎸 Riff en vivo de «${cas.title}» (puedes agregar ${cas.file.replace('../', '')} para pista completa).`;
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-trip-group]').forEach((grp) => {
+        const key = grp.dataset.tripGroup;
+        grp.querySelectorAll('.impala-chip').forEach((chip) => {
+          chip.classList.toggle('selected', chip.dataset.val === state.impala[key]);
+          chip.addEventListener('click', () => {
+            grp.querySelectorAll('.impala-chip').forEach((c) => c.classList.remove('selected'));
+            chip.classList.add('selected');
+            state.impala[key] = chip.dataset.val;
+            persistState();
+            updateImpalaPreview();
+            playSfx('flip', 1.1);
+          });
+        });
+      });
+      updateImpalaPreview();
+
+      document.getElementById('impalaLaunchBtn').addEventListener('click', () => {
+        state.impala.completed = true;
+        persistState();
+        playSfx('win');
+        grantAchievement('ach-impala');
+        unlockClip('clip-02-eye-of-tiger', true);
       });
 
       // =========================================================================
-      // 8. GUÍA DE IMÁGENES PARA PEDRO (SOLO VISIBLE CON ?preview=1)
+      // 8. ACTIVIDAD 03: CÍRCULO DE SAL (CANVAS ARCADE)
+      // =========================================================================
+      const saltCanvas = document.getElementById('saltGameCanvas');
+      const SALT_W = 680;
+      const SALT_H = 340;
+      const DPR = Math.min(window.devicePixelRatio || 1, 2);
+      saltCanvas.width = SALT_W * DPR;
+      saltCanvas.height = SALT_H * DPR;
+      const sCtx = saltCanvas.getContext('2d');
+
+      const saltKillsHud = document.getElementById('saltKillsHud');
+      const saltShieldHud = document.getElementById('saltShieldHud');
+      const saltStatusHud = document.getElementById('saltStatusHud');
+      const saltOverlay = document.getElementById('saltOverlay');
+      const saltOverlayTitle = document.getElementById('saltOverlayTitle');
+      const saltOverlaySub = document.getElementById('saltOverlaySub');
+      const saltStartBtn = document.getElementById('saltStartBtn');
+
+      const SALT_GOAL = 12;
+      let saltPlaying = false;
+      let saltKills = 0;
+      let saltShield = 3;
+      let saltEntities = [];
+      let saltSparks = [];
+      let saltSpawnTimer = 0;
+      let saltVisible = true;
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => { saltVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(saltCanvas);
+      }
+
+      function startSaltGame() {
+        startDayMusic();
+        saltPlaying = true;
+        saltKills = 0;
+        saltShield = 3;
+        saltEntities = [];
+        saltSparks = [];
+        saltSpawnTimer = 0.2;
+        saltKillsHud.textContent = `👻 Ahuyentados: 0 / ${SALT_GOAL}`;
+        saltShieldHud.textContent = '🧂 Sal del círculo: 3 / 3';
+        saltStatusHud.textContent = '¡Defiende el centro!';
+        saltOverlay.classList.add('hidden');
+      }
+      saltStartBtn.addEventListener('click', startSaltGame);
+
+      function spawnSaltEntity() {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 360;
+        const isGrace = Math.random() < 0.16;
+        saltEntities.push({
+          x: SALT_W / 2 + Math.cos(angle) * dist,
+          y: SALT_H / 2 + Math.sin(angle) * (dist * 0.55),
+          r: isGrace ? 18 : 22,
+          speed: isGrace ? 72 : 68 + Math.random() * 44,
+          isGrace,
+          emoji: isGrace ? '🪽' : (Math.random() < 0.5 ? '👻' : '😈')
+        });
+      }
+
+      saltCanvas.addEventListener('pointerdown', (e) => {
+        if (!saltPlaying) return;
+        const rect = saltCanvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * SALT_W;
+        const my = ((e.clientY - rect.top) / rect.height) * SALT_H;
+
+        for (let i = saltEntities.length - 1; i >= 0; i--) {
+          const en = saltEntities[i];
+          if (Math.hypot(mx - en.x, my - en.y) <= en.r + 14) {
+            for (let k = 0; k < 12; k++) {
+              const a = (Math.PI * 2 * k) / 12;
+              saltSparks.push({ x: en.x, y: en.y, vx: Math.cos(a) * 110, vy: Math.sin(a) * 110, alpha: 1, color: en.isGrace ? '#38bdf8' : '#fde68a' });
+            }
+            saltEntities.splice(i, 1);
+            if (en.isGrace) {
+              playSfx('miss');
+              saltStatusHud.textContent = '¡Oops! Era Gracia de Castiel';
+            } else {
+              saltKills += 1;
+              playSfx('flip', 1 + saltKills * 0.04);
+              saltKillsHud.textContent = `👻 Ahuyentados: ${saltKills} / ${SALT_GOAL}`;
+              if (saltKills >= SALT_GOAL) {
+                saltPlaying = false;
+                state.saltWon = true;
+                persistState();
+                playSfx('win');
+                saltStatusHud.textContent = '¡Círculo intacto! 🧂';
+                saltOverlayTitle.textContent = '🔥 ¡Círculo de Sal Protegido!';
+                saltOverlaySub.textContent = 'Ahuyentaste a los 12 espectros. ¡Clip 03 desbloqueado en tu bóveda!';
+                saltStartBtn.textContent = '🔄 Jugar otra vez';
+                saltOverlay.classList.remove('hidden');
+                grantAchievement('ach-salt');
+                unlockClip('clip-03-hey-assbutt', true);
+              }
+            }
+            return;
+          }
+        }
+      });
+
+      let lastSaltNow = performance.now();
+      function saltLoop(now = performance.now()) {
+        requestAnimationFrame(saltLoop);
+        const dt = Math.min(Math.max((now - lastSaltNow) * 0.001, 0), 0.05);
+        lastSaltNow = now;
+        if (!saltVisible) return;
+
+        sCtx.save();
+        sCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        sCtx.fillStyle = '#080811';
+        sCtx.fillRect(0, 0, SALT_W, SALT_H);
+
+        // Círculo de sal y trampa central
+        const cx = SALT_W / 2;
+        const cy = SALT_H / 2;
+        sCtx.strokeStyle = 'rgba(254, 243, 199, 0.72)';
+        sCtx.lineWidth = 4;
+        sCtx.setLineDash([8, 6]);
+        sCtx.beginPath();
+        sCtx.arc(cx, cy, 48, 0, Math.PI * 2);
+        sCtx.stroke();
+        sCtx.setLineDash([]);
+
+        sCtx.fillStyle = 'rgba(220, 38, 38, 0.14)';
+        sCtx.beginPath();
+        sCtx.arc(cx, cy, 44, 0, Math.PI * 2);
+        sCtx.fill();
+
+        sCtx.font = '24px sans-serif';
+        sCtx.textAlign = 'center';
+        sCtx.textBaseline = 'middle';
+        sCtx.fillStyle = '#fde68a';
+        sCtx.fillText('✦', cx, cy);
+
+        if (saltPlaying) {
+          saltSpawnTimer -= dt;
+          if (saltSpawnTimer <= 0) {
+            spawnSaltEntity();
+            saltSpawnTimer = Math.max(0.55, 1.05 - saltKills * 0.03);
+          }
+
+          for (let i = saltEntities.length - 1; i >= 0; i--) {
+            const en = saltEntities[i];
+            const dx = cx - en.x;
+            const dy = cy - en.y;
+            const d = Math.hypot(dx, dy) || 1;
+            en.x += (dx / d) * en.speed * dt;
+            en.y += (dy / d) * en.speed * dt;
+
+            if (d < 50) {
+              saltEntities.splice(i, 1);
+              if (en.isGrace) {
+                saltShield = Math.min(3, saltShield + 1);
+                saltShieldHud.textContent = `🧂 Sal del círculo: ${saltShield} / 3`;
+                saltStatusHud.textContent = '🪽 ¡Gracia restauró tu escudo!';
+                playSfx('flip', 1.3);
+              } else {
+                saltShield = Math.max(0, saltShield - 1);
+                saltShieldHud.textContent = `🧂 Sal del círculo: ${saltShield} / 3`;
+                playSfx('miss');
+                if (saltShield <= 0) {
+                  saltPlaying = false;
+                  saltStatusHud.textContent = 'El círculo se rompió';
+                  saltOverlayTitle.textContent = '💨 Se rompió el círculo de sal';
+                  saltOverlaySub.textContent = `Ahuyentaste ${saltKills}/${SALT_GOAL} espectros. ¡Vuelve a trazar la sal e inténtalo de nuevo!`;
+                  saltStartBtn.textContent = '🧂 Reintentar';
+                  saltOverlay.classList.remove('hidden');
+                }
+              }
+            }
+          }
+        }
+
+        saltEntities.forEach((en) => {
+          sCtx.fillStyle = en.isGrace ? 'rgba(56, 189, 248, 0.25)' : 'rgba(220, 38, 38, 0.28)';
+          sCtx.strokeStyle = en.isGrace ? '#38bdf8' : '#fb7185';
+          sCtx.lineWidth = 2;
+          sCtx.beginPath();
+          sCtx.arc(en.x, en.y, en.r, 0, Math.PI * 2);
+          sCtx.fill();
+          sCtx.stroke();
+          sCtx.font = '20px sans-serif';
+          sCtx.fillStyle = '#ffffff';
+          sCtx.fillText(en.emoji, en.x, en.y + 1);
+        });
+
+        for (let i = saltSparks.length - 1; i >= 0; i--) {
+          const sp = saltSparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.alpha -= 2.2 * dt;
+          if (sp.alpha <= 0) { saltSparks.splice(i, 1); continue; }
+          sCtx.globalAlpha = sp.alpha;
+          sCtx.fillStyle = sp.color;
+          sCtx.beginPath();
+          sCtx.arc(sp.x, sp.y, 2.6, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+        sCtx.globalAlpha = 1;
+        sCtx.restore();
+      }
+      requestAnimationFrame(saltLoop);
+
+      // =========================================================================
+      // 9. ACTIVIDAD 04: DETECTOR EMF NIVEL 5
+      // =========================================================================
+      const EMF_TARGETS = [
+        { id: 'colt', name: 'El Revólver Colt', icon: '🔫', x: 0.22, y: 0.28 },
+        { id: 'blade', name: 'La Primera Hoja', icon: '🗡️', x: 0.78, y: 0.24 },
+        { id: 'grace', name: 'Gracia de Castiel', icon: '🪽', x: 0.50, y: 0.52 },
+        { id: 'cage', name: 'Llave de la Jaula', icon: '🔑', x: 0.26, y: 0.78 },
+        { id: 'baby', name: 'Llaves del Impala 67', icon: '🚗', x: 0.74, y: 0.76 }
+      ];
+
+      const emfRadarBox = document.getElementById('emfRadarBox');
+      const emfProbeRing = document.getElementById('emfProbeRing');
+      const emfLevelText = document.getElementById('emfLevelText');
+      const emfLeds = Array.from(document.getElementById('emfLedsRow').children);
+      const emfRelicsList = document.getElementById('emfRelicsList');
+      const emfCaptureBtn = document.getElementById('emfCaptureBtn');
+      const emfFeedback = document.getElementById('emfFeedback');
+
+      let emfCursor = { x: 0.5, y: 0.5 };
+      let closestUnfound = null;
+      let currentEmfLevel = 1;
+      let lastEmfBeep = 0;
+
+      function renderEmfUI() {
+        emfRadarBox.querySelectorAll('.emf-found-pin').forEach((p) => p.remove());
+        EMF_TARGETS.forEach((t) => {
+          if (state.emfFoundIds.includes(t.id)) {
+            const pin = document.createElement('span');
+            pin.className = 'emf-found-pin';
+            pin.style.left = `${t.x * 100}%`;
+            pin.style.top = `${t.y * 100}%`;
+            pin.textContent = `${t.icon} ${t.name}`;
+            emfRadarBox.appendChild(pin);
+          }
+        });
+
+        emfRelicsList.innerHTML = EMF_TARGETS.map((t) => {
+          const found = state.emfFoundIds.includes(t.id);
+          return `<div style="color:${found ? '#86efac' : '#94a3b8'};">${found ? `✅ ${t.icon} ${t.name}` : '🔒 Anomalía sin identificar'}</div>`;
+        }).join('');
+      }
+
+      function updateEmfReading(nx, ny) {
+        emfCursor = { x: Math.max(0.05, Math.min(0.95, nx)), y: Math.max(0.05, Math.min(0.95, ny)) };
+        emfProbeRing.style.left = `${emfCursor.x * 100}%`;
+        emfProbeRing.style.top = `${emfCursor.y * 100}%`;
+
+        const unfound = EMF_TARGETS.filter((t) => !state.emfFoundIds.includes(t.id));
+        if (unfound.length === 0) {
+          currentEmfLevel = 1;
+          emfLevelText.textContent = 'DESPEJADO ✓';
+          emfLeds.forEach((led) => { led.className = 'emf-led'; });
+          return;
+        }
+
+        let minDist = Infinity;
+        closestUnfound = null;
+        unfound.forEach((t) => {
+          const d = Math.hypot(emfCursor.x - t.x, emfCursor.y - t.y);
+          if (d < minDist) { minDist = d; closestUnfound = t; }
+        });
+
+        currentEmfLevel = minDist < 0.085 ? 5 : minDist < 0.16 ? 4 : minDist < 0.25 ? 3 : minDist < 0.36 ? 2 : 1;
+        emfLevelText.textContent = currentEmfLevel === 5 ? '¡NIVEL 5! 🔴' : `NIVEL ${currentEmfLevel}`;
+        emfLeds.forEach((led, idx) => {
+          led.className = idx < currentEmfLevel ? `emf-led on-${idx + 1}` : 'emf-led';
+        });
+
+        emfProbeRing.style.borderColor = currentEmfLevel === 5 ? '#ef4444' : currentEmfLevel >= 3 ? '#facc15' : '#38bdf8';
+
+        const now = performance.now();
+        const interval = currentEmfLevel === 5 ? 160 : currentEmfLevel === 4 ? 320 : 650;
+        if (currentEmfLevel >= 3 && now - lastEmfBeep > interval) {
+          lastEmfBeep = now;
+          playSfx('beep', 0.8 + currentEmfLevel * 0.22);
+        }
+      }
+
+      function handleEmfPointer(e) {
+        const rect = emfRadarBox.getBoundingClientRect();
+        updateEmfReading((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
+      }
+      emfRadarBox.addEventListener('pointermove', handleEmfPointer);
+      emfRadarBox.addEventListener('pointerdown', handleEmfPointer);
+
+      emfCaptureBtn.addEventListener('click', () => {
+        startDayMusic();
+        if (state.emfFoundIds.length >= EMF_TARGETS.length) {
+          emfFeedback.textContent = '¡Ya encontraste las 5 reliquias del Búnker! 📡';
+          return;
+        }
+        if (currentEmfLevel === 5 && closestUnfound) {
+          state.emfFoundIds.push(closestUnfound.id);
+          persistState();
+          playSfx('win');
+          emfFeedback.textContent = `⚡ ¡Capturaste ${closestUnfound.icon} ${closestUnfound.name}! (${state.emfFoundIds.length}/5)`;
+          renderEmfUI();
+          updateEmfReading(emfCursor.x, emfCursor.y);
+          if (state.emfFoundIds.length >= EMF_TARGETS.length) {
+            grantAchievement('ach-emf');
+            unlockClip('clip-04-pudding-tuesday', true);
+          }
+        } else {
+          playSfx('miss');
+          emfFeedback.textContent = `Señal en Nivel ${currentEmfLevel}. Sigue moviéndote hasta alcanzar Nivel 5 🔴.`;
+        }
+      });
+      renderEmfUI();
+
+      // =========================================================================
+      // 10. ACTIVIDAD 05: DIARIO DE JOHN WINCHESTER (BESTIARIO DE 5 CASOS)
+      // =========================================================================
+      const BESTIARY_CASES = [
+        {
+          title: 'Caso #01 • Encrucijada a Medianoche',
+          clue: 'Un testigo enterró una caja con su foto y tierra de cementerio en un cruce de caminos. Apareció una figura elegante que selló un trato de 10 años con un beso. ¿Qué criatura es?',
+          options: ['Demonio de la Encrucijada', 'Cambiaformas', 'Leviatán', 'Wendigo'],
+          correct: 0
+        },
+        {
+          title: 'Caso #02 • El Espejo del Baño',
+          clue: 'Tres víctimas murieron con los ojos sangrando frente a un espejo tras repetir un nombre tres veces en la oscuridad. ¿A quién están cazando Sam y Dean?',
+          options: ['Sirena', 'Bloody Mary', 'Djinn', 'Parca'],
+          correct: 1
+        },
+        {
+          title: 'Caso #03 • Ojos Brillantes en Cámaras',
+          clue: 'El sospechoso cambia de rostro dejando piel mudada en las alcantarillas y sus ojos brillan en grabaciones de seguridad. Se detiene con plata pura. ¿Qué es?',
+          options: ['Vampiro Alfa', 'Fantasma Vengativo', 'Cambiaformas (Shapeshifter)', 'Ghoul'],
+          correct: 2
+        },
+        {
+          title: 'Caso #04 • Martes Infinito',
+          clue: 'Sam despierta una y otra vez el mismo martes escuchando «Heat of the Moment» mientras Dean muere de formas cada vez más absurdas. ¿Quién está detrás del bucle?',
+          options: ['Crowley', 'El Trickster (Gabriel)', 'Azazel', 'Metatrón'],
+          correct: 1
+        },
+        {
+          title: 'Caso #05 • Más Antigua que la Creación',
+          clue: 'Fue encerrada por Dios y los cuatro arcángeles usando la Marca de Caín como llave. Al liberarse, absorbe almas y se manifiesta como una niebla negra primordial.',
+          options: ['Lilith', 'Eve', 'La Oscuridad (Amara)', 'Abaddon'],
+          correct: 2
+        }
+      ];
+
+      let bestIdx = 0;
+      let bestScore = 0;
+      let bestAnswered = false;
+
+      const bestiaryStepHud = document.getElementById('bestiaryStepHud');
+      const bestiaryScoreHud = document.getElementById('bestiaryScoreHud');
+      const bestiaryTitle = document.getElementById('bestiaryTitle');
+      const bestiaryClue = document.getElementById('bestiaryClue');
+      const bestiaryOpts = document.getElementById('bestiaryOpts');
+      const bestiaryFeedback = document.getElementById('bestiaryFeedback');
+      const bestiaryNextBtn = document.getElementById('bestiaryNextBtn');
+
+      function renderBestiaryCase() {
+        const c = BESTIARY_CASES[bestIdx];
+        bestAnswered = false;
+        bestiaryStepHud.textContent = `Caso ${bestIdx + 1} / ${BESTIARY_CASES.length}`;
+        bestiaryScoreHud.textContent = `Aciertos: ${bestScore}`;
+        bestiaryTitle.textContent = c.title;
+        bestiaryClue.textContent = c.clue;
+        bestiaryFeedback.textContent = '';
+        bestiaryNextBtn.style.display = 'none';
+
+        bestiaryOpts.innerHTML = c.options.map((opt, idx) => `
+          <button type="button" class="bestiary-opt-btn" data-opt-idx="${idx}">${opt}</button>
+        `).join('');
+
+        bestiaryOpts.querySelectorAll('.bestiary-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (bestAnswered) return;
+            bestAnswered = true;
+            const chosen = Number(btn.dataset.optIdx);
+            const isOk = chosen === c.correct;
+            bestiaryOpts.querySelectorAll('.bestiary-opt-btn').forEach((b, i) => {
+              b.disabled = true;
+              if (i === c.correct) b.classList.add('correct');
+              else if (i === chosen && !isOk) b.classList.add('wrong');
+            });
+
+            if (isOk) {
+              bestScore += 1;
+              playSfx('flip', 1.2);
+              bestiaryFeedback.textContent = '✓ ¡Caso resuelto! John Winchester estaría orgulloso.';
+            } else {
+              playSfx('miss');
+              bestiaryFeedback.textContent = `✕ Casi… la respuesta correcta era «${c.options[c.correct]}».`;
+            }
+            bestiaryScoreHud.textContent = `Aciertos: ${bestScore}`;
+            bestiaryNextBtn.textContent = bestIdx === BESTIARY_CASES.length - 1 ? 'Ver resultado final 📓' : 'Siguiente caso ▶';
+            bestiaryNextBtn.style.display = 'inline-block';
+          });
+        });
+      }
+
+      bestiaryNextBtn.addEventListener('click', () => {
+        if (bestIdx < BESTIARY_CASES.length - 1) {
+          bestIdx += 1;
+          renderBestiaryCase();
+        } else {
+          state.bestiaryBest = Math.max(state.bestiaryBest, bestScore);
+          persistState();
+          if (bestScore >= 4) {
+            playSfx('win');
+            bestiaryFeedback.textContent = `🔥 ¡Excelente! ${bestScore}/5 casos resueltos. ¡Clip 05 desbloqueado!`;
+            grantAchievement('ach-bestiary');
+            unlockClip('clip-05-family-business', true);
+          } else {
+            bestiaryFeedback.textContent = `Lograste ${bestScore}/5. Necesitas al menos 4/5 para desbloquear el Clip 05.`;
+          }
+          bestIdx = 0;
+          bestScore = 0;
+          bestiaryNextBtn.textContent = '🔄 Reintentar Bestiario';
+        }
+      });
+      renderBestiaryCase();
+
+      // =========================================================================
+      // 11. GUÍA COMPLETA DE ARCHIVOS PARA PEDRO (SOLO ?preview=1)
       // =========================================================================
       function renderDevGuide() {
         if (!isPreviewMode) return;
         const host = document.getElementById('spnDevGuideHost');
-        const loadedCount = SPN_CHARACTERS.filter((c) => Boolean(resolvedPortraitUrls.get(c.id))).length;
+        const loadedImgs = SPN_CHARACTERS.filter((c) => Boolean(resolvedPortraitUrls.get(c.id))).length;
+        const loadedClips = SCENE_CLIPS.filter((c) => Boolean(resolvedClipUrls.get(c.id))).length;
+
         host.innerHTML = `
           <details class="spn-dev-guide">
-            <summary>🛠️ Guía de imágenes para Pedro (solo visible en ?preview=1) — ${loadedCount} / ${SPN_CHARACTERS.length} cargadas</summary>
+            <summary>🛠️ Guía de archivos para Pedro (solo ?preview=1) — Retratos: ${loadedImgs}/${SPN_CHARACTERS.length} • Clips 30s: ${loadedClips}/${SCENE_CLIPS.length}</summary>
             <p style="margin-top:8px;">
-              Sube las imágenes en la carpeta <code>assets/img/spn/</code> con cualquiera de estas extensiones: <code>.avif</code>, <code>.webp</code>, <code>.jpg</code> o <code>.png</code>. El juego las detecta automáticamente (y puedes agregar un fondo propio como <code>assets/img/spn/bg-spn.avif</code>).
+              <strong>1) Clips de 30s (MP4)</strong> en <code>assets/video/spn/</code>:
             </p>
             <div class="spn-dev-grid">
-              ${SPN_CHARACTERS.map((c) => {
-                const ok = Boolean(resolvedPortraitUrls.get(c.id));
-                return `<div class="spn-dev-item"><span>${c.id}</span><span>${ok ? '✅' : '⏳'}</span></div>`;
-              }).join('')}
+              ${SCENE_CLIPS.map((c) => `<div class="spn-dev-item"><span>${c.file}</span><span>${resolvedClipUrls.get(c.id) ? '✅' : '⏳'}</span></div>`).join('')}
+            </div>
+            <p style="margin-top:10px;">
+              <strong>2) Canciones Rockola (MP3 opcionales)</strong> en <code>assets/audio/spn/</code>:
+              <code>carry-on-wayward-son.mp3</code>, <code>eye-of-the-tiger.mp3</code>, <code>heat-of-the-moment.mp3</code>, <code>back-in-black.mp3</code>, <code>o-death.mp3</code>.
+            </p>
+            <p style="margin-top:10px;">
+              <strong>3) Retratos Supernaturaldle</strong> en <code>assets/img/spn/&lt;id&gt;.{avif,webp,jpg,png}</code> (+ fondo opcional <code>bg-spn.avif</code>):
+            </p>
+            <div class="spn-dev-grid">
+              ${SPN_CHARACTERS.map((c) => `<div class="spn-dev-item"><span>${c.id}</span><span>${resolvedPortraitUrls.get(c.id) ? '✅' : '⏳'}</span></div>`).join('')}
             </div>
           </details>
         `;
@@ -2440,6 +2985,7 @@
 
       renderDevGuide();
       renderCurrentMode();
+      renderVaultAndAchievements();
     });
   </script>
 </body>
