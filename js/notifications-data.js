@@ -8,6 +8,30 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-18-nov30-santuario',
+    category: 'mejora',
+    title: '¡Nuevo Santuario del León Blanco en el 30 de Nov! 🦁✨',
+    message: 'Arte renovado en el 30 de Nov: Mandala Mágico animado, 6 guardianes ilustrados en vivo (incluyendo tu León Blanco del Infinito), Carta Coleccionable en PNG, boleto troquelado con sellos y visor de fotos.',
+    link: 'dias/nov-30.html',
+    linkText: 'Ver Santuario →'
+  },
+  {
+    id: 'notif-2026-12-18-nov29-v2',
+    category: 'mejora',
+    title: '¡29 de Nov mejorado: Modo Infinito y Tarjeta de Aura! 📡✨',
+    message: 'Nuevas cartas en dos bloques, juego de señales con sonidos suaves, 3 dificultades + Modo Infinito (30s), Tarjeta de Aura descargable en PNG y foto ampliable en pantalla completa.',
+    link: 'dias/nov-29.html',
+    linkText: 'Entrar al 29 de Nov →'
+  },
+  {
+    id: 'notif-2026-12-18-nov28-temas',
+    category: 'mejora',
+    title: '¡Tu temática ahora te acompaña en los días + 28 de Nov pulido! ⚡∞',
+    message: 'El personaje que elijas en el inicio (Gojo o Thor) ahora se sincroniza al entrar a los sobres del calendario. Además, el 28 de Nov tiene visor de fotos en grande y ondas en vivo en el Mini Podcast.',
+    link: 'dias/nov-28.html',
+    linkText: 'Abrir 28 de Nov →'
+  },
+  {
     id: 'notif-2026-12-16-dia16',
     category: 'dia',
     title: '¡Tormenta sobre Asgard en el Día 16! ⚡🔨',
