@@ -90,7 +90,7 @@ window.INDEX_THEMES = [
 (function initIndexThemeSystem() {
   'use strict';
 
-  const MODE_KEY = 'manu_index_theme_mode_v1'; // 'random' | themeId
+  const MODE_KEY = 'manu_index_theme_mode_v2'; // 'random' | themeId
   const LAST_KEY = 'manu_index_last_theme_v1';
   const ACTIVE_KEY = 'manu_active_theme_id_v1';
   const isDayPage = window.location.pathname.includes('/dias/');
@@ -341,10 +341,12 @@ window.INDEX_THEMES = [
 
     const currentMode = getSavedMode();
     if (randomBtn) {
+      const activeObj = themes.find((t) => t.id === activeThemeId);
+      const activeName = activeObj ? activeObj.name : activeThemeId;
       randomBtn.classList.toggle('active', currentMode === 'random');
       randomBtn.textContent = currentMode === 'random'
         ? '🎲 Aleatorio al entrar: ACTIVADO'
-        : '🎲 Activar modo aleatorio al entrar';
+        : `📌 Fijado en ${activeName} • Activar aleatorio`;
     }
 
     grid.innerHTML = '';
@@ -365,7 +367,12 @@ window.INDEX_THEMES = [
       `;
       loadImageWithCandidates(card.querySelector('img'), theme.avatarCandidates, makeSvgFallbackAvatar(theme));
       card.addEventListener('click', () => {
-        setSavedMode(theme.id);
+        // Cambia el personaje al instante sin apagar el modo aleatorio;
+        // si el usuario lo tenía fijado manualmente, actualiza el personaje fijado.
+        if (getSavedMode() !== 'random') {
+          setSavedMode(theme.id);
+        }
+        try { localStorage.setItem(LAST_KEY, theme.id); } catch {}
         applyTheme(theme, { switchAudioNow: true });
       });
       grid.appendChild(card);
