@@ -10,6 +10,10 @@
   const isPreviewMode = () =>
     new URLSearchParams(window.location.search).get('preview') === '1';
 
+  const isDevMode = () =>
+    window.__MANU_TEST_MODE__ === true ||
+    Boolean(window.ManuAuth && typeof window.ManuAuth.isTestMode === 'function' && window.ManuAuth.isTestMode());
+
   const CATEGORY_LABELS = {
     instagram: { label: 'Instagram', cls: 'notif-cat-instagram' },
     foto: { label: 'Nueva Foto', cls: 'notif-cat-foto' },
@@ -103,7 +107,13 @@
   }
 
   function isNotificationUnlocked(item) {
-    if (isPreviewMode()) return true;
+    if (isPreviewMode() || isDevMode()) return true;
+    if (item.unlockAt) {
+      const target = new Date(item.unlockAt);
+      if (!Number.isNaN(target.getTime())) {
+        return new Date() >= target;
+      }
+    }
     const rawDay = String(item.highlightDay || '').trim();
     if (!rawDay) return true;
     const dayNum = Number(rawDay);
@@ -681,5 +691,19 @@
       const obs = new MutationObserver(() => syncCalendarDayBadges());
       obs.observe(grid, { childList: true });
     }
+
+    // Revisa cada 30s por si llega las 10:00 AM mientras el calendario está abierto
+    let lastVisibleCount = getVisibleNotifications().length;
+    setInterval(() => {
+      const nowVisible = getVisibleNotifications();
+      if (nowVisible.length > lastVisibleCount) {
+        lastVisibleCount = nowVisible.length;
+        refreshNotificationUI();
+        const newest = nowVisible[0];
+        if (newest && !getReadSet().has(newest.id)) {
+          showToastMessage(`✨ ¡Nuevo capítulo disponible! ${newest.title}`, 250);
+        }
+      }
+    }, 30000);
   });
 })();
