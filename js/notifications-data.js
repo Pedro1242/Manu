@@ -17,6 +17,23 @@ window.CALENDAR_NOTIFICATIONS = [
     highlightDay: '18'
   },
   {
+    id: 'notif-2026-12-18-calendario-arcos',
+    category: 'mejora',
+    title: '¡Portada renovada y arcos temáticos para Gojo y Thor! ⚡∞',
+    message: 'Estrenamos medallón celestial en el inicio, sobre con sello dinámico, bordes con relámpagos y puntas asgardianas en Thor (y aura del Infinito en Gojo), además del nuevo ícono ∞ / ⚡ en la pestaña.',
+    link: 'index.html?calendario=1',
+    linkText: 'Ver calendario →'
+  },
+  {
+    id: 'notif-2026-12-18-dia14-v2',
+    category: 'mejora',
+    title: '¡Día 14 (Mystic Falls) mejorado: 7 Sellos, música y juegos! 🦇💍',
+    message: 'Se añadió la barra de 7 sellos de progreso, arranque suave de Mystic Falls OST, Gala de Caroline con rachas y chispas, Bóveda de los Originales con notas musicales reales y mejor experiencia en celular.',
+    link: 'dias/dia-14.html',
+    linkText: 'Entrar a Mystic Falls →',
+    highlightDay: '14'
+  },
+  {
     id: 'notif-2026-12-17-dia17',
     category: 'dia',
     title: '¡Operación Five-0: Honolulu en el Día 17! 🌺🚨',
