@@ -428,23 +428,31 @@
 
 .day-update-badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 2px 7px;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
   border-radius: 999px;
   background: linear-gradient(135deg, #f43f5e, #a855f7);
   color: #ffffff;
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  z-index: 4;
   box-shadow: 0 0 12px rgba(244, 63, 94, 0.7);
   pointer-events: none;
   animation: pulseUpdateBadge 2s ease-in-out infinite;
 }
 
+body[data-index-theme="thor"] .day-update-badge {
+  background: linear-gradient(135deg, #2563eb, #f59e0b);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.68);
+}
+
 @keyframes pulseUpdateBadge {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.07); }
 }
 
 @media (max-width: 600px) {

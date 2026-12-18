@@ -458,7 +458,7 @@
       const dayNum = numEl ? numEl.textContent.trim() : '';
       const existingBadge = portal.querySelector('.day-update-badge');
 
-      if (unreadDays.has(dayNum) && !portal.classList.contains('is-locked')) {
+      if (unreadDays.has(dayNum) && !portal.classList.contains('is-locked') && !portal.classList.contains('is-construction')) {
         if (!existingBadge) {
           const badge = document.createElement('span');
           badge.className = 'day-update-badge';

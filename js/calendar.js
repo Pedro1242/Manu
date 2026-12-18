@@ -11,13 +11,67 @@ const isPreviewMode = () =>
 // (quitar el ID cuando termines de subir sus archivos)
 const CONSTRUCTION_DAY_IDS = new Set(['dia-15']);
 
-function getActiveThemeSymbol() {
-  const activeId =
+// Marcos SVG ornamentales alrededor del arco de cada día según el personaje activo
+// (Fácil de extender cuando agregues más personajes: solo añade su clave aquí)
+const PORTAL_THEME_FRAMES = {
+  thor: `
+    <svg class="day-theme-frame frame-thor" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Filigrana metálica asgardiana alrededor del arco -->
+      <path class="frame-filigree" d="M 16,96 A 74,74 0 0,1 164,96 L 164,190 Q 164,205 149,205 L 31,205 Q 16,205 16,190 Z" fill="none" stroke="#facc15" stroke-width="1.5" opacity="0.62"/>
+      <!-- Corona de puntas / espinas asgardianas en la cima del óvalo -->
+      <path class="frame-thorns" d="M 90,6 L 95,21 L 90,26 L 85,21 Z M 60,15 L 69,27 L 63,31 L 56,23 Z M 120,15 L 111,27 L 117,31 L 124,23 Z M 32,37 L 44,45 L 40,51 L 27,45 Z M 148,37 L 136,45 L 140,51 L 153,45 Z" fill="#fde047" opacity="0.9"/>
+      <!-- Espinas metálicas laterales abrazando el borde del óvalo -->
+      <path class="frame-thorns" d="M 6,78 L 17,74 L 16,84 Z M 174,78 L 163,74 L 164,84 Z M 7,128 L 17,122 L 17,134 Z M 173,128 L 163,122 L 163,134 Z M 8,172 L 17,165 L 18,176 Z M 172,172 L 163,165 L 162,176 Z" fill="#facc15" opacity="0.86"/>
+      <!-- Relámpagos eléctricos recorriendo los bordes izquierdo y derecho -->
+      <polyline class="frame-bolt bolt-a" points="24,42 12,56 21,62 9,82 19,88 11,110" fill="none" stroke="#60a5fa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="frame-bolt bolt-b" points="156,42 168,56 159,62 171,82 161,88 169,110" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="frame-bolt bolt-c" points="14,136 7,150 18,156 11,174 22,190" fill="none" stroke="#fde047" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="frame-bolt bolt-d" points="166,136 173,150 162,156 169,174 158,190" fill="none" stroke="#fde047" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Sello rúnico asgardiano en la base -->
+      <path d="M 68,205 L 90,213 L 112,205 L 90,199 Z" fill="none" stroke="#fde047" stroke-width="1.5" opacity="0.88"/>
+      <circle cx="90" cy="205" r="2.3" fill="#93c5fd"/>
+    </svg>
+  `,
+  gojo: `
+    <svg class="day-theme-frame frame-gojo" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Halo místico del Infinito -->
+      <path class="frame-filigree" d="M 16,96 A 74,74 0 0,1 164,96 L 164,190 Q 164,205 149,205 L 31,205 Q 16,205 16,190 Z" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.52"/>
+      <!-- Destellos / puntas de energía maldita en corona y hombros -->
+      <path d="M 90,9 L 92.5,19 L 99,21.5 L 92.5,24 L 90,32 L 87.5,24 L 81,21.5 L 87.5,19 Z" fill="#7dd3fc" opacity="0.92"/>
+      <circle cx="38" cy="40" r="2.3" fill="#c084fc" opacity="0.85"/>
+      <circle cx="142" cy="40" r="2.3" fill="#38bdf8" opacity="0.85"/>
+      <path d="M 12,112 Q 7,128 13,144" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" opacity="0.68"/>
+      <path d="M 168,112 Q 173,128 167,144" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round" opacity="0.68"/>
+      <path d="M 72,205 Q 90,213 108,205" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+    </svg>
+  `
+};
+
+function getActiveThemeId() {
+  return (
     document.body?.dataset?.indexTheme ||
     document.documentElement?.dataset?.indexTheme ||
-    (() => { try { return localStorage.getItem('manu_active_theme_id_v1') || ''; } catch { return ''; } })();
-  return activeId === 'thor' ? '⚡' : '∞';
+    (() => { try { return localStorage.getItem('manu_active_theme_id_v1') || 'gojo'; } catch { return 'gojo'; } })()
+  );
 }
+
+function getActiveThemeSymbol() {
+  return getActiveThemeId() === 'thor' ? '⚡' : '∞';
+}
+
+function getPortalFrameHtml(themeId) {
+  return PORTAL_THEME_FRAMES[themeId] || PORTAL_THEME_FRAMES.gojo;
+}
+
+window.refreshCalendarThemeFrames = function (themeId) {
+  const id = themeId || getActiveThemeId();
+  const html = getPortalFrameHtml(id);
+  document.querySelectorAll('.day-portal:not(.is-locked):not(.is-construction)').forEach((portal) => {
+    const old = portal.querySelector('.day-theme-frame');
+    if (old) old.remove();
+    portal.insertAdjacentHTML('afterbegin', html);
+  });
+};
 
 function isSameBogotaDay(dateA, dateB) {
   try {
@@ -200,7 +254,9 @@ function configurePortal(portal, item) {
     `;
   } else {
     const themeSym = item.useThemeSymbol ? getActiveThemeSymbol() : item.symbol;
+    const frameHtml = locked ? '' : getPortalFrameHtml(getActiveThemeId());
     portal.innerHTML = `
+      ${frameHtml}
       ${isToday ? '<span class="day-today-pill">✨ Hoy</span>' : ''}
       <span class="day-symbol" ${item.useThemeSymbol ? 'data-theme-symbol="1"' : ''}>${locked ? '🔒' : themeSym}</span>
       <span class="day-number">${item.day}</span>

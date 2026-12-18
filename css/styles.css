@@ -260,23 +260,54 @@ canvas#cursedCanvas {
   justify-content: center;
   align-items: center;
   gap: 6px;
-  overflow: hidden;
+  overflow: visible;
   touch-action: manipulation;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease, background 0.4s ease;
 }
 
-.day-portal::after {
-  content: '';
+/* Marco SVG ornamental temático abrazando el borde del óvalo */
+.day-theme-frame {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(125deg, transparent 22%, rgba(255, 255, 255, 0.09) 48%, transparent 72%);
-  transform: translateX(-115%);
-  transition: transform 0.7s ease;
+  inset: -11px -9px;
+  width: calc(100% + 18px);
+  height: calc(100% + 22px);
   pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+  transition: filter 0.35s ease, opacity 0.35s ease, transform 0.4s ease;
 }
 
-.day-portal:hover::after {
-  transform: translateX(115%);
+.day-theme-frame.frame-thor {
+  filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.55)) drop-shadow(0 0 10px rgba(250, 204, 21, 0.25));
+}
+
+.day-theme-frame.frame-thor .frame-bolt {
+  animation: thorBoltPulse 2.8s ease-in-out infinite;
+}
+
+.day-theme-frame.frame-thor .bolt-b { animation-delay: 0.7s; }
+.day-theme-frame.frame-thor .bolt-c { animation-delay: 1.3s; }
+.day-theme-frame.frame-thor .bolt-d { animation-delay: 1.9s; }
+
+.day-portal:hover .day-theme-frame.frame-thor {
+  filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.92)) drop-shadow(0 0 16px rgba(250, 204, 21, 0.65));
+  transform: scale(1.02);
+}
+
+.day-theme-frame.frame-gojo {
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+}
+
+.day-portal:hover .day-theme-frame.frame-gojo {
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85)) drop-shadow(0 0 14px rgba(168, 85, 247, 0.55));
+}
+
+@keyframes thorBoltPulse {
+  0%, 100% { opacity: 0.48; }
+  45% { opacity: 0.96; }
+  52% { opacity: 0.35; }
+  58% { opacity: 1; }
+  75% { opacity: 0.62; }
 }
 
 .day-portal:nth-child(even) {

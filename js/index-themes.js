@@ -323,6 +323,9 @@ window.INDEX_THEMES = [
       document.querySelectorAll('.day-portal:not(.is-locked):not(.is-construction) [data-theme-symbol="1"]').forEach((el) => {
         el.textContent = sym;
       });
+      if (typeof window.refreshCalendarThemeFrames === 'function') {
+        window.refreshCalendarThemeFrames(theme.id);
+      }
     }
 
     // 7. Actualizar estado visual del selector si está montado
