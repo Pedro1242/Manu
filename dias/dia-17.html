@@ -43,7 +43,7 @@
         #030914;
     }
 
-    /* Fondo dinámico opcional desde assets/img/five0/bg-honolulu.jpg */
+    /* Fondo dinámico desde assets/img/five0/bg-honolulu.jpg */
     .h50-bg-backdrop {
       position: fixed;
       inset: 0;
@@ -1110,9 +1110,11 @@
         next();
       }
 
+      // Fondo exacto: assets/img/five0/bg-honolulu.jpg
       probeAsset(
         [
           '../assets/img/five0/bg-honolulu.jpg',
+          '../assets/img/five0/bg-honolulu.jpeg',
           '../assets/img/five0/bg-honolulu.png',
           '../assets/img/five0/bg-honolulu.webp',
           '../assets/img/five0/bg-honolulu.avif'
@@ -1166,7 +1168,6 @@
       function startSurfRockSynth() {
         const ctx = ensureAudioCtx();
         if (!ctx || surfSynthTimer) return;
-        // Riff rítmico estilo surf/policial
         const riff = [261.63, 311.13, 349.23, 392.0, 466.16, 392.0, 349.23, 311.13];
         let step = 0;
         const playBeat = () => {
@@ -1388,6 +1389,7 @@
 
       // =========================================================================
       // ACTIVIDAD 02: TORNEO "EL STEVE MCGARRETT DEFINITIVO" (1 VS 1)
+      // Extensiones actualizadas según tu carpeta assets/img/five0/
       // =========================================================================
       const STEVE_ERAS = [
         {
@@ -1398,9 +1400,10 @@
           fileHint: 'steve-tactico.jpg',
           candidates: [
             '../assets/img/five0/steve-tactico.jpg',
+            '../assets/img/five0/steve-tactico.jpeg',
             '../assets/img/five0/steve-tactico.png',
             '../assets/img/five0/steve-tactico.webp',
-            '../assets/img/five0/steve-tactico.avif'
+            '../assets/img/five0/steve-tactico.gif'
           ],
           imgUrl: null
         },
@@ -1412,9 +1415,10 @@
           fileHint: 'steve-playa.jpg',
           candidates: [
             '../assets/img/five0/steve-playa.jpg',
+            '../assets/img/five0/steve-playa.jpeg',
             '../assets/img/five0/steve-playa.png',
             '../assets/img/five0/steve-playa.webp',
-            '../assets/img/five0/steve-playa.avif'
+            '../assets/img/five0/steve-playa.gif'
           ],
           imgUrl: null
         },
@@ -1423,12 +1427,13 @@
           name: 'Steve en el Camaro Plateado',
           sub: 'Gafas oscuras, motor rugiendo y discutiendo con Danny en el asiento del copiloto.',
           icon: '🚘',
-          fileHint: 'steve-camaro.jpg',
+          fileHint: 'steve-camaro.gif',
           candidates: [
+            '../assets/img/five0/steve-camaro.gif',
             '../assets/img/five0/steve-camaro.jpg',
+            '../assets/img/five0/steve-camaro.jpeg',
             '../assets/img/five0/steve-camaro.png',
-            '../assets/img/five0/steve-camaro.webp',
-            '../assets/img/five0/steve-camaro.avif'
+            '../assets/img/five0/steve-camaro.webp'
           ],
           imgUrl: null
         },
@@ -1440,9 +1445,10 @@
           fileHint: 'steve-traje.jpg',
           candidates: [
             '../assets/img/five0/steve-traje.jpg',
+            '../assets/img/five0/steve-traje.jpeg',
             '../assets/img/five0/steve-traje.png',
             '../assets/img/five0/steve-traje.webp',
-            '../assets/img/five0/steve-traje.avif'
+            '../assets/img/five0/steve-traje.gif'
           ],
           imgUrl: null
         },
@@ -1451,12 +1457,13 @@
           name: 'Steve en la Mesa Táctica',
           sub: 'Concentrado resolviendo el caso en el Palacio Iolani.',
           icon: '🔎',
-          fileHint: 'steve-cuartel.jpg',
+          fileHint: 'steve-cuartel.jpeg',
           candidates: [
+            '../assets/img/five0/steve-cuartel.jpeg',
             '../assets/img/five0/steve-cuartel.jpg',
             '../assets/img/five0/steve-cuartel.png',
             '../assets/img/five0/steve-cuartel.webp',
-            '../assets/img/five0/steve-cuartel.avif'
+            '../assets/img/five0/steve-cuartel.gif'
           ],
           imgUrl: null
         },
@@ -1468,9 +1475,10 @@
           fileHint: 'steve-aloha.jpg',
           candidates: [
             '../assets/img/five0/steve-aloha.jpg',
+            '../assets/img/five0/steve-aloha.jpeg',
             '../assets/img/five0/steve-aloha.png',
             '../assets/img/five0/steve-aloha.webp',
-            '../assets/img/five0/steve-aloha.avif'
+            '../assets/img/five0/steve-aloha.gif'
           ],
           imgUrl: null
         }
@@ -1972,7 +1980,6 @@
         const cx = w * 0.5;
         const cy = h * 0.5;
 
-        // Resplandor dorado detrás del escudo
         const aura = bgCtx.createRadialGradient(cx, cy, 18, cx, cy, 132);
         aura.addColorStop(0, 'rgba(251, 191, 36, 0.32)');
         aura.addColorStop(0.65, 'rgba(6, 182, 212, 0.14)');
@@ -1982,7 +1989,6 @@
         bgCtx.arc(cx, cy, 132, 0, Math.PI * 2);
         bgCtx.fill();
 
-        // Forma del escudo policial metálico
         bgCtx.save();
         bgCtx.beginPath();
         bgCtx.moveTo(cx, 24);
@@ -2006,7 +2012,6 @@
         bgCtx.strokeStyle = '#fffbeb';
         bgCtx.stroke();
 
-        // Escudo interior azul marino
         bgCtx.beginPath();
         bgCtx.moveTo(cx, 38);
         bgCtx.bezierCurveTo(cx + 35, 38, cx + 74, 48, cx + 86, 63);
@@ -2020,7 +2025,6 @@
         bgCtx.strokeStyle = '#38bdf8';
         bgCtx.stroke();
 
-        // Textos grabados
         bgCtx.shadowBlur = 0;
         bgCtx.textAlign = 'center';
 
@@ -2032,7 +2036,6 @@
         bgCtx.font = '900 22px Cinzel, serif';
         bgCtx.fillText('FIVE-0', cx, 100);
 
-        // Banda central
         bgCtx.fillStyle = 'rgba(6, 182, 212, 0.22)';
         bgCtx.fillRect(cx - 72, 114, 144, 24);
         bgCtx.fillStyle = '#67e8f9';
