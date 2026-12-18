@@ -217,23 +217,31 @@ window.INDEX_THEMES = [
       try { localStorage.setItem(ACTIVE_KEY, theme.id); } catch {}
     }
 
+    const hasOwnBackdrop = isDayPage && Boolean(
+      document.querySelector('.dawn-sky-backdrop, .dynamic-sky-layer, .tvd-bg-backdrop, .h50-bg-backdrop, .asgard-bg-backdrop, .spn-bg-backdrop, #f1BgBackdrop')
+    );
+
     // 1. Paleta CSS y fondo
     const root = document.documentElement.style;
     if (theme.colors) {
-      root.setProperty('--gojo-cyan', theme.colors.cyan);
-      root.setProperty('--gojo-blue', theme.colors.blue);
-      root.setProperty('--hollow-purple', theme.colors.purple);
-      root.setProperty('--reversal-red', theme.colors.red);
-      if (theme.colors.bodyBg) {
-        document.body.style.background = theme.colors.bodyBg;
+      if (!hasOwnBackdrop) {
+        root.setProperty('--gojo-cyan', theme.colors.cyan);
+        root.setProperty('--gojo-blue', theme.colors.blue);
+        root.setProperty('--hollow-purple', theme.colors.purple);
+        root.setProperty('--reversal-red', theme.colors.red);
+        if (theme.colors.bodyBg) {
+          document.body.style.background = theme.colors.bodyBg;
+        }
       }
       if (typeof window.setParticlePalette === 'function' && Array.isArray(theme.colors.particles)) {
         window.setParticlePalette(theme.colors.particles);
       }
     }
 
-    // 2. Fondo fotográfico opcional
-    applyBackgroundPhoto(withPrefix(theme.bgImageCandidates));
+    // 2. Fondo fotográfico opcional (no sobreescribe días con fondo propio dedicado)
+    if (!hasOwnBackdrop) {
+      applyBackgroundPhoto(withPrefix(theme.bgImageCandidates));
+    }
 
     // 3. Avatar superior y figura de intro
     const fallbackSvg = makeSvgFallbackAvatar(theme);
