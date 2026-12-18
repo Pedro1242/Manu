@@ -1,8 +1,10 @@
 .envelope-stage {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
+  padding: 28px 24px;
   z-index: 10;
   transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -13,12 +15,42 @@
   pointer-events: none;
 }
 
+.intro-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
 .whisper-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(7, 12, 28, 0.68);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  letter-spacing: 3px;
-  color: #bae6fd;
-  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  font-size: clamp(0.8rem, 1.8vw, 0.98rem);
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: #e0f2fe;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 22px rgba(56, 189, 248, 0.16);
+}
+
+.intro-mini-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(120deg, #ffffff 22%, #bae6fd 62%, #d8b4fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.65));
 }
 
 .envelope-float {
@@ -27,23 +59,24 @@
 
 .envelope-card {
   position: relative;
-  width: 340px;
-  height: 220px;
+  width: 344px;
+  height: 224px;
   cursor: pointer;
   border-radius: 22px;
+  touch-action: manipulation;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .envelope-card:hover {
-  transform: translateY(-6px) scale(1.02);
+  transform: translateY(-7px) scale(1.025);
 }
 
 .envelope-glow {
   position: absolute;
-  inset: -12px;
-  border-radius: 30px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.15), transparent 70%);
-  filter: blur(14px);
+  inset: -16px;
+  border-radius: 34px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.34), rgba(168, 85, 247, 0.2), transparent 72%);
+  filter: blur(18px);
   z-index: 0;
   animation: breatheGlow 5s ease-in-out infinite;
 }
@@ -55,7 +88,28 @@
   height: 100%;
   z-index: 3;
   pointer-events: none;
-  filter: drop-shadow(0 22px 35px rgba(0, 0, 0, 0.75));
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.82));
+}
+
+.envelope-front-foil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.72);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  transition: opacity 0.35s ease;
+}
+
+.envelope-card.open .envelope-front-foil {
+  opacity: 0;
 }
 
 .inner-invitation {
@@ -63,16 +117,17 @@
   left: 22px;
   right: 22px;
   bottom: 18px;
-  height: 180px;
+  height: 182px;
   border-radius: 16px;
   background: linear-gradient(145deg, #162044, #0d1329);
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  border: 1px solid rgba(56, 189, 248, 0.5);
   z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
+  box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.12);
   transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
 }
 
@@ -99,9 +154,9 @@
   top: 0;
   left: 1px;
   right: 1px;
-  height: 122px;
-  background: linear-gradient(180deg, #1e2b58 0%, #131c3d 100%);
-  clip-path: path('M 0,18 Q 0,0 22,0 L 316,0 Q 338,0 338,18 L 182,115 Q 169,124 156,115 Z');
+  height: 124px;
+  background: linear-gradient(180deg, #223266 0%, #141e42 100%);
+  clip-path: path('M 0,18 Q 0,0 22,0 L 320,0 Q 342,0 342,18 L 184,117 Q 171,126 158,117 Z');
   transform-origin: top center;
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 4;
@@ -112,26 +167,33 @@
   top: 86px;
   left: 50%;
   transform: translateX(-50%);
-  width: 58px;
-  height: 58px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
-  background: radial-gradient(circle, #0284c7 0%, #0f172a 85%);
-  border: 1.5px solid rgba(186, 230, 253, 0.8);
-  box-shadow: 0 0 25px rgba(56, 189, 248, 0.75), 0 0 45px rgba(168, 85, 247, 0.45);
+  background: radial-gradient(circle at 35% 30%, #38bdf8 0%, #0284c7 45%, #0b132b 92%);
+  border: 1.5px solid rgba(186, 230, 253, 0.88);
+  box-shadow:
+    0 0 28px rgba(56, 189, 248, 0.82),
+    0 0 48px rgba(168, 85, 247, 0.45),
+    inset 0 2px 6px rgba(255, 255, 255, 0.35);
   z-index: 5;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   color: #fff;
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease, box-shadow 0.35s ease;
+}
+
+.envelope-card:hover .infinity-seal {
+  transform: translateX(-50%) scale(1.08);
 }
 
 .seal-ring {
   position: absolute;
-  inset: -7px;
+  inset: -8px;
   border-radius: 50%;
-  border: 1px dashed rgba(56, 189, 248, 0.7);
+  border: 1.5px dashed rgba(125, 211, 252, 0.78);
   animation: spinSlow 10s linear infinite;
 }
 
@@ -151,40 +213,78 @@
 }
 
 .tap-hint {
-  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(7, 12, 28, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.78rem;
+  font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: rgba(203, 213, 225, 0.65);
-  animation: breatheGlow 3.5s ease-in-out infinite;
+  color: #e2e8f0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  animation: breatheGlow 3.2s ease-in-out infinite;
 }
 
-/* ================= CONTENEDOR INTRO (GIF + SOBRE) ================= */
+/* ================= CONTENEDOR INTRO (MEDALLÓN PERSONAJE + SOBRE) ================= */
 .intro-showcase {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 38px;
+  gap: 44px;
   flex-wrap: wrap;
 }
 
 .satoru-intro-aura {
   position: relative;
-  width: 240px;
-  height: 240px;
+  width: 214px;
+  height: 214px;
+  border-radius: 50%;
+  padding: 7px;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.65), rgba(168, 85, 247, 0.55));
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.76),
+    0 0 36px rgba(56, 189, 248, 0.38),
+    0 0 60px rgba(168, 85, 247, 0.22);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
+.satoru-intro-aura:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* Halo ambiental difuso detrás del medallón */
 .satoru-intro-aura::before {
   content: '';
   position: absolute;
-  inset: 8px;
+  inset: -14px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(168, 85, 247, 0.2) 55%, transparent 75%);
-  filter: blur(14px);
-  z-index: 0;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(168, 85, 247, 0.18) 55%, transparent 74%);
+  filter: blur(16px);
+  z-index: -1;
   animation: breatheGlow 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Anillo orbital giratorio de lujo */
+.satoru-intro-aura::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(125, 211, 252, 0.55);
+  animation: spinSlow 18s linear infinite;
+  pointer-events: none;
 }
 
 .satoru-intro-aura img {
@@ -193,20 +293,93 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   border-radius: 50%;
-  /* Difumina los bordes para eliminar apariencia cuadrada */
-  -webkit-mask-image: radial-gradient(circle, #000 56%, transparent 74%);
-  mask-image: radial-gradient(circle, #000 56%, transparent 74%);
-  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.45));
+  border: 3px solid rgba(7, 11, 26, 0.92);
+  background: #070b1a;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.65);
+}
+
+/* ================= ARMONÍA STAGE 1 PARA TEMA THOR (ASGARD) ================= */
+body[data-index-theme="thor"] .whisper-text {
+  border-color: rgba(250, 204, 21, 0.52);
+  color: #fef9c3;
+  text-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(96, 165, 250, 0.2);
+}
+
+body[data-index-theme="thor"] .intro-mini-title {
+  background: linear-gradient(120deg, #ffffff 18%, #93c5fd 55%, #fde047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body[data-index-theme="thor"] .satoru-intro-aura {
+  background: linear-gradient(145deg, rgba(96, 165, 250, 0.8), rgba(250, 204, 21, 0.78));
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, 0.82),
+    0 0 38px rgba(96, 165, 250, 0.42),
+    0 0 56px rgba(245, 158, 11, 0.26);
+}
+
+body[data-index-theme="thor"] .satoru-intro-aura::before {
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.34) 0%, rgba(245, 158, 11, 0.22) 55%, transparent 74%);
+}
+
+body[data-index-theme="thor"] .satoru-intro-aura::after {
+  border-color: rgba(250, 204, 21, 0.62);
+}
+
+body[data-index-theme="thor"] .envelope-glow {
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.36), rgba(245, 158, 11, 0.24), transparent 72%);
+}
+
+body[data-index-theme="thor"] .envelope-flap {
+  background: linear-gradient(180deg, #163063 0%, #0b1938 100%);
+}
+
+body[data-index-theme="thor"] .envelope-front-foil {
+  color: rgba(254, 240, 138, 0.82);
+}
+
+body[data-index-theme="thor"] .infinity-seal {
+  background: radial-gradient(circle at 35% 30%, #fde047 0%, #d97706 48%, #0c1d42 92%);
+  border-color: rgba(254, 240, 138, 0.92);
+  box-shadow:
+    0 0 28px rgba(250, 204, 21, 0.82),
+    0 0 48px rgba(96, 165, 250, 0.52),
+    inset 0 2px 6px rgba(255, 255, 255, 0.4);
+}
+
+body[data-index-theme="thor"] .seal-ring {
+  border-color: rgba(250, 204, 21, 0.82);
+}
+
+body[data-index-theme="thor"] .inner-invitation {
+  border-color: rgba(250, 204, 21, 0.55);
+  box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.14);
+}
+
+body[data-index-theme="thor"] .tap-hint {
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #fef9c3;
 }
 
 @media (max-width: 720px) {
+  .envelope-stage {
+    gap: 20px;
+    padding: 18px 14px;
+  }
   .intro-showcase {
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
   }
   .satoru-intro-aura {
-    width: 185px;
-    height: 185px;
+    width: 168px;
+    height: 168px;
+  }
+  .envelope-card {
+    width: min(90vw, 330px);
+    height: 214px;
   }
 }

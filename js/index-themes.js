@@ -318,6 +318,8 @@ window.INDEX_THEMES = [
     }
     if (!isDayPage) {
       const sym = theme.badgeEmoji || '∞';
+      const sealSym = document.getElementById('envelopeSealSymbol');
+      if (sealSym) sealSym.textContent = sym;
       document.querySelectorAll('.day-portal:not(.is-locked):not(.is-construction) [data-theme-symbol="1"]').forEach((el) => {
         el.textContent = sym;
       });
@@ -368,6 +370,24 @@ window.INDEX_THEMES = [
   }
 
   function mountThemeSelector() {
+    const introAura = document.querySelector('.satoru-intro-aura');
+    if (introAura) {
+      introAura.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const modal = document.getElementById('themeSelectorModal');
+        if (modal) {
+          renderThemeModalCards();
+          modal.classList.add('open');
+        }
+      });
+      introAura.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          introAura.click();
+        }
+      });
+    }
+
     const cameo = document.querySelector('.header-cameo');
     if (cameo) {
       cameo.setAttribute('role', 'button');
