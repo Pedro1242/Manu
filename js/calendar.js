@@ -7,6 +7,36 @@ const isPreviewMode = () =>
   new URLSearchParams(window.location.search).get('preview') === '1' ||
   window.__MANU_TEST_MODE__ === true;
 
+// Días temporalmente marcados como "En construcción" en la cuadrícula del calendario
+// (quitar el ID cuando termines de subir sus archivos)
+const CONSTRUCTION_DAY_IDS = new Set(['dia-15']);
+
+function getActiveThemeSymbol() {
+  const activeId =
+    document.body?.dataset?.indexTheme ||
+    document.documentElement?.dataset?.indexTheme ||
+    (() => { try { return localStorage.getItem('manu_active_theme_id_v1') || ''; } catch { return ''; } })();
+  return activeId === 'thor' ? '⚡' : '∞';
+}
+
+function isSameBogotaDay(dateA, dateB) {
+  try {
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Bogota',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+    return fmt.format(dateA) === fmt.format(dateB);
+  } catch {
+    return (
+      dateA.getFullYear() === dateB.getFullYear() &&
+      dateA.getMonth() === dateB.getMonth() &&
+      dateA.getDate() === dateB.getDate()
+    );
+  }
+}
+
 const NOVEMBER_DAYS = [
   {
     day: 28,
@@ -149,14 +179,34 @@ function isDayLocked(unlockDate) {
 
 function configurePortal(portal, item) {
   const locked = isDayLocked(item.unlockDate);
-  portal.classList.toggle('is-locked', locked);
-  portal.dataset.unlockTs = String(item.unlockDate.getTime());
+  const dayId = item.dayId || '';
+  const isConstruction = CONSTRUCTION_DAY_IDS.has(dayId);
+  const now = new Date();
+  const isToday = !locked && !isConstruction && now >= item.unlockDate && isSameBogotaDay(now, item.unlockDate);
 
-  portal.innerHTML = `
-    <span class="day-symbol">${locked ? '🔒' : item.symbol}</span>
-    <span class="day-number">${item.day}</span>
-    <span class="day-label">${locked ? 'Sellado' : item.month}</span>
-  `;
+  portal.classList.toggle('is-locked', locked && !isConstruction);
+  portal.classList.toggle('is-construction', isConstruction);
+  portal.classList.toggle('is-today', isToday);
+  portal.dataset.unlockTs = String(item.unlockDate.getTime());
+  if (dayId) portal.dataset.dayId = dayId;
+
+  if (isConstruction) {
+    const devHint = isPreviewMode();
+    portal.innerHTML = `
+      <span class="day-construction-pill">${devHint ? '🛠️ Dev' : '🛠️ Afinando'}</span>
+      <span class="day-symbol">🚧</span>
+      <span class="day-number">${item.day}</span>
+      <span class="day-label">En obra</span>
+    `;
+  } else {
+    const themeSym = item.useThemeSymbol ? getActiveThemeSymbol() : item.symbol;
+    portal.innerHTML = `
+      ${isToday ? '<span class="day-today-pill">✨ Hoy</span>' : ''}
+      <span class="day-symbol" ${item.useThemeSymbol ? 'data-theme-symbol="1"' : ''}>${locked ? '🔒' : themeSym}</span>
+      <span class="day-number">${item.day}</span>
+      <span class="day-label">${locked ? 'Sellado' : item.month}</span>
+    `;
+  }
 
   portal.addEventListener('mouseenter', () => {
     if (window.emitCursedWave) {
@@ -166,7 +216,7 @@ function configurePortal(portal, item) {
   });
 
   portal.addEventListener('click', (e) => {
-    if (isDayLocked(item.unlockDate)) {
+    if (!isConstruction && isDayLocked(item.unlockDate)) {
       e.preventDefault();
       if (window.emitCursedWave) {
         const rect = portal.getBoundingClientRect();
@@ -205,9 +255,11 @@ function buildAdventCalendar() {
     const paddedDay = String(day).padStart(2, '0');
     const item = {
       day,
+      dayId: `dia-${day}`,
       month: 'Diciembre',
       fullDateLabel: `${day} de Diciembre`,
       symbol: day % 2 === 0 ? '∞' : '✦',
+      useThemeSymbol: day % 2 === 0,
       file: `dias/dia-${day}.html`,
       unlockDate: new Date(`2026-12-${paddedDay}T10:00:00-05:00`)
     };

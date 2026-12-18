@@ -312,9 +312,15 @@ window.INDEX_THEMES = [
       window.setIndexPlaylist(theme.playlist, Boolean(options.switchAudioNow));
     }
 
-    // 6. Sincronizar compañero chibi (Gojo / Thor / futuros)
+    // 6. Sincronizar compañero chibi (Gojo / Thor / futuros) y símbolos del calendario
     if (typeof window.setActiveChibiCompanion === 'function') {
       window.setActiveChibiCompanion(theme.id);
+    }
+    if (!isDayPage) {
+      const sym = theme.badgeEmoji || '∞';
+      document.querySelectorAll('.day-portal:not(.is-locked):not(.is-construction) [data-theme-symbol="1"]').forEach((el) => {
+        el.textContent = sym;
+      });
     }
 
     // 7. Actualizar estado visual del selector si está montado

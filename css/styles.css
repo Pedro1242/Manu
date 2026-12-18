@@ -174,13 +174,21 @@ canvas#cursedCanvas {
 }
 
 .header-cameo {
-  width: 132px;
-  height: 76px;
+  width: 136px;
+  height: 78px;
   margin: 0 auto 16px;
   border-radius: 999px;
   overflow: hidden;
-  border: 1.5px solid rgba(244, 114, 182, 0.55);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.28);
+  border: 1.5px solid rgba(56, 189, 248, 0.6);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.58),
+    0 0 26px rgba(56, 189, 248, 0.3),
+    0 0 42px rgba(168, 85, 247, 0.22);
+  transition: transform 0.28s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.header-cameo:hover {
+  transform: translateY(-2px) scale(1.03);
 }
 
 .header-cameo img {
@@ -237,12 +245,14 @@ canvas#cursedCanvas {
   max-width: 148px;
   aspect-ratio: 4 / 5;
   border-radius: 80px 80px 24px 24px;
-  background: linear-gradient(165deg, rgba(16, 24, 52, 0.78), rgba(7, 10, 22, 0.92));
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(165deg, rgba(16, 24, 54, 0.82), rgba(7, 10, 24, 0.94));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.42);
   box-shadow:
-    0 14px 30px rgba(0, 0, 0, 0.55),
-    inset 0 0 18px rgba(56, 189, 248, 0.1);
+    0 14px 32px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 20px rgba(56, 189, 248, 0.1);
   text-decoration: none;
   color: var(--text-primary);
   display: flex;
@@ -251,11 +261,30 @@ canvas#cursedCanvas {
   align-items: center;
   gap: 6px;
   overflow: hidden;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.5s ease;
+  touch-action: manipulation;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease, background 0.4s ease;
+}
+
+.day-portal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 22%, rgba(255, 255, 255, 0.09) 48%, transparent 72%);
+  transform: translateX(-115%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.day-portal:hover::after {
+  transform: translateX(115%);
 }
 
 .day-portal:nth-child(even) {
-  border-color: rgba(168, 85, 247, 0.38);
+  border-color: rgba(168, 85, 247, 0.44);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 20px rgba(168, 85, 247, 0.11);
 }
 
 /* Sello giratorio sutil dentro de cada día */
@@ -354,17 +383,217 @@ canvas#cursedCanvas {
   }
 }
 
-/* ================= DÍAS SELLADOS Y MODAL DE ADVIENTO ================= */
+/* ================= DÍAS SELLADOS, EN CONSTRUCCIÓN Y MODAL DE ADVIENTO ================= */
 .day-portal.is-locked {
-  opacity: 0.62;
-  border-color: rgba(148, 163, 184, 0.26);
+  opacity: 0.58;
+  border-color: rgba(148, 163, 184, 0.24);
+  background: linear-gradient(165deg, rgba(12, 16, 34, 0.72), rgba(6, 8, 18, 0.92));
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
 }
 
 .day-portal.is-locked:hover {
-  opacity: 0.9;
-  border-color: rgba(168, 85, 247, 0.65);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 85, 247, 0.3);
+  opacity: 0.88;
+  border-color: rgba(168, 85, 247, 0.62);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 85, 247, 0.28);
+}
+
+/* Estado distintivo "En construcción / Afinando detalles" (ej. Día 15) */
+.day-portal.is-construction {
+  opacity: 0.96;
+  border: 1.5px dashed rgba(251, 191, 36, 0.78) !important;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(251, 191, 36, 0.07) 0px,
+      rgba(251, 191, 36, 0.07) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    linear-gradient(165deg, rgba(44, 28, 10, 0.88), rgba(16, 12, 24, 0.95)) !important;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.64),
+    0 0 24px rgba(245, 158, 11, 0.24),
+    inset 0 0 22px rgba(251, 191, 36, 0.14) !important;
+}
+
+.day-portal.is-construction::before {
+  border-color: rgba(251, 191, 36, 0.36) !important;
+}
+
+.day-portal.is-construction .day-symbol {
+  font-size: 1.1rem;
+  color: #fde047 !important;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.7) !important;
+}
+
+.day-portal.is-construction .day-number {
+  color: #fef3c7;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+}
+
+.day-portal.is-construction .day-label {
+  color: #fbbf24;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.day-portal.is-construction:hover {
+  transform: translateY(-6px) scale(1.03);
+  border-color: #fde047 !important;
+  box-shadow:
+    0 20px 38px rgba(0, 0, 0, 0.74),
+    0 0 32px rgba(251, 191, 36, 0.45) !important;
+}
+
+.day-construction-pill,
+.day-today-pill {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.day-construction-pill {
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  color: #fef08a;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+}
+
+.day-today-pill {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.32));
+  border: 1px solid rgba(125, 211, 252, 0.72);
+  color: #e0f2fe;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.38);
+}
+
+.day-portal.is-today {
+  border-color: rgba(125, 211, 252, 0.85);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.68),
+    0 0 28px rgba(56, 189, 248, 0.38),
+    inset 0 0 22px rgba(56, 189, 248, 0.16);
+}
+
+/* ================= ARMONÍA VISUAL DEL CALENDARIO PARA TEMA THOR (ASGARD) ================= */
+body[data-index-theme="thor"] .header-cameo {
+  border-color: rgba(250, 204, 21, 0.76);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(96, 165, 250, 0.42),
+    0 0 42px rgba(245, 158, 11, 0.3);
+}
+
+body[data-index-theme="thor"] .calendar-eyebrow {
+  color: #fde047;
+  text-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+}
+
+body[data-index-theme="thor"] .calendar-title {
+  background: linear-gradient(120deg, #ffffff 18%, #93c5fd 55%, #fde047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body[data-index-theme="thor"] .calendar-coupons-trigger {
+  border-color: rgba(250, 204, 21, 0.52);
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.32), rgba(245, 158, 11, 0.24));
+}
+
+body[data-index-theme="thor"] .calendar-coupons-trigger:hover {
+  border-color: #fde047;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.38);
+}
+
+body[data-index-theme="thor"] .day-portal:not(.is-locked):not(.is-construction):not(.birthday-special) {
+  background: linear-gradient(165deg, rgba(12, 28, 64, 0.84), rgba(5, 11, 26, 0.95));
+  border-color: rgba(96, 165, 250, 0.5);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 0 20px rgba(56, 189, 248, 0.14);
+}
+
+body[data-index-theme="thor"] .day-portal:not(.is-locked):not(.is-construction):not(.birthday-special):nth-child(even) {
+  border-color: rgba(250, 204, 21, 0.48);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(254, 240, 138, 0.18),
+    inset 0 0 20px rgba(245, 158, 11, 0.12);
+}
+
+body[data-index-theme="thor"] .day-portal:not(.is-locked):not(.is-construction)::before {
+  border-color: rgba(96, 165, 250, 0.32);
+}
+
+body[data-index-theme="thor"] .day-portal:not(.is-locked):not(.is-construction):nth-child(even)::before {
+  border-color: rgba(250, 204, 21, 0.32);
+}
+
+body[data-index-theme="thor"] .day-portal:not(.is-locked):not(.is-construction) .day-symbol {
+  color: #93c5fd;
+  text-shadow: 0 0 12px rgba(96, 165, 250, 0.75);
+}
+
+body[data-index-theme="thor"] .day-portal:not(.is-locked):not(.is-construction):nth-child(even) .day-symbol {
+  color: #fde047;
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
+}
+
+body[data-index-theme="thor"] .day-portal:not(.is-locked):not(.is-construction):hover {
+  border-color: #fde047;
+  box-shadow:
+    0 20px 38px rgba(0, 0, 0, 0.74),
+    0 0 26px rgba(96, 165, 250, 0.48),
+    0 0 42px rgba(245, 158, 11, 0.28);
+}
+
+body[data-index-theme="thor"] .day-portal.is-today {
+  border-color: #fde047;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.72),
+    0 0 30px rgba(250, 204, 21, 0.42),
+    0 0 18px rgba(96, 165, 250, 0.38);
+}
+
+body[data-index-theme="thor"] .day-today-pill {
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.42), rgba(245, 158, 11, 0.42));
+  border-color: rgba(250, 204, 21, 0.78);
+  color: #fef9c3;
+}
+
+body[data-index-theme="thor"] .day-portal.is-locked:hover {
+  border-color: rgba(250, 204, 21, 0.58);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68), 0 0 24px rgba(96, 165, 250, 0.3);
+}
+
+body[data-index-theme="thor"] .advent-lock-card {
+  border-color: rgba(250, 204, 21, 0.6);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.8),
+    0 0 36px rgba(96, 165, 250, 0.28),
+    0 0 22px rgba(245, 158, 11, 0.2);
+}
+
+body[data-index-theme="thor"] .lock-unit {
+  border-color: rgba(250, 204, 21, 0.36);
+}
+
+@media (max-width: 520px) {
+  .day-construction-pill,
+  .day-today-pill {
+    top: 7px;
+    font-size: 0.52rem;
+    padding: 2px 7px;
+  }
 }
 
 .advent-lock-modal {
