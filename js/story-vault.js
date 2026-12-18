@@ -220,16 +220,41 @@ function hasCloudConfigured() {
   return CLOUD_API_URL && CLOUD_API_URL.startsWith('https://script.google.com/');
 }
 
+function normalizeDayKey(rawKey) {
+  const k = String(rawKey || '').trim();
+  if (!k) return '';
+  if (Object.prototype.hasOwnProperty.call(STORY_QUESTIONS, k)) return k;
+  const lower = k.toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(STORY_QUESTIONS, lower)) return lower;
+  // Google Sheets suele auto-convertir 'nov-28', 'nov-29', 'nov-30' en objetos Date
+  const novMatch =
+    k.match(/\bNov\s+(28|29|30)\b/i) ||
+    k.match(/^\d{4}-11-(28|29|30)(?:T|$)/) ||
+    k.match(/^(28|29|30)\/11\/\d{4}/);
+  if (novMatch) return `nov-${novMatch[1]}`;
+  return k;
+}
+
+function normalizeAnswersMap(rawMap) {
+  const clean = {};
+  Object.entries(rawMap || {}).forEach(([rawKey, val]) => {
+    const key = normalizeDayKey(rawKey);
+    if (!key || !val) return;
+    clean[key] = val;
+  });
+  return clean;
+}
+
 function getLocalAnswers() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    return normalizeAnswersMap(JSON.parse(localStorage.getItem(STORAGE_KEY)) || {});
   } catch {
     return {};
   }
 }
 
 function setLocalAnswers(data) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizeAnswersMap(data)));
 }
 
 async function fetchAllAnswers() {
@@ -238,7 +263,7 @@ async function fetchAllAnswers() {
 
   try {
     const res = await fetch(CLOUD_API_URL);
-    const cloudData = await res.json();
+    const cloudData = normalizeAnswersMap(await res.json());
     const merged = { ...localData, ...cloudData };
     setLocalAnswers(merged);
     return merged;
