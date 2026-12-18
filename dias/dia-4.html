@@ -2072,6 +2072,22 @@
         } catch (e) {}
       }
 
+      function formatIgTimestamp(raw) {
+        const str = String(raw || '').trim();
+        if (!str) return '';
+        if (/GMT|00:00:00|T\d{2}:\d{2}/i.test(str)) {
+          const parsed = new Date(str);
+          if (!Number.isNaN(parsed.getTime())) {
+            return parsed.toLocaleDateString('es-CO', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+            });
+          }
+        }
+        return str;
+      }
+
       function formatLikedByHtml(inter) {
         const list = Array.isArray(inter.likedBy) ? inter.likedBy.filter(Boolean) : [];
         if (list.length >= 2) {
@@ -2155,7 +2171,7 @@
               ${post.hashtags ? `<span class="hashtag"> ${post.hashtags}</span>` : ''}
             </div>
 
-            <span class="ig-timestamp">${post.createdAt || ''}</span>
+            <span class="ig-timestamp">${formatIgTimestamp(post.createdAt)}</span>
 
             <div class="ig-comments-box"></div>
 
@@ -2330,7 +2346,12 @@
           e.preventDefault();
           const txt = input.value.trim();
           if (!txt) return;
-          inter.comments.push({ author: igState.commentAuthor, text: txt, liked: false });
+          inter.comments.push({
+            author: igState.commentAuthor,
+            text: txt,
+            liked: false,
+            createdAt: new Date().toISOString()
+          });
           input.value = '';
           renderComments();
           pushActivity(`${igState.commentAuthor} comentó: "${txt}"`);
@@ -2484,7 +2505,7 @@
             .map((p) => ({
               url: p.mediaUrl,
               caption: p.caption || 'Recuerdo compartido ✨',
-              date: p.createdAt || 'Reciente'
+              date: formatIgTimestamp(p.createdAt) || 'Reciente'
             }));
         } else {
           const matching = STATIC_REPO_POSTS.filter(p => p.highlight === highlightObj.id && p.mediaType === 'repo-image');

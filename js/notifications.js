@@ -516,20 +516,31 @@
     showToastMessage(msg, 600);
   }
 
-  // Sincroniza automáticamente las publicaciones subidas al Instagram Privado (Día 4)
+  function shortHash(str) {
+    let h = 0;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    }
+    return Math.abs(h).toString(36);
+  }
+
+  // Sincroniza automáticamente fotos, comentarios y nota del Instagram Privado (Día 4)
   async function checkCloudInstagramUpdates() {
     if (!CLOUD_URL || !CLOUD_URL.startsWith('https://script.google.com/')) return;
     try {
       const res = await fetch(`${CLOUD_URL}?action=getInsta&t=${Date.now()}`);
       const data = await res.json();
       const posts = Array.isArray(data?.posts) ? data.posts : Array.isArray(data) ? data : [];
-      if (posts.length === 0) return;
+      const interactions = data && typeof data.interactions === 'object' ? data.interactions : {};
+      const profile = data && typeof data.profile === 'object' ? data.profile : {};
 
       const readSet = getReadSet();
-      const recentPosts = posts.slice(0, 5);
       let addedNew = false;
       let newlyUnreadIg = 0;
 
+      // 1. Publicaciones nuevas (fotos / videos)
+      const recentPosts = posts.slice(0, 5);
       recentPosts.forEach((post, idx) => {
         const postId = post.id || post.postId || post.timestamp;
         if (!postId) return;
@@ -537,6 +548,7 @@
         const cloudNotifId = `ig-cloud-${postId}`;
         if (!allNotifications.some((n) => n.id === cloudNotifId)) {
           const isVideo = post.mediaType === 'drive-video' || post.mediaType === 'local-video';
+          const byWho = post.author ? ` (${post.author})` : '';
           allNotifications.push({
             id: cloudNotifId,
             _rawDate: post.createdAt || new Date().toISOString(),
@@ -544,8 +556,8 @@
             _baseOrder: idx,
             category: 'instagram',
             title: isVideo
-              ? 'Nuevo video en nuestro Instagram 🎬'
-              : 'Nueva foto en nuestro Instagram 📸',
+              ? `Nuevo video en nuestro Instagram${byWho} 🎬`
+              : `Nueva foto en nuestro Instagram${byWho} 📸`,
             message: post.caption
               ? `“${String(post.caption).slice(0, 95)}” — Entra al Día 4 para verla.`
               : 'Hay una publicación recién subida en el perfil privado del Día 4.',
@@ -558,6 +570,71 @@
         }
       });
 
+      // 2. Comentarios recientes en el Instagram Privado
+      const postLabelMap = {};
+      posts.forEach((p) => {
+        if (p && p.id) postLabelMap[p.id] = p.caption ? String(p.caption).slice(0, 32) : 'un recuerdo';
+      });
+
+      const collectedComments = [];
+      Object.keys(interactions).forEach((pid) => {
+        const list = Array.isArray(interactions[pid]?.comments) ? interactions[pid].comments : [];
+        list.forEach((c, cIdx) => {
+          const txt = String(c?.text || '').trim();
+          if (!txt) return;
+          collectedComments.push({
+            pid,
+            cIdx,
+            author: String(c?.author || 'Alguien').trim(),
+            text: txt,
+            createdAt: c?.createdAt || ''
+          });
+        });
+      });
+
+      collectedComments.slice(-5).reverse().forEach((cm, idx) => {
+        const notifId = `ig-comment-${cm.pid}-${cm.cIdx}-${shortHash(cm.author + ':' + cm.text)}`;
+        if (!allNotifications.some((n) => n.id === notifId)) {
+          const postTitle = postLabelMap[cm.pid] ? ` en “${postLabelMap[cm.pid]}”` : '';
+          allNotifications.push({
+            id: notifId,
+            _rawDate: cm.createdAt || new Date().toISOString(),
+            _isCloudIg: true,
+            _baseOrder: idx,
+            category: 'instagram',
+            title: `💬 ${cm.author} comentó en Instagram`,
+            message: `“${cm.text.slice(0, 95)}”${postTitle} — Entra al Día 4 para responder.`,
+            link: 'dias/dia-4.html',
+            linkText: 'Ver comentario →',
+            highlightDay: '4'
+          });
+          addedNew = true;
+          if (!readSet.has(notifId)) newlyUnreadIg += 1;
+        }
+      });
+
+      // 3. Nota actualizada arriba del avatar
+      const cloudNote = String(profile.note || '').trim();
+      if (cloudNote && cloudNote !== '¿Qué antojo sale hoy? 🍟✨') {
+        const noteId = `ig-note-${shortHash(cloudNote)}`;
+        if (!allNotifications.some((n) => n.id === noteId)) {
+          allNotifications.push({
+            id: noteId,
+            _rawDate: new Date().toISOString(),
+            _isCloudIg: true,
+            _baseOrder: 0,
+            category: 'instagram',
+            title: '💭 Nueva nota en nuestro Instagram',
+            message: `“${cloudNote}” — Entra al Día 4 para verla o responderla.`,
+            link: 'dias/dia-4.html',
+            linkText: 'Ver nota →',
+            highlightDay: '4'
+          });
+          addedNew = true;
+          if (!readSet.has(noteId)) newlyUnreadIg += 1;
+        }
+      }
+
       if (addedNew) {
         refreshNotificationUI();
         if (!toastAlreadyShown) {
@@ -565,8 +642,8 @@
         } else if (newlyUnreadIg > 0) {
           showToastMessage(
             newlyUnreadIg === 1
-              ? 'Nueva publicación en nuestro Instagram 📸'
-              : `${newlyUnreadIg} nuevas publicaciones en Instagram 📸`,
+              ? 'Nueva actividad en nuestro Instagram 📸'
+              : `${newlyUnreadIg} novedades en nuestro Instagram 📸`,
             300
           );
         }

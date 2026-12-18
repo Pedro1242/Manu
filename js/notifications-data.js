@@ -19,7 +19,7 @@ window.CALENDAR_NOTIFICATIONS = [
     id: 'notif-2026-12-17-dia4-ig-v2',
     category: 'instagram',
     title: '¡Nuestro Instagram Privado mejorado en el Día 4! 📸✨',
-    message: 'Ahora la nota, ubicaciones, favoritos y reacciones a historias se sincronizan en vivo; además tiene doble toque ❤️ en celular, visor en pantalla completa, historias pausables y botón de actualizar.',
+    message: 'Ahora puedes entrar como Manu o Pedro (likes individuales y "Publicado por..."), la nota, ubicaciones y comentarios se sincronizan en vivo, y tiene doble toque ❤️, visor completo e historias pausables.',
     link: 'dias/dia-4.html',
     linkText: 'Abrir Instagram →',
     highlightDay: '4'
@@ -37,7 +37,7 @@ window.CALENDAR_NOTIFICATIONS = [
     id: 'notif-2026-12-17-dia13-gp-v2',
     category: 'mejora',
     title: '¡Gran Premio F1 renovado en el Día 13! 🏎️🔥',
-    message: 'Nuevo circuito nocturno con curvas, cámara dinámica siguiendo tu monoplaza, mini-mapa, rebufo, zona DRS verde, Pit Stop interactivo de 1.9s y 3 niveles de dificultad.',
+    message: 'Transición cinemática de 5s con la foto de tu escudería, circuito nocturno con curvas, cámara dinámica siguiendo tu auto, mini-mapa, rebufo, zona DRS verde, Pit Stop interactivo de 1.9s y 3 dificultades.',
     link: 'dias/dia-13.html',
     linkText: 'Probar nuevo GP →',
     highlightDay: '13'
