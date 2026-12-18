@@ -8,6 +8,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-17-dia13-gp-v2',
+    category: 'mejora',
+    title: '¡Gran Premio F1 renovado en el Día 13! 🏎️🔥',
+    message: 'Nuevo circuito nocturno con curvas, cámara dinámica siguiendo tu monoplaza, mini-mapa, rebufo, zona DRS verde, Pit Stop interactivo de 1.9s y 3 niveles de dificultad.',
+    link: 'dias/dia-13.html',
+    linkText: 'Probar nuevo GP →',
+    highlightDay: '13'
+  },
+  {
     id: 'notif-2026-12-15-dia15',
     category: 'dia',
     title: '¡Especial Supernatural en el Día 15! 🔥🪽',

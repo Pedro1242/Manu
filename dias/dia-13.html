@@ -600,6 +600,130 @@
     }
 
     /* ================= JUEGO GRAN PREMIO EN CANVAS ================= */
+    .gp-toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .gp-diff-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .gp-diff-pill,
+    .gp-cam-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.82);
+      color: #cbd5e1;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .gp-diff-pill.active {
+      border-color: var(--f1-gold);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(239, 68, 68, 0.22));
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.25);
+    }
+
+    .gp-cam-btn {
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    .gp-cam-btn:hover {
+      background: rgba(14, 116, 144, 0.35);
+      color: #ffffff;
+    }
+
+    .gp-tap-gas-btn.holding {
+      transform: scale(0.97);
+      filter: brightness(1.18);
+      box-shadow: 0 0 28px var(--f1-glow), inset 0 0 18px rgba(255, 255, 255, 0.22);
+    }
+
+    .gp-pit-timing-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      background: rgba(4, 9, 22, 0.74);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .gp-pit-timing-overlay.active {
+      display: flex;
+    }
+
+    .gp-pit-timing-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fcd34d;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .gp-pit-bar-track {
+      position: relative;
+      width: min(320px, 88%);
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .gp-pit-bar-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 38%;
+      width: 24%;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.45), rgba(52, 211, 153, 0.95), rgba(16, 185, 129, 0.45));
+      border-left: 2px solid #6ee7b7;
+      border-right: 2px solid #6ee7b7;
+    }
+
+    .gp-pit-bar-needle {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: 0%;
+      width: 8px;
+      margin-left: -4px;
+      border-radius: 4px;
+      background: #ffffff;
+      box-shadow: 0 0 12px #ffffff, 0 0 18px #38bdf8;
+    }
+
+    .gp-pit-timing-sub {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
     .gp-hud-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
@@ -1213,6 +1337,17 @@
       }
 
       /* Actividad 01: Gran Premio cabe completo en 1 pantalla */
+      .gp-toolbar-row {
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .gp-diff-pill,
+      .gp-cam-btn {
+        padding: 5px 9px;
+        font-size: 0.64rem;
+      }
+
       .gp-hud-bar {
         display: flex;
         flex-wrap: wrap;
@@ -1221,42 +1356,41 @@
         margin-bottom: 8px;
       }
 
-      .gp-hud-box {
+      .hud-stat-box {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 5px;
-        padding: 5px 8px;
+        padding: 5px 9px;
         border-radius: 999px;
         flex: 0 1 auto;
       }
 
-      .gp-hud-label {
-        font-size: 0.56rem;
+      .hud-stat-label {
+        font-size: 0.58rem;
         letter-spacing: 0.03em;
         margin-bottom: 0;
         white-space: nowrap;
       }
 
-      .gp-hud-val {
+      .hud-stat-val {
         font-size: 0.74rem;
         white-space: nowrap;
       }
 
       #gpRaceCanvas {
-        height: 220px;
+        height: 245px;
         border-radius: 14px;
       }
 
-      .gp-engineer-banner {
-        margin: 8px 0;
+      .gp-race-engineer-banner {
+        margin-top: 8px;
         padding: 8px 10px;
         font-size: 0.77rem;
-        min-height: 36px;
         border-radius: 10px;
       }
 
-      .gp-controls-bar {
+      .gp-controls-main {
         flex-direction: column;
         gap: 8px;
         margin-top: 8px;
@@ -1496,13 +1630,22 @@
       </div>
     </header>
 
-    <!-- ACTIVIDAD 01: JUEGO DE CARRERA EN PISTA CIRCULAR POR TOQUES -->
+    <!-- ACTIVIDAD 01: GRAN PREMIO DEL INFINITO F1 (CÁMARA DINÁMICA + CURVAS + REBUFO + DRS + PIT STOP) -->
     <section class="f1-activity-card" aria-label="Gran Premio del Infinito">
-      <span class="activity-eyebrow">Actividad 01 • Circuito en Vivo</span>
-      <h2 class="activity-heading">Gran Premio del Infinito (Toca para Acelerar)</h2>
+      <span class="activity-eyebrow">Actividad 01 • Circuito Nocturno F1</span>
+      <h2 class="activity-heading">Gran Premio del Infinito</h2>
       <p class="activity-desc">
-        Toca repetidamente la pista o el botón <strong>⚡ Acelerar</strong> para subir revoluciones. Los <strong>adelantamientos son automáticos</strong> cuando superas la velocidad de tus rivales; activa <strong>🚀 DRS</strong> en recta y entra a <strong>🔧 Pits</strong> cuando tus llantas bajen del 45%.
+        <strong>Mantén pulsado ⚡ Acelerar</strong> (o la pista / Espacio) en rectas, <strong>suelta un instante en las curvas ámbar</strong> para salir volando y cuidar llantas, aprovecha el <strong>💨 Rebufo</strong> detrás de rivales, abre <strong>🚀 DRS</strong> en la recta verde y clava tu <strong>🔧 Pit Stop</strong>.
       </p>
+
+      <div class="gp-toolbar-row">
+        <div class="gp-diff-group" id="gpDifficultyGroup" role="group" aria-label="Nivel de carrera">
+          <button type="button" class="gp-diff-pill" data-diff="relaxed">🟢 Relajado</button>
+          <button type="button" class="gp-diff-pill active" data-diff="competitive">🟡 Competitivo</button>
+          <button type="button" class="gp-diff-pill" data-diff="max">🔴 Modo Max</button>
+        </div>
+        <button type="button" class="gp-cam-btn" id="gpCamToggleBtn">🎥 Cámara: Seguimiento</button>
+      </div>
 
       <div class="gp-hud-bar">
         <div class="hud-stat-box">
@@ -1518,8 +1661,8 @@
           <span class="hud-stat-val" id="hudSpeed">0 km/h</span>
         </div>
         <div class="hud-stat-box">
-          <span class="hud-stat-label">Neumáticos</span>
-          <span class="hud-stat-val" id="hudTires">100% 🔴</span>
+          <span class="hud-stat-label">Llantas</span>
+          <span class="hud-stat-val" id="hudTires">100% 🟢</span>
         </div>
         <div class="hud-stat-box">
           <span class="hud-stat-label">Sobrepasos</span>
@@ -1529,17 +1672,25 @@
 
       <div class="gp-canvas-wrap">
         <canvas id="gpRaceCanvas"></canvas>
+        <div class="gp-pit-timing-overlay" id="gpPitTimingOverlay">
+          <div class="gp-pit-timing-title">🔧 BOX, BOX! Toca en la zona verde</div>
+          <div class="gp-pit-bar-track">
+            <div class="gp-pit-bar-zone"></div>
+            <div class="gp-pit-bar-needle" id="gpPitNeedle"></div>
+          </div>
+          <div class="gp-pit-timing-sub" id="gpPitTimingSub">Toca aquí para clavar un Pit Stop récord de 1.9s ⚡</div>
+        </div>
       </div>
 
       <div class="gp-race-engineer-banner">
-        <span id="gpEngineerMsg">📻 Ingeniero: Toca la pista o "Acelerar" para arrancar la carrera de 4 vueltas.</span>
+        <span id="gpEngineerMsg">📻 Ingeniero: Mantén ⚡ Acelerar para iniciar el semáforo de salida (4 vueltas).</span>
         <button type="button" class="switch-driver-btn" id="gpRestartBtn" style="padding:5px 12px;font-size:0.76rem;">
           🔄 Reiniciar GP
         </button>
       </div>
 
       <div class="gp-controls-main">
-        <button type="button" class="gp-ctrl-btn gp-tap-gas-btn" id="gpTapGasBtn">⚡ TOCA PARA ACELERAR</button>
+        <button type="button" class="gp-ctrl-btn gp-tap-gas-btn" id="gpTapGasBtn">⚡ MANTÉN PARA ACELERAR</button>
       </div>
 
       <div class="gp-tactical-row">
@@ -2397,6 +2548,9 @@
         `;
 
         renderDriverTrivia(d);
+        if (typeof resetGpRace === 'function' && (!gpState || gpState.phase === 'ready')) {
+          resetGpRace();
+        }
       }
 
       /* ================= RENDER FILTROS Y SELECTOR DE 22 PILOTOS ================= */
@@ -2626,7 +2780,7 @@
         launchOverlay.classList.remove('hidden-overlay');
       });
 
-      /* ================= ACTIVIDAD 01: GRAN PREMIO CON ADELANTAMIENTOS AUTOMÁTICOS ================= */
+      /* ================= ACTIVIDAD 01: GRAN PREMIO DEL INFINITO F1 (CÁMARA DINÁMICA + CURVAS + REBUFO + DRS + PIT) ================= */
       const gpCanvas = document.getElementById('gpRaceCanvas');
       const hudPos = document.getElementById('hudPos');
       const hudLap = document.getElementById('hudLap');
@@ -2636,124 +2790,403 @@
       const gpEngineerMsg = document.getElementById('gpEngineerMsg');
       const gpDrsBtn = document.getElementById('gpDrsBtn');
       const gpPitBtn = document.getElementById('gpPitBtn');
+      const gpTapGasBtn = document.getElementById('gpTapGasBtn');
+      const gpCamToggleBtn = document.getElementById('gpCamToggleBtn');
+      const gpDifficultyGroup = document.getElementById('gpDifficultyGroup');
+      const gpPitTimingOverlay = document.getElementById('gpPitTimingOverlay');
+      const gpPitNeedle = document.getElementById('gpPitNeedle');
+      const gpPitTimingSub = document.getElementById('gpPitTimingSub');
 
       const TOTAL_LAPS = 4;
+      const GP_DIFFICULTIES = {
+        relaxed: { label: 'Relajado', rivalMult: 0.86, cornerWear: 1.25 },
+        competitive: { label: 'Competitivo', rivalMult: 0.99, cornerWear: 1.6 },
+        max: { label: 'Modo Max', rivalMult: 1.11, cornerWear: 1.9 }
+      };
+
+      /* Arquitectura lista para agregar más circuitos en el futuro */
+      const CIRCUITS_DATA = {
+        infinito: {
+          id: 'infinito',
+          name: 'Circuito del Infinito • GP Nocturno',
+          worldW: 1200,
+          worldH: 720,
+          trackWidth: 78,
+          laneStep: 21,
+          drsZones: [
+            [0.90, 1.0],
+            [0.0, 0.14],
+            [0.48, 0.63]
+          ],
+          points: [
+            { x: 340, y: 125 },
+            { x: 640, y: 120 },
+            { x: 930, y: 132 },
+            { x: 1065, y: 215 },
+            { x: 1055, y: 365 },
+            { x: 925, y: 445 },
+            { x: 830, y: 540 },
+            { x: 660, y: 600 },
+            { x: 400, y: 590 },
+            { x: 195, y: 525 },
+            { x: 135, y: 375 },
+            { x: 175, y: 205 }
+          ]
+        }
+      };
+
+      function buildCircuitLut(circuit) {
+        const pts = circuit.points;
+        const n = pts.length;
+        const raw = [];
+        const stepsPerSeg = 34;
+
+        for (let i = 0; i < n; i++) {
+          const p0 = pts[(i - 1 + n) % n];
+          const p1 = pts[i];
+          const p2 = pts[(i + 1) % n];
+          const p3 = pts[(i + 2) % n];
+          for (let s = 0; s < stepsPerSeg; s++) {
+            const t = s / stepsPerSeg;
+            const t2 = t * t;
+            const t3 = t2 * t;
+            const x = 0.5 * (
+              (2 * p1.x) +
+              (-p0.x + p2.x) * t +
+              (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 +
+              (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3
+            );
+            const y = 0.5 * (
+              (2 * p1.y) +
+              (-p0.y + p2.y) * t +
+              (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 +
+              (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3
+            );
+            raw.push({ x, y });
+          }
+        }
+
+        const cumLen = [0];
+        for (let i = 1; i <= raw.length; i++) {
+          const a = raw[i - 1];
+          const b = raw[i % raw.length];
+          cumLen.push(cumLen[i - 1] + Math.hypot(b.x - a.x, b.y - a.y));
+        }
+        const totalLen = cumLen[cumLen.length - 1];
+        const sampleCount = 320;
+        const samples = [];
+        let cursor = 0;
+
+        for (let i = 0; i < sampleCount; i++) {
+          const targetDist = (i / sampleCount) * totalLen;
+          while (cursor < raw.length - 1 && cumLen[cursor + 1] < targetDist) cursor++;
+          const segLen = Math.max(0.0001, cumLen[cursor + 1] - cumLen[cursor]);
+          const frac = (targetDist - cumLen[cursor]) / segLen;
+          const a = raw[cursor];
+          const b = raw[(cursor + 1) % raw.length];
+          samples.push({
+            x: a.x + (b.x - a.x) * frac,
+            y: a.y + (b.y - a.y) * frac
+          });
+        }
+
+        for (let i = 0; i < sampleCount; i++) {
+          const prev = samples[(i - 2 + sampleCount) % sampleCount];
+          const next = samples[(i + 2) % sampleCount];
+          const dx = next.x - prev.x;
+          const dy = next.y - prev.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const tx = dx / len;
+          const ty = dy / len;
+          samples[i].tx = tx;
+          samples[i].ty = ty;
+          samples[i].nx = -ty;
+          samples[i].ny = tx;
+          samples[i].angle = Math.atan2(ty, tx);
+        }
+
+        for (let i = 0; i < sampleCount; i++) {
+          const prev = samples[(i - 5 + sampleCount) % sampleCount];
+          const next = samples[(i + 5) % sampleCount];
+          let dAng = next.angle - prev.angle;
+          while (dAng > Math.PI) dAng -= Math.PI * 2;
+          while (dAng < -Math.PI) dAng += Math.PI * 2;
+          const curv = Math.abs(dAng);
+          const u = i / sampleCount;
+          const inDrs = circuit.drsZones.some(([a, b]) => u >= a && u <= b);
+          samples[i].curvature = curv;
+          samples[i].isCorner = curv > 0.25 && !inDrs;
+          samples[i].isDrs = inDrs;
+        }
+
+        return { ...circuit, samples, sampleCount, totalLen };
+      }
+
+      const activeCircuit = buildCircuitLut(CIRCUITS_DATA.infinito);
+
+      function sampleCircuit(progress, laneFloat = 1) {
+        const u = ((progress % 1) + 1) % 1;
+        const fIdx = u * activeCircuit.sampleCount;
+        const i0 = Math.floor(fIdx) % activeCircuit.sampleCount;
+        const i1 = (i0 + 1) % activeCircuit.sampleCount;
+        const frac = fIdx - Math.floor(fIdx);
+        const s0 = activeCircuit.samples[i0];
+        const s1 = activeCircuit.samples[i1];
+
+        let dAng = s1.angle - s0.angle;
+        while (dAng > Math.PI) dAng -= Math.PI * 2;
+        while (dAng < -Math.PI) dAng += Math.PI * 2;
+
+        const laneOffset = (laneFloat - 1) * activeCircuit.laneStep;
+        const nx = s0.nx + (s1.nx - s0.nx) * frac;
+        const ny = s0.ny + (s1.ny - s0.ny) * frac;
+
+        return {
+          x: s0.x + (s1.x - s0.x) * frac + nx * laneOffset,
+          y: s0.y + (s1.y - s0.y) * frac + ny * laneOffset,
+          angle: s0.angle + dAng * frac,
+          isCorner: s0.isCorner,
+          isDrs: s0.isDrs,
+          curvature: s0.curvature
+        };
+      }
+
+      let activeDifficulty = 'competitive';
+      let cameraMode = 'follow';
       let gpState = null;
+
+      function pickRivalsForPlayer(playerId) {
+        const preferred = ['verstappen', 'leclerc', 'norris', 'hamilton', 'russell', 'alonso', 'piastri', 'sainz'];
+        const chosenIds = preferred.filter((id) => id !== playerId).slice(0, 5);
+        const baseSpeeds = [0.106, 0.102, 0.098, 0.094, 0.090];
+        const startOffsets = [0.068, 0.054, 0.041, 0.028, 0.016];
+        const lanes = [0, 2, 1, 0, 2];
+        const pitLaps = [2.25, 2.55, 2.8, 1.95, 2.4];
+
+        return chosenIds.map((id, idx) => {
+          const d = DRIVERS_MAP[id] || DRIVERS_LIST[idx];
+          const shortCode = d.name.split(' ').pop().slice(0, 3).toUpperCase();
+          return {
+            id: d.id,
+            name: shortCode,
+            color: d.carColor,
+            stripe: d.carStripe,
+            lane: lanes[idx],
+            totalDist: startOffsets[idx],
+            baseSpeed: baseSpeeds[idx],
+            pitAtLap: pitLaps[idx],
+            pitted: false,
+            pitTimer: 0
+          };
+        });
+      }
+
+      function spawnGpFloatingText(x, y, text, color = '#fde047') {
+        if (!gpState) return;
+        gpState.floatingTexts.push({ x, y, text, color, life: 1.25, maxLife: 1.25 });
+      }
+
+      function spawnGpParticle(x, y, vx, vy, color, size, life) {
+        if (!gpState || gpState.particles.length > 140) return;
+        gpState.particles.push({ x, y, vx, vy, color, size, life, maxLife: life });
+      }
 
       function resetGpRace() {
         const driver = DRIVERS_MAP[selectedDriverKey] || DRIVERS_MAP.verstappen;
+        const startPt = sampleCircuit(0.005, 1);
         gpState = {
-          started: false,
-          finished: false,
-          playerProgress: 0.02,
+          phase: 'ready', // 'ready' | 'countdown' | 'racing' | 'finished'
+          countdownTimer: 0,
+          countdownLastSec: 4,
+          playerProgress: 0.005,
           playerLap: 1,
           targetLane: 1,
           visualLane: 1,
           playerSpeed: 0,
           tireHealth: 100,
-          drsCharge: 40,
+          drsCharge: 45,
           drsActiveTimer: 0,
+          drsMaxPower: false,
+          cornerBoostTimer: 0,
+          releasedInCorner: false,
+          wasInCorner: false,
+          inSlipstream: false,
+          slipstreamNotifyCooldown: 0,
           inPitTimer: 0,
+          pitChallengeActive: false,
+          pitNeedlePos: 0,
+          pitNeedleDir: 1,
+          pitStopsDone: 0,
+          isHoldingGas: false,
+          tapHoldTimer: 0,
           overtakes: 0,
           lastRank: 6,
-          recentTaps: [],
-          rivals: [
-            { name: 'LEC', color: '#ef4444', lane: 0, totalDist: 0.15, baseSpeed: 0.104 },
-            { name: 'NOR', color: '#f97316', lane: 2, totalDist: 0.12, baseSpeed: 0.101 },
-            { name: 'RUS', color: '#2dd4bf', lane: 1, totalDist: 0.09, baseSpeed: 0.098 },
-            { name: 'ALO', color: '#10b981', lane: 0, totalDist: 0.065, baseSpeed: 0.095 },
-            { name: 'PER', color: '#fbbf24', lane: 2, totalDist: 0.045, baseSpeed: 0.092 }
-          ],
+          rivals: pickRivalsForPlayer(driver.id),
           driverColor: driver.carColor,
           driverStripe: driver.carStripe,
-          driverTag: driver.number
+          driverTag: driver.number,
+          driverName: driver.name,
+          camX: startPt.x,
+          camY: startPt.y,
+          camZoom: 1.55,
+          particles: [],
+          floatingTexts: [],
+          confetti: []
         };
-        gpEngineerMsg.textContent = '📻 Ingeniero: Toca la pista o "⚡ Toca para acelerar". ¡Los adelantamientos son automáticos!';
+        gpPitTimingOverlay.classList.remove('active');
+        gpTapGasBtn.classList.remove('holding');
+        gpEngineerMsg.textContent = `📻 Ingeniero: ${activeCircuit.name}. Mantén ⚡ Acelerar para la largada (${GP_DIFFICULTIES[activeDifficulty].label}).`;
       }
 
       resetGpRace();
 
-      function registerPlayerTapAcceleration() {
-        if (!gpState || gpState.finished) return;
+      function startGasInput() {
+        if (!gpState || gpState.phase === 'finished') return;
         ensureBgMusicPlays();
 
         const driver = DRIVERS_MAP[selectedDriverKey] || DRIVERS_MAP.verstappen;
         gpState.driverColor = driver.carColor;
         gpState.driverStripe = driver.carStripe;
         gpState.driverTag = driver.number;
+        gpState.driverName = driver.name;
 
-        if (!gpState.started) {
-          gpState.started = true;
-          gpEngineerMsg.textContent = '📻 Ingeniero: ¡Gran salida! Acelera con ritmo, el auto buscará hueco automático al rebasar.';
+        if (gpState.phase === 'ready') {
+          gpState.phase = 'countdown';
+          gpState.countdownTimer = 2.1;
+          gpState.countdownLastSec = 4;
+          gpEngineerMsg.textContent = '🚦 ¡Motores en marcha! Prepárate para la salida...';
         }
 
-        if (gpState.inPitTimer > 0) return;
-
-        const now = performance.now();
-        gpState.recentTaps.push(now);
-        gpState.recentTaps = gpState.recentTaps.filter((t) => now - t < 2000);
-
-        const tireFactor = 0.58 + 0.42 * (gpState.tireHealth / 100);
-        const impulse = 0.027 * tireFactor;
-        const maxCap = gpState.drsActiveTimer > 0 ? 0.225 : 0.18;
-        gpState.playerSpeed = Math.min(maxCap, gpState.playerSpeed + impulse);
-        gpState.drsCharge = Math.min(100, gpState.drsCharge + 4.8);
+        gpState.isHoldingGas = true;
+        gpState.tapHoldTimer = 0.28;
+        gpTapGasBtn.classList.add('holding');
       }
 
-      const gpTapGasBtn = document.getElementById('gpTapGasBtn');
+      function stopGasInput() {
+        if (!gpState) return;
+        gpState.isHoldingGas = false;
+        gpTapGasBtn.classList.remove('holding');
+      }
+
       gpTapGasBtn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        registerPlayerTapAcceleration();
+        startGasInput();
       });
-      document.getElementById('gpRestartBtn').addEventListener('click', resetGpRace);
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => {
+        gpTapGasBtn.addEventListener(ev, stopGasInput);
+      });
 
       gpCanvas.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        registerPlayerTapAcceleration();
+        startGasInput();
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => {
+        gpCanvas.addEventListener(ev, stopGasInput);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !e.repeat && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+          const rect = gpCanvas.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            e.preventDefault();
+            if (gpState && gpState.pitChallengeActive) {
+              resolvePitStopChallenge();
+            } else {
+              startGasInput();
+            }
+          }
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') stopGasInput();
+      });
+
+      document.getElementById('gpRestartBtn').addEventListener('click', resetGpRace);
+
+      gpDifficultyGroup.querySelectorAll('.gp-diff-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          gpDifficultyGroup.querySelectorAll('.gp-diff-pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeDifficulty = pill.dataset.diff || 'competitive';
+          resetGpRace();
+        });
+      });
+
+      gpCamToggleBtn.addEventListener('click', () => {
+        cameraMode = cameraMode === 'follow' ? 'overview' : 'follow';
+        gpCamToggleBtn.textContent = cameraMode === 'follow'
+          ? '🎥 Cámara: Seguimiento'
+          : '🗺️ Vista: Circuito Completo';
       });
 
       gpDrsBtn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        if (!gpState || gpState.finished || gpState.inPitTimer > 0) return;
+        if (!gpState || gpState.phase !== 'racing' || gpState.inPitTimer > 0 || gpState.pitChallengeActive) return;
         if (gpState.drsCharge >= 100 && gpState.drsActiveTimer <= 0) {
+          const curPt = sampleCircuit(gpState.playerProgress, gpState.visualLane);
           gpState.drsCharge = 0;
-          gpState.drsActiveTimer = 3.2;
-          gpState.playerSpeed = Math.min(0.225, gpState.playerSpeed + 0.048);
-          gpEngineerMsg.textContent = '🚀 ¡DRS ABIERTO! Velocidad punta activada para adelantamientos.';
+          playF1Beep(760, 0.14);
+          if (curPt.isDrs) {
+            gpState.drsActiveTimer = 3.4;
+            gpState.drsMaxPower = true;
+            gpState.playerSpeed = Math.min(0.185, gpState.playerSpeed + 0.036);
+            spawnGpFloatingText(curPt.x, curPt.y - 26, '🚀 ¡DRS MÁXIMO!', '#34d399');
+            gpEngineerMsg.textContent = '🚀 ¡DRS PERFECTO EN RECTA VERDE! Velocidad punta al máximo.';
+          } else {
+            gpState.drsActiveTimer = 2.0;
+            gpState.drsMaxPower = false;
+            gpState.playerSpeed = Math.min(0.16, gpState.playerSpeed + 0.02);
+            spawnGpFloatingText(curPt.x, curPt.y - 26, '🚀 DRS SUAVE', '#38bdf8');
+            gpEngineerMsg.textContent = '📻 Tip del Ingeniero: Activa el DRS en las rectas verdes para turbo máximo.';
+          }
         }
+      });
+
+      function resolvePitStopChallenge() {
+        if (!gpState || !gpState.pitChallengeActive) return;
+        gpState.pitChallengeActive = false;
+        gpPitTimingOverlay.classList.remove('active');
+        const pos = gpState.pitNeedlePos;
+        const isPerfect = pos >= 0.36 && pos <= 0.64;
+        const pt = sampleCircuit(gpState.playerProgress, 0);
+
+        if (isPerfect) {
+          gpState.inPitTimer = 1.35;
+          gpState.tireHealth = 100;
+          gpState.drsCharge = 100;
+          gpState.cornerBoostTimer = 1.4;
+          playF1Beep(940, 0.16);
+          spawnGpFloatingText(pt.x, pt.y - 28, '⚡ ¡PIT RÉCORD 1.9s!', '#34d399');
+          gpEngineerMsg.textContent = '⚡ ¡INCREÍBLE! Pit Stop récord de 1.9s estilo Red Bull. ¡Sales con llantas nuevas y DRS al 100%!';
+        } else {
+          gpState.inPitTimer = 2.35;
+          gpState.tireHealth = 100;
+          gpState.drsCharge = Math.max(gpState.drsCharge, 70);
+          playF1Beep(420, 0.14);
+          spawnGpFloatingText(pt.x, pt.y - 28, '🔧 PIT 2.9s', '#fcd34d');
+          gpEngineerMsg.textContent = '🔧 Cambio de llantas completado (2.9s). ¡Vuelve a pista y a atacar!';
+        }
+      }
+
+      gpPitTimingOverlay.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        resolvePitStopChallenge();
       });
 
       gpPitBtn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        if (!gpState || !gpState.started || gpState.finished || gpState.inPitTimer > 0) return;
-        gpState.inPitTimer = 2.0;
+        if (!gpState || gpState.phase !== 'racing' || gpState.inPitTimer > 0 || gpState.pitChallengeActive) return;
+        gpState.pitChallengeActive = true;
+        gpState.pitNeedlePos = 0.05;
+        gpState.pitNeedleDir = 1;
+        gpState.pitStopsDone += 1;
         gpState.targetLane = 0;
-        gpEngineerMsg.textContent = '🔧 BOX, BOX! Cambio ultrarrápido de neumáticos en 2.0 segundos...';
+        gpState.isHoldingGas = false;
+        gpTapGasBtn.classList.remove('holding');
+        gpPitTimingSub.textContent = 'Toca en la zona verde para clavar un Pit Stop récord de 1.9s ⚡';
+        gpPitTimingOverlay.classList.add('active');
+        gpEngineerMsg.textContent = '🔧 BOX, BOX! ¡Toca en la zona verde para cambiar llantas en tiempo récord!';
       });
-
-      function getTrackMetrics(w, h) {
-        const scale = Math.max(0.58, Math.min(1, Math.min(w / 620, h / 320)));
-        const trackWidth = Math.round(60 * scale);
-        const curbOffset = Math.round(trackWidth / 2 + 4);
-        const laneStep = Math.round(19 * scale);
-        const rx = Math.max(64, Math.min(w * 0.37, w / 2 - curbOffset - 10));
-        const ry = Math.max(46, Math.min(h * 0.33, h / 2 - curbOffset - 10));
-        const carScale = Math.max(0.72, Math.min(1, w / 520));
-        return { cx: w / 2, cy: h / 2, rx, ry, trackWidth, curbOffset, laneStep, scale, carScale };
-      }
-
-      function getTrackPoint(progress, laneFloat, w, h) {
-        const m = getTrackMetrics(w, h);
-        const laneOffset = (laneFloat - 1) * m.laneStep;
-        const rx = m.rx + laneOffset;
-        const ry = m.ry + laneOffset * 0.85;
-        const angle = progress * Math.PI * 2 - Math.PI / 2;
-        return {
-          x: m.cx + Math.cos(angle) * rx,
-          y: m.cy + Math.sin(angle) * ry,
-          angle: angle + Math.PI / 2
-        };
-      }
 
       let lastFrameTime = performance.now();
 
@@ -2762,60 +3195,206 @@
         lastFrameTime = now;
 
         if (gpState) {
-          if (gpState.started && !gpState.finished) {
-            if (gpState.inPitTimer > 0) {
-              gpState.inPitTimer -= dt;
-              gpState.playerSpeed = 0.035;
+          const diffCfg = GP_DIFFICULTIES[activeDifficulty] || GP_DIFFICULTIES.competitive;
+          const pPtBefore = sampleCircuit(gpState.playerProgress, gpState.visualLane);
+
+          // Countdown 3-2-1-GO
+          if (gpState.phase === 'countdown') {
+            gpState.countdownTimer -= dt;
+            const sec = Math.ceil(gpState.countdownTimer);
+            if (sec < gpState.countdownLastSec && sec >= 1) {
+              gpState.countdownLastSec = sec;
+              playF1Beep(520, 0.09);
+            }
+            if (gpState.countdownTimer <= 0) {
+              gpState.phase = 'racing';
+              gpState.playerSpeed = 0.075;
+              playF1Beep(920, 0.2);
+              spawnGpFloatingText(pPtBefore.x, pPtBefore.y - 28, '🟢 ¡LIGHTS OUT!', '#34d399');
+              gpEngineerMsg.textContent = '🟢 ¡LIGHTS OUT! Mantén ⚡ en rectas y suelta un instante en curvas ámbar.';
+            }
+          }
+
+          // Pit Stop Timing Needle
+          if (gpState.pitChallengeActive) {
+            gpState.pitNeedlePos += gpState.pitNeedleDir * dt * 1.45;
+            if (gpState.pitNeedlePos >= 1) {
+              gpState.pitNeedlePos = 1;
+              gpState.pitNeedleDir = -1;
+            } else if (gpState.pitNeedlePos <= 0) {
+              gpState.pitNeedlePos = 0;
+              gpState.pitNeedleDir = 1;
+            }
+            gpPitNeedle.style.left = `${gpState.pitNeedlePos * 100}%`;
+          }
+
+          if (gpState.phase === 'racing') {
+            if (gpState.tapHoldTimer > 0) gpState.tapHoldTimer -= dt;
+            if (gpState.cornerBoostTimer > 0) gpState.cornerBoostTimer -= dt;
+            if (gpState.slipstreamNotifyCooldown > 0) gpState.slipstreamNotifyCooldown -= dt;
+
+            const gasActive = (gpState.isHoldingGas || gpState.tapHoldTimer > 0) && !gpState.pitChallengeActive;
+            const inCorner = pPtBefore.isCorner;
+
+            if (gpState.pitChallengeActive) {
+              gpState.playerSpeed = Math.max(0.015, gpState.playerSpeed - 0.14 * dt);
               gpState.targetLane = 0;
+            } else if (gpState.inPitTimer > 0) {
+              gpState.inPitTimer -= dt;
+              gpState.playerSpeed = 0.032;
+              gpState.targetLane = 0;
+              // Humo de pistolas neumáticas en pits
+              if (Math.random() < 0.45) {
+                spawnGpParticle(
+                  pPtBefore.x + (Math.random() - 0.5) * 14,
+                  pPtBefore.y + (Math.random() - 0.5) * 14,
+                  (Math.random() - 0.5) * 35,
+                  (Math.random() - 0.5) * 35,
+                  'rgba(226, 232, 240, 0.7)',
+                  4 + Math.random() * 4,
+                  0.45
+                );
+              }
               if (gpState.inPitTimer <= 0) {
                 gpState.inPitTimer = 0;
-                gpState.tireHealth = 100;
-                gpState.drsCharge = 100;
                 gpState.targetLane = 1;
-                gpEngineerMsg.textContent = '🟢 ¡Fuera de pits con neumáticos al 100% y DRS listo!';
+                gpState.playerSpeed = 0.095;
+                gpEngineerMsg.textContent = '🟢 ¡Fuera de boxes con neumáticos frescos al 100%! ¡A remontar!';
               }
             } else {
-              const drag = gpState.drsActiveTimer > 0 ? 0.042 : 0.06;
-              gpState.playerSpeed = Math.max(0.025, gpState.playerSpeed - drag * dt);
+              // Curva de aprendizaje: soltar un instante en curva = salida limpia con boost
+              if (inCorner && !gasActive) {
+                gpState.releasedInCorner = true;
+              }
+              if (!inCorner && gpState.wasInCorner && gpState.releasedInCorner) {
+                gpState.cornerBoostTimer = 1.15;
+                gpState.drsCharge = Math.min(100, gpState.drsCharge + 14);
+                gpState.playerSpeed = Math.min(0.165, gpState.playerSpeed + 0.022);
+                spawnGpFloatingText(pPtBefore.x, pPtBefore.y - 24, '⚡ ¡SALIDA LIMPIA!', '#fde047');
+                playF1Beep(680, 0.08);
+                gpState.releasedInCorner = false;
+              }
+              if (!inCorner) gpState.releasedInCorner = false;
+              gpState.wasInCorner = inCorner;
+
+              const tireFactor = 0.68 + 0.32 * (gpState.tireHealth / 100);
+              let maxCap = 0.132 * tireFactor;
+              if (gpState.inSlipstream) maxCap += 0.018;
+              if (gpState.cornerBoostTimer > 0) maxCap += 0.016;
+              if (gpState.drsActiveTimer > 0) {
+                maxCap += gpState.drsMaxPower ? 0.044 : 0.02;
+              }
+              if (inCorner) {
+                maxCap = Math.min(maxCap, gasActive ? 0.096 : 0.104);
+              }
+
+              if (gasActive) {
+                const accel = (gpState.drsActiveTimer > 0 ? 0.16 : 0.115) * tireFactor;
+                gpState.playerSpeed = Math.min(maxCap, gpState.playerSpeed + accel * dt);
+                const drsGain = (gpState.inSlipstream ? 16 : 8.5) * dt;
+                gpState.drsCharge = Math.min(100, gpState.drsCharge + drsGain);
+              } else {
+                const coastBrake = inCorner ? 0.055 : 0.075;
+                gpState.playerSpeed = Math.max(inCorner ? 0.068 : 0.036, gpState.playerSpeed - coastBrake * dt);
+              }
+
+              // Si acelera a fondo en curva: humo suave y más desgaste de llanta (nunca choca)
+              if (inCorner && gasActive && gpState.playerSpeed > 0.088) {
+                gpState.tireHealth = Math.max(15, gpState.tireHealth - (gpState.playerSpeed * 22 * diffCfg.cornerWear) * dt);
+                if (Math.random() < 0.5) {
+                  spawnGpParticle(
+                    pPtBefore.x - Math.cos(pPtBefore.angle) * 12,
+                    pPtBefore.y - Math.sin(pPtBefore.angle) * 12,
+                    (Math.random() - 0.5) * 26,
+                    (Math.random() - 0.5) * 26,
+                    'rgba(241, 245, 249, 0.55)',
+                    3.5 + Math.random() * 3,
+                    0.35
+                  );
+                }
+              } else {
+                gpState.tireHealth = Math.max(15, gpState.tireHealth - (gpState.playerSpeed * 12.5) * dt);
+              }
 
               if (gpState.drsActiveTimer > 0) {
                 gpState.drsActiveTimer -= dt;
+                // Estela azul/neón DRS
+                spawnGpParticle(
+                  pPtBefore.x - Math.cos(pPtBefore.angle) * 15,
+                  pPtBefore.y - Math.sin(pPtBefore.angle) * 15,
+                  -Math.cos(pPtBefore.angle) * 45 + (Math.random() - 0.5) * 18,
+                  -Math.sin(pPtBefore.angle) * 45 + (Math.random() - 0.5) * 18,
+                  '#38bdf8',
+                  3.2,
+                  0.32
+                );
+              } else if (gpState.playerSpeed > 0.118 && Math.random() < 0.35) {
+                // Chispas doradas de fondo plano F1 a alta velocidad
+                spawnGpParticle(
+                  pPtBefore.x - Math.cos(pPtBefore.angle) * 14,
+                  pPtBefore.y - Math.sin(pPtBefore.angle) * 14,
+                  -Math.cos(pPtBefore.angle) * 65 + (Math.random() - 0.5) * 32,
+                  -Math.sin(pPtBefore.angle) * 65 + (Math.random() - 0.5) * 32,
+                  '#fde047',
+                  2.2,
+                  0.26
+                );
               }
-
-              gpState.tireHealth = Math.max(15, gpState.tireHealth - (gpState.playerSpeed * 15) * dt);
             }
 
             gpState.playerProgress += gpState.playerSpeed * dt;
             gpState.playerLap = Math.min(TOTAL_LAPS, Math.floor(gpState.playerProgress) + 1);
 
-            const tapPaceFactor = Math.min(1.2, Math.max(0.84, 0.86 + gpState.recentTaps.length * 0.03));
+            // Actualizar rivales (con parada en pits real y sin rubber-band artificial)
             let nearestAheadRival = null;
             let smallestAheadGap = 999;
+            gpState.inSlipstream = false;
 
             gpState.rivals.forEach((rv) => {
-              const distGap = gpState.playerProgress - rv.totalDist;
-              const rubberBand = distGap > 0.2 ? 1.13 : (distGap < -0.24 ? 0.86 : 1.0);
-              const speed = rv.baseSpeed * tapPaceFactor * rubberBand;
-              rv.totalDist += speed * dt;
+              if (!rv.pitted && rv.totalDist >= rv.pitAtLap) {
+                rv.pitted = true;
+                rv.pitTimer = 2.2;
+              }
+              const rvPt = sampleCircuit(rv.totalDist, rv.lane);
+              let rvSpeed = rv.baseSpeed * diffCfg.rivalMult;
+              if (rv.pitTimer > 0) {
+                rv.pitTimer -= dt;
+                rvSpeed = 0.036;
+              } else if (rvPt.isCorner) {
+                rvSpeed *= 0.84;
+              } else if (rvPt.isDrs) {
+                rvSpeed *= 1.07;
+              }
+              rv.totalDist += rvSpeed * dt;
 
-              const aheadDelta = (rv.totalDist % 1) - (gpState.playerProgress % 1);
-              const normalizedAhead = aheadDelta < -0.5 ? aheadDelta + 1 : aheadDelta;
-              if (normalizedAhead > 0 && normalizedAhead < 0.075 && normalizedAhead < smallestAheadGap) {
-                smallestAheadGap = normalizedAhead;
+              const gap = rv.totalDist - gpState.playerProgress;
+              if (gap > 0.008 && gap < 0.068 && gap < smallestAheadGap) {
+                smallestAheadGap = gap;
                 nearestAheadRival = rv;
               }
             });
 
-            if (gpState.inPitTimer <= 0) {
-              if (nearestAheadRival && gpState.targetLane === nearestAheadRival.lane) {
-                const candidateLanes = [0, 1, 2].filter((l) => l !== nearestAheadRival.lane);
-                gpState.targetLane = candidateLanes[0];
+            // Rebufo automático en recta detrás de un rival
+            if (nearestAheadRival && !inCorner && gpState.inPitTimer <= 0 && smallestAheadGap > 0.012 && smallestAheadGap < 0.062) {
+              gpState.inSlipstream = true;
+              if (gpState.slipstreamNotifyCooldown <= 0) {
+                gpState.slipstreamNotifyCooldown = 3.2;
+                spawnGpFloatingText(pPtBefore.x, pPtBefore.y - 26, '💨 REBUFO +VEL', '#bae6fd');
               }
-              gpState.visualLane += (gpState.targetLane - gpState.visualLane) * Math.min(1, dt * 8);
-            } else {
-              gpState.visualLane += (0 - gpState.visualLane) * Math.min(1, dt * 8);
             }
 
+            // Cambio automático de carril para adelantamientos limpios
+            if (gpState.inPitTimer <= 0 && !gpState.pitChallengeActive) {
+              if (nearestAheadRival && smallestAheadGap < 0.045 && gpState.targetLane === nearestAheadRival.lane) {
+                const candidateLanes = [0, 1, 2].filter((l) => l !== nearestAheadRival.lane);
+                gpState.targetLane = candidateLanes[Math.floor(Math.random() * candidateLanes.length)];
+              }
+              gpState.visualLane += (gpState.targetLane - gpState.visualLane) * Math.min(1, dt * 7);
+            } else {
+              gpState.visualLane += (0 - gpState.visualLane) * Math.min(1, dt * 7);
+            }
+
+            // Posición y sobrepasos
             let rank = 1;
             gpState.rivals.forEach((rv) => {
               if (rv.totalDist > gpState.playerProgress) rank += 1;
@@ -2824,52 +3403,100 @@
             if (rank < gpState.lastRank) {
               const gained = gpState.lastRank - rank;
               gpState.overtakes += gained;
-              gpState.playerSpeed = Math.min(0.225, gpState.playerSpeed + 0.01);
-              gpEngineerMsg.textContent = `🔥 ¡Adelantamiento automático limpio! Subiste a P${rank}.`;
+              gpState.playerSpeed = Math.min(0.185, gpState.playerSpeed + 0.012);
+              const curPt = sampleCircuit(gpState.playerProgress, gpState.visualLane);
+              spawnGpFloatingText(curPt.x, curPt.y - 30, `🔥 ¡+1 POS (P${rank})!`, '#fbbf24');
+              playF1Beep(820, 0.1);
+              gpEngineerMsg.textContent = `🔥 ¡Adelantamiento espectacular! Ahora vas en P${rank}.`;
             }
             gpState.lastRank = rank;
 
+            // Bandera a cuadros
             if (gpState.playerProgress >= TOTAL_LAPS) {
-              gpState.finished = true;
+              gpState.phase = 'finished';
               gpState.playerProgress = TOTAL_LAPS;
-              const driver = DRIVERS_MAP[selectedDriverKey] || DRIVERS_MAP.verstappen;
-              gpEngineerMsg.textContent = `🏆 ¡BANDERA A CUADROS! Terminaste P${rank} con ${driver.name} (${gpState.overtakes} sobrepasos).`;
+              gpState.isHoldingGas = false;
+              gpTapGasBtn.classList.remove('holding');
+              gpPitTimingOverlay.classList.remove('active');
+              playF1Beep(880, 0.25);
+
+              // Lluvia de confeti
+              const confettiColors = ['#facc15', '#ef4444', '#38bdf8', '#34d399', '#f472b6', '#ffffff'];
+              for (let c = 0; c < 65; c++) {
+                gpState.confetti.push({
+                  x: Math.random(),
+                  y: -Math.random() * 0.4,
+                  vx: (Math.random() - 0.5) * 0.14,
+                  vy: 0.25 + Math.random() * 0.35,
+                  color: confettiColors[c % confettiColors.length],
+                  rot: Math.random() * Math.PI * 2,
+                  vrot: (Math.random() - 0.5) * 8,
+                  size: 5 + Math.random() * 5
+                });
+              }
+
+              const podiumText = rank === 1 ? '🏆 ¡VICTORIA EN P1!' : rank <= 3 ? `🏅 ¡PODIO EN P${rank}!` : `🏁 Terminaste P${rank}`;
+              gpEngineerMsg.textContent = `${podiumText} con ${gpState.driverName} (${gpState.overtakes} sobrepasos • Nivel ${diffCfg.label}).`;
               postToSheets(
                 'dia13_gp_carrera',
-                `GP del Infinito F1 (${driver.name})`,
-                `Posición final: P${rank}/6 | Sobrepasos: ${gpState.overtakes}`
+                `GP del Infinito F1 (${gpState.driverName})`,
+                `Posición final: P${rank}/6 | Sobrepasos: ${gpState.overtakes} | Nivel: ${diffCfg.label} | Pits: ${gpState.pitStopsDone}`
               );
             }
           }
 
+          // Actualizar partículas, textos flotantes y confeti
+          for (let i = gpState.particles.length - 1; i >= 0; i--) {
+            const p = gpState.particles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.life -= dt;
+            if (p.life <= 0) gpState.particles.splice(i, 1);
+          }
+          for (let i = gpState.floatingTexts.length - 1; i >= 0; i--) {
+            const ft = gpState.floatingTexts[i];
+            ft.y -= 26 * dt;
+            ft.life -= dt;
+            if (ft.life <= 0) gpState.floatingTexts.splice(i, 1);
+          }
+          gpState.confetti.forEach((cf) => {
+            cf.x += cf.vx * dt;
+            cf.y += cf.vy * dt;
+            cf.rot += cf.vrot * dt;
+            if (cf.y > 1.15) cf.y = -0.1;
+          });
+
+          // Actualizar HUD DOM
           const currentRank = gpState.lastRank;
           hudPos.textContent = `P${currentRank} / 6`;
           hudLap.textContent = `${gpState.playerLap} / ${TOTAL_LAPS}`;
-          hudSpeed.textContent = `${Math.round(gpState.playerSpeed * 1880)} km/h`;
-          const tireIcon = gpState.tireHealth > 55 ? '🔴' : (gpState.tireHealth > 35 ? '🟡' : '⚠️');
+          hudSpeed.textContent = `${Math.round(gpState.playerSpeed * 2150)} km/h`;
+          const tireIcon = gpState.tireHealth > 60 ? '🟢' : (gpState.tireHealth > 38 ? '🟡' : '🔴');
           hudTires.textContent = `${Math.round(gpState.tireHealth)}% ${tireIcon}`;
           hudOvertakes.textContent = `${gpState.overtakes}`;
 
+          const pPtNow = sampleCircuit(gpState.playerProgress, gpState.visualLane);
           if (gpState.drsCharge >= 100) {
-            gpDrsBtn.textContent = '🚀 ¡ACTIVAR DRS AHORA!';
+            gpDrsBtn.textContent = pPtNow.isDrs ? '🚀 ¡DRS EN RECTA VERDE!' : '🚀 ¡ACTIVAR DRS!';
             gpDrsBtn.classList.add('ready');
           } else {
             gpDrsBtn.textContent = `🚀 DRS ${Math.round(gpState.drsCharge)}%`;
             gpDrsBtn.classList.remove('ready');
           }
 
-          if (gpState.tireHealth < 45 && gpState.inPitTimer <= 0) {
+          if (gpState.tireHealth < 42 && gpState.inPitTimer <= 0 && !gpState.pitChallengeActive) {
             gpPitBtn.classList.add('urgent');
-            gpPitBtn.textContent = '🔧 ¡BOX BOX! Llantas gastadas';
+            gpPitBtn.textContent = '🔧 ¡BOX BOX! Llantas bajas';
           } else {
             gpPitBtn.classList.remove('urgent');
             gpPitBtn.textContent = gpState.inPitTimer > 0 ? '🔧 En Pits...' : '🔧 Entrar a Pits';
           }
 
+          // Render Canvas HiDPI
           const dpr = window.devicePixelRatio || 1;
           const rect = gpCanvas.getBoundingClientRect();
           const w = Math.max(260, rect.width || 760);
-          const h = Math.max(190, rect.height || 360);
+          const h = Math.max(200, rect.height || 360);
           if (gpCanvas.width !== Math.round(w * dpr) || gpCanvas.height !== Math.round(h * dpr)) {
             gpCanvas.width = Math.round(w * dpr);
             gpCanvas.height = Math.round(h * dpr);
@@ -2879,74 +3506,251 @@
           ctx.save();
           ctx.scale(dpr, dpr);
 
-          ctx.fillStyle = '#070d1c';
+          // Fondo nocturno de pista con brillo ambiental
+          const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+          bgGrad.addColorStop(0, '#0f172a');
+          bgGrad.addColorStop(1, '#050914');
+          ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, w, h);
 
-          const m = getTrackMetrics(w, h);
-          const { cx, cy, rx, ry, trackWidth, curbOffset, laneStep, scale, carScale } = m;
+          // Cámara dinámica (Seguimiento con look-ahead o Vista Completa)
+          const fitScale = Math.min((w - 28) / activeCircuit.worldW, (h - 28) / activeCircuit.worldH);
+          let targetCamX = activeCircuit.worldW / 2;
+          let targetCamY = activeCircuit.worldH / 2;
+          let targetZoom = fitScale;
 
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, rx + curbOffset, ry + curbOffset * 0.88, 0, 0, Math.PI * 2);
-          ctx.strokeStyle = '#ef4444';
-          ctx.lineWidth = Math.max(4, 7 * scale);
-          ctx.setLineDash([14 * scale, 14 * scale]);
+          if (cameraMode === 'follow') {
+            const lookAhead = gpState.phase === 'racing' ? 68 : 28;
+            targetCamX = pPtNow.x + Math.cos(pPtNow.angle) * lookAhead;
+            targetCamY = pPtNow.y + Math.sin(pPtNow.angle) * lookAhead;
+            const baseFollowZoom = w < 460 ? 1.12 : 1.48;
+            const speedZoomOffset = gpState.drsActiveTimer > 0 ? -0.14 : -gpState.playerSpeed * 0.45;
+            targetZoom = Math.max(0.82, baseFollowZoom + speedZoomOffset);
+          }
+
+          const camLerp = Math.min(1, dt * 6.5);
+          gpState.camX += (targetCamX - gpState.camX) * camLerp;
+          gpState.camY += (targetCamY - gpState.camY) * camLerp;
+          gpState.camZoom += (targetZoom - gpState.camZoom) * Math.min(1, dt * 5);
+
+          ctx.save();
+          ctx.translate(w / 2, h / 2);
+          ctx.scale(gpState.camZoom, gpState.camZoom);
+          ctx.translate(-gpState.camX, -gpState.camY);
+
+          // Escapatorias y césped nocturno sutil
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.9)';
+          ctx.lineWidth = activeCircuit.trackWidth + 46;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          traceCircuitPath(ctx);
+          ctx.stroke();
+
+          // Pianos exteriores rojo/blanco
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = activeCircuit.trackWidth + 14;
+          traceCircuitPath(ctx);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#f8fafc';
+          ctx.lineWidth = activeCircuit.trackWidth + 14;
+          ctx.setLineDash([18, 18]);
+          traceCircuitPath(ctx);
           ctx.stroke();
           ctx.setLineDash([]);
 
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          // Asfalto principal
           ctx.strokeStyle = '#1e293b';
-          ctx.lineWidth = trackWidth;
+          ctx.lineWidth = activeCircuit.trackWidth;
+          traceCircuitPath(ctx);
           ctx.stroke();
 
-          [-laneStep * 0.5, laneStep * 0.5].forEach((offset) => {
-            ctx.beginPath();
-            ctx.ellipse(cx, cy, rx + offset, ry + offset * 0.85, 0, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-            ctx.lineWidth = 1.2;
-            ctx.setLineDash([8 * scale, 10 * scale]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-          });
+          // Zonas especiales pintadas en el circuito: Curvas (ámbar) y Zonas DRS (verde neón)
+          drawCircuitZones(ctx);
 
-          const pitRx = Math.max(24, rx - trackWidth * 0.72);
-          const pitRy = Math.max(18, ry - trackWidth * 0.62);
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, pitRx, pitRy, 0, -Math.PI * 0.85, -Math.PI * 0.15);
-          ctx.strokeStyle = '#f59e0b';
-          ctx.lineWidth = Math.max(4, 6 * scale);
+          // Líneas guía de carriles
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([12, 16]);
+          traceCircuitPath(ctx);
           ctx.stroke();
-          ctx.fillStyle = '#fcd34d';
-          ctx.font = `700 ${Math.max(8, Math.round(11 * scale))}px Orbitron, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.fillText('PIT LANE', cx, cy - pitRy + Math.max(11, 14 * scale));
+          ctx.setLineDash([]);
 
-          const finishH = trackWidth;
+          // Línea de salida / meta ajedrezada
+          const finishPt = sampleCircuit(0, 1);
+          ctx.save();
+          ctx.translate(finishPt.x, finishPt.y);
+          ctx.rotate(finishPt.angle);
+          const fw = activeCircuit.trackWidth;
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(cx - 4, cy - ry - finishH / 2, 8, finishH);
+          ctx.fillRect(-6, -fw / 2, 12, fw);
           ctx.fillStyle = '#0f172a';
-          const sq = Math.max(4, Math.round(5 * scale));
-          for (let sy = 0; sy < finishH; sy += sq * 2) {
-            ctx.fillRect(cx - 4 + (sy % (sq * 4) === 0 ? 0 : 4), cy - ry - finishH / 2 + sy, 4, sq);
+          for (let sy = -fw / 2; sy < fw / 2; sy += 10) {
+            ctx.fillRect(-6, sy, 6, 5);
+            ctx.fillRect(0, sy + 5, 6, 5);
+          }
+          ctx.restore();
+
+          // Estela de rebufo si aplica
+          if (gpState.inSlipstream && gpState.phase === 'racing') {
+            ctx.save();
+            ctx.translate(pPtNow.x, pPtNow.y);
+            ctx.rotate(pPtNow.angle);
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.72)';
+            ctx.lineWidth = 2.2;
+            [-9, 9].forEach((oy) => {
+              ctx.beginPath();
+              ctx.moveTo(22, oy);
+              ctx.lineTo(54, oy);
+              ctx.stroke();
+            });
+            ctx.restore();
           }
 
+          // Partículas en mundo (chispas, humo, DRS)
+          gpState.particles.forEach((p) => {
+            ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+
+          // Dibujar rivales
           gpState.rivals.forEach((rv) => {
-            const pt = getTrackPoint(rv.totalDist % 1, rv.lane, w, h);
-            drawF1Car(ctx, pt.x, pt.y, pt.angle, rv.color, '#ffffff', rv.name, false, carScale);
+            const rPt = sampleCircuit(rv.totalDist, rv.pitTimer > 0 ? 0 : rv.lane);
+            const tag = rv.pitTimer > 0 ? `${rv.name} 🔧` : rv.name;
+            drawF1Car(ctx, rPt.x, rPt.y, rPt.angle, rv.color, rv.stripe, tag, false, false, 100);
           });
 
-          const pPt = getTrackPoint(gpState.playerProgress % 1, gpState.visualLane, w, h);
+          // Dibujar monoplaza de Manu
           drawF1Car(
             ctx,
-            pPt.x,
-            pPt.y,
-            pPt.angle,
+            pPtNow.x,
+            pPtNow.y,
+            pPtNow.angle,
             gpState.driverColor,
             gpState.driverStripe,
             gpState.driverTag,
             true,
-            carScale
+            gpState.drsActiveTimer > 0,
+            gpState.tireHealth
           );
+
+          // Textos flotantes en pista
+          gpState.floatingTexts.forEach((ft) => {
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, ft.life / ft.maxLife * 1.4);
+            ctx.font = '800 13px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#020617';
+            ctx.fillText(ft.text, ft.x + 1.5, ft.y + 1.5);
+            ctx.fillStyle = ft.color;
+            ctx.fillText(ft.text, ft.x, ft.y);
+            ctx.restore();
+          });
+
+          ctx.restore(); // fin transformación de cámara
+
+          // Indicador dinámico superior en pantalla (Curva ámbar / Zona DRS verde / Rebufo)
+          if (gpState.phase === 'racing' && gpState.inPitTimer <= 0 && !gpState.pitChallengeActive) {
+            let bannerText = '';
+            let bannerBg = 'rgba(15, 23, 42, 0.78)';
+            let bannerBorder = 'rgba(148, 163, 184, 0.4)';
+            let bannerColor = '#f8fafc';
+
+            if (pPtNow.isCorner) {
+              bannerText = '⚠️ CURVA • Suelta un instante';
+              bannerBg = 'rgba(120, 53, 15, 0.85)';
+              bannerBorder = '#f59e0b';
+              bannerColor = '#fef3c7';
+            } else if (pPtNow.isDrs && gpState.drsCharge >= 100) {
+              bannerText = '🟢 ZONA DRS • ¡Abre DRS ahora!';
+              bannerBg = 'rgba(6, 78, 59, 0.88)';
+              bannerBorder = '#10b981';
+              bannerColor = '#d1fae5';
+            } else if (gpState.inSlipstream) {
+              bannerText = '💨 REBUFO ACTIVO • +Velocidad';
+              bannerBg = 'rgba(12, 74, 110, 0.85)';
+              bannerBorder = '#38bdf8';
+              bannerColor = '#e0f2fe';
+            }
+
+            if (bannerText) {
+              ctx.save();
+              ctx.font = '700 11px Orbitron, sans-serif';
+              const tw = ctx.measureText(bannerText).width + 22;
+              const bx = Math.max(10, (w - tw) / 2 - (cameraMode === 'follow' && w < 440 ? 36 : 0));
+              ctx.fillStyle = bannerBg;
+              ctx.strokeStyle = bannerBorder;
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.roundRect(bx, 10, tw, 24, 999);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = bannerColor;
+              ctx.textAlign = 'center';
+              ctx.fillText(bannerText, bx + tw / 2, 26);
+              ctx.restore();
+            }
+          }
+
+          // Mini-mapa del circuito en esquina superior derecha (en modo seguimiento)
+          if (cameraMode === 'follow') {
+            drawCircuitMinimap(ctx, w, h);
+          }
+
+          // Countdown 3-2-1 en pantalla
+          if (gpState.phase === 'countdown') {
+            const num = Math.max(1, Math.ceil(gpState.countdownTimer));
+            ctx.save();
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.45)';
+            ctx.fillRect(0, 0, w, h);
+            ctx.font = '800 54px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ef4444';
+            ctx.shadowColor = '#ef4444';
+            ctx.shadowBlur = 24;
+            ctx.fillText(String(num), w / 2, h / 2 + 18);
+            ctx.restore();
+          }
+
+          // Celebración final + confeti
+          if (gpState.phase === 'finished') {
+            gpState.confetti.forEach((cf) => {
+              ctx.save();
+              ctx.translate(cf.x * w, cf.y * h);
+              ctx.rotate(cf.rot);
+              ctx.fillStyle = cf.color;
+              ctx.fillRect(-cf.size / 2, -cf.size / 4, cf.size, cf.size / 2);
+              ctx.restore();
+            });
+
+            ctx.save();
+            const cardW = Math.min(310, w - 28);
+            const cardH = 82;
+            const cx = (w - cardW) / 2;
+            const cy = (h - cardH) / 2;
+            ctx.fillStyle = 'rgba(6, 11, 28, 0.88)';
+            ctx.strokeStyle = gpState.lastRank <= 3 ? '#facc15' : '#38bdf8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(cx, cy, cardW, cardH, 16);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#facc15';
+            ctx.font = '800 16px Orbitron, sans-serif';
+            const title = gpState.lastRank === 1 ? '🏆 ¡GANADORA DEL GP!' : gpState.lastRank <= 3 ? `🏅 ¡PODIO P${gpState.lastRank}!` : `🏁 META • P${gpState.lastRank} / 6`;
+            ctx.fillText(title, w / 2, cy + 34);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(`${gpState.driverName} • ${gpState.overtakes} sobrepasos`, w / 2, cy + 58);
+            ctx.restore();
+          }
 
           ctx.restore();
         }
@@ -2954,38 +3758,180 @@
         requestAnimationFrame(updateAndRenderGp);
       }
 
-      function drawF1Car(ctx, x, y, angle, bodyColor, stripeColor, label, isPlayer, carScale = 1) {
+      function traceCircuitPath(ctx) {
+        ctx.beginPath();
+        const s = activeCircuit.samples;
+        ctx.moveTo(s[0].x, s[0].y);
+        for (let i = 1; i < s.length; i++) {
+          ctx.lineTo(s[i].x, s[i].y);
+        }
+        ctx.closePath();
+      }
+
+      function drawCircuitZones(ctx) {
+        const s = activeCircuit.samples;
+        const halfW = activeCircuit.trackWidth / 2;
+        for (let i = 0; i < s.length; i++) {
+          const a = s[i];
+          const b = s[(i + 1) % s.length];
+          if (a.isDrs) {
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.48)';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(a.x + a.nx * (halfW - 4), a.y + a.ny * (halfW - 4));
+            ctx.lineTo(b.x + b.nx * (halfW - 4), b.y + b.ny * (halfW - 4));
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(a.x - a.nx * (halfW - 4), a.y - a.ny * (halfW - 4));
+            ctx.lineTo(b.x - b.nx * (halfW - 4), b.y - b.ny * (halfW - 4));
+            ctx.stroke();
+          } else if (a.isCorner) {
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(a.x + a.nx * (halfW - 3), a.y + a.ny * (halfW - 3));
+            ctx.lineTo(b.x + b.nx * (halfW - 3), b.y + b.ny * (halfW - 3));
+            ctx.stroke();
+          }
+        }
+      }
+
+      function drawCircuitMinimap(ctx, w, h) {
+        const mapW = w < 440 ? 92 : 122;
+        const mapH = w < 440 ? 58 : 74;
+        const pad = 10;
+        const mx = w - mapW - pad;
+        const my = pad;
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(4, 9, 22, 0.78)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(mx, my, mapW, mapH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        const sx = (mapW - 16) / activeCircuit.worldW;
+        const sy = (mapH - 14) / activeCircuit.worldH;
+        const sc = Math.min(sx, sy);
+        const ox = mx + (mapW - activeCircuit.worldW * sc) / 2;
+        const oy = my + (mapH - activeCircuit.worldH * sc) / 2;
+
+        ctx.beginPath();
+        activeCircuit.samples.forEach((pt, idx) => {
+          const px = ox + pt.x * sc;
+          const py = oy + pt.y * sc;
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        gpState.rivals.forEach((rv) => {
+          const rPt = sampleCircuit(rv.totalDist, 1);
+          ctx.fillStyle = rv.color;
+          ctx.beginPath();
+          ctx.arc(ox + rPt.x * sc, oy + rPt.y * sc, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const pPt = sampleCircuit(gpState.playerProgress, 1);
+        ctx.fillStyle = '#facc15';
+        ctx.shadowColor = '#facc15';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(ox + pPt.x * sc, oy + pPt.y * sc, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawF1Car(ctx, x, y, angle, bodyColor, stripeColor, label, isPlayer, drsOpen = false, tireHealth = 100) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(angle);
-        ctx.scale(carScale, carScale);
 
         if (isPlayer) {
-          ctx.shadowColor = '#facc15';
-          ctx.shadowBlur = 14;
+          ctx.shadowColor = drsOpen ? '#38bdf8' : '#facc15';
+          ctx.shadowBlur = drsOpen ? 18 : 12;
         }
 
-        ctx.fillStyle = bodyColor;
+        // 4 neumáticos slicks F1 con banda de color según desgaste
+        const tireRing = tireHealth > 60 ? '#22c55e' : (tireHealth > 38 ? '#facc15' : '#ef4444');
+        const wheelCoords = [
+          [-13, -10.5, 8.5, 4.2],
+          [-13, 6.3, 8.5, 4.2],
+          [7, -10.2, 8, 3.8],
+          [7, 6.4, 8, 3.8]
+        ];
+        wheelCoords.forEach(([wx, wy, ww, wh]) => {
+          ctx.fillStyle = '#090d16';
+          ctx.beginPath();
+          ctx.roundRect(wx, wy, ww, wh, 1.5);
+          ctx.fill();
+          ctx.fillStyle = tireRing;
+          ctx.fillRect(wx + 2, wy + (wy < 0 ? 0.5 : wh - 1.5), ww - 4, 1);
+        });
+
+        // Alerón trasero (se ilumina cian cuando abre DRS)
+        ctx.fillStyle = drsOpen ? '#38bdf8' : stripeColor;
         ctx.beginPath();
-        ctx.roundRect(-14, -7, 28, 14, 4);
+        ctx.roundRect(-19, -8.5, 4.2, 17, 1.5);
         ctx.fill();
 
-        ctx.fillStyle = stripeColor;
-        ctx.fillRect(-13, -7, 4, 14);
-        ctx.fillRect(10, -6, 4, 12);
+        // Pontones y chasis afilado de F1
+        ctx.fillStyle = bodyColor;
+        ctx.beginPath();
+        ctx.moveTo(-16, -6.5);
+        ctx.lineTo(2, -7.2);
+        ctx.lineTo(15, -3.2);
+        ctx.lineTo(20, 0);
+        ctx.lineTo(15, 3.2);
+        ctx.lineTo(2, 7.2);
+        ctx.lineTo(-16, 6.5);
+        ctx.closePath();
+        ctx.fill();
 
-        ctx.fillStyle = '#090d16';
-        ctx.fillRect(-10, -9, 6, 2.5);
-        ctx.fillRect(-10, 6.5, 6, 2.5);
-        ctx.fillRect(5, -9, 6, 2.5);
-        ctx.fillRect(5, 6.5, 6, 2.5);
+        // Franja de escudería en el morro
+        ctx.fillStyle = stripeColor;
+        ctx.beginPath();
+        ctx.moveTo(-6, -2.3);
+        ctx.lineTo(16, -1.3);
+        ctx.lineTo(16, 1.3);
+        ctx.lineTo(-6, 2.3);
+        ctx.closePath();
+        ctx.fill();
+
+        // Alerón delantero F1 con endplates
+        ctx.fillStyle = stripeColor;
+        ctx.beginPath();
+        ctx.roundRect(16, -9.2, 3.6, 18.4, 1.4);
+        ctx.fill();
+
+        // Cockpit + Halo + Casco del piloto
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.ellipse(-2, 0, 5.5, 3.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = isPlayer ? '#facc15' : '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(-1.5, 0, 2.6, 0, Math.PI * 2);
+        ctx.fill();
 
         ctx.restore();
 
-        ctx.fillStyle = isPlayer ? '#facc15' : '#e2e8f0';
-        ctx.font = `800 ${Math.max(8, Math.round(10 * carScale))}px Orbitron, sans-serif`;
+        // Etiqueta sobre el coche
+        ctx.save();
+        ctx.font = '800 9.5px Orbitron, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(label, x, y - Math.round(13 * carScale));
+        ctx.fillStyle = '#020617';
+        ctx.fillText(label, x + 1, y - 16);
+        ctx.fillStyle = isPlayer ? '#facc15' : '#e2e8f0';
+        ctx.fillText(label, x, y - 17);
+        ctx.restore();
       }
 
       requestAnimationFrame(updateAndRenderGp);
