@@ -1214,23 +1214,32 @@
 
       /* Actividad 01: Gran Premio cabe completo en 1 pantalla */
       .gp-hud-bar {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 4px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
         margin-bottom: 8px;
       }
 
       .gp-hud-box {
-        padding: 6px 3px;
-        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 5px 8px;
+        border-radius: 999px;
+        flex: 0 1 auto;
       }
 
       .gp-hud-label {
-        font-size: 0.52rem;
-        letter-spacing: 0.01em;
+        font-size: 0.56rem;
+        letter-spacing: 0.03em;
+        margin-bottom: 0;
+        white-space: nowrap;
       }
 
       .gp-hud-val {
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         white-space: nowrap;
       }
 

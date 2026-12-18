@@ -271,7 +271,17 @@ renderLoop();
   });
 
   document.addEventListener('pointerdown', (e) => {
-    if (wrapper.contains(e.target)) return;
+    const target = e.target;
+    if (!target || wrapper.contains(target)) return;
+
+    // No interrumpir juegos multitap, botones, canvas ni controles interactivos
+    if (
+      target.closest(
+        'canvas, button, a, input, textarea, select, label, audio, video, [role="button"], .f1-activity-card, .salt-canvas-wrap, .emf-radar-box, .game-arena, [data-no-gojo]'
+      )
+    ) {
+      return;
+    }
 
     tapCount++;
     clearTimeout(tapResetTimer);
