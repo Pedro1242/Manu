@@ -42,7 +42,7 @@
   function updateBlockedBadge() {
     const el = document.getElementById('pedroTestBlockedCount');
     if (el) {
-      el.textContent = `🛡️ ${blockedWritesCount} bloq.`;
+      el.textContent = `🛡️ ${blockedWritesCount}`;
     }
   }
 
@@ -169,8 +169,8 @@
 
         <div class="auth-portal-footer">
           <span class="auth-persist-note" id="authPersistNote">Tu sesión quedará guardada automáticamente en este navegador.</span>
-          <button type="button" class="auth-crest-btn" id="authSwitchCrestBtn" title="Acceso Modo Pruebas">
-            <img src="${escudoSrc}" alt="Modo Pruebas" />
+          <button type="button" class="auth-crest-btn" id="authSwitchCrestBtn" title="Modo Dev">
+            <img src="${escudoSrc}" alt="Modo Dev" />
           </button>
           <button type="button" class="auth-back-manu-btn" id="authBackManuBtn" style="display:none;">
             ← Volver a Manu
@@ -205,14 +205,14 @@
       if (mode === 'test') {
         card.classList.add('mode-test');
         avatarImg.src = escudoSrc;
-        eyebrow.textContent = 'CONSOLA DE PEDRO • SANDBOX';
-        title.textContent = 'Modo Pruebas';
-        subtitle.textContent = 'Todos los juegos, cupones y respuestas funcionarán en local sin enviar nada al Google Sheet.';
-        userName.textContent = 'Pedro (Pruebas)';
-        userBadge.textContent = '🛡️ Sin envíos al Excel';
-        passInput.placeholder = 'Clave de Modo Pruebas...';
-        submitBtn.textContent = 'Entrar en Modo Pruebas 🛡️';
-        persistNote.textContent = 'Días futuros desbloqueados + Cuponera en sandbox.';
+        eyebrow.textContent = 'ACCESO PRIVADO • DEV';
+        title.textContent = 'Modo Dev';
+        subtitle.textContent = 'Ingresa tu clave de acceso para entrar en entorno de desarrollo.';
+        userName.textContent = 'Pedro';
+        userBadge.textContent = '⚡ Modo Dev';
+        passInput.placeholder = 'Clave de acceso...';
+        submitBtn.textContent = 'Entrar en Modo Dev ⚡';
+        persistNote.textContent = 'Sesión local de desarrollo.';
         switchCrestBtn.style.display = 'none';
         backManuBtn.style.display = 'inline-block';
       } else {
@@ -265,7 +265,7 @@
           setAuthRole('test');
           window.__MANU_TEST_MODE__ = true;
           installFetchTestShield();
-          feedbackMsg.textContent = '🛡️ Modo Pruebas activado. Recargando escudo...';
+          feedbackMsg.textContent = '⚡ Modo Dev activado...';
           setTimeout(() => {
             window.location.reload();
           }, 420);
@@ -286,7 +286,7 @@
       } else {
         feedbackMsg.classList.remove('ok');
         feedbackMsg.textContent = mode === 'test'
-          ? 'Clave de pruebas incorrecta.'
+          ? 'Clave incorrecta.'
           : 'Esa no es la clave secreta. Intenta de nuevo ✦';
         card.classList.remove('shake');
         void card.offsetWidth;
@@ -309,11 +309,11 @@
       banner.className = 'pedro-test-banner';
       banner.setAttribute('data-no-gojo', '1');
       banner.innerHTML = `
-        <img src="${escudoSrc}" alt="Modo Pruebas" />
-        <span class="pedro-test-label">Modo Pruebas</span>
-        <span class="pedro-test-count" id="pedroTestBlockedCount">🛡️ ${blockedWritesCount} bloq.</span>
-        <button type="button" class="pedro-test-btn" id="pedroClearTestBtn" title="Limpiar caché local de pruebas">🧹 Limpiar</button>
-        <button type="button" class="pedro-test-btn" id="pedroExitTestBtn" title="Salir de Modo Pruebas">Salir</button>
+        <img src="${escudoSrc}" alt="Modo Dev" />
+        <span class="pedro-test-label">Modo Dev</span>
+        <span class="pedro-test-count" id="pedroTestBlockedCount">🛡️ ${blockedWritesCount}</span>
+        <button type="button" class="pedro-test-btn" id="pedroClearTestBtn" title="Limpiar caché local">🧹 Limpiar</button>
+        <button type="button" class="pedro-test-btn" id="pedroExitTestBtn" title="Salir de Modo Dev">Salir</button>
       `;
       document.body.appendChild(banner);
 
@@ -333,8 +333,8 @@
       crest.type = 'button';
       crest.className = 'pedro-stealth-crest';
       crest.setAttribute('data-no-gojo', '1');
-      crest.title = 'Modo Pruebas';
-      crest.innerHTML = `<img src="${escudoSrc}" alt="Acceso Pruebas" />`;
+      crest.title = 'Modo Dev';
+      crest.innerHTML = `<img src="${escudoSrc}" alt="Modo Dev" />`;
       crest.addEventListener('click', () => {
         openAuthPortal({ isModal: true, startInTest: true });
       });

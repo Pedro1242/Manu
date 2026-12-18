@@ -92,7 +92,7 @@ window.CHIBI_COMPANIONS.thor = {
     '72. La verdadera valentía no es no tener miedo, sino seguir avanzando con el corazón bonito intacto. Y tú tienes de sobra.',
     '73. ¿Ya probaste todos los minijuegos? En el de F1, el de Guitar Hero y el de Asgard hay récords esperando tu nombre.',
     '74. Te juro que cada vez que guardas una pista, en Asgard se enciende una nueva estrella en el cielo.',
-    '75. Nota rápida de Thor para Pedro: "Buen trabajo con el Modo Pruebas, mortal, pero ahora invítale un chocolate a Manu".',
+    '75. Nota rápida de Thor para Pedro: "Buen trabajo con todo este calendario, mortal, pero ahora invítale un chocolate a Manu".',
     '76. Si la vida fuera una carretera larga, qué suerte tener una compañera de ruta que hace reír hasta en el tráfico.',
     '77. ¡Rayos y centellas! Detecté niveles peligrosamente altos de estilo en la persona que está leyendo esto ⚡',
     '78. A veces basta una señal pequeña en la noche para recordar que, aunque haya kilómetros, nunca estás sola.',
