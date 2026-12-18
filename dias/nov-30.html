@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>30 de Noviembre • Compañeros de Aventura ∞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +82,7 @@
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
       background: #070b1a;
       margin: 0;
+      cursor: zoom-in;
     }
 
     .travel-photo-card img {
@@ -112,13 +113,35 @@
       color: #e0f2fe;
     }
 
-    /* BOLETO INTERACTIVO CON 3 SELLOS */
+    /* BOLETO DE ABORDAJE TROQUELADO CON 3 SELLOS DE PASAPORTE */
     .adventure-ticket {
-      padding: 18px 18px 16px;
-      border-radius: 20px;
-      background: rgba(5, 9, 22, 0.78);
-      border: 1px dashed rgba(168, 85, 247, 0.48);
+      position: relative;
+      padding: 20px 20px 18px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 88% 90%, rgba(168, 85, 247, 0.14), transparent 45%),
+        rgba(5, 9, 24, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      box-shadow: inset 0 0 28px rgba(56, 189, 248, 0.08), 0 12px 28px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
     }
+
+    .adventure-ticket::before,
+    .adventure-ticket::after {
+      content: '';
+      position: absolute;
+      top: 52px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0b1126;
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      z-index: 2;
+    }
+
+    .adventure-ticket::before { left: -12px; }
+    .adventure-ticket::after { right: -12px; }
 
     .ticket-top-row {
       display: flex;
@@ -126,11 +149,47 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
-      font-size: 0.74rem;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed rgba(148, 163, 184, 0.28);
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.6px;
       color: #d8b4fe;
+    }
+
+    .ticket-route-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.74rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #bae6fd;
+    }
+
+    .ticket-route-line {
+      flex: 1;
+      height: 1px;
+      border-top: 1.5px dashed rgba(56, 189, 248, 0.55);
+      position: relative;
+    }
+
+    .ticket-route-line::after {
+      content: '✦';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #f0abfc;
+      font-size: 0.75rem;
     }
 
     .stamps-row {
@@ -140,30 +199,61 @@
     }
 
     .stamp-btn {
-      padding: 12px 10px;
+      position: relative;
+      padding: 14px 10px;
       border-radius: 16px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px dashed rgba(148, 163, 184, 0.34);
       background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(26, 16, 52, 0.85));
       color: #e2e8f0;
       font-family: var(--font-body);
       cursor: pointer;
+      touch-action: manipulation;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
       text-align: center;
+      overflow: hidden;
       transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .stamp-btn:hover {
       transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.65);
+      border-color: rgba(56, 189, 248, 0.68);
     }
 
     .stamp-btn.stamped {
+      border-style: solid;
       border-color: #38bdf8;
-      background: linear-gradient(145deg, rgba(14, 42, 71, 0.9), rgba(38, 18, 68, 0.92));
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+      background: linear-gradient(145deg, rgba(14, 42, 71, 0.92), rgba(38, 18, 68, 0.94));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+    }
+
+    .stamp-ink-ring {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 6px;
+      border: 1.5px solid #38bdf8;
+      border-radius: 6px;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      transform: rotate(-12deg) scale(1.6);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .stamp-btn.stamped .stamp-ink-ring {
+      animation: passportStampSlam 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes passportStampSlam {
+      0% { opacity: 0; transform: rotate(-22deg) scale(2.1); }
+      70% { opacity: 1; transform: rotate(-10deg) scale(0.92); }
+      100% { opacity: 0.92; transform: rotate(-12deg) scale(1); }
     }
 
     .stamp-icon {
@@ -171,7 +261,7 @@
     }
 
     .stamp-title {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #ffffff;
     }
@@ -183,18 +273,45 @@
 
     .ticket-reveal-msg {
       margin-top: 14px;
-      padding: 12px 14px;
+      padding: 13px 16px;
       border-radius: 14px;
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.25);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #f1f5f9;
-      line-height: 1.6;
+      line-height: 1.62;
       text-align: center;
-      min-height: 46px;
+      min-height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .ticket-barcode-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.66rem;
+      letter-spacing: 1.8px;
+      color: rgba(148, 163, 184, 0.75);
+      text-transform: uppercase;
+    }
+
+    .ticket-barcode-bars {
+      height: 16px;
+      width: 112px;
+      opacity: 0.65;
+      background: repeating-linear-gradient(
+        90deg,
+        #bae6fd 0 2px, transparent 2px 4px,
+        #e2e8f0 4px 5px, transparent 5px 8px,
+        #c084fc 8px 11px, transparent 11px 13px
+      );
+      border-radius: 2px;
     }
 
     /* 2. ARENA DEL GUARDIÁN ESPIRITUAL (MASCOTA) */
@@ -230,77 +347,62 @@
       line-height: 1.6;
     }
 
-    .seal-core-btn {
+    /* MANDALA MÁGICO EN CANVAS (FASE 1) */
+    .seal-canvas-wrap {
       position: relative;
-      width: 172px;
-      height: 172px;
-      border-radius: 50%;
-      border: 2px solid rgba(56, 189, 248, 0.55);
-      background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.16) 55%, rgba(5, 9, 22, 0.95));
-      box-shadow: 0 0 34px rgba(56, 189, 248, 0.3), inset 0 0 26px rgba(168, 85, 247, 0.35);
-      color: #ffffff;
+      width: 248px;
+      height: 248px;
+      margin: 0 auto;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      border-radius: 50%;
     }
 
-    .seal-core-btn:active,
-    .seal-core-btn.charging {
-      transform: scale(0.95);
-      box-shadow: 0 0 54px rgba(56, 189, 248, 0.75), inset 0 0 36px rgba(168, 85, 247, 0.72);
+    #sealMagicCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
-    .seal-ring-svg {
+    .seal-core-btn {
       position: absolute;
-      inset: -10px;
-      width: calc(100% + 20px);
-      height: calc(100% + 20px);
-      transform: rotate(-90deg);
-      pointer-events: none;
-    }
-
-    .seal-ring-bg {
-      fill: none;
-      stroke: rgba(148, 163, 184, 0.16);
-      stroke-width: 5;
-    }
-
-    .seal-ring-progress {
-      fill: none;
-      stroke: url(#sealGrad);
-      stroke-width: 5;
-      stroke-linecap: round;
-      stroke-dasharray: 565.48;
-      stroke-dashoffset: 565.48;
-      transition: stroke-dashoffset 0.08s linear;
-    }
-
-    .seal-symbol {
-      font-size: 2.5rem;
-      line-height: 1;
-      text-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
-    }
-
-    .seal-pct {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      letter-spacing: 1.5px;
-      color: #bae6fd;
+      inset: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      touch-action: none;
+      padding: 0;
+      border-radius: 50%;
     }
 
     .seal-hint {
-      margin-top: 18px;
+      margin-top: 12px;
       font-size: 0.76rem;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--text-secondary);
+    }
+
+    .seal-quick-lion-btn {
+      margin-top: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.1);
+      color: #fde68a;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.22s ease;
+    }
+
+    .seal-quick-lion-btn:hover {
+      background: rgba(251, 191, 36, 0.22);
+      transform: translateY(-1px);
     }
 
     /* FASE 2: 4 PREGUNTAS DEL RITUAL */
@@ -437,33 +539,139 @@
       display: block;
     }
 
-    .spirit-avatar-box {
+    /* SANTUARIO ILUSTRADO EN CANVAS HIDPI */
+    .sanctuary-canvas-frame {
       position: relative;
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.25), var(--spirit-glow) 62%, rgba(6, 10, 24, 0.96));
-      border: 2px solid var(--spirit-color);
-      box-shadow: 0 0 34px var(--spirit-glow);
+      width: 100%;
+      max-width: 560px;
+      height: 295px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid var(--spirit-color);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 34px var(--spirit-glow);
+      background: #040817;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #guardianSanctuaryCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .sanctuary-tap-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 9, 22, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.68rem;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    .guardian-gallery-pills {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 0 auto 16px;
+      max-width: 580px;
+    }
+
+    .guardian-pill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(6, 10, 24, 0.8);
+      color: #cbd5e1;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .guardian-pill-btn.active,
+    .guardian-pill-btn:hover {
+      border-color: var(--spirit-color);
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 12px var(--spirit-glow);
+    }
+
+    .download-guardian-btn {
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 180, 254, 0.65);
+      background: rgba(168, 85, 247, 0.22);
+      color: #f5d0fe;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.22s ease;
+    }
+
+    .download-guardian-btn:hover {
+      background: rgba(168, 85, 247, 0.36);
+      transform: translateY(-2px);
+    }
+
+    /* VISOR LIGHTBOX PARA FOTOS DE RUTA */
+    .nov30-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(3, 6, 16, 0.93);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 3.5rem;
+      gap: 12px;
+      padding: 20px 16px;
+    }
+
+    .nov30-lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .nov30-lightbox-backdrop img {
+      max-width: 94vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+
+    .nov30-lightbox-caption {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      text-align: center;
+      max-width: 520px;
+    }
+
+    .nov30-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 1.15rem;
       cursor: pointer;
-      user-select: none;
-      transition: transform 0.2s ease;
-    }
-
-    .spirit-avatar-box.hop {
-      animation: spiritHop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes spiritHop {
-      0% { transform: scale(1) translateY(0); }
-      40% { transform: scale(1.14) translateY(-12px) rotate(-5deg); }
-      75% { transform: scale(0.96) translateY(2px) rotate(4deg); }
-      100% { transform: scale(1) translateY(0) rotate(0deg); }
     }
 
     .spirit-rank-pill {
@@ -672,6 +880,10 @@
     }
 
     @media (max-width: 640px) {
+      .top-return-bar {
+        padding-left: 48px;
+      }
+
       .travel-photos-grid {
         grid-template-columns: 1fr;
       }
@@ -686,9 +898,13 @@
         grid-template-columns: 1fr;
       }
 
+      .sanctuary-canvas-frame {
+        height: 255px;
+      }
+
       .travel-duo-section,
       .summon-arena {
-        padding: 22px 15px;
+        padding: 22px 14px;
         border-radius: 22px;
       }
     }
@@ -764,24 +980,33 @@
       </div>
 
       <!-- BOLETO INTERACTIVO CON 3 SELLOS -->
-      <div class="adventure-ticket">
+      <div class="adventure-ticket" data-no-gojo="1">
         <div class="ticket-top-row">
-          <span>🎫 Boleto del Infinito • Pasajero: Manu</span>
-          <span id="stampsCounterText">Sellos activados: 0 / 3</span>
+          <span>🎫 Pase de Abordaje ∞ • Manu</span>
+          <span id="stampsCounterText">Sellos: 0 / 3</span>
+        </div>
+
+        <div class="ticket-route-strip" aria-hidden="true">
+          <span>30 NOV • EN RUTA</span>
+          <span class="ticket-route-line"></span>
+          <span>DICIEMBRE ∞</span>
         </div>
 
         <div class="stamps-row">
           <button type="button" class="stamp-btn" data-stamp="0">
+            <span class="stamp-ink-ring">SELLADO</span>
             <span class="stamp-icon">🚌</span>
             <span class="stamp-title">El trayecto</span>
             <span class="stamp-status">Toca para sellar</span>
           </button>
           <button type="button" class="stamp-btn" data-stamp="1">
+            <span class="stamp-ink-ring">SELLADO</span>
             <span class="stamp-icon">✌️</span>
             <span class="stamp-title">Tu compañía</span>
             <span class="stamp-status">Toca para sellar</span>
           </button>
           <button type="button" class="stamp-btn" data-stamp="2">
+            <span class="stamp-ink-ring">SELLADO</span>
             <span class="stamp-icon">🗺️</span>
             <span class="stamp-title">Lo que viene</span>
             <span class="stamp-status">Toca para sellar</span>
@@ -789,40 +1014,36 @@
         </div>
 
         <div class="ticket-reveal-msg" id="ticketRevealMsg">
-          Toca los 3 sellos de tu boleto para desbloquear cada nota de viaje ✦
+          Toca los 3 sellos de tu boleto para marcar tu pasaporte de viaje ✦
+        </div>
+
+        <div class="ticket-barcode-foot" aria-hidden="true">
+          <span>BOARDING PASS • NO. 3011-∞</span>
+          <span class="ticket-barcode-bars"></span>
         </div>
       </div>
     </section>
 
     <!-- BLOQUE 2: RITUAL DEL GUARDIÁN ESPIRITUAL -->
-    <section class="summon-arena" id="summonArena" aria-label="Invocación interactiva">
+    <section class="summon-arena" id="summonArena" data-no-gojo="1" aria-label="Invocación interactiva">
       <div class="summon-section-head">
-        <span class="travel-eyebrow">02 • Ritual del Infinito</span>
+        <span class="travel-eyebrow">02 • Santuario del Infinito</span>
         <h2 class="travel-heading">Invoca a tu Guardián para Diciembre</h2>
       </div>
 
-      <!-- FASE 1: MANTÉN PRESIONADO EL SELLO -->
+      <!-- FASE 1: MANTÉN PRESIONADO EL MANDALA MÁGICO -->
       <div class="seal-charge-stage" id="sealChargeStage">
         <p class="seal-instruction">
-          Mantén presionado el sello (o tócalo varias veces) para despertar tu energía y abrir el ritual ✨
+          Mantén presionado el círculo mágico (o tócalo varias veces) para cargar tu energía y abrir el ritual ✨
         </p>
 
-        <button type="button" class="seal-core-btn" id="sealCoreBtn" aria-label="Cargar sello de invocación">
-          <svg class="seal-ring-svg" viewBox="0 0 200 200">
-            <defs>
-              <linearGradient id="sealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#c084fc" />
-              </linearGradient>
-            </defs>
-            <circle class="seal-ring-bg" cx="100" cy="100" r="90"></circle>
-            <circle class="seal-ring-progress" id="sealRingProgress" cx="100" cy="100" r="90"></circle>
-          </svg>
-          <span class="seal-symbol">∞</span>
-          <span class="seal-pct" id="sealPctText">0%</span>
-        </button>
+        <div class="seal-canvas-wrap">
+          <canvas id="sealMagicCanvas"></canvas>
+          <button type="button" class="seal-core-btn" id="sealCoreBtn" aria-label="Cargar sello de invocación"></button>
+        </div>
 
         <span class="seal-hint" id="sealHintText">Canaliza hasta el 100%</span>
+        <button type="button" class="seal-quick-lion-btn" id="quickLionBtn">🦁 Ir directo al León Blanco de Manu</button>
       </div>
 
       <!-- FASE 2: 4 PREGUNTAS CON ALMA -->
@@ -845,30 +1066,36 @@
         <p class="seal-instruction">Tu espíritu compañero está cruzando el umbral ✦</p>
       </div>
 
-      <!-- FASE 3: COMPAÑERO INVOCADO + INTERACCIÓN + DEDICATORIA -->
+      <!-- FASE 3: SANTUARIO ILUSTRADO DEL GUARDIÁN + INTERACCIÓN + DEDICATORIA -->
       <div class="companion-stage" id="companionStage">
-        <div class="spirit-avatar-box" id="spiritAvatar" title="Tócame para acariciarme">🦊</div>
-        <span class="spirit-rank-pill" id="spiritRank">Espíritu Astral • Rango Especial</span>
-        <h3 class="spirit-title" id="spiritTitle">Zorro Ártico de Nieve</h3>
+        <div class="sanctuary-canvas-frame" id="spiritAvatar" title="Toca para acariciar a tu guardián">
+          <canvas id="guardianSanctuaryCanvas"></canvas>
+          <span class="sanctuary-tap-badge">✦ Toca para acariciar</span>
+        </div>
+
+        <div class="guardian-gallery-pills" id="guardianGalleryPills" aria-label="Explorar otros guardianes"></div>
+
+        <span class="spirit-rank-pill" id="spiritRank">Guardián Celestial • Rango Especial</span>
+        <h3 class="spirit-title" id="spiritTitle">León Blanco del Infinito</h3>
         <p class="spirit-lore" id="spiritLore"></p>
 
         <div class="companion-stats">
           <div class="stat-chip">
             <span>Vínculo</span>
-            <strong id="statBond">Telepático ∞</strong>
+            <strong id="statBond">Inquebrantable ∞</strong>
           </div>
           <div class="stat-chip">
             <span>Don Especial</span>
-            <strong id="statGift">Intuición Pura</strong>
+            <strong id="statGift">Corazón Valiente</strong>
           </div>
           <div class="stat-chip">
             <span>Energía</span>
-            <strong id="statEnergy">Calma Estelar</strong>
+            <strong id="statEnergy">Luz Polar</strong>
           </div>
         </div>
 
         <p class="spirit-reaction-bubble" id="spiritReaction">
-          ¡Apareció! Consiéntelo aquí abajo para subir vuestro vínculo al 100% y abrir tu nota de hoy ✦
+          ¡Apareció! Consiéntelo aquí abajo para subir el vínculo al 100% y abrir tu nota de hoy ✦
         </p>
 
         <div class="affinity-box">
@@ -895,10 +1122,13 @@
 
         <div class="companion-footer-btns">
           <button type="button" class="save-spirit-btn" id="saveSpiritBtn">
-            Guardar este compañero en mi Pista 03 ✦
+            Guardar en mi Pista 03 ✦
+          </button>
+          <button type="button" class="download-guardian-btn" id="downloadGuardianBtn">
+            ⬇ Descargar Carta PNG
           </button>
           <button type="button" class="reset-spirit-btn" id="resetSpiritBtn">
-            Invocar otro ↻
+            Repetir ritual ↻
           </button>
         </div>
       </div>
@@ -910,6 +1140,13 @@
     <!-- PREGUNTA DEL DÍA PARA EL CUENTO FINAL -->
     <div id="dailyQuestionBox" data-day-id="nov-30"></div>
   </main>
+
+  <!-- VISOR LIGHTBOX PARA FOTOS DE RUTA -->
+  <div class="nov30-lightbox-backdrop" id="nov30Lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="nov30-lightbox-close" id="nov30LightboxClose" aria-label="Cerrar">✕</button>
+    <img id="nov30LightboxImg" src="" alt="Recuerdo ampliado" />
+    <div class="nov30-lightbox-caption" id="nov30LightboxCaption"></div>
+  </div>
 
   <script defer src="../js/particles.js?v=3"></script>
   <script defer src="../js/index-themes.js?v=4"></script>
@@ -968,12 +1205,14 @@
 
     function removeUnlockListeners() {
       document.removeEventListener('click', startDayMusic);
+      document.removeEventListener('pointerdown', startDayMusic);
       document.removeEventListener('touchstart', startDayMusic);
       document.removeEventListener('keydown', startDayMusic);
     }
 
     window.addEventListener('DOMContentLoaded', () => startDayMusic());
     document.addEventListener('click', startDayMusic);
+    document.addEventListener('pointerdown', startDayMusic);
     document.addEventListener('touchstart', startDayMusic, { passive: true });
     document.addEventListener('keydown', startDayMusic);
 
@@ -995,17 +1234,95 @@
       }
     });
 
-    // ================= 2. BOLETO DE AVENTURA (3 SELLOS INTERACTIVOS) =================
+    // ================= 1.5 SONIDOS SUAVES (WEB AUDIO API) =================
+    let sfxCtx = null;
+    function getSfxCtx() {
+      try {
+        if (!sfxCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) sfxCtx = new AC();
+        }
+        if (sfxCtx && sfxCtx.state === 'suspended') sfxCtx.resume();
+      } catch {}
+      return sfxCtx;
+    }
+
+    function playTone(freq, duration, type, volume, delay = 0) {
+      const ac = getSfxCtx();
+      if (!ac) return;
+      try {
+        const now = ac.currentTime + delay;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch {}
+    }
+
+    function playNov30Sfx(kind, extra = 0) {
+      if (kind === 'stamp') {
+        playTone(190, 0.09, 'triangle', 0.1, 0);
+        playTone(540 + extra * 70, 0.18, 'sine', 0.08, 0.05);
+      } else if (kind === 'charge') {
+        playTone(300 + extra * 3.8, 0.11, 'sine', 0.06, 0);
+      } else if (kind === 'unlock' || kind === 'reveal') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          playTone(f, 0.3, 'sine', 0.085, idx * 0.075);
+        });
+      } else if (kind === 'choice') {
+        playTone(480, 0.13, 'sine', 0.07, 0);
+        playTone(640, 0.14, 'triangle', 0.06, 0.045);
+      } else if (kind === 'pet') {
+        playTone(620, 0.16, 'sine', 0.08, 0);
+        playTone(830, 0.2, 'sine', 0.075, 0.06);
+      } else if (kind === 'snack') {
+        playTone(520, 0.1, 'triangle', 0.08, 0);
+        playTone(740, 0.15, 'sine', 0.08, 0.07);
+      } else if (kind === 'energy') {
+        playTone(440, 0.22, 'sine', 0.08, 0);
+        playTone(660, 0.25, 'triangle', 0.075, 0.06);
+        playTone(990, 0.3, 'sine', 0.07, 0.12);
+      }
+    }
+
+    // ================= 2. BOLETO DE ABORDAJE (3 SELLOS PERSISTENTES) =================
+    const STAMPS_KEY = 'manu_nov30_stamps_v1';
     const STAMP_NOTES = [
-      '🚌 «No importa qué tan largo sea el camino ni el tráfico: contigo cualquier trayecto se pasa volando.»',
-      '✌️ «Me encanta esa forma tuya de volver divertido hasta el momento más simple con solo una mirada o una risa.»',
-      '🗺️ «Este boleto sigue abierto para todos los lugares que nos faltan por conocer en tus 20 años. ∞»'
+      '🚌 «No importa qué tan largo sea el camino ni el tráfico: contigo hasta un viaje en bus se pasa volando.»',
+      '✌️ «Me encanta cómo vuelves divertido hasta el plan más simple con solo una risa o una mirada.»',
+      '🗺️ «Este boleto queda abierto para todos los lugares que nos faltan por recorrer en tus 20 años. ∞»'
     ];
 
     const stampBtns = Array.from(document.querySelectorAll('.stamp-btn'));
     const stampsCounterText = document.getElementById('stampsCounterText');
     const ticketRevealMsg = document.getElementById('ticketRevealMsg');
     const stampedSet = new Set();
+
+    try {
+      const savedStamps = JSON.parse(localStorage.getItem(STAMPS_KEY) || '[]');
+      if (Array.isArray(savedStamps)) {
+        savedStamps.forEach((idx) => {
+          const btn = stampBtns[idx];
+          if (btn) {
+            stampedSet.add(idx);
+            btn.classList.add('stamped');
+            btn.querySelector('.stamp-status').textContent = '✓ Sellado';
+          }
+        });
+        if (stampedSet.size > 0) {
+          stampsCounterText.textContent = `Sellos: ${stampedSet.size} / 3`;
+          const lastIdx = savedStamps[savedStamps.length - 1];
+          if (STAMP_NOTES[lastIdx]) ticketRevealMsg.textContent = STAMP_NOTES[lastIdx];
+        }
+      }
+    } catch {}
 
     stampBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1014,9 +1331,11 @@
         stampedSet.add(idx);
         btn.classList.add('stamped');
         btn.querySelector('.stamp-status').textContent = '✓ Sellado';
+        try { localStorage.setItem(STAMPS_KEY, JSON.stringify(Array.from(stampedSet))); } catch {}
 
-        stampsCounterText.textContent = `Sellos activados: ${stampedSet.size} / 3`;
+        stampsCounterText.textContent = `Sellos: ${stampedSet.size} / 3`;
         ticketRevealMsg.textContent = STAMP_NOTES[idx];
+        playNov30Sfx('stamp', idx);
 
         if (window.emitCursedWave) {
           const rect = btn.getBoundingClientRect();
@@ -1025,75 +1344,239 @@
       });
     });
 
-    // ================= 3. FASE 1: CARGA TÁCTIL DEL SELLO =================
+    // ================= 3. FASE 1: MANDALA MÁGICO INTERACTIVO EN CANVAS =================
     const sealChargeStage = document.getElementById('sealChargeStage');
+    const sealMagicCanvas = document.getElementById('sealMagicCanvas');
+    const sealCtx = sealMagicCanvas ? sealMagicCanvas.getContext('2d') : null;
     const sealCoreBtn = document.getElementById('sealCoreBtn');
-    const sealRingProgress = document.getElementById('sealRingProgress');
-    const sealPctText = document.getElementById('sealPctText');
     const sealHintText = document.getElementById('sealHintText');
+    const quickLionBtn = document.getElementById('quickLionBtn');
 
-    const RING_CIRCUMFERENCE = 565.48;
     let chargeValue = 0;
     let isHoldingSeal = false;
     let sealCompleted = false;
-    let lastChargeFrame = 0;
+    let sealRot = 0;
+    let sealMotes = [];
+    let lastSealFrame = performance.now();
+    let chargeSfxCooldown = 0;
 
-    function updateSealUI() {
-      const clamped = Math.min(100, Math.max(0, chargeValue));
-      const offset = RING_CIRCUMFERENCE - (clamped / 100) * RING_CIRCUMFERENCE;
-      sealRingProgress.style.strokeDashoffset = String(offset);
-      sealPctText.textContent = `${Math.round(clamped)}%`;
+    function setupSealCanvas() {
+      if (!sealMagicCanvas || !sealCtx) return;
+      const size = 248;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sealMagicCanvas.width = size * dpr;
+      sealMagicCanvas.height = size * dpr;
+      sealCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    setupSealCanvas();
 
-      if (clamped >= 100 && !sealCompleted) {
-        sealCompleted = true;
-        isHoldingSeal = false;
-        sealCoreBtn.classList.remove('charging');
-        sealHintText.textContent = '¡Sello liberado! ✦';
-
-        if (window.emitCursedWave) {
-          const rect = sealCoreBtn.getBoundingClientRect();
-          window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
-        }
-
-        setTimeout(() => {
-          sealChargeStage.style.display = 'none';
-          startRitualQuiz();
-        }, 420);
-      }
+    function spawnSealMote(strong) {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 96 + Math.random() * 24;
+      sealMotes.push({
+        angle: ang,
+        dist,
+        speed: strong ? 115 + Math.random() * 75 : 35 + Math.random() * 35,
+        size: strong ? 2.4 + Math.random() * 2 : 1.5 + Math.random() * 1.4,
+        color: Math.random() > 0.45 ? '#38bdf8' : '#c084fc'
+      });
     }
 
-    function chargeLoop(now) {
-      if (!isHoldingSeal || sealCompleted) return;
-      const dt = Math.min(0.05, (now - lastChargeFrame) / 1000);
-      lastChargeFrame = now;
-      chargeValue += dt * 74;
-      updateSealUI();
-      if (!sealCompleted) requestAnimationFrame(chargeLoop);
+    function renderSealLoop(now) {
+      if (!sealCtx) return;
+      const dt = Math.min(0.05, (now - lastSealFrame) / 1000);
+      lastSealFrame = now;
+
+      if (sealChargeStage.style.display !== 'none') {
+        if (isHoldingSeal && !sealCompleted) {
+          chargeValue = Math.min(100, chargeValue + dt * 68);
+          chargeSfxCooldown -= dt;
+          if (chargeSfxCooldown <= 0) {
+            playNov30Sfx('charge', chargeValue);
+            chargeSfxCooldown = 0.14;
+          }
+          if (Math.random() < 0.75) spawnSealMote(true);
+          if (chargeValue >= 100) completeSealCharge();
+        } else if (Math.random() < 0.18) {
+          spawnSealMote(false);
+        }
+
+        const speedFactor = isHoldingSeal ? 3.2 : 0.7;
+        sealRot += dt * speedFactor;
+
+        const cx = 124;
+        const cy = 124;
+        const pct = Math.min(100, Math.max(0, chargeValue)) / 100;
+
+        sealCtx.clearRect(0, 0, 248, 248);
+
+        // Resplandor central
+        const halo = sealCtx.createRadialGradient(cx, cy, 8, cx, cy, 114);
+        halo.addColorStop(0, `rgba(56, 189, 248, ${(0.22 + pct * 0.42).toFixed(2)})`);
+        halo.addColorStop(0.55, `rgba(168, 85, 247, ${(0.12 + pct * 0.25).toFixed(2)})`);
+        halo.addColorStop(1, 'rgba(5, 9, 22, 0)');
+        sealCtx.fillStyle = halo;
+        sealCtx.beginPath();
+        sealCtx.arc(cx, cy, 114, 0, Math.PI * 2);
+        sealCtx.fill();
+
+        // Anillo exterior de marcas orbitales
+        sealCtx.save();
+        sealCtx.translate(cx, cy);
+        sealCtx.rotate(sealRot * 0.45);
+        sealCtx.strokeStyle = 'rgba(125, 211, 252, 0.32)';
+        sealCtx.lineWidth = 1.2;
+        sealCtx.beginPath();
+        sealCtx.arc(0, 0, 108, 0, Math.PI * 2);
+        sealCtx.stroke();
+        for (let i = 0; i < 24; i++) {
+          const a = (Math.PI * 2 * i) / 24;
+          const r1 = i % 3 === 0 ? 100 : 104;
+          sealCtx.beginPath();
+          sealCtx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+          sealCtx.lineTo(Math.cos(a) * 111, Math.sin(a) * 111);
+          sealCtx.stroke();
+        }
+        sealCtx.restore();
+
+        // Hexagrama mágico contrarrotando
+        sealCtx.save();
+        sealCtx.translate(cx, cy);
+        sealCtx.rotate(-sealRot * 0.72);
+        sealCtx.strokeStyle = `rgba(192, 132, 252, ${(0.28 + pct * 0.55).toFixed(2)})`;
+        sealCtx.lineWidth = 1.4;
+        for (let tri = 0; tri < 2; tri++) {
+          sealCtx.beginPath();
+          for (let v = 0; v < 3; v++) {
+            const a = (Math.PI * 2 * v) / 3 + (tri * Math.PI) / 3;
+            const px = Math.cos(a) * 84;
+            const py = Math.sin(a) * 84;
+            if (v === 0) sealCtx.moveTo(px, py);
+            else sealCtx.lineTo(px, py);
+          }
+          sealCtx.closePath();
+          sealCtx.stroke();
+        }
+        sealCtx.restore();
+
+        // Partículas absorbidas hacia el núcleo
+        for (let i = sealMotes.length - 1; i >= 0; i--) {
+          const m = sealMotes[i];
+          m.dist -= m.speed * dt;
+          m.angle += dt * (isHoldingSeal ? 2.4 : 0.7);
+          if (m.dist <= 12) {
+            sealMotes.splice(i, 1);
+            continue;
+          }
+          const mx = cx + Math.cos(m.angle) * m.dist;
+          const my = cy + Math.sin(m.angle) * m.dist;
+          sealCtx.fillStyle = m.color;
+          sealCtx.globalAlpha = Math.min(1, m.dist / 50);
+          sealCtx.beginPath();
+          sealCtx.arc(mx, my, m.size, 0, Math.PI * 2);
+          sealCtx.fill();
+        }
+        sealCtx.globalAlpha = 1;
+
+        // Pista y arco de progreso
+        sealCtx.beginPath();
+        sealCtx.arc(cx, cy, 92, 0, Math.PI * 2);
+        sealCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+        sealCtx.lineWidth = 5;
+        sealCtx.stroke();
+
+        if (pct > 0) {
+          const arcGrad = sealCtx.createLinearGradient(32, 32, 216, 216);
+          arcGrad.addColorStop(0, '#38bdf8');
+          arcGrad.addColorStop(0.55, '#c084fc');
+          arcGrad.addColorStop(1, '#fbbf24');
+          sealCtx.save();
+          sealCtx.beginPath();
+          sealCtx.arc(cx, cy, 92, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct);
+          sealCtx.strokeStyle = arcGrad;
+          sealCtx.lineWidth = 6;
+          sealCtx.lineCap = 'round';
+          sealCtx.shadowColor = '#38bdf8';
+          sealCtx.shadowBlur = 14;
+          sealCtx.stroke();
+          sealCtx.restore();
+        }
+
+        // Núcleo central pulsante
+        const pulse = isHoldingSeal ? 0.94 + Math.sin(now * 0.02) * 0.03 : 1 + Math.sin(now * 0.004) * 0.02;
+        sealCtx.save();
+        sealCtx.translate(cx, cy);
+        sealCtx.scale(pulse, pulse);
+        const coreBg = sealCtx.createRadialGradient(0, -10, 6, 0, 0, 66);
+        coreBg.addColorStop(0, 'rgba(30, 58, 138, 0.85)');
+        coreBg.addColorStop(1, 'rgba(6, 10, 24, 0.96)');
+        sealCtx.fillStyle = coreBg;
+        sealCtx.beginPath();
+        sealCtx.arc(0, 0, 66, 0, Math.PI * 2);
+        sealCtx.fill();
+        sealCtx.strokeStyle = isHoldingSeal ? '#7dd3fc' : 'rgba(56, 189, 248, 0.55)';
+        sealCtx.lineWidth = 2;
+        sealCtx.stroke();
+
+        sealCtx.textAlign = 'center';
+        sealCtx.textBaseline = 'middle';
+        sealCtx.fillStyle = '#ffffff';
+        sealCtx.shadowColor = '#38bdf8';
+        sealCtx.shadowBlur = 16;
+        sealCtx.font = '700 40px "Plus Jakarta Sans", sans-serif';
+        sealCtx.fillText('∞', 0, -9);
+
+        sealCtx.shadowBlur = 0;
+        sealCtx.fillStyle = '#bae6fd';
+        sealCtx.font = '700 15px "Cinzel", serif';
+        sealCtx.fillText(`${Math.round(chargeValue)}%`, 0, 26);
+        sealCtx.restore();
+      }
+
+      requestAnimationFrame(renderSealLoop);
+    }
+    requestAnimationFrame(renderSealLoop);
+
+    function completeSealCharge() {
+      if (sealCompleted) return;
+      sealCompleted = true;
+      isHoldingSeal = false;
+      chargeValue = 100;
+      sealHintText.textContent = '¡Sello liberado! ✦';
+      playNov30Sfx('unlock');
+
+      if (window.emitCursedWave) {
+        const rect = sealCoreBtn.getBoundingClientRect();
+        window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+      }
+
+      setTimeout(() => {
+        sealChargeStage.style.display = 'none';
+        startRitualQuiz();
+      }, 420);
     }
 
     sealCoreBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       startDayMusic();
+      getSfxCtx();
       if (sealCompleted) return;
 
       isHoldingSeal = true;
-      sealCoreBtn.classList.add('charging');
-      chargeValue += 26;
-      updateSealUI();
+      chargeValue = Math.min(100, chargeValue + 24);
+      playNov30Sfx('charge', chargeValue);
+      for (let k = 0; k < 7; k++) spawnSealMote(true);
 
       if (window.emitCursedWave) {
         const rect = sealCoreBtn.getBoundingClientRect();
         window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
       }
-
-      lastChargeFrame = performance.now();
-      requestAnimationFrame(chargeLoop);
+      if (chargeValue >= 100) completeSealCharge();
     });
 
     ['pointerup', 'pointerleave', 'pointercancel'].forEach((evt) => {
       sealCoreBtn.addEventListener(evt, () => {
         isHoldingSeal = false;
-        sealCoreBtn.classList.remove('charging');
       });
     });
 
@@ -1101,39 +1584,39 @@
     const RITUAL_QUESTIONS = [
       {
         step: 'Paso 1 de 4 • El escenario',
-        title: 'Si pudiéramos pausar el reloj hoy a las 10:00 a. m. y escaparnos sin mirar el celular, ¿qué plan elegirías?',
+        title: 'Si pudiéramos pausar el reloj hoy y escaparnos sin mirar el celular, ¿qué plan elegirías?',
         options: [
+          { glyph: '🦁', text: 'Una montaña despejada viendo el amanecer dorado', trait: 'lion' },
           { glyph: '🌌', text: 'Un mirador tranquilo viendo cómo caen las estrellas', trait: 'mystic' },
-          { glyph: '🌲', text: 'Caminar por un bosque frío con neblina y silencio', trait: 'loyal' },
           { glyph: '🌊', text: 'Sentarnos frente al mar escuchando las olas romper', trait: 'playful' },
           { glyph: '☕', text: 'Un café escondido mientras afuera cae un aguacero', trait: 'wise' }
         ]
       },
       {
         step: 'Paso 2 de 4 • Tu refugio',
-        title: 'En esas noches largas de estudio o días pesados, ¿qué es lo que más te recarga el alma?',
+        title: 'En esas noches largas de estudio o días pesados, ¿qué es lo que más te recarga?',
         options: [
           { glyph: '🎧', text: 'Ponerme audífonos y perderme en mi canción favorita', trait: 'dreamy' },
           { glyph: '🛡️', text: 'Saber que hay alguien ahí, firme, sin importar la distancia', trait: 'loyal' },
           { glyph: '✨', text: 'Una charla espontánea que me saque una risa de la nada', trait: 'playful' },
-          { glyph: '🕯️', text: 'Quedarme en calma, ordenando mis ideas a mi propio ritmo', trait: 'wise' }
+          { glyph: '👑', text: 'Respirar hondo y recordarme lo fuerte que soy', trait: 'lion' }
         ]
       },
       {
         step: 'Paso 3 de 4 • Tu esencia',
-        title: 'Si tu energía tuviera forma propia apenas entras a un lugar, ¿cómo se sentiría?',
+        title: 'Si tu energía tuviera forma propia apenas llegas a un lugar, ¿cómo se sentiría?',
         options: [
-          { glyph: '🔮', text: 'Serena y magnética: de las que calman todo sin hacer ruido', trait: 'mystic' },
+          { glyph: '❄️', text: 'Noble y luminosa: de esas que inspiran respeto y calma', trait: 'lion' },
+          { glyph: '🔮', text: 'Serena y magnética: tranquila pero inolvidable', trait: 'mystic' },
           { glyph: '🔥', text: 'Decidida y valiente: lista para comerse el mundo a los 20', trait: 'loyal' },
-          { glyph: '🌙', text: 'Dulce y protectora: como un abrazo seguro en la madrugada', trait: 'dreamy' },
-          { glyph: '☀️', text: 'Luminosa y chispeante: capaz de prender hasta el día más gris', trait: 'playful' }
+          { glyph: '🌙', text: 'Dulce y protectora: como un abrazo seguro en la madrugada', trait: 'dreamy' }
         ]
       },
       {
         step: 'Paso 4 de 4 • Diciembre por delante',
-        title: 'Cuando miremos atrás este diciembre que empieza mañana, ¿qué te gustaría que nunca faltara?',
+        title: 'Cuando miremos atrás este diciembre, ¿qué te gustaría que nunca faltara?',
         options: [
-          { glyph: '❄️', text: 'Seguir siendo fiel a mi esencia y a lo que me hace única', trait: 'mystic' },
+          { glyph: '🦁', text: 'Seguir caminando con corazón valiente y luz propia', trait: 'lion' },
           { glyph: '🧭', text: 'Cumplir metas grandes sabiendo que nunca camino sola', trait: 'wise' },
           { glyph: '🌈', text: 'Aventuras nuevas, anécdotas bonitas y mil risas', trait: 'playful' },
           { glyph: '💫', text: 'Esa conexión bonita que vuelve inolvidables los días simples', trait: 'dreamy' }
@@ -1141,99 +1624,797 @@
       }
     ];
 
+    const GUARDIAN_ORDER = ['lion', 'mystic', 'loyal', 'wise', 'playful', 'dreamy'];
+
     const COMPANIONS = {
+      lion: {
+        id: 'lion',
+        shortLabel: '🦁 León Blanco',
+        answerText: 'León blanco',
+        title: 'León Blanco del Infinito',
+        rank: 'Guardián de Manu • Rango Especial',
+        color: '#e0f2fe',
+        accent: '#fbbf24',
+        glow: 'rgba(186, 230, 253, 0.45)',
+        bond: 'Inquebrantable ∞',
+        gift: 'Corazón Valiente',
+        energy: 'Luz Polar',
+        lore: 'Majestuoso, sereno y único en su especie. El León Blanco camina con calma pero sin miedo a nada; protege a los suyos en silencio y brilla con una luz imposible de ignorar.',
+        reactions: {
+          pet: '🦁 *Cierra los ojos feliz mientras su melena plateada suelta chispas azules*',
+          snack: '🍓 *Acepta el snack con nobleza y se recuesta cerca a cuidarte*',
+          energy: '∞ *Su corona de luz se enciende y rodea todo el santuario con calma*'
+        },
+        morning: 'Que tengas un día súper bonito hoy, Manu. Este León Blanco tenía que estar sí o sí en tu santuario: tiene esa mezcla tuya de fuerza, calma y corazón gigante para empezar diciembre y tus 20 años.'
+      },
       mystic: {
-        emoji: '🦊',
+        id: 'mystic',
+        shortLabel: '🦊 Zorro Ártico',
         answerText: 'Un zorro ártico de nieve',
         title: 'Zorro Ártico de Nieve',
         rank: 'Espíritu Astral • Rango Especial',
         color: '#38bdf8',
+        accent: '#bae6fd',
         glow: 'rgba(56, 189, 248, 0.42)',
         bond: 'Telepático ∞',
         gift: 'Intuición Pura',
         energy: 'Calma Estelar',
-        lore: 'Silencioso, elegante y con una intuición de otro mundo. Este zorro blanco aparece solo ante personas con luz propia; sabe acompañar sin hacer ruido y convertir cualquier noche fría en un lugar seguro.',
+        lore: 'Silencioso, elegante y con una intuición increíble. Este zorro blanco aparece ante personas con luz propia; sabe acompañar sin hacer ruido y volver segura cualquier noche fría.',
         reactions: {
-          pet: '🦊 *Se acurruca tranquilo junto a ti y mueve la cola dejando chispas azules*',
+          pet: '🦊 *Se acurruca tranquilo junto a ti y mueve su cola dejando chispas azules*',
           snack: '🍓 *Se come la fresa de un bocado y te mira con ojitos brillantes*',
-          energy: '∞ *Su pelaje se ilumina con la calma infinita de Gojo*'
+          energy: '∞ *Su pelaje brilla con la calma infinita de las estrellas*'
         },
-        morning: 'Que tengas un día precioso hoy, Manu. De todos los espíritus, tenía que salirte el más tranquilo y auténtico. Ojalá este compañero te recuerde en diciembre que tu calma vale oro y que siempre vas a tener a alguien cuidándote desde cerca.'
+        morning: 'Que tengas un día muy bonito hoy, Manu. Tenía que salirte el espíritu más tranquilo y auténtico; ojalá te recuerde siempre que tu calma vale oro y que aquí tienes a alguien pendiente de ti.'
       },
       loyal: {
-        emoji: '🐺',
+        id: 'loyal',
+        shortLabel: '🐺 Lobo Nocturno',
         answerText: 'Un lobo nocturno estelar',
         title: 'Lobo Nocturno del Infinito',
         rank: 'Guardián Leal • Rango Especial',
         color: '#c084fc',
+        accent: '#f0abfc',
         glow: 'rgba(192, 132, 252, 0.44)',
-        bond: 'Inquebrantable ∞',
+        bond: 'Firme ∞',
         gift: 'Protección Total',
         energy: 'Fuerza Serena',
-        lore: 'Noble, valiente y protector. Nunca suelta a los suyos sin importar qué tan largo sea el camino; camina a tu lado para recordarte la fuerza tan gigante que tienes empezando tus 20 años.',
+        lore: 'Noble, valiente y leal. Nunca suelta a los suyos sin importar qué tan largo sea el camino; camina a tu lado para recordarte toda la fuerza que tienes empezando tus 20.',
         reactions: {
-          pet: '🐺 *Apoya su cabeza en tu mano y suelta un suspiro feliz*',
+          pet: '🐺 *Apoya su cabeza en tu mano y suelta un suspiro tranquilo*',
           snack: '🍓 *Acepta el snack y se sienta firme a cuidarte la espalda*',
-          energy: '∞ *Despliega un aura púrpura protectora alrededor de ti*'
+          energy: '∞ *Despliega un aura violeta protectora a tu alrededor*'
         },
-        morning: '¡Buenos días, Manu! Que hoy sea un cierre de mes bonito y tranquilo. Me encanta que te haya salido este guardián, porque así de fuerte, noble y especial te veo empezando esta nueva etapa de tus 20.'
+        morning: '¡Buenos días, Manu! Que hoy sea un cierre de mes tranquilo y bonito. Me encanta que te saliera este guardián, porque así de firme, noble y especial te veo en esta etapa de tus 20.'
       },
       wise: {
-        emoji: '🦉',
+        id: 'wise',
+        shortLabel: '🦉 Búho Astral',
         answerText: 'Un búho astral de medianoche',
         title: 'Búho Astral de Medianoche',
         rank: 'Vigía Nocturno • Rango Especial',
         color: '#fbbf24',
-        glow: 'rgba(251, 191, 36, 0.38)',
+        accent: '#fde68a',
+        glow: 'rgba(251, 191, 36, 0.4)',
         bond: 'Sabiduría ∞',
         gift: 'Claridad Mental',
         energy: 'Luz de Luna',
-        lore: 'El compañero oficial de las madrugadas de estudio y las mentes brillantes. Observa cada detalle con serenidad y siempre encuentra una salida luminosa incluso en los días más nublados.',
+        lore: 'El compañero oficial de las madrugadas de estudio y las mentes brillantes. Observa cada detalle con calma y siempre encuentra salida incluso en los días pesados.',
         reactions: {
-          pet: '🦉 *Esponja sus plumas suavemente y parpadea despacio muy contento*',
-          snack: '🍓 *Da un saltito sobre su rama agradeciendo el detalle*',
-          energy: '∞ *Sus ojos reflejan todo un cielo estrellado*'
+          pet: '🦉 *Esponja sus plumas doradas y parpadea despacio muy contento*',
+          snack: '🍓 *Da un saltito agradeciendo el detalle con sus alas estelares*',
+          energy: '∞ *Sus ojos dorados reflejan todo un cielo de constelaciones*'
         },
-        morning: 'Buenos días, mi sol. Este búho es prácticamente tu reflejo en esas noches en las que te quedas concentrada estudiando y luchando por tus metas. Que hoy te sonría el día desde temprano y mañana abrimos juntos diciembre.'
+        morning: 'Buenos días, Manu. Este búho es casi tu reflejo en esas noches en las que te quedas concentrada estudiando por tus metas. Que hoy te salga todo bien y disfrutemos diciembre.'
       },
       playful: {
-        emoji: '🦦',
+        id: 'playful',
+        shortLabel: '🦦 Nutria Cósmica',
         answerText: 'Una nutria cósmica juguetona',
         title: 'Nutria Cósmica Estelar',
         rank: 'Chispa Vital • Rango Especial',
         color: '#f472b6',
+        accent: '#fbcfe8',
         glow: 'rgba(244, 114, 182, 0.42)',
         bond: 'Inseparable ∞',
         gift: 'Alegría Infinita',
         energy: 'Sol Radiante',
-        lore: 'Tierna, espontánea y llena de vida. Tiene el don de convertir un instante cualquiera en el mejor recuerdo y nunca suelta la mano de quien quiere mientras flotan juntos bajo las estrellas.',
+        lore: 'Tierna, espontánea y llena de chispa. Tiene el don de volver divertido un instante cualquiera y nunca suelta la mano de quien quiere mientras flotan bajo las estrellas.',
         reactions: {
-          pet: '🦦 *Se da una vuelta en el aire y te toma de la mano súper feliz*',
+          pet: '🦦 *Se da una vuelta en el aire y te agarra la mano súper feliz*',
           snack: '🍓 *Sostiene la fresa con sus dos patitas y mueve los bigotes*',
-          energy: '∞ *Flota alrededor tuyo dejando un rastro de estrellas rosadas*'
+          energy: '∞ *Flota a tu alrededor dejando un rastro de estrellas rosadas*'
         },
-        morning: '¡Muy buenos días, Manu! Tenía que salirte el compañero más tierno y lleno de chispa, porque así mismo iluminas tú cualquier día apenas apareces. Disfruta este último día de noviembre que mañana empieza lo bueno.'
+        morning: '¡Muy buenos días, Manu! Te salió el compañero más tierno y lleno de chispa, igual que la energía que traes apenas apareces. Disfruta este día que mañana empieza diciembre.'
       },
       dreamy: {
-        emoji: '🐈‍⬛',
+        id: 'dreamy',
+        shortLabel: '🐈‍⬛ Gato Estelar',
         answerText: 'Un gato negro de las estrellas',
         title: 'Gato Negro de las Estrellas',
         rank: 'Sombra Serena • Rango Especial',
         color: '#818cf8',
+        accent: '#c7d2fe',
         glow: 'rgba(129, 140, 248, 0.42)',
         bond: 'Selectivo ∞',
         gift: 'Refugio Seguro',
         energy: 'Magia Nocturna',
-        lore: 'Dulce a su manera y dueño de una calma magnética. No le entrega su confianza a cualquiera, pero cuando elige a alguien, se convierte en el refugio más leal y bonito del universo.',
+        lore: 'Dulce a su manera y con una calma magnética. No entrega su confianza a cualquiera, pero cuando elige a alguien, se vuelve el refugio más leal y bonito.',
         reactions: {
           pet: '🐈‍⬛ *Ronronea bajito y se enrosca cerca de ti con total confianza*',
           snack: '🍓 *Se acerca despacio, acepta el mimo y se queda a tu lado*',
           energy: '∞ *Sus ojos brillan como dos lunas en medio de la noche*'
         },
-        morning: 'Buenos días, Manu. Que hoy tengas una mañana bonita, sin afanes y llena de buena energía. Qué suerte la mía de haberme ganado la confianza de alguien tan única como tú.'
+        morning: 'Buenos días, Manu. Que tengas una mañana bonita, sin afanes y llena de buena energía. Qué suerte la mía de contar con la confianza de alguien tan única como tú.'
       }
     };
 
+    // ================= 5. MOTOR ARTÍSTICO DE LOS 6 GUARDIANES (CANVAS HIDPI) =================
+    function drawGuardianArt(g, id, cx, cy, s, t, happyAmount) {
+      g.save();
+      g.translate(cx, cy);
+      g.scale(s, s);
+
+      const blinkCycle = t % 4.4;
+      const isBlinking = blinkCycle > 4.22 && blinkCycle < 4.36;
+      const isHappy = happyAmount > 0.15;
+
+      function drawEyes(lx, rx, ey, r, irisColor) {
+        [lx, rx].forEach((ex) => {
+          if (isHappy) {
+            g.strokeStyle = irisColor;
+            g.lineWidth = 3.2;
+            g.lineCap = 'round';
+            g.beginPath();
+            g.arc(ex, ey + 2, r * 0.9, Math.PI * 1.15, Math.PI * 1.85);
+            g.stroke();
+          } else if (isBlinking) {
+            g.strokeStyle = '#cbd5e1';
+            g.lineWidth = 2.4;
+            g.lineCap = 'round';
+            g.beginPath();
+            g.moveTo(ex - r, ey);
+            g.lineTo(ex + r, ey);
+            g.stroke();
+          } else {
+            g.fillStyle = '#090d1f';
+            g.beginPath();
+            g.arc(ex, ey, r + 1.2, 0, Math.PI * 2);
+            g.fill();
+            g.fillStyle = irisColor;
+            g.shadowColor = irisColor;
+            g.shadowBlur = 10;
+            g.beginPath();
+            g.arc(ex, ey, r, 0, Math.PI * 2);
+            g.fill();
+            g.shadowBlur = 0;
+            g.fillStyle = '#ffffff';
+            g.beginPath();
+            g.arc(ex - r * 0.32, ey - r * 0.34, r * 0.36, 0, Math.PI * 2);
+            g.fill();
+          }
+        });
+      }
+
+      if (id === 'lion') {
+        // Corona/halo flotante
+        g.save();
+        g.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+        g.shadowColor = '#fbbf24';
+        g.shadowBlur = 14;
+        g.lineWidth = 2.2;
+        g.beginPath();
+        g.ellipse(0, -76 + Math.sin(t * 2.4) * 2.5, 24, 6.5, 0, 0, Math.PI * 2);
+        g.stroke();
+        g.restore();
+
+        // Melena celestial en capas (pétalos plateados y blancos)
+        g.save();
+        g.shadowColor = 'rgba(186, 230, 253, 0.65)';
+        g.shadowBlur = 22;
+        for (let i = 0; i < 14; i++) {
+          const a = (Math.PI * 2 * i) / 14 + Math.sin(t * 1.3 + i) * 0.03;
+          g.save();
+          g.rotate(a);
+          const maneGrad = g.createLinearGradient(0, -28, 0, -72);
+          maneGrad.addColorStop(0, '#f8fafc');
+          maneGrad.addColorStop(0.65, '#bae6fd');
+          maneGrad.addColorStop(1, 'rgba(224, 242, 254, 0.25)');
+          g.fillStyle = maneGrad;
+          g.beginPath();
+          g.moveTo(-14, -26);
+          g.quadraticCurveTo(0, -78, 14, -26);
+          g.closePath();
+          g.fill();
+          g.restore();
+        }
+        g.restore();
+
+        // Orejas redondeadas blancas
+        [[-30, -34], [30, -34]].forEach(([ex, ey]) => {
+          g.fillStyle = '#f8fafc';
+          g.beginPath();
+          g.arc(ex, ey, 13, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = '#93c5fd';
+          g.beginPath();
+          g.arc(ex, ey, 7, 0, Math.PI * 2);
+          g.fill();
+        });
+
+        // Rostro del León Blanco
+        const faceGrad = g.createRadialGradient(0, -14, 6, 0, 0, 44);
+        faceGrad.addColorStop(0, '#ffffff');
+        faceGrad.addColorStop(0.8, '#e2e8f0');
+        faceGrad.addColorStop(1, '#cbd5e1');
+        g.fillStyle = faceGrad;
+        g.beginPath();
+        g.ellipse(0, 0, 39, 36, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // Marca dorada sutil en frente
+        g.fillStyle = '#fbbf24';
+        g.beginPath();
+        g.moveTo(0, -27);
+        g.lineTo(4.5, -18);
+        g.lineTo(0, -11);
+        g.lineTo(-4.5, -18);
+        g.closePath();
+        g.fill();
+
+        // Hocico + nariz
+        g.fillStyle = '#ffffff';
+        g.beginPath();
+        g.ellipse(0, 14, 18, 13, 0, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#64748b';
+        g.beginPath();
+        g.moveTo(-7, 8);
+        g.lineTo(7, 8);
+        g.lineTo(0, 15);
+        g.closePath();
+        g.fill();
+
+        // Sonrisa noble
+        g.strokeStyle = '#64748b';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(0, 15);
+        g.quadraticCurveTo(-6, 22, -11, 19);
+        g.moveTo(0, 15);
+        g.quadraticCurveTo(6, 22, 11, 19);
+        g.stroke();
+
+        drawEyes(-15, 15, -3, 6.2, '#38bdf8');
+      } else if (id === 'mystic') {
+        // Cola ártica ondeando detrás
+        g.save();
+        const sway = Math.sin(t * 2.2) * 7;
+        g.shadowColor = 'rgba(56, 189, 248, 0.55)';
+        g.shadowBlur = 18;
+        const tailGrad = g.createLinearGradient(10, 42, 68, -24);
+        tailGrad.addColorStop(0, '#bae6fd');
+        tailGrad.addColorStop(0.6, '#ffffff');
+        tailGrad.addColorStop(1, '#38bdf8');
+        g.fillStyle = tailGrad;
+        g.beginPath();
+        g.moveTo(14, 34);
+        g.bezierCurveTo(66, 36, 78 + sway, -12, 46 + sway, -34);
+        g.bezierCurveTo(42, -4, 32, 14, 10, 20);
+        g.closePath();
+        g.fill();
+        g.restore();
+
+        // Orejas grandes puntiagudas
+        [[-1, -1], [1, 1]].forEach(([dir]) => {
+          g.fillStyle = '#f8fafc';
+          g.beginPath();
+          g.moveTo(dir * 12, -24);
+          g.lineTo(dir * 38, -66);
+          g.lineTo(dir * 38, -14);
+          g.closePath();
+          g.fill();
+          g.fillStyle = '#38bdf8';
+          g.beginPath();
+          g.moveTo(dir * 16, -24);
+          g.lineTo(dir * 33, -53);
+          g.lineTo(dir * 32, -19);
+          g.closePath();
+          g.fill();
+        });
+
+        // Cabeza de zorro elegante
+        g.fillStyle = '#f8fafc';
+        g.beginPath();
+        g.moveTo(0, 32);
+        g.bezierCurveTo(-42, 18, -42, -28, 0, -34);
+        g.bezierCurveTo(42, -28, 42, 18, 0, 32);
+        g.closePath();
+        g.fill();
+
+        // Mejillas cian suaves
+        g.fillStyle = 'rgba(56, 189, 248, 0.24)';
+        g.beginPath();
+        g.ellipse(-20, 9, 8, 5, 0, 0, Math.PI * 2);
+        g.ellipse(20, 9, 8, 5, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // Estrella en frente y nariz
+        g.fillStyle = '#38bdf8';
+        g.beginPath();
+        g.arc(0, -17, 4, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#0f172a';
+        g.beginPath();
+        g.arc(0, 21, 4.5, 0, Math.PI * 2);
+        g.fill();
+
+        drawEyes(-15, 15, -2, 5.8, '#38bdf8');
+      } else if (id === 'loyal') {
+        // Collar/aura de pelaje violeta
+        g.save();
+        g.shadowColor = 'rgba(192, 132, 252, 0.65)';
+        g.shadowBlur = 20;
+        g.fillStyle = '#581c87';
+        g.beginPath();
+        g.moveTo(-46, 36);
+        g.lineTo(-34, 8);
+        g.lineTo(34, 8);
+        g.lineTo(46, 36);
+        g.lineTo(18, 28);
+        g.lineTo(0, 44);
+        g.lineTo(-18, 28);
+        g.closePath();
+        g.fill();
+        g.restore();
+
+        // Orejas de lobo
+        [-1, 1].forEach((dir) => {
+          g.fillStyle = '#334155';
+          g.beginPath();
+          g.moveTo(dir * 12, -24);
+          g.lineTo(dir * 34, -64);
+          g.lineTo(dir * 36, -12);
+          g.closePath();
+          g.fill();
+          g.fillStyle = '#c084fc';
+          g.beginPath();
+          g.moveTo(dir * 17, -24);
+          g.lineTo(dir * 30, -50);
+          g.lineTo(dir * 30, -18);
+          g.closePath();
+          g.fill();
+        });
+
+        // Rostro de lobo
+        const wolfGrad = g.createLinearGradient(0, -34, 0, 34);
+        wolfGrad.addColorStop(0, '#475569');
+        wolfGrad.addColorStop(1, '#1e293b');
+        g.fillStyle = wolfGrad;
+        g.beginPath();
+        g.moveTo(0, 34);
+        g.lineTo(-36, 8);
+        g.lineTo(-32, -24);
+        g.lineTo(0, -36);
+        g.lineTo(32, -24);
+        g.lineTo(36, 8);
+        g.closePath();
+        g.fill();
+
+        // Máscara plateada inferior
+        g.fillStyle = '#cbd5e1';
+        g.beginPath();
+        g.moveTo(0, 34);
+        g.lineTo(-24, 12);
+        g.lineTo(0, 2);
+        g.lineTo(24, 12);
+        g.closePath();
+        g.fill();
+
+        // Medialuna en la frente
+        g.fillStyle = '#e9d5ff';
+        g.beginPath();
+        g.arc(0, -18, 6, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#3b495e';
+        g.beginPath();
+        g.arc(2.5, -19.5, 5.2, 0, Math.PI * 2);
+        g.fill();
+
+        // Nariz
+        g.fillStyle = '#0f172a';
+        g.beginPath();
+        g.moveTo(-6, 17);
+        g.lineTo(6, 17);
+        g.lineTo(0, 24);
+        g.closePath();
+        g.fill();
+
+        drawEyes(-14, 14, -2, 5.8, '#e879f9');
+      } else if (id === 'wise') {
+        // Alas extendidas sutiles
+        g.save();
+        const wingLift = Math.sin(t * 2) * 3;
+        g.fillStyle = '#1e293b';
+        g.strokeStyle = '#fbbf24';
+        g.lineWidth = 1.6;
+        [-1, 1].forEach((dir) => {
+          g.beginPath();
+          g.moveTo(dir * 24, -4);
+          g.quadraticCurveTo(dir * 60, -12 - wingLift, dir * 52, 34);
+          g.quadraticCurveTo(dir * 32, 38, dir * 20, 24);
+          g.closePath();
+          g.fill();
+          g.stroke();
+        });
+        g.restore();
+
+        // Cuerpo / cabeza de búho
+        const owlGrad = g.createLinearGradient(0, -44, 0, 44);
+        owlGrad.addColorStop(0, '#312e81');
+        owlGrad.addColorStop(1, '#0f172a');
+        g.fillStyle = owlGrad;
+        g.beginPath();
+        g.ellipse(0, 6, 34, 42, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // Penachos
+        g.fillStyle = '#fbbf24';
+        [-1, 1].forEach((dir) => {
+          g.beginPath();
+          g.moveTo(dir * 10, -28);
+          g.lineTo(dir * 34, -52);
+          g.lineTo(dir * 26, -18);
+          g.closePath();
+          g.fill();
+        });
+
+        // Pecho estrellado
+        g.fillStyle = 'rgba(253, 230, 138, 0.2)';
+        g.beginPath();
+        g.ellipse(0, 22, 20, 18, 0, 0, Math.PI * 2);
+        g.fill();
+        [[-8, 18], [8, 18], [0, 26], [-5, 31], [6, 30]].forEach(([sx, sy]) => {
+          g.fillStyle = '#fde68a';
+          g.beginPath();
+          g.arc(sx, sy, 2, 0, Math.PI * 2);
+          g.fill();
+        });
+
+        // Discos faciales y pico dorado
+        g.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.arc(-14, -8, 13, 0, Math.PI * 2);
+        g.arc(14, -8, 13, 0, Math.PI * 2);
+        g.stroke();
+
+        g.fillStyle = '#fbbf24';
+        g.beginPath();
+        g.moveTo(-6, -2);
+        g.lineTo(6, -2);
+        g.lineTo(0, 10);
+        g.closePath();
+        g.fill();
+
+        drawEyes(-14, 14, -8, 7.2, '#fbbf24');
+      } else if (id === 'playful') {
+        // Orejitas redondas
+        [[-28, -26], [28, -26]].forEach(([ex, ey]) => {
+          g.fillStyle = '#b45309';
+          g.beginPath();
+          g.arc(ex, ey, 11, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = '#fbcfe8';
+          g.beginPath();
+          g.arc(ex, ey, 5.5, 0, Math.PI * 2);
+          g.fill();
+        });
+
+        // Cuerpo/cabeza de nutria
+        const otGrad = g.createRadialGradient(0, -12, 8, 0, 6, 46);
+        otGrad.addColorStop(0, '#fcd34d');
+        otGrad.addColorStop(0.55, '#d97706');
+        otGrad.addColorStop(1, '#78350f');
+        g.fillStyle = otGrad;
+        g.beginPath();
+        g.ellipse(0, 4, 37, 39, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // Barriguita crema
+        g.fillStyle = '#fef3c7';
+        g.beginPath();
+        g.ellipse(0, 18, 25, 22, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // Estrellita/perla cósmica brillante en las patitas
+        g.save();
+        g.shadowColor = '#f472b6';
+        g.shadowBlur = 18;
+        g.fillStyle = '#f472b6';
+        g.beginPath();
+        g.arc(0, 26, 10, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#ffffff';
+        g.beginPath();
+        g.arc(-3, 23, 3.2, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        // Patitas abrazando la perla
+        g.fillStyle = '#92400e';
+        g.beginPath();
+        g.ellipse(-13, 27, 7, 5, 0.3, 0, Math.PI * 2);
+        g.ellipse(13, 27, 7, 5, -0.3, 0, Math.PI * 2);
+        g.fill();
+
+        // Nariz y bigotes
+        g.fillStyle = '#451a03';
+        g.beginPath();
+        g.ellipse(0, 3, 6.5, 4.5, 0, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.65)';
+        g.lineWidth = 1.4;
+        [[-14, 3, -32, 0], [-14, 7, -30, 10], [14, 3, 32, 0], [14, 7, 30, 10]].forEach(([x1, y1, x2, y2]) => {
+          g.beginPath();
+          g.moveTo(x1, y1);
+          g.lineTo(x2, y2);
+          g.stroke();
+        });
+
+        drawEyes(-14, 14, -8, 5.6, '#f472b6');
+      } else {
+        // Gato Negro de las Estrellas (dreamy)
+        // Cola curva con estrella en la punta
+        g.save();
+        const wag = Math.sin(t * 2.1) * 6;
+        g.strokeStyle = '#1e1b4b';
+        g.lineWidth = 10;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(22, 30);
+        g.bezierCurveTo(60, 26, 62 + wag, -18, 42 + wag, -26);
+        g.stroke();
+        g.strokeStyle = '#818cf8';
+        g.lineWidth = 2;
+        g.stroke();
+        g.restore();
+
+        // Orejas puntiagudas
+        [-1, 1].forEach((dir) => {
+          g.fillStyle = '#0f172a';
+          g.strokeStyle = '#818cf8';
+          g.lineWidth = 1.8;
+          g.beginPath();
+          g.moveTo(dir * 10, -24);
+          g.lineTo(dir * 34, -60);
+          g.lineTo(dir * 34, -10);
+          g.closePath();
+          g.fill();
+          g.stroke();
+          g.fillStyle = 'rgba(129, 140, 248, 0.45)';
+          g.beginPath();
+          g.moveTo(dir * 16, -24);
+          g.lineTo(dir * 30, -47);
+          g.lineTo(dir * 29, -16);
+          g.closePath();
+          g.fill();
+        });
+
+        // Cabeza oscura con borde neón índigo
+        g.save();
+        g.shadowColor = 'rgba(129, 140, 248, 0.55)';
+        g.shadowBlur = 18;
+        g.fillStyle = '#0b1024';
+        g.strokeStyle = '#818cf8';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.ellipse(0, 0, 36, 33, 0, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        g.restore();
+
+        // Collar dorado con dije ∞
+        g.strokeStyle = '#fbbf24';
+        g.lineWidth = 3.2;
+        g.beginPath();
+        g.arc(0, 14, 24, 0.25 * Math.PI, 0.75 * Math.PI);
+        g.stroke();
+        g.fillStyle = '#fde68a';
+        g.font = '700 14px "Plus Jakarta Sans", sans-serif';
+        g.textAlign = 'center';
+        g.fillText('∞', 0, 44);
+
+        // Naricita rosa-lila
+        g.fillStyle = '#f0abfc';
+        g.beginPath();
+        g.moveTo(-4, 7);
+        g.lineTo(4, 7);
+        g.lineTo(0, 11);
+        g.closePath();
+        g.fill();
+
+        drawEyes(-14, 14, -4, 6.4, '#fde047');
+      }
+
+      g.restore();
+    }
+
+    // ================= 6. SANTUARIO ANIMADO EN CANVAS HIDPI =================
+    const sanctuaryCanvas = document.getElementById('guardianSanctuaryCanvas');
+    const sCtx = sanctuaryCanvas ? sanctuaryCanvas.getContext('2d') : null;
+    let sW = 560;
+    let sH = 295;
+    let sanctuaryParticles = [];
+    let sanctuaryRings = [];
+    let guardianHopTimer = 0;
+    let guardianHappyTimer = 0;
+    let lastSanctuaryTime = performance.now();
+
+    function resizeSanctuaryCanvas() {
+      if (!sanctuaryCanvas || !sCtx) return;
+      const rect = sanctuaryCanvas.parentElement.getBoundingClientRect();
+      sW = Math.max(280, rect.width || 560);
+      sH = Math.max(220, rect.height || 295);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sanctuaryCanvas.width = sW * dpr;
+      sanctuaryCanvas.height = sH * dpr;
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeSanctuaryCanvas);
+
+    function spawnSanctuaryBurst(kind) {
+      const cx = sW / 2;
+      const cy = sH * 0.5;
+      const color = activeCompanion.color || '#38bdf8';
+      const glyph = kind === 'pet' ? '♥' : kind === 'snack' ? '🍓' : '∞';
+      for (let i = 0; i < 16; i++) {
+        const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.25;
+        const spd = 48 + Math.random() * 90;
+        sanctuaryParticles.push({
+          x: cx + (Math.random() - 0.5) * 34,
+          y: cy + (Math.random() - 0.5) * 24,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 24,
+          alpha: 1,
+          size: 2.5 + Math.random() * 3,
+          color: i % 3 === 0 ? '#ffffff' : color,
+          glyph: i < 5 ? glyph : null
+        });
+      }
+      sanctuaryRings.push({ x: cx, y: cy, r: 34, maxR: 155, alpha: 0.9, color });
+    }
+
+    function renderSanctuaryLoop(now) {
+      if (sCtx && companionStage.classList.contains('active')) {
+        const dt = Math.min(0.05, (now - lastSanctuaryTime) / 1000);
+        const t = now / 1000;
+        lastSanctuaryTime = now;
+
+        if (guardianHopTimer > 0) guardianHopTimer = Math.max(0, guardianHopTimer - dt);
+        if (guardianHappyTimer > 0) guardianHappyTimer = Math.max(0, guardianHappyTimer - dt);
+
+        sCtx.clearRect(0, 0, sW, sH);
+
+        // Cielo nocturno teñido del aura del guardián
+        const sky = sCtx.createRadialGradient(sW / 2, sH * 0.36, 16, sW / 2, sH * 0.5, sW * 0.72);
+        sky.addColorStop(0, activeCompanion.glow || 'rgba(56, 189, 248, 0.32)');
+        sky.addColorStop(0.55, '#0b1330');
+        sky.addColorStop(1, '#040714');
+        sCtx.fillStyle = sky;
+        sCtx.fillRect(0, 0, sW, sH);
+
+        // Constelación sutil conectada
+        const starNodes = [
+          [0.14, 0.2], [0.24, 0.32], [0.33, 0.18],
+          [0.68, 0.19], [0.78, 0.31], [0.87, 0.21]
+        ];
+        sCtx.strokeStyle = 'rgba(226, 232, 240, 0.16)';
+        sCtx.lineWidth = 1;
+        sCtx.beginPath();
+        sCtx.moveTo(sW * starNodes[0][0], sH * starNodes[0][1]);
+        sCtx.lineTo(sW * starNodes[1][0], sH * starNodes[1][1]);
+        sCtx.lineTo(sW * starNodes[2][0], sH * starNodes[2][1]);
+        sCtx.moveTo(sW * starNodes[3][0], sH * starNodes[3][1]);
+        sCtx.lineTo(sW * starNodes[4][0], sH * starNodes[4][1]);
+        sCtx.lineTo(sW * starNodes[5][0], sH * starNodes[5][1]);
+        sCtx.stroke();
+
+        for (let i = 0; i < 36; i++) {
+          const sx = ((Math.sin(i * 41.3) * 0.5 + 0.5) * sW);
+          const sy = ((Math.cos(i * 17.9) * 0.5 + 0.5) * sH * 0.72);
+          const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2 + i));
+          sCtx.fillStyle = `rgba(255, 255, 255, ${tw.toFixed(2)})`;
+          sCtx.beginPath();
+          sCtx.arc(sx, sy, 0.8 + (i % 3) * 0.65, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+
+        // Anillo de runas elíptico en el suelo del santuario
+        const floorY = sH * 0.79;
+        sCtx.save();
+        sCtx.translate(sW / 2, floorY);
+        sCtx.scale(1, 0.28);
+        sCtx.rotate(t * 0.45);
+        sCtx.strokeStyle = activeCompanion.color || '#38bdf8';
+        sCtx.globalAlpha = 0.45;
+        sCtx.lineWidth = 2.2;
+        sCtx.beginPath();
+        sCtx.arc(0, 0, 118, 0, Math.PI * 2);
+        sCtx.stroke();
+        sCtx.setLineDash([10, 8]);
+        sCtx.beginPath();
+        sCtx.arc(0, 0, 92, 0, Math.PI * 2);
+        sCtx.stroke();
+        sCtx.setLineDash([]);
+        sCtx.restore();
+
+        // Ondas expansivas al interactuar
+        for (let r = sanctuaryRings.length - 1; r >= 0; r--) {
+          const rg = sanctuaryRings[r];
+          rg.r += dt * 165;
+          rg.alpha -= dt * 1.4;
+          if (rg.alpha <= 0 || rg.r >= rg.maxR) {
+            sanctuaryRings.splice(r, 1);
+            continue;
+          }
+          sCtx.save();
+          sCtx.globalAlpha = Math.max(0, rg.alpha);
+          sCtx.strokeStyle = rg.color;
+          sCtx.lineWidth = 2.4;
+          sCtx.beginPath();
+          sCtx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+          sCtx.stroke();
+          sCtx.restore();
+        }
+
+        // Dibujo vivo del guardián (respiración + salto elástico)
+        const breatheY = Math.sin(t * 2.4) * 5;
+        const hopOffset = guardianHopTimer > 0 ? Math.sin((guardianHopTimer / 0.45) * Math.PI) * 26 : 0;
+        const baseScale = Math.min(sW / 360, sH / 230) * 1.08;
+        drawGuardianArt(
+          sCtx,
+          activeCompanion.id,
+          sW / 2,
+          sH * 0.5 + breatheY - hopOffset,
+          baseScale,
+          t,
+          guardianHappyTimer
+        );
+
+        // Partículas de cariño / energía
+        for (let p = sanctuaryParticles.length - 1; p >= 0; p--) {
+          const pt = sanctuaryParticles[p];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.alpha -= dt * 1.15;
+          if (pt.alpha <= 0) {
+            sanctuaryParticles.splice(p, 1);
+            continue;
+          }
+          sCtx.save();
+          sCtx.globalAlpha = Math.max(0, pt.alpha);
+          if (pt.glyph) {
+            sCtx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+            sCtx.fillStyle = pt.color;
+            sCtx.textAlign = 'center';
+            sCtx.fillText(pt.glyph, pt.x, pt.y);
+          } else {
+            sCtx.fillStyle = pt.color;
+            sCtx.beginPath();
+            sCtx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+            sCtx.fill();
+          }
+          sCtx.restore();
+        }
+      }
+
+      requestAnimationFrame(renderSanctuaryLoop);
+    }
+    requestAnimationFrame(renderSanctuaryLoop);
+
+    // ================= 7. FLUJO DEL RITUAL, GALERÍA Y PERSISTENCIA =================
+    const GUARDIAN_STORAGE_KEY = 'manu_nov30_guardian_v1';
     const ritualQuizStage = document.getElementById('ritualQuizStage');
     const ritualStepLabel = document.getElementById('ritualStepLabel');
     const ritualQTitle = document.getElementById('ritualQTitle');
@@ -1243,6 +2424,7 @@
     const summoningSealStage = document.getElementById('summoningSealStage');
     const companionStage = document.getElementById('companionStage');
     const spiritAvatar = document.getElementById('spiritAvatar');
+    const guardianGalleryPills = document.getElementById('guardianGalleryPills');
     const spiritRank = document.getElementById('spiritRank');
     const spiritTitle = document.getElementById('spiritTitle');
     const spiritLore = document.getElementById('spiritLore');
@@ -1252,12 +2434,83 @@
     const morningDedicationCard = document.getElementById('morningDedicationCard');
     const morningText = document.getElementById('morningText');
     const saveSpiritBtn = document.getElementById('saveSpiritBtn');
+    const downloadGuardianBtn = document.getElementById('downloadGuardianBtn');
     const resetSpiritBtn = document.getElementById('resetSpiritBtn');
 
     let stepIdx = 0;
-    let scores = { mystic: 0, loyal: 0, wise: 0, playful: 0, dreamy: 0 };
-    let activeCompanion = COMPANIONS.mystic;
+    let scores = { lion: 0, mystic: 0, loyal: 0, wise: 0, playful: 0, dreamy: 0 };
+    let activeCompanion = COMPANIONS.lion;
     let affinity = 25;
+
+    function persistGuardianState() {
+      try {
+        localStorage.setItem(GUARDIAN_STORAGE_KEY, JSON.stringify({
+          id: activeCompanion.id,
+          affinity
+        }));
+      } catch {}
+    }
+
+    function renderGalleryPills() {
+      if (!guardianGalleryPills) return;
+      guardianGalleryPills.innerHTML = GUARDIAN_ORDER.map((id) => {
+        const c = COMPANIONS[id];
+        return `<button type="button" class="guardian-pill-btn ${id === activeCompanion.id ? 'active' : ''}" data-gid="${id}">${c.shortLabel}</button>`;
+      }).join('');
+
+      guardianGalleryPills.querySelectorAll('.guardian-pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = COMPANIONS[btn.dataset.gid];
+          if (!next) return;
+          playNov30Sfx('choice');
+          showCompanionInSanctuary(next, affinity, false);
+        });
+      });
+    }
+
+    function showCompanionInSanctuary(comp, startAffinity, recordToSheet) {
+      activeCompanion = comp || COMPANIONS.lion;
+      affinity = Math.min(100, Math.max(25, startAffinity || 25));
+
+      document.documentElement.style.setProperty('--spirit-color', activeCompanion.color);
+      document.documentElement.style.setProperty('--spirit-glow', activeCompanion.glow);
+
+      spiritRank.textContent = activeCompanion.rank;
+      spiritTitle.textContent = activeCompanion.title;
+      spiritLore.textContent = activeCompanion.lore;
+      document.getElementById('statBond').textContent = activeCompanion.bond;
+      document.getElementById('statGift').textContent = activeCompanion.gift;
+      document.getElementById('statEnergy').textContent = activeCompanion.energy;
+      morningText.textContent = activeCompanion.morning;
+
+      affinityPct.textContent = `${affinity}%`;
+      affinityFill.style.width = `${affinity}%`;
+      if (affinity >= 100) {
+        morningDedicationCard.classList.add('visible');
+        spiritReaction.textContent = '✨ ¡Vínculo al 100%! Tu nota especial de hoy ya está abierta aquí abajo.';
+      } else {
+        morningDedicationCard.classList.remove('visible');
+        spiritReaction.textContent = '¡Apareció! Consiéntelo aquí abajo para subir el vínculo al 100% y abrir tu nota de hoy ✦';
+      }
+
+      sealChargeStage.style.display = 'none';
+      ritualQuizStage.classList.remove('active');
+      summoningSealStage.classList.remove('active');
+      companionStage.classList.add('active');
+      resizeSanctuaryCanvas();
+      renderGalleryPills();
+      spawnSanctuaryBurst('energy');
+      persistGuardianState();
+
+      if (recordToSheet && typeof window.saveGameResult === 'function') {
+        window.saveGameResult(
+          '30 Nov',
+          'Guardián del Infinito',
+          activeCompanion.title,
+          `Vínculo: ${affinity}% | Don: ${activeCompanion.gift}`
+        );
+      }
+    }
 
     function startRitualQuiz() {
       ritualQuizStage.classList.add('active');
@@ -1284,6 +2537,7 @@
       ritualOptionsGrid.querySelectorAll('.ritual-option-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           scores[btn.dataset.trait] = (scores[btn.dataset.trait] || 0) + 1;
+          playNov30Sfx('choice');
           if (window.emitCursedWave) {
             const rect = btn.getBoundingClientRect();
             window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
@@ -1303,7 +2557,7 @@
       ritualQuizStage.classList.remove('active');
       summoningSealStage.classList.add('active');
 
-      let winner = 'mystic';
+      let winner = 'lion';
       let best = -1;
       Object.entries(scores).forEach(([k, v]) => {
         if (v > best) {
@@ -1312,49 +2566,31 @@
         }
       });
 
-      activeCompanion = COMPANIONS[winner] || COMPANIONS.mystic;
-      affinity = 25;
+      const chosen = COMPANIONS[winner] || COMPANIONS.lion;
 
       setTimeout(() => {
-        summoningSealStage.classList.remove('active');
-
-        document.documentElement.style.setProperty('--spirit-color', activeCompanion.color);
-        document.documentElement.style.setProperty('--spirit-glow', activeCompanion.glow);
-
-        spiritAvatar.textContent = activeCompanion.emoji;
-        spiritRank.textContent = activeCompanion.rank;
-        spiritTitle.textContent = activeCompanion.title;
-        spiritLore.textContent = activeCompanion.lore;
-        document.getElementById('statBond').textContent = activeCompanion.bond;
-        document.getElementById('statGift').textContent = activeCompanion.gift;
-        document.getElementById('statEnergy').textContent = activeCompanion.energy;
-
-        spiritReaction.textContent = '¡Apareció! Consiéntelo aquí abajo para subir vuestro vínculo al 100% y abrir tu nota de hoy ✦';
-        morningText.textContent = activeCompanion.morning;
-
-        affinityPct.textContent = '25%';
-        affinityFill.style.width = '25%';
-        morningDedicationCard.classList.remove('visible');
-
-        companionStage.classList.add('active');
-
+        playNov30Sfx('reveal');
+        showCompanionInSanctuary(chosen, 25, true);
         if (window.emitCursedWave) {
           const rect = spiritAvatar.getBoundingClientRect();
           window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
         }
-      }, 1150);
+      }, 1100);
     }
 
     function triggerCareAction(actionKey) {
-      spiritAvatar.classList.remove('hop');
-      void spiritAvatar.offsetWidth;
-      spiritAvatar.classList.add('hop');
+      guardianHopTimer = 0.45;
+      guardianHappyTimer = 1.4;
+      playNov30Sfx(actionKey || 'pet');
+      spawnSanctuaryBurst(actionKey || 'pet');
 
       spiritReaction.textContent = activeCompanion.reactions[actionKey] || activeCompanion.reactions.pet;
 
+      const wasBelow = affinity < 100;
       affinity = Math.min(100, affinity + 25);
       affinityPct.textContent = `${affinity}%`;
       affinityFill.style.width = `${affinity}%`;
+      persistGuardianState();
 
       if (window.emitCursedWave) {
         const rect = spiritAvatar.getBoundingClientRect();
@@ -1363,6 +2599,17 @@
 
       if (affinity >= 100) {
         morningDedicationCard.classList.add('visible');
+        if (wasBelow) {
+          playNov30Sfx('unlock');
+          if (typeof window.saveGameResult === 'function') {
+            window.saveGameResult(
+              '30 Nov',
+              'Guardián del Infinito (Vínculo 100%)',
+              activeCompanion.title,
+              `Nota matutina desbloqueada | Energía: ${activeCompanion.energy}`
+            );
+          }
+        }
       }
     }
 
@@ -1371,6 +2618,15 @@
     document.querySelectorAll('.care-btn').forEach((btn) => {
       btn.addEventListener('click', () => triggerCareAction(btn.dataset.action));
     });
+
+    if (quickLionBtn) {
+      quickLionBtn.addEventListener('click', () => {
+        startDayMusic();
+        playNov30Sfx('reveal');
+        sealCompleted = true;
+        showCompanionInSanctuary(COMPANIONS.lion, 50, true);
+      });
+    }
 
     saveSpiritBtn.addEventListener('click', () => {
       const storyInput = document.getElementById('storyAnswerInput');
@@ -1384,9 +2640,187 @@
 
     resetSpiritBtn.addEventListener('click', () => {
       stepIdx = 0;
-      scores = { mystic: 0, loyal: 0, wise: 0, playful: 0, dreamy: 0 };
+      scores = { lion: 0, mystic: 0, loyal: 0, wise: 0, playful: 0, dreamy: 0 };
       companionStage.classList.remove('active');
       startRitualQuiz();
+    });
+
+    // Restaurar guardián guardado si ya había completado el ritual
+    try {
+      const savedG = JSON.parse(localStorage.getItem(GUARDIAN_STORAGE_KEY) || 'null');
+      if (savedG && savedG.id && COMPANIONS[savedG.id]) {
+        sealCompleted = true;
+        showCompanionInSanctuary(COMPANIONS[savedG.id], savedG.affinity || 25, false);
+      }
+    } catch {}
+
+    // ================= 8. DESCARGAR CARTA COLECCIONABLE DEL GUARDIÁN (PNG) =================
+    if (downloadGuardianBtn) {
+      downloadGuardianBtn.addEventListener('click', () => {
+        const w = 900;
+        const h = 1240;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const g = c.getContext('2d');
+
+        // Fondo estelar
+        const bg = g.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#040817');
+        bg.addColorStop(0.5, '#0d1636');
+        bg.addColorStop(1, '#150c2b');
+        g.fillStyle = bg;
+        g.fillRect(0, 0, w, h);
+
+        // Resplandor del guardián
+        const halo = g.createRadialGradient(w / 2, 430, 30, w / 2, 430, 360);
+        halo.addColorStop(0, activeCompanion.glow);
+        halo.addColorStop(1, 'rgba(4, 8, 23, 0)');
+        g.fillStyle = halo;
+        g.fillRect(0, 0, w, h);
+
+        // Estrellas
+        for (let i = 0; i < 70; i++) {
+          const sx = (Math.sin(i * 23.1) * 0.5 + 0.5) * w;
+          const sy = (Math.cos(i * 37.7) * 0.5 + 0.5) * h;
+          g.fillStyle = `rgba(255, 255, 255, ${(0.22 + (i % 5) * 0.12).toFixed(2)})`;
+          g.beginPath();
+          g.arc(sx, sy, 1 + (i % 3), 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // Marco místico doble
+        g.strokeStyle = activeCompanion.color;
+        g.globalAlpha = 0.65;
+        g.lineWidth = 3;
+        g.strokeRect(40, 40, w - 80, h - 80);
+        g.globalAlpha = 0.28;
+        g.lineWidth = 1.5;
+        g.strokeRect(54, 54, w - 108, h - 108);
+        g.globalAlpha = 1;
+
+        // Encabezado
+        g.textAlign = 'center';
+        g.fillStyle = activeCompanion.color;
+        g.font = '700 22px "Plus Jakarta Sans", sans-serif';
+        g.fillText('30 DE NOVIEMBRE  •  SANTUARIO DEL INFINITO ∞', w / 2, 122);
+        g.fillStyle = '#e2e8f0';
+        g.font = '600 20px "Plus Jakarta Sans", sans-serif';
+        g.fillText(activeCompanion.rank.toUpperCase(), w / 2, 162);
+
+        // Círculo mágico detrás del guardián
+        g.save();
+        g.strokeStyle = activeCompanion.color;
+        g.globalAlpha = 0.35;
+        g.lineWidth = 2;
+        g.beginPath();
+        g.arc(w / 2, 430, 196, 0, Math.PI * 2);
+        g.stroke();
+        g.setLineDash([12, 10]);
+        g.beginPath();
+        g.arc(w / 2, 430, 168, 0, Math.PI * 2);
+        g.stroke();
+        g.setLineDash([]);
+        g.restore();
+
+        // Ilustración artística del guardián
+        drawGuardianArt(g, activeCompanion.id, w / 2, 435, 2.35, 0.5, 0);
+
+        // Título y línea
+        g.fillStyle = '#ffffff';
+        g.font = '700 44px "Cinzel", serif';
+        g.fillText(activeCompanion.title.toUpperCase(), w / 2, 710);
+        g.fillStyle = activeCompanion.color;
+        g.fillRect(w / 2 - 72, 736, 144, 3);
+
+        // Stats en 3 columnas
+        const statsArr = [
+          ['VÍNCULO', activeCompanion.bond],
+          ['DON ESPECIAL', activeCompanion.gift],
+          ['ENERGÍA', activeCompanion.energy]
+        ];
+        statsArr.forEach(([lbl, val], idx) => {
+          const bx = 185 + idx * 265;
+          g.fillStyle = 'rgba(15, 23, 42, 0.72)';
+          g.fillRect(bx - 110, 768, 220, 76);
+          g.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+          g.lineWidth = 1.5;
+          g.strokeRect(bx - 110, 768, 220, 76);
+          g.fillStyle = '#94a3b8';
+          g.font = '700 15px "Plus Jakarta Sans", sans-serif';
+          g.fillText(lbl, bx, 796);
+          g.fillStyle = '#ffffff';
+          g.font = '700 20px "Plus Jakarta Sans", sans-serif';
+          g.fillText(val, bx, 828);
+        });
+
+        // Lore envuelto en líneas
+        g.fillStyle = '#e2e8f0';
+        g.font = '400 25px "Plus Jakarta Sans", sans-serif';
+        const words = activeCompanion.lore.split(' ');
+        const lines = [];
+        let ln = '';
+        words.forEach((word) => {
+          const test = ln ? `${ln} ${word}` : word;
+          if (g.measureText(test).width > 700) {
+            lines.push(ln);
+            ln = word;
+          } else {
+            ln = test;
+          }
+        });
+        if (ln) lines.push(ln);
+        lines.slice(0, 4).forEach((textLine, idx) => {
+          g.fillText(textLine, w / 2, 910 + idx * 38);
+        });
+
+        // Firma final
+        g.fillStyle = '#cbd5e1';
+        g.font = '600 21px "Plus Jakarta Sans", sans-serif';
+        g.fillText(`Compañero de Manu  •  Vínculo ${affinity}%`, w / 2, 1110);
+        g.fillStyle = activeCompanion.color;
+        g.font = '700 22px "Cinzel", serif';
+        g.fillText('CON CARIÑO, PEDRO ∞', w / 2, 1156);
+
+        const link = document.createElement('a');
+        link.download = `guardian-manu-${activeCompanion.id}.png`;
+        link.href = c.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    // ================= 9. VISOR LIGHTBOX PARA FOTOS DE RUTA =================
+    const nov30Lightbox = document.getElementById('nov30Lightbox');
+    const nov30LightboxImg = document.getElementById('nov30LightboxImg');
+    const nov30LightboxCaption = document.getElementById('nov30LightboxCaption');
+    const nov30LightboxClose = document.getElementById('nov30LightboxClose');
+
+    function closeNov30Lightbox() {
+      if (!nov30Lightbox) return;
+      nov30Lightbox.classList.remove('open');
+      nov30Lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.travel-photo-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const imgEl = card.querySelector('img');
+        if (!nov30Lightbox || !imgEl) return;
+        nov30LightboxImg.src = imgEl.src;
+        nov30LightboxImg.alt = imgEl.alt || 'Recuerdo en ruta';
+        nov30LightboxCaption.textContent = card.querySelector('.photo-pin-tag')?.textContent || '';
+        nov30Lightbox.classList.add('open');
+        nov30Lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    if (nov30LightboxClose) nov30LightboxClose.addEventListener('click', closeNov30Lightbox);
+    if (nov30Lightbox) {
+      nov30Lightbox.addEventListener('click', (e) => {
+        if (e.target === nov30Lightbox) closeNov30Lightbox();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNov30Lightbox();
     });
   </script>
 </body>
