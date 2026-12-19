@@ -480,6 +480,48 @@
       border: 0;
     }
 
+    .spn-clip-yt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(8, 8, 16, 0.92);
+      border-top: 1px solid rgba(245, 158, 11, 0.22);
+      font-size: 0.74rem;
+    }
+
+    .spn-clip-yt-link {
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 700;
+      opacity: 0.88;
+      transition: opacity 0.16s ease;
+    }
+
+    .spn-clip-yt-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .spn-clip-alt-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fef3c7;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .spn-clip-alt-btn:hover {
+      background: rgba(245, 158, 11, 0.28);
+    }
+
     .spn-clip-placeholder {
       padding: 28px 18px;
       background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.16), #080812 75%);
@@ -1276,7 +1318,7 @@
       <span class="day-eyebrow">15 de Diciembre • Día 15 • Búnker de los Hombres de Letras</span>
       <h1 class="day-title spn-title">Especial Supernatural</h1>
       <p class="day-intro-lead">
-        <em>«Saving people, hunting things, the family business.»</em> Supera el <strong>Supernaturaldle</strong> y las 4 misiones del Búnker para ganar logros y desbloquear los <strong>5 fragmentos de episodio (30s)</strong> de tu bóveda secreta 🔥🪽
+        <em>«Saving people, hunting things, the family business.»</em> Supera el <strong>Supernaturaldle</strong> y las 4 misiones del Búnker para ganar logros y desbloquear las <strong>5 escenas legendarias</strong> de tu bóveda secreta 🔥🪽
       </p>
     </header>
 
@@ -1284,7 +1326,7 @@
     <div class="spn-stats-strip">
       <span class="spn-stat-pill">🔥 Racha DLE: <strong id="statStreak">0</strong></span>
       <span class="spn-stat-pill">🏆 Aciertos DLE: <strong id="statWins">0</strong></span>
-      <span class="spn-stat-pill">🎬 Escenas 30s: <strong id="statClips">0 / 5</strong></span>
+      <span class="spn-stat-pill">🎬 Escenas: <strong id="statClips">0 / 5</strong></span>
       <span class="spn-stat-pill">🏅 Logros: <strong id="statAchievements">0 / 8</strong></span>
     </div>
 
@@ -1302,9 +1344,9 @@
     <section class="spn-section-card" id="secVault">
       <div class="spn-arena-header">
         <span class="spn-mode-eyebrow">Recompensas de Cazadora • Progreso Guardado</span>
-        <h2 class="spn-arena-title">Bóveda de Escenas (30s) &amp; Logros</h2>
+        <h2 class="spn-arena-title">Bóveda de Escenas &amp; Logros</h2>
         <p class="spn-arena-desc">
-          Cada actividad que ganes abajo desbloquea un <strong>fragmento de 30 segundos</strong> de momentos legendarios de Supernatural y suma logros a tu historial de cazadora.
+          Cada actividad que ganes abajo desbloquea una <strong>escena icónica</strong> de Supernatural y suma logros a tu historial de cazadora.
         </p>
       </div>
 
@@ -1623,7 +1665,8 @@
         {
           id: 'clip-01-carry-on',
           file: 'clip-01-carry-on.mp4',
-          youtubeId: '',
+          youtubeId: 'f3qZLkmm0g4',
+          altYoutubeId: '',
           icon: '🚗',
           title: 'The Road So Far',
           episode: 'Himno de Temporada • Carry On Wayward Son',
@@ -1633,7 +1676,8 @@
         {
           id: 'clip-02-eye-of-tiger',
           file: 'clip-02-eye-of-tiger.mp4',
-          youtubeId: '',
+          youtubeId: 'XwnNdWE-px8',
+          altYoutubeId: '',
           icon: '🎸',
           title: 'Dean: Eye of the Tiger',
           episode: 'T4E06 • Yellow Fever (Dentro del Impala)',
@@ -1643,7 +1687,8 @@
         {
           id: 'clip-03-hey-assbutt',
           file: 'clip-03-hey-assbutt.mp4',
-          youtubeId: '',
+          youtubeId: 'E6nCBQXJdRg',
+          altYoutubeId: 'QImUI-NY-VA',
           icon: '🪽',
           title: 'Castiel: «Hey, Assbutt!»',
           episode: 'T5E22 • Swan Song / Entrada de Castiel',
@@ -1653,20 +1698,22 @@
         {
           id: 'clip-04-pudding-tuesday',
           file: 'clip-04-pudding-tuesday.mp4',
-          youtubeId: '',
-          icon: '🍮',
-          title: '¡Pudding! / Martes otra vez',
-          episode: 'T3E11 Mystery Spot / T5E11 Sam, Interrupted',
+          youtubeId: 'ByMEQ0cWRVA',
+          altYoutubeId: '',
+          icon: '⏰',
+          title: '¡Es Martes otra vez!',
+          episode: 'T3E11 • Mystery Spot (Heat of the Moment)',
           unlockHint: 'Encuentra las 5 reliquias con el Detector EMF',
-          quote: '«¡Es martes otra vez! ¡Heat of the Moment!»'
+          quote: '«¡Rise and shine, Sammy! ¡Es martes otra vez!»'
         },
         {
           id: 'clip-05-family-business',
           file: 'clip-05-family-business.mp4',
-          youtubeId: '',
+          youtubeId: 'sfugKyfYbnE',
+          altYoutubeId: '6_I8qRUWynU',
           icon: '🔥',
           title: 'The Family Business',
-          episode: 'Momento Icónico Winchester',
+          episode: 'T1E02 • Momento Icónico Winchester',
           unlockHint: 'Acierta 4/5 casos del Diario de John',
           quote: '«Saving people, hunting things, the family business.»'
         }
@@ -1725,6 +1772,11 @@
 
       function probeClipUrl(clip) {
         return new Promise((resolve) => {
+          if (clip.youtubeId) {
+            resolvedClipUrls.set(clip.id, null);
+            resolve(null);
+            return;
+          }
           if (resolvedClipUrls.has(clip.id)) {
             resolve(resolvedClipUrls.get(clip.id));
             return;
@@ -2032,6 +2084,31 @@
       clipModal.addEventListener('click', (e) => { if (e.target === clipModal) closeClipModal(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && clipModal.classList.contains('open')) closeClipModal(); });
 
+      function renderYoutubeClipPlayer(clip, useAlt = false) {
+        const ytId = (useAlt && clip.altYoutubeId) ? clip.altYoutubeId : clip.youtubeId;
+        const altBtnHtml = clip.altYoutubeId
+          ? `<button type="button" class="spn-clip-alt-btn" id="clipSwitchVersionBtn">🔄 ${useAlt ? 'Ver versión 1' : 'Ver versión 2'}</button>`
+          : `<span style="color:#94a3b8;">Archivo VHS • YouTube HD</span>`;
+        clipModalBody.innerHTML = `
+          <div class="spn-clip-yt-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&autoplay=1"
+              title="${clip.title}"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="spn-clip-yt-bar">
+            ${altBtnHtml}
+            <a class="spn-clip-yt-link" href="https://www.youtube.com/watch?v=${ytId}" target="_blank" rel="noopener noreferrer">↗ Abrir en YouTube</a>
+          </div>
+        `;
+        const switchBtn = document.getElementById('clipSwitchVersionBtn');
+        if (switchBtn) {
+          switchBtn.addEventListener('click', () => renderYoutubeClipPlayer(clip, !useAlt));
+        }
+      }
+
       async function openClipModal(clipId, justUnlocked = false) {
         const clip = SCENE_CLIPS.find((c) => c.id === clipId);
         if (!clip) return;
@@ -2046,6 +2123,12 @@
         clipModal.classList.add('open');
         clipModal.setAttribute('aria-hidden', 'false');
 
+        if (clip.youtubeId) {
+          pauseAllBackgroundMusic();
+          renderYoutubeClipPlayer(clip, false);
+          return;
+        }
+
         const url = await probeClipUrl(clip);
         if (url) {
           pauseAllBackgroundMusic();
@@ -2053,18 +2136,6 @@
             <video controls playsinline autoplay>
               <source src="${url}" type="video/mp4" />
             </video>
-          `;
-        } else if (clip.youtubeId) {
-          pauseAllBackgroundMusic();
-          clipModalBody.innerHTML = `
-            <div class="spn-clip-yt-frame">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/${clip.youtubeId}?rel=0&modestbranding=1&autoplay=1"
-                title="${clip.title}"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowfullscreen
-              ></iframe>
-            </div>
           `;
         } else {
           clipModalBody.innerHTML = `
@@ -2096,7 +2167,7 @@
             <article class="spn-clip-card ${unlocked ? 'unlocked' : ''}" data-clip-id="${clip.id}">
               <div>
                 <div class="spn-clip-icon">${unlocked ? clip.icon : '🔒'}</div>
-                <div class="spn-clip-title">${unlocked ? clip.title : `Escena 0${idx + 1} (30s)`}</div>
+                <div class="spn-clip-title">${unlocked ? clip.title : `Escena 0${idx + 1}`}</div>
                 <p class="spn-clip-sub">${unlocked ? clip.episode : clip.unlockHint}</p>
               </div>
               <span class="spn-clip-badge">${unlocked ? '▶ Ver escena' : 'Bloqueada'}</span>
