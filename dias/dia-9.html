@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>09 de Diciembre • El Grinch de la Medianoche</title>
+  <title>09 de Diciembre â€¢ El Grinch de la Medianoche</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
   <meta name="theme-color" content="#071026" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
       --card-surface: linear-gradient(166deg, rgba(6, 14, 15, 0.96), rgba(13, 22, 28, 0.98));
     }
 
-    /* ================= FONDOS DINÁMICOS MULTICAPA POR ZONA DE SCROLL ================= */
+    /* ================= FONDOS DINÃMICOS MULTICAPA POR ZONA DE SCROLL ================= */
     .dynamic-sky-layer {
       position: fixed;
       inset: 0;
@@ -76,7 +76,7 @@
         linear-gradient(180deg, #090d16 0%, #121b22 48%, #18221e 85%, #070b10 100%);
     }
 
-    /* HUD flotante de atmósfera y progreso global de deshielo */
+    /* HUD flotante de atmÃ³sfera y progreso global de deshielo */
     .atmosphere-pill-hud {
       position: fixed;
       bottom: 14px;
@@ -172,7 +172,7 @@
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
     }
 
-    /* ================= TARJETAS BASE DE SECCIÓN ================= */
+    /* ================= TARJETAS BASE DE SECCIÃ“N ================= */
     .grinch-section-card {
       max-width: 830px;
       margin: 0 auto 32px;
@@ -303,7 +303,7 @@
       color: #fef3c7;
     }
 
-    /* ================= ACTO 01: NOVELA GRÁFICA 120FPS — CAPÍTULO 5 ================= */
+    /* ================= ACTO 01: NOVELA GRÃFICA 120FPS â€” CAPÃTULO 5 ================= */
     .cinema-screen-frame {
       max-width: 730px;
       margin: 0 auto;
@@ -484,7 +484,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ================= ACTO 02: TRADUCTOR DE MODO GRINCH (ESCÁNER DE EXCUSAS) ================= */
+    /* ================= ACTO 02: TRADUCTOR DE MODO GRINCH (ESCÃNER DE EXCUSAS) ================= */
     .decoder-layout {
       max-width: 730px;
       margin: 0 auto;
@@ -610,7 +610,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= ACTO 03: EL CRISTAL EMPAÑADO ================= */
+    /* ================= ACTO 03: EL CRISTAL EMPAÃ‘ADO ================= */
     .frost-letter-stage {
       position: relative;
       max-width: 680px;
@@ -933,7 +933,7 @@
       font-weight: 600;
     }
 
-    /* ================= ACTO 06: EL TRINEO DE REGRESO AL DÍA 10 ================= */
+    /* ================= ACTO 06: EL TRINEO DE REGRESO AL DÃA 10 ================= */
     .sleigh-stage-wrap {
       max-width: 730px;
       margin: 0 auto;
@@ -1065,7 +1065,7 @@
 
   <audio id="dayBgMusic" loop preload="none"></audio>
 
-  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música Edición Grinch">
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar mÃºsica" title="MÃºsica EdiciÃ³n Grinch">
     <div class="sound-waves">
       <span></span>
       <span></span>
@@ -1075,30 +1075,30 @@
 
   <canvas id="cursedCanvas"></canvas>
 
-  <!-- 4 ATMÓSFERAS VISUALES QUE CAMBIAN AL HACER SCROLL -->
+  <!-- 4 ATMÃ“SFERAS VISUALES QUE CAMBIAN AL HACER SCROLL -->
   <div class="dynamic-sky-layer sky-crumpit active" id="skyLayer1" aria-hidden="true"></div>
   <div class="dynamic-sky-layer sky-frost" id="skyLayer2" aria-hidden="true"></div>
   <div class="dynamic-sky-layer sky-candle" id="skyLayer3" aria-hidden="true"></div>
   <div class="dynamic-sky-layer sky-whoville" id="skyLayer4" aria-hidden="true"></div>
 
   <div class="atmosphere-pill-hud" id="atmosphereHud">
-    <span id="atmosphereZoneLabel">🏔️ Zona 1 • Monte Crumpit</span>
-    <span class="hud-thaw-badge" id="globalThawBadge">💚 Deshielo: 0%</span>
+    <span id="atmosphereZoneLabel">ðŸ”ï¸ Zona 1 â€¢ Monte Crumpit</span>
+    <span class="hud-thaw-badge" id="globalThawBadge">ðŸ’š Deshielo: 0%</span>
   </div>
 
   <div class="ambient-layer" aria-hidden="true">
-    <div class="floating-icon icon-1">🎄</div>
-    <div class="floating-icon icon-2">💚</div>
-    <div class="floating-icon icon-3">❄️</div>
-    <div class="floating-icon icon-4">∞</div>
+    <div class="floating-icon icon-1">ðŸŽ„</div>
+    <div class="floating-icon icon-2">ðŸ’š</div>
+    <div class="floating-icon icon-3">â„ï¸</div>
+    <div class="floating-icon icon-4">âˆž</div>
   </div>
 
   <main class="day-wrapper">
     <div class="top-return-bar">
-      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+      <a href="../index.html?calendario=1" class="back-portal-btn">â† Volver al calendario</a>
     </div>
 
-    <header class="day-hero-header" data-sky="skyLayer1" data-sky-label="🏔️ Zona 1 • Monte Crumpit">
+    <header class="day-hero-header" data-sky="skyLayer1" data-sky-label="ðŸ”ï¸ Zona 1 â€¢ Monte Crumpit">
       <div class="hero-sprites-stage">
         <div class="gojo-cameo-arch float-gentle">
           <img
@@ -1107,7 +1107,7 @@
             alt="Satoru Gojo"
           />
         </div>
-        <div class="grinch-hero-sprite-box float-gentle" id="heroGrinchBox" title="Tócame si te atreves">
+        <div class="grinch-hero-sprite-box float-gentle" id="heroGrinchBox" title="TÃ³came si te atreves">
           <span class="grinch-hero-quip" id="heroGrinchQuip">Modo Cueva: ON</span>
           <img
             id="heroGrinchImg"
@@ -1117,28 +1117,28 @@
         </div>
       </div>
 
-      <span class="day-eyebrow">09 de Diciembre • Día 09 • Edición Especial Grinch 🎄💚</span>
+      <span class="day-eyebrow">09 de Diciembre â€¢ DÃ­a 09 â€¢ EdiciÃ³n Especial Grinch ðŸŽ„ðŸ’š</span>
       <h1 class="day-title">El Grinch de la Medianoche</h1>
       <p class="day-intro-lead">
-        Tras despertar de la feria del Día 8, Él intenta esconderse en su cueva gruñona para no admitir cuánto le mueve Ella… hasta que tú misma vas derritiendo su coraza paso a paso antes de cruzaros en el Día 10 🎄⚡
+        Tras despertar de la feria del DÃ­a 8, Ã‰l intenta esconderse en su cueva gruÃ±ona para no admitir cuÃ¡nto le mueve Ellaâ€¦ hasta que tÃº misma vas derritiendo su coraza paso a paso antes de cruzaros en el DÃ­a 10 ðŸŽ„âš¡
       </p>
     </header>
 
-    <!-- ACTO 01: NOVELA GRÁFICA CINEMÁTICA 120FPS — CAPÍTULO 5 -->
-    <section class="grinch-section-card" id="actChapter5" data-sky="skyLayer1" data-sky-label="🏔️ Zona 1 • Monte Crumpit">
+    <!-- ACTO 01: NOVELA GRÃFICA CINEMÃTICA 120FPS â€” CAPÃTULO 5 -->
+    <section class="grinch-section-card" id="actChapter5" data-sky="skyLayer1" data-sky-label="ðŸ”ï¸ Zona 1 â€¢ Monte Crumpit">
       <div style="text-align:center;">
-        <span class="sec-pill">Acto 01 • Motor Cinemático 120fps • Capítulo 5</span>
+        <span class="sec-pill">Acto 01 â€¢ Motor CinemÃ¡tico 120fps â€¢ CapÃ­tulo 5</span>
       </div>
-      <h2 class="sec-title">Capítulo 5: "Cómo el Grinch Intentó Borrar la Feria"</h2>
+      <h2 class="sec-title">CapÃ­tulo 5: "CÃ³mo el Grinch IntentÃ³ Borrar la Feria"</h2>
       <p class="sec-desc">
-        Aurora boreal, reflejos en tiempo real y el choque entre su postura seria y lo que Ella despierta al otro lado de la ciudad. Toca o desliza los diálogos para avanzar 💚
+        Aurora boreal, reflejos en tiempo real y el choque entre su postura seria y lo que Ella despierta al otro lado de la ciudad. Toca o desliza los diÃ¡logos para avanzar ðŸ’š
       </p>
 
       <div class="cinema-screen-frame">
         <div class="cinema-topbar">
-          <span style="color:#4ade80;" id="vnArcLabel">🎄 MODO GRINCH • DÍA 9</span>
+          <span style="color:#4ade80;" id="vnArcLabel">ðŸŽ„ MODO GRINCH â€¢ DÃA 9</span>
           <span style="color:#d1fae5;" id="vnSceneCounter">Escena 1 / 16</span>
-          <span style="color:#fbbf24;" id="vnHeartHud">💚 Corazón: 0.5x</span>
+          <span style="color:#fbbf24;" id="vnHeartHud">ðŸ’š CorazÃ³n: 0.5x</span>
         </div>
 
         <div class="vn-progress-track">
@@ -1147,92 +1147,92 @@
 
         <div class="cinema-canvas-wrap">
           <canvas id="vnCap5Canvas" width="680" height="340"></canvas>
-          <div class="scene-location-badge" id="vnLocationTag">09 Dic • 03:10 PM • Mirador Crumpit</div>
+          <div class="scene-location-badge" id="vnLocationTag">09 Dic â€¢ 03:10 PM â€¢ Mirador Crumpit</div>
         </div>
 
         <div class="vn-dialogue-area" id="vnDialogueArea">
           <div class="vn-speaker-line">
             <span class="vn-speaker-badge narrador" id="vnSpeakerBadge">Narrador</span>
-            <span style="font-size:0.74rem; color:#94a3b8;" id="vnTapHint">Toca para continuar ▸</span>
+            <span style="font-size:0.74rem; color:#94a3b8;" id="vnTapHint">Toca para continuar â–¸</span>
           </div>
           <div class="vn-text-body narrador-style" id="vnTextBody"></div>
           <div class="vn-choices-stack" id="vnChoicesStack"></div>
         </div>
 
         <div class="cinema-footer-controls">
-          <button type="button" class="action-btn subtle" id="vnPrevBtn">◀ Anterior</button>
+          <button type="button" class="action-btn subtle" id="vnPrevBtn">â—€ Anterior</button>
           <div style="display:flex; gap:7px; flex-wrap:wrap;">
-            <button type="button" class="action-btn subtle" id="vnAutoBtn" title="Lectura automática">▶ Auto</button>
-            <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal Grinch en PNG">📸 Postal</button>
+            <button type="button" class="action-btn subtle" id="vnAutoBtn" title="Lectura automÃ¡tica">â–¶ Auto</button>
+            <button type="button" class="action-btn subtle" id="vnSnapshotBtn" title="Guardar postal Grinch en PNG">ðŸ“¸ Postal</button>
           </div>
-          <button type="button" class="action-btn festive" id="vnNextBtn">Siguiente escena ▶</button>
+          <button type="button" class="action-btn festive" id="vnNextBtn">Siguiente escena â–¶</button>
         </div>
       </div>
     </section>
 
-    <!-- ACTO 02: TRADUCTOR DE MODO GRINCH (ESCÁNER DE EXCUSAS) -->
-    <section class="grinch-section-card frost-theme" id="actExcuseDecoder" data-sky="skyLayer2" data-sky-label="❄️ Zona 2 • Penumbra Escarchada">
+    <!-- ACTO 02: TRADUCTOR DE MODO GRINCH (ESCÃNER DE EXCUSAS) -->
+    <section class="grinch-section-card frost-theme" id="actExcuseDecoder" data-sky="skyLayer2" data-sky-label="â„ï¸ Zona 2 â€¢ Penumbra Escarchada">
       <div style="text-align:center;">
-        <span class="sec-pill frost">Acto 02 • Escáner Anti-Coraza</span>
+        <span class="sec-pill frost">Acto 02 â€¢ EscÃ¡ner Anti-Coraza</span>
       </div>
-      <h2 class="sec-title">Traductor de «Modo Grinch»</h2>
+      <h2 class="sec-title">Traductor de Â«Modo GrinchÂ»</h2>
       <p class="sec-desc">
-        Toca cada una de las <strong>5 excusas</strong> que Él usa cuando se pone serio o distante después de la feria para romper la escarcha y leer lo que de verdad pensaba por dentro.
+        Toca cada una de las <strong>5 excusas</strong> que Ã‰l usa cuando se pone serio o distante despuÃ©s de la feria para romper la escarcha y leer lo que de verdad pensaba por dentro.
       </p>
 
       <div class="decoder-layout">
         <div class="decoder-sprite-panel">
           <img id="decoderGrinchImg" src="../assets/img/grinch3.png" alt="Grinch con brazos cruzados" />
           <div class="decoder-sprite-caption" id="decoderStatusText">0 / 5 excusas descifradas</div>
-          <button type="button" class="action-btn subtle" id="resetExcusesBtn" style="margin-top:10px; font-size:0.72rem; padding:6px 11px;">❄️ Congelar de nuevo</button>
+          <button type="button" class="action-btn subtle" id="resetExcusesBtn" style="margin-top:10px; font-size:0.72rem; padding:6px 11px;">â„ï¸ Congelar de nuevo</button>
         </div>
         <div class="excuses-stack" id="excusesStack"></div>
       </div>
     </section>
 
-    <!-- ACTO 03: EL CRISTAL EMPAÑADO — LIMPIA EL VAHO PARA LEER LA CARTA -->
-    <section class="grinch-section-card candle-theme" id="actFrostLetter" data-sky="skyLayer3" data-sky-label="🕯️ Zona 3 • Cristal Empañado">
+    <!-- ACTO 03: EL CRISTAL EMPAÃ‘ADO â€” LIMPIA EL VAHO PARA LEER LA CARTA -->
+    <section class="grinch-section-card candle-theme" id="actFrostLetter" data-sky="skyLayer3" data-sky-label="ðŸ•¯ï¸ Zona 3 â€¢ Cristal EmpaÃ±ado">
       <div style="text-align:center;">
-        <span class="sec-pill gold">Acto 03 • Interacción Táctil en Cristal</span>
+        <span class="sec-pill gold">Acto 03 â€¢ InteracciÃ³n TÃ¡ctil en Cristal</span>
       </div>
-      <h2 class="sec-title">La Carta que Intentó Esconder Bajo el Vaho</h2>
+      <h2 class="sec-title">La Carta que IntentÃ³ Esconder Bajo el Vaho</h2>
       <p class="sec-desc">
-        El Grinch empañó el vidrio para que no leyeras lo que escribió después de despertar de la feria. <strong>Desliza tu dedo o cursor sobre el cristal</strong> para limpiarlo y presiona el sello al final.
+        El Grinch empaÃ±Ã³ el vidrio para que no leyeras lo que escribiÃ³ despuÃ©s de despertar de la feria. <strong>Desliza tu dedo o cursor sobre el cristal</strong> para limpiarlo y presiona el sello al final.
       </p>
 
       <div class="frost-letter-stage" id="frostLetterStage">
         <div class="hidden-parchment-letter">
-          <div class="letter-date-line">09 de Diciembre • Nota guardada antes de medianoche</div>
+          <div class="letter-date-line">09 de Diciembre â€¢ Nota guardada antes de medianoche</div>
           <p class="letter-handwritten-body">
-            «Manu: hoy intenté hacerme el Grinch todo el día para disimular que lo de la feria me dejó pensando más de la cuenta. Puedo ponerme serio, llenarme de trabajo o hacer chistes ácidos… pero la verdad es que contigo se me cae cualquier armadura. Mañana bajo de esta montaña sin excusas.»
+            Â«Manu: hoy intentÃ© hacerme el Grinch todo el dÃ­a para disimular que lo de la feria me dejÃ³ pensando mÃ¡s de la cuenta. Puedo ponerme serio, llenarme de trabajo o hacer chistes Ã¡cidosâ€¦ pero la verdad es que contigo se me cae cualquier armadura. MaÃ±ana bajo de esta montaÃ±a sin excusas.Â»
           </p>
           <div class="letter-wax-seal-row">
-            <span style="font-size:0.8rem; color:#fde68a;">— De quien ya no sabe fingir indiferencia</span>
-            <button type="button" class="wax-seal-btn" id="waxSealBtn">💮 Sellar carta leída</button>
+            <span style="font-size:0.8rem; color:#fde68a;">â€” De quien ya no sabe fingir indiferencia</span>
+            <button type="button" class="wax-seal-btn" id="waxSealBtn">ðŸ’® Sellar carta leÃ­da</button>
           </div>
         </div>
 
         <canvas id="frostWipeCanvas"></canvas>
-        <img src="../assets/img/grinch.png" alt="Grinch escabulléndose" class="sneaky-grinch-corner" id="sneakyGrinchImg" />
+        <img src="../assets/img/grinch.png" alt="Grinch escabullÃ©ndose" class="sneaky-grinch-corner" id="sneakyGrinchImg" />
       </div>
 
       <div class="frost-toolbar-row">
-        <span style="font-size:0.83rem; color:#fde68a; font-weight:600;" id="frostProgressLabel">Cristal despejado: 0% — Frota la pantalla con tu dedo</span>
+        <span style="font-size:0.83rem; color:#fde68a; font-weight:600;" id="frostProgressLabel">Cristal despejado: 0% â€” Frota la pantalla con tu dedo</span>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="action-btn subtle" id="clearAllFrostBtn">✨ Despejar todo</button>
-          <button type="button" class="action-btn subtle" id="reFrostBtn">❄️ Volver a empañar</button>
+          <button type="button" class="action-btn subtle" id="clearAllFrostBtn">âœ¨ Despejar todo</button>
+          <button type="button" class="action-btn subtle" id="reFrostBtn">â„ï¸ Volver a empaÃ±ar</button>
         </div>
       </div>
     </section>
 
     <!-- ACTO 04: SINTONIZADOR DE MEDIANOCHE (FRECUENCIA 09.12 FM) -->
-    <section class="grinch-section-card" id="actMidnightTuner" data-sky="skyLayer3" data-sky-label="📻 Zona 3 • Frecuencia Nocturna">
+    <section class="grinch-section-card" id="actMidnightTuner" data-sky="skyLayer3" data-sky-label="ðŸ“» Zona 3 â€¢ Frecuencia Nocturna">
       <div style="text-align:center;">
-        <span class="sec-pill">Acto 04 • Frecuencia 09.12 FM</span>
+        <span class="sec-pill">Acto 04 â€¢ Frecuencia 09.12 FM</span>
       </div>
       <h2 class="sec-title">Sintonizador de Medianoche</h2>
       <p class="sec-desc">
-        Cambia de frecuencia para escuchar cómo suena la noche desde cada lado de la ciudad y envíale un destello luminoso hasta lo alto de Monte Crumpit.
+        Cambia de frecuencia para escuchar cÃ³mo suena la noche desde cada lado de la ciudad y envÃ­ale un destello luminoso hasta lo alto de Monte Crumpit.
       </p>
 
       <div class="tuner-shell">
@@ -1244,29 +1244,29 @@
         </div>
 
         <div class="tuner-stations-row" id="tunerStationsRow">
-          <button type="button" class="station-btn active" data-station="0">98.4 FM • Monte Crumpit</button>
-          <button type="button" class="station-btn" data-station="1">101.2 FM • Lado de Ella</button>
-          <button type="button" class="station-btn" data-station="2">104.9 FM • Rumbo al Día 10</button>
+          <button type="button" class="station-btn active" data-station="0">98.4 FM â€¢ Monte Crumpit</button>
+          <button type="button" class="station-btn" data-station="1">101.2 FM â€¢ Lado de Ella</button>
+          <button type="button" class="station-btn" data-station="2">104.9 FM â€¢ Rumbo al DÃ­a 10</button>
         </div>
         <canvas id="tunerWaveCanvas" width="640" height="88"></canvas>
         <div class="tuner-quote-box" id="tunerQuoteBox">
-          <strong>98.4 FM (Monte Crumpit):</strong> «Dice que solo está revisando pendientes de madrugada, pero lleva veinte minutos mirando la pantalla esperando una notificación tuya.»
+          <strong>98.4 FM (Monte Crumpit):</strong> Â«Dice que solo estÃ¡ revisando pendientes de madrugada, pero lleva veinte minutos mirando la pantalla esperando una notificaciÃ³n tuya.Â»
         </div>
         <div class="tuner-beacon-row">
-          <span style="font-size:0.78rem; color:#94a3b8;" id="beaconStatusLabel">Señal nocturna en espera</span>
-          <button type="button" class="action-btn festive" id="sendBeaconBtn">✨ Enviar destello a Monte Crumpit</button>
+          <span style="font-size:0.78rem; color:#94a3b8;" id="beaconStatusLabel">SeÃ±al nocturna en espera</span>
+          <button type="button" class="action-btn festive" id="sendBeaconBtn">âœ¨ Enviar destello a Monte Crumpit</button>
         </div>
       </div>
     </section>
 
     <!-- ACTO 05: PACTO OFICIAL ANTI-GRINCH (FIRMABLE EN PANTALLA) -->
-    <section class="grinch-section-card pact-theme" id="actAntiGrinchPact" data-sky="skyLayer4" data-sky-label="✨ Zona 4 • Mirador de Villa Quién">
+    <section class="grinch-section-card pact-theme" id="actAntiGrinchPact" data-sky="skyLayer4" data-sky-label="âœ¨ Zona 4 â€¢ Mirador de Villa QuiÃ©n">
       <div style="text-align:center;">
-        <span class="sec-pill crimson">Acto 05 • Certificado Oficial Firmable</span>
+        <span class="sec-pill crimson">Acto 05 â€¢ Certificado Oficial Firmable</span>
       </div>
       <h2 class="sec-title">Pacto Oficial Anti-Grinch</h2>
       <p class="sec-desc">
-        Activa las cláusulas que quieras imponerle, <strong>firma con tu dedo en el recuadro</strong> y descarga tu certificado oficial para cobrárselo.
+        Activa las clÃ¡usulas que quieras imponerle, <strong>firma con tu dedo en el recuadro</strong> y descarga tu certificado oficial para cobrÃ¡rselo.
       </p>
 
       <div class="pact-grid">
@@ -1275,13 +1275,13 @@
 
           <div class="signature-pad-box">
             <div class="signature-pad-label">
-              <span>✍️ Firma de Manu aquí abajo:</span>
+              <span>âœï¸ Firma de Manu aquÃ­ abajo:</span>
               <span id="sigStatusBadge" style="color:#4ade80;">Pendiente</span>
             </div>
             <canvas id="manuSignatureCanvas" width="440" height="110"></canvas>
             <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-top:10px;">
-              <button type="button" class="action-btn subtle" id="clearSigBtn">🧽 Borrar firma</button>
-              <button type="button" class="action-btn festive" id="downloadPactBtn">📜 Descargar Pacto PNG</button>
+              <button type="button" class="action-btn subtle" id="clearSigBtn">ðŸ§½ Borrar firma</button>
+              <button type="button" class="action-btn festive" id="downloadPactBtn">ðŸ“œ Descargar Pacto PNG</button>
             </div>
           </div>
         </div>
@@ -1289,20 +1289,20 @@
         <div class="pact-mascot-card">
           <img src="../assets/img/grinch%20y%20perrito.png" alt="El Grinch sonriendo con Max" />
           <p class="pact-mascot-note" id="pactMascotNote">
-            «Cuando el corazón crece tres tallas, hasta el Grinch más terco firma sin chistar.»
+            Â«Cuando el corazÃ³n crece tres tallas, hasta el Grinch mÃ¡s terco firma sin chistar.Â»
           </p>
         </div>
       </div>
     </section>
 
-    <!-- ACTO 06: EL TRINEO DE REGRESO AL DÍA 10 (CÁPSULA DE EQUIPAJE Y PASE DORADO) -->
-    <section class="grinch-section-card sleigh-theme" id="actSleighCargo" data-sky="skyLayer4" data-sky-label="🛷 Zona 4 • Descenso al Día 10">
+    <!-- ACTO 06: EL TRINEO DE REGRESO AL DÃA 10 (CÃPSULA DE EQUIPAJE Y PASE DORADO) -->
+    <section class="grinch-section-card sleigh-theme" id="actSleighCargo" data-sky="skyLayer4" data-sky-label="ðŸ›· Zona 4 â€¢ Descenso al DÃ­a 10">
       <div style="text-align:center;">
-        <span class="sec-pill gold">Acto 06 • Cápsula de Equipaje hacia el Día 10</span>
+        <span class="sec-pill gold">Acto 06 â€¢ CÃ¡psula de Equipaje hacia el DÃ­a 10</span>
       </div>
       <h2 class="sec-title">El Trineo de Regreso de Monte Crumpit</h2>
       <p class="sec-desc">
-        El Grinch ya no sube a esconderse: ahora baja la montaña contigo. Elige <strong>qué excusas se quedan arriba</strong> y <strong>qué recuerdos subes al trineo</strong> para generar tu Pase Dorado hacia el Día 10.
+        El Grinch ya no sube a esconderse: ahora baja la montaÃ±a contigo. Elige <strong>quÃ© excusas se quedan arriba</strong> y <strong>quÃ© recuerdos subes al trineo</strong> para generar tu Pase Dorado hacia el DÃ­a 10.
       </p>
 
       <div class="sleigh-stage-wrap">
@@ -1312,44 +1312,44 @@
 
         <div class="sleigh-columns">
           <div class="sleigh-col-box">
-            <div class="sleigh-col-title">❄️ Dejar arriba en la cueva:</div>
+            <div class="sleigh-col-title">â„ï¸ Dejar arriba en la cueva:</div>
             <div class="cargo-chips-grid" id="dropCargoList"></div>
           </div>
           <div class="sleigh-col-box">
-            <div class="sleigh-col-title gold">🎁 Subir al trineo para el Día 10:</div>
+            <div class="sleigh-col-title gold">ðŸŽ Subir al trineo para el DÃ­a 10:</div>
             <div class="cargo-chips-grid" id="packCargoList"></div>
           </div>
         </div>
 
         <div class="sleigh-wish-box">
           <label for="day10WishInput" style="font-size:0.8rem; font-weight:700; color:#fde68a;">
-            🌟 Etiqueta especial para el Día 10 (escribe lo que más esperas de mañana):
+            ðŸŒŸ Etiqueta especial para el DÃ­a 10 (escribe lo que mÃ¡s esperas de maÃ±ana):
           </label>
           <input
             type="text"
             id="day10WishInput"
             class="sleigh-wish-input"
             maxlength="90"
-            placeholder="Ej. Vernos sin prisa y seguir riéndonos como en la feria..."
+            placeholder="Ej. Vernos sin prisa y seguir riÃ©ndonos como en la feria..."
           />
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:12px;">
             <span style="font-size:0.78rem; color:#a7f3d0; font-weight:600;" id="sleighLoadStatus">Trineo listo para cargar</span>
-            <button type="button" class="action-btn festive" id="downloadGoldenPassBtn">🎟️ Descargar Pase Dorado Día 10</button>
+            <button type="button" class="action-btn festive" id="downloadGoldenPassBtn">ðŸŽŸï¸ Descargar Pase Dorado DÃ­a 10</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- CUPONERA OFICIAL -->
-    <div id="infinityCouponsPanel" data-sky="skyLayer4" data-sky-label="✨ Zona 4 • Mirador de Villa Quién"></div>
+    <div id="infinityCouponsPanel" data-sky="skyLayer4" data-sky-label="âœ¨ Zona 4 â€¢ Mirador de Villa QuiÃ©n"></div>
 
-    <!-- PREGUNTA FINAL DEL DÍA 9 -->
+    <!-- PREGUNTA FINAL DEL DÃA 9 -->
     <div id="dailyQuestionBox" data-day-id="dia-9"></div>
   </main>
 
   <script defer src="../js/particles.js?v=4"></script>
   <script defer src="../js/index-themes.js?v=5"></script>
-  <script defer src="../js/story-vault.js?v=3"></script>
+  <script defer src="../js/story-vault.js?v=4"></script>
   <script defer src="../js/coupons-panel.js?v=3"></script>
   <script defer src="../js/itadori-feedback.js"></script>
   <script defer src="../js/anime-art-engine.js?v=2.1.0"></script>
@@ -1389,7 +1389,7 @@
         return currentY;
       }
 
-      // Precarga segura de las 4 imágenes PNG del usuario
+      // Precarga segura de las 4 imÃ¡genes PNG del usuario
       const GRINCH_SPRITES = {};
       const SPRITE_PATHS = {
         sneak: '../assets/img/grinch.png',
@@ -1442,8 +1442,8 @@
         const pct = Math.min(100, score);
         if (globalThawBadge) {
           globalThawBadge.textContent = pct >= 100
-            ? '❤️ Deshielo: 100% • Corazón 3.0x'
-            : `💚 Deshielo: ${pct}%`;
+            ? 'â¤ï¸ Deshielo: 100% â€¢ CorazÃ³n 3.0x'
+            : `ðŸ’š Deshielo: ${pct}%`;
         }
       }
 
@@ -1463,7 +1463,7 @@
         a.remove();
       }
 
-      // ================= TRANSICIÓN DINÁMICA DE FONDOS AL HACER SCROLL =================
+      // ================= TRANSICIÃ“N DINÃMICA DE FONDOS AL HACER SCROLL =================
       const skyLayers = {
         skyLayer1: document.getElementById('skyLayer1'),
         skyLayer2: document.getElementById('skyLayer2'),
@@ -1501,9 +1501,9 @@
       const heroGrinchQuip = document.getElementById('heroGrinchQuip');
       const HERO_STATES = [
         { src: SPRITE_PATHS.hips, quip: 'Modo Cueva: ON' },
-        { src: SPRITE_PATHS.crossed, quip: '«No soy cursi, ¿ok?»' },
+        { src: SPRITE_PATHS.crossed, quip: 'Â«No soy cursi, Â¿ok?Â»' },
         { src: SPRITE_PATHS.sneak, quip: 'Escondiendo la carta...' },
-        { src: SPRITE_PATHS.dog, quip: 'Corazón 3.0x 💚' }
+        { src: SPRITE_PATHS.dog, quip: 'CorazÃ³n 3.0x ðŸ’š' }
       ];
       let heroSpriteIdx = 0;
 
@@ -1654,7 +1654,7 @@
         } catch (e) {}
       }
 
-      // ================= ACTO 01: MOTOR GRÁFICO CINEMÁTICO 120FPS — CAPÍTULO 5 =================
+      // ================= ACTO 01: MOTOR GRÃFICO CINEMÃTICO 120FPS â€” CAPÃTULO 5 =================
       const vnCap5Canvas = document.getElementById('vnCap5Canvas');
       const VN_W = 680;
       const VN_H = 340;
@@ -1843,7 +1843,7 @@
         ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = heartScale >= 2.5 ? '#fde68a' : '#a7f3d0';
-        ctx.fillText(`CORAZÓN ${heartScale.toFixed(1)}x`, hx, hy + 28);
+        ctx.fillText(`CORAZÃ“N ${heartScale.toFixed(1)}x`, hx, hy + 28);
       }
 
       function drawGrinchSpriteInScene(ctx, spriteKey, x, y, maxH, t, alpha = 0.94) {
@@ -2358,65 +2358,65 @@
           art: 'crumpit_overlook',
           expr: 'grinch',
           zoom: 1.0,
-          arcLabel: '🎄 MODO GRINCH • DÍA 9',
-          location: '09 Dic • 03:10 PM • Mirador Crumpit',
+          arcLabel: 'ðŸŽ„ MODO GRINCH â€¢ DÃA 9',
+          location: '09 Dic â€¢ 03:10 PM â€¢ Mirador Crumpit',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Después de despertar de la feria del Día 8, Él decide encerrarse en lo alto de su cueva con el ceño fruncido y la bufanda subida hasta la barbilla, jurando que hoy no quiere saber nada de luces, ferias ni cursilerías.»'
+          text: 'Â«DespuÃ©s de despertar de la feria del DÃ­a 8, Ã‰l decide encerrarse en lo alto de su cueva con el ceÃ±o fruncido y la bufanda subida hasta la barbilla, jurando que hoy no quiere saber nada de luces, ferias ni cursilerÃ­as.Â»'
         },
         {
           art: 'crumpit_overlook',
           expr: 'grinch',
           zoom: 1.04,
-          arcLabel: '🎄 MODO GRINCH • DÍA 9',
-          location: 'Corazón: 0.5 Tallas',
-          speaker: 'Él', role: 'el',
-          text: '«Demasiado ruido, demasiados recuerdos sueltos y cero ganas de admitir que una sola sonrisa me desordenó toda la semana. Hoy apago todo y punto.»'
+          arcLabel: 'ðŸŽ„ MODO GRINCH â€¢ DÃA 9',
+          location: 'CorazÃ³n: 0.5 Tallas',
+          speaker: 'Ã‰l', role: 'el',
+          text: 'Â«Demasiado ruido, demasiados recuerdos sueltos y cero ganas de admitir que una sola sonrisa me desordenÃ³ toda la semana. Hoy apago todo y punto.Â»'
         },
         {
           art: 'grinch_mirror',
           expr: 'grinch',
           zoom: 1.03,
           shadowBadge: true,
-          arcLabel: '🪞 EL ESPEJO ESCARCHADO',
-          location: '04:45 PM • Reflejo',
+          arcLabel: 'ðŸªž EL ESPEJO ESCARCHADO',
+          location: '04:45 PM â€¢ Reflejo',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Cuando cae la tarde, el cristal helado del ventanal le devuelve su propia silueta… cruzada de brazos, con una sonrisa burlona que lo conoce demasiado bien.»'
+          text: 'Â«Cuando cae la tarde, el cristal helado del ventanal le devuelve su propia siluetaâ€¦ cruzada de brazos, con una sonrisa burlona que lo conoce demasiado bien.Â»'
         },
         {
           art: 'grinch_mirror',
           expr: 'grinch',
           zoom: 1.06,
           shadowBadge: true,
-          arcLabel: '🪞 EL ESPEJO ESCARCHADO',
+          arcLabel: 'ðŸªž EL ESPEJO ESCARCHADO',
           location: 'Voz Interior',
           speaker: 'Reflejo', role: 'reflejo',
-          text: '«“Mírate: jugando a ser el Grinch de la ciudad porque te da vértigo aceptar que Ella te importa más de lo que tenías planeado.”»'
+          text: 'Â«â€œMÃ­rate: jugando a ser el Grinch de la ciudad porque te da vÃ©rtigo aceptar que Ella te importa mÃ¡s de lo que tenÃ­as planeado.â€Â»'
         },
         {
           art: 'grinch_mirror',
           expr: 'grim',
           zoom: 1.07,
           shadowBadge: true,
-          arcLabel: '💚 DECISIÓN 01 • LA CORAZA',
-          location: 'Decisión 01 • El Cristal',
+          arcLabel: 'ðŸ’š DECISIÃ“N 01 â€¢ LA CORAZA',
+          location: 'DecisiÃ³n 01 â€¢ El Cristal',
           speaker: 'Narrador', role: 'narrador',
-          text: 'Su propio reflejo lo desafía desde el vidrio escarchado. ¿Cómo responde Él?',
+          text: 'Su propio reflejo lo desafÃ­a desde el vidrio escarchado. Â¿CÃ³mo responde Ã‰l?',
           choices: [
             {
-              label: '🧤 «No es miedo, es supervivencia. Si bajo la guardia hoy, mañana no me concentro en nada.»',
-              tag: 'Intentó defender su coraza gruñona frente al espejo',
+              label: 'ðŸ§¤ Â«No es miedo, es supervivencia. Si bajo la guardia hoy, maÃ±ana no me concentro en nada.Â»',
+              tag: 'IntentÃ³ defender su coraza gruÃ±ona frente al espejo',
               replySpeaker: 'Reflejo',
               replyRole: 'reflejo',
-              replyText: '«“Qué mal disimulas cuando hablas de ella. Ni el Grinch más terco se cree ese cuento.”»',
+              replyText: 'Â«â€œQuÃ© mal disimulas cuando hablas de ella. Ni el Grinch mÃ¡s terco se cree ese cuento.â€Â»',
               replyExpr: 'grinch',
               heartDelta: 0.4
             },
             {
-              label: '💚 «Está bien, parezco el Grinch… pero es que si dejo entrar tanta luz de golpe, me desarma.»',
-              tag: 'Admitió que su actitud gruñona era solo vértigo por lo que siente',
+              label: 'ðŸ’š Â«EstÃ¡ bien, parezco el Grinchâ€¦ pero es que si dejo entrar tanta luz de golpe, me desarma.Â»',
+              tag: 'AdmitiÃ³ que su actitud gruÃ±ona era solo vÃ©rtigo por lo que siente',
               replySpeaker: 'Reflejo',
               replyRole: 'reflejo',
-              replyText: '«“Por fin hablas sin disfraz. Ahora mira hacia abajo y recuerda que no eres el único pensando en ayer.”»',
+              replyText: 'Â«â€œPor fin hablas sin disfraz. Ahora mira hacia abajo y recuerda que no eres el Ãºnico pensando en ayer.â€Â»',
               replyExpr: 'tense',
               heartDelta: 0.7
             }
@@ -2427,65 +2427,65 @@
           expr: 'warm',
           zoom: 1.02,
           ellaBadge: true,
-          arcLabel: '✨ AL OTRO LADO DE LA CIUDAD',
-          location: '06:50 PM • Lado de Ella',
+          arcLabel: 'âœ¨ AL OTRO LADO DE LA CIUDAD',
+          location: '06:50 PM â€¢ Lado de Ella',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Mientras tanto, abajo entre las luces cálidas de diciembre, Ella observa el cielo nublado sintiendo ese silencio repentino que quedó flotando después de la última conversación.»'
+          text: 'Â«Mientras tanto, abajo entre las luces cÃ¡lidas de diciembre, Ella observa el cielo nublado sintiendo ese silencio repentino que quedÃ³ flotando despuÃ©s de la Ãºltima conversaciÃ³n.Â»'
         },
         {
           art: 'ella_city_lights',
           expr: 'warm',
           zoom: 1.05,
           ellaBadge: true,
-          arcLabel: '✨ AL OTRO LADO DE LA CIUDAD',
+          arcLabel: 'âœ¨ AL OTRO LADO DE LA CIUDAD',
           location: 'Mirada Compartida',
           speaker: 'Ella', role: 'ella',
-          text: '«Hay personas que se ponen una coraza verde y gruñona solo porque no saben qué hacer cuando alguien les empieza a importar de verdad… y aun así se les nota en cada detalle.»'
+          text: 'Â«Hay personas que se ponen una coraza verde y gruÃ±ona solo porque no saben quÃ© hacer cuando alguien les empieza a importar de verdadâ€¦ y aun asÃ­ se les nota en cada detalle.Â»'
         },
         {
           art: 'ella_city_lights',
           expr: 'warm',
           zoom: 1.06,
           ellaBadge: true,
-          arcLabel: '✨ AL OTRO LADO DE LA CIUDAD',
+          arcLabel: 'âœ¨ AL OTRO LADO DE LA CIUDAD',
           location: 'Sin Filtros',
           speaker: 'Ella', role: 'ella',
-          text: '«No hace falta robarse ninguna fiesta para esconderse: basta con aparecer tal como es.»'
+          text: 'Â«No hace falta robarse ninguna fiesta para esconderse: basta con aparecer tal como es.Â»'
         },
         {
           art: 'grinch_mirror',
           expr: 'tense',
           zoom: 1.05,
           shadowBadge: true,
-          arcLabel: '🪞 LA ADVERTENCIA',
-          location: '08:15 PM • El Cristal',
+          arcLabel: 'ðŸªž LA ADVERTENCIA',
+          location: '08:15 PM â€¢ El Cristal',
           speaker: 'Reflejo', role: 'reflejo',
-          text: '«“Recuérdalo bien: cuando se apaga la luz, cada quien vuelve solo a su lado de la ciudad. Si la vuelves a tener enfrente, deja el trineo en la cueva y háblale sin excusas.”»'
+          text: 'Â«â€œRecuÃ©rdalo bien: cuando se apaga la luz, cada quien vuelve solo a su lado de la ciudad. Si la vuelves a tener enfrente, deja el trineo en la cueva y hÃ¡blale sin excusas.â€Â»'
         },
         {
           art: 'crumpit_overlook',
           expr: 'tense',
           zoom: 1.05,
-          arcLabel: '💚 DECISIÓN 02 • EL DESHIELO',
-          location: 'Decisión 02 • Mirador',
+          arcLabel: 'ðŸ’š DECISIÃ“N 02 â€¢ EL DESHIELO',
+          location: 'DecisiÃ³n 02 â€¢ Mirador',
           speaker: 'Narrador', role: 'narrador',
-          text: 'Abajo brillan las luces de la ciudad mientras la aurora tiñe la noche. ¿Qué hace Él con su postura de Grinch?',
+          text: 'Abajo brillan las luces de la ciudad mientras la aurora tiÃ±e la noche. Â¿QuÃ© hace Ã‰l con su postura de Grinch?',
           choices: [
             {
-              label: '🔥 Quitarse la pose gruñona y reconocer que le encanta cómo Ella ilumina sus días',
-              tag: 'Dejó caer la coraza y aceptó la calidez que Ella trae',
-              replySpeaker: 'Él',
+              label: 'ðŸ”¥ Quitarse la pose gruÃ±ona y reconocer que le encanta cÃ³mo Ella ilumina sus dÃ­as',
+              tag: 'DejÃ³ caer la coraza y aceptÃ³ la calidez que Ella trae',
+              replySpeaker: 'Ã‰l',
               replyRole: 'el',
-              replyText: '«Listo, se acabó el papel de villano navideño. Con ella no tiene sentido fingir frialdad.»',
+              replyText: 'Â«Listo, se acabÃ³ el papel de villano navideÃ±o. Con ella no tiene sentido fingir frialdad.Â»',
               replyExpr: 'warm',
               heartDelta: 0.9
             },
             {
-              label: '🧣 Guardar solo un poco de orgullo, pero admitir que ya no quiere alejarse',
-              tag: 'Conservó un toque pícaro pero decidió acercarse a Ella',
-              replySpeaker: 'Él',
+              label: 'ðŸ§£ Guardar solo un poco de orgullo, pero admitir que ya no quiere alejarse',
+              tag: 'ConservÃ³ un toque pÃ­caro pero decidiÃ³ acercarse a Ella',
+              replySpeaker: 'Ã‰l',
               replyRole: 'el',
-              replyText: '«Puede que siga siendo un poco Grinch con el resto del mundo… pero con ella jamás.»',
+              replyText: 'Â«Puede que siga siendo un poco Grinch con el resto del mundoâ€¦ pero con ella jamÃ¡s.Â»',
               replyExpr: 'warm',
               heartDelta: 0.7
             }
@@ -2495,44 +2495,44 @@
           art: 'crumpit_overlook',
           expr: 'warm',
           zoom: 1.06,
-          arcLabel: '❤️ CORAZÓN ×3',
-          location: '10:20 PM • El Deshielo',
+          arcLabel: 'â¤ï¸ CORAZÃ“N Ã—3',
+          location: '10:20 PM â€¢ El Deshielo',
           speaker: 'Narrador', role: 'narrador',
-          text: '«Como en el viejo cuento, el hielo alrededor de su pecho cede de golpe y su corazón crece tres tallas de una sola vez, iluminando la aurora sobre todo el valle.»'
+          text: 'Â«Como en el viejo cuento, el hielo alrededor de su pecho cede de golpe y su corazÃ³n crece tres tallas de una sola vez, iluminando la aurora sobre todo el valle.Â»'
         },
         {
           art: 'crumpit_overlook',
           expr: 'warm',
           zoom: 1.07,
-          arcLabel: '❤️ CORAZÓN ×3',
+          arcLabel: 'â¤ï¸ CORAZÃ“N Ã—3',
           location: 'Sin Coraza',
-          speaker: 'Él', role: 'el',
-          text: '«Intenté borrar la feria de mi cabeza y terminé entendiendo que lo mejor de toda esta historia no era el lugar… era compartirlo con ella.»'
+          speaker: 'Ã‰l', role: 'el',
+          text: 'Â«IntentÃ© borrar la feria de mi cabeza y terminÃ© entendiendo que lo mejor de toda esta historia no era el lugarâ€¦ era compartirlo con ella.Â»'
         },
         {
           art: 'storm_to_station',
           expr: 'warm',
           zoom: 1.04,
-          arcLabel: '💚 DECISIÓN 03 • RUMBO AL DÍA 10',
-          location: 'Decisión 03 • Madrugada',
+          arcLabel: 'ðŸ’š DECISIÃ“N 03 â€¢ RUMBO AL DÃA 10',
+          location: 'DecisiÃ³n 03 â€¢ Madrugada',
           speaker: 'Narrador', role: 'narrador',
-          text: 'Empieza a caer la lluvia de madrugada que preparará el cruce del Día 10. ¿Con qué promesa cierra la noche?',
+          text: 'Empieza a caer la lluvia de madrugada que prepararÃ¡ el cruce del DÃ­a 10. Â¿Con quÃ© promesa cierra la noche?',
           choices: [
             {
-              label: '⚡ Terminar todo su trabajo esta noche para salir libre a encontrarla mañana',
-              tag: 'Sostuvo el trabajo toda la madrugada para quedar libre en el Día 10',
-              replySpeaker: 'Él',
+              label: 'âš¡ Terminar todo su trabajo esta noche para salir libre a encontrarla maÃ±ana',
+              tag: 'Sostuvo el trabajo toda la madrugada para quedar libre en el DÃ­a 10',
+              replySpeaker: 'Ã‰l',
               replyRole: 'el',
-              replyText: '«Aunque me cueste la madrugada entera, mañana no habrá nada que me detenga.»',
+              replyText: 'Â«Aunque me cueste la madrugada entera, maÃ±ana no habrÃ¡ nada que me detenga.Â»',
               replyExpr: 'warm',
               heartDelta: 0.8
             },
             {
-              label: '💌 Decidir que la próxima vez que la vea le hablará con el corazón en la mano',
-              tag: 'Prometió hablarle sin filtros ni excusas cuando se crucen',
-              replySpeaker: 'Él',
+              label: 'ðŸ’Œ Decidir que la prÃ³xima vez que la vea le hablarÃ¡ con el corazÃ³n en la mano',
+              tag: 'PrometiÃ³ hablarle sin filtros ni excusas cuando se crucen',
+              replySpeaker: 'Ã‰l',
               replyRole: 'el',
-              replyText: '«Sin máscaras, sin sarcasmo y sin dar media vuelta.»',
+              replyText: 'Â«Sin mÃ¡scaras, sin sarcasmo y sin dar media vuelta.Â»',
               replyExpr: 'warm',
               heartDelta: 0.8
             }
@@ -2542,28 +2542,28 @@
           art: 'storm_to_station',
           expr: 'warm',
           zoom: 1.03,
-          arcLabel: '🌧️ VÍSPERA DEL CRUCE',
-          location: '11:55 PM • Ciudad Mojada',
+          arcLabel: 'ðŸŒ§ï¸ VÃSPERA DEL CRUCE',
+          location: '11:55 PM â€¢ Ciudad Mojada',
           speaker: 'Narrador', role: 'narrador',
-          text: '«La lluvia de madrugada lava cualquier rastro de escarcha sobre el asfalto. El Grinch ya no está escondido en la montaña: está listo para bajar a la ciudad.»'
+          text: 'Â«La lluvia de madrugada lava cualquier rastro de escarcha sobre el asfalto. El Grinch ya no estÃ¡ escondido en la montaÃ±a: estÃ¡ listo para bajar a la ciudad.Â»'
         },
         {
           art: 'storm_to_station',
           expr: 'warm',
           zoom: 1.05,
-          arcLabel: '🌧️ VÍSPERA DEL CRUCE',
-          location: 'Rumbo al Día 10',
-          speaker: 'Él', role: 'el',
-          text: '«Mañana nos vemos allá afuera, Manu.»'
+          arcLabel: 'ðŸŒ§ï¸ VÃSPERA DEL CRUCE',
+          location: 'Rumbo al DÃ­a 10',
+          speaker: 'Ã‰l', role: 'el',
+          text: 'Â«MaÃ±ana nos vemos allÃ¡ afuera, Manu.Â»'
         },
         {
           art: 'storm_to_station',
           expr: 'warm',
           zoom: 1.04,
-          arcLabel: '🎄 FIN DEL CAPÍTULO 5',
-          location: '🎄 Fin del Capítulo 5',
+          arcLabel: 'ðŸŽ„ FIN DEL CAPÃTULO 5',
+          location: 'ðŸŽ„ Fin del CapÃ­tulo 5',
           speaker: 'Narrador', role: 'narrador',
-          text: '«FIN DEL CAPÍTULO 5: “EL GRINCH DE LA MEDIANOCHE”. Con el corazón tres tallas más grande y la lluvia cayendo sobre la ciudad, todo queda listo para el reencuentro del Día 10 💚🎄✨»'
+          text: 'Â«FIN DEL CAPÃTULO 5: â€œEL GRINCH DE LA MEDIANOCHEâ€. Con el corazÃ³n tres tallas mÃ¡s grande y la lluvia cayendo sobre la ciudad, todo queda listo para el reencuentro del DÃ­a 10 ðŸ’šðŸŽ„âœ¨Â»'
         }
       ];
 
@@ -2651,7 +2651,7 @@
           + (role === 'narrador' ? ' narrador-style' : '')
           + (role === 'reflejo' ? ' reflejo-style' : '')
           + (role === 'ella' ? ' ella-style' : '');
-        vnTapHint.textContent = 'Toca para completar ▸';
+        vnTapHint.textContent = 'Toca para completar â–¸';
 
         let i = 0;
         cap5TypingTimer = setInterval(() => {
@@ -2660,14 +2660,14 @@
           vnTextBody.textContent = text.slice(0, i);
 
           if (soundEngine) {
-            const voiceWho = role === 'reflejo' ? 'Él' : speakerName;
+            const voiceWho = role === 'reflejo' ? 'Ã‰l' : speakerName;
             soundEngine.speakCharacter(voiceWho, ch);
           }
 
           if (i >= text.length) {
             clearInterval(cap5TypingTimer);
             cap5IsTyping = false;
-            vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca o desliza para continuar ▸';
+            vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opciÃ³n abajo â¬‡' : 'Toca o desliza para continuar â–¸';
             if (cap5AutoMode && !cap5AwaitingChoice && cap5Idx < VN_EPISODE_5.length - 1) {
               cap5AutoAdvanceTimer = setTimeout(advanceCap5, 2200);
             }
@@ -2686,9 +2686,9 @@
           playGrinchSfx('heartbeat');
         }
 
-        vnArcLabel.textContent = sc.arcLabel || '🎄 CAPÍTULO 5';
+        vnArcLabel.textContent = sc.arcLabel || 'ðŸŽ„ CAPÃTULO 5';
         vnSceneCounter.textContent = `Escena ${cap5Idx + 1} / ${total}`;
-        vnHeartHud.textContent = `${cap5HeartScale >= 2.5 ? '❤️' : '💚'} Corazón: ${cap5HeartScale.toFixed(1)}x`;
+        vnHeartHud.textContent = `${cap5HeartScale >= 2.5 ? 'â¤ï¸' : 'ðŸ’š'} CorazÃ³n: ${cap5HeartScale.toFixed(1)}x`;
         vnCap5Progress.style.width = `${Math.round(((cap5Idx + 1) / total) * 100)}%`;
         vnLocationTag.textContent = sc.location;
         vnLocationTag.className = 'scene-location-badge'
@@ -2742,7 +2742,7 @@
         }
 
         vnPrevBtn.disabled = cap5Idx === 0 && !cap5DynamicReply;
-        vnNextBtn.textContent = cap5Idx === total - 1 ? '🔄 Volver a ver Cap. 5' : 'Siguiente escena ▶';
+        vnNextBtn.textContent = cap5Idx === total - 1 ? 'ðŸ”„ Volver a ver Cap. 5' : 'Siguiente escena â–¶';
 
         typeCap5Text(active.text, active.role, active.speaker);
 
@@ -2773,7 +2773,7 @@
           clearInterval(cap5TypingTimer);
           cap5IsTyping = false;
           vnTextBody.textContent = cap5FullText;
-          vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opción abajo ⬇' : 'Toca o desliza para continuar ▸';
+          vnTapHint.textContent = cap5AwaitingChoice ? 'Elige una opciÃ³n abajo â¬‡' : 'Toca o desliza para continuar â–¸';
           if (cap5AutoMode && !cap5AwaitingChoice && cap5Idx < VN_EPISODE_5.length - 1) {
             cap5AutoAdvanceTimer = setTimeout(advanceCap5, 2200);
           }
@@ -2791,12 +2791,12 @@
           cap5HeartScale = 0.5;
           cap5AutoMode = false;
           vnAutoBtn.classList.remove('active-toggle');
-          vnAutoBtn.textContent = '▶ Auto';
+          vnAutoBtn.textContent = 'â–¶ Auto';
           renderCap5Scene();
         }
       }
 
-      // Soporte de gestos táctiles (swipe horizontal) en la caja de diálogo
+      // Soporte de gestos tÃ¡ctiles (swipe horizontal) en la caja de diÃ¡logo
       let vnTouchStartX = 0;
       vnDialogueArea.addEventListener('touchstart', (e) => {
         if (e.touches && e.touches[0]) vnTouchStartX = e.touches[0].clientX;
@@ -2819,7 +2819,7 @@
         startDayMusic();
         cap5AutoMode = !cap5AutoMode;
         vnAutoBtn.classList.toggle('active-toggle', cap5AutoMode);
-        vnAutoBtn.textContent = cap5AutoMode ? '⏸ Auto ON' : '▶ Auto';
+        vnAutoBtn.textContent = cap5AutoMode ? 'â¸ Auto ON' : 'â–¶ Auto';
         if (cap5AutoMode && !cap5IsTyping && !cap5AwaitingChoice && cap5Idx < VN_EPISODE_5.length - 1) {
           cap5AutoAdvanceTimer = setTimeout(advanceCap5, 1100);
         } else {
@@ -2838,7 +2838,7 @@
         eCtx.font = '700 16px "Plus Jakarta Sans", sans-serif';
         eCtx.fillStyle = '#a7f3d0';
         eCtx.textAlign = 'right';
-        eCtx.fillText(`Día 9 • Edición Grinch • Escena ${cap5Idx + 1}/16`, exportCanvas.width - 18, exportCanvas.height - 12);
+        eCtx.fillText(`DÃ­a 9 â€¢ EdiciÃ³n Grinch â€¢ Escena ${cap5Idx + 1}/16`, exportCanvas.width - 18, exportCanvas.height - 12);
 
         triggerBrowserDownload(exportCanvas.toDataURL('image/png'), `dia-9-edicion-grinch-escena-${cap5Idx + 1}.png`);
       });
@@ -2852,32 +2852,32 @@
 
       renderCap5Scene();
 
-      // ================= ACTO 02: TRADUCTOR DE MODO GRINCH (ESCÁNER DE EXCUSAS) =================
+      // ================= ACTO 02: TRADUCTOR DE MODO GRINCH (ESCÃNER DE EXCUSAS) =================
       const GRINCH_EXCUSES = [
         {
           id: 'ex1',
-          excuse: '«Hoy estoy demasiado ocupado resolviendo cosas, cero distracciones.»',
-          truth: 'Traducción real: Llevo horas intentando concentrarme pero cada tres minutos me acuerdo de ti.'
+          excuse: 'Â«Hoy estoy demasiado ocupado resolviendo cosas, cero distracciones.Â»',
+          truth: 'TraducciÃ³n real: Llevo horas intentando concentrarme pero cada tres minutos me acuerdo de ti.'
         },
         {
           id: 'ex2',
-          excuse: '«Yo no soy nada cursi, esas cosas de ferias y cuentos no van conmigo.»',
-          truth: 'Traducción real: Contigo se me olvida toda la pose seria y me nace cuidar cada detalle.'
+          excuse: 'Â«Yo no soy nada cursi, esas cosas de ferias y cuentos no van conmigo.Â»',
+          truth: 'TraducciÃ³n real: Contigo se me olvida toda la pose seria y me nace cuidar cada detalle.'
         },
         {
           id: 'ex3',
-          excuse: '«Mejor no escribo todavía para no interrumpir.»',
-          truth: 'Traducción real: Escribí un mensaje largo, lo borré por vértigo y me quedé mirando el chat.'
+          excuse: 'Â«Mejor no escribo todavÃ­a para no interrumpir.Â»',
+          truth: 'TraducciÃ³n real: EscribÃ­ un mensaje largo, lo borrÃ© por vÃ©rtigo y me quedÃ© mirando el chat.'
         },
         {
           id: 'ex4',
-          excuse: '«Fue solo cansancio acumulado de la semana.»',
-          truth: 'Traducción real: No era sueño; era que me descolocó darme cuenta de cuánto me importas.'
+          excuse: 'Â«Fue solo cansancio acumulado de la semana.Â»',
+          truth: 'TraducciÃ³n real: No era sueÃ±o; era que me descolocÃ³ darme cuenta de cuÃ¡nto me importas.'
         },
         {
           id: 'ex5',
-          excuse: '«Me quedo tranquilo aquí arriba en mi cueva.»',
-          truth: 'Traducción real: Estoy contando las horas para que llegue mañana y volver a verte de frente.'
+          excuse: 'Â«Me quedo tranquilo aquÃ­ arriba en mi cueva.Â»',
+          truth: 'TraducciÃ³n real: Estoy contando las horas para que llegue maÃ±ana y volver a verte de frente.'
         }
       ];
 
@@ -2893,7 +2893,7 @@
 
         if (count >= 5) {
           decoderGrinchImg.src = SPRITE_PATHS.dog;
-          decoderStatusText.textContent = '5 / 5 • ¡Coraza derretida por completo!';
+          decoderStatusText.textContent = '5 / 5 â€¢ Â¡Coraza derretida por completo!';
         } else if (count >= 3) {
           decoderGrinchImg.src = SPRITE_PATHS.hips;
         } else {
@@ -2906,8 +2906,8 @@
           return `
             <div class="excuse-card ${isCracked ? 'cracked' : ''} ${popClass}" data-excuse-id="${item.id}">
               <div class="excuse-header-row">
-                <span class="excuse-tag">${isCracked ? '💚 Traducción desbloqueada' : `❄️ Excusa #0${idx + 1} • Toca para romper hielo`}</span>
-                <span>${isCracked ? '✨' : '🧊'}</span>
+                <span class="excuse-tag">${isCracked ? 'ðŸ’š TraducciÃ³n desbloqueada' : `â„ï¸ Excusa #0${idx + 1} â€¢ Toca para romper hielo`}</span>
+                <span>${isCracked ? 'âœ¨' : 'ðŸ§Š'}</span>
               </div>
               <div class="excuse-surface-quote">${item.excuse}</div>
               <div class="excuse-truth-reveal">${item.truth}</div>
@@ -2939,7 +2939,7 @@
       });
       renderExcuseDecoder();
 
-      // ================= ACTO 03: EL CRISTAL EMPAÑADO (CON DETECCIÓN REAL DE ÁREA) =================
+      // ================= ACTO 03: EL CRISTAL EMPAÃ‘ADO (CON DETECCIÃ“N REAL DE ÃREA) =================
       const frostLetterStage = document.getElementById('frostLetterStage');
       const frostWipeCanvas = document.getElementById('frostWipeCanvas');
       const frostProgressLabel = document.getElementById('frostProgressLabel');
@@ -2960,7 +2960,7 @@
         const data = frostCtx.getImageData(0, 0, w, h).data;
         let transparentSamples = 0;
         let totalSamples = 0;
-        // Muestreo rápido cada 24 píxeles
+        // Muestreo rÃ¡pido cada 24 pÃ­xeles
         for (let i = 3; i < data.length; i += 96) {
           totalSamples += 1;
           if (data[i] < 60) transparentSamples += 1;
@@ -2997,19 +2997,19 @@
         frostCtx.fillStyle = 'rgba(6, 78, 59, 0.88)';
         frostCtx.font = '800 18px "Plus Jakarta Sans", sans-serif';
         frostCtx.textAlign = 'center';
-        frostCtx.fillText('❄️ Cristal empañado por el Grinch ❄️', w * 0.5, h * 0.44);
+        frostCtx.fillText('â„ï¸ Cristal empaÃ±ado por el Grinch â„ï¸', w * 0.5, h * 0.44);
         frostCtx.font = '600 13px "Plus Jakarta Sans", sans-serif';
-        frostCtx.fillText('Desliza tu dedo aquí para limpiar el vidrio y leer la carta', w * 0.5, h * 0.54);
+        frostCtx.fillText('Desliza tu dedo aquÃ­ para limpiar el vidrio y leer la carta', w * 0.5, h * 0.54);
 
         frostSampleTick = 0;
         if (day9State.frostCleared) {
           frostWipeCanvas.classList.add('cleared');
           sneakyGrinchImg.classList.add('retreated');
-          frostProgressLabel.textContent = 'Cristal despejado: 100% — Carta descubierta ✨';
+          frostProgressLabel.textContent = 'Cristal despejado: 100% â€” Carta descubierta âœ¨';
         } else {
           frostWipeCanvas.classList.remove('cleared');
           sneakyGrinchImg.classList.remove('retreated');
-          frostProgressLabel.textContent = 'Cristal despejado: 0% — Frota la pantalla con tu dedo';
+          frostProgressLabel.textContent = 'Cristal despejado: 0% â€” Frota la pantalla con tu dedo';
         }
       }
 
@@ -3042,7 +3042,7 @@
             persistDay9();
             frostWipeCanvas.classList.add('cleared');
             sneakyGrinchImg.classList.add('retreated');
-            frostProgressLabel.textContent = 'Cristal despejado: 100% — Carta descubierta ✨';
+            frostProgressLabel.textContent = 'Cristal despejado: 100% â€” Carta descubierta âœ¨';
             playGrinchSfx('chime', 3);
           }
         }
@@ -3067,7 +3067,7 @@
         persistDay9();
         frostWipeCanvas.classList.add('cleared');
         sneakyGrinchImg.classList.add('retreated');
-        frostProgressLabel.textContent = 'Cristal despejado: 100% — Carta descubierta ✨';
+        frostProgressLabel.textContent = 'Cristal despejado: 100% â€” Carta descubierta âœ¨';
         playGrinchSfx('chime', 4);
       });
 
@@ -3080,10 +3080,10 @@
       function updateWaxSealUI() {
         if (day9State.letterSealed) {
           waxSealBtn.classList.add('sealed');
-          waxSealBtn.textContent = '💚 Carta sellada y guardada';
+          waxSealBtn.textContent = 'ðŸ’š Carta sellada y guardada';
         } else {
           waxSealBtn.classList.remove('sealed');
-          waxSealBtn.textContent = '💮 Sellar carta leída';
+          waxSealBtn.textContent = 'ðŸ’® Sellar carta leÃ­da';
         }
       }
       updateWaxSealUI();
@@ -3111,19 +3111,19 @@
           color: '#4ade80',
           freq: 2.2,
           needleLeft: '16.6%',
-          html: '<strong>98.4 FM (Monte Crumpit):</strong> «Dice que solo está revisando pendientes de madrugada, pero lleva veinte minutos mirando la pantalla esperando una notificación tuya.»'
+          html: '<strong>98.4 FM (Monte Crumpit):</strong> Â«Dice que solo estÃ¡ revisando pendientes de madrugada, pero lleva veinte minutos mirando la pantalla esperando una notificaciÃ³n tuya.Â»'
         },
         {
           color: '#fbbf24',
           freq: 3.4,
           needleLeft: '50%',
-          html: '<strong>101.2 FM (Lado de Ella):</strong> «Aunque se ponga su disfraz gruñón, se le nota a kilómetros cuando alguien le mueve el piso de verdad.»'
+          html: '<strong>101.2 FM (Lado de Ella):</strong> Â«Aunque se ponga su disfraz gruÃ±Ã³n, se le nota a kilÃ³metros cuando alguien le mueve el piso de verdad.Â»'
         },
         {
           color: '#fb7185',
           freq: 4.6,
           needleLeft: '83.3%',
-          html: '<strong>104.9 FM (Rumbo al Día 10):</strong> «Cuando amanezca después de esta lluvia, ya no habrá montaña ni excusa que se interponga entre los dos.»'
+          html: '<strong>104.9 FM (Rumbo al DÃ­a 10):</strong> Â«Cuando amanezca despuÃ©s de esta lluvia, ya no habrÃ¡ montaÃ±a ni excusa que se interponga entre los dos.Â»'
         }
       ];
 
@@ -3141,7 +3141,7 @@
       let beaconPulse = 0;
 
       if (day9State.beaconSentCount > 0) {
-        beaconStatusLabel.textContent = `✨ Destellos recibidos en Monte Crumpit: ${day9State.beaconSentCount}`;
+        beaconStatusLabel.textContent = `âœ¨ Destellos recibidos en Monte Crumpit: ${day9State.beaconSentCount}`;
       }
 
       if ('IntersectionObserver' in window) {
@@ -3170,7 +3170,7 @@
         beaconPulse = 1.0;
         day9State.beaconSentCount += 1;
         persistDay9();
-        beaconStatusLabel.textContent = `✨ Destellos recibidos en Monte Crumpit: ${day9State.beaconSentCount}`;
+        beaconStatusLabel.textContent = `âœ¨ Destellos recibidos en Monte Crumpit: ${day9State.beaconSentCount}`;
         playGrinchSfx('beacon');
       });
 
@@ -3213,10 +3213,10 @@
 
       // ================= ACTO 05: PACTO OFICIAL ANTI-GRINCH FIRMABLE =================
       const PACT_CLAUSES = [
-        'Cláusula 01: Prohibido encerrarse en «modo cueva» sin avisar antes cómo va su día.',
-        'Cláusula 02: Manu conserva el derecho vitalicio a desarmar su cara seria con un solo mensaje.',
-        'Cláusula 03: Obligación oficial de bajar de Monte Crumpit y aparecer sin excusas en el Día 10.',
-        'Cláusula 04: Cero sarcasmo defensivo cuando en realidad lo que quiere es pasar tiempo juntos.'
+        'ClÃ¡usula 01: Prohibido encerrarse en Â«modo cuevaÂ» sin avisar antes cÃ³mo va su dÃ­a.',
+        'ClÃ¡usula 02: Manu conserva el derecho vitalicio a desarmar su cara seria con un solo mensaje.',
+        'ClÃ¡usula 03: ObligaciÃ³n oficial de bajar de Monte Crumpit y aparecer sin excusas en el DÃ­a 10.',
+        'ClÃ¡usula 04: Cero sarcasmo defensivo cuando en realidad lo que quiere es pasar tiempo juntos.'
       ];
 
       const clausesList = document.getElementById('clausesList');
@@ -3233,7 +3233,7 @@
           const checked = activeSet.has(idx);
           return `
             <div class="clause-toggle-item ${checked ? 'checked' : ''}" data-clause-idx="${idx}">
-              <div class="clause-check-box">${checked ? '✓' : ''}</div>
+              <div class="clause-check-box">${checked ? 'âœ“' : ''}</div>
               <div class="clause-label-text">${txt}</div>
             </div>
           `;
@@ -3289,8 +3289,8 @@
           sigCtx.restore();
         };
         restoredSig.src = day9State.signatureDataUrl;
-        sigStatusBadge.textContent = 'Firmado por Manu ✓';
-        pactMascotNote.textContent = '«¡Pacto sellado! Ya no tiene escapatoria para el Día 10 💚🎄»';
+        sigStatusBadge.textContent = 'Firmado por Manu âœ“';
+        pactMascotNote.textContent = 'Â«Â¡Pacto sellado! Ya no tiene escapatoria para el DÃ­a 10 ðŸ’šðŸŽ„Â»';
       }
 
       let isSigning = false;
@@ -3328,8 +3328,8 @@
 
         if (!day9State.pactSigned) {
           day9State.pactSigned = true;
-          sigStatusBadge.textContent = 'Firmado por Manu ✓';
-          pactMascotNote.textContent = '«¡Pacto sellado! Ya no tiene escapatoria para el Día 10 💚🎄»';
+          sigStatusBadge.textContent = 'Firmado por Manu âœ“';
+          pactMascotNote.textContent = 'Â«Â¡Pacto sellado! Ya no tiene escapatoria para el DÃ­a 10 ðŸ’šðŸŽ„Â»';
         }
       });
 
@@ -3366,7 +3366,7 @@
         cCtx.fillStyle = '#4ade80';
         cCtx.font = '800 16px "Plus Jakarta Sans", sans-serif';
         cCtx.textAlign = 'left';
-        cCtx.fillText('09 DE DICIEMBRE • EDICIÓN ESPECIAL GRINCH', 54, 66);
+        cCtx.fillText('09 DE DICIEMBRE â€¢ EDICIÃ“N ESPECIAL GRINCH', 54, 66);
 
         cCtx.fillStyle = '#ffffff';
         cCtx.font = '800 34px "Cinzel", serif';
@@ -3384,7 +3384,7 @@
         cCtx.fillStyle = '#ecfdf5';
         let yCursor = 162;
         day9State.activeClauses.forEach((idx) => {
-          yCursor = wrapCanvasText(cCtx, `✓ ${PACT_CLAUSES[idx]}`, 54, yCursor, 565, 24) + 12;
+          yCursor = wrapCanvasText(cCtx, `âœ“ ${PACT_CLAUSES[idx]}`, 54, yCursor, 565, 24) + 12;
         });
 
         cCtx.fillStyle = '#071311';
@@ -3396,25 +3396,25 @@
 
         cCtx.font = '700 14px "Plus Jakarta Sans", sans-serif';
         cCtx.fillStyle = '#fde68a';
-        cCtx.fillText('Firma Oficial de Manu • Válido para el Día 10 y el resto del año', 54, 574);
+        cCtx.fillText('Firma Oficial de Manu â€¢ VÃ¡lido para el DÃ­a 10 y el resto del aÃ±o', 54, 574);
 
         triggerBrowserDownload(cert.toDataURL('image/png'), 'pacto-oficial-anti-grinch-manu-dia9.png');
         playGrinchSfx('chime', 5);
       });
 
-      // ================= ACTO 06: EL TRINEO DE REGRESO AL DÍA 10 =================
+      // ================= ACTO 06: EL TRINEO DE REGRESO AL DÃA 10 =================
       const DROP_ITEMS = [
-        '🧊 El silencio frío después de hablar',
-        '🧤 El «modo serio» para disimular nervios',
-        '🏔️ Encerrarse en la cueva de Monte Crumpit',
-        '⏳ Posponer lo que se siente de verdad'
+        'ðŸ§Š El silencio frÃ­o despuÃ©s de hablar',
+        'ðŸ§¤ El Â«modo serioÂ» para disimular nervios',
+        'ðŸ”ï¸ Encerrarse en la cueva de Monte Crumpit',
+        'â³ Posponer lo que se siente de verdad'
       ];
 
       const PACK_ITEMS = [
-        '🎡 Las risas compartidas en la feria del Día 8',
-        '✨ Mirarse de frente sin máscaras ni filtros',
-        '💚 El corazón tres tallas más grande',
-        '⚡ Toda la emoción por cruzarnos en el Día 10'
+        'ðŸŽ¡ Las risas compartidas en la feria del DÃ­a 8',
+        'âœ¨ Mirarse de frente sin mÃ¡scaras ni filtros',
+        'ðŸ’š El corazÃ³n tres tallas mÃ¡s grande',
+        'âš¡ Toda la emociÃ³n por cruzarnos en el DÃ­a 10'
       ];
 
       const dropCargoList = document.getElementById('dropCargoList');
@@ -3450,13 +3450,13 @@
 
         dropCargoList.innerHTML = DROP_ITEMS.map((label, idx) => `
           <button type="button" class="cargo-chip-btn ${dropSet.has(idx) ? 'selected-drop' : ''}" data-drop-idx="${idx}">
-            ${dropSet.has(idx) ? '✓ ' : '+ '}${label}
+            ${dropSet.has(idx) ? 'âœ“ ' : '+ '}${label}
           </button>
         `).join('');
 
         packCargoList.innerHTML = PACK_ITEMS.map((label, idx) => `
           <button type="button" class="cargo-chip-btn ${packSet.has(idx) ? 'selected-pack' : ''}" data-pack-idx="${idx}">
-            ${packSet.has(idx) ? '🎁 ' : '+ '}${label}
+            ${packSet.has(idx) ? 'ðŸŽ ' : '+ '}${label}
           </button>
         `).join('');
 
@@ -3518,7 +3518,7 @@
           slCtx.fill();
         }
 
-        // Pendiente nevada desde Monte Crumpit hacia Villa Quién
+        // Pendiente nevada desde Monte Crumpit hacia Villa QuiÃ©n
         slCtx.fillStyle = '#0f2334';
         slCtx.beginPath();
         slCtx.moveTo(0, 145);
@@ -3528,7 +3528,7 @@
         slCtx.closePath();
         slCtx.fill();
 
-        // Luces doradas del destino (Día 10 a la derecha)
+        // Luces doradas del destino (DÃ­a 10 a la derecha)
         for (let l = 0; l < 10; l++) {
           const lx = 540 + l * 15;
           const ly = 192 + (l % 3) * 6;
@@ -3538,7 +3538,7 @@
           slCtx.fill();
         }
 
-        // Trineo estilizado con paquetes luminosos según day9State.packedItems.length
+        // Trineo estilizado con paquetes luminosos segÃºn day9State.packedItems.length
         const sleighX = 210 + day9State.packedItems.length * 46;
         const sleighY = 152 + day9State.packedItems.length * 7 + Math.sin(t * 3.2) * 2.2;
 
@@ -3594,7 +3594,7 @@
         slCtx.font = '800 12px "Plus Jakarta Sans", sans-serif';
         slCtx.fillStyle = '#fde68a';
         slCtx.textAlign = 'right';
-        slCtx.fillText('DESTINO: CRUCE DEL DÍA 10 →', 682, 28);
+        slCtx.fillText('DESTINO: CRUCE DEL DÃA 10 â†’', 682, 28);
 
         slCtx.restore();
       }
@@ -3617,7 +3617,7 @@
         pCtx.lineWidth = 4;
         pCtx.strokeRect(18, 18, 884, 424);
 
-        // Línea punteada tipo boleto
+        // LÃ­nea punteada tipo boleto
         pCtx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
         pCtx.setLineDash([6, 6]);
         pCtx.beginPath();
@@ -3629,11 +3629,11 @@
         pCtx.fillStyle = '#4ade80';
         pCtx.font = '800 15px "Plus Jakarta Sans", sans-serif';
         pCtx.textAlign = 'left';
-        pCtx.fillText('PASE DORADO DE ABORDAJE • 09 → 10 DE DICIEMBRE', 44, 62);
+        pCtx.fillText('PASE DORADO DE ABORDAJE â€¢ 09 â†’ 10 DE DICIEMBRE', 44, 62);
 
         pCtx.fillStyle = '#ffffff';
         pCtx.font = '800 30px "Cinzel", serif';
-        pCtx.fillText('EXPRESO MONTE CRUMPIT → DÍA 10', 44, 102);
+        pCtx.fillText('EXPRESO MONTE CRUMPIT â†’ DÃA 10', 44, 102);
 
         pCtx.font = '700 15px "Plus Jakarta Sans", sans-serif';
         pCtx.fillStyle = '#fde68a';
@@ -3643,14 +3643,14 @@
         pCtx.fillStyle = '#e2e8f0';
         let yPos = 176;
         day9State.packedItems.forEach((idx) => {
-          pCtx.fillText(`• ${PACK_ITEMS[idx]}`, 44, yPos);
+          pCtx.fillText(`â€¢ ${PACK_ITEMS[idx]}`, 44, yPos);
           yPos += 28;
         });
 
-        const wishText = (day9State.day10Wish || '').trim() || '«Bajar de la montaña sin excusas y disfrutar cada minuto juntos.»';
+        const wishText = (day9State.day10Wish || '').trim() || 'Â«Bajar de la montaÃ±a sin excusas y disfrutar cada minuto juntos.Â»';
         pCtx.fillStyle = '#a7f3d0';
         pCtx.font = 'italic 600 15px "Plus Jakarta Sans", sans-serif';
-        wrapCanvasText(pCtx, `Deseo para mañana: ${wishText}`, 44, 316, 570, 22);
+        wrapCanvasText(pCtx, `Deseo para maÃ±ana: ${wishText}`, 44, 316, 570, 22);
 
         const dogImg = GRINCH_SPRITES.dog;
         if (dogImg && dogImg.complete && dogImg.naturalWidth > 0) {
@@ -3663,10 +3663,10 @@
         pCtx.font = '800 14px "Plus Jakarta Sans", sans-serif';
         pCtx.fillStyle = '#fbbf24';
         pCtx.textAlign = 'center';
-        pCtx.fillText('CORAZÓN 3.0x VALIDADO', 780, 362);
+        pCtx.fillText('CORAZÃ“N 3.0x VALIDADO', 780, 362);
         pCtx.fillStyle = '#cbd5e1';
         pCtx.font = '600 12px "Plus Jakarta Sans", sans-serif';
-        pCtx.fillText('Válido para el reencuentro del Día 10', 780, 386);
+        pCtx.fillText('VÃ¡lido para el reencuentro del DÃ­a 10', 780, 386);
 
         triggerBrowserDownload(pass.toDataURL('image/png'), 'pase-dorado-dia-10-manu.png');
         playGrinchSfx('beacon');

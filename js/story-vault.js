@@ -466,3 +466,175 @@ function initDailyQuestionBox() {
 }
 
 initDailyQuestionBox();
+
+// =========================================================================
+// COORDINADOR GLOBAL DE AUDIO PARA TODOS LOS DÍAS
+// Evita que la música de fondo (#dayBgMusic) tape videos, YouTube, notas de
+// voz, radios o actividades con sonido propio.
+// =========================================================================
+(function initSmartDayAudioCoordinator() {
+  if (window.__MANU_AUDIO_COORDINATOR__) return;
+  window.__MANU_AUDIO_COORDINATOR__ = true;
+  window.__MANU_AUDIO_LOCKED__ = false;
+
+  let explicitOrbClick = false;
+  let explicitOrbTimer = null;
+  let autoPausedForMedia = false;
+  let duckRestoreTimer = null;
+  let duckFadeTimer = null;
+  let savedVolumeBeforeDuck = null;
+
+  function getBgEl() {
+    return document.getElementById('dayBgMusic');
+  }
+
+  function getOrbEl() {
+    return document.getElementById('audioToggle') || document.getElementById('soundOrbBtn');
+  }
+
+  function hasVisibleVideoIframe() {
+    const frames = document.querySelectorAll(
+      'iframe[src*="youtube"], iframe[src*="youtu.be"], iframe[src*="drive.google.com/file"]'
+    );
+    for (let i = 0; i < frames.length; i++) {
+      const f = frames[i];
+      const rect = f.getBoundingClientRect();
+      const style = window.getComputedStyle(f);
+      if (rect.width > 40 && rect.height > 40 && style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function hasPlayingForegroundMedia() {
+    if (window.__MANU_AUDIO_LOCKED__) return true;
+    const bg = getBgEl();
+    const videos = document.querySelectorAll('video');
+    for (let i = 0; i < videos.length; i++) {
+      const v = videos[i];
+      if (!v.paused && !v.ended && !v.muted) return true;
+    }
+    const audios = document.querySelectorAll('audio');
+    for (let i = 0; i < audios.length; i++) {
+      const a = audios[i];
+      if (a === bg || a.id === 'podcastBgMusic') continue;
+      if (!a.paused && !a.ended) return true;
+    }
+    if (hasVisibleVideoIframe()) return true;
+    return false;
+  }
+
+  function pauseBgNow(markAuto = true) {
+    const bg = getBgEl();
+    if (!bg) return;
+    if (!bg.paused) {
+      if (markAuto) autoPausedForMedia = true;
+      bg.pause();
+    }
+    const orb = getOrbEl();
+    if (orb) orb.classList.remove('playing');
+  }
+
+  window.setDayAudioLock = function (locked, resumeOnUnlock = false) {
+    window.__MANU_AUDIO_LOCKED__ = Boolean(locked);
+    if (locked) {
+      pauseBgNow(true);
+    } else if (resumeOnUnlock && autoPausedForMedia && !hasPlayingForegroundMedia()) {
+      autoPausedForMedia = false;
+      const bg = getBgEl();
+      if (bg && bg.paused && bg.getAttribute('src')) {
+        bg.play().then(() => {
+          const orb = getOrbEl();
+          if (orb) orb.classList.add('playing');
+        }).catch(() => {});
+      }
+    }
+  };
+
+  window.duckDayBgMusic = function (durationMs = 3400, targetVol = 0.09) {
+    const bg = getBgEl();
+    if (!bg || bg.paused) return;
+    if (savedVolumeBeforeDuck === null && bg.volume > targetVol + 0.02) {
+      savedVolumeBeforeDuck = bg.volume;
+    }
+    if (duckFadeTimer) { clearInterval(duckFadeTimer); duckFadeTimer = null; }
+    bg.volume = Math.min(bg.volume, targetVol);
+
+    if (duckRestoreTimer) clearTimeout(duckRestoreTimer);
+    duckRestoreTimer = setTimeout(() => {
+      if (!bg || savedVolumeBeforeDuck === null) return;
+      const goal = savedVolumeBeforeDuck;
+      savedVolumeBeforeDuck = null;
+      if (bg.paused) {
+        bg.volume = goal;
+        return;
+      }
+      duckFadeTimer = setInterval(() => {
+        if (!bg || bg.paused || bg.volume >= goal - 0.02) {
+          if (bg) bg.volume = goal;
+          clearInterval(duckFadeTimer);
+          duckFadeTimer = null;
+          return;
+        }
+        bg.volume = Math.min(goal, bg.volume + 0.03);
+      }, 80);
+    }, durationMs);
+  };
+
+  function bindBgGuard() {
+    const bg = getBgEl();
+    if (!bg || bg.__manuGuardBound) return;
+    bg.__manuGuardBound = true;
+
+    const nativePlay = bg.play.bind(bg);
+    bg.play = function () {
+      if (!explicitOrbClick && hasPlayingForegroundMedia()) {
+        bg.pause();
+        const orb = getOrbEl();
+        if (orb) orb.classList.remove('playing');
+        return Promise.resolve();
+      }
+      return nativePlay();
+    };
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    const orb = getOrbEl();
+    if (orb && e.target && orb.contains(e.target)) {
+      explicitOrbClick = true;
+      window.__MANU_AUDIO_LOCKED__ = false;
+      clearTimeout(explicitOrbTimer);
+      explicitOrbTimer = setTimeout(() => { explicitOrbClick = false; }, 350);
+    }
+  }, true);
+
+  document.addEventListener('play', (e) => {
+    const target = e.target;
+    if (!target || (target.tagName !== 'VIDEO' && target.tagName !== 'AUDIO')) return;
+    const bg = getBgEl();
+    if (target === bg || target.id === 'podcastBgMusic') return;
+    if (target.tagName === 'VIDEO' && target.muted) return;
+    pauseBgNow(true);
+  }, true);
+
+  document.addEventListener('ended', (e) => {
+    const target = e.target;
+    if (!target || target.tagName !== 'AUDIO') return;
+    const bg = getBgEl();
+    if (target === bg || target.id === 'podcastBgMusic') return;
+    if (autoPausedForMedia && !hasPlayingForegroundMedia() && bg && bg.paused && bg.getAttribute('src')) {
+      autoPausedForMedia = false;
+      bg.play().then(() => {
+        const orb = getOrbEl();
+        if (orb) orb.classList.add('playing');
+      }).catch(() => {});
+    }
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindBgGuard);
+  } else {
+    bindBgGuard();
+  }
+})();

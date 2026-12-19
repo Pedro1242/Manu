@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Día 13 • Gran Premio del Infinito F1 ∞</title>
+  <title>DÃ­a 13 â€¢ Gran Premio del Infinito F1 âˆž</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
   <meta name="theme-color" content="#071026" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,7 @@
       transition: background 0.6s ease;
     }
 
-    /* Capa ambiental desenfocada que rellena bordes sin deformar (z-index: 0 para no quedar detrás del body) */
+    /* Capa ambiental desenfocada que rellena bordes sin deformar (z-index: 0 para no quedar detrÃ¡s del body) */
     .f1-team-backdrop-blur {
       position: fixed;
       inset: -24px;
@@ -58,7 +58,7 @@
       pointer-events: none;
     }
 
-    /* Fondo dinámico principal autoajustable */
+    /* Fondo dinÃ¡mico principal autoajustable */
     .f1-team-backdrop {
       position: fixed;
       inset: 0;
@@ -98,7 +98,7 @@
       pointer-events: none;
     }
 
-    /* Botón flotante de música */
+    /* BotÃ³n flotante de mÃºsica */
     .sound-orb {
       position: fixed;
       top: 16px;
@@ -221,7 +221,7 @@
       color: #cbd5e1;
     }
 
-    /* Filtro de 11 escuderías sin scroll vertical */
+    /* Filtro de 11 escuderÃ­as sin scroll vertical */
     .team-filter-pills {
       display: flex;
       align-items: center;
@@ -254,7 +254,7 @@
       color: #ffffff;
     }
 
-    /* Grid de selección de 22 pilotos */
+    /* Grid de selecciÃ³n de 22 pilotos */
     .drivers-selector-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -411,7 +411,7 @@
       cursor: not-allowed;
     }
 
-    /* ================= LAYOUT PRINCIPAL CENTRADO EN PC Y MÓVIL ================= */
+    /* ================= LAYOUT PRINCIPAL CENTRADO EN PC Y MÃ“VIL ================= */
     main.f1-page-container {
       width: 100% !important;
       max-width: 1020px !important;
@@ -455,7 +455,7 @@
       transform: translateY(-1px);
     }
 
-    /* Hero Card del Piloto y Escudería */
+    /* Hero Card del Piloto y EscuderÃ­a */
     .f1-hero-banner {
       display: grid;
       grid-template-columns: 175px 1fr;
@@ -881,7 +881,7 @@
       50% { transform: scale(1.03); }
     }
 
-    /* ================= ACTIVIDAD 2: TRIVIA DINÁMICA ================= */
+    /* ================= ACTIVIDAD 2: TRIVIA DINÃMICA ================= */
     .trivia-question-block {
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -945,7 +945,7 @@
       margin-top: 8px;
     }
 
-    /* ================= ACTIVIDAD 3: TEST DE REACCIÓN ================= */
+    /* ================= ACTIVIDAD 3: TEST DE REACCIÃ“N ================= */
     .reaction-arena {
       background: #060913;
       border: 1px solid rgba(148, 163, 184, 0.25);
@@ -1144,7 +1144,7 @@
       cursor: pointer;
     }
 
-    /* Respuesta táctil instantánea sin zoom accidental */
+    /* Respuesta tÃ¡ctil instantÃ¡nea sin zoom accidental */
     #gpRaceCanvas,
     .gp-tap-gas-btn,
     .gp-drs-btn,
@@ -1162,7 +1162,7 @@
       -webkit-user-select: none;
     }
 
-    /* ================= OPTIMIZACIÓN MÓVIL (CELULARES) ================= */
+    /* ================= OPTIMIZACIÃ“N MÃ“VIL (CELULARES) ================= */
     @media (max-width: 640px) {
       .sound-orb {
         width: 40px;
@@ -1188,7 +1188,7 @@
         line-height: 1.2;
       }
 
-      /* Superventana inicial sin doble scroll incómodo */
+      /* Superventana inicial sin doble scroll incÃ³modo */
       .race-launch-overlay {
         padding: 8px;
         align-items: center;
@@ -1216,7 +1216,7 @@
         margin: 4px 0 10px;
       }
 
-      /* Filtros de escudería en 1 sola fila deslizable */
+      /* Filtros de escuderÃ­a en 1 sola fila deslizable */
       .team-filter-pills {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1536,7 +1536,7 @@
       }
     }
 
-    /* ================= PANTALLA DE TRANSICIÓN DE ESCUDERÍA (5s) ================= */
+    /* ================= PANTALLA DE TRANSICIÃ“N DE ESCUDERÃA (5s) ================= */
     .team-showcase-overlay {
       position: fixed;
       inset: 0;
@@ -1766,36 +1766,36 @@
       color: #38bdf8;
     }
 
-    /* Ocultar icono de imagen rota si el modal de cupón aún no tiene src cargado */
-    img[alt="Cupón oficial para descargar"]:not([src]),
-    img[alt="Cupón oficial para descargar"][src=""] {
+    /* Ocultar icono de imagen rota si el modal de cupÃ³n aÃºn no tiene src cargado */
+    img[alt="CupÃ³n oficial para descargar"]:not([src]),
+    img[alt="CupÃ³n oficial para descargar"][src=""] {
       display: none !important;
     }
   </style>
 </head>
 <body class="f1-day-body">
 
-  <!-- Música de fondo F1 -->
+  <!-- MÃºsica de fondo F1 -->
   <audio id="dayBgMusic" src="../assets/audio/f1-theme.mp3" preload="auto" loop></audio>
   <!-- Reproductor auxiliar para clips de voz de Max Verstappen -->
   <audio id="maxRadioAudio" preload="none"></audio>
 
-  <!-- Fondo dinámico autoajustable de la escudería seleccionada -->
+  <!-- Fondo dinÃ¡mico autoajustable de la escuderÃ­a seleccionada -->
   <div class="f1-team-backdrop-blur" id="f1TeamBackdropBlur"></div>
   <div class="f1-team-backdrop" id="f1TeamBackdrop"></div>
   <div class="f1-team-gradient-overlay"></div>
 
-  <!-- Pantalla de transición 5s para apreciar la foto completa de la escudería -->
+  <!-- Pantalla de transiciÃ³n 5s para apreciar la foto completa de la escuderÃ­a -->
   <div class="team-showcase-overlay" id="teamShowcaseOverlay" aria-hidden="true">
     <div class="team-showcase-blur" id="showcaseBgBlur"></div>
     <div class="team-showcase-photo-wrap">
-      <img class="team-showcase-photo" id="showcaseTeamPhoto" alt="Escudería F1 seleccionada" />
+      <img class="team-showcase-photo" id="showcaseTeamPhoto" alt="EscuderÃ­a F1 seleccionada" />
     </div>
     <div class="team-showcase-vignette"></div>
 
     <div class="team-showcase-top">
-      <span class="team-showcase-kicker" id="showcaseTeamKicker">ESCUDERÍA OFICIAL • DÍA 13 ∞</span>
-      <button type="button" class="team-showcase-skip" id="showcaseSkipBtn">Saltar →</button>
+      <span class="team-showcase-kicker" id="showcaseTeamKicker">ESCUDERÃA OFICIAL â€¢ DÃA 13 âˆž</span>
+      <button type="button" class="team-showcase-skip" id="showcaseSkipBtn">Saltar â†’</button>
     </div>
 
     <div class="team-showcase-bottom">
@@ -1813,14 +1813,14 @@
         <div class="team-showcase-bar-fill" id="showcaseBarFill"></div>
       </div>
       <div class="team-showcase-status">
-        <span id="showcaseStatusText">🔧 Calibrando telemetría de pista...</span>
+        <span id="showcaseStatusText">ðŸ”§ Calibrando telemetrÃ­a de pista...</span>
         <span id="showcaseEngineText">Red Bull Ford</span>
       </div>
     </div>
   </div>
 
   <!-- Control flotante de sonido -->
-  <button class="sound-orb" id="audioToggle" aria-label="Controlar música F1" title="Música F1">
+  <button class="sound-orb" id="audioToggle" aria-label="Controlar mÃºsica F1" title="MÃºsica F1">
     <div class="sound-waves">
       <span></span>
       <span></span>
@@ -1834,20 +1834,20 @@
   <div class="race-launch-overlay" id="raceLaunchOverlay" role="dialog" aria-modal="true" aria-label="Parrilla de Salida F1">
     <div class="launch-console-card">
       <div class="launch-header">
-        <span class="launch-badge">Día 13 • Parrilla Oficial 11 Escuderías / 22 Pilotos ∞</span>
+        <span class="launch-badge">DÃ­a 13 â€¢ Parrilla Oficial 11 EscuderÃ­as / 22 Pilotos âˆž</span>
         <h1 class="launch-title">Elige tu Piloto Favorito y Enciende Motores</h1>
         <p class="launch-sub">
-          Filtra por escudería o selecciona cualquiera de los 22 corredores para cargar su uniforme, fondo y preguntas.
+          Filtra por escuderÃ­a o selecciona cualquiera de los 22 corredores para cargar su uniforme, fondo y preguntas.
         </p>
       </div>
 
-      <!-- Filtro por las 11 escuderías -->
+      <!-- Filtro por las 11 escuderÃ­as -->
       <div class="team-filter-pills" id="teamFilterPills"></div>
 
       <!-- Selector de 22 Pilotos -->
       <div class="drivers-selector-grid" id="driversSelectorGrid"></div>
 
-      <!-- Semáforo de 5 luces rojas en Canvas -->
+      <!-- SemÃ¡foro de 5 luces rojas en Canvas -->
       <div class="gantry-box">
         <canvas id="launchLightsCanvas"></canvas>
         <p class="gantry-status-text" id="gantryStatusText">
@@ -1857,22 +1857,22 @@
 
       <div class="launch-cta-row">
         <button type="button" class="start-race-btn" id="startRaceSequenceBtn">
-          🏁 Iniciar Carrera
+          ðŸ Iniciar Carrera
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= CONTENIDO PRINCIPAL DEL DÍA 13 ================= -->
+  <!-- ================= CONTENIDO PRINCIPAL DEL DÃA 13 ================= -->
   <main class="f1-page-container">
     <nav class="top-nav-bar">
-      <a href="../index.html?calendario=1" class="back-calendar-link">← Volver al calendario</a>
+      <a href="../index.html?calendario=1" class="back-calendar-link">â† Volver al calendario</a>
       <button type="button" class="switch-driver-btn" id="reopenDriverModalBtn">
-        🏎️ Cambiar piloto (22 disponibles) / Semáforo
+        ðŸŽï¸ Cambiar piloto (22 disponibles) / SemÃ¡foro
       </button>
     </nav>
 
-    <!-- Cabecera del Piloto y Escudería -->
+    <!-- Cabecera del Piloto y EscuderÃ­a -->
     <header class="f1-hero-banner" id="f1HeroBanner">
       <div class="hero-driver-portrait" id="heroDriverPortrait">
         <img id="heroDriverImg" src="../assets/img/f1/pilotos/verstappen.avif" alt="Piloto F1" />
@@ -1882,36 +1882,36 @@
         <span class="hero-team-pill" id="heroTeamName">Oracle Red Bull Racing</span>
         <h1 class="hero-main-title" id="heroDriverName">Max Verstappen</h1>
         <p class="hero-driver-tagline" id="heroDriverBio">
-          Precisión quirúrgica, ritmo demoledor vuelta tras vuelta y mentalidad de campeón mundial.
+          PrecisiÃ³n quirÃºrgica, ritmo demoledor vuelta tras vuelta y mentalidad de campeÃ³n mundial.
         </p>
         <div class="hero-specs-strip" id="heroSpecsStrip">
-          <span class="spec-chip">Escudería: <strong>Oracle Red Bull Racing</strong></span>
+          <span class="spec-chip">EscuderÃ­a: <strong>Oracle Red Bull Racing</strong></span>
           <span class="spec-chip">Unidad de Potencia: <strong>Red Bull Ford</strong></span>
           <span class="spec-chip">Dorsal: <strong>#1</strong></span>
         </div>
       </div>
     </header>
 
-    <!-- ACTIVIDAD 01: GRAN PREMIO DEL INFINITO F1 (CÁMARA DINÁMICA + CURVAS + REBUFO + DRS + PIT STOP) -->
+    <!-- ACTIVIDAD 01: GRAN PREMIO DEL INFINITO F1 (CÃMARA DINÃMICA + CURVAS + REBUFO + DRS + PIT STOP) -->
     <section class="f1-activity-card" aria-label="Gran Premio del Infinito">
-      <span class="activity-eyebrow">Actividad 01 • Circuito Nocturno F1</span>
+      <span class="activity-eyebrow">Actividad 01 â€¢ Circuito Nocturno F1</span>
       <h2 class="activity-heading">Gran Premio del Infinito</h2>
       <p class="activity-desc">
-        <strong>Mantén pulsado ⚡ Acelerar</strong> (o la pista / Espacio) en rectas, <strong>suelta un instante en las curvas ámbar</strong> para salir volando y cuidar llantas, aprovecha el <strong>💨 Rebufo</strong> detrás de rivales, abre <strong>🚀 DRS</strong> en la recta verde y clava tu <strong>🔧 Pit Stop</strong>.
+        <strong>MantÃ©n pulsado âš¡ Acelerar</strong> (o la pista / Espacio) en rectas, <strong>suelta un instante en las curvas Ã¡mbar</strong> para salir volando y cuidar llantas, aprovecha el <strong>ðŸ’¨ Rebufo</strong> detrÃ¡s de rivales, abre <strong>ðŸš€ DRS</strong> en la recta verde y clava tu <strong>ðŸ”§ Pit Stop</strong>.
       </p>
 
       <div class="gp-toolbar-row">
         <div class="gp-diff-group" id="gpDifficultyGroup" role="group" aria-label="Nivel de carrera">
-          <button type="button" class="gp-diff-pill" data-diff="relaxed">🟢 Relajado</button>
-          <button type="button" class="gp-diff-pill active" data-diff="competitive">🟡 Competitivo</button>
-          <button type="button" class="gp-diff-pill" data-diff="max">🔴 Modo Max</button>
+          <button type="button" class="gp-diff-pill" data-diff="relaxed">ðŸŸ¢ Relajado</button>
+          <button type="button" class="gp-diff-pill active" data-diff="competitive">ðŸŸ¡ Competitivo</button>
+          <button type="button" class="gp-diff-pill" data-diff="max">ðŸ”´ Modo Max</button>
         </div>
-        <button type="button" class="gp-cam-btn" id="gpCamToggleBtn">🎥 Cámara: Seguimiento</button>
+        <button type="button" class="gp-cam-btn" id="gpCamToggleBtn">ðŸŽ¥ CÃ¡mara: Seguimiento</button>
       </div>
 
       <div class="gp-hud-bar">
         <div class="hud-stat-box">
-          <span class="hud-stat-label">Posición</span>
+          <span class="hud-stat-label">PosiciÃ³n</span>
           <span class="hud-stat-val" id="hudPos">P6 / 6</span>
         </div>
         <div class="hud-stat-box">
@@ -1924,7 +1924,7 @@
         </div>
         <div class="hud-stat-box">
           <span class="hud-stat-label">Llantas</span>
-          <span class="hud-stat-val" id="hudTires">100% 🟢</span>
+          <span class="hud-stat-val" id="hudTires">100% ðŸŸ¢</span>
         </div>
         <div class="hud-stat-box">
           <span class="hud-stat-label">Sobrepasos</span>
@@ -1935,36 +1935,36 @@
       <div class="gp-canvas-wrap">
         <canvas id="gpRaceCanvas"></canvas>
         <div class="gp-pit-timing-overlay" id="gpPitTimingOverlay">
-          <div class="gp-pit-timing-title">🔧 BOX, BOX! Toca en la zona verde</div>
+          <div class="gp-pit-timing-title">ðŸ”§ BOX, BOX! Toca en la zona verde</div>
           <div class="gp-pit-bar-track">
             <div class="gp-pit-bar-zone"></div>
             <div class="gp-pit-bar-needle" id="gpPitNeedle"></div>
           </div>
-          <div class="gp-pit-timing-sub" id="gpPitTimingSub">Toca aquí para clavar un Pit Stop récord de 1.9s ⚡</div>
+          <div class="gp-pit-timing-sub" id="gpPitTimingSub">Toca aquÃ­ para clavar un Pit Stop rÃ©cord de 1.9s âš¡</div>
         </div>
       </div>
 
       <div class="gp-race-engineer-banner">
-        <span id="gpEngineerMsg">📻 Ingeniero: Mantén ⚡ Acelerar para iniciar el semáforo de salida (4 vueltas).</span>
+        <span id="gpEngineerMsg">ðŸ“» Ingeniero: MantÃ©n âš¡ Acelerar para iniciar el semÃ¡foro de salida (4 vueltas).</span>
         <button type="button" class="switch-driver-btn" id="gpRestartBtn" style="padding:5px 12px;font-size:0.76rem;">
-          🔄 Reiniciar GP
+          ðŸ”„ Reiniciar GP
         </button>
       </div>
 
       <div class="gp-controls-main">
-        <button type="button" class="gp-ctrl-btn gp-tap-gas-btn" id="gpTapGasBtn">⚡ MANTÉN PARA ACELERAR</button>
+        <button type="button" class="gp-ctrl-btn gp-tap-gas-btn" id="gpTapGasBtn">âš¡ MANTÃ‰N PARA ACELERAR</button>
       </div>
 
       <div class="gp-tactical-row">
-        <button type="button" class="gp-drs-btn" id="gpDrsBtn">🚀 DRS Cargando...</button>
-        <button type="button" class="gp-pit-btn" id="gpPitBtn">🔧 Entrar a Pits (BOX BOX)</button>
+        <button type="button" class="gp-drs-btn" id="gpDrsBtn">ðŸš€ DRS Cargando...</button>
+        <button type="button" class="gp-pit-btn" id="gpPitBtn">ðŸ”§ Entrar a Pits (BOX BOX)</button>
       </div>
     </section>
 
-    <!-- ACTIVIDAD 02: TRIVIA DINÁMICA SEGÚN PILOTO FAVORITO -->
+    <!-- ACTIVIDAD 02: TRIVIA DINÃMICA SEGÃšN PILOTO FAVORITO -->
     <section class="f1-activity-card" aria-label="Trivia de Piloto Favorito">
-      <span class="activity-eyebrow">Actividad 02 • Telemetría de Fan</span>
-      <h2 class="activity-heading" id="triviaDynamicTitle">¿Qué tanto sabes de Max Verstappen?</h2>
+      <span class="activity-eyebrow">Actividad 02 â€¢ TelemetrÃ­a de Fan</span>
+      <h2 class="activity-heading" id="triviaDynamicTitle">Â¿QuÃ© tanto sabes de Max Verstappen?</h2>
       <p class="activity-desc">
         Responde las 5 preguntas sobre tu piloto elegido y deja tu mensaje de paddock.
       </p>
@@ -1973,28 +1973,28 @@
 
       <div class="trivia-question-block">
         <label class="trivia-q-title" for="manuDriverNoteInput" id="manuDriverNoteLabel">
-          💬 Si te encontraras a Max Verstappen en el paddock, ¿qué le dirías o por qué es tu favorito?
+          ðŸ’¬ Si te encontraras a Max Verstappen en el paddock, Â¿quÃ© le dirÃ­as o por quÃ© es tu favorito?
         </label>
         <input
           type="text"
           id="manuDriverNoteInput"
           class="trivia-note-input"
-          placeholder="Escribe aquí tu respuesta..."
+          placeholder="Escribe aquÃ­ tu respuesta..."
           maxlength="220"
         />
         <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <button type="button" class="f1-action-btn" id="saveTriviaBtn">Guardar mis respuestas ✦</button>
+          <button type="button" class="f1-action-btn" id="saveTriviaBtn">Guardar mis respuestas âœ¦</button>
           <span class="save-feedback-status" id="triviaSaveFeedback"></span>
         </div>
       </div>
     </section>
 
     <!-- ACTIVIDAD 03: TEST DE VELOCIDAD DE ARRANQUE (5 LUCES ROJAS) -->
-    <section class="f1-activity-card" aria-label="Test de Reacción de Largada">
-      <span class="activity-eyebrow">Actividad 03 • Reflejos de Parrilla</span>
+    <section class="f1-activity-card" aria-label="Test de ReacciÃ³n de Largada">
+      <span class="activity-eyebrow">Actividad 03 â€¢ Reflejos de Parrilla</span>
       <h2 class="activity-heading">Test Oficial de Arranque FIA</h2>
       <p class="activity-desc">
-        Los pilotos de F1 reaccionan en alrededor de <strong>0.200 s (200 ms)</strong>. Pulsa <strong>Preparar Semáforo</strong>, espera a que se apaguen las 5 luces rojas y presiona <strong>¡ACELERAR YA!</strong> al instante.
+        Los pilotos de F1 reaccionan en alrededor de <strong>0.200 s (200 ms)</strong>. Pulsa <strong>Preparar SemÃ¡foro</strong>, espera a que se apaguen las 5 luces rojas y presiona <strong>Â¡ACELERAR YA!</strong> al instante.
       </p>
 
       <div class="reaction-arena">
@@ -2005,9 +2005,9 @@
         </p>
 
         <div class="reaction-btn-group">
-          <button type="button" class="f1-action-btn" id="prepareReactionBtn">🚦 Preparar Semáforo</button>
+          <button type="button" class="f1-action-btn" id="prepareReactionBtn">ðŸš¦ Preparar SemÃ¡foro</button>
           <button type="button" class="f1-action-btn" id="triggerGasReactionBtn" style="background:linear-gradient(135deg,#059669,#10b981);">
-            ⚡ ¡ACELERAR YA!
+            âš¡ Â¡ACELERAR YA!
           </button>
         </div>
         <div class="save-feedback-status" id="reactionSaveFeedback"></div>
@@ -2016,15 +2016,15 @@
 
     <!-- ACTIVIDAD 04: TEAM RADIO MAX VERSTAPPEN & CONFIGURADOR DE MONOPLAZA -->
     <section class="f1-activity-card" aria-label="Team Radio Max Verstappen">
-      <span class="activity-eyebrow">Actividad 04 • Pit-Wall Exclusivo #1</span>
+      <span class="activity-eyebrow">Actividad 04 â€¢ Pit-Wall Exclusivo #1</span>
       <h2 class="activity-heading">Consola Team Radio: Max Verstappen & Setup</h2>
       <p class="activity-desc">
-        Sintoniza las comunicaciones icónicas de <strong>Max Verstappen</strong> en el muro de boxes y calibra tu monoplaza ideal.
+        Sintoniza las comunicaciones icÃ³nicas de <strong>Max Verstappen</strong> en el muro de boxes y calibra tu monoplaza ideal.
       </p>
 
       <div class="max-radio-console">
         <div class="radio-top-bar">
-          <span class="radio-callsign">📻 M. VERSTAPPEN • RED BULL PIT-WALL CH-01</span>
+          <span class="radio-callsign">ðŸ“» M. VERSTAPPEN â€¢ RED BULL PIT-WALL CH-01</span>
           <div class="radio-wave-bars" id="radioWaveBars" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span>
           </div>
@@ -2033,28 +2033,28 @@
         <div class="radio-channels-grid" id="maxRadioChannelsGrid"></div>
 
         <div class="radio-transcript-screen" id="maxRadioTranscript">
-          <strong>🎙️ En espera de transmisión:</strong> Selecciona una frecuencia de Max Verstappen arriba para escuchar su radio de carrera.
+          <strong>ðŸŽ™ï¸ En espera de transmisiÃ³n:</strong> Selecciona una frecuencia de Max Verstappen arriba para escuchar su radio de carrera.
         </div>
       </div>
 
       <div class="setup-sliders-grid">
         <div class="setup-slider-box">
           <label for="aeroSlider">
-            <span>🪽 Carga Aerodinámica</span>
+            <span>ðŸª½ Carga AerodinÃ¡mica</span>
             <span id="aeroValLabel">70%</span>
           </label>
           <input type="range" id="aeroSlider" min="10" max="100" value="70" />
         </div>
         <div class="setup-slider-box">
           <label for="aggroSlider">
-            <span>🔥 Agresividad en Curva</span>
+            <span>ðŸ”¥ Agresividad en Curva</span>
             <span id="aggroValLabel">85%</span>
           </label>
           <input type="range" id="aggroSlider" min="10" max="100" value="85" />
         </div>
         <div class="setup-slider-box">
           <label for="ersSlider">
-            <span>⚡ Entrega de Motor / ERS</span>
+            <span>âš¡ Entrega de Motor / ERS</span>
             <span id="ersValLabel">90%</span>
           </label>
           <input type="range" id="ersSlider" min="10" max="100" value="90" />
@@ -2063,9 +2063,9 @@
 
       <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <span id="setupArchetypeBadge" style="font-size:0.9rem;color:#fcd34d;font-weight:700;">
-          Estilo actual: Modo Verstappen Attack (Alta carga + Máximo ERS)
+          Estilo actual: Modo Verstappen Attack (Alta carga + MÃ¡ximo ERS)
         </span>
-        <button type="button" class="f1-action-btn" id="saveSetupBtn">Guardar configuración ✦</button>
+        <button type="button" class="f1-action-btn" id="saveSetupBtn">Guardar configuraciÃ³n âœ¦</button>
       </div>
       <div class="save-feedback-status" id="setupSaveFeedback"></div>
     </section>
@@ -2073,12 +2073,12 @@
     <!-- CUPONERA DEL INFINITO -->
     <div id="infinityCouponsPanel"></div>
 
-    <!-- BÓVEDA DE PISTAS DEL CUENTO DEL 24 DE DICIEMBRE -->
+    <!-- BÃ“VEDA DE PISTAS DEL CUENTO DEL 24 DE DICIEMBRE -->
     <div id="dailyQuestionBox" data-day-id="dia-13"></div>
   </main>
 
   <script defer src="../js/particles.js?v=4"></script>
-  <script defer src="../js/story-vault.js?v=3"></script>
+  <script defer src="../js/story-vault.js?v=4"></script>
   <script defer src="../js/coupons-panel.js?v=3"></script>
   <script defer src="../js/itadori-feedback.js"></script>
 
@@ -2095,7 +2095,7 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               tipo: 'juego',
-              dia: 'Día 13',
+              dia: 'DÃ­a 13',
               juego: question,
               resultado: answer,
               detalle: dayId
@@ -2104,7 +2104,7 @@
         } catch (err) {}
       }
 
-      /* ================= CONTROL DE MÚSICA DE FONDO F1 ================= */
+      /* ================= CONTROL DE MÃšSICA DE FONDO F1 ================= */
       const dayBgMusic = document.getElementById('dayBgMusic');
       const audioToggleBtn = document.getElementById('audioToggle');
       const BG_AUDIO_CANDIDATES = [
@@ -2162,7 +2162,7 @@
 
       document.addEventListener('pointerdown', ensureBgMusicPlays, { once: true });
 
-      /* ================= 11 ESCUDERÍAS OFICIALES ================= */
+      /* ================= 11 ESCUDERÃAS OFICIALES ================= */
       const TEAMS_META = {
         redbull: {
           id: 'redbull',
@@ -2328,13 +2328,13 @@
           number: '#1',
           teamId: 'redbull',
           portrait: '../assets/img/f1/pilotos/verstappen.avif',
-          bio: 'Velocidad pura desde la primera curva, adelantamientos al límite y mentalidad de campeón mundial.',
+          bio: 'Velocidad pura desde la primera curva, adelantamientos al lÃ­mite y mentalidad de campeÃ³n mundial.',
           trivia: [
-            { q: '¿Con qué número debutó Max Verstappen en la Fórmula 1 antes de usar el #1?', options: ['#33', '#17', '#22', '#77'], correct: 0 },
-            { q: '¿En qué Gran Premio ganó Max su primera carrera en F1 con apenas 18 años?', options: ['GP de Mónaco', 'GP de España 2016', 'GP de Bélgica', 'GP de Países Bajos'], correct: 1 },
-            { q: '¿Cuál es el circuito de casa donde la marea naranja llena las gradas por Max?', options: ['Spa-Francorchamps', 'Silverstone', 'Zandvoort', 'Monza'], correct: 2 },
-            { q: '¿Cómo se llama su ingeniero de pista habitual en Red Bull Racing?', options: ['Peter Bonnington', 'Gianpiero Lambiase (GP)', 'Xavier Marcos', 'Will Joseph'], correct: 1 },
-            { q: '¿Cuál es una de las frases más famosas de Max Verstappen por radio al ganar?', options: ['"Smooth Operator"', '"Simply Lovely!"', '"Leave me alone"', '"Hammer Time"'], correct: 1 }
+            { q: 'Â¿Con quÃ© nÃºmero debutÃ³ Max Verstappen en la FÃ³rmula 1 antes de usar el #1?', options: ['#33', '#17', '#22', '#77'], correct: 0 },
+            { q: 'Â¿En quÃ© Gran Premio ganÃ³ Max su primera carrera en F1 con apenas 18 aÃ±os?', options: ['GP de MÃ³naco', 'GP de EspaÃ±a 2016', 'GP de BÃ©lgica', 'GP de PaÃ­ses Bajos'], correct: 1 },
+            { q: 'Â¿CuÃ¡l es el circuito de casa donde la marea naranja llena las gradas por Max?', options: ['Spa-Francorchamps', 'Silverstone', 'Zandvoort', 'Monza'], correct: 2 },
+            { q: 'Â¿CÃ³mo se llama su ingeniero de pista habitual en Red Bull Racing?', options: ['Peter Bonnington', 'Gianpiero Lambiase (GP)', 'Xavier Marcos', 'Will Joseph'], correct: 1 },
+            { q: 'Â¿CuÃ¡l es una de las frases mÃ¡s famosas de Max Verstappen por radio al ganar?', options: ['"Smooth Operator"', '"Simply Lovely!"', '"Leave me alone"', '"Hammer Time"'], correct: 1 }
           ]
         },
         {
@@ -2343,13 +2343,13 @@
           number: '#6',
           teamId: 'redbull',
           portrait: '../assets/img/f1/pilotos/hadjar.avif',
-          bio: 'Explosividad francesa en clasificación y agresividad rueda a rueda en la estructura Red Bull.',
+          bio: 'Explosividad francesa en clasificaciÃ³n y agresividad rueda a rueda en la estructura Red Bull.',
           trivia: [
-            { q: '¿De qué nacionalidad es Isack Hadjar?', options: ['Francés', 'Belga', 'Suizo', 'Canadiense'], correct: 0 },
-            { q: '¿En qué categoría fue subcampeón antes de ascender a la Fórmula 1?', options: ['Fórmula 2', 'IndyCar', 'Fórmula E', 'Super Fórmula'], correct: 0 },
-            { q: '¿A qué programa de jóvenes pilotos pertenece Isack Hadjar?', options: ['Red Bull Junior Team', 'Ferrari Driver Academy', 'McLaren Young Driver', 'Williams Academy'], correct: 0 },
-            { q: '¿Con qué equipo debutó en la Fórmula 1 antes de dar el salto?', options: ['Racing Bulls', 'Haas', 'Alpine', 'Aston Martin'], correct: 0 },
-            { q: '¿Qué cualidad destaca más en el estilo de manejo de Hadjar?', options: ['Vuelta rápida en clasificación', 'Ahorro extremo', 'Solo lluvia', 'Conducción conservadora'], correct: 0 }
+            { q: 'Â¿De quÃ© nacionalidad es Isack Hadjar?', options: ['FrancÃ©s', 'Belga', 'Suizo', 'Canadiense'], correct: 0 },
+            { q: 'Â¿En quÃ© categorÃ­a fue subcampeÃ³n antes de ascender a la FÃ³rmula 1?', options: ['FÃ³rmula 2', 'IndyCar', 'FÃ³rmula E', 'Super FÃ³rmula'], correct: 0 },
+            { q: 'Â¿A quÃ© programa de jÃ³venes pilotos pertenece Isack Hadjar?', options: ['Red Bull Junior Team', 'Ferrari Driver Academy', 'McLaren Young Driver', 'Williams Academy'], correct: 0 },
+            { q: 'Â¿Con quÃ© equipo debutÃ³ en la FÃ³rmula 1 antes de dar el salto?', options: ['Racing Bulls', 'Haas', 'Alpine', 'Aston Martin'], correct: 0 },
+            { q: 'Â¿QuÃ© cualidad destaca mÃ¡s en el estilo de manejo de Hadjar?', options: ['Vuelta rÃ¡pida en clasificaciÃ³n', 'Ahorro extremo', 'Solo lluvia', 'ConducciÃ³n conservadora'], correct: 0 }
           ]
         },
         {
@@ -2358,13 +2358,13 @@
           number: '#16',
           teamId: 'ferrari',
           portrait: '../assets/img/f1/pilotos/leclerc.avif',
-          bio: 'El príncipe de Mónaco: vueltas de clasificación mágicas y pasión absoluta vestido de Rosso Corsa.',
+          bio: 'El prÃ­ncipe de MÃ³naco: vueltas de clasificaciÃ³n mÃ¡gicas y pasiÃ³n absoluta vestido de Rosso Corsa.',
           trivia: [
-            { q: '¿De qué país es originario Charles Leclerc?', options: ['Francia', 'Mónaco', 'Italia', 'Suiza'], correct: 1 },
-            { q: '¿En qué circuitos consiguió sus dos primeras victorias en F1 en 2019?', options: ['Spa y Monza', 'Mónaco y Silverstone', 'Baréin y Canadá', 'Austria y Hungría'], correct: 0 },
-            { q: '¿Qué número acompaña a Charles Leclerc en su Ferrari?', options: ['#55', '#16', '#10', '#27'], correct: 1 },
-            { q: '¿Qué instrumento musical toca Charles Leclerc?', options: ['Guitarra', 'Piano', 'Violín', 'Batería'], correct: 1 },
-            { q: '¿En qué año logró Charles Leclerc su soñada victoria en el GP de Mónaco?', options: ['2021', '2022', '2024', '2020'], correct: 2 }
+            { q: 'Â¿De quÃ© paÃ­s es originario Charles Leclerc?', options: ['Francia', 'MÃ³naco', 'Italia', 'Suiza'], correct: 1 },
+            { q: 'Â¿En quÃ© circuitos consiguiÃ³ sus dos primeras victorias en F1 en 2019?', options: ['Spa y Monza', 'MÃ³naco y Silverstone', 'BarÃ©in y CanadÃ¡', 'Austria y HungrÃ­a'], correct: 0 },
+            { q: 'Â¿QuÃ© nÃºmero acompaÃ±a a Charles Leclerc en su Ferrari?', options: ['#55', '#16', '#10', '#27'], correct: 1 },
+            { q: 'Â¿QuÃ© instrumento musical toca Charles Leclerc?', options: ['Guitarra', 'Piano', 'ViolÃ­n', 'BaterÃ­a'], correct: 1 },
+            { q: 'Â¿En quÃ© aÃ±o logrÃ³ Charles Leclerc su soÃ±ada victoria en el GP de MÃ³naco?', options: ['2021', '2022', '2024', '2020'], correct: 2 }
           ]
         },
         {
@@ -2373,13 +2373,13 @@
           number: '#44',
           teamId: 'ferrari',
           portrait: '../assets/img/f1/pilotos/hamilton.avif',
-          bio: 'Siete veces campeón del mundo, leyenda histórica de la pole position y maestro bajo la lluvia.',
+          bio: 'Siete veces campeÃ³n del mundo, leyenda histÃ³rica de la pole position y maestro bajo la lluvia.',
           trivia: [
-            { q: '¿Cuántos campeonatos mundiales de Fórmula 1 ha conquistado Lewis Hamilton?', options: ['5', '6', '7', '8'], correct: 2 },
-            { q: '¿Cuál es el icónico dorsal que siempre identifica a Lewis Hamilton?', options: ['#44', '#11', '#77', '#63'], correct: 0 },
-            { q: '¿En qué circuito británico tiene récord histórico de victorias?', options: ['Brands Hatch', 'Silverstone', 'Donington', 'Imola'], correct: 1 },
-            { q: '¿Con qué escudería debutó Lewis Hamilton en la Fórmula 1 en 2007?', options: ['Mercedes', 'McLaren', 'Williams', 'Ferrari'], correct: 1 },
-            { q: '¿Qué lema motivacional lleva Lewis Hamilton en sus cascos?', options: ['"Still I Rise"', '"Keep Pushing"', '"Never Give Up"', '"Full Send"'], correct: 0 }
+            { q: 'Â¿CuÃ¡ntos campeonatos mundiales de FÃ³rmula 1 ha conquistado Lewis Hamilton?', options: ['5', '6', '7', '8'], correct: 2 },
+            { q: 'Â¿CuÃ¡l es el icÃ³nico dorsal que siempre identifica a Lewis Hamilton?', options: ['#44', '#11', '#77', '#63'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito britÃ¡nico tiene rÃ©cord histÃ³rico de victorias?', options: ['Brands Hatch', 'Silverstone', 'Donington', 'Imola'], correct: 1 },
+            { q: 'Â¿Con quÃ© escuderÃ­a debutÃ³ Lewis Hamilton en la FÃ³rmula 1 en 2007?', options: ['Mercedes', 'McLaren', 'Williams', 'Ferrari'], correct: 1 },
+            { q: 'Â¿QuÃ© lema motivacional lleva Lewis Hamilton en sus cascos?', options: ['"Still I Rise"', '"Keep Pushing"', '"Never Give Up"', '"Full Send"'], correct: 0 }
           ]
         },
         {
@@ -2388,13 +2388,13 @@
           number: '#63',
           teamId: 'mercedes',
           portrait: '../assets/img/f1/pilotos/russell.avif',
-          bio: 'Consistencia milimétrica, liderazgo técnico en las flechas plateadas y ritmo implacable.',
+          bio: 'Consistencia milimÃ©trica, liderazgo tÃ©cnico en las flechas plateadas y ritmo implacable.',
           trivia: [
-            { q: '¿Cuál es el número fijo de George Russell en Fórmula 1?', options: ['#63', '#12', '#23', '#31'], correct: 0 },
-            { q: '¿En qué Gran Premio consiguió George Russell su primera victoria en F1 en 2022?', options: ['GP de Brasil (Interlagos)', 'GP de Austria', 'GP de Canadá', 'GP de Hungría'], correct: 0 },
-            { q: '¿Con qué escudería disputó sus tres primeras temporadas en F1?', options: ['Williams', 'Force India', 'Sauber', 'Toro Rosso'], correct: 0 },
-            { q: '¿Qué apodo le pusieron los fans por extraer el máximo en clasificación con Williams?', options: ['Mr. Saturday', 'Iceman', 'Smooth Operator', 'The Professor'], correct: 0 },
-            { q: '¿De qué país es George Russell?', options: ['Reino Unido', 'Australia', 'Irlanda', 'Nueva Zelanda'], correct: 0 }
+            { q: 'Â¿CuÃ¡l es el nÃºmero fijo de George Russell en FÃ³rmula 1?', options: ['#63', '#12', '#23', '#31'], correct: 0 },
+            { q: 'Â¿En quÃ© Gran Premio consiguiÃ³ George Russell su primera victoria en F1 en 2022?', options: ['GP de Brasil (Interlagos)', 'GP de Austria', 'GP de CanadÃ¡', 'GP de HungrÃ­a'], correct: 0 },
+            { q: 'Â¿Con quÃ© escuderÃ­a disputÃ³ sus tres primeras temporadas en F1?', options: ['Williams', 'Force India', 'Sauber', 'Toro Rosso'], correct: 0 },
+            { q: 'Â¿QuÃ© apodo le pusieron los fans por extraer el mÃ¡ximo en clasificaciÃ³n con Williams?', options: ['Mr. Saturday', 'Iceman', 'Smooth Operator', 'The Professor'], correct: 0 },
+            { q: 'Â¿De quÃ© paÃ­s es George Russell?', options: ['Reino Unido', 'Australia', 'Irlanda', 'Nueva Zelanda'], correct: 0 }
           ]
         },
         {
@@ -2405,11 +2405,11 @@
           portrait: '../assets/img/f1/pilotos/antonelli.avif',
           bio: 'El prodigio italiano de Mercedes con talento generacional y frescura total en cada curva.',
           trivia: [
-            { q: '¿De qué país es Andrea Kimi Antonelli?', options: ['Italia', 'España', 'Francia', 'San Marino'], correct: 0 },
-            { q: '¿Qué número eligió Kimi Antonelli para competir en Mercedes F1?', options: ['#12', '#7', '#88', '#21'], correct: 0 },
-            { q: '¿En honor a qué campeón mundial recibió su segundo nombre "Kimi"?', options: ['Kimi Räikkönen', 'Kimi Sato', 'Mika Häkkinen', 'Niki Lauda'], correct: 0 },
-            { q: '¿A qué academia perteneció desde muy joven antes de llegar a la F1?', options: ['Mercedes Junior Team', 'Red Bull Junior', 'Alpine Academy', 'Ferrari Academy'], correct: 0 },
-            { q: '¿De qué ciudad italiana es originario Kimi Antonelli?', options: ['Bolonia', 'Milán', 'Roma', 'Módena'], correct: 0 }
+            { q: 'Â¿De quÃ© paÃ­s es Andrea Kimi Antonelli?', options: ['Italia', 'EspaÃ±a', 'Francia', 'San Marino'], correct: 0 },
+            { q: 'Â¿QuÃ© nÃºmero eligiÃ³ Kimi Antonelli para competir en Mercedes F1?', options: ['#12', '#7', '#88', '#21'], correct: 0 },
+            { q: 'Â¿En honor a quÃ© campeÃ³n mundial recibiÃ³ su segundo nombre "Kimi"?', options: ['Kimi RÃ¤ikkÃ¶nen', 'Kimi Sato', 'Mika HÃ¤kkinen', 'Niki Lauda'], correct: 0 },
+            { q: 'Â¿A quÃ© academia perteneciÃ³ desde muy joven antes de llegar a la F1?', options: ['Mercedes Junior Team', 'Red Bull Junior', 'Alpine Academy', 'Ferrari Academy'], correct: 0 },
+            { q: 'Â¿De quÃ© ciudad italiana es originario Kimi Antonelli?', options: ['Bolonia', 'MilÃ¡n', 'Roma', 'MÃ³dena'], correct: 0 }
           ]
         },
         {
@@ -2420,11 +2420,11 @@
           portrait: '../assets/img/f1/pilotos/norris.avif',
           bio: 'Velocidad papaya, reflejos de simracer y carisma dentro y fuera del paddock.',
           trivia: [
-            { q: '¿En qué Gran Premio consiguió Lando Norris su primera victoria en F1 en 2024?', options: ['GP de Miami', 'GP de Silverstone', 'GP de Hungría', 'GP de Singapur'], correct: 0 },
-            { q: '¿Cuál es el número de carrera de Lando Norris en McLaren?', options: ['#4', '#81', '#14', '#23'], correct: 0 },
-            { q: '¿Cómo se llama la marca de lifestyle y gaming fundada por Lando Norris?', options: ['Quadrant', 'Apex', 'Papaya Lab', 'Veloce'], correct: 0 },
-            { q: '¿De qué color histórico es la librea principal de su McLaren?', options: ['Naranja Papaya', 'Verde Británico', 'Azul Francia', 'Amarillo Solar'], correct: 0 },
-            { q: '¿Con qué escudería ha disputado Lando Norris su carrera en F1?', options: ['McLaren', 'Alpine', 'Aston Martin', 'Williams'], correct: 0 }
+            { q: 'Â¿En quÃ© Gran Premio consiguiÃ³ Lando Norris su primera victoria en F1 en 2024?', options: ['GP de Miami', 'GP de Silverstone', 'GP de HungrÃ­a', 'GP de Singapur'], correct: 0 },
+            { q: 'Â¿CuÃ¡l es el nÃºmero de carrera de Lando Norris en McLaren?', options: ['#4', '#81', '#14', '#23'], correct: 0 },
+            { q: 'Â¿CÃ³mo se llama la marca de lifestyle y gaming fundada por Lando Norris?', options: ['Quadrant', 'Apex', 'Papaya Lab', 'Veloce'], correct: 0 },
+            { q: 'Â¿De quÃ© color histÃ³rico es la librea principal de su McLaren?', options: ['Naranja Papaya', 'Verde BritÃ¡nico', 'Azul Francia', 'Amarillo Solar'], correct: 0 },
+            { q: 'Â¿Con quÃ© escuderÃ­a ha disputado Lando Norris su carrera en F1?', options: ['McLaren', 'Alpine', 'Aston Martin', 'Williams'], correct: 0 }
           ]
         },
         {
@@ -2433,13 +2433,13 @@
           number: '#81',
           teamId: 'mclaren',
           portrait: '../assets/img/f1/pilotos/piastri.avif',
-          bio: 'Sangre fría australiana, adelantamientos quirúrgicos y temple de acero bajo presión.',
+          bio: 'Sangre frÃ­a australiana, adelantamientos quirÃºrgicos y temple de acero bajo presiÃ³n.',
           trivia: [
-            { q: '¿De qué país es Oscar Piastri?', options: ['Australia', 'Nueva Zelanda', 'Reino Unido', 'Sudáfrica'], correct: 0 },
-            { q: '¿En qué circuito ganó Oscar Piastri su primer Gran Premio de F1 en 2024?', options: ['GP de Hungría', 'GP de Australia', 'GP de Bakú', 'GP de Catar'], correct: 0 },
-            { q: '¿Qué dorsal utiliza Oscar Piastri en su McLaren?', options: ['#81', '#4', '#18', '#3'], correct: 0 },
-            { q: '¿Qué hazaña logró Oscar Piastri en categorías junior antes de F1?', options: ['Ganó F3 y F2 en años consecutivos como novato', 'Corrió en NASCAR', 'Ganó Le Mans', 'Corrió MotoGP'], correct: 0 },
-            { q: '¿De qué ciudad australiana es originario Piastri?', options: ['Melbourne', 'Sídney', 'Perth', 'Brisbane'], correct: 0 }
+            { q: 'Â¿De quÃ© paÃ­s es Oscar Piastri?', options: ['Australia', 'Nueva Zelanda', 'Reino Unido', 'SudÃ¡frica'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito ganÃ³ Oscar Piastri su primer Gran Premio de F1 en 2024?', options: ['GP de HungrÃ­a', 'GP de Australia', 'GP de BakÃº', 'GP de Catar'], correct: 0 },
+            { q: 'Â¿QuÃ© dorsal utiliza Oscar Piastri en su McLaren?', options: ['#81', '#4', '#18', '#3'], correct: 0 },
+            { q: 'Â¿QuÃ© hazaÃ±a logrÃ³ Oscar Piastri en categorÃ­as junior antes de F1?', options: ['GanÃ³ F3 y F2 en aÃ±os consecutivos como novato', 'CorriÃ³ en NASCAR', 'GanÃ³ Le Mans', 'CorriÃ³ MotoGP'], correct: 0 },
+            { q: 'Â¿De quÃ© ciudad australiana es originario Piastri?', options: ['Melbourne', 'SÃ­dney', 'Perth', 'Brisbane'], correct: 0 }
           ]
         },
         {
@@ -2448,13 +2448,13 @@
           number: '#14',
           teamId: 'astonmartin',
           portrait: '../assets/img/f1/pilotos/alonso.avif',
-          bio: 'Bicampeón del mundo, instinto competitivo eterno y defensa imposible en cada curva.',
+          bio: 'BicampeÃ³n del mundo, instinto competitivo eterno y defensa imposible en cada curva.',
           trivia: [
-            { q: '¿En qué años ganó Fernando Alonso sus dos campeonatos mundiales de F1?', options: ['2005 y 2006', '2007 y 2008', '2010 y 2012', '2003 y 2004'], correct: 0 },
-            { q: '¿Por qué eligió Fernando Alonso el número #14 como dorsal fijo?', options: ['Ganó un mundial de karting un día 14 con 14 años', 'Es su cumpleaños', 'Fue su primer puesto', 'Por azar'], correct: 0 },
-            { q: '¿Cómo se llamó la ilusión de los fans por su victoria número 33?', options: ['La 33', 'El Plan B', 'Misión 14', 'Operación Verde'], correct: 0 },
-            { q: '¿Con qué equipo ganó Fernando Alonso sus dos títulos mundiales?', options: ['Renault', 'Ferrari', 'McLaren', 'Minardi'], correct: 0 },
-            { q: '¿De qué región de España es Fernando Alonso?', options: ['Asturias', 'Madrid', 'Cataluña', 'Andalucía'], correct: 0 }
+            { q: 'Â¿En quÃ© aÃ±os ganÃ³ Fernando Alonso sus dos campeonatos mundiales de F1?', options: ['2005 y 2006', '2007 y 2008', '2010 y 2012', '2003 y 2004'], correct: 0 },
+            { q: 'Â¿Por quÃ© eligiÃ³ Fernando Alonso el nÃºmero #14 como dorsal fijo?', options: ['GanÃ³ un mundial de karting un dÃ­a 14 con 14 aÃ±os', 'Es su cumpleaÃ±os', 'Fue su primer puesto', 'Por azar'], correct: 0 },
+            { q: 'Â¿CÃ³mo se llamÃ³ la ilusiÃ³n de los fans por su victoria nÃºmero 33?', options: ['La 33', 'El Plan B', 'MisiÃ³n 14', 'OperaciÃ³n Verde'], correct: 0 },
+            { q: 'Â¿Con quÃ© equipo ganÃ³ Fernando Alonso sus dos tÃ­tulos mundiales?', options: ['Renault', 'Ferrari', 'McLaren', 'Minardi'], correct: 0 },
+            { q: 'Â¿De quÃ© regiÃ³n de EspaÃ±a es Fernando Alonso?', options: ['Asturias', 'Madrid', 'CataluÃ±a', 'AndalucÃ­a'], correct: 0 }
           ]
         },
         {
@@ -2465,11 +2465,11 @@
           portrait: '../assets/img/f1/pilotos/stroll.avif',
           bio: 'Especialista en salidas explosivas de primera vuelta y condiciones cambiantes de lluvia.',
           trivia: [
-            { q: '¿De qué país es Lance Stroll?', options: ['Canadá', 'Estados Unidos', 'Reino Unido', 'Francia'], correct: 0 },
-            { q: '¿Qué número lleva Lance Stroll en su Aston Martin?', options: ['#18', '#14', '#11', '#31'], correct: 0 },
-            { q: '¿En qué Gran Premio consiguió Lance Stroll su primera pole position en lluvia?', options: ['GP de Turquía 2020', 'GP de Canadá 2022', 'GP de Bélgica 2021', 'GP de Brasil 2023'], correct: 0 },
-            { q: '¿En qué circuito logró su primer podio en Fórmula 1 en 2017?', options: ['Bakú (Azerbaiyán)', 'Monza', 'Mónaco', 'Montreal'], correct: 0 },
-            { q: '¿Con qué escudería debutó Lance Stroll en la F1?', options: ['Williams', 'Force India', 'Sauber', 'Haas'], correct: 0 }
+            { q: 'Â¿De quÃ© paÃ­s es Lance Stroll?', options: ['CanadÃ¡', 'Estados Unidos', 'Reino Unido', 'Francia'], correct: 0 },
+            { q: 'Â¿QuÃ© nÃºmero lleva Lance Stroll en su Aston Martin?', options: ['#18', '#14', '#11', '#31'], correct: 0 },
+            { q: 'Â¿En quÃ© Gran Premio consiguiÃ³ Lance Stroll su primera pole position en lluvia?', options: ['GP de TurquÃ­a 2020', 'GP de CanadÃ¡ 2022', 'GP de BÃ©lgica 2021', 'GP de Brasil 2023'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito logrÃ³ su primer podio en FÃ³rmula 1 en 2017?', options: ['BakÃº (AzerbaiyÃ¡n)', 'Monza', 'MÃ³naco', 'Montreal'], correct: 0 },
+            { q: 'Â¿Con quÃ© escuderÃ­a debutÃ³ Lance Stroll en la F1?', options: ['Williams', 'Force India', 'Sauber', 'Haas'], correct: 0 }
           ]
         },
         {
@@ -2478,13 +2478,13 @@
           number: '#10',
           teamId: 'alpine',
           portrait: '../assets/img/f1/pilotos/gasly.avif',
-          bio: 'Ganador en Monza, temple francés y experto en exprimir cada oportunidad en zona de puntos.',
+          bio: 'Ganador en Monza, temple francÃ©s y experto en exprimir cada oportunidad en zona de puntos.',
           trivia: [
-            { q: '¿En qué legendario circuito italiano ganó Pierre Gasly su primer GP en 2020?', options: ['Monza', 'Imola', 'Mugello', 'Mónaco'], correct: 0 },
-            { q: '¿Cuál es el dorsal de Pierre Gasly en Alpine?', options: ['#10', '#31', '#43', '#22'], correct: 0 },
-            { q: '¿Con qué escudería consiguió Pierre Gasly aquella inolvidable victoria en Monza?', options: ['AlphaTauri', 'Red Bull', 'Alpine', 'Renault'], correct: 0 },
-            { q: '¿De qué país es Pierre Gasly?', options: ['Francia', 'Suiza', 'Bélgica', 'Mónaco'], correct: 0 },
-            { q: '¿Qué número usó en karting inspirado en Zinedine Zidane?', options: ['#10', '#7', '#9', '#21'], correct: 0 }
+            { q: 'Â¿En quÃ© legendario circuito italiano ganÃ³ Pierre Gasly su primer GP en 2020?', options: ['Monza', 'Imola', 'Mugello', 'MÃ³naco'], correct: 0 },
+            { q: 'Â¿CuÃ¡l es el dorsal de Pierre Gasly en Alpine?', options: ['#10', '#31', '#43', '#22'], correct: 0 },
+            { q: 'Â¿Con quÃ© escuderÃ­a consiguiÃ³ Pierre Gasly aquella inolvidable victoria en Monza?', options: ['AlphaTauri', 'Red Bull', 'Alpine', 'Renault'], correct: 0 },
+            { q: 'Â¿De quÃ© paÃ­s es Pierre Gasly?', options: ['Francia', 'Suiza', 'BÃ©lgica', 'MÃ³naco'], correct: 0 },
+            { q: 'Â¿QuÃ© nÃºmero usÃ³ en karting inspirado en Zinedine Zidane?', options: ['#10', '#7', '#9', '#21'], correct: 0 }
           ]
         },
         {
@@ -2493,13 +2493,13 @@
           number: '#43',
           teamId: 'alpine',
           portrait: '../assets/img/f1/pilotos/colapinto.avif',
-          bio: 'Garra argentina, adelantamientos audaces y el carisma latino que revolucionó la parrilla.',
+          bio: 'Garra argentina, adelantamientos audaces y el carisma latino que revolucionÃ³ la parrilla.',
           trivia: [
-            { q: '¿De qué país es Franco Colapinto?', options: ['Argentina', 'Brasil', 'Uruguay', 'Colombia'], correct: 0 },
-            { q: '¿Cuál es el número emblemático de Franco Colapinto en la F1?', options: ['#43', '#10', '#23', '#55'], correct: 0 },
-            { q: '¿Con qué escudería debutó en Fórmula 1 en el GP de Italia 2024?', options: ['Williams', 'Alpine', 'Haas', 'Sauber'], correct: 0 },
-            { q: '¿En qué circuito callejero sumó sus primeros puntos en F1 con un gran 8º lugar?', options: ['Bakú (Azerbaiyán)', 'Singapur', 'Mónaco', 'Yeda'], correct: 0 },
-            { q: '¿De qué provincia argentina es originario Franco Colapinto?', options: ['Buenos Aires (Pilar)', 'Córdoba', 'Santa Fe', 'Mendoza'], correct: 0 }
+            { q: 'Â¿De quÃ© paÃ­s es Franco Colapinto?', options: ['Argentina', 'Brasil', 'Uruguay', 'Colombia'], correct: 0 },
+            { q: 'Â¿CuÃ¡l es el nÃºmero emblemÃ¡tico de Franco Colapinto en la F1?', options: ['#43', '#10', '#23', '#55'], correct: 0 },
+            { q: 'Â¿Con quÃ© escuderÃ­a debutÃ³ en FÃ³rmula 1 en el GP de Italia 2024?', options: ['Williams', 'Alpine', 'Haas', 'Sauber'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito callejero sumÃ³ sus primeros puntos en F1 con un gran 8Âº lugar?', options: ['BakÃº (AzerbaiyÃ¡n)', 'Singapur', 'MÃ³naco', 'Yeda'], correct: 0 },
+            { q: 'Â¿De quÃ© provincia argentina es originario Franco Colapinto?', options: ['Buenos Aires (Pilar)', 'CÃ³rdoba', 'Santa Fe', 'Mendoza'], correct: 0 }
           ]
         },
         {
@@ -2508,13 +2508,13 @@
           number: '#55',
           teamId: 'williams',
           portrait: '../assets/img/f1/pilotos/sainz.avif',
-          bio: 'Estratega nato, inteligencia táctica bajo presión y el auténtico "Smooth Operator".',
+          bio: 'Estratega nato, inteligencia tÃ¡ctica bajo presiÃ³n y el autÃ©ntico "Smooth Operator".',
           trivia: [
-            { q: '¿Qué canción canta Carlos Sainz por radio cuando hace una carrera perfecta?', options: ['"Smooth Operator"', '"We Are The Champions"', '"Don\'t Stop Me Now"', '"Eye of the Tiger"'], correct: 0 },
-            { q: '¿Cuál es el número del monoplaza de Carlos Sainz?', options: ['#55', '#14', '#27', '#10'], correct: 0 },
-            { q: '¿En qué Gran Premio logró Carlos Sainz su primera victoria en F1 en 2022?', options: ['Silverstone', 'Singapur', 'Australia', 'México'], correct: 0 },
-            { q: '¿De qué leyenda del rally mundial es hijo Carlos Sainz?', options: ['Carlos Sainz Sr.', 'Sébastien Loeb', 'Colin McRae', 'Ari Vatanen'], correct: 0 },
-            { q: '¿Qué apodo recibe Carlos Sainz en el paddock por su temple?', options: ['Chili', 'Iceman', 'Torpedo', 'Honey Badger'], correct: 0 }
+            { q: 'Â¿QuÃ© canciÃ³n canta Carlos Sainz por radio cuando hace una carrera perfecta?', options: ['"Smooth Operator"', '"We Are The Champions"', '"Don\'t Stop Me Now"', '"Eye of the Tiger"'], correct: 0 },
+            { q: 'Â¿CuÃ¡l es el nÃºmero del monoplaza de Carlos Sainz?', options: ['#55', '#14', '#27', '#10'], correct: 0 },
+            { q: 'Â¿En quÃ© Gran Premio logrÃ³ Carlos Sainz su primera victoria en F1 en 2022?', options: ['Silverstone', 'Singapur', 'Australia', 'MÃ©xico'], correct: 0 },
+            { q: 'Â¿De quÃ© leyenda del rally mundial es hijo Carlos Sainz?', options: ['Carlos Sainz Sr.', 'SÃ©bastien Loeb', 'Colin McRae', 'Ari Vatanen'], correct: 0 },
+            { q: 'Â¿QuÃ© apodo recibe Carlos Sainz en el paddock por su temple?', options: ['Chili', 'Iceman', 'Torpedo', 'Honey Badger'], correct: 0 }
           ]
         },
         {
@@ -2523,13 +2523,13 @@
           number: '#23',
           teamId: 'williams',
           portrait: '../assets/img/f1/pilotos/albon.avif',
-          bio: 'Gestión maestra de neumáticos, defensa férrea y pilar clave del renacer de Williams.',
+          bio: 'GestiÃ³n maestra de neumÃ¡ticos, defensa fÃ©rrea y pilar clave del renacer de Williams.',
           trivia: [
-            { q: '¿Bajo qué bandera nacional compite Alexander Albon en la F1?', options: ['Tailandia', 'Reino Unido', 'Japón', 'Singapur'], correct: 0 },
-            { q: '¿Cuál es el número fijo de Alex Albon?', options: ['#23', '#6', '#55', '#10'], correct: 0 },
-            { q: '¿En qué circuito consiguió Alex Albon su primer podio en F1 en 2020?', options: ['Mugello (Toscana)', 'Baréin', 'Austria', 'Brasil'], correct: 0 },
-            { q: '¿Con qué escudería debutó Alex Albon en F1 en 2019?', options: ['Toro Rosso', 'Williams', 'Sauber', 'Renault'], correct: 0 },
-            { q: '¿Qué mascota o animal suele aparecer en los diseños especiales de casco de Albon?', options: ['Pandas y gatos', 'Dragones', 'Tiburones', 'Águilas'], correct: 0 }
+            { q: 'Â¿Bajo quÃ© bandera nacional compite Alexander Albon en la F1?', options: ['Tailandia', 'Reino Unido', 'JapÃ³n', 'Singapur'], correct: 0 },
+            { q: 'Â¿CuÃ¡l es el nÃºmero fijo de Alex Albon?', options: ['#23', '#6', '#55', '#10'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito consiguiÃ³ Alex Albon su primer podio en F1 en 2020?', options: ['Mugello (Toscana)', 'BarÃ©in', 'Austria', 'Brasil'], correct: 0 },
+            { q: 'Â¿Con quÃ© escuderÃ­a debutÃ³ Alex Albon en F1 en 2019?', options: ['Toro Rosso', 'Williams', 'Sauber', 'Renault'], correct: 0 },
+            { q: 'Â¿QuÃ© mascota o animal suele aparecer en los diseÃ±os especiales de casco de Albon?', options: ['Pandas y gatos', 'Dragones', 'Tiburones', 'Ãguilas'], correct: 0 }
           ]
         },
         {
@@ -2538,13 +2538,13 @@
           number: '#30',
           teamId: 'racingbulls',
           portrait: '../assets/img/f1/pilotos/lawson.avif',
-          bio: 'Competidor neozelandés sin miedo al cuerpo a cuerpo y siempre listo para pelear cada posición.',
+          bio: 'Competidor neozelandÃ©s sin miedo al cuerpo a cuerpo y siempre listo para pelear cada posiciÃ³n.',
           trivia: [
-            { q: '¿De qué país es Liam Lawson?', options: ['Nueva Zelanda', 'Australia', 'Canadá', 'Irlanda'], correct: 0 },
-            { q: '¿Qué número identifica a Liam Lawson en Fórmula 1?', options: ['#30', '#40', '#22', '#15'], correct: 0 },
-            { q: '¿En qué circuito sumó sus primeros puntos en F1 con un brillante 9º puesto en 2023?', options: ['Singapur', 'Zandvoort', 'Monza', 'Suzuka'], correct: 0 },
-            { q: '¿Qué película animada inspiró su amor por las carreras desde niño?', options: ['Cars (Rayo McQueen)', 'Turbo', 'Rush', 'Ford v Ferrari'], correct: 0 },
-            { q: '¿En qué categoría japonesa fue subcampeón en 2023?', options: ['Super Fórmula', 'Super GT', 'F4 Japón', 'Indy Lights'], correct: 0 }
+            { q: 'Â¿De quÃ© paÃ­s es Liam Lawson?', options: ['Nueva Zelanda', 'Australia', 'CanadÃ¡', 'Irlanda'], correct: 0 },
+            { q: 'Â¿QuÃ© nÃºmero identifica a Liam Lawson en FÃ³rmula 1?', options: ['#30', '#40', '#22', '#15'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito sumÃ³ sus primeros puntos en F1 con un brillante 9Âº puesto en 2023?', options: ['Singapur', 'Zandvoort', 'Monza', 'Suzuka'], correct: 0 },
+            { q: 'Â¿QuÃ© pelÃ­cula animada inspirÃ³ su amor por las carreras desde niÃ±o?', options: ['Cars (Rayo McQueen)', 'Turbo', 'Rush', 'Ford v Ferrari'], correct: 0 },
+            { q: 'Â¿En quÃ© categorÃ­a japonesa fue subcampeÃ³n en 2023?', options: ['Super FÃ³rmula', 'Super GT', 'F4 JapÃ³n', 'Indy Lights'], correct: 0 }
           ]
         },
         {
@@ -2553,13 +2553,13 @@
           number: '#41',
           teamId: 'racingbulls',
           portrait: '../assets/img/f1/pilotos/lindblad.avif',
-          bio: 'La nueva joya británica de la cantera Red Bull con velocidad pura en cada sector.',
+          bio: 'La nueva joya britÃ¡nica de la cantera Red Bull con velocidad pura en cada sector.',
           trivia: [
-            { q: '¿A qué academia de pilotos pertenece Arvid Lindblad?', options: ['Red Bull Junior Team', 'Ferrari Driver Academy', 'Mercedes Junior', 'Williams Academy'], correct: 0 },
-            { q: '¿Bajo qué bandera compite Arvid Lindblad?', options: ['Reino Unido', 'Suecia', 'India', 'Alemania'], correct: 0 },
-            { q: '¿Qué dorsal utiliza Arvid Lindblad en Racing Bulls?', options: ['#41', '#30', '#17', '#8'], correct: 0 },
-            { q: '¿En qué circuito británico brilló ganando ambas carreras de F3 en 2024?', options: ['Silverstone', 'Brands Hatch', 'Donington', 'Goodwood'], correct: 0 },
-            { q: '¿De qué equipo es piloto en la parrilla de F1?', options: ['Racing Bulls', 'Haas', 'Audi', 'Alpine'], correct: 0 }
+            { q: 'Â¿A quÃ© academia de pilotos pertenece Arvid Lindblad?', options: ['Red Bull Junior Team', 'Ferrari Driver Academy', 'Mercedes Junior', 'Williams Academy'], correct: 0 },
+            { q: 'Â¿Bajo quÃ© bandera compite Arvid Lindblad?', options: ['Reino Unido', 'Suecia', 'India', 'Alemania'], correct: 0 },
+            { q: 'Â¿QuÃ© dorsal utiliza Arvid Lindblad en Racing Bulls?', options: ['#41', '#30', '#17', '#8'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito britÃ¡nico brillÃ³ ganando ambas carreras de F3 en 2024?', options: ['Silverstone', 'Brands Hatch', 'Donington', 'Goodwood'], correct: 0 },
+            { q: 'Â¿De quÃ© equipo es piloto en la parrilla de F1?', options: ['Racing Bulls', 'Haas', 'Audi', 'Alpine'], correct: 0 }
           ]
         },
         {
@@ -2568,13 +2568,13 @@
           number: '#31',
           teamId: 'haas',
           portrait: '../assets/img/f1/pilotos/ocon.avif',
-          bio: 'Ganador del GP de Hungría, defensor incansable y piloto de enorme resistencia física.',
+          bio: 'Ganador del GP de HungrÃ­a, defensor incansable y piloto de enorme resistencia fÃ­sica.',
           trivia: [
-            { q: '¿En qué Gran Premio logró Esteban Ocon su victoria en Fórmula 1 en 2021?', options: ['GP de Hungría', 'GP de Bélgica', 'GP de Francia', 'GP de Brasil'], correct: 0 },
-            { q: '¿Cuál es el número fijo de Esteban Ocon?', options: ['#31', '#10', '#87', '#20'], correct: 0 },
-            { q: '¿De qué país es Esteban Ocon?', options: ['Francia', 'España', 'Suiza', 'Bélgica'], correct: 0 },
-            { q: '¿En qué circuito logró un inolvidable podio bajo la lluvia en 2024?', options: ['Interlagos (Brasil)', 'Spa', 'Silverstone', 'Suzuka'], correct: 0 },
-            { q: '¿Con qué equipo debutó en F1 en 2016?', options: ['Manor Racing', 'Force India', 'Renault', 'Haas'], correct: 0 }
+            { q: 'Â¿En quÃ© Gran Premio logrÃ³ Esteban Ocon su victoria en FÃ³rmula 1 en 2021?', options: ['GP de HungrÃ­a', 'GP de BÃ©lgica', 'GP de Francia', 'GP de Brasil'], correct: 0 },
+            { q: 'Â¿CuÃ¡l es el nÃºmero fijo de Esteban Ocon?', options: ['#31', '#10', '#87', '#20'], correct: 0 },
+            { q: 'Â¿De quÃ© paÃ­s es Esteban Ocon?', options: ['Francia', 'EspaÃ±a', 'Suiza', 'BÃ©lgica'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito logrÃ³ un inolvidable podio bajo la lluvia en 2024?', options: ['Interlagos (Brasil)', 'Spa', 'Silverstone', 'Suzuka'], correct: 0 },
+            { q: 'Â¿Con quÃ© equipo debutÃ³ en F1 en 2016?', options: ['Manor Racing', 'Force India', 'Renault', 'Haas'], correct: 0 }
           ]
         },
         {
@@ -2583,28 +2583,28 @@
           number: '#87',
           teamId: 'haas',
           portrait: '../assets/img/f1/pilotos/bearman.avif',
-          bio: 'El joven británico que sorprendió al mundo debutando con Ferrari en Yeda y puntuando al instante.',
+          bio: 'El joven britÃ¡nico que sorprendiÃ³ al mundo debutando con Ferrari en Yeda y puntuando al instante.',
           trivia: [
-            { q: '¿Con qué escudería debutó Oliver Bearman de emergencia en el GP de Arabia Saudita 2024?', options: ['Scuderia Ferrari', 'Haas F1 Team', 'Sauber', 'Williams'], correct: 0 },
-            { q: '¿Qué número lleva Oliver Bearman en su monoplaza?', options: ['#87', '#50', '#38', '#19'], correct: 0 },
-            { q: '¿En qué posición terminó su histórico debut en Yeda 2024?', options: ['7º lugar', '10º lugar', '4º lugar', '12º lugar'], correct: 0 },
-            { q: '¿De qué país es Oliver Bearman?', options: ['Reino Unido', 'Australia', 'Estados Unidos', 'Canadá'], correct: 0 },
-            { q: '¿En qué circuito de F2 ganó las dos carreras del fin de semana en Bakú 2023?', options: ['Bakú', 'Monza', 'Mónaco', 'Spa'], correct: 0 }
+            { q: 'Â¿Con quÃ© escuderÃ­a debutÃ³ Oliver Bearman de emergencia en el GP de Arabia Saudita 2024?', options: ['Scuderia Ferrari', 'Haas F1 Team', 'Sauber', 'Williams'], correct: 0 },
+            { q: 'Â¿QuÃ© nÃºmero lleva Oliver Bearman en su monoplaza?', options: ['#87', '#50', '#38', '#19'], correct: 0 },
+            { q: 'Â¿En quÃ© posiciÃ³n terminÃ³ su histÃ³rico debut en Yeda 2024?', options: ['7Âº lugar', '10Âº lugar', '4Âº lugar', '12Âº lugar'], correct: 0 },
+            { q: 'Â¿De quÃ© paÃ­s es Oliver Bearman?', options: ['Reino Unido', 'Australia', 'Estados Unidos', 'CanadÃ¡'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito de F2 ganÃ³ las dos carreras del fin de semana en BakÃº 2023?', options: ['BakÃº', 'Monza', 'MÃ³naco', 'Spa'], correct: 0 }
           ]
         },
         {
           id: 'hulkenberg',
-          name: 'Nico Hülkenberg',
+          name: 'Nico HÃ¼lkenberg',
           number: '#27',
           teamId: 'audi',
           portrait: '../assets/img/f1/pilotos/hulkenberg.avif',
-          bio: 'Experiencia alemana, vueltas mágicas en Q3 y líder del proyecto oficial de Audi en F1.',
+          bio: 'Experiencia alemana, vueltas mÃ¡gicas en Q3 y lÃ­der del proyecto oficial de Audi en F1.',
           trivia: [
-            { q: '¿De qué país es Nico Hülkenberg?', options: ['Alemania', 'Austria', 'Países Bajos', 'Dinamarca'], correct: 0 },
-            { q: '¿Cuál es el dorsal habitual de Nico Hülkenberg?', options: ['#27', '#5', '#20', '#99'], correct: 0 },
-            { q: '¿En qué circuito consiguió Nico Hülkenberg su recordada pole position como novato en 2010?', options: ['Interlagos (Brasil)', 'Hockenheim', 'Monza', 'Silverstone'], correct: 0 },
-            { q: '¿Qué mítica carrera de resistencia ganó Nico Hülkenberg en 2015 con Porsche?', options: ['24 Horas de Le Mans', '24 Horas de Daytona', '12 Horas de Sebring', 'Indy 500'], correct: 0 },
-            { q: '¿Qué fábrica alemana lidera Nico Hülkenberg en la parrilla?', options: ['Audi F1 Team', 'Mercedes', 'BMW', 'Porsche'], correct: 0 }
+            { q: 'Â¿De quÃ© paÃ­s es Nico HÃ¼lkenberg?', options: ['Alemania', 'Austria', 'PaÃ­ses Bajos', 'Dinamarca'], correct: 0 },
+            { q: 'Â¿CuÃ¡l es el dorsal habitual de Nico HÃ¼lkenberg?', options: ['#27', '#5', '#20', '#99'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito consiguiÃ³ Nico HÃ¼lkenberg su recordada pole position como novato en 2010?', options: ['Interlagos (Brasil)', 'Hockenheim', 'Monza', 'Silverstone'], correct: 0 },
+            { q: 'Â¿QuÃ© mÃ­tica carrera de resistencia ganÃ³ Nico HÃ¼lkenberg en 2015 con Porsche?', options: ['24 Horas de Le Mans', '24 Horas de Daytona', '12 Horas de Sebring', 'Indy 500'], correct: 0 },
+            { q: 'Â¿QuÃ© fÃ¡brica alemana lidera Nico HÃ¼lkenberg en la parrilla?', options: ['Audi F1 Team', 'Mercedes', 'BMW', 'Porsche'], correct: 0 }
           ]
         },
         {
@@ -2613,28 +2613,28 @@
           number: '#5',
           teamId: 'audi',
           portrait: '../assets/img/f1/pilotos/bortoleto.avif',
-          bio: 'El regreso de Brasil a la Fórmula 1: campeón de F3 y F2 con ritmo quirúrgico.',
+          bio: 'El regreso de Brasil a la FÃ³rmula 1: campeÃ³n de F3 y F2 con ritmo quirÃºrgico.',
           trivia: [
-            { q: '¿De qué país es Gabriel Bortoleto?', options: ['Brasil', 'Portugal', 'Argentina', 'México'], correct: 0 },
-            { q: '¿Qué número eligió Gabriel Bortoleto en Fórmula 1?', options: ['#5', '#27', '#12', '#7'], correct: 0 },
-            { q: '¿Qué logró Gabriel Bortoleto en 2023 y 2024 antes de llegar a F1?', options: ['Campeón de F3 y campeón de F2 seguidos', 'Campeón de IndyCar', 'Ganador en Mónaco F1', 'Piloto de MotoGP'], correct: 0 },
-            { q: '¿Qué bicampeón español es mentor y manager de Gabriel Bortoleto?', options: ['Fernando Alonso', 'Carlos Sainz', 'Pedro de la Rosa', 'Marc Gené'], correct: 0 },
-            { q: '¿De qué ciudad brasileña es Gabriel Bortoleto?', options: ['São Paulo', 'Río de Janeiro', 'Brasilia', 'Curitiba'], correct: 0 }
+            { q: 'Â¿De quÃ© paÃ­s es Gabriel Bortoleto?', options: ['Brasil', 'Portugal', 'Argentina', 'MÃ©xico'], correct: 0 },
+            { q: 'Â¿QuÃ© nÃºmero eligiÃ³ Gabriel Bortoleto en FÃ³rmula 1?', options: ['#5', '#27', '#12', '#7'], correct: 0 },
+            { q: 'Â¿QuÃ© logrÃ³ Gabriel Bortoleto en 2023 y 2024 antes de llegar a F1?', options: ['CampeÃ³n de F3 y campeÃ³n de F2 seguidos', 'CampeÃ³n de IndyCar', 'Ganador en MÃ³naco F1', 'Piloto de MotoGP'], correct: 0 },
+            { q: 'Â¿QuÃ© bicampeÃ³n espaÃ±ol es mentor y manager de Gabriel Bortoleto?', options: ['Fernando Alonso', 'Carlos Sainz', 'Pedro de la Rosa', 'Marc GenÃ©'], correct: 0 },
+            { q: 'Â¿De quÃ© ciudad brasileÃ±a es Gabriel Bortoleto?', options: ['SÃ£o Paulo', 'RÃ­o de Janeiro', 'Brasilia', 'Curitiba'], correct: 0 }
           ]
         },
         {
           id: 'perez',
-          name: 'Sergio "Checo" Pérez',
+          name: 'Sergio "Checo" PÃ©rez',
           number: '#11',
           teamId: 'cadillac',
           portrait: '../assets/img/f1/pilotos/perez.png',
-          bio: 'El Rey de los circuitos callejeros, maestro de gestión de neumáticos y orgullo latinoamericano.',
+          bio: 'El Rey de los circuitos callejeros, maestro de gestiÃ³n de neumÃ¡ticos y orgullo latinoamericano.',
           trivia: [
-            { q: '¿De qué país es Sergio "Checo" Pérez?', options: ['México', 'Colombia', 'España', 'Chile'], correct: 0 },
-            { q: '¿Cuál es el icónico dorsal que acompaña a Checo Pérez?', options: ['#11', '#1', '#14', '#55'], correct: 0 },
-            { q: '¿En qué Gran Premio ganó Checo Pérez su primera carrera de F1 tras remontar desde el último lugar en 2020?', options: ['GP de Sakhir', 'GP de Mónaco', 'GP de México', 'GP de Bakú'], correct: 0 },
-            { q: '¿Qué apodo recibe Checo Pérez por su dominio en Mónaco, Bakú y Singapur?', options: ['El Rey de las Calles', 'Iceman', 'Smooth Operator', 'El Matador'], correct: 0 },
-            { q: '¿De qué ciudad mexicana es originario Checo Pérez?', options: ['Guadalajara', 'Ciudad de México', 'Monterrey', 'Puebla'], correct: 0 }
+            { q: 'Â¿De quÃ© paÃ­s es Sergio "Checo" PÃ©rez?', options: ['MÃ©xico', 'Colombia', 'EspaÃ±a', 'Chile'], correct: 0 },
+            { q: 'Â¿CuÃ¡l es el icÃ³nico dorsal que acompaÃ±a a Checo PÃ©rez?', options: ['#11', '#1', '#14', '#55'], correct: 0 },
+            { q: 'Â¿En quÃ© Gran Premio ganÃ³ Checo PÃ©rez su primera carrera de F1 tras remontar desde el Ãºltimo lugar en 2020?', options: ['GP de Sakhir', 'GP de MÃ³naco', 'GP de MÃ©xico', 'GP de BakÃº'], correct: 0 },
+            { q: 'Â¿QuÃ© apodo recibe Checo PÃ©rez por su dominio en MÃ³naco, BakÃº y Singapur?', options: ['El Rey de las Calles', 'Iceman', 'Smooth Operator', 'El Matador'], correct: 0 },
+            { q: 'Â¿De quÃ© ciudad mexicana es originario Checo PÃ©rez?', options: ['Guadalajara', 'Ciudad de MÃ©xico', 'Monterrey', 'Puebla'], correct: 0 }
           ]
         },
         {
@@ -2645,11 +2645,11 @@
           portrait: '../assets/img/f1/pilotos/bottas.avif',
           bio: 'Velocidad pura a una vuelta, 10 victorias en Grandes Premios y la calma finlandesa en pista.',
           trivia: [
-            { q: '¿De qué país es Valtteri Bottas?', options: ['Finlandia', 'Suecia', 'Noruega', 'Estonia'], correct: 0 },
-            { q: '¿Cuál es el número fijo de Valtteri Bottas?', options: ['#77', '#44', '#11', '#24'], correct: 0 },
-            { q: '¿Cuántas victorias en Grandes Premios de F1 logró Valtteri Bottas con Mercedes?', options: ['10 victorias', '3 victorias', '18 victorias', '1 victoria'], correct: 0 },
-            { q: '¿Qué afición deportiva practica Valtteri Bottas intensamente fuera de la F1?', options: ['Ciclismo de ruta y gravel', 'Tenis profesional', 'Surf', 'Esquí alpino'], correct: 0 },
-            { q: '¿En qué circuito consiguió su primera victoria en F1 en 2017?', options: ['Sochi (Rusia)', 'Melbourne', 'Silverstone', 'Monza'], correct: 0 }
+            { q: 'Â¿De quÃ© paÃ­s es Valtteri Bottas?', options: ['Finlandia', 'Suecia', 'Noruega', 'Estonia'], correct: 0 },
+            { q: 'Â¿CuÃ¡l es el nÃºmero fijo de Valtteri Bottas?', options: ['#77', '#44', '#11', '#24'], correct: 0 },
+            { q: 'Â¿CuÃ¡ntas victorias en Grandes Premios de F1 logrÃ³ Valtteri Bottas con Mercedes?', options: ['10 victorias', '3 victorias', '18 victorias', '1 victoria'], correct: 0 },
+            { q: 'Â¿QuÃ© aficiÃ³n deportiva practica Valtteri Bottas intensamente fuera de la F1?', options: ['Ciclismo de ruta y gravel', 'Tenis profesional', 'Surf', 'EsquÃ­ alpino'], correct: 0 },
+            { q: 'Â¿En quÃ© circuito consiguiÃ³ su primera victoria en F1 en 2017?', options: ['Sochi (Rusia)', 'Melbourne', 'Silverstone', 'Monza'], correct: 0 }
           ]
         }
       ];
@@ -2678,7 +2678,7 @@
       let currentBgNaturalSize = null;
       let currentResolvedBgUrl = '';
 
-      /* ================= AUTOAJUSTE INTELIGENTE DE FONDOS DE ESCUDERÍA ================= */
+      /* ================= AUTOAJUSTE INTELIGENTE DE FONDOS DE ESCUDERÃA ================= */
       const backdropBlurEl = document.getElementById('f1TeamBackdropBlur');
       const backdropMainEl = document.getElementById('f1TeamBackdrop');
 
@@ -2785,7 +2785,7 @@
         imgEl.src = candidates[0];
       }
 
-      /* ================= APLICAR TEMA DINÁMICO DE ESCUDERÍA ================= */
+      /* ================= APLICAR TEMA DINÃMICO DE ESCUDERÃA ================= */
       function applyDriverTheme(driverKey) {
         const d = DRIVERS_MAP[driverKey] || DRIVERS_MAP.verstappen;
         selectedDriverKey = d.id;
@@ -2812,7 +2812,7 @@
         document.getElementById('heroDriverName').textContent = d.name;
         document.getElementById('heroDriverBio').textContent = d.bio;
         document.getElementById('heroSpecsStrip').innerHTML = `
-          <span class="spec-chip">Escudería: <strong>${d.team}</strong></span>
+          <span class="spec-chip">EscuderÃ­a: <strong>${d.team}</strong></span>
           <span class="spec-chip">Unidad de Potencia: <strong>${d.engine}</strong></span>
           <span class="spec-chip">Dorsal: <strong>${d.number}</strong></span>
         `;
@@ -2899,7 +2899,7 @@
       renderTeamFilterPills();
       renderDriversGrid();
 
-      /* ================= DIBUJO DE SEMÁFORO FIA (REUTILIZABLE EN CANVAS) ================= */
+      /* ================= DIBUJO DE SEMÃFORO FIA (REUTILIZABLE EN CANVAS) ================= */
       function drawFiaGantry(canvas, litCount, isLightsOut) {
         if (!canvas) return;
         const dpr = window.devicePixelRatio || 1;
@@ -2999,7 +2999,7 @@
         } catch (e) {}
       }
 
-      /* ================= TRANSICIÓN CINEMÁTICA DE ESCUDERÍA (5 SEGUNDOS) ================= */
+      /* ================= TRANSICIÃ“N CINEMÃTICA DE ESCUDERÃA (5 SEGUNDOS) ================= */
       const teamShowcaseOverlay = document.getElementById('teamShowcaseOverlay');
       const showcaseBgBlur = document.getElementById('showcaseBgBlur');
       const showcaseTeamPhoto = document.getElementById('showcaseTeamPhoto');
@@ -3035,7 +3035,7 @@
         showcaseTeamPhoto.onload = () => {
           const natW = showcaseTeamPhoto.naturalWidth || 0;
           if (natW > 0 && natW < 820) {
-            // Evita estirar fotos más pequeñas (Audi, Alpine, Haas) para que nunca se vean pixeladas
+            // Evita estirar fotos mÃ¡s pequeÃ±as (Audi, Alpine, Haas) para que nunca se vean pixeladas
             showcaseTeamPhoto.style.maxWidth = `${Math.min(1080, Math.round(natW * 1.38))}px`;
           } else {
             showcaseTeamPhoto.style.maxWidth = '';
@@ -3047,7 +3047,7 @@
           el.style.display = 'none';
         });
 
-        showcaseTeamKicker.textContent = `ESCUDERÍA OFICIAL • ${d.teamShort.toUpperCase()} ∞`;
+        showcaseTeamKicker.textContent = `ESCUDERÃA OFICIAL â€¢ ${d.teamShort.toUpperCase()} âˆž`;
         showcaseTeamName.textContent = d.team;
         showcaseDriverName.textContent = `${d.number} ${d.name}`;
         showcaseEngineText.textContent = d.engine;
@@ -3067,13 +3067,13 @@
           showcasePctLabel.textContent = `${pct}%`;
 
           if (pct < 26) {
-            showcaseStatusText.textContent = `🔧 Calibrando telemetría de ${d.teamShort}...`;
+            showcaseStatusText.textContent = `ðŸ”§ Calibrando telemetrÃ­a de ${d.teamShort}...`;
           } else if (pct < 56) {
-            showcaseStatusText.textContent = `🔥 Calentando neumáticos de ${d.name}...`;
+            showcaseStatusText.textContent = `ðŸ”¥ Calentando neumÃ¡ticos de ${d.name}...`;
           } else if (pct < 86) {
-            showcaseStatusText.textContent = `🚀 Activando mapa de potencia ${d.engine}...`;
+            showcaseStatusText.textContent = `ðŸš€ Activando mapa de potencia ${d.engine}...`;
           } else {
-            showcaseStatusText.textContent = '🏁 ¡Pista despejada! Entrando al paddock...';
+            showcaseStatusText.textContent = 'ðŸ Â¡Pista despejada! Entrando al paddock...';
           }
 
           if (elapsed < DURATION_MS) {
@@ -3106,7 +3106,7 @@
         ensureBgMusicPlays();
 
         let lit = 0;
-        gantryStatusText.textContent = '🔴 Encendiendo luces de parrilla...';
+        gantryStatusText.textContent = 'ðŸ”´ Encendiendo luces de parrilla...';
 
         const lightInterval = setInterval(() => {
           lit += 1;
@@ -3115,13 +3115,13 @@
 
           if (lit >= 5) {
             clearInterval(lightInterval);
-            gantryStatusText.textContent = '🔴🔴🔴🔴🔴 ¡Atención a la salida!';
+            gantryStatusText.textContent = 'ðŸ”´ðŸ”´ðŸ”´ðŸ”´ðŸ”´ Â¡AtenciÃ³n a la salida!';
 
             const randomHoldMs = 500 + Math.floor(Math.random() * 2100);
             setTimeout(() => {
               drawFiaGantry(launchLightsCanvas, 0, true);
               playF1Beep(880, 0.24);
-              gantryStatusText.textContent = '🟢 ¡LIGHTS OUT AND AWAY WE GO! 🏁';
+              gantryStatusText.textContent = 'ðŸŸ¢ Â¡LIGHTS OUT AND AWAY WE GO! ðŸ';
 
               setTimeout(() => {
                 launchOverlay.classList.add('hidden-overlay');
@@ -3140,7 +3140,7 @@
         launchOverlay.classList.remove('hidden-overlay');
       });
 
-      /* ================= ACTIVIDAD 01: GRAN PREMIO DEL INFINITO F1 (CÁMARA DINÁMICA + CURVAS + REBUFO + DRS + PIT) ================= */
+      /* ================= ACTIVIDAD 01: GRAN PREMIO DEL INFINITO F1 (CÃMARA DINÃMICA + CURVAS + REBUFO + DRS + PIT) ================= */
       const gpCanvas = document.getElementById('gpRaceCanvas');
       const hudPos = document.getElementById('hudPos');
       const hudLap = document.getElementById('hudLap');
@@ -3164,11 +3164,11 @@
         max: { label: 'Modo Max', rivalMult: 1.11, cornerWear: 1.9 }
       };
 
-      /* Arquitectura lista para agregar más circuitos en el futuro */
+      /* Arquitectura lista para agregar mÃ¡s circuitos en el futuro */
       const CIRCUITS_DATA = {
         infinito: {
           id: 'infinito',
-          name: 'Circuito del Infinito • GP Nocturno',
+          name: 'Circuito del Infinito â€¢ GP Nocturno',
           worldW: 1200,
           worldH: 720,
           trackWidth: 78,
@@ -3395,7 +3395,7 @@
         };
         gpPitTimingOverlay.classList.remove('active');
         gpTapGasBtn.classList.remove('holding');
-        gpEngineerMsg.textContent = `📻 Ingeniero: ${activeCircuit.name}. Mantén ⚡ Acelerar para la largada (${GP_DIFFICULTIES[activeDifficulty].label}).`;
+        gpEngineerMsg.textContent = `ðŸ“» Ingeniero: ${activeCircuit.name}. MantÃ©n âš¡ Acelerar para la largada (${GP_DIFFICULTIES[activeDifficulty].label}).`;
       }
 
       resetGpRace();
@@ -3414,7 +3414,7 @@
           gpState.phase = 'countdown';
           gpState.countdownTimer = 2.1;
           gpState.countdownLastSec = 4;
-          gpEngineerMsg.textContent = '🚦 ¡Motores en marcha! Prepárate para la salida...';
+          gpEngineerMsg.textContent = 'ðŸš¦ Â¡Motores en marcha! PrepÃ¡rate para la salida...';
         }
 
         gpState.isHoldingGas = true;
@@ -3475,8 +3475,8 @@
       gpCamToggleBtn.addEventListener('click', () => {
         cameraMode = cameraMode === 'follow' ? 'overview' : 'follow';
         gpCamToggleBtn.textContent = cameraMode === 'follow'
-          ? '🎥 Cámara: Seguimiento'
-          : '🗺️ Vista: Circuito Completo';
+          ? 'ðŸŽ¥ CÃ¡mara: Seguimiento'
+          : 'ðŸ—ºï¸ Vista: Circuito Completo';
       });
 
       gpDrsBtn.addEventListener('pointerdown', (e) => {
@@ -3490,14 +3490,14 @@
             gpState.drsActiveTimer = 3.4;
             gpState.drsMaxPower = true;
             gpState.playerSpeed = Math.min(0.185, gpState.playerSpeed + 0.036);
-            spawnGpFloatingText(curPt.x, curPt.y - 26, '🚀 ¡DRS MÁXIMO!', '#34d399');
-            gpEngineerMsg.textContent = '🚀 ¡DRS PERFECTO EN RECTA VERDE! Velocidad punta al máximo.';
+            spawnGpFloatingText(curPt.x, curPt.y - 26, 'ðŸš€ Â¡DRS MÃXIMO!', '#34d399');
+            gpEngineerMsg.textContent = 'ðŸš€ Â¡DRS PERFECTO EN RECTA VERDE! Velocidad punta al mÃ¡ximo.';
           } else {
             gpState.drsActiveTimer = 2.0;
             gpState.drsMaxPower = false;
             gpState.playerSpeed = Math.min(0.16, gpState.playerSpeed + 0.02);
-            spawnGpFloatingText(curPt.x, curPt.y - 26, '🚀 DRS SUAVE', '#38bdf8');
-            gpEngineerMsg.textContent = '📻 Tip del Ingeniero: Activa el DRS en las rectas verdes para turbo máximo.';
+            spawnGpFloatingText(curPt.x, curPt.y - 26, 'ðŸš€ DRS SUAVE', '#38bdf8');
+            gpEngineerMsg.textContent = 'ðŸ“» Tip del Ingeniero: Activa el DRS en las rectas verdes para turbo mÃ¡ximo.';
           }
         }
       });
@@ -3516,15 +3516,15 @@
           gpState.drsCharge = 100;
           gpState.cornerBoostTimer = 1.4;
           playF1Beep(940, 0.16);
-          spawnGpFloatingText(pt.x, pt.y - 28, '⚡ ¡PIT RÉCORD 1.9s!', '#34d399');
-          gpEngineerMsg.textContent = '⚡ ¡INCREÍBLE! Pit Stop récord de 1.9s estilo Red Bull. ¡Sales con llantas nuevas y DRS al 100%!';
+          spawnGpFloatingText(pt.x, pt.y - 28, 'âš¡ Â¡PIT RÃ‰CORD 1.9s!', '#34d399');
+          gpEngineerMsg.textContent = 'âš¡ Â¡INCREÃBLE! Pit Stop rÃ©cord de 1.9s estilo Red Bull. Â¡Sales con llantas nuevas y DRS al 100%!';
         } else {
           gpState.inPitTimer = 2.35;
           gpState.tireHealth = 100;
           gpState.drsCharge = Math.max(gpState.drsCharge, 70);
           playF1Beep(420, 0.14);
-          spawnGpFloatingText(pt.x, pt.y - 28, '🔧 PIT 2.9s', '#fcd34d');
-          gpEngineerMsg.textContent = '🔧 Cambio de llantas completado (2.9s). ¡Vuelve a pista y a atacar!';
+          spawnGpFloatingText(pt.x, pt.y - 28, 'ðŸ”§ PIT 2.9s', '#fcd34d');
+          gpEngineerMsg.textContent = 'ðŸ”§ Cambio de llantas completado (2.9s). Â¡Vuelve a pista y a atacar!';
         }
       }
 
@@ -3543,9 +3543,9 @@
         gpState.targetLane = 0;
         gpState.isHoldingGas = false;
         gpTapGasBtn.classList.remove('holding');
-        gpPitTimingSub.textContent = 'Toca en la zona verde para clavar un Pit Stop récord de 1.9s ⚡';
+        gpPitTimingSub.textContent = 'Toca en la zona verde para clavar un Pit Stop rÃ©cord de 1.9s âš¡';
         gpPitTimingOverlay.classList.add('active');
-        gpEngineerMsg.textContent = '🔧 BOX, BOX! ¡Toca en la zona verde para cambiar llantas en tiempo récord!';
+        gpEngineerMsg.textContent = 'ðŸ”§ BOX, BOX! Â¡Toca en la zona verde para cambiar llantas en tiempo rÃ©cord!';
       });
 
       let lastFrameTime = performance.now();
@@ -3570,8 +3570,8 @@
               gpState.phase = 'racing';
               gpState.playerSpeed = 0.075;
               playF1Beep(920, 0.2);
-              spawnGpFloatingText(pPtBefore.x, pPtBefore.y - 28, '🟢 ¡LIGHTS OUT!', '#34d399');
-              gpEngineerMsg.textContent = '🟢 ¡LIGHTS OUT! Mantén ⚡ en rectas y suelta un instante en curvas ámbar.';
+              spawnGpFloatingText(pPtBefore.x, pPtBefore.y - 28, 'ðŸŸ¢ Â¡LIGHTS OUT!', '#34d399');
+              gpEngineerMsg.textContent = 'ðŸŸ¢ Â¡LIGHTS OUT! MantÃ©n âš¡ en rectas y suelta un instante en curvas Ã¡mbar.';
             }
           }
 
@@ -3603,7 +3603,7 @@
               gpState.inPitTimer -= dt;
               gpState.playerSpeed = 0.032;
               gpState.targetLane = 0;
-              // Humo de pistolas neumáticas en pits
+              // Humo de pistolas neumÃ¡ticas en pits
               if (Math.random() < 0.45) {
                 spawnGpParticle(
                   pPtBefore.x + (Math.random() - 0.5) * 14,
@@ -3619,7 +3619,7 @@
                 gpState.inPitTimer = 0;
                 gpState.targetLane = 1;
                 gpState.playerSpeed = 0.095;
-                gpEngineerMsg.textContent = '🟢 ¡Fuera de boxes con neumáticos frescos al 100%! ¡A remontar!';
+                gpEngineerMsg.textContent = 'ðŸŸ¢ Â¡Fuera de boxes con neumÃ¡ticos frescos al 100%! Â¡A remontar!';
               }
             } else {
               // Curva de aprendizaje: soltar un instante en curva = salida limpia con boost
@@ -3630,7 +3630,7 @@
                 gpState.cornerBoostTimer = 1.15;
                 gpState.drsCharge = Math.min(100, gpState.drsCharge + 14);
                 gpState.playerSpeed = Math.min(0.165, gpState.playerSpeed + 0.022);
-                spawnGpFloatingText(pPtBefore.x, pPtBefore.y - 24, '⚡ ¡SALIDA LIMPIA!', '#fde047');
+                spawnGpFloatingText(pPtBefore.x, pPtBefore.y - 24, 'âš¡ Â¡SALIDA LIMPIA!', '#fde047');
                 playF1Beep(680, 0.08);
                 gpState.releasedInCorner = false;
               }
@@ -3658,7 +3658,7 @@
                 gpState.playerSpeed = Math.max(inCorner ? 0.068 : 0.036, gpState.playerSpeed - coastBrake * dt);
               }
 
-              // Si acelera a fondo en curva: humo suave y más desgaste de llanta (nunca choca)
+              // Si acelera a fondo en curva: humo suave y mÃ¡s desgaste de llanta (nunca choca)
               if (inCorner && gasActive && gpState.playerSpeed > 0.088) {
                 gpState.tireHealth = Math.max(15, gpState.tireHealth - (gpState.playerSpeed * 22 * diffCfg.cornerWear) * dt);
                 if (Math.random() < 0.5) {
@@ -3678,7 +3678,7 @@
 
               if (gpState.drsActiveTimer > 0) {
                 gpState.drsActiveTimer -= dt;
-                // Estela azul/neón DRS
+                // Estela azul/neÃ³n DRS
                 spawnGpParticle(
                   pPtBefore.x - Math.cos(pPtBefore.angle) * 15,
                   pPtBefore.y - Math.sin(pPtBefore.angle) * 15,
@@ -3734,16 +3734,16 @@
               }
             });
 
-            // Rebufo automático en recta detrás de un rival
+            // Rebufo automÃ¡tico en recta detrÃ¡s de un rival
             if (nearestAheadRival && !inCorner && gpState.inPitTimer <= 0 && smallestAheadGap > 0.012 && smallestAheadGap < 0.062) {
               gpState.inSlipstream = true;
               if (gpState.slipstreamNotifyCooldown <= 0) {
                 gpState.slipstreamNotifyCooldown = 3.2;
-                spawnGpFloatingText(pPtBefore.x, pPtBefore.y - 26, '💨 REBUFO +VEL', '#bae6fd');
+                spawnGpFloatingText(pPtBefore.x, pPtBefore.y - 26, 'ðŸ’¨ REBUFO +VEL', '#bae6fd');
               }
             }
 
-            // Cambio automático de carril para adelantamientos limpios
+            // Cambio automÃ¡tico de carril para adelantamientos limpios
             if (gpState.inPitTimer <= 0 && !gpState.pitChallengeActive) {
               if (nearestAheadRival && smallestAheadGap < 0.045 && gpState.targetLane === nearestAheadRival.lane) {
                 const candidateLanes = [0, 1, 2].filter((l) => l !== nearestAheadRival.lane);
@@ -3754,7 +3754,7 @@
               gpState.visualLane += (0 - gpState.visualLane) * Math.min(1, dt * 7);
             }
 
-            // Posición y sobrepasos
+            // PosiciÃ³n y sobrepasos
             let rank = 1;
             gpState.rivals.forEach((rv) => {
               if (rv.totalDist > gpState.playerProgress) rank += 1;
@@ -3765,9 +3765,9 @@
               gpState.overtakes += gained;
               gpState.playerSpeed = Math.min(0.185, gpState.playerSpeed + 0.012);
               const curPt = sampleCircuit(gpState.playerProgress, gpState.visualLane);
-              spawnGpFloatingText(curPt.x, curPt.y - 30, `🔥 ¡+1 POS (P${rank})!`, '#fbbf24');
+              spawnGpFloatingText(curPt.x, curPt.y - 30, `ðŸ”¥ Â¡+1 POS (P${rank})!`, '#fbbf24');
               playF1Beep(820, 0.1);
-              gpEngineerMsg.textContent = `🔥 ¡Adelantamiento espectacular! Ahora vas en P${rank}.`;
+              gpEngineerMsg.textContent = `ðŸ”¥ Â¡Adelantamiento espectacular! Ahora vas en P${rank}.`;
             }
             gpState.lastRank = rank;
 
@@ -3795,17 +3795,17 @@
                 });
               }
 
-              const podiumText = rank === 1 ? '🏆 ¡VICTORIA EN P1!' : rank <= 3 ? `🏅 ¡PODIO EN P${rank}!` : `🏁 Terminaste P${rank}`;
-              gpEngineerMsg.textContent = `${podiumText} con ${gpState.driverName} (${gpState.overtakes} sobrepasos • Nivel ${diffCfg.label}).`;
+              const podiumText = rank === 1 ? 'ðŸ† Â¡VICTORIA EN P1!' : rank <= 3 ? `ðŸ… Â¡PODIO EN P${rank}!` : `ðŸ Terminaste P${rank}`;
+              gpEngineerMsg.textContent = `${podiumText} con ${gpState.driverName} (${gpState.overtakes} sobrepasos â€¢ Nivel ${diffCfg.label}).`;
               postToSheets(
                 'dia13_gp_carrera',
                 `GP del Infinito F1 (${gpState.driverName})`,
-                `Posición final: P${rank}/6 | Sobrepasos: ${gpState.overtakes} | Nivel: ${diffCfg.label} | Pits: ${gpState.pitStopsDone}`
+                `PosiciÃ³n final: P${rank}/6 | Sobrepasos: ${gpState.overtakes} | Nivel: ${diffCfg.label} | Pits: ${gpState.pitStopsDone}`
               );
             }
           }
 
-          // Actualizar partículas, textos flotantes y confeti
+          // Actualizar partÃ­culas, textos flotantes y confeti
           for (let i = gpState.particles.length - 1; i >= 0; i--) {
             const p = gpState.particles[i];
             p.x += p.vx * dt;
@@ -3831,25 +3831,25 @@
           hudPos.textContent = `P${currentRank} / 6`;
           hudLap.textContent = `${gpState.playerLap} / ${TOTAL_LAPS}`;
           hudSpeed.textContent = `${Math.round(gpState.playerSpeed * 2150)} km/h`;
-          const tireIcon = gpState.tireHealth > 60 ? '🟢' : (gpState.tireHealth > 38 ? '🟡' : '🔴');
+          const tireIcon = gpState.tireHealth > 60 ? 'ðŸŸ¢' : (gpState.tireHealth > 38 ? 'ðŸŸ¡' : 'ðŸ”´');
           hudTires.textContent = `${Math.round(gpState.tireHealth)}% ${tireIcon}`;
           hudOvertakes.textContent = `${gpState.overtakes}`;
 
           const pPtNow = sampleCircuit(gpState.playerProgress, gpState.visualLane);
           if (gpState.drsCharge >= 100) {
-            gpDrsBtn.textContent = pPtNow.isDrs ? '🚀 ¡DRS EN RECTA VERDE!' : '🚀 ¡ACTIVAR DRS!';
+            gpDrsBtn.textContent = pPtNow.isDrs ? 'ðŸš€ Â¡DRS EN RECTA VERDE!' : 'ðŸš€ Â¡ACTIVAR DRS!';
             gpDrsBtn.classList.add('ready');
           } else {
-            gpDrsBtn.textContent = `🚀 DRS ${Math.round(gpState.drsCharge)}%`;
+            gpDrsBtn.textContent = `ðŸš€ DRS ${Math.round(gpState.drsCharge)}%`;
             gpDrsBtn.classList.remove('ready');
           }
 
           if (gpState.tireHealth < 42 && gpState.inPitTimer <= 0 && !gpState.pitChallengeActive) {
             gpPitBtn.classList.add('urgent');
-            gpPitBtn.textContent = '🔧 ¡BOX BOX! Llantas bajas';
+            gpPitBtn.textContent = 'ðŸ”§ Â¡BOX BOX! Llantas bajas';
           } else {
             gpPitBtn.classList.remove('urgent');
-            gpPitBtn.textContent = gpState.inPitTimer > 0 ? '🔧 En Pits...' : '🔧 Entrar a Pits';
+            gpPitBtn.textContent = gpState.inPitTimer > 0 ? 'ðŸ”§ En Pits...' : 'ðŸ”§ Entrar a Pits';
           }
 
           // Render Canvas HiDPI
@@ -3873,7 +3873,7 @@
           ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, w, h);
 
-          // Cámara dinámica (Seguimiento con look-ahead o Vista Completa)
+          // CÃ¡mara dinÃ¡mica (Seguimiento con look-ahead o Vista Completa)
           const fitScale = Math.min((w - 28) / activeCircuit.worldW, (h - 28) / activeCircuit.worldH);
           let targetCamX = activeCircuit.worldW / 2;
           let targetCamY = activeCircuit.worldH / 2;
@@ -3898,7 +3898,7 @@
           ctx.scale(gpState.camZoom, gpState.camZoom);
           ctx.translate(-gpState.camX, -gpState.camY);
 
-          // Escapatorias y césped nocturno sutil
+          // Escapatorias y cÃ©sped nocturno sutil
           ctx.strokeStyle = 'rgba(15, 23, 42, 0.9)';
           ctx.lineWidth = activeCircuit.trackWidth + 46;
           ctx.lineJoin = 'round';
@@ -3925,10 +3925,10 @@
           traceCircuitPath(ctx);
           ctx.stroke();
 
-          // Zonas especiales pintadas en el circuito: Curvas (ámbar) y Zonas DRS (verde neón)
+          // Zonas especiales pintadas en el circuito: Curvas (Ã¡mbar) y Zonas DRS (verde neÃ³n)
           drawCircuitZones(ctx);
 
-          // Líneas guía de carriles
+          // LÃ­neas guÃ­a de carriles
           ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
           ctx.lineWidth = 1.6;
           ctx.setLineDash([12, 16]);
@@ -3936,7 +3936,7 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // Línea de salida / meta ajedrezada
+          // LÃ­nea de salida / meta ajedrezada
           const finishPt = sampleCircuit(0, 1);
           ctx.save();
           ctx.translate(finishPt.x, finishPt.y);
@@ -3967,7 +3967,7 @@
             ctx.restore();
           }
 
-          // Partículas en mundo (chispas, humo, DRS)
+          // PartÃ­culas en mundo (chispas, humo, DRS)
           gpState.particles.forEach((p) => {
             ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
             ctx.fillStyle = p.color;
@@ -3980,7 +3980,7 @@
           // Dibujar rivales
           gpState.rivals.forEach((rv) => {
             const rPt = sampleCircuit(rv.totalDist, rv.pitTimer > 0 ? 0 : rv.lane);
-            const tag = rv.pitTimer > 0 ? `${rv.name} 🔧` : rv.name;
+            const tag = rv.pitTimer > 0 ? `${rv.name} ðŸ”§` : rv.name;
             drawF1Car(ctx, rPt.x, rPt.y, rPt.angle, rv.color, rv.stripe, tag, false, false, 100);
           });
 
@@ -4011,9 +4011,9 @@
             ctx.restore();
           });
 
-          ctx.restore(); // fin transformación de cámara
+          ctx.restore(); // fin transformaciÃ³n de cÃ¡mara
 
-          // Indicador dinámico superior en pantalla (Curva ámbar / Zona DRS verde / Rebufo)
+          // Indicador dinÃ¡mico superior en pantalla (Curva Ã¡mbar / Zona DRS verde / Rebufo)
           if (gpState.phase === 'racing' && gpState.inPitTimer <= 0 && !gpState.pitChallengeActive) {
             let bannerText = '';
             let bannerBg = 'rgba(15, 23, 42, 0.78)';
@@ -4021,17 +4021,17 @@
             let bannerColor = '#f8fafc';
 
             if (pPtNow.isCorner) {
-              bannerText = '⚠️ CURVA • Suelta un instante';
+              bannerText = 'âš ï¸ CURVA â€¢ Suelta un instante';
               bannerBg = 'rgba(120, 53, 15, 0.85)';
               bannerBorder = '#f59e0b';
               bannerColor = '#fef3c7';
             } else if (pPtNow.isDrs && gpState.drsCharge >= 100) {
-              bannerText = '🟢 ZONA DRS • ¡Abre DRS ahora!';
+              bannerText = 'ðŸŸ¢ ZONA DRS â€¢ Â¡Abre DRS ahora!';
               bannerBg = 'rgba(6, 78, 59, 0.88)';
               bannerBorder = '#10b981';
               bannerColor = '#d1fae5';
             } else if (gpState.inSlipstream) {
-              bannerText = '💨 REBUFO ACTIVO • +Velocidad';
+              bannerText = 'ðŸ’¨ REBUFO ACTIVO â€¢ +Velocidad';
               bannerBg = 'rgba(12, 74, 110, 0.85)';
               bannerBorder = '#38bdf8';
               bannerColor = '#e0f2fe';
@@ -4076,7 +4076,7 @@
             ctx.restore();
           }
 
-          // Celebración final + confeti
+          // CelebraciÃ³n final + confeti
           if (gpState.phase === 'finished') {
             gpState.confetti.forEach((cf) => {
               ctx.save();
@@ -4103,12 +4103,12 @@
             ctx.textAlign = 'center';
             ctx.fillStyle = '#facc15';
             ctx.font = '800 16px Orbitron, sans-serif';
-            const title = gpState.lastRank === 1 ? '🏆 ¡GANADORA DEL GP!' : gpState.lastRank <= 3 ? `🏅 ¡PODIO P${gpState.lastRank}!` : `🏁 META • P${gpState.lastRank} / 6`;
+            const title = gpState.lastRank === 1 ? 'ðŸ† Â¡GANADORA DEL GP!' : gpState.lastRank <= 3 ? `ðŸ… Â¡PODIO P${gpState.lastRank}!` : `ðŸ META â€¢ P${gpState.lastRank} / 6`;
             ctx.fillText(title, w / 2, cy + 34);
 
             ctx.fillStyle = '#e2e8f0';
             ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(`${gpState.driverName} • ${gpState.overtakes} sobrepasos`, w / 2, cy + 58);
+            ctx.fillText(`${gpState.driverName} â€¢ ${gpState.overtakes} sobrepasos`, w / 2, cy + 58);
             ctx.restore();
           }
 
@@ -4218,7 +4218,7 @@
           ctx.shadowBlur = drsOpen ? 18 : 12;
         }
 
-        // 4 neumáticos slicks F1 con banda de color según desgaste
+        // 4 neumÃ¡ticos slicks F1 con banda de color segÃºn desgaste
         const tireRing = tireHealth > 60 ? '#22c55e' : (tireHealth > 38 ? '#facc15' : '#ef4444');
         const wheelCoords = [
           [-13, -10.5, 8.5, 4.2],
@@ -4235,7 +4235,7 @@
           ctx.fillRect(wx + 2, wy + (wy < 0 ? 0.5 : wh - 1.5), ww - 4, 1);
         });
 
-        // Alerón trasero (se ilumina cian cuando abre DRS)
+        // AlerÃ³n trasero (se ilumina cian cuando abre DRS)
         ctx.fillStyle = drsOpen ? '#38bdf8' : stripeColor;
         ctx.beginPath();
         ctx.roundRect(-19, -8.5, 4.2, 17, 1.5);
@@ -4254,7 +4254,7 @@
         ctx.closePath();
         ctx.fill();
 
-        // Franja de escudería en el morro
+        // Franja de escuderÃ­a en el morro
         ctx.fillStyle = stripeColor;
         ctx.beginPath();
         ctx.moveTo(-6, -2.3);
@@ -4264,7 +4264,7 @@
         ctx.closePath();
         ctx.fill();
 
-        // Alerón delantero F1 con endplates
+        // AlerÃ³n delantero F1 con endplates
         ctx.fillStyle = stripeColor;
         ctx.beginPath();
         ctx.roundRect(16, -9.2, 3.6, 18.4, 1.4);
@@ -4296,7 +4296,7 @@
 
       requestAnimationFrame(updateAndRenderGp);
 
-      /* ================= ACTIVIDAD 02: TRIVIA DINÁMICA POR PILOTO ================= */
+      /* ================= ACTIVIDAD 02: TRIVIA DINÃMICA POR PILOTO ================= */
       const triviaContainer = document.getElementById('driverTriviaContainer');
       const triviaDynamicTitle = document.getElementById('triviaDynamicTitle');
       const manuDriverNoteLabel = document.getElementById('manuDriverNoteLabel');
@@ -4306,8 +4306,8 @@
 
       function renderDriverTrivia(driver) {
         triviaAnswersState = {};
-        triviaDynamicTitle.textContent = `¿Qué tanto sabes de ${driver.name}?`;
-        manuDriverNoteLabel.textContent = `💬 Si te encontraras a ${driver.name} en el paddock, ¿qué le dirías o por qué es tu favorito?`;
+        triviaDynamicTitle.textContent = `Â¿QuÃ© tanto sabes de ${driver.name}?`;
+        manuDriverNoteLabel.textContent = `ðŸ’¬ Si te encontraras a ${driver.name} en el paddock, Â¿quÃ© le dirÃ­as o por quÃ© es tu favorito?`;
         triviaSaveFeedback.textContent = '';
 
         triviaContainer.innerHTML = driver.trivia.map((item, qIdx) => `
@@ -4351,10 +4351,10 @@
         const summary = `Piloto: ${driver.name} (${driver.team}) | Puntaje Trivia: ${score}/${total}${note ? ' | Nota de Manu: ' + note : ''}`;
         postToSheets('dia13_trivia_f1', `Trivia F1 (${driver.name})`, summary);
 
-        triviaSaveFeedback.textContent = `✓ ¡Respuestas guardadas! Obtuviste ${score}/${total} sobre ${driver.name}.`;
+        triviaSaveFeedback.textContent = `âœ“ Â¡Respuestas guardadas! Obtuviste ${score}/${total} sobre ${driver.name}.`;
       });
 
-      /* ================= ACTIVIDAD 03: TEST DE REACCIÓN DE LARGADA ================= */
+      /* ================= ACTIVIDAD 03: TEST DE REACCIÃ“N DE LARGADA ================= */
       const reactionCanvas = document.getElementById('reactionTestCanvas');
       const reactionTimeDisplay = document.getElementById('reactionTimeDisplay');
       const reactionVerdictText = document.getElementById('reactionVerdictText');
@@ -4406,8 +4406,8 @@
         if (reactionPhase === 'staging' || reactionPhase === 'waiting') {
           clearReactionTimers();
           reactionPhase = 'idle';
-          reactionTimeDisplay.textContent = 'FALSE START +5s 🚩';
-          reactionSaveFeedback.textContent = '¡Saliste antes de que se apagaran las luces! Inténtalo de nuevo.';
+          reactionTimeDisplay.textContent = 'FALSE START +5s ðŸš©';
+          reactionSaveFeedback.textContent = 'Â¡Saliste antes de que se apagaran las luces! IntÃ©ntalo de nuevo.';
           return;
         }
 
@@ -4421,18 +4421,18 @@
             bestReactionMs = elapsedMs;
           }
 
-          let rankMsg = 'Ritmo sólido de parrilla F1';
-          if (elapsedMs <= 215) rankMsg = '¡Reflejos de Pole Position estilo Max Verstappen!';
-          else if (elapsedMs <= 280) rankMsg = '¡Arranque limpio de primera fila!';
+          let rankMsg = 'Ritmo sÃ³lido de parrilla F1';
+          if (elapsedMs <= 215) rankMsg = 'Â¡Reflejos de Pole Position estilo Max Verstappen!';
+          else if (elapsedMs <= 280) rankMsg = 'Â¡Arranque limpio de primera fila!';
 
-          reactionVerdictText.innerHTML = `${rankMsg} • Mejor marca: <strong>${(bestReactionMs / 1000).toFixed(3)} s</strong>`;
+          reactionVerdictText.innerHTML = `${rankMsg} â€¢ Mejor marca: <strong>${(bestReactionMs / 1000).toFixed(3)} s</strong>`;
 
           postToSheets(
             'dia13_reaccion_f1',
             'Test de Reflejos de Largada F1',
             `Tiempo: ${secondsStr} | Mejor marca: ${(bestReactionMs / 1000).toFixed(3)} s`
           );
-          reactionSaveFeedback.textContent = '✓ ¡Tiempo registrado en tu telemetría!';
+          reactionSaveFeedback.textContent = 'âœ“ Â¡Tiempo registrado en tu telemetrÃ­a!';
         }
       });
 
@@ -4440,57 +4440,57 @@
       const MAX_RADIO_CLIPS = [
         {
           id: 'simply-lovely',
-          tag: 'CH 01 • VICTORIA DOMINANTE',
+          tag: 'CH 01 â€¢ VICTORIA DOMINANTE',
           title: '"Simply Lovely!"',
           audioBase: '../assets/audio/max-simply-lovely',
           spokenText: 'Haha! Yes boys! Simply lovely! What a car today, thank you everyone!',
           lang: 'en-US',
-          transcript: '🎙️ Max Verstappen: "Haha! Yes boys! Simply lovely! What a car today, thank you everyone!" — Tras cruzar la meta liderando de principio a fin.'
+          transcript: 'ðŸŽ™ï¸ Max Verstappen: "Haha! Yes boys! Simply lovely! What a car today, thank you everyone!" â€” Tras cruzar la meta liderando de principio a fin.'
         },
         {
           id: 'haha-yes',
-          tag: 'CH 02 • BANDERA A CUADROS',
+          tag: 'CH 02 â€¢ BANDERA A CUADROS',
           title: '"Haha! Yes boys, unbelievable!"',
           audioBase: '../assets/audio/max-haha-yes',
           spokenText: 'Haha! Yes boys! That was unbelievable! Let us keep this momentum going!',
           lang: 'en-US',
-          transcript: '🎙️ Max Verstappen: "Haha! Yes boys! That was unbelievable! Let\'s keep this momentum going!"'
+          transcript: 'ðŸŽ™ï¸ Max Verstappen: "Haha! Yes boys! That was unbelievable! Let\'s keep this momentum going!"'
         },
         {
           id: 'not-second',
-          tag: 'CH 03 • MENTALIDAD CAMPEÓN',
+          tag: 'CH 03 â€¢ MENTALIDAD CAMPEÃ“N',
           title: '"I\'m not here to finish second"',
           audioBase: '../assets/audio/max-not-fourth',
           spokenText: 'I am not here to finish second. I am going for the win!',
           lang: 'en-US',
-          transcript: '🎙️ Max Verstappen: "I am not here to finish second. I\'m going for the win!" — Mentalidad pura de campeón antes de atacar por el liderato.'
+          transcript: 'ðŸŽ™ï¸ Max Verstappen: "I am not here to finish second. I\'m going for the win!" â€” Mentalidad pura de campeÃ³n antes de atacar por el liderato.'
         },
         {
           id: 'box-box',
-          tag: 'CH 04 • ESTRATEGIA UNDERCUT',
-          title: '"Box, box — Push now, Max!"',
+          tag: 'CH 04 â€¢ ESTRATEGIA UNDERCUT',
+          title: '"Box, box â€” Push now, Max!"',
           audioBase: '../assets/audio/max-box-box',
           spokenText: 'Box, box Max. Push hard on the in-lap! Copy, tyres feel ready, pushing now!',
           lang: 'en-US',
-          transcript: '🎧 GP (Ingeniero): "Box, box Max. Push hard on the in-lap, we have the undercut." — 🎙️ Max: "Copy, tyres feel ready, pushing now!"'
+          transcript: 'ðŸŽ§ GP (Ingeniero): "Box, box Max. Push hard on the in-lap, we have the undercut." â€” ðŸŽ™ï¸ Max: "Copy, tyres feel ready, pushing now!"'
         },
         {
           id: 'no-orders',
-          tag: 'CH 05 • RADIO HISTÓRICA',
+          tag: 'CH 05 â€¢ RADIO HISTÃ“RICA',
           title: '"No! Don\'t ask me that again"',
           audioBase: '../assets/audio/max-no-again',
           spokenText: 'I told you already last time, do not ask that again to me, OK? Are we clear about that?',
           lang: 'en-US',
-          transcript: '🎙️ Max Verstappen: "I told you already last time, don\'t ask that again to me, OK? Are we clear about that? I gave my reasons and I stand by it."'
+          transcript: 'ðŸŽ™ï¸ Max Verstappen: "I told you already last time, don\'t ask that again to me, OK? Are we clear about that? I gave my reasons and I stand by it."'
         },
         {
           id: 'manu-vip',
-          tag: 'CH 06 • FRECUENCIA ESPECIAL ∞',
+          tag: 'CH 06 â€¢ FRECUENCIA ESPECIAL âˆž',
           title: '"Mensaje de Paddock para Manu"',
           audioBase: '../assets/audio/max-manu-vip',
-          spokenText: 'Box, box Manu! Tienes vuelta rápida del calendario y acceso VIP en el garaje del número uno. Simply lovely!',
+          spokenText: 'Box, box Manu! Tienes vuelta rÃ¡pida del calendario y acceso VIP en el garaje del nÃºmero uno. Simply lovely!',
           lang: 'es-ES',
-          transcript: '📻 Red Bull Pit-Wall: "Box, box Manu! Tienes vuelta rápida del calendario y acceso VIP en el garaje del #1. Simply lovely!"'
+          transcript: 'ðŸ“» Red Bull Pit-Wall: "Box, box Manu! Tienes vuelta rÃ¡pida del calendario y acceso VIP en el garaje del #1. Simply lovely!"'
         }
       ];
 
@@ -4631,8 +4631,8 @@
         document.getElementById('ersValLabel').textContent = `${ers}%`;
 
         let styleName = 'Equilibrio de Campeonato';
-        if (aggro >= 80 && ers >= 80) styleName = 'Modo Verstappen Attack (Sobrepasos al límite)';
-        else if (aero >= 80) styleName = 'Rey de Mónaco (Máximo agarre en curva)';
+        if (aggro >= 80 && ers >= 80) styleName = 'Modo Verstappen Attack (Sobrepasos al lÃ­mite)';
+        else if (aero >= 80) styleName = 'Rey de MÃ³naco (MÃ¡ximo agarre en curva)';
         else if (ers >= 85 && aero < 55) styleName = 'Cohete de Monza (Velocidad punta pura)';
 
         setupArchetypeBadge.textContent = `Estilo actual: ${styleName}`;
@@ -4646,7 +4646,7 @@
         const driver = DRIVERS_MAP[selectedDriverKey] || DRIVERS_MAP.verstappen;
         const answerText = `Piloto: ${driver.name} | Setup: ${st.styleName} (Aero ${st.aero}%, Agresividad ${st.aggro}%, ERS ${st.ers}%) | Radio Max favorita: ${selectedRadioClip.title}`;
         postToSheets('dia13_setup_radio_f1', 'Configurador Monoplaza & Team Radio Max', answerText);
-        document.getElementById('setupSaveFeedback').textContent = '✓ ¡Configuración de monoplaza guardada!';
+        document.getElementById('setupSaveFeedback').textContent = 'âœ“ Â¡ConfiguraciÃ³n de monoplaza guardada!';
       });
 
       applyDriverTheme('verstappen');
