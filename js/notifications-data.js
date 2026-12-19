@@ -38,7 +38,7 @@ window.CALENDAR_NOTIFICATIONS = [
     id: 'notif-2026-12-20-dia20',
     category: 'dia',
     title: 'Brunch de Domingo & «The Manu Times» (Día 20) 🥞🗞️',
-    message: 'Pensé en una mañana bonita y sin afán para ti: arma la torre de pancakes más alta que puedas, prepara tu bandeja de desayuno ideal y toma el mando de la redacción para crear tu propia portada de «The Manu Times».',
+    message: 'Pensé en una mañana bonita y sin afán para ti: arma la torre de pancakes más alta que puedas, prepara tu bandeja de desayuno ideal y edita tu propia portada de «The Manu Times» — hasta con foto tuya, Edición Cómplice y opción de subirla a nuestro Instagram.',
     link: 'dias/dia-20.html',
     linkText: 'Abrir el Brunch →',
     highlightDay: '20'
@@ -47,7 +47,7 @@ window.CALENDAR_NOTIFICATIONS = [
     id: 'notif-2026-12-19-fluidez-arcos',
     category: 'mejora',
     title: 'Tu calendario ahora se siente más fluido y mágico 🟣⚡',
-    message: 'Pulí cada detalle para que recorrerlo sea un gusto: en Gojo los días que ya respondiste despiertan el Púrpura Vacío (y en Thor se bañan en oro asgardiano), cada pista guardada celebra con chispas, y ahora puedes pasar de un día a otro suavemente mientras el calendario recuerda exactamente dónde ibas.',
+    message: 'Pulí cada detalle para que recorrerlo sea un gusto: en Gojo los días que ya respondiste despiertan el Púrpura Vacío (y en Thor se bañan en oro asgardiano), tu Cuponera ya viste también los colores de Thor y trae botón directo de WhatsApp, y el calendario recuerda exactamente dónde ibas.',
     link: 'index.html?calendario=1',
     linkText: 'Ver cómo quedó →'
   },

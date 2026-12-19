@@ -150,6 +150,19 @@
   let currentModalBlob = null;
   let currentModalDataUrl = '';
   let currentModalFilename = 'cupon-infinito.png';
+  let currentModalShareText = '¡Hola Pedro! Vengo a canjear este cupón 🎟️✨';
+
+  function isThorThemeActive() {
+    if (document.body?.dataset?.indexTheme === 'thor' || document.documentElement?.dataset?.indexTheme === 'thor') {
+      return true;
+    }
+    try { return localStorage.getItem('manu_active_theme_id_v1') === 'thor'; } catch { return false; }
+  }
+
+  function openWhatsAppRedeem(text) {
+    const url = `https://wa.me/?text=${encodeURIComponent(text || currentModalShareText)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
 
   function ensureSharedImageModal() {
     if (sharedModalReady && document.getElementById('cpnImageModal')) return;
@@ -160,10 +173,11 @@
           <div class="coupon-modal-card">
             <img id="cpnModalImg" class="coupon-modal-preview-img" alt="Cupón oficial para descargar" />
             <p class="coupon-modal-hint">
-              Si estás en celular o dentro de WhatsApp, también puedes mantener presionada la imagen para guardarla o enviarla directo.
+              Si estás en celular, puedes guardar la imagen o enviarla directo a Pedro por WhatsApp para canjearlo.
             </p>
             <div class="coupon-modal-actions">
               <button type="button" class="modal-primary-btn" id="cpnModalDownloadBtn">⬇️ Guardar / Compartir PNG</button>
+              <button type="button" class="modal-primary-btn" id="cpnModalWaBtn" style="background:linear-gradient(135deg,rgba(34,197,94,0.28),rgba(16,185,129,0.34));border-color:rgba(74,222,128,0.55);color:#dcfce7;">💬 Canjear por WhatsApp</button>
               <button type="button" class="modal-close-btn" id="cpnModalCloseBtn">Cerrar</button>
             </div>
           </div>
@@ -174,6 +188,7 @@
 
     const imageModal = document.getElementById('cpnImageModal');
     const modalDownloadBtn = document.getElementById('cpnModalDownloadBtn');
+    const modalWaBtn = document.getElementById('cpnModalWaBtn');
     const modalCloseBtn = document.getElementById('cpnModalCloseBtn');
 
     if (!sharedModalReady) {
@@ -182,6 +197,10 @@
         if (e.target === imageModal) imageModal.classList.remove('open');
       });
 
+      if (modalWaBtn) {
+        modalWaBtn.addEventListener('click', () => openWhatsAppRedeem(currentModalShareText));
+      }
+
       modalDownloadBtn.addEventListener('click', async () => {
         if (currentModalBlob && navigator.canShare && navigator.share) {
           try {
@@ -189,8 +208,8 @@
             if (navigator.canShare({ files: [file] })) {
               await navigator.share({
                 files: [file],
-                title: 'Cupón Oficial del Infinito ∞',
-                text: '¡Vengo a cobrar este cupón! ∞'
+                title: isThorThemeActive() ? 'Cupón Oficial de Asgard ⚡' : 'Cupón Oficial del Infinito ∞',
+                text: currentModalShareText
               });
               return;
             }
@@ -250,55 +269,69 @@
       notifyCouponSheet('Descargado para Canje', coupon, indexNumber);
     }
 
+    const isThor = isThorThemeActive();
+    const numStr = String(indexNumber).padStart(2, '0');
+    currentModalShareText = `¡Hola Pedro! Quiero canjear mi Cupón #${numStr}: «${coupon.title}» 🎟️${isThor ? '⚡' : '∞'}`;
+
     const canvas = document.createElement('canvas');
     canvas.width = 900;
     canvas.height = 520;
     const ctx = canvas.getContext('2d');
 
     const bg = ctx.createLinearGradient(0, 0, 900, 520);
-    bg.addColorStop(0, '#050918');
-    bg.addColorStop(0.5, '#101938');
-    bg.addColorStop(1, '#221042');
+    if (isThor) {
+      bg.addColorStop(0, '#040a1a');
+      bg.addColorStop(0.5, '#0c1b3a');
+      bg.addColorStop(1, '#26180d');
+    } else {
+      bg.addColorStop(0, '#050918');
+      bg.addColorStop(0.5, '#101938');
+      bg.addColorStop(1, '#221042');
+    }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 900, 520);
 
     const glow1 = ctx.createRadialGradient(140, 100, 10, 140, 100, 260);
-    glow1.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+    glow1.addColorStop(0, isThor ? 'rgba(96, 165, 250, 0.28)' : 'rgba(56, 189, 248, 0.24)');
     glow1.addColorStop(1, 'rgba(56, 189, 248, 0)');
     ctx.fillStyle = glow1;
     ctx.fillRect(0, 0, 900, 520);
 
     const glow2 = ctx.createRadialGradient(780, 420, 10, 780, 420, 280);
-    glow2.addColorStop(0, 'rgba(192, 132, 252, 0.25)');
+    glow2.addColorStop(0, isThor ? 'rgba(250, 204, 21, 0.26)' : 'rgba(192, 132, 252, 0.25)');
     glow2.addColorStop(1, 'rgba(192, 132, 252, 0)');
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, 900, 520);
 
-    ctx.strokeStyle = '#38bdf8';
+    ctx.strokeStyle = isThor ? '#facc15' : '#38bdf8';
     ctx.lineWidth = 4;
     roundRect(ctx, 24, 24, 852, 472, 28);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(216, 180, 254, 0.45)';
+    ctx.strokeStyle = isThor ? 'rgba(147, 197, 253, 0.45)' : 'rgba(216, 180, 254, 0.45)';
     ctx.lineWidth = 1.5;
     roundRect(ctx, 38, 38, 824, 444, 20);
     ctx.stroke();
 
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = isThor ? '#fde047' : '#38bdf8';
     ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(`CUPÓN OFICIAL DEL INFINITO ∞  •  N° ${String(indexNumber).padStart(2, '0')}`, 68, 84);
+    ctx.fillText(
+      isThor ? `CUPÓN OFICIAL DE ASGARD ⚡  •  N° ${numStr}` : `CUPÓN OFICIAL DEL INFINITO ∞  •  N° ${numStr}`,
+      68,
+      84
+    );
 
-    ctx.fillStyle = '#d8b4fe';
+    ctx.fillStyle = isThor ? '#93c5fd' : '#d8b4fe';
     ctx.textAlign = 'right';
     ctx.fillText((coupon.cat || 'RECOMPENSA').toUpperCase(), 832, 84);
 
     ctx.beginPath();
     ctx.arc(145, 225, 64, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+    ctx.fillStyle = isThor ? 'rgba(250, 204, 21, 0.14)' : 'rgba(56, 189, 248, 0.14)';
     ctx.fill();
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#38bdf8';
+    ctx.strokeStyle = isThor ? '#facc15' : '#38bdf8';
     ctx.stroke();
 
     ctx.font = '64px serif';
@@ -314,11 +347,11 @@
 
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '400 22px "Plus Jakarta Sans", sans-serif';
-    wrapCanvasText(ctx, coupon.desc || 'Cupón oficial desbloqueado en el Calendario del Infinito.', 240, 265, 590, 31);
+    wrapCanvasText(ctx, coupon.desc || 'Cupón oficial desbloqueado en el Calendario para Manu.', 240, 265, 590, 31);
 
     ctx.save();
     ctx.setLineDash([10, 8]);
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.strokeStyle = isThor ? 'rgba(250, 204, 21, 0.42)' : 'rgba(148, 163, 184, 0.45)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(68, 395);
@@ -326,7 +359,7 @@
     ctx.stroke();
     ctx.restore();
 
-    ctx.fillStyle = '#7dd3fc';
+    ctx.fillStyle = isThor ? '#fde047' : '#7dd3fc';
     ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('VÁLIDO PARA: MANU', 68, 442);
@@ -336,10 +369,10 @@
     ctx.textAlign = 'center';
     ctx.fillText(`DESBLOQUEADO: ${String(unlockedLabel || 'HOY').toUpperCase()}`, 450, 442);
 
-    ctx.fillStyle = '#e9d5ff';
+    ctx.fillStyle = isThor ? '#93c5fd' : '#e9d5ff';
     ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText('EMISOR: PEDRO ∞', 832, 442);
+    ctx.fillText(isThor ? 'EMISOR: PEDRO ⚡' : 'EMISOR: PEDRO ∞', 832, 442);
 
     const imageModal = document.getElementById('cpnImageModal');
     const modalImg = document.getElementById('cpnModalImg');
@@ -545,12 +578,49 @@
         color: #e2e8f0;
       }
       .gcpn-btn-copy {
-        grid-column: 1 / -1;
         background: rgba(56, 189, 248, 0.09);
         border-color: rgba(56, 189, 248, 0.28);
         color: #bae6fd;
         padding: 7px 10px;
         font-size: 0.74rem;
+      }
+      .gcpn-btn-wa {
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(16, 185, 129, 0.26));
+        border-color: rgba(74, 222, 128, 0.44);
+        color: #dcfce7;
+        padding: 7px 10px;
+        font-size: 0.74rem;
+      }
+      .gcpn-btn-wa:hover {
+        border-color: #86efac;
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.34), rgba(16, 185, 129, 0.36));
+      }
+      /* Adaptación visual Asgard cuando el tema activo es Thor */
+      body[data-index-theme="thor"] .gcpn-shell {
+        background: linear-gradient(155deg, rgba(8, 16, 36, 0.98), rgba(26, 18, 14, 0.98));
+        border-color: rgba(250, 204, 21, 0.45);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 42px rgba(250, 204, 21, 0.14);
+        scrollbar-color: rgba(250, 204, 21, 0.5) rgba(6, 10, 24, 0.6);
+      }
+      body[data-index-theme="thor"] .gcpn-shell::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #facc15, #2563eb);
+      }
+      body[data-index-theme="thor"] .gcpn-progress-fill {
+        background: linear-gradient(90deg, #2563eb, #f59e0b, #fde047);
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.48);
+      }
+      body[data-index-theme="thor"] .gcpn-filter-btn.active {
+        border-color: #facc15;
+        background: linear-gradient(135deg, rgba(250, 204, 21, 0.26), rgba(37, 99, 235, 0.26));
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.26);
+      }
+      body[data-index-theme="thor"] .gcpn-search:focus { border-color: #facc15; }
+      body[data-index-theme="thor"] .gcpn-btn:not(.gcpn-btn-secondary):not(.gcpn-btn-wa) {
+        border-color: rgba(250, 204, 21, 0.46);
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(37, 99, 235, 0.24));
+      }
+      body[data-index-theme="thor"] .gcpn-btn:not(.gcpn-btn-secondary):not(.gcpn-btn-wa):hover {
+        border-color: #fde047;
       }
       @media (max-width: 600px) {
         .gcpn-shell { padding: 16px; border-radius: 20px; }
@@ -632,7 +702,8 @@
             <div class="gcpn-actions-row">
               <button type="button" class="gcpn-btn gcpn-btn-secondary global-cpn-view-btn" data-fidx="${idx}">👁️ Ver boleto</button>
               <button type="button" class="gcpn-btn global-cpn-dl-btn" data-fidx="${idx}">⬇️ Descargar</button>
-              <button type="button" class="gcpn-btn gcpn-btn-copy global-cpn-copy-btn" data-fidx="${idx}">📋 Copiar mensaje para canjear</button>
+              <button type="button" class="gcpn-btn gcpn-btn-copy global-cpn-copy-btn" data-fidx="${idx}">📋 Copiar texto</button>
+              <button type="button" class="gcpn-btn gcpn-btn-wa global-cpn-wa-btn" data-fidx="${idx}">💬 WhatsApp</button>
             </div>
           </div>
         </article>
@@ -679,15 +750,26 @@
       btn.addEventListener('click', async () => {
         const item = filtered[Number(btn.dataset.fidx)];
         const num = item.numero || '';
-        const msg = `¡Hola Pedro! Quiero canjear mi Cupón ${num}: ${item.titulo} 🎟️∞`;
+        const sym = isThorThemeActive() ? '⚡' : '∞';
+        const msg = `¡Hola Pedro! Quiero canjear mi Cupón ${num}: «${item.titulo}» 🎟️${sym}`;
         try {
           await navigator.clipboard.writeText(msg);
           const prev = btn.textContent;
-          btn.textContent = '✓ ¡Mensaje copiado! Pégalo en WhatsApp';
+          btn.textContent = '✓ ¡Copiado!';
           setTimeout(() => { btn.textContent = prev; }, 2200);
         } catch {
           btn.textContent = msg;
         }
+      });
+    });
+
+    listEl.querySelectorAll('.global-cpn-wa-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = filtered[Number(btn.dataset.fidx)];
+        const num = item.numero || '';
+        const sym = isThorThemeActive() ? '⚡' : '∞';
+        const msg = `¡Hola Pedro! Quiero canjear mi Cupón ${num}: «${item.titulo}» 🎟️${sym}`;
+        openWhatsAppRedeem(msg);
       });
     });
   }
@@ -714,7 +796,7 @@
         <div class="gcpn-shell">
           <div class="gcpn-header">
             <div style="flex:1; min-width:230px;">
-              <span style="display:inline-block;font-size:0.74rem;letter-spacing:0.15em;text-transform:uppercase;color:#38bdf8;font-weight:700;">Cuponera Oficial del Infinito ∞</span>
+              <span id="globalCpnEyebrow" style="display:inline-block;font-size:0.74rem;letter-spacing:0.15em;text-transform:uppercase;color:#38bdf8;font-weight:700;">Cuponera Oficial del Infinito ∞</span>
               <h2 style="margin:4px 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.55rem;color:#fff;">🎟️ Cuponera de Manu</h2>
               <p id="globalCpnSummary" style="margin:0;font-size:0.88rem;color:#cbd5e1;">Sincronizando tu Cuponera del Infinito...</p>
               <div class="gcpn-progress-wrap">
@@ -762,6 +844,18 @@
     }
 
     modal.style.display = 'flex';
+    const isThor = isThorThemeActive();
+    const eyebrowEl = document.getElementById('globalCpnEyebrow');
+    if (eyebrowEl) {
+      eyebrowEl.textContent = isThor ? 'Cuponera Oficial de Asgard ⚡' : 'Cuponera Oficial del Infinito ∞';
+      eyebrowEl.style.color = isThor ? '#fde047' : '#38bdf8';
+    }
+    const refreshBtnEl = document.getElementById('globalCpnRefreshBtn');
+    if (refreshBtnEl) {
+      refreshBtnEl.style.borderColor = isThor ? 'rgba(250,204,21,0.45)' : 'rgba(56,189,248,0.4)';
+      refreshBtnEl.style.background = isThor ? 'rgba(250,204,21,0.14)' : 'rgba(56,189,248,0.14)';
+      refreshBtnEl.style.color = isThor ? '#fef08a' : '#7dd3fc';
+    }
     const summaryEl = document.getElementById('globalCpnSummary');
     const listEl = document.getElementById('globalCpnList');
     const filtersEl = document.getElementById('globalCpnFilters');

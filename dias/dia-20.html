@@ -754,6 +754,10 @@
         <a href="#sec-bandeja" class="d20-seal-pill" data-seal="bandeja">🥐 Bandeja Ideal</a>
         <a href="#sec-times" class="d20-seal-pill" data-seal="times">🗞️ The Manu Times</a>
       </div>
+      <div id="d20SecretNote" style="display:none;margin-top:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(190,24,93,0.14));border:1px solid rgba(251,191,36,0.42);font-size:0.86rem;line-height:1.6;color:#fef3c7;">
+        <strong style="display:block;font-size:0.74rem;letter-spacing:1.6px;text-transform:uppercase;color:#fde68a;margin-bottom:4px;">✦ Nota escondida de domingo (3 / 3 sellos)</strong>
+        «Que nunca te falten mañanas tranquilas, un buen café en la mesa y el espacio para escribir las noticias que de verdad valen la pena. Feliz domingo, editora en jefe ☀️🥐 — Pedro»
+      </div>
     </nav>
 
     <!-- ===================================================================
@@ -903,7 +907,10 @@
               <button type="button" class="d20-btn-ghost" data-photo="studio">🎙️ Cabina de Radio</button>
               <button type="button" class="d20-btn-ghost" data-photo="press">📸 Crónica Urbana</button>
               <button type="button" class="d20-btn-ghost" data-photo="cozy">🥐 Rincón de Café</button>
+              <button type="button" class="d20-btn-ghost" id="d20UploadPhotoBtn">🖼️ Usar foto de mi galería</button>
+              <button type="button" class="d20-btn-ghost" id="d20ClearPhotoBtn" style="display:none;">✕ Quitar foto</button>
             </div>
+            <input type="file" id="d20PhotoFileInput" accept="image/*" style="display:none;" />
           </div>
 
           <div class="d20-field">
@@ -916,6 +923,7 @@
               value="DECLARAN DOMINGO OFICIAL DE CERO AFANES Y BRUNCH"
             />
             <div class="d20-choices-row" style="margin-top:8px;" id="d20TimesHeadlinePresets">
+              <button type="button" class="d20-btn-ghost" id="d20CompliceBtn" style="border-color:rgba(251,191,36,0.65);color:#fef08a;">🎲 Edición Cómplice</button>
               <button type="button" class="d20-btn-ghost" data-headline="DECLARAN DOMINGO OFICIAL DE CERO AFANES Y BRUNCH">🥞 Brunch Oficial</button>
               <button type="button" class="d20-btn-ghost" data-headline="COMUNICADORA SOCIAL CONQUISTA EL DOMINGO CON CAFÉ">🎙️ Redacción</button>
               <button type="button" class="d20-btn-ghost" data-headline="EXCLUSIVA: EL ARTE DE DISFRUTAR SIN MIRAR EL RELOJ">☀️ Sin Reloj</button>
@@ -969,6 +977,7 @@
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
             <button type="button" class="d20-btn-primary" id="d20DownloadTimesBtn">📥 Descargar Portada HD</button>
+            <button type="button" class="d20-btn-ghost" id="d20UploadInstaBtn" style="border-color:rgba(56,189,248,0.55);color:#bae6fd;padding:11px 16px;">☁️ Publicar en nuestro Instagram</button>
           </div>
           <div class="d20-status" id="d20TimesStatus"></div>
         </div>
@@ -985,7 +994,7 @@
   <script defer src="../js/particles.js?v=6"></script>
   <script defer src="../js/index-themes.js?v=10"></script>
   <script defer src="../js/story-vault.js?v=5"></script>
-  <script defer src="../js/coupons-panel.js?v=3"></script>
+  <script defer src="../js/coupons-panel.js?v=4"></script>
   <script defer src="../js/itadori-feedback.js"></script>
 
   <script>
@@ -1009,6 +1018,8 @@
         document.querySelectorAll('.d20-seal-pill[data-seal]').forEach((el) => {
           el.classList.toggle('d20-done', brunchSeals.has(el.dataset.seal));
         });
+        const secretEl = document.getElementById('d20SecretNote');
+        if (secretEl) secretEl.style.display = brunchSeals.size >= 3 ? 'block' : 'none';
       }
 
       function markSeal(id) {
@@ -2657,13 +2668,30 @@
         return lines;
       }
 
+      let customEditorialImg = null;
+
       function drawEditorialPhoto(ctx, x, y, w, h, scene, theme) {
         ctx.save();
         ctx.beginPath();
         ctx.rect(x, y, w, h);
         ctx.clip();
 
-        if (scene === 'terrace') {
+        if (scene === 'custom' && customEditorialImg) {
+          const iw = customEditorialImg.naturalWidth || customEditorialImg.width || 1;
+          const ih = customEditorialImg.naturalHeight || customEditorialImg.height || 1;
+          const scale = Math.max(w / iw, h / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          const dx = x + (w - dw) * 0.5;
+          const dy = y + (h - dh) * 0.5;
+          ctx.drawImage(customEditorialImg, dx, dy, dw, dh);
+          // Sutil veladura editorial cálida para integrar la foto al papel
+          const tint = ctx.createLinearGradient(x, y, x, y + h);
+          tint.addColorStop(0, 'rgba(254, 243, 199, 0.06)');
+          tint.addColorStop(1, 'rgba(20, 14, 10, 0.22)');
+          ctx.fillStyle = tint;
+          ctx.fillRect(x, y, w, h);
+        } else if (scene === 'terrace') {
           const sky = ctx.createLinearGradient(x, y, x, y + h);
           sky.addColorStop(0, '#1e3a5f');
           sky.addColorStop(0.5, '#f59e0b');
@@ -3027,6 +3055,7 @@
 
         // Pie de foto
         const captionMap = {
+          custom: 'Fotografía exclusiva de la Editora en Jefe • Edición Dominical de The Manu Times.',
           terrace: 'Terraza soleada y brunch de domingo • Archivo fotográfico de The Manu Times.',
           studio: 'Cabina dominical de Comunicación Social • Redacción Especial en vivo.',
           press: 'Amanecer urbano captado en crónica matutina • Edición de Diciembre.',
@@ -3285,6 +3314,107 @@
         updateTimesPreview();
       });
 
+      const COMPLICE_EDITIONS = [
+        {
+          headline: 'SATORU GOJO DECLARA QUE ESTE CAFÉ TIENE SABOR INFINITO',
+          subhead: 'Testigos afirman que el desayuno dominical superó cualquier Expansión de Dominio.',
+          breaking: 'Redacción Especial — Entre aroma a café recién hecho y lirios blancos en la mesa, fuentes cercanas confirman que Manu tomó el control de la mañana sin permitir un solo afán.',
+          photo: 'cozy',
+          stamp: 'coffee'
+        },
+        {
+          headline: 'POLE POSITION EN DOMINGO: MAX VERSTAPPEN APRUEBA EL BRUNCH',
+          subhead: '«Simply lovely», habría declarado por radio al ver la torre de pancakes sin derribarse.',
+          breaking: 'Circuito de Terraza — Con parada en boxes de 1.9 segundos para servir café caliente, la redacción dominical se lleva la vuelta rápida y la mejor mesa del fin de semana.',
+          photo: 'terrace',
+          stamp: 'collector'
+        },
+        {
+          headline: 'EXCLUSIVA: LIRIOS, MICRÓFONO ABIERTO Y PORTADA DE COLECCIÓN',
+          subhead: 'Comunicación Social en su mejor versión: historias con alma, buen café y mirada aguda.',
+          breaking: 'Sala de Redacción — La editora en jefe cierra la edición del 20 de diciembre recordando que las mejores crónicas empiezan con una pausa bonita y buena música de fondo.',
+          photo: 'studio',
+          stamp: 'press'
+        },
+        {
+          headline: 'EL IMPALA 67 ESTACIONA FRENTE A LA CAFETERÍA POR UN WAFFLE',
+          subhead: 'Hasta los cazadores de Supernatural hacen tregua cuando huele a pan recién horneado.',
+          breaking: 'Edición de Carretera — Con rock clásico sonando suave y cero casos urgentes en la agenda, el domingo queda oficialmente reservado para recargar energía y reír un rato.',
+          photo: 'press',
+          stamp: 'coffee'
+        },
+        {
+          headline: 'ASGARD REPORTA CIELO DESPEJADO Y BRUNCH DIGNO DEL MJÖLNIR',
+          subhead: 'Thor confirmó que ni con el Bifrost se consigue un café mejor que el de esta mañana.',
+          breaking: 'Crónica Celestial — Los rayos descansan hoy mientras el sol entra por la ventana. Recomendación editorial: disfrutar el día entero sin mirar el reloj ni una vez.',
+          photo: 'terrace',
+          stamp: 'collector'
+        }
+      ];
+      let compliceIdx = 0;
+
+      document.getElementById('d20CompliceBtn')?.addEventListener('click', () => {
+        const ed = COMPLICE_EDITIONS[compliceIdx % COMPLICE_EDITIONS.length];
+        compliceIdx++;
+        headlineInput.value = ed.headline;
+        subheadInput.value = ed.subhead;
+        breakingInput.value = ed.breaking;
+        timesState.headline = ed.headline;
+        timesState.subhead = ed.subhead;
+        timesState.breaking = ed.breaking;
+        if (!customEditorialImg) {
+          timesState.photo = ed.photo;
+          document.querySelectorAll('#d20TimesPhotoRow [data-photo]').forEach((b) => {
+            b.classList.toggle('d20-active', b.dataset.photo === ed.photo);
+          });
+        }
+        timesState.stamp = ed.stamp;
+        document.querySelectorAll('#d20TimesStampRow [data-stamp]').forEach((b) => {
+          b.classList.toggle('d20-active', b.dataset.stamp === ed.stamp);
+        });
+        playSoftSfx('stamp');
+        updateTimesPreview();
+        timesStatusEl.textContent = '🎲 ¡Edición Cómplice cargada en primera plana! Puedes editar lo que quieras ✨';
+      });
+
+      const photoFileInput = document.getElementById('d20PhotoFileInput');
+      const uploadPhotoBtn = document.getElementById('d20UploadPhotoBtn');
+      const clearPhotoBtn = document.getElementById('d20ClearPhotoBtn');
+
+      uploadPhotoBtn?.addEventListener('click', () => photoFileInput && photoFileInput.click());
+      photoFileInput?.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            customEditorialImg = img;
+            timesState.photo = 'custom';
+            document.querySelectorAll('#d20TimesPhotoRow button').forEach((b) => b.classList.remove('d20-active'));
+            uploadPhotoBtn.classList.add('d20-active');
+            if (clearPhotoBtn) clearPhotoBtn.style.display = 'inline-flex';
+            playSoftSfx('celebrate');
+            updateTimesPreview();
+            timesStatusEl.textContent = '📸 ¡Tu foto ya está en primera plana de The Manu Times! ✨';
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      clearPhotoBtn?.addEventListener('click', () => {
+        customEditorialImg = null;
+        if (photoFileInput) photoFileInput.value = '';
+        timesState.photo = 'terrace';
+        clearPhotoBtn.style.display = 'none';
+        document.querySelectorAll('#d20TimesPhotoRow button').forEach((b) => {
+          b.classList.toggle('d20-active', b.dataset.photo === 'terrace');
+        });
+        playSoftSfx('tap');
+        updateTimesPreview();
+      });
+
       document.getElementById('d20DownloadTimesBtn').addEventListener('click', () => {
         const hd = document.createElement('canvas');
         hd.width = 900;
@@ -3297,6 +3427,63 @@
         playSoftSfx('celebrate');
         markSeal('times');
         timesStatusEl.textContent = '✓ Portada «The Manu Times» guardada en tu dispositivo 🗞️✨';
+      });
+
+      const uploadInstaBtn = document.getElementById('d20UploadInstaBtn');
+      uploadInstaBtn?.addEventListener('click', async () => {
+        const prevLabel = uploadInstaBtn.textContent;
+        uploadInstaBtn.disabled = true;
+        uploadInstaBtn.textContent = '☁️ Publicando portada…';
+        timesStatusEl.textContent = 'Preparando tu portada de colección para nuestro Instagram…';
+
+        if (window.__MANU_TEST_MODE__ === true) {
+          setTimeout(() => {
+            uploadInstaBtn.disabled = false;
+            uploadInstaBtn.textContent = prevLabel;
+            markSeal('times');
+            timesStatusEl.textContent = '🛡️ Modo Dev: subida simulada (no se envió a Drive ni a Instagram).';
+          }, 600);
+          return;
+        }
+
+        try {
+          const hd = document.createElement('canvas');
+          hd.width = 900;
+          hd.height = 1200;
+          renderTimesEdition(hd, 900, 1200);
+          const dataUrl = hd.toDataURL('image/jpeg', 0.88);
+          const rawBase64 = dataUrl.split(',')[1] || '';
+          const apiUrl = typeof CLOUD_API_URL !== 'undefined'
+            ? CLOUD_API_URL
+            : 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
+
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'uploadInstaPost',
+              base64: rawBase64,
+              mimeType: 'image/jpeg',
+              fileName: `the-manu-times-dia20-${Date.now()}.jpg`,
+              caption: `🗞️ «${timesState.headline || 'The Manu Times'}» — Edición Dominical del Día 20 ✨`,
+              location: 'Redacción The Manu Times • Día 20',
+              author: 'Manu'
+            })
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            playSoftSfx('celebrate');
+            markSeal('times');
+            timesStatusEl.textContent = '✓ ¡Tu portada ya quedó guardada en Drive y publicada en nuestro Instagram (Día 4)! 📸🗞️';
+          } else {
+            throw new Error((data && data.error) || 'No se pudo completar la publicación');
+          }
+        } catch (err) {
+          timesStatusEl.textContent = 'No se pudo subir en este momento, pero puedes descargarla en HD sin problema ✨';
+        } finally {
+          uploadInstaBtn.disabled = false;
+          uploadInstaBtn.textContent = prevLabel;
+        }
       });
 
       // =========================================================================

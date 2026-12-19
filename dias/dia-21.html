@@ -1260,6 +1260,10 @@
         <a href="#sec-directora" class="d21-seal-pill" data-seal="directora">🎞️ Directora</a>
         <a href="#sec-miniatura" class="d21-seal-pill" data-seal="miniatura">🖼️ Miniatura HD</a>
       </div>
+      <div id="d21SecretNote" style="display:none;margin-top:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(56,189,248,0.16),rgba(244,63,94,0.14));border:1px solid rgba(56,189,248,0.42);font-size:0.86rem;line-height:1.6;color:#e0f2fe;">
+        <strong style="display:block;font-size:0.74rem;letter-spacing:1.6px;text-transform:uppercase;color:#7dd3fc;margin-bottom:4px;">✦ Nota de camerino (3 / 3 sellos)</strong>
+        «Gracias por asomarte detrás del telón conmigo. Ver tu mirada creativa elegir colores, ritmo y detalles me recuerda por qué disfruto tanto construir cosas bonitas desde cero 🎬✨ — Pedro»
+      </div>
     </nav>
 
     <!-- ===================================================================
@@ -1383,6 +1387,31 @@
         La videoteca está conectada en silencio y lista para mostrar los próximos episodios animados en cuanto se publiquen en el canal. Mientras tanto, puedes disfrutar la cortinilla y el estreno de arriba.
       </div>
       <div class="d21-status" id="d21YoutubeStatus"></div>
+
+      <!-- TARJETAS REALES DE BACKSTAGE DEL CALENDARIO -->
+      <div style="margin-top:24px;padding-top:20px;border-top:1px solid rgba(148,163,184,0.18);" data-no-gojo="1">
+        <div style="font-size:0.74rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#7dd3fc;margin-bottom:10px;">
+          🎞️ Secretos detrás de cámaras de este calendario (toca cada tarjeta)
+        </div>
+        <div id="d21BackstageFacts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+          <button type="button" class="d21-btn-ghost d21-fact-card" style="text-align:left;padding:13px 14px;border-radius:16px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;" data-fact="Las 4 emisoras del Día 6 corren sobre un reloj real continuo: según el minuto exacto en que entres, caes en medio de la canción o justo cuando habla PedroDJ en cabina.">
+            <strong style="color:#fff;font-size:0.84rem;">📻 La madrugada de PedroDJ</strong>
+            <span style="font-size:0.76rem;color:#94a3b8;">Toca para ver el dato oculto ✦</span>
+          </button>
+          <button type="button" class="d21-btn-ghost d21-fact-card" style="text-align:left;padding:13px 14px;border-radius:16px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;" data-fact="Para el Día 15 se reunieron los 28 retratos uno por uno y cada escena del Búnker pausa automáticamente la música de fondo para que solo escuches a Dean, Sam y Castiel.">
+            <strong style="color:#fff;font-size:0.84rem;">🔥 El Búnker de 28 retratos</strong>
+            <span style="font-size:0.76rem;color:#94a3b8;">Toca para ver el dato oculto ✦</span>
+          </button>
+          <button type="button" class="d21-btn-ghost d21-fact-card" style="text-align:left;padding:13px 14px;border-radius:16px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;" data-fact="Si tocas la pantalla varias veces seguidas en el calendario, aparecen Gojo o Thor Chibi con 200 frases escritas una por una (100 cada uno) para que casi nunca se repitan.">
+            <strong style="color:#fff;font-size:0.84rem;">⚡ 200 frases escondidas</strong>
+            <span style="font-size:0.76rem;color:#94a3b8;">Toca para ver el dato oculto ✦</span>
+          </button>
+          <button type="button" class="d21-btn-ghost d21-fact-card" style="text-align:left;padding:13px 14px;border-radius:16px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;" data-fact="Cada respuesta que guardas al final de un día despierta el Púrpura Vacío en Gojo (u oro en Thor) y construye un capítulo real de tu cuento personalizado del 24 de diciembre.">
+            <strong style="color:#fff;font-size:0.84rem;">📖 El secreto del Día 24</strong>
+            <span style="font-size:0.76rem;color:#94a3b8;">Toca para ver el dato oculto ✦</span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- ===================================================================
@@ -1412,6 +1441,12 @@
                 <strong>¡ACCIÓN!</strong>
                 <span id="d21ClapperSlateMeta">DIR. MANU • ESCENA 21 • TOMA 01</span>
               </div>
+            </div>
+            <div id="d21CreditsRoll" aria-hidden="true" style="position:absolute;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(4,7,18,0.82);text-align:center;padding:18px;pointer-events:none;">
+              <span style="font-size:0.68rem;letter-spacing:2.4px;text-transform:uppercase;color:#7dd3fc;font-weight:800;">✦ CRÉDITOS DE ESTUDIO ✦</span>
+              <strong id="d21CreditsTitle" style="font-family:var(--font-display,'Cinzel',serif);font-size:1.2rem;color:#fff;letter-spacing:1.2px;">DIRIGIDO POR MANU</strong>
+              <span id="d21CreditsMeta" style="font-size:0.78rem;color:#cbd5e1;">EDICIÓN CREATIVA • DÍA 21</span>
+              <span style="font-size:0.7rem;color:#fda4af;margin-top:4px;">PRODUCCIÓN ESPECIAL • CALENDARIO DEL INFINITO ∞</span>
             </div>
           </div>
 
@@ -1487,6 +1522,7 @@
             </div>
             <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
               <button type="button" class="d21-btn-primary" id="d21ClapperBtn">🎬 ¡Acción! Guardar dirección</button>
+              <button type="button" class="d21-btn-ghost" id="d21CreditsBtn">✨ Rodar créditos</button>
             </div>
             <div class="d21-status" id="d21DirectorStatus"></div>
           </div>
@@ -1580,7 +1616,7 @@
   <script defer src="../js/particles.js?v=6"></script>
   <script defer src="../js/index-themes.js?v=10"></script>
   <script defer src="../js/story-vault.js?v=5"></script>
-  <script defer src="../js/coupons-panel.js?v=3"></script>
+  <script defer src="../js/coupons-panel.js?v=4"></script>
   <script defer src="../js/itadori-feedback.js"></script>
 
   <script>
@@ -1632,6 +1668,8 @@
         document.querySelectorAll('.d21-seal-pill[data-seal]').forEach((el) => {
           el.classList.toggle('d21-done', studioSeals.has(el.dataset.seal));
         });
+        const secretEl = document.getElementById('d21SecretNote');
+        if (secretEl) secretEl.style.display = studioSeals.size >= 3 ? 'block' : 'none';
       }
 
       function markStudioSeal(id) {
@@ -2868,6 +2906,39 @@
             await window.saveGameResult('Día 21', 'Directora de Animación', summary, detail);
           } catch {}
         }
+      });
+
+      // Tarjetas interactivas de datos detrás de cámaras
+      document.querySelectorAll('#d21BackstageFacts .d21-fact-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const span = card.querySelector('span');
+          const fact = card.dataset.fact || '';
+          const opened = card.classList.toggle('d21-active');
+          if (span) {
+            span.textContent = opened ? fact : 'Toca para ver el dato oculto ✦';
+            span.style.color = opened ? '#e2e8f0' : '#94a3b8';
+            span.style.lineHeight = '1.5';
+          }
+          playSoftUiTone('pop');
+        });
+      });
+
+      // Botón «Rodar créditos de Directora» sobre el monitor
+      let creditsTimer = null;
+      document.getElementById('d21CreditsBtn')?.addEventListener('click', () => {
+        const roll = document.getElementById('d21CreditsRoll');
+        const cTitle = document.getElementById('d21CreditsTitle');
+        const cMeta = document.getElementById('d21CreditsMeta');
+        if (!roll) return;
+        const styleName = DIR_STYLE_NAMES[directorState.style] || 'Neón Motion';
+        const paceName = (DIR_PACE_CFG[directorState.pace] && DIR_PACE_CFG[directorState.pace].name) || 'Dinámico';
+        if (cTitle) cTitle.textContent = `DIRIGIDO POR MANU • ${directorState.caption || 'CAPÍTULO 21'}`;
+        if (cMeta) cMeta.textContent = `ESTÉTICA ${styleName.toUpperCase()}  •  RITMO ${paceName.toUpperCase()}`;
+        roll.style.display = 'flex';
+        directorState.burstPower = 1.0;
+        playSoftUiTone('celebrate');
+        clearTimeout(creditsTimer);
+        creditsTimer = setTimeout(() => { roll.style.display = 'none'; }, 3600);
       });
 
       // =========================================================================
