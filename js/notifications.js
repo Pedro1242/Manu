@@ -330,15 +330,19 @@
     const drawer = document.createElement('aside');
     drawer.id = 'notifDrawer';
     drawer.className = 'notif-drawer';
+    drawer.setAttribute('data-no-gojo', '1');
     drawer.setAttribute('role', 'dialog');
     drawer.setAttribute('aria-modal', 'true');
     drawer.setAttribute('aria-hidden', 'true');
     drawer.setAttribute('aria-label', 'Centro de novedades');
     drawer.innerHTML = `
       <div class="notif-drawer-header">
-        <div>
-          <span class="notif-drawer-eyebrow">Bitácora del Infinito ∞</span>
-          <h2 class="notif-drawer-title">Novedades y Cambios</h2>
+        <div class="notif-header-left">
+          <span class="notif-drawer-eyebrow" id="notifThemeEyebrow">Bitácora del Infinito ∞</span>
+          <div class="notif-title-row">
+            <h2 class="notif-drawer-title">Novedades y Cambios</h2>
+            <span class="notif-header-summary" id="notifHeaderSummary">Al día</span>
+          </div>
         </div>
         <button type="button" class="notif-close-btn" id="notifCloseBtn" aria-label="Cerrar">&times;</button>
       </div>
@@ -361,7 +365,15 @@
     document.body.appendChild(backdrop);
     document.body.appendChild(drawer);
 
+    const syncThemeCopy = () => {
+      const eyebrow = document.getElementById('notifThemeEyebrow');
+      if (!eyebrow) return;
+      const themeId = document.body?.dataset?.indexTheme || 'gojo';
+      eyebrow.textContent = themeId === 'thor' ? 'Crónicas de Asgard ⚡' : 'Bitácora del Infinito ∞';
+    };
+
     const openDrawer = () => {
+      syncThemeCopy();
       toast.classList.remove('visible');
       backdrop.classList.add('open');
       drawer.classList.add('open');
@@ -369,6 +381,14 @@
       document.body.style.overflow = 'hidden';
       renderNotificationList();
     };
+
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      new MutationObserver(syncThemeCopy).observe(document.body, {
+        attributes: true,
+        attributeFilter: ['data-index-theme']
+      });
+    }
+    syncThemeCopy();
 
     const closeDrawer = () => {
       backdrop.classList.remove('open');
@@ -403,12 +423,32 @@
     updateOrbVisibility();
   }
 
+  function getDateBucket(item) {
+    const parsed = getItemDateObj(item);
+    if (!parsed) return 'older';
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const itemStart = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()).getTime();
+    const diffDays = Math.round((todayStart - itemStart) / (1000 * 60 * 60 * 24));
+    if (diffDays <= 0) return 'today';
+    if (diffDays === 1) return 'yesterday';
+    return 'older';
+  }
+
   function renderNotificationList() {
     const container = document.getElementById('notifListContainer');
     if (!container) return;
 
     const readSet = getReadSet();
     const visibleItems = getVisibleNotifications();
+    const totalUnread = visibleItems.filter((item) => !readSet.has(item.id)).length;
+    const summaryEl = document.getElementById('notifHeaderSummary');
+    if (summaryEl) {
+      summaryEl.textContent = totalUnread > 0
+        ? `${totalUnread} sin leer`
+        : '✓ Todo al día';
+    }
+
     const filtered = visibleItems.filter((item) => {
       const isUnread = !readSet.has(item.id);
       if (activeFilter === 'unread') return isUnread;
@@ -426,77 +466,110 @@
       return;
     }
 
-    container.innerHTML = '';
+    const groups = [
+      { key: 'today', label: '✦ Hoy', items: [] },
+      { key: 'yesterday', label: '✦ Ayer', items: [] },
+      { key: 'older', label: '✦ Anteriores', items: [] }
+    ];
     filtered.forEach((item) => {
-      const isUnread = !readSet.has(item.id);
-      const cat = CATEGORY_LABELS[item.category] || CATEGORY_LABELS.mejora;
-      const safeHref = sanitizeLink(item.link);
-      const dateText = formatDisplayDate(item);
-      const hasAction = Boolean(item.action);
+      const b = getDateBucket(item);
+      const grp = groups.find((g) => g.key === b) || groups[2];
+      grp.items.push(item);
+    });
 
-      let actionMarkup = '<span></span>';
-      if (hasAction) {
-        actionMarkup = `<button type="button" class="notif-go-link" data-notif-action="${escapeHtml(item.action)}" data-notif-id="${escapeHtml(item.id)}">${escapeHtml(item.linkText || 'Abrir →')}</button>`;
-      } else if (safeHref) {
-        const versionedHref = typeof window.withSiteVersion === 'function' ? window.withSiteVersion(safeHref) : safeHref;
-        actionMarkup = `<a href="${escapeHtml(versionedHref)}" class="notif-go-link" data-notif-id="${escapeHtml(item.id)}">${escapeHtml(item.linkText || 'Ver ahora →')}</a>`;
-      }
+    container.innerHTML = '';
+    groups.forEach((grp) => {
+      if (grp.items.length === 0) return;
 
-      const card = document.createElement('article');
-      card.className = `notif-item ${isUnread ? 'unread' : ''}`;
-      card.innerHTML = `
-        <div class="notif-item-meta">
-          <span class="notif-cat-pill ${cat.cls}">${escapeHtml(cat.label)}</span>
-          <span class="notif-date-label">${escapeHtml(dateText)}</span>
-        </div>
-        <h3 class="notif-item-title">${escapeHtml(item.title)}</h3>
-        <p class="notif-item-msg">${escapeHtml(item.message)}</p>
-        <div class="notif-item-actions">
-          ${actionMarkup}
-          ${
-            isUnread
-              ? `<button type="button" class="notif-read-toggle" data-mark-id="${escapeHtml(item.id)}">Marcar leída</button>`
-              : '<span style="font-size:0.7rem; color:#64748b;">✓ Leída</span>'
-          }
+      const section = document.createElement('section');
+      section.className = 'notif-date-group';
+      section.innerHTML = `
+        <div class="notif-group-header">
+          <span class="notif-group-title">${grp.label}</span>
+          <span class="notif-group-count">${grp.items.length}</span>
+          <span class="notif-group-line"></span>
         </div>
       `;
 
-      const linkEl = card.querySelector('.notif-go-link');
-      if (linkEl) {
-        linkEl.addEventListener('click', (e) => {
-          markAsRead(item.id);
+      const grid = document.createElement('div');
+      grid.className = `notif-group-grid${grp.items.length === 1 ? ' single-item' : ''}`;
 
-          if (item.action === 'openCoupons') {
-            e.preventDefault();
-            if (window.__closeNotifDrawer) window.__closeNotifDrawer();
-            if (typeof window.openGlobalCouponsModal === 'function') {
-              window.openGlobalCouponsModal();
+      grp.items.forEach((item) => {
+        const isUnread = !readSet.has(item.id);
+        const cat = CATEGORY_LABELS[item.category] || CATEGORY_LABELS.mejora;
+        const safeHref = sanitizeLink(item.link);
+        const dateText = formatDisplayDate(item);
+        const hasAction = Boolean(item.action);
+
+        let actionMarkup = '<span></span>';
+        if (hasAction) {
+          actionMarkup = `<button type="button" class="notif-go-link" data-notif-action="${escapeHtml(item.action)}" data-notif-id="${escapeHtml(item.id)}">${escapeHtml(item.linkText || 'Abrir →')}</button>`;
+        } else if (safeHref) {
+          const versionedHref = typeof window.withSiteVersion === 'function' ? window.withSiteVersion(safeHref) : safeHref;
+          actionMarkup = `<a href="${escapeHtml(versionedHref)}" class="notif-go-link" data-notif-id="${escapeHtml(item.id)}">${escapeHtml(item.linkText || 'Ver ahora →')}</a>`;
+        }
+
+        const card = document.createElement('article');
+        card.className = `notif-item ${isUnread ? 'unread' : ''}`;
+        card.innerHTML = `
+          <div class="notif-item-body">
+            <div class="notif-item-meta">
+              <span class="notif-cat-pill ${cat.cls}">${escapeHtml(cat.label)}</span>
+              <span class="notif-date-label">${escapeHtml(dateText)}</span>
+            </div>
+            <h3 class="notif-item-title">${escapeHtml(item.title)}</h3>
+            <p class="notif-item-msg">${escapeHtml(item.message)}</p>
+          </div>
+          <div class="notif-item-actions">
+            ${actionMarkup}
+            ${
+              isUnread
+                ? `<button type="button" class="notif-read-toggle" data-mark-id="${escapeHtml(item.id)}">Marcar leída</button>`
+                : '<span style="font-size:0.7rem; color:#64748b;">✓ Leída</span>'
             }
-            return;
-          }
+          </div>
+        `;
 
-          // Evitar recargar index.html si ya estamos en el calendario (mantiene la música sonando)
-          const isSameCalendarLink =
-            safeHref === 'index.html?calendario=1' &&
-            Boolean(document.getElementById('calendarStage'));
+        const linkEl = card.querySelector('.notif-go-link');
+        if (linkEl) {
+          linkEl.addEventListener('click', (e) => {
+            markAsRead(item.id);
 
-          if (isSameCalendarLink) {
-            e.preventDefault();
-            const envStage = document.getElementById('envelopeStage');
-            const calStage = document.getElementById('calendarStage');
-            if (envStage) envStage.style.display = 'none';
-            if (calStage) calStage.classList.add('active');
-            if (window.__closeNotifDrawer) window.__closeNotifDrawer();
-          }
-        });
-      }
+            if (item.action === 'openCoupons') {
+              e.preventDefault();
+              if (window.__closeNotifDrawer) window.__closeNotifDrawer();
+              if (typeof window.openGlobalCouponsModal === 'function') {
+                window.openGlobalCouponsModal();
+              }
+              return;
+            }
 
-      const markBtn = card.querySelector('.notif-read-toggle');
-      if (markBtn) {
-        markBtn.addEventListener('click', () => markAsRead(item.id));
-      }
+            // Evitar recargar index.html si ya estamos en el calendario (mantiene la música sonando)
+            const isSameCalendarLink =
+              safeHref === 'index.html?calendario=1' &&
+              Boolean(document.getElementById('calendarStage'));
 
-      container.appendChild(card);
+            if (isSameCalendarLink) {
+              e.preventDefault();
+              const envStage = document.getElementById('envelopeStage');
+              const calStage = document.getElementById('calendarStage');
+              if (envStage) envStage.style.display = 'none';
+              if (calStage) calStage.classList.add('active');
+              if (window.__closeNotifDrawer) window.__closeNotifDrawer();
+            }
+          });
+        }
+
+        const markBtn = card.querySelector('.notif-read-toggle');
+        if (markBtn) {
+          markBtn.addEventListener('click', () => markAsRead(item.id));
+        }
+
+        grid.appendChild(card);
+      });
+
+      section.appendChild(grid);
+      container.appendChild(section);
     });
   }
 
