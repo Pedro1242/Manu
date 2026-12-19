@@ -10,7 +10,6 @@
 
   const isDevMode = () => window.__MANU_TEST_MODE__ === true;
   const getSavedKey = () => (isDevMode() ? 'manu_char_wish_dev_v1' : 'manu_char_wish_prod_v1');
-  const DISMISS_SESSION_KEY = 'manu_char_wish_dismissed_v1';
 
   const QUICK_IDEAS = [
     'Dean Winchester 🚗',
@@ -50,20 +49,6 @@
         answer,
         updatedAt: new Date().toISOString()
       }));
-    } catch {}
-  }
-
-  function wasDismissedThisSession() {
-    try {
-      return sessionStorage.getItem(DISMISS_SESSION_KEY) === '1';
-    } catch {
-      return false;
-    }
-  }
-
-  function markDismissedThisSession() {
-    try {
-      sessionStorage.setItem(DISMISS_SESSION_KEY, '1');
     } catch {}
   }
 
@@ -134,11 +119,10 @@
     }
   }
 
-  function closeModal(rememberDismiss = false) {
+  function closeModal() {
     if (!modalEl) return;
     modalEl.classList.remove('open');
     modalEl.setAttribute('aria-hidden', 'true');
-    if (rememberDismiss) markDismissedThisSession();
   }
 
   function escapeHtml(str) {
@@ -285,7 +269,6 @@
   async function maybeAutoPrompt() {
     if (autoCheckStarted) return;
     if (isAuthLocked() || !isCalendarVisible()) return;
-    if (wasDismissedThisSession()) return;
     if (getLocalAnswer()) return;
     // En Modo Dev no interrumpe automáticamente; se prueba desde el selector de personaje
     if (isDevMode()) return;
@@ -294,11 +277,11 @@
     const alreadyRemote = await checkRemoteAlreadyAnswered();
     if (alreadyRemote) return;
 
-    // Esperar un instante suave y comprobar que no haya otro modal abierto (notificaciones/cuponera/temas)
+    // Esperar un instante suave y comprobar que no haya otro modal abierto
     setTimeout(() => {
-      if (isAuthLocked() || !isCalendarVisible() || wasDismissedThisSession() || getLocalAnswer()) return;
+      if (isAuthLocked() || !isCalendarVisible() || getLocalAnswer()) return;
       const anyModalOpen = Boolean(document.querySelector(
-        '.notif-modal-backdrop.open, .coupons-modal-backdrop.open, .theme-modal-backdrop.open, .itadori-modal-backdrop.open'
+        '.notif-backdrop.open, .coupons-modal-backdrop.open, .theme-modal-backdrop.open, .itadori-modal-backdrop.open'
       ));
       if (!anyModalOpen) {
         openCharacterWishModal(false);
