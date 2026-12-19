@@ -62,6 +62,31 @@ window.CALENDAR_NOTIFICATIONS = [
     highlightDay: '15'
   },
   {
+    id: 'notif-2026-12-19-progreso-pasaporte',
+    category: 'mejora',
+    title: '¡Nuevo «Mi Progreso» y etiquetas en tu calendario! 🗺️✨',
+    message: 'Estrenamos tu Pasaporte del Infinito para ver tus pistas hacia El Libro del Infinito del 24, tu Cuponera VIP y saltar directo a cualquier actividad. Además, cada día abierto muestra su temática y transforma su marco al guardar tu pista.',
+    link: 'progreso.html',
+    linkText: 'Abrir Mi Progreso →'
+  },
+  {
+    id: 'notif-2026-12-19-dia6-radio-vivo',
+    category: 'mejora',
+    title: '¡Radio FM del Día 6 ahora 100 % en vivo + audio mejorado! 📻🔊',
+    message: 'Las 4 emisoras de PedroDJ ahora transmiten en vivo de forma continua con dial analógico FM (88–108 MHz) y consola estéreo renovada. También reforzamos el audio de las radios de Verstappen en el Día 13 y la música se pausa sola al reproducir videos.',
+    link: 'dias/dia-6.html',
+    linkText: 'Sintonizar Día 6 →',
+    highlightDay: '6'
+  },
+  {
+    id: 'notif-2026-12-19-portada-novedades',
+    category: 'mejora',
+    title: '¡Novedades centradas, música aleatoria y siguiente pista! 🎵⚡',
+    message: 'Renovamos este Centro de Novedades adaptado a Gojo y Thor, agregamos botón ⏭ junto a la música para cambiar de canción al instante, arranque aleatorio por personaje y espacio para pedir el próximo personaje del calendario.',
+    link: 'index.html?calendario=1',
+    linkText: 'Explorar portada →'
+  },
+  {
     id: 'notif-2026-12-18-dia18',
     category: 'dia',
     title: '¡Escapada a Brasil: Atardecer en Río en el Día 18! 🇧🇷🌴',
