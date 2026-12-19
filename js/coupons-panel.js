@@ -243,7 +243,7 @@
     ctx.fillText(line.trim(), x, currentY);
   }
 
-  function generateCouponImage(coupon, indexNumber, unlockedLabel, logDownloadToSheet = true) {
+  function generateCouponImage(coupon, indexNumber, unlockedLabel, logDownloadToSheet = true, autoDownload = true) {
     ensureSharedImageModal();
 
     if (logDownloadToSheet) {
@@ -352,12 +352,14 @@
       currentModalBlob = blob;
     }, 'image/png');
 
-    const link = document.createElement('a');
-    link.href = currentModalDataUrl;
-    link.download = currentModalFilename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    if (autoDownload) {
+      const link = document.createElement('a');
+      link.href = currentModalDataUrl;
+      link.download = currentModalFilename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
 
     imageModal.classList.add('open');
   }
@@ -375,9 +377,324 @@
     }
   }
 
-  /* ================= VISOR GLOBAL DE CUPONES (CALENDARIO Y ACCESO DIRECTO) ================= */
+  /* ================= VISOR GLOBAL DE CUPONES (ESTILO BOLETO VIP + FILTROS + PREVIEW) ================= */
+  function ensureGlobalCouponsStyles() {
+    if (document.getElementById('globalCpnVipStyles')) return;
+    const style = document.createElement('style');
+    style.id = 'globalCpnVipStyles';
+    style.textContent = `
+      .gcpn-shell {
+        width: 100%;
+        max-width: 920px;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: linear-gradient(155deg, rgba(8, 14, 34, 0.97), rgba(18, 22, 52, 0.98));
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        border-radius: 26px;
+        padding: 24px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 42px rgba(56, 189, 248, 0.14);
+        color: #f8fafc;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(56, 189, 248, 0.45) rgba(6, 10, 24, 0.6);
+      }
+      .gcpn-shell::-webkit-scrollbar { width: 8px; }
+      .gcpn-shell::-webkit-scrollbar-track { background: rgba(6, 10, 24, 0.65); border-radius: 999px; }
+      .gcpn-shell::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #38bdf8, #a855f7); border-radius: 999px; }
+      .gcpn-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+      }
+      .gcpn-progress-wrap {
+        margin-top: 10px;
+        max-width: 380px;
+      }
+      .gcpn-progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .gcpn-progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+        transition: width 0.5s ease;
+      }
+      .gcpn-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .gcpn-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .gcpn-filter-btn {
+        appearance: none;
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        background: rgba(15, 23, 42, 0.78);
+        color: #cbd5e1;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: all 0.2s ease;
+      }
+      .gcpn-filter-btn:hover { border-color: rgba(56, 189, 248, 0.6); color: #fff; }
+      .gcpn-filter-btn.active {
+        border-color: #38bdf8;
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(168, 85, 247, 0.28));
+        color: #fff;
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.26);
+      }
+      .gcpn-search {
+        flex: 1;
+        min-width: 190px;
+        max-width: 260px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        background: rgba(6, 10, 24, 0.85);
+        color: #f8fafc;
+        font-size: 0.8rem;
+        outline: none;
+      }
+      .gcpn-search:focus { border-color: #38bdf8; }
+      .gcpn-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 15px;
+      }
+      .gcpn-ticket {
+        position: relative;
+        background: linear-gradient(160deg, rgba(14, 22, 44, 0.92), rgba(9, 13, 28, 0.96));
+        border: 1px solid var(--cat-border, rgba(56, 189, 248, 0.32));
+        border-radius: 20px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      }
+      .gcpn-ticket:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.62), 0 0 22px var(--cat-glow, rgba(56, 189, 248, 0.22));
+      }
+      .gcpn-ticket-stub {
+        position: relative;
+        border-top: 1.5px dashed rgba(148, 163, 184, 0.26);
+        padding-top: 12px;
+        margin-top: 2px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .gcpn-ticket-stub::before,
+      .gcpn-ticket-stub::after {
+        content: '';
+        position: absolute;
+        top: -8px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #0c132c;
+        border: 1px solid var(--cat-border, rgba(56, 189, 248, 0.32));
+      }
+      .gcpn-ticket-stub::before { left: -24px; }
+      .gcpn-ticket-stub::after { right: -24px; }
+      .gcpn-actions-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .gcpn-btn {
+        appearance: none;
+        padding: 8px 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(56, 189, 248, 0.42);
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(168, 85, 247, 0.22));
+        color: #fff;
+        font-size: 0.77rem;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+      .gcpn-btn:hover { border-color: #7dd3fc; transform: translateY(-1px); }
+      .gcpn-btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(148, 163, 184, 0.28);
+        color: #e2e8f0;
+      }
+      .gcpn-btn-copy {
+        grid-column: 1 / -1;
+        background: rgba(56, 189, 248, 0.09);
+        border-color: rgba(56, 189, 248, 0.28);
+        color: #bae6fd;
+        padding: 7px 10px;
+        font-size: 0.74rem;
+      }
+      @media (max-width: 600px) {
+        .gcpn-shell { padding: 16px; border-radius: 20px; }
+        .gcpn-search { max-width: 100%; width: 100%; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function getCategoryPalette(cat) {
+    const c = String(cat || '').toLowerCase();
+    if (c.includes('apoyo')) return { color: '#7dd3fc', bg: 'rgba(56,189,248,0.16)', border: 'rgba(56,189,248,0.42)', glow: 'rgba(56,189,248,0.25)' };
+    if (c.includes('vocal') || c.includes('soundtrack')) return { color: '#d8b4fe', bg: 'rgba(168,85,247,0.18)', border: 'rgba(192,132,252,0.44)', glow: 'rgba(168,85,247,0.26)' };
+    if (c.includes('planes') || c.includes('antojo') || c.includes('dulce')) return { color: '#fde68a', bg: 'rgba(251,191,36,0.16)', border: 'rgba(251,191,36,0.42)', glow: 'rgba(251,191,36,0.24)' };
+    if (c.includes('meta') || c.includes('futuro')) return { color: '#6ee7b7', bg: 'rgba(16,185,129,0.16)', border: 'rgba(52,211,153,0.42)', glow: 'rgba(16,185,129,0.24)' };
+    if (c.includes('humor') || c.includes('freestyle')) return { color: '#fda4af', bg: 'rgba(244,63,94,0.16)', border: 'rgba(251,113,133,0.42)', glow: 'rgba(244,63,94,0.24)' };
+    return { color: '#c4b5fd', bg: 'rgba(129,140,248,0.18)', border: 'rgba(129,140,248,0.42)', glow: 'rgba(129,140,248,0.24)' };
+  }
+
+  let globalCpnCacheItems = [];
+  let globalCpnFilterStatus = 'all'; // 'all' | 'ready' | 'downloaded' | 'cat:...'
+  let globalCpnSearchQuery = '';
+
+  function renderGlobalCouponsGrid() {
+    const listEl = document.getElementById('globalCpnList');
+    if (!listEl) return;
+
+    const reversed = [...globalCpnCacheItems].reverse();
+    const q = globalCpnSearchQuery.trim().toLowerCase();
+
+    const filtered = reversed.filter((item) => {
+      if (globalCpnFilterStatus === 'ready' && item.descargado) return false;
+      if (globalCpnFilterStatus === 'downloaded' && !item.descargado) return false;
+      if (globalCpnFilterStatus.startsWith('cat:')) {
+        const want = globalCpnFilterStatus.slice(4).toLowerCase();
+        if (String(item.categoria || '').toLowerCase() !== want) return false;
+      }
+      if (q) {
+        const deckMatch = findCouponInDeckByTitle(item.titulo);
+        const hay = `${item.numero || ''} ${item.titulo || ''} ${item.categoria || ''} ${deckMatch ? deckMatch.desc : ''} ${item.dia || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:#94a3b8;">No hay cupones que coincidan con ese filtro ✨</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((item, idx) => {
+      const deckMatch = findCouponInDeckByTitle(item.titulo);
+      const emoji = deckMatch ? deckMatch.emoji : '🎟️';
+      const desc = deckMatch ? deckMatch.desc : 'Cupón oficial registrado en la Cuponera del Infinito.';
+      const numLabel = item.numero || `#${String(globalCpnCacheItems.length - idx).padStart(2, '0')}`;
+      const pal = getCategoryPalette(item.categoria);
+      const badgeColor = item.descargado
+        ? 'background:rgba(52,211,153,0.16);color:#6ee7b7;border:1px solid rgba(52,211,153,0.38);'
+        : 'background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.38);';
+      const statusText = item.descargado ? '✅ Descargado para canje' : '✨ Listo para canjear';
+      const dateStr = item.fechaDia || item.fechaHora || 'Registrado';
+      const dayTag = item.dia ? ` • ${item.dia}` : '';
+
+      return `
+        <article class="gcpn-ticket" style="--cat-border:${pal.border}; --cat-glow:${pal.glow};">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;">
+              <span style="font-size:1.55rem;">${emoji}</span>
+              <span style="font-size:0.74rem;font-weight:700;color:${pal.color};background:${pal.bg};border:1px solid ${pal.border};padding:4px 10px;border-radius:999px;">${numLabel} • ${item.categoria || 'Infinito'}</span>
+            </div>
+            <h4 style="margin:0 0 6px;font-size:1.02rem;color:#fff;font-family:'Cinzel',Georgia,serif;">${item.titulo}</h4>
+            <p style="margin:0 0 8px;font-size:0.83rem;line-height:1.48;color:#cbd5e1;">${desc}</p>
+          </div>
+          <div class="gcpn-ticket-stub">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <span class="gcpn-status-pill" style="display:inline-block;font-size:0.72rem;font-weight:600;padding:3px 9px;border-radius:999px;${badgeColor}">${statusText}</span>
+              <span style="font-size:0.73rem;color:#94a3b8;">${dateStr}${dayTag}</span>
+            </div>
+            <div class="gcpn-actions-row">
+              <button type="button" class="gcpn-btn gcpn-btn-secondary global-cpn-view-btn" data-fidx="${idx}">👁️ Ver boleto</button>
+              <button type="button" class="gcpn-btn global-cpn-dl-btn" data-fidx="${idx}">⬇️ Descargar</button>
+              <button type="button" class="gcpn-btn gcpn-btn-copy global-cpn-copy-btn" data-fidx="${idx}">📋 Copiar mensaje para canjear</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    const buildCouponObj = (item, fallbackNum) => {
+      const deckMatch = findCouponInDeckByTitle(item.titulo);
+      const numericTicket = Number(String(item.numero || '').replace(/\D/g, '')) || fallbackNum;
+      return {
+        numericTicket,
+        couponObj: deckMatch || {
+          id: numericTicket,
+          cat: item.categoria || 'Infinito ∞',
+          emoji: '🎟️',
+          title: item.titulo,
+          desc: 'Cupón oficial desbloqueado en la Cuponera del Infinito.'
+        }
+      };
+    };
+
+    listEl.querySelectorAll('.global-cpn-view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = filtered[Number(btn.dataset.fidx)];
+        const { couponObj, numericTicket } = buildCouponObj(item, 1);
+        generateCouponImage(couponObj, numericTicket, item.fechaDia || 'Registrado', false, false);
+      });
+    });
+
+    listEl.querySelectorAll('.global-cpn-dl-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = filtered[Number(btn.dataset.fidx)];
+        const { couponObj, numericTicket } = buildCouponObj(item, 1);
+        const shouldLog = !item.descargado && window.__MANU_TEST_MODE__ !== true;
+        generateCouponImage(couponObj, numericTicket, item.fechaDia || 'Registrado', shouldLog, true);
+        if (!item.descargado) {
+          item.descargado = true;
+          renderGlobalCouponsGrid();
+        }
+      });
+    });
+
+    listEl.querySelectorAll('.global-cpn-copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const item = filtered[Number(btn.dataset.fidx)];
+        const num = item.numero || '';
+        const msg = `¡Hola Pedro! Quiero canjear mi Cupón ${num}: ${item.titulo} 🎟️∞`;
+        try {
+          await navigator.clipboard.writeText(msg);
+          const prev = btn.textContent;
+          btn.textContent = '✓ ¡Mensaje copiado! Pégalo en WhatsApp';
+          setTimeout(() => { btn.textContent = prev; }, 2200);
+        } catch {
+          btn.textContent = msg;
+        }
+      });
+    });
+  }
+
   window.openGlobalCouponsModal = async function () {
     ensureSharedImageModal();
+    ensureGlobalCouponsStyles();
 
     let modal = document.getElementById('globalCalendarCouponsModal');
     if (!modal) {
@@ -385,118 +702,132 @@
       modal.id = 'globalCalendarCouponsModal';
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('data-no-gojo', '1');
       modal.style.cssText = [
         'position:fixed', 'inset:0', 'z-index:99990',
-        'background:rgba(3,7,18,0.86)', 'backdrop-filter:blur(10px)',
+        'background:rgba(3,7,18,0.88)', 'backdrop-filter:blur(12px)',
         'display:none', 'align-items:center', 'justify-content:center',
-        'padding:18px', 'overflow-y:auto'
+        'padding:16px', 'overflow-y:auto'
       ].join(';');
 
       modal.innerHTML = `
-        <div style="width:100%;max-width:860px;max-height:88vh;overflow-y:auto;background:linear-gradient(155deg,#090f24,#121a3a);border:1px solid rgba(56,189,248,0.35);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.65);color:#f8fafc;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:16px;margin-bottom:18px;">
-            <div>
-              <span style="display:inline-block;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:#38bdf8;font-weight:700;">Historial Oficial en Vivo ∞</span>
+        <div class="gcpn-shell">
+          <div class="gcpn-header">
+            <div style="flex:1; min-width:230px;">
+              <span style="display:inline-block;font-size:0.74rem;letter-spacing:0.15em;text-transform:uppercase;color:#38bdf8;font-weight:700;">Cuponera Oficial del Infinito ∞</span>
               <h2 style="margin:4px 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.55rem;color:#fff;">🎟️ Cuponera de Manu</h2>
-              <p id="globalCpnSummary" style="margin:0;font-size:0.9rem;color:#cbd5e1;">Consultando hoja de cálculo...</p>
+              <p id="globalCpnSummary" style="margin:0;font-size:0.88rem;color:#cbd5e1;">Sincronizando tu Cuponera del Infinito...</p>
+              <div class="gcpn-progress-wrap">
+                <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:#94a3b8;">
+                  <span>Colección desbloqueada</span>
+                  <strong id="globalCpnPctText" style="color:#7dd3fc;">0%</strong>
+                </div>
+                <div class="gcpn-progress-track">
+                  <div class="gcpn-progress-fill" id="globalCpnProgressFill"></div>
+                </div>
+              </div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <button type="button" id="globalCpnRefreshBtn" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;border-radius:999px;padding:8px 14px;font-size:0.82rem;font-weight:600;cursor:pointer;">🔄 Actualizar</button>
-              <button type="button" id="globalCpnCloseBtn" style="background:rgba(248,113,113,0.16);border:1px solid rgba(248,113,113,0.4);color:#fecaca;border-radius:999px;padding:8px 14px;font-size:0.82rem;font-weight:600;cursor:pointer;">✕ Cerrar</button>
+              <button type="button" id="globalCpnRefreshBtn" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;border-radius:999px;padding:8px 14px;font-size:0.82rem;font-weight:600;cursor:pointer;touch-action:manipulation;">🔄 Actualizar</button>
+              <button type="button" id="globalCpnCloseBtn" style="background:rgba(248,113,113,0.16);border:1px solid rgba(248,113,113,0.4);color:#fecaca;border-radius:999px;padding:8px 14px;font-size:0.82rem;font-weight:600;cursor:pointer;touch-action:manipulation;">✕ Cerrar</button>
             </div>
           </div>
-          <div id="globalCpnList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;"></div>
+
+          <div class="gcpn-toolbar">
+            <div class="gcpn-filters" id="globalCpnFilters"></div>
+            <input type="search" id="globalCpnSearch" class="gcpn-search" placeholder="🔍 Buscar cupón..." />
+          </div>
+
+          <div id="globalCpnList" class="gcpn-grid"></div>
         </div>
       `;
 
       document.body.appendChild(modal);
 
+      const closeFn = () => { modal.style.display = 'none'; };
       modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.style.display = 'none';
+        if (e.target === modal) closeFn();
       });
-      document.getElementById('globalCpnCloseBtn').addEventListener('click', () => {
-        modal.style.display = 'none';
-      });
+      document.getElementById('globalCpnCloseBtn').addEventListener('click', closeFn);
       document.getElementById('globalCpnRefreshBtn').addEventListener('click', () => {
         window.openGlobalCouponsModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'flex') closeFn();
+      });
+      document.getElementById('globalCpnSearch').addEventListener('input', (e) => {
+        globalCpnSearchQuery = e.target.value || '';
+        renderGlobalCouponsGrid();
       });
     }
 
     modal.style.display = 'flex';
     const summaryEl = document.getElementById('globalCpnSummary');
     const listEl = document.getElementById('globalCpnList');
+    const filtersEl = document.getElementById('globalCpnFilters');
+    const pctTextEl = document.getElementById('globalCpnPctText');
+    const progFillEl = document.getElementById('globalCpnProgressFill');
 
-    summaryEl.textContent = 'Sincronizando cupones raspados desde Google Sheets...';
-    listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:#94a3b8;">⏳ Cargando historial oficial de la cuponera...</div>`;
+    summaryEl.textContent = 'Sincronizando tu Cuponera del Infinito...';
+    listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:#94a3b8;">⏳ Cargando tus boletos oficiales...</div>`;
 
     const sheetData = await fetchCouponsFromSheet();
     if (!sheetData) {
-      summaryEl.textContent = 'No se pudo conectar con la hoja de cálculo en este momento.';
+      summaryEl.textContent = 'No se pudo sincronizar tu cuponera en este momento.';
       listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:#fca5a5;">Verifica tu conexión e intenta pulsar "Actualizar".</div>`;
       return;
     }
 
     const items = Array.isArray(sheetData.unlockedCoupons) ? sheetData.unlockedCoupons : [];
+    globalCpnCacheItems = items;
+    globalCpnFilterStatus = 'all';
+    globalCpnSearchQuery = '';
+    const searchInput = document.getElementById('globalCpnSearch');
+    if (searchInput) searchInput.value = '';
+
     const todayUsed = Number(sheetData.todayScratchedCount || 0);
     const remainingTotal = Math.max(0, COUPONS_DECK.length - items.length);
+    const pct = Math.min(100, Math.round((items.length / COUPONS_DECK.length) * 100));
 
     summaryEl.innerHTML = `
-      <strong>${items.length}</strong> cupones raspados • <strong>${remainingTotal}</strong> restantes • Hoy: <strong>${todayUsed} / ${MAX_PER_DAY}</strong> usados
+      <strong>${items.length}</strong> de ${COUPONS_DECK.length} desbloqueados • <strong>${remainingTotal}</strong> por descubrir • Hoy: <strong>${todayUsed} / ${MAX_PER_DAY}</strong>
     `;
+    if (pctTextEl) pctTextEl.textContent = `${items.length}/${COUPONS_DECK.length} (${pct}%)`;
+    if (progFillEl) progFillEl.style.width = `${pct}%`;
+
+    // Construir píldoras de filtro dinámico
+    if (filtersEl) {
+      const readyCount = items.filter((i) => !i.descargado).length;
+      const dlCount = items.filter((i) => i.descargado).length;
+      const cats = Array.from(new Set(items.map((i) => String(i.categoria || '').trim()).filter(Boolean)));
+
+      const filterDefs = [
+        { key: 'all', label: `Todos (${items.length})` },
+        { key: 'ready', label: `✨ Listos (${readyCount})` },
+        { key: 'downloaded', label: `✅ Descargados (${dlCount})` },
+        ...cats.slice(0, 6).map((c) => ({ key: `cat:${c}`, label: c }))
+      ];
+
+      filtersEl.innerHTML = filterDefs.map((f) => `
+        <button type="button" class="gcpn-filter-btn ${f.key === 'all' ? 'active' : ''}" data-gfilter="${f.key}">${f.label}</button>
+      `).join('');
+
+      filtersEl.querySelectorAll('.gcpn-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filtersEl.querySelectorAll('.gcpn-filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          globalCpnFilterStatus = btn.dataset.gfilter;
+          renderGlobalCouponsGrid();
+        });
+      });
+    }
 
     if (items.length === 0) {
-      listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:#cbd5e1;">Aún no hay cupones raspados registrados en la hoja.</div>`;
+      listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:#cbd5e1;">Aún no has raspado tu primer cupón. ¡Entra a cualquier día para descubrir el primero! ✨</div>`;
       return;
     }
 
-    const reversed = [...items].reverse();
-    listEl.innerHTML = reversed.map((item, idx) => {
-      const deckMatch = findCouponInDeckByTitle(item.titulo);
-      const emoji = deckMatch ? deckMatch.emoji : '🎟️';
-      const desc = deckMatch ? deckMatch.desc : 'Cupón oficial registrado en la Cuponera del Infinito.';
-      const numLabel = item.numero || `#${String(items.length - idx).padStart(2, '0')}`;
-      const badgeColor = item.descargado
-        ? 'background:rgba(52,211,153,0.16);color:#6ee7b7;border:1px solid rgba(52,211,153,0.35);'
-        : 'background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);';
-      const statusText = item.descargado ? '✅ Descargado para canje' : '✨ Raspado (listo para canjear)';
-
-      return `
-        <article style="background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.22);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <span style="font-size:1.5rem;">${emoji}</span>
-              <span style="font-size:0.76rem;font-weight:700;color:#d8b4fe;background:rgba(168,85,247,0.16);padding:4px 10px;border-radius:999px;">${numLabel} • ${item.categoria || 'Infinito'}</span>
-            </div>
-            <h4 style="margin:0 0 6px;font-size:1.02rem;color:#fff;">${item.titulo}</h4>
-            <p style="margin:0 0 10px;font-size:0.83rem;line-height:1.45;color:#cbd5e1;">${desc}</p>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(148,163,184,0.16);padding-top:10px;">
-            <span style="display:inline-block;width:fit-content;font-size:0.74rem;font-weight:600;padding:3px 9px;border-radius:999px;${badgeColor}">${statusText}</span>
-            <span style="font-size:0.75rem;color:#94a3b8;">Raspado: ${item.fechaHora || item.fechaDia || 'Registrado'}</span>
-            <button type="button" class="global-cpn-dl-btn" data-gidx="${idx}" style="margin-top:2px;width:100%;padding:8px 12px;border-radius:12px;border:1px solid rgba(56,189,248,0.45);background:linear-gradient(135deg,rgba(14,165,233,0.24),rgba(168,85,247,0.24));color:#fff;font-size:0.82rem;font-weight:600;cursor:pointer;">
-              ⬇️ Ver / Descargar PNG
-            </button>
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    listEl.querySelectorAll('.global-cpn-dl-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.gidx);
-        const item = reversed[idx];
-        const deckMatch = findCouponInDeckByTitle(item.titulo);
-        const numericTicket = Number(String(item.numero || '').replace(/\D/g, '')) || (items.length - idx);
-        const couponObj = deckMatch || {
-          id: numericTicket,
-          cat: item.categoria || 'Infinito ∞',
-          emoji: '🎟️',
-          title: item.titulo,
-          desc: 'Cupón oficial desbloqueado en la Cuponera del Infinito.'
-        };
-        generateCouponImage(couponObj, numericTicket, item.fechaDia || 'Registrado', false);
-      });
-    });
+    renderGlobalCouponsGrid();
   };
 
   /* ================= PANEL INTERACTIVO EN CADA DÍA ================= */

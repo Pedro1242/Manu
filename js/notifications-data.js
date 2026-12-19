@@ -8,6 +8,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-19-dia19',
+    category: 'dia',
+    title: '¡Cafetería de Invierno & Jardín de Lirios en el Día 19! ☕❄️🌸',
+    message: 'Un respiro tranquilo sin afanes: limpia la ventana empañada por la nieve, prepara tus 4 antojos en Cozy Barista, diseña tu ramo digital de lirios en PNG y relájate con el tocadiscos invernal.',
+    link: 'dias/dia-19.html',
+    linkText: 'Entrar a la Cafetería →',
+    highlightDay: '19'
+  },
+  {
     id: 'notif-2026-12-18-dia18',
     category: 'dia',
     title: '¡Escapada a Brasil: Atardecer en Río en el Día 18! 🇧🇷🌴',

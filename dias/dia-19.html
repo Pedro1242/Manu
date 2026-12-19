@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19 de Diciembre • Cafetería de Invierno & Jardín de Lirios ∞</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#081224" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css?v=3" />
+  <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
+  <script src="../js/auth-gate.js?v=7"></script>
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css?v=3" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    :root {
+      --cozy-bg-deep: #071022;
+      --cozy-bg-mid: #0e1c36;
+      --cozy-amber: #fbbf24;
+      --cozy-cream: #fef3c7;
+      --cozy-cyan: #38bdf8;
+      --cozy-lily: #e9d5ff;
+      --cozy-snow: #f8fafc;
+      --cozy-panel: rgba(10, 18, 36, 0.86);
+      --cozy-card: rgba(14, 24, 46, 0.88);
+      --cozy-border: rgba(251, 191, 36, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 14%, rgba(251, 191, 36, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 82% 22%, rgba(56, 189, 248, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(168, 85, 247, 0.14) 0%, transparent 52%),
+        linear-gradient(180deg, #071022 0%, #0b1830 50%, #060d1b 100%);
+    }
+
+    /* Fondo fotográfico opcional (assets/img/invierno/bg-cafeteria.jpg) */
+    .cozy-bg-photo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      filter: blur(2px) saturate(1.08) brightness(0.46);
+      transform: scale(1.03);
+      transition: opacity 0.9s ease;
+      pointer-events: none;
+    }
+
+    .cozy-bg-photo.loaded {
+      opacity: 0.42;
+    }
+
+    /* Nieve invernal suave en Canvas */
+    #winterSnowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Guirnalda superior de luces cálidas de cafetería */
+    .fairy-lights-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      z-index: 4;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 24px;
+      opacity: 0.72;
+    }
+
+    .fairy-bulb {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 8px;
+      background: #fef3c7;
+      box-shadow: 0 0 12px 3px rgba(251, 191, 36, 0.72), 0 0 24px 6px rgba(245, 158, 11, 0.32);
+      animation: fairyGlow 3.6s ease-in-out infinite alternate;
+    }
+
+    .fairy-bulb:nth-child(even) {
+      margin-top: 16px;
+      background: #e0f2fe;
+      box-shadow: 0 0 12px 3px rgba(56, 189, 248, 0.65), 0 0 24px 6px rgba(56, 189, 248, 0.25);
+      animation-delay: 1.4s;
+    }
+
+    .fairy-bulb:nth-child(3n) {
+      margin-top: 12px;
+      animation-delay: 0.7s;
+    }
+
+    @keyframes fairyGlow {
+      0% { opacity: 0.45; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Botón flotante de música */
+    .sound-orb {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 60;
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.24);
+    }
+
+    .sound-orb.playing {
+      border-color: #38bdf8;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
+    }
+
+    .cozy-music-pill {
+      position: fixed;
+      top: 26px;
+      left: 72px;
+      z-index: 59;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(8, 16, 34, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fef3c7;
+      pointer-events: none;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .cozy-music-pill.active {
+      border-color: rgba(56, 189, 248, 0.58);
+      color: #bae6fd;
+    }
+
+    .day-wrapper {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Hero Cafetería de Invierno */
+    .cozy-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(251, 191, 36, 0.46);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fef3c7;
+      margin-bottom: 12px;
+    }
+
+    .cozy-title {
+      background: linear-gradient(125deg, #ffffff 18%, #fef3c7 52%, #93c5fd 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 34px rgba(251, 191, 36, 0.18);
+    }
+
+    .cozy-cameo-orb {
+      width: 94px;
+      height: 94px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.35rem;
+      background: radial-gradient(circle at 35% 30%, rgba(251, 191, 36, 0.28), rgba(14, 28, 56, 0.94));
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(56, 189, 248, 0.26);
+    }
+
+    .cozy-quote-note {
+      max-width: 640px;
+      margin: 18px auto 0;
+      padding: 13px 20px;
+      border-radius: 18px;
+      background: rgba(12, 22, 44, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      color: #fef3c7;
+      line-height: 1.5;
+    }
+
+    /* Barra de 4 Sellos Cozy */
+    .cozy-seals-bar {
+      max-width: 920px;
+      margin: 0 auto 30px;
+      padding: 12px 16px;
+      border-radius: 22px;
+      background: rgba(10, 18, 36, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    .cozy-seals-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fde68a;
+      padding: 0 4px;
+    }
+
+    .cozy-seals-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cozy-seal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .cozy-seal-pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fff;
+    }
+
+    .cozy-seal-pill.done {
+      border-color: rgba(251, 191, 36, 0.72);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(56, 189, 248, 0.22));
+      color: #fef9c3;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.22);
+    }
+
+    /* Secciones Cozy */
+    .cozy-section {
+      max-width: 920px;
+      margin: 0 auto 38px;
+      padding: 28px 24px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, var(--cozy-panel), rgba(14, 22, 44, 0.94));
+      border: 1px solid var(--cozy-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(56, 189, 248, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .cozy-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .cozy-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.38rem, 2.8vw, 1.92rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .cozy-lead {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto 22px;
+      line-height: 1.68;
+    }
+
+    /* Botones reutilizables */
+    .cozy-btn-primary {
+      appearance: none;
+      border: 1px solid rgba(254, 243, 199, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.85), rgba(37, 99, 235, 0.88));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cozy-btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.36);
+    }
+
+    .cozy-btn-ghost {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+
+    .cozy-btn-ghost:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.12);
+      color: #fff;
+    }
+
+    .cozy-btn-ghost.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+      color: #e0f2fe;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .cozy-status {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #bae6fd;
+      min-height: 20px;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 01: VENTANA EMPAÑADA POR LA NIEVE
+       ===================================================================== */
+    .frost-window-frame {
+      position: relative;
+      max-width: 740px;
+      margin: 0 auto;
+      border-radius: 24px;
+      padding: 12px;
+      background: linear-gradient(145deg, #3b2618, #24160e);
+      border: 2px solid rgba(251, 191, 36, 0.36);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), inset 0 0 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .frost-canvas-stack {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 240px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #081226;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .frost-canvas-stack canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #frostCoverCanvas {
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Cruz sutil de marco de madera de ventana */
+    .window-mullions {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .window-mullions::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 6px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(24, 15, 10, 0.75), rgba(74, 48, 32, 0.85), rgba(24, 15, 10, 0.75));
+      opacity: 0.42;
+    }
+
+    .window-mullions::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 6px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, rgba(24, 15, 10, 0.75), rgba(74, 48, 32, 0.85), rgba(24, 15, 10, 0.75));
+      opacity: 0.38;
+    }
+
+    .frost-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 740px;
+      margin: 14px auto 0;
+    }
+
+    .frost-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .frost-meter-track {
+      width: 120px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .frost-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+      transition: width 0.2s ease;
+    }
+
+    .frost-note-reveal {
+      max-width: 740px;
+      margin: 16px auto 0;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(16, 28, 54, 0.94), rgba(32, 22, 16, 0.9));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      text-align: left;
+      display: none;
+      animation: cozyFadeUp 0.5s ease forwards;
+    }
+
+    .frost-note-reveal.visible {
+      display: block;
+    }
+
+    .frost-note-reveal p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.24rem;
+      line-height: 1.62;
+      color: #fef9c3;
+      margin: 6px 0 0;
+    }
+
+    @keyframes cozyFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 02: COZY BARISTA — LA MESA DE ANTOJOS DE MANU
+       ===================================================================== */
+    .barista-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .barista-stage-card {
+      border-radius: 22px;
+      padding: 16px;
+      background: radial-gradient(circle at 50% 20%, rgba(251, 191, 36, 0.14), rgba(8, 15, 32, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    #baristaCanvas {
+      width: 100%;
+      height: 270px;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .barista-progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .barista-dot {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #94a3b8;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .barista-dot.active {
+      border-color: #fbbf24;
+      color: #fef3c7;
+      background: rgba(251, 191, 36, 0.16);
+    }
+
+    .barista-dot.served {
+      border-color: #34d399;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .barista-controls-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: var(--cozy-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .barista-step-group label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 7px;
+    }
+
+    .barista-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .barista-note-box {
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(6, 11, 24, 0.76);
+      border: 1px dashed rgba(251, 191, 36, 0.34);
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 03: JARDÍN DE LIRIOS — RAMO DIGITAL HD (PNG 900x1200)
+       ===================================================================== */
+    .lily-studio-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .lily-preview-card {
+      border-radius: 22px;
+      padding: 12px;
+      background: rgba(6, 12, 26, 0.88);
+      border: 1px solid rgba(233, 213, 255, 0.32);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+    }
+
+    #lilyPreviewCanvas {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 15px;
+      display: block;
+    }
+
+    .lily-controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+    }
+
+    .lily-field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #e9d5ff;
+      margin-bottom: 8px;
+    }
+
+    .lily-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(233, 213, 255, 0.32);
+      background: rgba(6, 11, 24, 0.9);
+      color: #f8fafc;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      outline: none;
+    }
+
+    .lily-input:focus {
+      border-color: #38bdf8;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 04: TOCADISCOS DE INVIERNO & REFUGIO DE PAZ
+       ===================================================================== */
+    .turntable-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .vinyl-deck-box {
+      border-radius: 22px;
+      padding: 20px;
+      background: linear-gradient(145deg, rgba(28, 19, 14, 0.92), rgba(10, 18, 36, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cozy-vinyl {
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #081224 0 14%, #fbbf24 14% 26%, #111827 26% 28%, #090d16 28% 100%);
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), inset 0 0 18px rgba(255, 255, 255, 0.08);
+      position: relative;
+      display: grid;
+      place-items: center;
+      animation: spinSlow 9s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .cozy-vinyl.spinning {
+      animation-play-state: running;
+    }
+
+    .cozy-vinyl::before {
+      content: '∞';
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: #fef3c7;
+    }
+
+    .ambience-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .ambience-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(8, 15, 32, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .ambience-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .ambience-card.active {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(14, 34, 68, 0.92), rgba(36, 24, 16, 0.9));
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 20px rgba(56, 189, 248, 0.22);
+    }
+
+    .ambience-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .ambience-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    .ambience-state-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fde68a;
+      white-space: nowrap;
+    }
+
+    .refuge-bridge-box {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: rgba(10, 20, 40, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      text-align: left;
+    }
+
+    @media (max-width: 820px) {
+      .barista-grid,
+      .lily-studio-grid,
+      .turntable-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .lily-preview-card {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-return-bar {
+        padding-left: 52px;
+      }
+
+      .cozy-music-pill {
+        display: none;
+      }
+
+      .cozy-section {
+        padding: 22px 16px;
+        border-radius: 24px;
+      }
+
+      .cozy-seal-pill {
+        padding: 6px 11px;
+        font-size: 0.73rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo fotográfico opcional -->
+  <div class="cozy-bg-photo" id="cozyBgPhoto" aria-hidden="true"></div>
+  <!-- Nieve invernal suave -->
+  <canvas id="winterSnowCanvas" aria-hidden="true"></canvas>
+  <canvas id="cursedCanvas"></canvas>
+
+  <!-- Guirnalda cálida de cafetería -->
+  <div class="fairy-lights-bar" aria-hidden="true">
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+  </div>
+
+  <!-- Botón flotante de música (assets/audio/dia19-cozy.mp3 + Piano Lo-Fi Web Audio) -->
+  <button type="button" class="sound-orb" id="soundOrbBtn" aria-label="Activar o pausar música de invierno">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+  <div class="cozy-music-pill" id="cozyMusicPill">☕ Piano de Invierno</div>
+  <audio id="dayBgMusic" loop preload="none"></audio>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">❄️</div>
+    <div class="floating-icon icon-2">☕</div>
+    <div class="floating-icon icon-3">🌸</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="cozy-cameo-orb float-gentle" aria-hidden="true">☕</div>
+      <div class="cozy-hero-badge">19 de Diciembre • Refugio de Invierno ∞</div>
+      <h1 class="day-title cozy-title">Cafetería de Invierno &amp; Jardín de Lirios</h1>
+      <p class="day-intro-lead">
+        Después de tanta adrenalina entre pistas, rayos y playas, hoy toca bajar revoluciones: un rincón cálido detrás de una ventana nevada, con tus antojos favoritos, lirios y buena música, a tu propio ritmo.
+      </p>
+      <div class="cozy-quote-note">
+        “A veces el mejor plan del mundo es simplemente clima frío, algo rico en la mesa y cero afanes.”
+      </div>
+    </header>
+
+    <!-- BARRA DE 4 SELLOS COZY -->
+    <nav class="cozy-seals-bar" aria-label="Recorrido de la Cafetería de Invierno">
+      <div class="cozy-seals-top">
+        <span>❄️ Pasaporte Cozy • Día 19</span>
+        <span id="cozySealsCount">0 / 4 sellos</span>
+      </div>
+      <div class="cozy-seals-pills">
+        <a href="#sec-ventana" class="cozy-seal-pill" data-seal="ventana">❄️ Ventana</a>
+        <a href="#sec-barista" class="cozy-seal-pill" data-seal="barista">☕ Barista</a>
+        <a href="#sec-lirios" class="cozy-seal-pill" data-seal="lirios">🌸 Lirios</a>
+        <a href="#sec-refugio" class="cozy-seal-pill" data-seal="refugio">🎧 Refugio</a>
+      </div>
+    </nav>
+
+    <!-- ===================================================================
+         ACTIVIDAD 01: VENTANA EMPAÑADA POR LA NIEVE
+         =================================================================== -->
+    <section id="sec-ventana" class="cozy-section" aria-label="Ventana Empañada por la Nieve">
+      <div style="text-align:center;">
+        <span class="cozy-eyebrow">Actividad 01 • Vista desde la Cafetería</span>
+        <h2 class="cozy-heading">Ventana Empañada por la Nieve</h2>
+        <p class="cozy-lead">
+          Afuera está nevando y el vidrio se llenó de vaho tibio. Pasa el dedo o el cursor sobre la ventana para despejar el paisaje nocturno y leer la nota escondida en el cristal.
+        </p>
+      </div>
+
+      <div class="frost-window-frame" data-no-gojo="1">
+        <div class="frost-canvas-stack" id="frostStack" data-no-gojo="1">
+          <canvas id="winterSceneCanvas" data-no-gojo="1"></canvas>
+          <canvas id="frostCoverCanvas" data-no-gojo="1"></canvas>
+          <div class="window-mullions" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="frost-controls">
+        <div class="frost-meter">
+          <span>Cristal despejado:</span>
+          <div class="frost-meter-track">
+            <div class="frost-meter-fill" id="frostMeterFill"></div>
+          </div>
+          <strong id="frostPctText" style="color:#fde68a;">0%</strong>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="cozy-btn-ghost" id="clearAllFrostBtn">✨ Despejar todo</button>
+          <button type="button" class="cozy-btn-ghost" id="refrostBtn">❄️ Empañar de nuevo</button>
+        </div>
+      </div>
+
+      <div class="frost-note-reveal" id="frostNoteReveal">
+        <span style="font-size:0.72rem; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#7dd3fc;">
+          ✦ Nota escrita en el cristal • Día 19
+        </span>
+        <p>
+          «Entre semanas rápidas, mil pendientes y días largos, siempre se agradece tener un lugar donde bajar el ritmo, ponerse audífonos y respirar tranquilo. Armé este espacio pensando en las cosas sencillas que te recargan la batería, para que hoy simplemente la pases bien a tu ritmo ∞»
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 02: COZY BARISTA — LA MESA DE ANTOJOS DE MANU
+         =================================================================== -->
+    <section id="sec-barista" class="cozy-section" aria-label="Cozy Barista La Mesa de Antojos">
+      <div style="text-align:center;">
+        <span class="cozy-eyebrow">Actividad 02 • Barra de Invierno</span>
+        <h2 class="cozy-heading">Cozy Barista: La Mesa de Antojos</h2>
+        <p class="cozy-lead">
+          Sin cronómetros ni afanes: prepara a tu gusto los <strong>4 antojos oficiales de invierno</strong> de esta cafetería y sirve la mesa completa.
+        </p>
+      </div>
+
+      <div class="barista-grid">
+        <div class="barista-stage-card" data-no-gojo="1">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:0.74rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#fde68a;" id="baristaOrderBadge">
+              PEDIDO 1 DE 4
+            </span>
+            <span style="font-size:0.78rem; font-weight:700; color:#7dd3fc;" id="baristaServedCount">
+              0 / 4 servidos
+            </span>
+          </div>
+
+          <canvas id="baristaCanvas" data-no-gojo="1"></canvas>
+
+          <div class="barista-progress-dots" id="baristaDotsRow"></div>
+        </div>
+
+        <div class="barista-controls-card">
+          <div>
+            <h3 style="font-family:'Cinzel', serif; font-size:1.22rem; color:#ffffff; margin-bottom:4px;" id="baristaOrderTitle">
+              Chocolate Caliente del Infinito
+            </h3>
+            <p style="font-size:0.84rem; color:#94a3b8; margin-bottom:16px;" id="baristaOrderSub">
+              Elige la base, el topping y el toque final antes de servirlo en la mesa.
+            </p>
+
+            <div class="barista-step-group" style="margin-bottom:13px;">
+              <label id="baristaLbl1">1. Base</label>
+              <div class="barista-choices" id="baristaStep1"></div>
+            </div>
+
+            <div class="barista-step-group" style="margin-bottom:13px;">
+              <label id="baristaLbl2">2. Topping</label>
+              <div class="barista-choices" id="baristaStep2"></div>
+            </div>
+
+            <div class="barista-step-group">
+              <label id="baristaLbl3">3. Detalle final</label>
+              <div class="barista-choices" id="baristaStep3"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="barista-note-box" id="baristaNoteBox">
+              Combina tus detalles favoritos y pulsa <strong>«Servir en la mesa»</strong> ☕
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="cozy-btn-primary" id="serveOrderBtn">✨ Servir en la mesa</button>
+              <button type="button" class="cozy-btn-ghost" id="nextOrderBtn" style="display:none;">Siguiente antojo →</button>
+            </div>
+            <div class="cozy-status" id="baristaSaveStatus"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 03: JARDÍN DE LIRIOS — RAMO DIGITAL HD (PNG)
+         =================================================================== -->
+    <section id="sec-lirios" class="cozy-section" aria-label="Jardín de Lirios Ramo Digital">
+      <div style="text-align:center;">
+        <span class="cozy-eyebrow" style="color:#e9d5ff; border-color:rgba(233,213,255,0.4);">
+          Actividad 03 • Taller Botánico de Invierno
+        </span>
+        <h2 class="cozy-heading">Jardín de Lirios: Arma tu Ramo Digital</h2>
+        <p class="cozy-lead">
+          Porque los <strong>lirios</strong> merecen su propio rincón en este calendario: diseña tu ramo combinando tonos, envoltura, lazo y tarjetita, y descárgalo como postal ilustrada en alta resolución.
+        </p>
+      </div>
+
+      <div class="lily-studio-grid">
+        <div class="lily-preview-card" data-no-gojo="1">
+          <canvas id="lilyPreviewCanvas" data-no-gojo="1"></canvas>
+        </div>
+
+        <div class="lily-controls-col">
+          <div class="lily-field">
+            <label>1. Color de los lirios</label>
+            <div class="barista-choices" id="lilyColorChoices">
+              <button type="button" class="cozy-btn-ghost active" data-lily-color="snow">🤍 Blanco Nieve</button>
+              <button type="button" class="cozy-btn-ghost" data-lily-color="infinity">💙 Azul Infinito</button>
+              <button type="button" class="cozy-btn-ghost" data-lily-color="lavender">💜 Lavanda</button>
+              <button type="button" class="cozy-btn-ghost" data-lily-color="gold">✨ Oro Suave</button>
+            </div>
+          </div>
+
+          <div class="lily-field">
+            <label>2. Papel de envoltura</label>
+            <div class="barista-choices" id="lilyWrapChoices">
+              <button type="button" class="cozy-btn-ghost active" data-lily-wrap="kraft">📜 Kraft Tibio</button>
+              <button type="button" class="cozy-btn-ghost" data-lily-wrap="midnight">🌌 Medianoche</button>
+              <button type="button" class="cozy-btn-ghost" data-lily-wrap="cream">🤍 Lino Crema</button>
+            </div>
+          </div>
+
+          <div class="lily-field">
+            <label>3. Lazo del ramo</label>
+            <div class="barista-choices" id="lilyRibbonChoices">
+              <button type="button" class="cozy-btn-ghost active" data-lily-ribbon="cyan">🎀 Azul Infinito</button>
+              <button type="button" class="cozy-btn-ghost" data-lily-ribbon="gold">🎀 Oro Champán</button>
+              <button type="button" class="cozy-btn-ghost" data-lily-ribbon="wine">🎀 Vino Suave</button>
+            </div>
+          </div>
+
+          <div class="lily-field">
+            <label for="lilyNoteInput">4. Tarjetita del ramo</label>
+            <input
+              type="text"
+              id="lilyNoteInput"
+              class="lily-input"
+              maxlength="48"
+              value="Un respiro bonito en medio de diciembre ∞"
+            />
+            <div class="barista-choices" style="margin-top:8px;" id="lilyPresetsRow">
+              <button type="button" class="cozy-btn-ghost" data-preset="Un respiro bonito en medio de diciembre ∞">✨ Respiro</button>
+              <button type="button" class="cozy-btn-ghost" data-preset="Lirios de invierno, buena música y paz ❄️">❄️ Invierno</button>
+              <button type="button" class="cozy-btn-ghost" data-preset="Hecho a tu ritmo y sin afanes 🌸">🌸 Sin afanes</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
+            <button type="button" class="cozy-btn-primary" id="downloadLilyBtn">📥 Descargar Postal Floral PNG (HD)</button>
+          </div>
+          <div class="cozy-status" id="lilyStatusMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 04: TOCADISCOS DE INVIERNO & PAISAJE DE PAZ
+         =================================================================== -->
+    <section id="sec-refugio" class="cozy-section" aria-label="Tocadiscos de Invierno y Paisaje de Paz">
+      <div style="text-align:center;">
+        <span class="cozy-eyebrow" style="color:#7dd3fc; border-color:rgba(56,189,248,0.42);">
+          Actividad 04 • Ambiente Sonoro &amp; Pista 22
+        </span>
+        <h2 class="cozy-heading">Tocadiscos de Invierno &amp; Refugio de Paz</h2>
+        <p class="cozy-lead">
+          Elige un paisaje sonoro para escuchar un momento mientras cierras el día. Cuando encuentres el que te dé más calma, puedes enviarlo directo a tu <strong>Pista 22</strong> de abajo.
+        </p>
+      </div>
+
+      <div class="turntable-layout">
+        <div class="vinyl-deck-box">
+          <div class="cozy-vinyl" id="cozyVinylDisc" aria-hidden="true"></div>
+          <strong style="font-family:'Cinzel', serif; font-size:0.95rem; color:#fef3c7; text-align:center;" id="ambienceNowTitle">
+            Tocadiscos en pausa
+          </strong>
+          <button type="button" class="cozy-btn-ghost" id="stopAmbienceBtn" style="font-size:0.76rem;">
+            ⏸ Silenciar ambiente
+          </button>
+        </div>
+
+        <div>
+          <div class="ambience-cards" id="ambienceCardsList">
+            <button type="button" class="ambience-card" data-amb="fireplace" data-landscape="Una cabaña tibia con chimenea viendo caer la nieve afuera">
+              <div>
+                <strong>🔥 Chimenea frente a la nieve</strong>
+                <span>Crujido suave de madera tibia y brisa tranquila de montaña invernal.</span>
+              </div>
+              <span class="ambience-state-tag">▶ Escuchar</span>
+            </button>
+
+            <button type="button" class="ambience-card" data-amb="rain" data-landscape="Una cafetería tranquila con lluvia golpeando suave el ventanal">
+              <div>
+                <strong>🌧️ Lluvia suave en la cafetería</strong>
+                <span>Gotas constantes contra el vidrio mientras adentro todo huele a chocolate caliente.</span>
+              </div>
+              <span class="ambience-state-tag">▶ Escuchar</span>
+            </button>
+
+            <button type="button" class="ambience-card" data-amb="nightwalk" data-landscape="Una caminata nocturna tranquila con audífonos, clima frío y cielo despejado">
+              <div>
+                <strong>🎧 Caminata nocturna con audífonos</strong>
+                <span>Brisa fresca de noche despejada con acordes suaves de piano lento.</span>
+              </div>
+              <span class="ambience-state-tag">▶ Escuchar</span>
+            </button>
+          </div>
+
+          <div class="refuge-bridge-box">
+            <div style="flex:1; min-width:210px;">
+              <strong style="display:block; font-size:0.86rem; color:#e0f2fe;" id="selectedRefugeLabel">
+                Elige un ambiente arriba para probarlo ✨
+              </strong>
+              <span style="font-size:0.78rem; color:#94a3b8;">
+                También puedes escribir tu propio paisaje abajo en la Pista 22.
+              </span>
+            </div>
+            <button type="button" class="cozy-btn-ghost" id="sendToClue22Btn">
+              Usar en Pista 22 ↓
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA DEL DÍA 19 (PISTA 22: REFUGIO) -->
+    <div id="dailyQuestionBox" data-day-id="dia-19"></div>
+  </main>
+
+  <script defer src="../js/particles.js?v=4"></script>
+  <script defer src="../js/story-vault.js?v=3"></script>
+  <script defer src="../js/coupons-panel.js?v=3"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      if (document.body.classList.contains('is-under-construction')) return;
+
+      // =========================================================================
+      // 0. SELLOS COZY + FONDO OPCIONAL + NIEVE PARALAJE
+      // =========================================================================
+      const SEALS_KEY = 'd19_cozy_seals_v1';
+      let cozySeals = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(SEALS_KEY) || '[]');
+        if (Array.isArray(saved)) cozySeals = new Set(saved);
+      } catch {}
+
+      function renderCozySeals() {
+        const cnt = document.getElementById('cozySealsCount');
+        if (cnt) cnt.textContent = `${cozySeals.size} / 4 sellos`;
+        document.querySelectorAll('.cozy-seal-pill[data-seal]').forEach((el) => {
+          el.classList.toggle('done', cozySeals.has(el.dataset.seal));
+        });
+      }
+
+      function markCozySeal(id) {
+        if (!id || cozySeals.has(id)) return;
+        cozySeals.add(id);
+        try { localStorage.setItem(SEALS_KEY, JSON.stringify(Array.from(cozySeals))); } catch {}
+        renderCozySeals();
+      }
+      renderCozySeals();
+
+      // Fondo fotográfico opcional
+      const bgProbe = new Image();
+      bgProbe.onload = () => {
+        const bgEl = document.getElementById('cozyBgPhoto');
+        bgEl.style.backgroundImage = `url('${bgProbe.src}')`;
+        bgEl.classList.add('loaded');
+      };
+      bgProbe.src = '../assets/img/invierno/bg-cafeteria.jpg';
+
+      // Nieve paralaje 3 capas
+      const snowCanvas = document.getElementById('winterSnowCanvas');
+      const sCtx = snowCanvas.getContext('2d');
+      let snowFlakes = [];
+
+      function initSnow() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        snowCanvas.width = w * dpr;
+        snowCanvas.height = h * dpr;
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(72, Math.max(32, Math.floor(w / 22)));
+        snowFlakes = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1 + Math.random() * 2.5,
+          vy: 14 + Math.random() * 26,
+          vx: -8 + Math.random() * 16,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.22 + Math.random() * 0.55
+        }));
+      }
+
+      let lastSnowTs = performance.now();
+      function animateSnow(ts) {
+        const dt = Math.min(0.05, (ts - lastSnowTs) / 1000 || 0.016);
+        lastSnowTs = ts;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        sCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < snowFlakes.length; i++) {
+          const f = snowFlakes[i];
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(ts * 0.0008 + f.phase) * 10) * dt;
+          if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+          if (f.x < -10) f.x = w + 10;
+          if (f.x > w + 10) f.x = -10;
+
+          sCtx.fillStyle = `rgba(240, 249, 255, ${f.alpha})`;
+          sCtx.beginPath();
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+        requestAnimationFrame(animateSnow);
+      }
+      initSnow();
+      requestAnimationFrame(animateSnow);
+
+      // =========================================================================
+      // 1. AUDIO COZY (dia19-cozy.mp3 + PIANO LO-FI CALIDO WEB AUDIO)
+      // =========================================================================
+      const bgMusicEl = document.getElementById('dayBgMusic');
+      const soundOrbBtn = document.getElementById('soundOrbBtn');
+      const musicPillEl = document.getElementById('cozyMusicPill');
+      let audioCtx = null;
+      let isMusicPlaying = false;
+      let userPausedMusic = false;
+      let usingCustomMp3 = false;
+      let lofiTimer = null;
+
+      function ensureAudioCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      const audioCandidates = [
+        '../assets/audio/dia19-cozy.mp3',
+        '../assets/audio/invierno-theme.mp3'
+      ];
+      let aIdx = 0;
+      function probeCozyMusic() {
+        if (aIdx >= audioCandidates.length) return;
+        const src = audioCandidates[aIdx++];
+        const probe = new Audio();
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = () => {
+          usingCustomMp3 = true;
+          bgMusicEl.src = src;
+          bgMusicEl.volume = 0.25;
+        };
+        probe.onerror = probeCozyMusic;
+        probe.src = src;
+      }
+      probeCozyMusic();
+
+      function playWarmRhodesChord(freqs, dur = 3.2, vol = 0.042) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1150, now);
+        filter.connect(ctx.destination);
+
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.045);
+          gain.gain.setValueAtTime(0.0005, now + idx * 0.045);
+          gain.gain.linearRampToValueAtTime(vol, now + idx * 0.045 + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0006, now + dur);
+          osc.connect(gain);
+          gain.connect(filter);
+          osc.start(now + idx * 0.045);
+          osc.stop(now + dur + 0.1);
+        });
+      }
+
+      function startCozyLofiLoop() {
+        if (lofiTimer) return;
+        const prog = [
+          [174.61, 220.0, 261.63, 329.63], // Fmaj7
+          [164.81, 196.0, 246.94, 293.66], // Em7
+          [146.83, 174.61, 220.0, 261.63], // Dm7
+          [130.81, 196.0, 246.94, 329.63]  // Cmaj7
+        ];
+        let step = 0;
+        const tick = () => {
+          if (!isMusicPlaying) return;
+          playWarmRhodesChord(prog[step % prog.length], 3.3, 0.036);
+          step++;
+        };
+        tick();
+        lofiTimer = setInterval(tick, 3300);
+      }
+
+      function stopCozyLofiLoop() {
+        if (lofiTimer) {
+          clearInterval(lofiTimer);
+          lofiTimer = null;
+        }
+      }
+
+      function playCozyChime(type = 'soft') {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes =
+          type === 'serve' ? [523.25, 659.25, 783.99, 1046.5]
+          : type === 'reveal' ? [392.0, 493.88, 587.33, 783.99]
+          : [587.33, 783.99];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.075);
+          g.gain.setValueAtTime(0.001, now + i * 0.075);
+          g.gain.linearRampToValueAtTime(0.055, now + i * 0.075 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0006, now + i * 0.075 + 0.42);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + i * 0.075);
+          osc.stop(now + i * 0.075 + 0.45);
+        });
+      }
+
+      function startCozyMusic(fromBtn = false) {
+        if (userPausedMusic && !fromBtn) return;
+        if (isMusicPlaying) return;
+        if (document.documentElement.classList.contains('auth-locked')) return;
+
+        if (usingCustomMp3 && bgMusicEl.src) {
+          bgMusicEl.volume = 0.22;
+          bgMusicEl.play()
+            .then(() => {
+              isMusicPlaying = true;
+              soundOrbBtn.classList.add('playing');
+              musicPillEl.classList.add('active');
+              musicPillEl.textContent = '☕ Música de Invierno • Sonando';
+              let v = 0.22;
+              const fade = setInterval(() => {
+                if (!isMusicPlaying || bgMusicEl.paused) { clearInterval(fade); return; }
+                v = Math.min(0.6, v + 0.04);
+                bgMusicEl.volume = v;
+                if (v >= 0.6) clearInterval(fade);
+              }, 110);
+            })
+            .catch(() => {
+              if (fromBtn) {
+                isMusicPlaying = true;
+                soundOrbBtn.classList.add('playing');
+                musicPillEl.classList.add('active');
+                musicPillEl.textContent = '🎹 Piano Lo-Fi • Sonando';
+                startCozyLofiLoop();
+              }
+            });
+        } else {
+          isMusicPlaying = true;
+          soundOrbBtn.classList.add('playing');
+          musicPillEl.classList.add('active');
+          musicPillEl.textContent = '🎹 Piano Lo-Fi • Sonando';
+          startCozyLofiLoop();
+        }
+      }
+
+      document.addEventListener('pointerdown', function unlockCozyAudio(e) {
+        if (e.target && e.target.closest && e.target.closest('#soundOrbBtn, #manuAuthPortal')) return;
+        startCozyMusic(false);
+        if (isMusicPlaying) document.removeEventListener('pointerdown', unlockCozyAudio);
+      }, { passive: true });
+
+      soundOrbBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isMusicPlaying) {
+          isMusicPlaying = false;
+          userPausedMusic = true;
+          soundOrbBtn.classList.remove('playing');
+          musicPillEl.classList.remove('active');
+          bgMusicEl.pause();
+          stopCozyLofiLoop();
+          musicPillEl.textContent = '☕ Piano de Invierno';
+        } else {
+          userPausedMusic = false;
+          startCozyMusic(true);
+        }
+      });
+
+      // =========================================================================
+      // 2. ACTIVIDAD 01: VENTANA EMPAÑADA POR LA NIEVE
+      // =========================================================================
+      const sceneCanvas = document.getElementById('winterSceneCanvas');
+      const frostCanvas = document.getElementById('frostCoverCanvas');
+      const sceneCtx = sceneCanvas.getContext('2d');
+      const frostCtx = frostCanvas.getContext('2d');
+      const frostFillEl = document.getElementById('frostMeterFill');
+      const frostPctEl = document.getElementById('frostPctText');
+      const frostNoteEl = document.getElementById('frostNoteReveal');
+
+      let frostW = 680;
+      let frostH = 425;
+      let isWiping = false;
+      let noteRevealed = false;
+      const GRID_X = 24;
+      const GRID_Y = 15;
+      let clearedCells = new Uint8Array(GRID_X * GRID_Y);
+
+      function drawWinterLandscape(t) {
+        const w = frostW;
+        const h = frostH;
+        const sky = sceneCtx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#07122a');
+        sky.addColorStop(0.55, '#13284f');
+        sky.addColorStop(1, '#1e3a5f');
+        sceneCtx.fillStyle = sky;
+        sceneCtx.fillRect(0, 0, w, h);
+
+        // Estrellas suaves
+        for (let i = 0; i < 42; i++) {
+          const sx = ((i * 73) % 97) / 97 * w;
+          const sy = ((i * 41) % 52) / 100 * h;
+          const tw = 0.4 + 0.5 * Math.sin(t * 0.002 + i);
+          sceneCtx.fillStyle = `rgba(224, 242, 254, ${tw})`;
+          sceneCtx.beginPath();
+          sceneCtx.arc(sx, sy, (i % 3 === 0 ? 1.7 : 1.1), 0, Math.PI * 2);
+          sceneCtx.fill();
+        }
+
+        // Luna creciente cálida
+        const mx = w * 0.78;
+        const my = h * 0.22;
+        const mGlow = sceneCtx.createRadialGradient(mx, my, 8, mx, my, 76);
+        mGlow.addColorStop(0, 'rgba(254, 243, 199, 0.42)');
+        mGlow.addColorStop(1, 'rgba(254, 243, 199, 0)');
+        sceneCtx.fillStyle = mGlow;
+        sceneCtx.beginPath();
+        sceneCtx.arc(mx, my, 76, 0, Math.PI * 2);
+        sceneCtx.fill();
+
+        sceneCtx.fillStyle = '#fef3c7';
+        sceneCtx.beginPath();
+        sceneCtx.arc(mx, my, 24, 0, Math.PI * 2);
+        sceneCtx.fill();
+        sceneCtx.fillStyle = '#0d1e3e';
+        sceneCtx.beginPath();
+        sceneCtx.arc(mx + 9, my - 5, 21, 0, Math.PI * 2);
+        sceneCtx.fill();
+
+        // Montañas nevadas
+        sceneCtx.fillStyle = '#0f2242';
+        sceneCtx.beginPath();
+        sceneCtx.moveTo(0, h * 0.72);
+        sceneCtx.lineTo(w * 0.22, h * 0.44);
+        sceneCtx.lineTo(w * 0.46, h * 0.68);
+        sceneCtx.lineTo(w * 0.72, h * 0.4);
+        sceneCtx.lineTo(w, h * 0.66);
+        sceneCtx.lineTo(w, h);
+        sceneCtx.lineTo(0, h);
+        sceneCtx.closePath();
+        sceneCtx.fill();
+
+        // Picos con nieve iluminada
+        sceneCtx.fillStyle = 'rgba(224, 242, 254, 0.36)';
+        sceneCtx.beginPath();
+        sceneCtx.moveTo(w * 0.22, h * 0.44);
+        sceneCtx.lineTo(w * 0.16, h * 0.53);
+        sceneCtx.lineTo(w * 0.23, h * 0.51);
+        sceneCtx.lineTo(w * 0.28, h * 0.54);
+        sceneCtx.closePath();
+        sceneCtx.fill();
+
+        sceneCtx.beginPath();
+        sceneCtx.moveTo(w * 0.72, h * 0.4);
+        sceneCtx.lineTo(w * 0.66, h * 0.5);
+        sceneCtx.lineTo(w * 0.72, h * 0.48);
+        sceneCtx.lineTo(w * 0.79, h * 0.51);
+        sceneCtx.closePath();
+        sceneCtx.fill();
+
+        // Colina blanca inferior
+        const snowHill = sceneCtx.createLinearGradient(0, h * 0.65, 0, h);
+        snowHill.addColorStop(0, '#dbeafe');
+        snowHill.addColorStop(1, '#93c5fd');
+        sceneCtx.fillStyle = snowHill;
+        sceneCtx.beginPath();
+        sceneCtx.moveTo(0, h * 0.76);
+        sceneCtx.quadraticCurveTo(w * 0.35, h * 0.65, w * 0.66, h * 0.74);
+        sceneCtx.quadraticCurveTo(w * 0.85, h * 0.79, w, h * 0.72);
+        sceneCtx.lineTo(w, h);
+        sceneCtx.lineTo(0, h);
+        sceneCtx.closePath();
+        sceneCtx.fill();
+
+        // Pinos nevados
+        const trees = [0.1, 0.17, 0.31, 0.84, 0.92];
+        trees.forEach((tx, idx) => {
+          const x = w * tx;
+          const baseY = h * (0.76 + (idx % 2) * 0.03);
+          const th = 36 + (idx % 3) * 10;
+          sceneCtx.fillStyle = '#0d2b3e';
+          sceneCtx.beginPath();
+          sceneCtx.moveTo(x, baseY - th);
+          sceneCtx.lineTo(x - 16, baseY);
+          sceneCtx.lineTo(x + 16, baseY);
+          sceneCtx.closePath();
+          sceneCtx.fill();
+        });
+
+        // Cabaña tibia en el valle con luz dorada
+        const cx = w * 0.5;
+        const cy = h * 0.73;
+        sceneCtx.fillStyle = '#2d1c14';
+        sceneCtx.fillRect(cx - 28, cy - 26, 56, 30);
+        sceneCtx.fillStyle = '#f8fafc';
+        sceneCtx.beginPath();
+        sceneCtx.moveTo(cx - 35, cy - 24);
+        sceneCtx.lineTo(cx, cy - 48);
+        sceneCtx.lineTo(cx + 35, cy - 24);
+        sceneCtx.closePath();
+        sceneCtx.fill();
+
+        const winGlow = sceneCtx.createRadialGradient(cx, cy - 11, 2, cx, cy - 11, 44);
+        winGlow.addColorStop(0, 'rgba(251, 191, 36, 0.65)');
+        winGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        sceneCtx.fillStyle = winGlow;
+        sceneCtx.beginPath();
+        sceneCtx.arc(cx, cy - 11, 44, 0, Math.PI * 2);
+        sceneCtx.fill();
+
+        sceneCtx.fillStyle = '#fde68a';
+        sceneCtx.fillRect(cx - 14, cy - 18, 11, 12);
+        sceneCtx.fillRect(cx + 3, cy - 18, 11, 12);
+
+        // Frase sutil grabada en el cielo del paisaje
+        sceneCtx.save();
+        sceneCtx.fillStyle = 'rgba(254, 243, 199, 0.92)';
+        sceneCtx.font = `italic 600 ${Math.max(16, Math.round(w * 0.034))}px "Cormorant Garamond", Georgia, serif`;
+        sceneCtx.textAlign = 'center';
+        sceneCtx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+        sceneCtx.shadowBlur = 14;
+        sceneCtx.fillText('Un respiro tibio en medio del invierno ∞', w * 0.5, h * 0.34);
+        sceneCtx.restore();
+      }
+
+      function paintFrostLayer() {
+        const w = frostW;
+        const h = frostH;
+        frostCtx.globalCompositeOperation = 'source-over';
+        frostCtx.clearRect(0, 0, w, h);
+
+        const grad = frostCtx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, 'rgba(219, 234, 254, 0.92)');
+        grad.addColorStop(0.5, 'rgba(186, 230, 253, 0.88)');
+        grad.addColorStop(1, 'rgba(224, 242, 254, 0.94)');
+        frostCtx.fillStyle = grad;
+        frostCtx.fillRect(0, 0, w, h);
+
+        // Cristales suaves de escarcha
+        for (let i = 0; i < 160; i++) {
+          const x = Math.random() * w;
+          const y = Math.random() * h;
+          const r = 10 + Math.random() * 26;
+          frostCtx.fillStyle = `rgba(255, 255, 255, ${0.06 + Math.random() * 0.1})`;
+          frostCtx.beginPath();
+          frostCtx.arc(x, y, r, 0, Math.PI * 2);
+          frostCtx.fill();
+        }
+
+        frostCtx.fillStyle = 'rgba(15, 23, 42, 0.52)';
+        frostCtx.font = `600 ${Math.max(13, Math.round(w * 0.024))}px "Plus Jakarta Sans", sans-serif`;
+        frostCtx.textAlign = 'center';
+        frostCtx.fillText('❄️ Desliza para limpiar el vaho del vidrio', w / 2, h / 2);
+
+        clearedCells.fill(0);
+        updateFrostPct();
+      }
+
+      function updateFrostPct() {
+        let count = 0;
+        for (let i = 0; i < clearedCells.length; i++) count += clearedCells[i];
+        const pct = Math.min(100, Math.round((count / clearedCells.length) * 100));
+        frostFillEl.style.width = `${pct}%`;
+        frostPctEl.textContent = `${pct}%`;
+
+        if (pct >= 42 && !noteRevealed) {
+          noteRevealed = true;
+          frostNoteEl.classList.add('visible');
+          playCozyChime('reveal');
+          markCozySeal('ventana');
+        }
+      }
+
+      function wipeFrostAt(clientX, clientY) {
+        const rect = frostCanvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * frostW;
+        const y = ((clientY - rect.top) / rect.height) * frostH;
+        const radius = Math.max(24, frostW * 0.055);
+
+        frostCtx.save();
+        frostCtx.globalCompositeOperation = 'destination-out';
+        const brush = frostCtx.createRadialGradient(x, y, radius * 0.25, x, y, radius);
+        brush.addColorStop(0, 'rgba(0,0,0,1)');
+        brush.addColorStop(1, 'rgba(0,0,0,0)');
+        frostCtx.fillStyle = brush;
+        frostCtx.beginPath();
+        frostCtx.arc(x, y, radius, 0, Math.PI * 2);
+        frostCtx.fill();
+        frostCtx.restore();
+
+        // Actualizar celdas despejadas
+        const cellW = frostW / GRID_X;
+        const cellH = frostH / GRID_Y;
+        for (let gx = 0; gx < GRID_X; gx++) {
+          for (let gy = 0; gy < GRID_Y; gy++) {
+            const cx = (gx + 0.5) * cellW;
+            const cy = (gy + 0.5) * cellH;
+            if (Math.hypot(cx - x, cy - y) <= radius * 0.9) {
+              clearedCells[gy * GRID_X + gx] = 1;
+            }
+          }
+        }
+        updateFrostPct();
+      }
+
+      function setupFrostCanvases() {
+        const stack = document.getElementById('frostStack');
+        const rect = stack.getBoundingClientRect();
+        frostW = Math.max(300, Math.round(rect.width));
+        frostH = Math.max(220, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        sceneCanvas.width = frostW * dpr;
+        sceneCanvas.height = frostH * dpr;
+        sceneCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        frostCanvas.width = frostW * dpr;
+        frostCanvas.height = frostH * dpr;
+        frostCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        drawWinterLandscape(performance.now());
+        paintFrostLayer();
+      }
+
+      frostCanvas.addEventListener('pointerdown', (e) => {
+        isWiping = true;
+        frostCanvas.setPointerCapture?.(e.pointerId);
+        wipeFrostAt(e.clientX, e.clientY);
+      });
+      frostCanvas.addEventListener('pointermove', (e) => {
+        if (!isWiping) return;
+        wipeFrostAt(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', () => { isWiping = false; });
+
+      document.getElementById('clearAllFrostBtn').addEventListener('click', () => {
+        frostCtx.clearRect(0, 0, frostW, frostH);
+        clearedCells.fill(1);
+        updateFrostPct();
+      });
+      document.getElementById('refrostBtn').addEventListener('click', () => {
+        paintFrostLayer();
+      });
+
+      function animateWindowLoop(ts) {
+        drawWinterLandscape(ts);
+        requestAnimationFrame(animateWindowLoop);
+      }
+
+      // =========================================================================
+      // 3. ACTIVIDAD 02: COZY BARISTA — LA MESA DE ANTOJOS DE MANU
+      // =========================================================================
+      const BARISTA_ORDERS = [
+        {
+          id: 'hot-choco',
+          short: '☕ Chocolate',
+          title: 'Chocolate Caliente del Infinito',
+          sub: 'Espeso, tibio y perfecto para el frío de invierno.',
+          labels: ['1. Tipo de cacao', '2. Topping tibio', '3. Arte en la espuma'],
+          steps: [
+            ['Cacao oscuro cremoso', 'Chocolate con leche suave', 'Moca con toque de vainilla'],
+            ['Malvaviscos tostados', 'Crema batida nevada', 'Chispas de chocolate'],
+            ['Símbolo ∞ en canela', 'Corazón minimalista', 'Estrellita dorada']
+          ],
+          servedNote: 'Humeante y listo: una taza que abraza sin decir una palabra ☕✨'
+        },
+        {
+          id: 'choco-icecream',
+          short: '🍨 Helado',
+          title: 'Copa Helada de Chocolate',
+          sub: 'Porque el helado de chocolate se disfruta incluso en invierno.',
+          labels: ['1. Base helada', '2. Salsa & crunch', '3. Detalle dulce'],
+          steps: [
+            ['Doble bola chocolate belga', 'Chocolate brownie', 'Chocolate & crema'],
+            ['Salsa tibia de cacao', 'Chispas doradas', 'Trocitos de galleta'],
+            ['Barquillo crujiente', 'Mini trufa de cacao', 'Toque de menta fresca']
+          ],
+          servedNote: 'Frío con frío siempre funciona cuando es helado de chocolate 🍨∞'
+        },
+        {
+          id: 'cheese-fries',
+          short: '🍟 Papas',
+          title: 'Canasta de Papas con Extra Queso',
+          sub: 'Recién salidas, crujientes y con el queso que sí vale la pena.',
+          labels: ['1. Corte de papas', '2. Baño de queso', '3. Salsa acompañante'],
+          steps: [
+            ['Francesas bien crujientes', 'Rústicas con cáscara', 'En espiral doradas'],
+            ['Doble cheddar derretido', 'Queso fundido cremoso', 'Mix cheddar & mozzarella'],
+            ['Salsa de la casa', 'Tocineta crocante', 'Finas hierbas & ajo suave']
+          ],
+          servedNote: 'Imposible no sonreír cuando llegan papas así a la mesa 🍟🧀'
+        },
+        {
+          id: 'red-drink',
+          short: '🍓 Bebida Roja',
+          title: 'Bebida Fría de Frutos Rojos',
+          sub: 'Bien helada y recargadora para acompañar la tarde.',
+          labels: ['1. Mezcla roja', '2. Nivel de frío', '3. Presentación'],
+          steps: [
+            ['Clásica roja energizante', 'Frutos rojos & cereza', 'Fresa fría espumosa'],
+            ['Hielo cristalino extra', 'Frappé suave', 'Fría sin hielo'],
+            ['Pitillo Azul Infinito', 'Rodaja cítrica fresca', 'Vaso helado de cafetería']
+          ],
+          servedNote: 'Fresca, roja y lista para completar la mesa de antojos 🍓❄️'
+        }
+      ];
+
+      let activeOrderIdx = 0;
+      const baristaSelections = BARISTA_ORDERS.map(() => [0, 0, 0]);
+      const servedOrders = new Set();
+
+      const bCanvas = document.getElementById('baristaCanvas');
+      const bCtx = bCanvas.getContext('2d');
+
+      function resizeBaristaCanvas() {
+        const rect = bCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bCanvas.width = Math.max(260, rect.width) * dpr;
+        bCanvas.height = Math.max(240, rect.height) * dpr;
+        bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function renderBaristaControls() {
+        const order = BARISTA_ORDERS[activeOrderIdx];
+        const sel = baristaSelections[activeOrderIdx];
+
+        document.getElementById('baristaOrderBadge').textContent = `PEDIDO ${activeOrderIdx + 1} DE ${BARISTA_ORDERS.length}`;
+        document.getElementById('baristaServedCount').textContent = `${servedOrders.size} / ${BARISTA_ORDERS.length} servidos`;
+        document.getElementById('baristaOrderTitle').textContent = order.title;
+        document.getElementById('baristaOrderSub').textContent = order.sub;
+
+        const dots = document.getElementById('baristaDotsRow');
+        dots.innerHTML = '';
+        BARISTA_ORDERS.forEach((o, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'barista-dot' + (i === activeOrderIdx ? ' active' : '') + (servedOrders.has(o.id) ? ' served' : '');
+          b.textContent = (servedOrders.has(o.id) ? '✓ ' : '') + o.short;
+          b.addEventListener('click', () => {
+            activeOrderIdx = i;
+            renderBaristaControls();
+          });
+          dots.appendChild(b);
+        });
+
+        for (let s = 0; s < 3; s++) {
+          document.getElementById(`baristaLbl${s + 1}`).textContent = order.labels[s];
+          const wrap = document.getElementById(`baristaStep${s + 1}`);
+          wrap.innerHTML = '';
+          order.steps[s].forEach((optText, optIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cozy-btn-ghost' + (sel[s] === optIdx ? ' active' : '');
+            btn.textContent = optText;
+            btn.addEventListener('click', () => {
+              sel[s] = optIdx;
+              playCozyChime('soft');
+              renderBaristaControls();
+            });
+            wrap.appendChild(btn);
+          });
+        }
+
+        const isServed = servedOrders.has(order.id);
+        document.getElementById('baristaNoteBox').innerHTML = isServed
+          ? `✅ <strong>Servido:</strong> ${order.servedNote}`
+          : `Elegido: <em>${order.steps[0][sel[0]]}</em> + <em>${order.steps[1][sel[1]]}</em> + <em>${order.steps[2][sel[2]]}</em>.`;
+
+        const nextBtn = document.getElementById('nextOrderBtn');
+        nextBtn.style.display = activeOrderIdx < BARISTA_ORDERS.length - 1 ? 'inline-block' : 'none';
+      }
+
+      document.getElementById('serveOrderBtn').addEventListener('click', async () => {
+        const order = BARISTA_ORDERS[activeOrderIdx];
+        servedOrders.add(order.id);
+        playCozyChime('serve');
+        renderBaristaControls();
+
+        if (servedOrders.size === BARISTA_ORDERS.length) {
+          markCozySeal('barista');
+          const summary = BARISTA_ORDERS.map((o, i) => `${o.short}: ${o.steps[0][baristaSelections[i][0]]}`).join(' | ');
+          const statusEl = document.getElementById('baristaSaveStatus');
+          statusEl.textContent = '✨ ¡Mesa completa servida! Guardando tu menú cozy...';
+          if (typeof saveGameResult === 'function') {
+            saveGameResult('Día 19', 'Cozy Barista', '4/4 antojos servidos', summary);
+          }
+          if (typeof saveDayAnswer === 'function') {
+            await saveDayAnswer('dia-19-barista', 'Menú Cozy Barista Día 19', summary);
+          }
+          statusEl.textContent = '✓ ¡Los 4 antojos quedaron listos en la mesa de invierno! ☕🍟🍨🍓';
+        }
+      });
+
+      document.getElementById('nextOrderBtn').addEventListener('click', () => {
+        if (activeOrderIdx < BARISTA_ORDERS.length - 1) {
+          activeOrderIdx++;
+          renderBaristaControls();
+        }
+      });
+
+      function drawBaristaLoop(ts) {
+        const rect = bCanvas.getBoundingClientRect();
+        const w = rect.width || 320;
+        const h = rect.height || 270;
+        const t = ts * 0.001;
+        bCtx.clearRect(0, 0, w, h);
+
+        // Luz cálida de lámpara de mesa
+        const lamp = bCtx.createRadialGradient(w * 0.5, h * 0.25, 10, w * 0.5, h * 0.48, w * 0.55);
+        lamp.addColorStop(0, 'rgba(251, 191, 36, 0.22)');
+        lamp.addColorStop(0.6, 'rgba(56, 189, 248, 0.08)');
+        lamp.addColorStop(1, 'rgba(0,0,0,0)');
+        bCtx.fillStyle = lamp;
+        bCtx.fillRect(0, 0, w, h);
+
+        // Mesa de madera tibia
+        const tableY = h * 0.78;
+        const tableGrad = bCtx.createLinearGradient(0, tableY, 0, h);
+        tableGrad.addColorStop(0, '#3a2417');
+        tableGrad.addColorStop(1, '#1e120b');
+        bCtx.fillStyle = tableGrad;
+        bCtx.fillRect(0, tableY, w, h - tableY);
+        bCtx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+        bCtx.beginPath();
+        bCtx.moveTo(0, tableY);
+        bCtx.lineTo(w, tableY);
+        bCtx.stroke();
+
+        const cx = w * 0.5;
+        const baseY = tableY + 8;
+        const orderId = BARISTA_ORDERS[activeOrderIdx].id;
+        const sel = baristaSelections[activeOrderIdx];
+
+        // Sombra en mesa
+        bCtx.fillStyle = 'rgba(0,0,0,0.42)';
+        bCtx.beginPath();
+        bCtx.ellipse(cx, baseY - 2, 66, 12, 0, 0, Math.PI * 2);
+        bCtx.fill();
+
+        if (orderId === 'hot-choco') {
+          // Vapor animado
+          for (let i = 0; i < 3; i++) {
+            const sx = cx - 22 + i * 22 + Math.sin(t * 2 + i) * 6;
+            const sy = baseY - 122 - ((t * 24 + i * 26) % 44);
+            const a = Math.max(0, 0.45 - ((baseY - 122 - sy) / 48) * 0.45);
+            bCtx.strokeStyle = `rgba(254, 243, 199, ${a})`;
+            bCtx.lineWidth = 2.4;
+            bCtx.beginPath();
+            bCtx.moveTo(sx, sy + 18);
+            bCtx.quadraticCurveTo(sx + 8, sy + 8, sx - 4, sy);
+            bCtx.stroke();
+          }
+          // Asa
+          bCtx.strokeStyle = '#e2e8f0';
+          bCtx.lineWidth = 8;
+          bCtx.beginPath();
+          bCtx.arc(cx + 50, baseY - 56, 22, -Math.PI * 0.45, Math.PI * 0.45);
+          bCtx.stroke();
+          // Taza cerámica Azul Infinito / Crema
+          const mugGrad = bCtx.createLinearGradient(cx - 52, baseY - 102, cx + 52, baseY);
+          mugGrad.addColorStop(0, '#1e3a8a');
+          mugGrad.addColorStop(1, '#0f172a');
+          bCtx.fillStyle = mugGrad;
+          bCtx.beginPath();
+          bCtx.roundRect(cx - 52, baseY - 104, 104, 98, [10, 10, 28, 28]);
+          bCtx.fill();
+          bCtx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+          bCtx.lineWidth = 2;
+          bCtx.stroke();
+
+          // Cacao superior
+          bCtx.fillStyle = sel[0] === 0 ? '#451a03' : sel[0] === 1 ? '#78350f' : '#92400e';
+          bCtx.beginPath();
+          bCtx.ellipse(cx, baseY - 100, 48, 13, 0, 0, Math.PI * 2);
+          bCtx.fill();
+
+          // Topping
+          if (sel[1] === 0) {
+            for (let m = 0; m < 4; m++) {
+              bCtx.fillStyle = '#fef3c7';
+              bCtx.beginPath();
+              bCtx.roundRect(cx - 28 + m * 15, baseY - 110 + (m % 2) * 3, 13, 11, 4);
+              bCtx.fill();
+            }
+          } else if (sel[1] === 1) {
+            bCtx.fillStyle = '#f8fafc';
+            bCtx.beginPath();
+            bCtx.arc(cx, baseY - 106, 26, Math.PI, 0);
+            bCtx.fill();
+          } else {
+            for (let c = 0; c < 10; c++) {
+              bCtx.fillStyle = '#29150b';
+              bCtx.beginPath();
+              bCtx.arc(cx - 28 + c * 6, baseY - 101 + Math.sin(c) * 4, 2.5, 0, Math.PI * 2);
+              bCtx.fill();
+            }
+          }
+
+          // Símbolo en taza
+          bCtx.fillStyle = '#fef3c7';
+          bCtx.font = '700 22px Cinzel, serif';
+          bCtx.textAlign = 'center';
+          bCtx.fillText(sel[2] === 0 ? '∞' : sel[2] === 1 ? '♡' : '✦', cx, baseY - 46);
+
+        } else if (orderId === 'choco-icecream') {
+          // Copa de vidrio
+          bCtx.fillStyle = 'rgba(186, 230, 253, 0.22)';
+          bCtx.strokeStyle = 'rgba(186, 230, 253, 0.55)';
+          bCtx.lineWidth = 2;
+          bCtx.beginPath();
+          bCtx.moveTo(cx - 52, baseY - 78);
+          bCtx.quadraticCurveTo(cx - 42, baseY - 26, cx, baseY - 24);
+          bCtx.quadraticCurveTo(cx + 42, baseY - 26, cx + 52, baseY - 78);
+          bCtx.closePath();
+          bCtx.fill();
+          bCtx.stroke();
+          bCtx.fillRect(cx - 6, baseY - 24, 12, 18);
+          bCtx.beginPath();
+          bCtx.ellipse(cx, baseY - 4, 34, 7, 0, 0, Math.PI * 2);
+          bCtx.fill();
+
+          // Bolas de chocolate
+          const scoopCol = sel[0] === 0 ? '#5c2d16' : sel[0] === 1 ? '#3f1d0d' : '#7c4322';
+          [[cx - 22, baseY - 82, 26], [cx + 20, baseY - 82, 26], [cx, baseY - 106, 28]].forEach(([sx, sy, sr]) => {
+            bCtx.fillStyle = scoopCol;
+            bCtx.beginPath();
+            bCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+            bCtx.fill();
+          });
+          // Chispas doradas / galleta
+          for (let k = 0; k < 12; k++) {
+            bCtx.fillStyle = sel[1] === 1 ? '#fde047' : '#fef3c7';
+            bCtx.beginPath();
+            bCtx.arc(cx - 24 + (k * 11) % 48, baseY - 118 + (k * 7) % 34, 2.2, 0, Math.PI * 2);
+            bCtx.fill();
+          }
+          // Barquillo
+          bCtx.save();
+          bCtx.translate(cx + 22, baseY - 122);
+          bCtx.rotate(0.45);
+          bCtx.fillStyle = '#d97706';
+          bCtx.fillRect(-5, -24, 10, 44);
+          bCtx.restore();
+
+        } else if (orderId === 'cheese-fries') {
+          // Canasta roja/dorada
+          bCtx.fillStyle = '#991b1b';
+          bCtx.beginPath();
+          bCtx.moveTo(cx - 56, baseY - 68);
+          bCtx.lineTo(cx - 42, baseY - 6);
+          bCtx.lineTo(cx + 42, baseY - 6);
+          bCtx.lineTo(cx + 56, baseY - 68);
+          bCtx.closePath();
+          bCtx.fill();
+          bCtx.strokeStyle = '#fbbf24';
+          bCtx.lineWidth = 2;
+          bCtx.stroke();
+
+          // Papas doradas
+          for (let f = -4; f <= 4; f++) {
+            bCtx.save();
+            bCtx.translate(cx + f * 10, baseY - 66);
+            bCtx.rotate(f * 0.08);
+            bCtx.fillStyle = f % 2 === 0 ? '#facc15' : '#eab308';
+            bCtx.beginPath();
+            bCtx.roundRect(-5, -52 + Math.abs(f) * 3, 10, 56, 3);
+            bCtx.fill();
+            bCtx.restore();
+          }
+          // Extra queso derretido
+          bCtx.fillStyle = sel[1] === 0 ? '#f59e0b' : '#fbbf24';
+          bCtx.beginPath();
+          bCtx.moveTo(cx - 46, baseY - 82);
+          bCtx.quadraticCurveTo(cx - 24, baseY - 62, cx - 10, baseY - 78);
+          bCtx.quadraticCurveTo(cx + 6, baseY - 56, cx + 20, baseY - 78);
+          bCtx.quadraticCurveTo(cx + 36, baseY - 66, cx + 46, baseY - 82);
+          bCtx.quadraticCurveTo(cx, baseY - 96, cx - 46, baseY - 82);
+          bCtx.fill();
+
+        } else {
+          // Vaso alto de bebida roja bien fría
+          bCtx.fillStyle = 'rgba(224, 242, 254, 0.16)';
+          bCtx.beginPath();
+          bCtx.moveTo(cx - 38, baseY - 124);
+          bCtx.lineTo(cx - 30, baseY - 6);
+          bCtx.lineTo(cx + 30, baseY - 6);
+          bCtx.lineTo(cx + 38, baseY - 124);
+          bCtx.closePath();
+          bCtx.fill();
+
+          const redGrad = bCtx.createLinearGradient(cx, baseY - 110, cx, baseY - 8);
+          redGrad.addColorStop(0, '#f43f5e');
+          redGrad.addColorStop(1, '#9f1239');
+          bCtx.fillStyle = redGrad;
+          bCtx.beginPath();
+          bCtx.moveTo(cx - 34, baseY - 108);
+          bCtx.lineTo(cx - 27, baseY - 9);
+          bCtx.lineTo(cx + 27, baseY - 9);
+          bCtx.lineTo(cx + 34, baseY - 108);
+          bCtx.closePath();
+          bCtx.fill();
+
+          // Cubitos de hielo
+          for (let ic = 0; ic < 3; ic++) {
+            bCtx.fillStyle = 'rgba(224, 242, 254, 0.45)';
+            bCtx.beginPath();
+            bCtx.roundRect(cx - 20 + ic * 14, baseY - 98 + (ic % 2) * 14, 15, 15, 4);
+            bCtx.fill();
+          }
+
+          // Pitillo Azul Infinito
+          bCtx.strokeStyle = '#38bdf8';
+          bCtx.lineWidth = 5;
+          bCtx.lineCap = 'round';
+          bCtx.beginPath();
+          bCtx.moveTo(cx + 12, baseY - 18);
+          bCtx.lineTo(cx + 24, baseY - 148);
+          bCtx.stroke();
+
+          bCtx.strokeStyle = 'rgba(224, 242, 254, 0.6)';
+          bCtx.lineWidth = 2;
+          bCtx.beginPath();
+          bCtx.moveTo(cx - 38, baseY - 124);
+          bCtx.lineTo(cx - 30, baseY - 6);
+          bCtx.lineTo(cx + 30, baseY - 6);
+          bCtx.lineTo(cx + 38, baseY - 124);
+          bCtx.stroke();
+        }
+
+        // Chispita de "Servido"
+        if (servedOrders.has(orderId)) {
+          bCtx.fillStyle = '#fde68a';
+          bCtx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+          bCtx.textAlign = 'center';
+          bCtx.fillText('✨ Servido en la mesa ✨', cx, 26);
+        }
+
+        requestAnimationFrame(drawBaristaLoop);
+      }
+
+      // =========================================================================
+      // 4. ACTIVIDAD 03: JARDÍN DE LIRIOS — RAMO DIGITAL HD (900x1200)
+      // =========================================================================
+      const LILY_THEMES = {
+        snow:     { petal1: '#ffffff', petal2: '#e2e8f0', core: '#fef08a', glow: 'rgba(248,250,252,0.35)' },
+        infinity: { petal1: '#e0f2fe', petal2: '#38bdf8', core: '#fef08a', glow: 'rgba(56,189,248,0.38)' },
+        lavender: { petal1: '#faf5ff', petal2: '#c084fc', core: '#fde68a', glow: 'rgba(192,132,252,0.36)' },
+        gold:     { petal1: '#fefce8', petal2: '#fbbf24', core: '#f97316', glow: 'rgba(251,191,36,0.38)' }
+      };
+
+      const WRAP_STYLES = {
+        kraft:    { front: '#b48352', back: '#7c532e', stroke: '#e6c59e' },
+        midnight: { front: '#162547', back: '#0b1328', stroke: '#7dd3fc' },
+        cream:    { front: '#efe6d5', back: '#cbbca4', stroke: '#ffffff' }
+      };
+
+      const RIBBON_COLORS = {
+        cyan: '#38bdf8',
+        gold: '#fbbf24',
+        wine: '#e11d48'
+      };
+
+      const lilyState = {
+        color: 'snow',
+        wrap: 'kraft',
+        ribbon: 'cyan',
+        note: 'Un respiro bonito en medio de diciembre ∞'
+      };
+
+      function drawSingleLily(ctx, x, y, scale, rot, palette) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.scale(scale, scale);
+
+        // 6 pétalos estilizados de lirio
+        for (let i = 0; i < 6; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 3);
+          const g = ctx.createLinearGradient(0, 0, 0, -56);
+          g.addColorStop(0, palette.core);
+          g.addColorStop(0.28, palette.petal2);
+          g.addColorStop(1, palette.petal1);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(-18, -18, -14, -44, 0, -58);
+          ctx.bezierCurveTo(14, -44, 18, -18, 0, 0);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Estambres delicados
+        for (let s = 0; s < 5; s++) {
+          const ang = -0.9 + s * 0.45;
+          ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(Math.sin(ang) * 12, -12, Math.sin(ang) * 19, -22);
+          ctx.stroke();
+          ctx.fillStyle = '#d97706';
+          ctx.beginPath();
+          ctx.arc(Math.sin(ang) * 19, -22, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function renderLilyBouquetToCanvas(canvas, w, h) {
+        const ctx = canvas.getContext('2d');
+        const pal = LILY_THEMES[lilyState.color] || LILY_THEMES.snow;
+        const wrap = WRAP_STYLES[lilyState.wrap] || WRAP_STYLES.kraft;
+        const rib = RIBBON_COLORS[lilyState.ribbon] || RIBBON_COLORS.cyan;
+        const sc = w / 450;
+
+        ctx.save();
+        ctx.scale(sc, sc);
+
+        // Fondo postal nocturna invernal
+        const bg = ctx.createLinearGradient(0, 0, 450, 600);
+        bg.addColorStop(0, '#071126');
+        bg.addColorStop(0.55, '#0f2042');
+        bg.addColorStop(1, '#181430');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 450, 600);
+
+        // Halo floral suave
+        const aura = ctx.createRadialGradient(225, 250, 18, 225, 250, 185);
+        aura.addColorStop(0, pal.glow);
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, 450, 600);
+
+        // Nieve/estrellas decorativas
+        for (let i = 0; i < 36; i++) {
+          const sx = ((i * 89) % 420) + 15;
+          const sy = ((i * 67) % 540) + 18;
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(254,243,199,0.55)' : 'rgba(224,242,254,0.4)';
+          ctx.beginPath();
+          ctx.arc(sx, sy, i % 4 === 0 ? 2 : 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Marco fino de postal
+        ctx.strokeStyle = 'rgba(254, 243, 199, 0.36)';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(18, 18, 414, 564);
+
+        // Encabezado postal
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('JARDÍN DE INVIERNO • 19 DE DICIEMBRE ∞', 225, 48);
+
+        // Papel trasero del ramo
+        ctx.fillStyle = wrap.back;
+        ctx.beginPath();
+        ctx.moveTo(225, 470);
+        ctx.lineTo(118, 235);
+        ctx.quadraticCurveTo(225, 196, 332, 235);
+        ctx.closePath();
+        ctx.fill();
+
+        // Hojas largas de eucalipto/lirio
+        const leaves = [
+          [225, 340, 138, 178, -0.55],
+          [225, 340, 312, 178, 0.55],
+          [225, 340, 165, 148, -0.28],
+          [225, 340, 285, 148, 0.28],
+          [225, 350, 126, 240, -0.82],
+          [225, 350, 324, 240, 0.82]
+        ];
+        leaves.forEach(([x1, y1, x2, y2]) => {
+          ctx.strokeStyle = '#15803d';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 - 20, x2, y2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#166534';
+          ctx.beginPath();
+          ctx.ellipse(x2, y2, 14, 5, Math.atan2(y2 - y1, x2 - x1), 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 5 lirios formando ramo armonioso
+        drawSingleLily(ctx, 164, 224, 0.88, -0.32, pal);
+        drawSingleLily(ctx, 286, 224, 0.88, 0.32, pal);
+        drawSingleLily(ctx, 225, 176, 0.98, 0, pal);
+        drawSingleLily(ctx, 184, 272, 0.92, -0.14, pal);
+        drawSingleLily(ctx, 266, 272, 0.92, 0.14, pal);
+
+        // Cono frontal de envoltura
+        ctx.fillStyle = wrap.front;
+        ctx.beginPath();
+        ctx.moveTo(225, 476);
+        ctx.lineTo(132, 304);
+        ctx.quadraticCurveTo(225, 336, 318, 304);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = wrap.stroke;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Lazo de satín
+        ctx.fillStyle = rib;
+        ctx.beginPath();
+        ctx.ellipse(202, 388, 22, 11, -0.32, 0, Math.PI * 2);
+        ctx.ellipse(248, 388, 22, 11, 0.32, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = rib;
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(220, 392);
+        ctx.quadraticCurveTo(204, 424, 192, 446);
+        ctx.moveTo(230, 392);
+        ctx.quadraticCurveTo(246, 424, 258, 446);
+        ctx.stroke();
+        ctx.fillStyle = '#fef9c3';
+        ctx.beginPath();
+        ctx.arc(225, 388, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tarjetita inferior con dedicatoria
+        ctx.fillStyle = 'rgba(10, 18, 38, 0.82)';
+        ctx.strokeStyle = 'rgba(254, 243, 199, 0.38)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(42, 496, 366, 66, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fef9c3';
+        ctx.font = 'italic 600 18px "Cormorant Garamond", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`“${lilyState.note || 'Un respiro bonito en diciembre ∞'}”`, 225, 528);
+
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('PARA MANU • CALENDARIO DEL INFINITO', 225, 550);
+
+        ctx.restore();
+      }
+
+      const lilyPreviewCanvas = document.getElementById('lilyPreviewCanvas');
+      function updateLilyPreview() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        lilyPreviewCanvas.width = 450 * dpr;
+        lilyPreviewCanvas.height = 600 * dpr;
+        const ctx = lilyPreviewCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderLilyBouquetToCanvas(lilyPreviewCanvas, 450, 600);
+      }
+
+      document.querySelectorAll('#lilyColorChoices [data-lily-color]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#lilyColorChoices button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          lilyState.color = btn.dataset.lilyColor;
+          playCozyChime('soft');
+          updateLilyPreview();
+        });
+      });
+
+      document.querySelectorAll('#lilyWrapChoices [data-lily-wrap]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#lilyWrapChoices button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          lilyState.wrap = btn.dataset.lilyWrap;
+          playCozyChime('soft');
+          updateLilyPreview();
+        });
+      });
+
+      document.querySelectorAll('#lilyRibbonChoices [data-lily-ribbon]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#lilyRibbonChoices button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          lilyState.ribbon = btn.dataset.lilyRibbon;
+          playCozyChime('soft');
+          updateLilyPreview();
+        });
+      });
+
+      const lilyInput = document.getElementById('lilyNoteInput');
+      lilyInput.addEventListener('input', () => {
+        lilyState.note = lilyInput.value.trim();
+        updateLilyPreview();
+      });
+
+      document.querySelectorAll('#lilyPresetsRow [data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lilyInput.value = btn.dataset.preset;
+          lilyState.note = btn.dataset.preset;
+          playCozyChime('soft');
+          updateLilyPreview();
+        });
+      });
+
+      document.getElementById('downloadLilyBtn').addEventListener('click', () => {
+        const hd = document.createElement('canvas');
+        hd.width = 900;
+        hd.height = 1200;
+        renderLilyBouquetToCanvas(hd, 900, 1200);
+        const a = document.createElement('a');
+        a.download = 'ramo-lirios-manu-dia19.png';
+        a.href = hd.toDataURL('image/png');
+        a.click();
+        playCozyChime('reveal');
+        markCozySeal('lirios');
+        document.getElementById('lilyStatusMsg').textContent = '✓ Postal floral de lirios descargada en HD (900×1200) 🌸';
+      });
+
+      // =========================================================================
+      // 5. ACTIVIDAD 04: TOCADISCOS AMBIENTAL + PUENTE A PISTA 22
+      // =========================================================================
+      let activeAmb = null;
+      let ambNodes = [];
+      let ambTimer = null;
+      let selectedLandscapeText = '';
+
+      function stopAmbienceAudio() {
+        ambNodes.forEach((n) => {
+          try { if (typeof n.stop === 'function') n.stop(); } catch {}
+          try { n.disconnect(); } catch {}
+        });
+        ambNodes = [];
+        if (ambTimer) { clearInterval(ambTimer); ambTimer = null; }
+        activeAmb = null;
+        document.getElementById('cozyVinylDisc').classList.remove('spinning');
+        document.getElementById('ambienceNowTitle').textContent = 'Tocadiscos en pausa';
+        document.querySelectorAll('.ambience-card').forEach((c) => {
+          c.classList.remove('active');
+          const tag = c.querySelector('.ambience-state-tag');
+          if (tag) tag.textContent = '▶ Escuchar';
+        });
+      }
+
+      function createNoiseBuffer(ctx, seconds = 2) {
+        const len = ctx.sampleRate * seconds;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          lastOut = (lastOut + 0.04 * white) / 1.04;
+          data[i] = lastOut * 2.4;
+        }
+        return buf;
+      }
+
+      function playAmbience(mode, cardEl) {
+        if (activeAmb === mode) {
+          stopAmbienceAudio();
+          return;
+        }
+        stopAmbienceAudio();
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+
+        activeAmb = mode;
+        selectedLandscapeText = cardEl.dataset.landscape || '';
+        document.getElementById('cozyVinylDisc').classList.add('spinning');
+        document.getElementById('ambienceNowTitle').textContent = cardEl.querySelector('strong').textContent;
+        document.getElementById('selectedRefugeLabel').textContent = `Paisaje elegido: «${selectedLandscapeText}»`;
+        cardEl.classList.add('active');
+        const tag = cardEl.querySelector('.ambience-state-tag');
+        if (tag) tag.textContent = '♫ Sonando';
+        markCozySeal('refugio');
+
+        const noiseSrc = ctx.createBufferSource();
+        noiseSrc.buffer = createNoiseBuffer(ctx, 3);
+        noiseSrc.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        if (mode === 'fireplace') {
+          filter.type = 'lowpass';
+          filter.frequency.value = 320;
+          gain.gain.value = 0.22;
+          // Crujidos suaves aleatorios de leña
+          ambTimer = setInterval(() => {
+            if (activeAmb !== 'fireplace') return;
+            const now = ctx.currentTime;
+            const pop = ctx.createOscillator();
+            const pg = ctx.createGain();
+            pop.type = 'triangle';
+            pop.frequency.setValueAtTime(140 + Math.random() * 240, now);
+            pg.gain.setValueAtTime(0.03, now);
+            pg.gain.exponentialRampToValueAtTime(0.0005, now + 0.045);
+            pop.connect(pg);
+            pg.connect(ctx.destination);
+            pop.start(now);
+            pop.stop(now + 0.05);
+          }, 680);
+        } else if (mode === 'rain') {
+          filter.type = 'bandpass';
+          filter.frequency.value = 920;
+          filter.Q.value = 0.65;
+          gain.gain.value = 0.16;
+        } else {
+          filter.type = 'lowpass';
+          filter.frequency.value = 480;
+          gain.gain.value = 0.11;
+          const nightChords = [
+            [196.0, 246.94, 293.66, 369.99],
+            [164.81, 220.0, 246.94, 329.63]
+          ];
+          let ni = 0;
+          playWarmRhodesChord(nightChords[0], 3.8, 0.03);
+          ambTimer = setInterval(() => {
+            if (activeAmb !== 'nightwalk') return;
+            ni = (ni + 1) % nightChords.length;
+            playWarmRhodesChord(nightChords[ni], 3.8, 0.03);
+          }, 4200);
+        }
+
+        noiseSrc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noiseSrc.start();
+        ambNodes.push(noiseSrc, filter, gain);
+      }
+
+      document.querySelectorAll('.ambience-card').forEach((card) => {
+        card.addEventListener('click', () => playAmbience(card.dataset.amb, card));
+      });
+
+      document.getElementById('stopAmbienceBtn').addEventListener('click', stopAmbienceAudio);
+
+      document.getElementById('sendToClue22Btn').addEventListener('click', () => {
+        const box = document.getElementById('dailyQuestionBox');
+        if (!box) return;
+        const input = box.querySelector('textarea, input[type="text"]');
+        if (input && selectedLandscapeText) {
+          input.value = selectedLandscapeText;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (input) setTimeout(() => input.focus(), 450);
+      });
+
+      // =========================================================================
+      // INICIALIZACIÓN
+      // =========================================================================
+      window.addEventListener('resize', () => {
+        initSnow();
+        setupFrostCanvases();
+        resizeBaristaCanvas();
+      });
+
+      setupFrostCanvases();
+      requestAnimationFrame(animateWindowLoop);
+
+      resizeBaristaCanvas();
+      renderBaristaControls();
+      requestAnimationFrame(drawBaristaLoop);
+
+      updateLilyPreview();
+    });
+  </script>
+</body>
+</html>
