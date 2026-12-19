@@ -25,6 +25,11 @@
       --pg-border: rgba(56, 189, 248, 0.32);
     }
 
+    body {
+      display: block;
+      padding: 0;
+    }
+
     body[data-index-theme="thor"] {
       --pg-accent: #facc15;
       --pg-accent-2: #60a5fa;
@@ -38,12 +43,24 @@
         radial-gradient(circle at 50% 50%, #07132b 0%, #030712 100%);
     }
 
+    body[data-index-theme="thor"] .back-portal-btn {
+      border-color: rgba(250, 204, 21, 0.45);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.16);
+      color: #fef9c3;
+    }
+
+    body[data-index-theme="thor"] .back-portal-btn:hover {
+      border-color: #fde047;
+      box-shadow: 0 0 26px rgba(250, 204, 21, 0.36);
+    }
+
     main.pg-wrapper {
       position: relative;
       z-index: 2;
+      width: 100%;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 26px 18px 64px;
+      padding: 28px 20px 68px;
     }
 
     .pg-topbar {
@@ -946,8 +963,8 @@
             Object.keys(inter).forEach((k) => {
               if (Array.isArray(inter[k]?.comments)) cmCount += inter[k].comments.length;
             });
-            document.getElementById('kpiInsta').textContent = `${pCount} fotos`;
-            document.getElementById('kpiInstaSub').textContent = `${cmCount} comentarios en nuestro feed`;
+            document.getElementById('kpiInsta').textContent = `${pCount} ${pCount === 1 ? 'foto' : 'fotos'}`;
+            document.getElementById('kpiInstaSub').textContent = `${cmCount} ${cmCount === 1 ? 'comentario' : 'comentarios'} en nuestro feed`;
           }
 
           syncNoteEl.textContent = `✓ Sincronizado en vivo • ${new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}`;
