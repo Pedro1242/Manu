@@ -1152,3 +1152,215 @@ body[data-index-theme="thor"] .char-wish-saved-box {
   font-size: 1rem;
   color: #ffffff;
 }
+
+/* ================= BARRA DE AUDIO + PÍLDORA "SONANDO" + SIGUIENTE PISTA ================= */
+.index-audio-bar {
+  position: fixed;
+  top: 22px;
+  left: 22px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.index-audio-bar .sound-orb {
+  position: static;
+  top: auto;
+  left: auto;
+  flex-shrink: 0;
+}
+
+.index-audio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 8px 0 13px;
+  border-radius: 999px;
+  background: rgba(12, 18, 38, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  color: #e2e8f0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.index-audio-pill.is-playing {
+  border-color: rgba(56, 189, 248, 0.58);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(56, 189, 248, 0.2);
+}
+
+.audio-track-label {
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+.audio-next-btn {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.audio-next-btn:hover {
+  transform: scale(1.08);
+  background: rgba(56, 189, 248, 0.3);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+body[data-index-theme="thor"] .index-audio-bar .sound-orb {
+  border-color: rgba(250, 204, 21, 0.48);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 16px rgba(250, 204, 21, 0.2);
+}
+
+body[data-index-theme="thor"] .index-audio-bar .sound-orb.playing {
+  border-color: #fde047;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
+}
+
+body[data-index-theme="thor"] .index-audio-bar .sound-waves span {
+  background: #fde047;
+}
+
+body[data-index-theme="thor"] .index-audio-pill {
+  background: rgba(14, 18, 32, 0.82);
+  border-color: rgba(250, 204, 21, 0.4);
+  color: #fef3c7;
+}
+
+body[data-index-theme="thor"] .index-audio-pill.is-playing {
+  border-color: rgba(250, 204, 21, 0.65);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(250, 204, 21, 0.2);
+}
+
+body[data-index-theme="thor"] .audio-next-btn {
+  border-color: rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.14);
+  color: #fef08a;
+}
+
+body[data-index-theme="thor"] .audio-next-btn:hover {
+  background: rgba(250, 204, 21, 0.3);
+  border-color: #fde047;
+  color: #ffffff;
+}
+
+/* ================= CINTA DE PROGRESO DEL CUENTO + PRÓXIMO SOBRE ================= */
+.calendar-journey-strip {
+  margin: 12px auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(12, 18, 38, 0.66);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.journey-pill {
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.journey-sep {
+  color: rgba(148, 163, 184, 0.55);
+}
+
+body[data-index-theme="thor"] .calendar-journey-strip {
+  background: rgba(14, 18, 32, 0.76);
+  border-color: rgba(250, 204, 21, 0.34);
+  color: #fef3c7;
+}
+
+body[data-index-theme="thor"] .journey-pill {
+  color: #fef3c7;
+}
+
+/* ================= MICRO-ETIQUETA TEMÁTICA EN DÍAS DESBLOQUEADOS ================= */
+.day-micro-tag {
+  position: relative;
+  z-index: 2;
+  margin-top: 6px;
+  padding: 2px 8px;
+  max-width: calc(100% - 14px);
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.11);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  color: #bae6fd;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.day-portal:hover .day-micro-tag {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(125, 211, 252, 0.55);
+  color: #ffffff;
+}
+
+body[data-index-theme="thor"] .day-micro-tag {
+  background: rgba(250, 204, 21, 0.11);
+  border-color: rgba(250, 204, 21, 0.28);
+  color: #fef08a;
+}
+
+body[data-index-theme="thor"] .day-portal:hover .day-micro-tag {
+  background: rgba(250, 204, 21, 0.22);
+  border-color: rgba(253, 224, 71, 0.6);
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .index-audio-bar {
+    top: 16px;
+    left: 16px;
+    gap: 6px;
+  }
+  .index-audio-pill {
+    height: 36px;
+    padding: 0 6px 0 10px;
+    font-size: 0.7rem;
+  }
+  .audio-track-label {
+    max-width: 96px;
+  }
+  .calendar-journey-strip {
+    font-size: 0.71rem;
+    padding: 6px 12px;
+    gap: 5px;
+  }
+  .day-micro-tag {
+    font-size: 0.58rem;
+    padding: 2px 6px;
+  }
+}

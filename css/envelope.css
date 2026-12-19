@@ -356,8 +356,22 @@ body[data-index-theme="thor"] .seal-ring {
 }
 
 body[data-index-theme="thor"] .inner-invitation {
-  border-color: rgba(250, 204, 21, 0.55);
-  box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.14);
+  border-color: rgba(250, 204, 21, 0.58);
+  background: linear-gradient(155deg, rgba(16, 24, 46, 0.96), rgba(32, 22, 18, 0.96));
+  box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.16);
+}
+
+body[data-index-theme="thor"] .inner-invitation .mini-tag {
+  color: #fde047;
+}
+
+body[data-index-theme="thor"] .inner-invitation p {
+  color: #fef3c7;
+}
+
+body[data-index-theme="thor"] .envelope-svg-body rect,
+body[data-index-theme="thor"] .envelope-svg-body path:last-of-type {
+  stroke: rgba(250, 204, 21, 0.52);
 }
 
 body[data-index-theme="thor"] .tap-hint {

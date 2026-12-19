@@ -11,6 +11,47 @@ const isPreviewMode = () =>
 // (quitar el ID cuando termines de subir sus archivos)
 const CONSTRUCTION_DAY_IDS = new Set([]);
 
+// Micro-etiquetas temáticas (solo visibles en días ya desbloqueados — cero spoilers en días sellados)
+const DAY_MICRO_TAGS = {
+  'nov-28': '🎂 Cumpleaños',
+  'nov-29': '📡 Señal de Vida',
+  'nov-30': '🦁 León Blanco',
+  'dia-1': '🎡 Ruleta & Inicio',
+  'dia-2': '📻 Frecuencia',
+  'dia-3': '🌙 Noche & Ruta',
+  'dia-4': '📸 Instagram',
+  'dia-5': '🎪 Feria Nocturna',
+  'dia-6': '🎬 Autocine',
+  'dia-7': '🕯️ Velitas',
+  'dia-8': '🎙️ Cabina & Ojos',
+  'dia-9': '💚 El Grinch',
+  'dia-10': '🎸 Edición Rock',
+  'dia-11': '🪐 Orbital 3D',
+  'dia-12': '🧪 Alquimia',
+  'dia-13': '🏎️ Gran Premio F1',
+  'dia-14': '🦇 Mystic Falls',
+  'dia-15': '🔥 Supernatural',
+  'dia-16': '⚡ Asgard',
+  'dia-17': '🌺 Five-0',
+  'dia-18': '🇧🇷 Río',
+  'dia-19': '☕ Cafetería',
+  'dia-20': '🥞 Brunch',
+  'dia-21': '🎬 Backstage',
+  'dia-22': '🔭 Observatorio',
+  'dia-23': '🕯️ La Víspera',
+  'dia-24': '📖 Gran Final'
+};
+
+const STORY_CLUE_KEYS = [
+  'nov-28', 'nov-29', 'nov-30',
+  'dia-1', 'dia-2', 'dia-3', 'dia-4', 'dia-5', 'dia-6',
+  'dia-7', 'dia-8', 'dia-9', 'dia-10', 'dia-11', 'dia-12',
+  'dia-13', 'dia-14', 'dia-15', 'dia-16', 'dia-17', 'dia-18',
+  'dia-19', 'dia-20', 'dia-21', 'dia-22', 'dia-23'
+];
+const STORY_CLOUD_URL =
+  'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
+
 // Marcos SVG ornamentales alrededor del arco de cada día según el personaje activo
 // (Fácil de extender cuando agregues más personajes: solo añade su clave aquí)
 const PORTAL_THEME_FRAMES = {
@@ -94,6 +135,7 @@ function isSameBogotaDay(dateA, dateB) {
 const NOVEMBER_DAYS = [
   {
     day: 28,
+    dayId: 'nov-28',
     month: '¡Cumpleaños!',
     fullDateLabel: '28 de Noviembre',
     symbol: '∞ ✦ ∞',
@@ -103,6 +145,7 @@ const NOVEMBER_DAYS = [
   },
   {
     day: 29,
+    dayId: 'nov-29',
     month: 'Noviembre',
     fullDateLabel: '29 de Noviembre',
     symbol: '✦ ∞ ✦',
@@ -112,6 +155,7 @@ const NOVEMBER_DAYS = [
   },
   {
     day: 30,
+    dayId: 'nov-30',
     month: 'Noviembre',
     fullDateLabel: '30 de Noviembre',
     symbol: '✦',
@@ -255,12 +299,16 @@ function configurePortal(portal, item) {
   } else {
     const themeSym = item.useThemeSymbol ? getActiveThemeSymbol() : item.symbol;
     const frameHtml = locked ? '' : getPortalFrameHtml(getActiveThemeId());
+    const microTag = !locked && dayId && DAY_MICRO_TAGS[dayId]
+      ? `<span class="day-micro-tag">${DAY_MICRO_TAGS[dayId]}</span>`
+      : '';
     portal.innerHTML = `
       ${frameHtml}
       ${isToday ? '<span class="day-today-pill">✨ Hoy</span>' : ''}
       <span class="day-symbol" ${item.useThemeSymbol ? 'data-theme-symbol="1"' : ''}>${locked ? '🔒' : themeSym}</span>
       <span class="day-number">${item.day}</span>
       <span class="day-label">${locked ? 'Sellado' : item.month}</span>
+      ${microTag}
     `;
   }
 
@@ -332,8 +380,69 @@ function buildAdventCalendar() {
 
 buildAdventCalendar();
 
+function countStoryCluesFromObj(obj) {
+  if (!obj || typeof obj !== 'object') return 0;
+  return STORY_CLUE_KEYS.filter((k) => Boolean(obj[k] && String(obj[k].answer || '').trim())).length;
+}
+
+function updateJourneyStrip() {
+  const cluesEl = document.getElementById('journeyCluesPill');
+  const nextEl = document.getElementById('journeyNextPill');
+
+  if (cluesEl) {
+    let localCount = 0;
+    try {
+      const saved = JSON.parse(localStorage.getItem('manu_story_answers_v1') || '{}');
+      localCount = countStoryCluesFromObj(saved);
+    } catch {}
+    if (!cluesEl.dataset.cloudSynced) {
+      cluesEl.textContent = `📖 ${localCount} / 26 pistas para el 24`;
+    }
+  }
+
+  if (nextEl) {
+    const now = new Date();
+    let nextDay = null;
+    for (let d = 1; d <= DECEMBER_DAYS; d++) {
+      const padded = String(d).padStart(2, '0');
+      const dt = new Date(`2026-12-${padded}T10:00:00-05:00`);
+      if (now < dt) {
+        nextDay = { day: d, date: dt };
+        break;
+      }
+    }
+    if (!nextDay) {
+      nextEl.textContent = '✨ ¡Todos los sobres están abiertos!';
+    } else {
+      const diff = nextDay.date - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const timeStr = days > 0 ? `${days}d ${hours}h ${mins}m` : `${hours}h ${mins}m`;
+      nextEl.textContent = `⏳ Día ${nextDay.day} abre en ${timeStr}`;
+    }
+  }
+}
+
+async function syncJourneyCluesFromCloud() {
+  const cluesEl = document.getElementById('journeyCluesPill');
+  if (!cluesEl || document.documentElement.classList.contains('auth-locked')) return;
+  try {
+    const res = await fetch(STORY_CLOUD_URL, { method: 'GET', cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const count = countStoryCluesFromObj(data);
+    cluesEl.dataset.cloudSynced = '1';
+    cluesEl.textContent = `📖 ${count} / 26 pistas para el 24`;
+  } catch {}
+}
+
+updateJourneyStrip();
+setTimeout(syncJourneyCluesFromCloud, 900);
+
 // Revisa cada 30 segundos por si llegan las 10:00 a. m. mientras está abierto
 setInterval(() => {
+  updateJourneyStrip();
   const lockedPortals = Array.from(document.querySelectorAll('.day-portal.is-locked'));
   if (lockedPortals.length > 0) {
     const shouldRefresh = lockedPortals.some(

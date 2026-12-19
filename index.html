@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
   <link rel="stylesheet" href="css/auth-gate.css?v=2" />
   <script src="js/auth-gate.js?v=7"></script>
-  <link rel="stylesheet" href="css/envelope.css?v=2" />
+  <link rel="stylesheet" href="css/envelope.css?v=3" />
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/notifications.css?v=3" />
-  <link rel="stylesheet" href="css/itadori-feedback.css" />
+  <link rel="stylesheet" href="css/itadori-feedback.css?v=2" />
   <style>
     .calendar-quick-actions {
       margin-top: 16px;
@@ -52,6 +52,23 @@
 
     .calendar-coupons-trigger:active {
       transform: scale(0.97);
+    }
+
+    body[data-index-theme="thor"] .calendar-coupons-trigger {
+      border-color: rgba(250, 204, 21, 0.52);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(37, 99, 235, 0.24));
+      color: #fef9c3;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.2);
+    }
+
+    body[data-index-theme="thor"] .calendar-coupons-trigger:hover {
+      border-color: rgba(253, 224, 71, 0.9);
+      box-shadow: 0 12px 28px rgba(250, 204, 21, 0.34);
+    }
+
+    body[data-index-theme="thor"] .coupon-modal-card {
+      background: linear-gradient(155deg, #0c1326, #1d161a);
+      border-color: rgba(250, 204, 21, 0.45);
     }
 
     /* Estilos del modal de descarga PNG cuando se abre desde el calendario */
@@ -378,14 +395,20 @@
   <!-- Audio de fondo (asignado dinámicamente por js/index-themes.js según el personaje activo) -->
   <audio id="bgMusic" preload="none"></audio>
 
-  <!-- Control flotante minimalista de sonido -->
-  <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música">
-    <div class="sound-waves">
-      <span></span>
-      <span></span>
-      <span></span>
+  <!-- Control flotante minimalista de sonido + píldora de pista -->
+  <div class="index-audio-bar" id="indexAudioBar" data-no-gojo="1">
+    <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música">
+      <div class="sound-waves">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </button>
+    <div class="index-audio-pill" id="indexAudioPill">
+      <span class="audio-track-label" id="audioTrackLabel">♫ Banda sonora</span>
+      <button type="button" class="audio-next-btn" id="audioNextBtn" aria-label="Siguiente canción" title="Cambiar canción">⏭</button>
     </div>
-  </button>
+  </div>
 
   <!-- Lienzo de partículas lentas de Energía Maldita -->
   <canvas id="cursedCanvas"></canvas>
@@ -479,16 +502,22 @@
           🎟️ Cuponera
         </button>
       </div>
+
+      <div class="calendar-journey-strip" id="calendarJourneyStrip" aria-live="polite">
+        <span class="journey-pill" id="journeyCluesPill">📖 Pistas del cuento: …</span>
+        <span class="journey-sep" aria-hidden="true">•</span>
+        <span class="journey-pill" id="journeyNextPill">⏳ Próximo sobre…</span>
+      </div>
     </header>
 
     <!-- Aquí js/calendar.js dibuja todos los días automáticamente -->
     <div class="calendar-grid" id="calendarGrid"></div>
   </section>
 
-  <script defer src="js/audio.js?v=5"></script>
+  <script defer src="js/audio.js?v=6"></script>
   <script defer src="js/particles.js?v=4"></script>
   <script defer src="js/index-themes.js?v=10"></script>
-  <script defer src="js/calendar.js?v=6"></script>
+  <script defer src="js/calendar.js?v=7"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/notifications-data.js?v=11"></script>
   <script defer src="js/notifications.js?v=7"></script>

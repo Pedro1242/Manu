@@ -219,6 +219,49 @@
   cursor: pointer;
 }
 
+/* ================= ARMONÍA TEMA THOR PARA BUZÓN DE ITADORI ================= */
+body[data-index-theme="thor"] .itadori-fab-btn {
+  border-color: rgba(250, 204, 21, 0.52);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), 0 0 14px rgba(250, 204, 21, 0.24);
+  color: #fef9c3;
+}
+
+body[data-index-theme="thor"] .itadori-fab-btn:hover {
+  border-color: #fde047;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.72), 0 0 20px rgba(250, 204, 21, 0.42);
+}
+
+body[data-index-theme="thor"] .itadori-avatar-ring,
+body[data-index-theme="thor"] .itadori-hero-badge {
+  border-color: #facc15;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.28), rgba(15, 23, 42, 0.95));
+}
+
+body[data-index-theme="thor"] .itadori-pulse-dot {
+  background: #facc15;
+  box-shadow: 0 0 8px #facc15;
+}
+
+body[data-index-theme="thor"] .itadori-modal-box {
+  background: linear-gradient(160deg, rgba(13, 19, 36, 0.98), rgba(34, 22, 16, 0.98));
+  border-color: rgba(250, 204, 21, 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(250, 204, 21, 0.2);
+}
+
+body[data-index-theme="thor"] .itadori-textarea {
+  border-color: rgba(250, 204, 21, 0.38);
+}
+
+body[data-index-theme="thor"] .itadori-textarea:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.28);
+}
+
+body[data-index-theme="thor"] .itadori-send-btn {
+  border-color: #facc15;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.48), rgba(37, 99, 235, 0.45));
+}
+
 .itadori-close-btn {
   padding: 11px 16px;
   border-radius: 999px;

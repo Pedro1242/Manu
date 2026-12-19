@@ -1,6 +1,40 @@
 const bgMusic = document.getElementById('bgMusic');
 const audioToggle = document.getElementById('audioToggle');
+const audioTrackLabel = document.getElementById('audioTrackLabel');
+const audioNextBtn = document.getElementById('audioNextBtn');
+const indexAudioPill = document.getElementById('indexAudioPill');
 const envelopeEl = document.getElementById('envelope');
+
+const TRACK_PRETTY_NAMES = {
+  'intro-jjk.mp3': 'Gojo OST • I',
+  'intro2-jjk.mp3': 'Gojo OST • II',
+  'thor-theme.mp3': 'Asgard OST • I',
+  'thor-theme2.mp3': 'Asgard OST • II'
+};
+
+function formatTrackLabel(src) {
+  const file = String(src || '').split('/').pop().split('?')[0].toLowerCase();
+  if (!file) return '♫ Banda sonora';
+  if (TRACK_PRETTY_NAMES[file]) return `♫ ${TRACK_PRETTY_NAMES[file]}`;
+  const clean = file
+    .replace(/\.[^.]+$/, '')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return `♫ ${clean}`;
+}
+
+function updateTrackPillUI() {
+  const activeSrc = playlist[currentTrack] || bgMusic.getAttribute('src') || '';
+  if (audioTrackLabel) {
+    audioTrackLabel.textContent = formatTrackLabel(activeSrc);
+  }
+  if (audioNextBtn) {
+    audioNextBtn.style.display = playlist.length > 1 ? 'inline-flex' : 'none';
+  }
+  if (indexAudioPill) {
+    indexAudioPill.classList.toggle('is-playing', isPlaying);
+  }
+}
 
 let playlist = [
   'assets/audio/intro-jjk.mp3',
@@ -66,11 +100,12 @@ function fadeInAudio() {
 function updateAudioUI(playing) {
   isPlaying = playing;
   audioToggle.classList.toggle('playing', playing);
+  updateTrackPillUI();
 }
 
 function startMusic(e) {
   if (isAuthLocked()) return;
-  if (e && e.target && e.target.closest && e.target.closest('#manuAuthPortal')) return;
+  if (e && e.target && e.target.closest && e.target.closest('#manuAuthPortal, #audioNextBtn')) return;
   if (e && audioToggle.contains(e.target)) return;
   if (isPlaying || userPaused) return;
 
@@ -108,6 +143,7 @@ bgMusic.addEventListener('ended', () => {
   currentTrack = (currentTrack + 1) % playlist.length;
   bgMusic.src = playlist[currentTrack];
   bgMusic.volume = TARGET_VOLUME;
+  updateTrackPillUI();
 
   bgMusic.play()
     .then(() => updateAudioUI(true))
@@ -156,6 +192,7 @@ window.setIndexPlaylist = function (newTracks, switchNow = false) {
   currentTrack = pickRandomStartTrack(playlist);
   consecutiveErrors = 0;
   playlistConfigured = true;
+  updateTrackPillUI();
 
   if (isAuthLocked()) {
     bgMusic.pause();
@@ -166,6 +203,7 @@ window.setIndexPlaylist = function (newTracks, switchNow = false) {
   const shouldPlay = isPlaying || switchNow || pendingAutoPlay;
   bgMusic.src = playlist[currentTrack] || DEFAULT_FALLBACK_TRACK;
   bgMusic.load();
+  updateTrackPillUI();
   if (shouldPlay && !userPaused) {
     bgMusic.play()
       .then(() => {
@@ -177,6 +215,35 @@ window.setIndexPlaylist = function (newTracks, switchNow = false) {
       .catch(() => updateAudioUI(false));
   }
 };
+
+window.nextIndexTrack = function () {
+  if (isAuthLocked() || playlist.length <= 1) return;
+  userPaused = false;
+  currentTrack = (currentTrack + 1) % playlist.length;
+  try {
+    const key = playlist.join('|');
+    const map = JSON.parse(localStorage.getItem(LAST_TRACK_KEY) || '{}');
+    map[key] = currentTrack;
+    localStorage.setItem(LAST_TRACK_KEY, JSON.stringify(map));
+  } catch {}
+  bgMusic.src = playlist[currentTrack];
+  bgMusic.load();
+  updateTrackPillUI();
+  bgMusic.play()
+    .then(() => {
+      bgMusic.volume = TARGET_VOLUME;
+      updateAudioUI(true);
+      removeUnlockListeners();
+    })
+    .catch(() => updateAudioUI(false));
+};
+
+if (audioNextBtn) {
+  audioNextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    window.nextIndexTrack();
+  });
+}
 
 // Intento automático al cargar + respaldo en el primer clic (nunca mientras esté el Login activo)
 window.addEventListener('DOMContentLoaded', () => startMusic());
