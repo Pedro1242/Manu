@@ -33,18 +33,28 @@ body {
 
 canvas#cursedCanvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
   pointer-events: none;
   z-index: 1;
+  transform: translateZ(0);
 }
 
 /* ================= CAPA AMBIENTAL DE ICONOS ================= */
 .ambient-layer {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
   pointer-events: none;
   z-index: 2;
   overflow: hidden;
+  transform: translateZ(0);
 }
 
 .bg-mandala {
@@ -1408,7 +1418,27 @@ body[data-index-theme="thor"] .day-done-seal {
   box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
 }
 
+@media (max-width: 768px) {
+  .day-portal {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(165deg, rgba(14, 21, 48, 0.9), rgba(7, 10, 24, 0.96));
+    contain: layout style;
+  }
+  body[data-index-theme="thor"] .day-portal:not(.is-locked):not(.is-construction):not(.birthday-special) {
+    background: linear-gradient(165deg, rgba(14, 22, 46, 0.92), rgba(7, 11, 24, 0.97));
+  }
+}
+
 @media (max-width: 600px) {
+  .calendar-stage {
+    padding-top: 50px;
+  }
+  .calendar-grid .day-portal {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    height: auto;
+  }
   .index-audio-bar {
     top: 16px;
     left: 16px;

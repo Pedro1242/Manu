@@ -4,17 +4,33 @@ const ctx = canvas.getContext('2d');
 let ambientParticles = [];
 let burstParticles = [];
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+const isCompactMobile = () => window.innerWidth <= 768;
+let lastCanvasW = 0;
+let lastCanvasH = 0;
+
+function resizeCanvas(force = false) {
+  const targetW = window.innerWidth;
+  // En celular usa la altura máxima estable para evitar realojar el canvas al ocultarse la barra del navegador
+  const targetH = isCompactMobile()
+    ? Math.max(window.innerHeight, window.screen ? window.screen.height : window.innerHeight)
+    : window.innerHeight;
+
+  if (!force && lastCanvasW > 0 && Math.abs(targetW - lastCanvasW) < 4 && Math.abs(targetH - lastCanvasH) < 180) {
+    return;
+  }
+  lastCanvasW = targetW;
+  lastCanvasH = targetH;
+  canvas.width = targetW;
+  canvas.height = targetH;
 }
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
+window.addEventListener('resize', () => resizeCanvas(false));
+window.addEventListener('orientationchange', () => setTimeout(() => resizeCanvas(true), 220));
+resizeCanvas(true);
 
 // Partículas ambientales constantes (movimiento lento tipo Vacío Inconmensurable)
 let currentParticlePalette = ['rgba(56, 189, 248, 0.55)', 'rgba(168, 85, 247, 0.45)', 'rgba(255, 255, 255, 0.35)'];
 
-function initAmbientParticles(count = 45) {
+function initAmbientParticles(count = isCompactMobile() ? 26 : 45) {
   ambientParticles = Array.from({ length: count }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
@@ -58,7 +74,8 @@ window.emitCursedWave = function (x, y, amount = 35, customColors) {
 function renderLoop() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Dibujar motas flotantes lentas
+  // Dibujar motas flotantes lentas (en móvil evita shadowBlur costoso en GPU)
+  const useShadow = !isCompactMobile();
   for (const p of ambientParticles) {
     p.x += p.vx;
     p.y += p.vy;
@@ -67,14 +84,21 @@ function renderLoop() {
     if (p.x < -10) p.x = canvas.width + 10;
     if (p.x > canvas.width + 10) p.x = -10;
 
-    ctx.save();
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = p.color;
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    if (useShadow) {
+      ctx.save();
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = p.color;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   // Dibujar ondas de interacción
