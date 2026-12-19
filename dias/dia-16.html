@@ -1563,55 +1563,278 @@
         }
       });
 
+      let thorSfxBus = null;
+      let thorWhiteNoiseBuf = null;
+      let thorBrownNoiseBuf = null;
+
+      function getThorSfxBus(ctx) {
+        if (thorSfxBus) return thorSfxBus;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -10;
+        comp.knee.value = 12;
+        comp.ratio.value = 6;
+        comp.attack.value = 0.002;
+        comp.release.value = 0.18;
+
+        const master = ctx.createGain();
+        master.gain.value = 0.92;
+        comp.connect(master);
+        master.connect(ctx.destination);
+        thorSfxBus = comp;
+
+        // Pre-genera buffers de ruido blanco y ruido marrón (trueno profundo) reutilizables sin lag
+        const len = Math.floor(ctx.sampleRate * 2.4);
+        thorWhiteNoiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+        thorBrownNoiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const wData = thorWhiteNoiseBuf.getChannelData(0);
+        const bData = thorBrownNoiseBuf.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          wData[i] = white;
+          lastOut = (lastOut + 0.035 * white) / 1.035;
+          bData[i] = Math.max(-1, Math.min(1, lastOut * 3.8));
+        }
+        return thorSfxBus;
+      }
+
+      function triggerElectricSparks(ctx, bus, startTime, intensity = 1, count = 4) {
+        for (let k = 0; k < count; k++) {
+          const t = startTime + k * (0.018 + Math.random() * 0.026);
+          const dur = 0.028 + Math.random() * 0.035;
+          const src = ctx.createBufferSource();
+          src.buffer = thorWhiteNoiseBuf;
+
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(2400 + Math.random() * 2600, t);
+          bp.frequency.exponentialRampToValueAtTime(950 + Math.random() * 600, t + dur);
+          bp.Q.value = 2.6;
+
+          const g = ctx.createGain();
+          const peak = (0.24 + Math.random() * 0.16) * intensity;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(peak, t + 0.003);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+
+          src.connect(bp);
+          bp.connect(g);
+          g.connect(bus);
+          src.start(t, Math.random() * 1.4, dur + 0.01);
+        }
+      }
+
       function playThorSfx(type = 'thunder') {
         if (!sfxEnabled) return;
         const ctx = ensureAudioCtx();
         if (!ctx) return;
+        const bus = getThorSfxBus(ctx);
         const now = ctx.currentTime;
+        const pitchVar = 0.92 + Math.random() * 0.16;
 
         if (type === 'thunder' || type === 'boom') {
-          // Ruido filtrado para simular trueno real + sub-bajo
-          const dur = type === 'boom' ? 0.65 : 0.32;
-          const bufSize = Math.floor(ctx.sampleRate * dur);
-          const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < bufSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.8);
+          const isBoom = type === 'boom';
+          const totalDur = isBoom ? 2.05 : 1.42;
+
+          // CAPA 1: Látigo instantáneo del rayo ("CRACK") + chispas de arco eléctrico
+          const crackSrc = ctx.createBufferSource();
+          crackSrc.buffer = thorWhiteNoiseBuf;
+          const crackHp = ctx.createBiquadFilter();
+          crackHp.type = 'bandpass';
+          crackHp.frequency.setValueAtTime((isBoom ? 2600 : 3200) * pitchVar, now);
+          crackHp.frequency.exponentialRampToValueAtTime(480, now + 0.14);
+          crackHp.Q.value = 1.2;
+
+          const crackGain = ctx.createGain();
+          crackGain.gain.setValueAtTime(0.001, now);
+          crackGain.gain.linearRampToValueAtTime(isBoom ? 0.56 : 0.42, now + 0.006);
+          crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+          crackSrc.connect(crackHp);
+          crackHp.connect(crackGain);
+          crackGain.connect(bus);
+          crackSrc.start(now, Math.random() * 1.2, 0.18);
+
+          triggerElectricSparks(ctx, bus, now + 0.008, isBoom ? 1.05 : 0.85, isBoom ? 5 : 4);
+
+          // CAPA 2: Chisporroteo de plasma eléctrico (zumbido breve de arco azul de Thor)
+          const arcOsc = ctx.createOscillator();
+          const arcMod = ctx.createOscillator();
+          const arcModGain = ctx.createGain();
+          const arcFilter = ctx.createBiquadFilter();
+          const arcGain = ctx.createGain();
+
+          arcOsc.type = 'sawtooth';
+          arcOsc.frequency.setValueAtTime(148 * pitchVar, now);
+          arcOsc.frequency.exponentialRampToValueAtTime(64, now + 0.24);
+          arcMod.type = 'square';
+          arcMod.frequency.setValueAtTime(46 + Math.random() * 18, now);
+          arcModGain.gain.setValueAtTime(220, now);
+
+          arcFilter.type = 'bandpass';
+          arcFilter.frequency.setValueAtTime(1650 * pitchVar, now);
+          arcFilter.Q.value = 2.0;
+
+          arcGain.gain.setValueAtTime(0.0001, now);
+          arcGain.gain.linearRampToValueAtTime(isBoom ? 0.22 : 0.17, now + 0.012);
+          arcGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.25);
+
+          arcMod.connect(arcModGain);
+          arcModGain.connect(arcOsc.frequency);
+          arcOsc.connect(arcFilter);
+          arcFilter.connect(arcGain);
+          arcGain.connect(bus);
+          arcOsc.start(now);
+          arcMod.start(now);
+          arcOsc.stop(now + 0.27);
+          arcMod.stop(now + 0.27);
+
+          // CAPA 3: Trueno profundo retumbante con réplicas de nubes
+          const rumbleSrc = ctx.createBufferSource();
+          rumbleSrc.buffer = thorBrownNoiseBuf;
+          const rumbleLp = ctx.createBiquadFilter();
+          rumbleLp.type = 'lowpass';
+          rumbleLp.frequency.setValueAtTime((isBoom ? 520 : 620) * pitchVar, now + 0.03);
+          rumbleLp.frequency.exponentialRampToValueAtTime(145, now + 0.48);
+          rumbleLp.frequency.exponentialRampToValueAtTime(75, now + totalDur);
+
+          const rumbleGain = ctx.createGain();
+          const peakR = isBoom ? 0.85 : 0.62;
+          rumbleGain.gain.setValueAtTime(0.001, now);
+          rumbleGain.gain.linearRampToValueAtTime(peakR, now + 0.055);
+          rumbleGain.gain.exponentialRampToValueAtTime(peakR * 0.42, now + 0.28);
+          // Réplica orgánica del trueno rodando en el cielo
+          rumbleGain.gain.linearRampToValueAtTime(peakR * 0.68, now + 0.42);
+          rumbleGain.gain.exponentialRampToValueAtTime(peakR * 0.24, now + 0.82);
+          if (isBoom) {
+            rumbleGain.gain.linearRampToValueAtTime(peakR * 0.36, now + 1.02);
           }
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(type === 'boom' ? 420 : 950, now);
-          const gain = ctx.createGain();
-          gain.gain.setValueAtTime(type === 'boom' ? 0.24 : 0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          src.connect(filter);
-          filter.connect(gain);
-          gain.connect(ctx.destination);
-          src.start(now);
+          rumbleGain.gain.exponentialRampToValueAtTime(0.0008, now + totalDur);
+
+          rumbleSrc.connect(rumbleLp);
+          rumbleLp.connect(rumbleGain);
+          rumbleGain.connect(bus);
+          rumbleSrc.start(now, Math.random() * 0.35, totalDur + 0.05);
+
+          // CAPA 4: Sub-impacto de pecho (frecuencia baja limpia + resonancia Uru en boom)
+          const subOsc = ctx.createOscillator();
+          const subGain = ctx.createGain();
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(isBoom ? 92 : 82, now);
+          subOsc.frequency.exponentialRampToValueAtTime(32, now + (isBoom ? 0.52 : 0.34));
+          subGain.gain.setValueAtTime(0.001, now);
+          subGain.gain.linearRampToValueAtTime(isBoom ? 0.48 : 0.30, now + 0.015);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + (isBoom ? 0.56 : 0.36));
+          subOsc.connect(subGain);
+          subGain.connect(bus);
+          subOsc.start(now);
+          subOsc.stop(now + (isBoom ? 0.6 : 0.4));
+
+          if (isBoom) {
+            // Toque metálico majestuoso del martillo Mjölnir
+            [196, 294, 466].forEach((mf, idx) => {
+              const mo = ctx.createOscillator();
+              const mg = ctx.createGain();
+              mo.type = 'triangle';
+              mo.frequency.setValueAtTime(mf * pitchVar, now);
+              mg.gain.setValueAtTime(0.001, now);
+              mg.gain.linearRampToValueAtTime(0.11 / (idx + 1), now + 0.008);
+              mg.gain.exponentialRampToValueAtTime(0.0008, now + 0.55 - idx * 0.1);
+              mo.connect(mg);
+              mg.connect(bus);
+              mo.start(now);
+              mo.stop(now + 0.6);
+            });
+          }
           return;
         }
 
-        const presets = {
-          spark: [660, 880, 1318.5],
-          forge: [440, 554.37, 880, 1108.73],
-          bifrost: [392, 523.25, 659.25, 783.99, 1046.5],
-          bad: [185, 138.59]
-        };
-        const freqs = presets[type] || presets.spark;
-        freqs.forEach((f, idx) => {
+        if (type === 'spark') {
+          // Chispazos eléctricos crujientes y rápidos (ideales al cargar el Mjölnir o tocar seguido)
+          triggerElectricSparks(ctx, bus, now, 0.72, 3);
+          const ping = ctx.createOscillator();
+          const pg = ctx.createGain();
+          ping.type = 'triangle';
+          ping.frequency.setValueAtTime(1180 * pitchVar, now);
+          ping.frequency.exponentialRampToValueAtTime(2200 * pitchVar, now + 0.08);
+          pg.gain.setValueAtTime(0.0008, now);
+          pg.gain.linearRampToValueAtTime(0.085, now + 0.01);
+          pg.gain.exponentialRampToValueAtTime(0.0008, now + 0.13);
+          ping.connect(pg);
+          pg.connect(bus);
+          ping.start(now);
+          ping.stop(now + 0.15);
+          return;
+        }
+
+        if (type === 'forge') {
+          // Golpe metálico de yunque de Nidavellir + chispas de metal Uru
+          triggerElectricSparks(ctx, bus, now + 0.01, 0.85, 4);
+          [440, 646, 920, 1340].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = idx === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq * pitchVar, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.18 / (idx + 1), now + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 0.62 - idx * 0.09);
+            osc.connect(g);
+            g.connect(bus);
+            osc.start(now);
+            osc.stop(now + 0.66);
+          });
+          return;
+        }
+
+        if (type === 'bifrost') {
+          // Barrido cósmico arcoíris + acorde brillante del Bifrost
+          const whoosh = ctx.createBufferSource();
+          whoosh.buffer = thorWhiteNoiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(320, now);
+          bp.frequency.exponentialRampToValueAtTime(2400, now + 0.42);
+          bp.Q.value = 1.8;
+          const wg = ctx.createGain();
+          wg.gain.setValueAtTime(0.001, now);
+          wg.gain.linearRampToValueAtTime(0.18, now + 0.16);
+          wg.gain.exponentialRampToValueAtTime(0.0008, now + 0.56);
+          whoosh.connect(bp);
+          bp.connect(wg);
+          wg.connect(bus);
+          whoosh.start(now, 0.2, 0.6);
+
+          [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.048;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.095, t + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.42);
+            osc.connect(gain);
+            gain.connect(bus);
+            osc.start(t);
+            osc.stop(t + 0.45);
+          });
+          return;
+        }
+
+        // 'bad' — desacierto suave eléctrico
+        [185, 138.59].forEach((f, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = type === 'bad' ? 'sawtooth' : 'triangle';
-          osc.frequency.setValueAtTime(f, now + idx * 0.055);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.055);
-          gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.055 + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.055 + 0.30);
+          osc.type = 'sawtooth';
+          const t = now + idx * 0.06;
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.08, t + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.22);
           osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.055);
-          osc.stop(now + idx * 0.055 + 0.32);
+          gain.connect(bus);
+          osc.start(t);
+          osc.stop(t + 0.25);
         });
       }
 
@@ -1658,7 +1881,18 @@
           6,
           24
         );
-        activeBolts.push({ mainPts, branchPts, alpha: 1 });
+        const sparks = Array.from({ length: 10 }, () => {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 2.4 + Math.random() * 5.2;
+          return {
+            x: targetX,
+            y: targetY,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.2,
+            life: 1
+          };
+        });
+        activeBolts.push({ mainPts, branchPts, alpha: 1, flash: 0.16, sparks });
         wakeSkyBolts();
       }
 
@@ -1680,10 +1914,16 @@
         bCtx.clearRect(0, 0, boltCanvas.width, boltCanvas.height);
         for (let i = activeBolts.length - 1; i >= 0; i--) {
           const bolt = activeBolts[i];
-          bolt.alpha -= 0.055;
+          bolt.alpha -= 0.048;
+          bolt.flash = Math.max(0, (bolt.flash || 0) - 0.025);
           if (bolt.alpha <= 0) {
             activeBolts.splice(i, 1);
             continue;
+          }
+
+          if (bolt.flash > 0.005) {
+            bCtx.fillStyle = `rgba(125, 211, 252, ${bolt.flash})`;
+            bCtx.fillRect(0, 0, boltCanvas.width, boltCanvas.height);
           }
 
           [bolt.mainPts, bolt.branchPts].forEach((path, idx) => {
@@ -1702,6 +1942,25 @@
             bCtx.stroke();
             bCtx.restore();
           });
+
+          if (Array.isArray(bolt.sparks)) {
+            bCtx.save();
+            bolt.sparks.forEach((sp) => {
+              sp.x += sp.vx;
+              sp.y += sp.vy;
+              sp.vy += 0.14;
+              sp.life -= 0.055;
+              if (sp.life <= 0) return;
+              bCtx.globalAlpha = Math.max(0, sp.life);
+              bCtx.strokeStyle = '#e0f2fe';
+              bCtx.lineWidth = 1.6;
+              bCtx.beginPath();
+              bCtx.moveTo(sp.x, sp.y);
+              bCtx.lineTo(sp.x - sp.vx * 1.6, sp.y - sp.vy * 1.6);
+              bCtx.stroke();
+            });
+            bCtx.restore();
+          }
         }
         if (activeBolts.length > 0) {
           skyBoltsRafId = requestAnimationFrame(renderSkyBolts);
