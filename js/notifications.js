@@ -51,10 +51,67 @@
     return clean;
   }
 
+  const NOTE_DATE_STORAGE_KEY = 'manu_ig_note_dates_v1';
+
+  function extractDriveIdTimestamp(rawId) {
+    const m = String(rawId || '').match(/(?:^|_)(\d{12,14})(?:$|_)/);
+    if (!m) return null;
+    const ms = Number(m[1]);
+    if (!Number.isFinite(ms) || ms < 1700000000000 || ms > 2100000000000) return null;
+    return ms;
+  }
+
+  function parseFlexibleDate(raw, fallbackId = '') {
+    const str = String(raw || '').trim();
+    if (str) {
+      // 1. ISO o formato estándar reconocible directamente por Date
+      if (/^\d{4}-\d{2}-\d{2}|GMT|UTC|T\d{2}:\d{2}/i.test(str)) {
+        const direct = new Date(str);
+        if (!Number.isNaN(direct.getTime())) return direct;
+      }
+
+      // 2. Formato numérico DD/MM/YYYY [HH:MM[:SS]]
+      const slash = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+      if (slash) {
+        return new Date(
+          Number(slash[3]),
+          Number(slash[2]) - 1,
+          Number(slash[1]),
+          Number(slash[4] || 12),
+          Number(slash[5] || 0),
+          Number(slash[6] || 0)
+        );
+      }
+
+      // 3. Formato en español: "17 dic 2026" o "17 de dic. de 2026"
+      const norm = str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const esMatch = norm.match(/(\d{1,2})\s+(?:de\s+)?([a-z]{3})[a-z.]*(?:\s+(?:de\s+)?(\d{4}))?/);
+      if (esMatch) {
+        const day = Number(esMatch[1]);
+        const monIdx = MONTHS_ES.findIndex((m) => m.toLowerCase() === esMatch[2]);
+        const year = Number(esMatch[3] || 2026);
+        if (monIdx >= 0 && day >= 1 && day <= 31) {
+          return new Date(year, monIdx, day, 12, 0, 0);
+        }
+      }
+
+      const fallbackParsed = new Date(str);
+      if (!Number.isNaN(fallbackParsed.getTime())) return fallbackParsed;
+    }
+
+    const fromId = extractDriveIdTimestamp(fallbackId);
+    if (fromId) return new Date(fromId);
+    return null;
+  }
+
   function getItemDateObj(item) {
+    if (typeof item._exactTs === 'number' && Number.isFinite(item._exactTs)) {
+      return new Date(item._exactTs);
+    }
+
     if (item._rawDate) {
-      const parsed = new Date(item._rawDate);
-      if (!Number.isNaN(parsed.getTime())) return parsed;
+      const parsed = parseFlexibleDate(item._rawDate, item._sourceId || item.id);
+      if (parsed) return parsed;
     }
 
     if (item.isoDate) {
@@ -64,28 +121,33 @@
 
     const idMatch = String(item.id || '').match(/(\d{4})-(\d{2})-(\d{2})/);
     if (idMatch) {
-      return new Date(Number(idMatch[1]), Number(idMatch[2]) - 1, Number(idMatch[3]));
+      const hour = item.category === 'dia' && item.highlightDay ? 10 : 12;
+      return new Date(Number(idMatch[1]), Number(idMatch[2]) - 1, Number(idMatch[3]), hour, 0, 0);
     }
 
-    const dateMatch = String(item.date || '').match(/(\d{1,2})\s+([A-Za-zÁÉÍÓÚáéíóú]{3})/);
-    if (dateMatch) {
-      const day = Number(dateMatch[1]);
-      const monIdx = MONTHS_ES.findIndex((m) => m.toLowerCase() === dateMatch[2].toLowerCase());
-      if (monIdx >= 0) {
-        return new Date(2026, monIdx, day);
-      }
+    if (item.date) {
+      const parsed = parseFlexibleDate(item.date);
+      if (parsed) return parsed;
     }
 
     return null;
   }
 
-  function getDayTimestamp(item) {
+  function getSortTimestamp(item) {
+    if (typeof item._exactTs === 'number' && Number.isFinite(item._exactTs)) {
+      return item._exactTs;
+    }
+    if (item.unlockAt) {
+      const u = new Date(item.unlockAt);
+      if (!Number.isNaN(u.getTime())) return u.getTime();
+    }
     const dt = getItemDateObj(item);
     if (dt) {
-      return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
+      // Mantiene el orden curado dentro del mismo bloque manual sin alterar horas reales de IG
+      const baseOffset = item._isCloudIg ? 0 : (item._baseOrder ?? 0) * 60000;
+      return dt.getTime() - baseOffset;
     }
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    return 0;
   }
 
   function formatDisplayDate(item) {
@@ -129,13 +191,8 @@
 
   function sortNotifications() {
     allNotifications.sort((a, b) => {
-      const dayDiff = getDayTimestamp(b) - getDayTimestamp(a);
-      if (dayDiff !== 0) return dayDiff;
-
-      if (Boolean(a._isCloudIg) !== Boolean(b._isCloudIg)) {
-        return a._isCloudIg ? 1 : -1;
-      }
-
+      const tsDiff = getSortTimestamp(b) - getSortTimestamp(a);
+      if (tsDiff !== 0) return tsDiff;
       return (a._baseOrder ?? 0) - (b._baseOrder ?? 0);
     });
   }
@@ -550,8 +607,21 @@
       let addedNew = false;
       let newlyUnreadIg = 0;
 
-      // 1. Publicaciones nuevas (fotos / videos)
-      const recentPosts = posts.slice(0, 5);
+      // 1. Publicaciones nuevas (fotos / videos) — fecha y hora exacta desde post.id (drive_<ms>) o createdAt
+      const postTsMap = {};
+      const postLabelMap = {};
+      posts.forEach((p) => {
+        if (!p || !p.id) return;
+        postLabelMap[p.id] = p.caption ? String(p.caption).slice(0, 32) : 'un recuerdo';
+        const idMs = extractDriveIdTimestamp(p.id);
+        const parsedCreated = parseFlexibleDate(p.createdAt, p.id);
+        postTsMap[p.id] = idMs || (parsedCreated ? parsedCreated.getTime() : null);
+      });
+
+      const recentPosts = [...posts]
+        .sort((a, b) => (postTsMap[b?.id] || 0) - (postTsMap[a?.id] || 0))
+        .slice(0, 5);
+
       recentPosts.forEach((post, idx) => {
         const postId = post.id || post.postId || post.timestamp;
         if (!postId) return;
@@ -560,9 +630,12 @@
         if (!allNotifications.some((n) => n.id === cloudNotifId)) {
           const isVideo = post.mediaType === 'drive-video' || post.mediaType === 'local-video';
           const byWho = post.author ? ` (${post.author})` : '';
+          const exactMs = postTsMap[postId] || extractDriveIdTimestamp(postId) || null;
           allNotifications.push({
             id: cloudNotifId,
-            _rawDate: post.createdAt || new Date().toISOString(),
+            _sourceId: String(postId),
+            _rawDate: post.createdAt || '',
+            _exactTs: exactMs,
             _isCloudIg: true,
             _baseOrder: idx,
             category: 'instagram',
@@ -581,57 +654,81 @@
         }
       });
 
-      // 2. Comentarios recientes en el Instagram Privado
-      const postLabelMap = {};
-      posts.forEach((p) => {
-        if (p && p.id) postLabelMap[p.id] = p.caption ? String(p.caption).slice(0, 32) : 'un recuerdo';
-      });
-
+      // 2. Comentarios recientes en el Instagram Privado — orden interno por hora exacta
       const collectedComments = [];
       Object.keys(interactions).forEach((pid) => {
         const list = Array.isArray(interactions[pid]?.comments) ? interactions[pid].comments : [];
         list.forEach((c, cIdx) => {
           const txt = String(c?.text || '').trim();
           if (!txt) return;
+          const parsedCommentDate = parseFlexibleDate(c?.createdAt);
+          const fallbackPostTs = postTsMap[pid] ? postTsMap[pid] + (cIdx + 1) * 1000 : null;
+          const exactTs = parsedCommentDate
+            ? parsedCommentDate.getTime()
+            : fallbackPostTs;
           collectedComments.push({
             pid,
             cIdx,
             author: String(c?.author || 'Alguien').trim(),
             text: txt,
-            createdAt: c?.createdAt || ''
+            createdAt: c?.createdAt || '',
+            exactTs
           });
         });
       });
 
-      collectedComments.slice(-5).reverse().forEach((cm, idx) => {
-        const notifId = `ig-comment-${cm.pid}-${cm.cIdx}-${shortHash(cm.author + ':' + cm.text)}`;
-        if (!allNotifications.some((n) => n.id === notifId)) {
-          const postTitle = postLabelMap[cm.pid] ? ` en “${postLabelMap[cm.pid]}”` : '';
-          allNotifications.push({
-            id: notifId,
-            _rawDate: cm.createdAt || new Date().toISOString(),
-            _isCloudIg: true,
-            _baseOrder: idx,
-            category: 'instagram',
-            title: `💬 ${cm.author} comentó en Instagram`,
-            message: `“${cm.text.slice(0, 95)}”${postTitle} — Entra al Día 4 para responder.`,
-            link: 'dias/dia-4.html',
-            linkText: 'Ver comentario →',
-            highlightDay: '4'
-          });
-          addedNew = true;
-          if (!readSet.has(notifId)) newlyUnreadIg += 1;
-        }
-      });
+      collectedComments
+        .sort((a, b) => (b.exactTs || 0) - (a.exactTs || 0))
+        .slice(0, 5)
+        .forEach((cm, idx) => {
+          const notifId = `ig-comment-${cm.pid}-${cm.cIdx}-${shortHash(cm.author + ':' + cm.text)}`;
+          if (!allNotifications.some((n) => n.id === notifId)) {
+            const postTitle = postLabelMap[cm.pid] ? ` en “${postLabelMap[cm.pid]}”` : '';
+            allNotifications.push({
+              id: notifId,
+              _rawDate: cm.createdAt || '',
+              _exactTs: cm.exactTs || null,
+              _isCloudIg: true,
+              _baseOrder: idx,
+              category: 'instagram',
+              title: `💬 ${cm.author} comentó en Instagram`,
+              message: `“${cm.text.slice(0, 95)}”${postTitle} — Entra al Día 4 para responder.`,
+              link: 'dias/dia-4.html',
+              linkText: 'Ver comentario →',
+              highlightDay: '4'
+            });
+            addedNew = true;
+            if (!readSet.has(notifId)) newlyUnreadIg += 1;
+          }
+        });
 
-      // 3. Nota actualizada arriba del avatar
+      // 3. Nota actualizada arriba del avatar — conserva la fecha real en que apareció (sin saltar a Hoy cada día)
       const cloudNote = String(profile.note || '').trim();
       if (cloudNote && cloudNote !== '¿Qué antojo sale hoy? 🍟✨') {
-        const noteId = `ig-note-${shortHash(cloudNote)}`;
+        const noteHash = shortHash(cloudNote);
+        const noteId = `ig-note-${noteHash}`;
         if (!allNotifications.some((n) => n.id === noteId)) {
+          let noteExactTs = null;
+          const remoteNoteDate = parseFlexibleDate(profile.noteUpdatedAt);
+          if (remoteNoteDate) {
+            noteExactTs = remoteNoteDate.getTime();
+          } else {
+            try {
+              const map = JSON.parse(localStorage.getItem(NOTE_DATE_STORAGE_KEY) || '{}');
+              if (typeof map[noteHash] === 'number') {
+                noteExactTs = map[noteHash];
+              } else {
+                noteExactTs = Date.now();
+                map[noteHash] = noteExactTs;
+                localStorage.setItem(NOTE_DATE_STORAGE_KEY, JSON.stringify(map));
+              }
+            } catch {
+              noteExactTs = Date.now();
+            }
+          }
           allNotifications.push({
             id: noteId,
-            _rawDate: new Date().toISOString(),
+            _exactTs: noteExactTs,
             _isCloudIg: true,
             _baseOrder: 0,
             category: 'instagram',

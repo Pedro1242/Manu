@@ -2040,8 +2040,16 @@
         }
       }
 
+      function getPostSortTs(post) {
+        const idMatch = String(post?.id || '').match(/(\d{12,14})/);
+        if (idMatch) return Number(idMatch[1]);
+        const d = post?.createdAt ? new Date(post.createdAt) : null;
+        return d && !Number.isNaN(d.getTime()) ? d.getTime() : 0;
+      }
+
       function getAllPosts() {
-        return [...igState.drivePosts, ...STATIC_REPO_POSTS];
+        const sortedDrive = [...(igState.drivePosts || [])].sort((a, b) => getPostSortTs(b) - getPostSortTs(a));
+        return [...sortedDrive, ...STATIC_REPO_POSTS];
       }
 
       function renderHeaderAndMeta() {
