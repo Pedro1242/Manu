@@ -1,0 +1,3239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24 de Diciembre • El Libro del Infinito ∞</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#050b1f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css?v=9" />
+  <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
+  <script src="../js/auth-gate.js?v=7"></script>
+  <link rel="stylesheet" href="../css/animations.css?v=2" />
+  <link rel="stylesheet" href="../css/day-page.css?v=4" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    :root {
+      --d24-bg-deep: #050b1f;
+      --d24-bg-mid: #0c1736;
+      --d24-gold: #fbbf24;
+      --d24-gold-soft: #fde68a;
+      --d24-gold-deep: #b45309;
+      --d24-cyan: #38bdf8;
+      --d24-cyan-soft: #bae6fd;
+      --d24-violet: #c084fc;
+      --d24-paper-light: #fbf4e2;
+      --d24-paper-mid: #f3e6c8;
+      --d24-paper-edge: #e2cfa4;
+      --d24-ink: #1e2436;
+      --d24-ink-muted: #4b556b;
+      --d24-panel: rgba(9, 16, 38, 0.88);
+      --d24-border: rgba(251, 191, 36, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--d24-bg-deep);
+      color: #f8fafc;
+    }
+
+    /* Fondo propio protegido (compatible con Gojo/Thor vía .dynamic-sky-layer) */
+    .d24-sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 14%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(251, 191, 36, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 50% 68%, rgba(192, 132, 252, 0.12) 0%, transparent 52%),
+        linear-gradient(180deg, #050b1f 0%, #09132e 52%, #050918 100%);
+    }
+
+    #d24StarfieldCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ================= OBERTURA CINEMATOGRÁFICA (SALTABLE) ================= */
+    .d24-overture {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 44%, #0f1f4a 0%, #040817 75%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    .d24-overture.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .d24-overture-svg {
+      width: 168px;
+      height: 82px;
+      margin-bottom: 18px;
+      overflow: visible;
+    }
+
+    .d24-overture-path {
+      fill: none;
+      stroke: url(#d24OvertureGrad);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: d24DrawInf 2.1s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+    }
+
+    @keyframes d24DrawInf {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .d24-overture-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1.5px;
+    }
+
+    .d24-ov-line {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: d24OvFade 0.7s ease forwards;
+    }
+
+    .d24-ov-line.l1 { animation-delay: 0.35s; font-size: 0.86rem; color: #94a3b8; }
+    .d24-ov-line.l2 { animation-delay: 1.05s; font-size: 0.94rem; color: #bae6fd; }
+    .d24-ov-line.l3 { animation-delay: 1.75s; font-size: 1.28rem; color: #fde68a; font-weight: 700; }
+
+    @keyframes d24OvFade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .d24-ov-skip {
+      margin-top: 26px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: rgba(10, 18, 40, 0.72);
+      color: #fef3c7;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* ================= CONTROL DE AUDIO ================= */
+    .d24-music-pill {
+      position: fixed;
+      top: 22px;
+      left: 78px;
+      z-index: 40;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(9, 16, 38, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      color: #fef3c7;
+      font-size: 0.74rem;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    /* ================= CONTENEDOR PRINCIPAL ================= */
+    main.day-wrapper {
+      position: relative;
+      z-index: 5;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    .d24-hero-crest {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: #fde68a;
+      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.32), rgba(11, 20, 48, 0.92));
+      border: 1.5px solid rgba(251, 191, 36, 0.62);
+      box-shadow: 0 0 34px rgba(56, 189, 248, 0.28), 0 0 22px rgba(251, 191, 36, 0.22);
+    }
+
+    .d24-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      margin-bottom: 12px;
+    }
+
+    .d24-hero-title {
+      background: linear-gradient(120deg, #ffffff 15%, #bae6fd 52%, #fde68a 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .d24-timeline-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(10, 18, 42, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .d24-timeline-pill strong {
+      color: #fde68a;
+    }
+
+    /* ================= TARJETAS Y SECCIONES ================= */
+    .d24-section {
+      margin: 0 auto 44px;
+      padding: 30px 26px;
+      border-radius: 28px;
+      background: var(--d24-panel);
+      border: 1px solid var(--d24-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+    }
+
+    .d24-section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .d24-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--d24-gold-soft);
+      margin-bottom: 8px;
+    }
+
+    .d24-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.42rem, 3.2vw, 2.05rem);
+      color: #ffffff;
+      margin: 0 0 10px;
+      line-height: 1.24;
+    }
+
+    .d24-lead {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Resumen numérico del mes */
+    .d24-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 760px;
+      margin: 18px auto 0;
+    }
+
+    .d24-stat-box {
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: rgba(5, 11, 28, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      text-align: center;
+    }
+
+    .d24-stat-box strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: #fde68a;
+      margin-bottom: 2px;
+    }
+
+    .d24-stat-box span {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    /* Botones unificados */
+    .d24-btn-primary,
+    .d24-btn-ghost {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .d24-btn-primary {
+      border: 1px solid rgba(251, 191, 36, 0.68);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(56, 189, 248, 0.28));
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(251, 191, 36, 0.2);
+    }
+
+    .d24-btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #fde68a;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 26px rgba(251, 191, 36, 0.38);
+    }
+
+    .d24-btn-ghost {
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(12, 22, 48, 0.72);
+      color: #e2e8f0;
+    }
+
+    .d24-btn-ghost:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #ffffff;
+    }
+
+    .d24-btn-primary:disabled,
+    .d24-btn-ghost:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* =========================================================================
+       ACTO 01: LIBRO ENCUDERNADO ANTIGUO EN 3D REAL (PC DOBLE HOJA + MÓVIL SWIPE)
+       ========================================================================= */
+    .d24-book-stage {
+      perspective: 2200px;
+      perspective-origin: 50% 48%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0 8px;
+      position: relative;
+    }
+
+    /* --- ESTADO CERRADO: TAPA DURA DE CUERO AZUL Y ORO --- */
+    .d24-cover-wrap {
+      position: relative;
+      width: min(390px, 92vw);
+      aspect-ratio: 3 / 4.15;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.32, 0.08, 0.24, 1), opacity 0.5s ease;
+      cursor: pointer;
+    }
+
+    .d24-cover-wrap.is-opening {
+      transform: rotateY(-135deg) scale(0.94);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .d24-cover-wrap.is-gone {
+      display: none;
+    }
+
+    /* Bloque de hojas envejecidas sobresaliendo por el borde derecho del libro cerrado */
+    .d24-cover-wrap::after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      right: -13px;
+      bottom: 10px;
+      width: 14px;
+      border-radius: 0 5px 5px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #f5ead0 0px,
+        #e5d3a8 2px,
+        #f9f0da 3px
+      );
+      box-shadow: inset 3px 0 6px rgba(45, 32, 12, 0.4), 6px 10px 22px rgba(0, 0, 0, 0.55);
+      z-index: 0;
+    }
+
+    .d24-hardcover {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px 20px 20px 6px;
+      padding: 28px 26px 26px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background:
+        radial-gradient(circle at 65% 24%, rgba(56, 189, 248, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 30% 78%, rgba(251, 191, 36, 0.14) 0%, transparent 50%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 6px),
+        linear-gradient(145deg, #0b1b3e 0%, #07112a 55%, #0e1838 100%);
+      border: 2px solid rgba(251, 191, 36, 0.62);
+      box-shadow:
+        -10px 18px 46px rgba(0, 0, 0, 0.78),
+        inset 18px 0 24px rgba(0, 0, 0, 0.65),
+        inset -2px 0 12px rgba(251, 191, 36, 0.22),
+        0 0 38px rgba(56, 189, 248, 0.16);
+      transform-origin: left center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .d24-cover-wrap:hover .d24-hardcover {
+      transform: rotateY(-8deg) translateY(-3px);
+      box-shadow:
+        -16px 24px 54px rgba(0, 0, 0, 0.82),
+        inset 18px 0 24px rgba(0, 0, 0, 0.65),
+        0 0 46px rgba(251, 191, 36, 0.26);
+    }
+
+    /* Lomo cosido izquierdo con nervios dorados */
+    .d24-spine-ribs {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      border-right: 1px solid rgba(251, 191, 36, 0.34);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.45) 55%, rgba(251, 191, 36, 0.14));
+      border-radius: 4px 0 0 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 28px 0;
+      pointer-events: none;
+    }
+
+    .d24-spine-ribs span {
+      display: block;
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(253, 224, 71, 0.52), rgba(146, 64, 14, 0.55));
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Marco interior dorado grabado */
+    .d24-cover-inlay {
+      position: absolute;
+      inset: 14px 14px 14px 32px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 4px 12px 12px 4px;
+      pointer-events: none;
+    }
+
+    .d24-cover-inlay::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(125, 211, 252, 0.28);
+      border-radius: 3px 9px 9px 3px;
+    }
+
+    /* Esquineros metálicos dorados antiguos */
+    .d24-brass-corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+      border-color: #facc15;
+      border-style: solid;
+      opacity: 0.9;
+    }
+    .d24-brass-tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; border-radius: 0 12px 0 0; }
+    .d24-brass-br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; border-radius: 0 0 12px 0; }
+
+    .d24-cover-top-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-top: 8px;
+    }
+
+    .d24-cover-emblem {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid rgba(251, 191, 36, 0.7);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24), rgba(6, 12, 30, 0.92));
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.34), inset 0 0 16px rgba(251, 191, 36, 0.22);
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      color: #fef08a;
+    }
+
+    .d24-cover-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.72rem;
+      line-height: 1.2;
+      margin: 0;
+      background: linear-gradient(180deg, #fef9c3 0%, #fbbf24 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+    }
+
+    .d24-cover-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #bae6fd;
+      margin: 6px 0 0;
+    }
+
+    .d24-cover-foot {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(253, 230, 138, 0.8);
+      margin-bottom: 4px;
+    }
+
+    /* --- ESTADO ABIERTO: LIBRO ANTIGUO DE PERGAMINO CON HOJA 3D REAL --- */
+    .d24-open-book-wrap {
+      display: none;
+      width: 100%;
+      max-width: 920px;
+      flex-direction: column;
+      align-items: center;
+      animation: d24BookAppear 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .d24-open-book-wrap.is-open {
+      display: flex;
+    }
+
+    @keyframes d24BookAppear {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Cubierta exterior de cuero que sobresale detrás de las páginas abiertas */
+    .d24-book-board {
+      position: relative;
+      width: 100%;
+      padding: 12px 16px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0b193a 0%, #050d22 50%, #0c193b 100%);
+      border: 2px solid rgba(251, 191, 36, 0.56);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.78),
+        0 0 42px rgba(56, 189, 248, 0.14),
+        inset 0 0 18px rgba(251, 191, 36, 0.12);
+    }
+
+    /* Hojas apiladas visibles en bordes izquierdo y derecho */
+    .d24-book-spread {
+      position: relative;
+      width: 100%;
+      min-height: 550px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      perspective: 2200px;
+      transform-style: preserve-3d;
+      border-radius: 8px;
+      background: #e9d9b4;
+      box-shadow:
+        -6px 4px 0 #e6d5ae,
+        -10px 6px 0 #d5c094,
+        6px 4px 0 #e6d5ae,
+        10px 6px 0 #d5c094,
+        0 14px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Cinta marcadora azul y oro asomando arriba */
+    .d24-ribbon-bookmark {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 54px;
+      background: linear-gradient(180deg, #0284c7, #1d4ed8 72%, #fbbf24);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      z-index: 25;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.42);
+      pointer-events: none;
+    }
+
+    .d24-page {
+      position: relative;
+      padding: 34px 32px 38px;
+      color: var(--d24-ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 252, 242, 0.72), transparent 55%),
+        radial-gradient(circle at 85% 88%, rgba(196, 158, 92, 0.16), transparent 52%),
+        linear-gradient(180deg, var(--d24-paper-light) 0%, var(--d24-paper-mid) 100%);
+    }
+
+    /* Pliegue central sombreado (da profundidad real de libro abierto) */
+    .d24-page-left {
+      border-radius: 8px 0 0 8px;
+      border-right: 1px solid rgba(120, 86, 36, 0.24);
+      box-shadow: inset -26px 0 36px -14px rgba(56, 38, 12, 0.34);
+      align-items: center;
+      text-align: center;
+    }
+
+    .d24-page-right {
+      border-radius: 0 8px 8px 0;
+      box-shadow: inset 26px 0 36px -14px rgba(56, 38, 12, 0.34);
+      text-align: left;
+    }
+
+    /* Doble marco interior vintage en las páginas */
+    .d24-page::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(161, 114, 42, 0.28);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .d24-page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #855c1d;
+      border-bottom: 1px solid rgba(161, 114, 42, 0.26);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .d24-illus-frame {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(161, 114, 42, 0.55);
+      box-shadow: 0 10px 26px rgba(30, 22, 10, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      background: #08122b;
+      margin: 6px auto 14px;
+    }
+
+    .d24-illus-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .d24-chap-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .d24-chap-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.38rem;
+      color: #152242;
+      margin: 0 0 10px;
+      line-height: 1.22;
+    }
+
+    .d24-chap-epigraph {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #5b4932;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .d24-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.16rem;
+      line-height: 1.72;
+      color: var(--d24-ink);
+      flex: 1;
+    }
+
+    .d24-prose p {
+      margin: 0 0 14px;
+    }
+
+    .d24-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Letra capitular clásica de cuento */
+    .d24-prose p:first-child::first-letter {
+      float: left;
+      font-family: 'Cinzel', serif;
+      font-size: 3.1rem;
+      line-height: 0.86;
+      padding: 4px 10px 0 0;
+      color: #0e3a78;
+      text-shadow: 1px 1px 0 rgba(251, 191, 36, 0.55);
+    }
+
+    /* Tinta mágica para las 26 pistas reales de Manu */
+    .d24-clue-ink {
+      display: inline;
+      font-weight: 700;
+      color: #0c3d7a;
+      background: linear-gradient(180deg, transparent 58%, rgba(56, 189, 248, 0.28) 58%, rgba(251, 191, 36, 0.25) 100%);
+      padding: 0 3px;
+      border-radius: 4px;
+      cursor: pointer;
+      border-bottom: 1.5px dotted rgba(14, 116, 144, 0.55);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .d24-clue-ink:hover {
+      color: #075985;
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .d24-clue-ink.is-fallback {
+      color: #6b4e1d;
+      background: linear-gradient(180deg, transparent 62%, rgba(217, 119, 6, 0.16) 62%);
+      border-bottom-color: rgba(180, 83, 9, 0.4);
+    }
+
+    .d24-page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(161, 114, 42, 0.22);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      color: #7c5922;
+    }
+
+    /* Esquina doblada interactiva (Page-Curl hint) */
+    .d24-page-curl {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, transparent 48%, rgba(120, 86, 36, 0.22) 50%, #e7d6ae 54%, #fbf4e2 100%);
+      box-shadow: -3px -3px 8px rgba(40, 26, 8, 0.18);
+      border-top-left-radius: 10px;
+      cursor: pointer;
+      z-index: 8;
+      border: none;
+      padding: 0;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    .d24-page-curl:hover {
+      width: 58px;
+      height: 58px;
+    }
+
+    /* === HOJA 3D REAL QUE SE VOLTEA SOBRE EL LOMO === */
+    .d24-turn-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 50%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      z-index: 30;
+      pointer-events: none;
+      display: none;
+      will-change: transform;
+    }
+
+    .d24-turn-leaf.is-active {
+      display: block;
+    }
+
+    .d24-turn-leaf.flip-next {
+      animation: d24FlipNext 0.68s cubic-bezier(0.42, 0.04, 0.22, 1) forwards;
+    }
+
+    .d24-turn-leaf.flip-prev {
+      animation: d24FlipPrev 0.68s cubic-bezier(0.42, 0.04, 0.22, 1) forwards;
+    }
+
+    @keyframes d24FlipNext {
+      0%   { transform: rotateY(0deg); }
+      45%  { transform: rotateY(-88deg); }
+      100% { transform: rotateY(-180deg); }
+    }
+
+    @keyframes d24FlipPrev {
+      0%   { transform: rotateY(-180deg); }
+      55%  { transform: rotateY(-92deg); }
+      100% { transform: rotateY(0deg); }
+    }
+
+    .d24-leaf-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 34px 32px 38px;
+      background: linear-gradient(180deg, #faf2df 0%, #f1e2c1 100%);
+      overflow: hidden;
+    }
+
+    .d24-leaf-front {
+      border-radius: 0 8px 8px 0;
+      box-shadow: inset 24px 0 34px -14px rgba(56, 38, 12, 0.36), 8px 0 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .d24-leaf-back {
+      border-radius: 8px 0 0 8px;
+      transform: rotateY(180deg);
+      box-shadow: inset -24px 0 34px -14px rgba(56, 38, 12, 0.36), -8px 0 26px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #6b4e1d;
+    }
+
+    .d24-leaf-back::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(161, 114, 42, 0.3);
+      pointer-events: none;
+    }
+
+    /* Tooltip flotante de pista tocada */
+    .d24-clue-toast {
+      margin-top: 12px;
+      min-height: 24px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #bae6fd;
+      background: rgba(10, 20, 48, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .d24-clue-toast.visible {
+      opacity: 1;
+    }
+
+    /* Controles inferiores del libro */
+    .d24-book-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    .d24-chapter-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(7, 14, 34, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.26);
+    }
+
+    .d24-chap-dot {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: transparent;
+      color: #cbd5e1;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .d24-chap-dot.active {
+      background: linear-gradient(135deg, #fbbf24, #38bdf8);
+      border-color: #fef08a;
+      color: #061028;
+      transform: scale(1.08);
+    }
+
+    .d24-book-exports {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* --- MODO CELULAR (<= 860px): PÁGINA ÚNICA ENCUADERNADA AMPLIA + SWIPE 3D --- */
+    @media (max-width: 860px) {
+      .d24-section {
+        padding: 22px 15px;
+        border-radius: 22px;
+      }
+      .d24-stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .d24-book-board {
+        padding: 8px 8px 12px 12px;
+      }
+      .d24-book-spread {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        box-shadow:
+          4px 4px 0 #e6d5ae,
+          8px 6px 0 #d5c094,
+          0 12px 24px rgba(0, 0, 0, 0.45);
+      }
+      .d24-ribbon-bookmark {
+        left: 22px;
+        transform: none;
+        width: 14px;
+        height: 40px;
+      }
+      .d24-page-left {
+        border-radius: 6px 6px 0 0;
+        border-right: none;
+        border-bottom: 1px dashed rgba(161, 114, 42, 0.3);
+        padding: 22px 18px 16px 24px;
+        box-shadow: inset 18px 0 22px -12px rgba(56, 38, 12, 0.36);
+      }
+      .d24-page-right {
+        border-radius: 0 0 6px 6px;
+        padding: 18px 18px 28px 24px;
+        box-shadow: inset 18px 0 22px -12px rgba(56, 38, 12, 0.36);
+      }
+      .d24-illus-frame {
+        max-width: 100%;
+        aspect-ratio: 16 / 9;
+      }
+      .d24-prose {
+        font-size: 1.12rem;
+        line-height: 1.68;
+      }
+      /* En celular la hoja 3D gira desde el lomo izquierdo a todo el ancho */
+      .d24-turn-leaf {
+        left: 0;
+        width: 100%;
+      }
+      .d24-music-pill {
+        display: none;
+      }
+    }
+
+    /* =========================================================================
+       ACTO 02: CÁPSULA DE VOZ FINAL (ESPEJO DEL 28 DE NOVIEMBRE)
+       ========================================================================= */
+    .d24-podcast-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 22px 24px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(16, 26, 58, 0.92), rgba(26, 16, 46, 0.92));
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+    }
+
+    .d24-pod-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .d24-pod-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .d24-pod-bars span {
+      width: 3px;
+      height: 16px;
+      border-radius: 3px;
+      background: #fbbf24;
+      transform: scaleY(0.28);
+      transform-origin: bottom;
+      transition: transform 0.2s ease;
+    }
+
+    .d24-pod-bars.playing span {
+      animation: d24PodEq 0.65s ease-in-out infinite alternate;
+    }
+    .d24-pod-bars.playing span:nth-child(2) { animation-delay: 0.14s; background: #38bdf8; }
+    .d24-pod-bars.playing span:nth-child(3) { animation-delay: 0.28s; background: #c084fc; }
+    .d24-pod-bars.playing span:nth-child(4) { animation-delay: 0.42s; background: #fde68a; }
+
+    @keyframes d24PodEq {
+      from { transform: scaleY(0.25); }
+      to { transform: scaleY(1); }
+    }
+
+    .d24-pod-extras {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .d24-pod-status {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .d24-pod-main {
+        flex-direction: column;
+        text-align: center;
+      }
+      .d24-pod-extras {
+        justify-content: center;
+      }
+    }
+
+    /* =========================================================================
+       ACTO 03: MURO DE RECUERDOS (3 FOTOS DE PEDRO + 1 VIDEO ESPECIAL)
+       ========================================================================= */
+    .d24-memories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .d24-mem-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(7, 13, 30, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .d24-mem-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.56);
+    }
+
+    .d24-mem-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(145deg, #0d1c42, #1b1236);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .d24-mem-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .d24-mem-card:hover .d24-mem-photo-wrap img {
+      transform: scale(1.04);
+    }
+
+    .d24-mem-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.18), rgba(7, 13, 30, 0.94));
+    }
+
+    .d24-mem-photo-wrap.is-missing .d24-mem-fallback {
+      display: flex;
+    }
+
+    .d24-mem-photo-wrap.is-missing img {
+      display: none;
+    }
+
+    .d24-mem-body {
+      padding: 15px 16px 18px;
+      flex: 1;
+    }
+
+    .d24-mem-tag {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 5px;
+    }
+
+    .d24-mem-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: #ffffff;
+      margin: 0 0 6px;
+    }
+
+    .d24-mem-caption {
+      font-size: 0.84rem;
+      line-height: 1.58;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Bloque de Video Especial de Cierre */
+    .d24-video-stage {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(10, 20, 46, 0.92), rgba(22, 12, 38, 0.92));
+      border: 1.5px solid rgba(251, 191, 36, 0.4);
+      text-align: center;
+    }
+
+    .d24-video-frame {
+      position: relative;
+      margin-top: 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #040714;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      min-height: 220px;
+    }
+
+    .d24-video-frame video {
+      width: 100%;
+      max-height: 460px;
+      display: block;
+      background: #040714;
+    }
+
+    .d24-video-fallback {
+      display: none;
+      padding: 42px 20px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    .d24-video-frame.is-missing video {
+      display: none;
+    }
+
+    .d24-video-frame.is-missing .d24-video-fallback {
+      display: flex;
+    }
+
+    @media (max-width: 780px) {
+      .d24-memories-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Lightbox de fotos */
+    .d24-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 99980;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(3, 7, 18, 0.92);
+    }
+
+    .d24-lightbox.open {
+      display: flex;
+    }
+
+    .d24-lightbox-inner {
+      max-width: 860px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .d24-lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 18px;
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .d24-lightbox-caption {
+      margin-top: 12px;
+      color: #fef3c7;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+
+    /* =========================================================================
+       ACTO 04: CONSTELACIÓN DE LAS 26 ESTRELLAS + ESTRELLA #27
+       ========================================================================= */
+    .d24-const-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      background: radial-gradient(circle at 50% 50%, #0d1a3d 0%, #040816 100%);
+      margin-bottom: 16px;
+    }
+
+    #d24ConstCanvas {
+      width: 100%;
+      height: 320px;
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .d24-star-readout {
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: rgba(6, 12, 30, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .d24-star-readout-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+
+    .d24-star-readout-q {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin: 0 0 6px;
+    }
+
+    .d24-star-readout-a {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin: 0;
+    }
+
+    .d24-star27-box {
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(16, 26, 58, 0.86), rgba(30, 18, 48, 0.86));
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      text-align: center;
+    }
+
+    .d24-star27-textarea {
+      width: 100%;
+      max-width: 640px;
+      min-height: 88px;
+      margin: 12px auto 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(5, 10, 24, 0.88);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      display: block;
+    }
+
+    .d24-star27-textarea:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+    }
+
+    /* =========================================================================
+       ACTO 05: CARTA FINAL + ESTE RINCÓN SIGUE VIVO
+       ========================================================================= */
+    .d24-letter-box {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      padding: 32px 28px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(14, 24, 54, 0.9), rgba(8, 13, 30, 0.95));
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      text-align: left;
+    }
+
+    .d24-letter-box p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #e2e8f0;
+      margin: 0 0 16px;
+    }
+
+    .d24-letter-box p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .d24-letter-sign {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(251, 191, 36, 0.26);
+      text-align: right;
+      font-family: 'Cinzel', serif;
+      color: #fde68a;
+      letter-spacing: 1.4px;
+    }
+
+    .d24-alive-banner {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: #e0f2fe;
+    }
+
+    /* ================= VISTA LIMPIA DE IMPRESIÓN / GUARDAR PDF ================= */
+    #d24PrintBookView {
+      display: none;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #d24PrintBookView,
+      #d24PrintBookView * {
+        visibility: visible !important;
+      }
+      #d24PrintBookView {
+        display: block !important;
+        position: absolute;
+        inset: 0;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 28px 36px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+      }
+      .d24-print-chapter {
+        page-break-inside: avoid;
+        margin-bottom: 28px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #d1d5db;
+      }
+      .d24-print-chapter h2 {
+        font-family: 'Cinzel', serif;
+        font-size: 18pt;
+        color: #0f172a;
+        margin: 0 0 8px;
+      }
+      .d24-print-chapter p {
+        font-size: 13pt;
+        line-height: 1.65;
+        margin: 0 0 10px;
+      }
+      .d24-print-clue {
+        font-weight: 700;
+        color: #0369a1;
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Capas protegidas para sincronización con Gojo / Thor -->
+  <div class="d24-sky dynamic-sky-layer" aria-hidden="true"></div>
+  <canvas id="d24StarfieldCanvas" aria-hidden="true"></canvas>
+  <canvas id="cursedCanvas"></canvas>
+
+  <!-- OBERTURA CINEMATOGRÁFICA -->
+  <div class="d24-overture" id="d24Overture" role="presentation" data-no-gojo="1">
+    <svg class="d24-overture-svg" viewBox="0 0 200 90" aria-hidden="true">
+      <defs>
+        <linearGradient id="d24OvertureGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="50%" stop-color="#fde68a" />
+          <stop offset="100%" stop-color="#c084fc" />
+        </linearGradient>
+      </defs>
+      <path class="d24-overture-path" d="M 100,45 C 122,12 178,12 178,45 C 178,78 122,78 100,45 C 78,12 22,12 22,45 C 22,78 78,78 100,45 Z" />
+    </svg>
+    <div class="d24-overture-steps">
+      <span class="d24-ov-line l1">8 DE AGOSTO DE 2024 • DÍA 1</span>
+      <span class="d24-ov-line l2">28 DE NOVIEMBRE DE 2026 • DÍA 842</span>
+      <span class="d24-ov-line l3">24 DE DICIEMBRE • DÍA 868 — EL LIBRO DEL INFINITO ∞</span>
+    </div>
+    <button type="button" class="d24-ov-skip" id="d24SkipOvertureBtn">Entrar ahora ✦</button>
+  </div>
+
+  <!-- Control de música de fondo -->
+  <button class="sound-orb" id="audioToggle" aria-label="Música del Día 24" title="Música del Gran Final">
+    <div class="sound-waves"><span></span><span></span><span></span></div>
+  </button>
+  <div class="d24-music-pill" id="d24MusicPill">✨ Noche del Infinito</div>
+  <audio id="dayBgMusic" src="../assets/audio/dia24-final.mp3" loop preload="none"></audio>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <!-- ===================================================================
+         ACTO 00: APERTURA — DEL DÍA 1 AL DÍA 868
+         =================================================================== -->
+    <header class="day-hero-header">
+      <div class="d24-hero-crest float-gentle" aria-hidden="true">∞</div>
+      <span class="d24-hero-badge">24 de Diciembre • El Gran Final ∞</span>
+      <h1 class="day-title d24-hero-title">El Libro del Infinito</h1>
+      <p class="day-intro-lead">
+        Hace veintisiete días abriste el primer sobre con una promesa: cada pequeña pista que dejaras durante diciembre se uniría hoy en un solo cuento escrito solo para ti. Aquí está tu libro, Manu.
+      </p>
+      <div class="d24-timeline-pill">
+        <span>8 Ago 2024 (Día 1)</span>
+        <span>→</span>
+        <span>28 Nov (Día 842)</span>
+        <span>→</span>
+        <strong>24 Dic (Día 868 ∞)</strong>
+      </div>
+    </header>
+
+    <!-- CONTADOR EN TIEMPO REAL + RESUMEN DEL MES -->
+    <section class="live-counter-box" aria-label="Contador en tiempo real desde el 8 de agosto de 2024">
+      <span class="counter-caption">Desde aquel 8 de agosto de 2024 ∞</span>
+      <div class="counter-units">
+        <div class="time-orb"><strong id="d24CntDays">868</strong><span>Días</span></div>
+        <div class="time-orb"><strong id="d24CntHours">00</strong><span>Horas</span></div>
+        <div class="time-orb"><strong id="d24CntMinutes">00</strong><span>Minutos</span></div>
+        <div class="time-orb"><strong id="d24CntSeconds">00</strong><span>Segundos</span></div>
+      </div>
+
+      <div class="d24-stats-grid" aria-label="Resumen de tu aventura en diciembre">
+        <div class="d24-stat-box">
+          <strong id="d24StatClues">0 / 26</strong>
+          <span>Pistas tejidas en tu libro</span>
+        </div>
+        <div class="d24-stat-box">
+          <strong id="d24StatCoupons">— / 50</strong>
+          <span>Cupones VIP descubiertos</span>
+        </div>
+        <div class="d24-stat-box">
+          <strong id="d24StatInsta">—</strong>
+          <span>Recuerdos en nuestro Instagram</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTO 01: EL LIBRO INTERACTIVO EN 3D REAL (6 CAPÍTULOS • 26 PISTAS)
+         =================================================================== -->
+    <section class="d24-section" id="sec-libro" aria-label="El Libro del Infinito en 3D" data-no-gojo="1">
+      <div class="d24-section-head">
+        <span class="d24-eyebrow">Acto I • Edición Única de Colección</span>
+        <h2 class="d24-heading">El Cuento de Manu</h2>
+        <p class="d24-lead">
+          Toca la portada para abrir el libro. Cada frase resaltada en tinta azul proviene de las pistas reales que dejaste este mes — puedes tocar cualquiera para ver qué día la escribiste.
+        </p>
+      </div>
+
+      <div class="d24-book-stage" id="d24BookStage">
+        <!-- TAPA DURA CERRADA -->
+        <div class="d24-cover-wrap" id="d24CoverWrap" role="button" tabindex="0" aria-label="Abrir El Libro del Infinito">
+          <div class="d24-hardcover">
+            <div class="d24-spine-ribs" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="d24-cover-inlay" aria-hidden="true"></div>
+            <span class="d24-brass-corner d24-brass-tr" aria-hidden="true"></span>
+            <span class="d24-brass-corner d24-brass-br" aria-hidden="true"></span>
+
+            <span class="d24-cover-top-tag">✦ Edición Única • Volumen I ✦</span>
+
+            <div>
+              <div class="d24-cover-emblem" style="margin:0 auto 16px;">∞</div>
+              <h3 class="d24-cover-title">EL LIBRO DEL<br />INFINITO</h3>
+              <p class="d24-cover-sub">Escrito con las 26 pistas de Manu</p>
+            </div>
+
+            <div>
+              <button type="button" class="d24-btn-primary" id="d24OpenBookBtn" style="margin-bottom:10px;">
+                📖 Abrir el libro
+              </button>
+              <div class="d24-cover-foot">24 · XII · 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIBRO ABIERTO EN 3D REAL -->
+        <div class="d24-open-book-wrap" id="d24OpenBookWrap">
+          <div class="d24-book-board">
+            <div class="d24-ribbon-bookmark" aria-hidden="true"></div>
+            <div class="d24-book-spread" id="d24BookSpread">
+              <!-- PÁGINA IZQUIERDA (ILUSTRACIÓN + CAPÍTULO) -->
+              <div class="d24-page d24-page-left" id="d24PageLeft">
+                <div class="d24-page-header">
+                  <span>El Libro del Infinito</span>
+                  <span id="d24LeftRoman">Cap. I</span>
+                </div>
+                <div style="width:100%;margin:auto 0;">
+                  <div class="d24-illus-frame">
+                    <canvas id="d24ChapterCanvas" class="d24-illus-canvas"></canvas>
+                  </div>
+                  <div class="d24-chap-num" id="d24ChapNum">Capítulo I</div>
+                  <h3 class="d24-chap-title" id="d24ChapTitle">La Protagonista del Infinito</h3>
+                  <p class="d24-chap-epigraph" id="d24ChapEpigraph"></p>
+                </div>
+                <div class="d24-page-footer">
+                  <span>Para Manu</span>
+                  <span id="d24LeftPageNum">— 01 —</span>
+                </div>
+              </div>
+
+              <!-- PÁGINA DERECHA (PROSA LITERARIA + PISTAS REALES) -->
+              <div class="d24-page d24-page-right" id="d24PageRight">
+                <div class="d24-page-header">
+                  <span id="d24RightHeaderTitle">La Protagonista</span>
+                  <span>24 · XII · 2026</span>
+                </div>
+                <div class="d24-prose" id="d24ChapProse"></div>
+                <div class="d24-page-footer">
+                  <span>Volumen I • Diciembre</span>
+                  <span id="d24RightPageNum">— 02 —</span>
+                </div>
+                <button type="button" class="d24-page-curl" id="d24PageCurlBtn" aria-label="Pasar a la siguiente página" title="Pasar página"></button>
+              </div>
+
+              <!-- HOJA 3D ANIMADA PARA EL VOLTEO REAL -->
+              <div class="d24-turn-leaf" id="d24TurnLeaf" aria-hidden="true">
+                <div class="d24-leaf-face d24-leaf-front" id="d24LeafFront"></div>
+                <div class="d24-leaf-face d24-leaf-back" id="d24LeafBack">
+                  <span style="font-family:'Cinzel',serif;font-size:2.4rem;opacity:0.35;">∞</span>
+                  <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;opacity:0.6;margin-top:8px;">El Libro del Infinito</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d24-clue-toast" id="d24ClueToast" aria-live="polite">
+            Toca cualquier palabra en tinta azul para ver qué día la guardaste ✦
+          </div>
+
+          <div class="d24-book-controls">
+            <button type="button" class="d24-btn-ghost" id="d24PrevPageBtn">← Página anterior</button>
+            <div class="d24-chapter-dots" id="d24ChapterDots" aria-label="Ir a un capítulo"></div>
+            <button type="button" class="d24-btn-primary" id="d24NextPageBtn">Página siguiente →</button>
+          </div>
+
+          <div class="d24-book-exports">
+            <button type="button" class="d24-btn-ghost" id="d24CloseCoverBtn">📕 Ver portada</button>
+            <button type="button" class="d24-btn-ghost" id="d24DownloadCoverBtn">📥 Descargar Portada HD</button>
+            <button type="button" class="d24-btn-ghost" id="d24PrintPdfBtn">🖨️ Guardar Libro Completo (PDF)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTO 02: CÁPSULA DE VOZ FINAL (ESPEJO DEL 28 DE NOVIEMBRE)
+         =================================================================== -->
+    <section class="d24-section" id="sec-podcast" aria-label="Mini Podcast Final de Diciembre" data-no-gojo="1">
+      <div class="d24-section-head">
+        <span class="d24-eyebrow">Acto II • Espejo del 28 de Noviembre</span>
+        <h2 class="d24-heading">🎙️ Mini Podcast • Cierre de Diciembre</h2>
+        <p class="d24-lead">
+          Así como este viaje empezó con un audio en tu cumpleaños, quería cerrarlo de la misma manera: con mi voz. Y si te provoca un poco de nostalgia, aquí mismo puedes volver a escuchar el primero.
+        </p>
+      </div>
+
+      <div class="d24-podcast-shell">
+        <div class="d24-pod-main">
+          <button type="button" class="podcast-play-btn" id="d24PodPlayBtn" aria-label="Reproducir audio final">▶</button>
+          <div class="podcast-info">
+            <div class="podcast-meta">
+              <span class="podcast-title" id="d24PodTitle">
+                🎙️ Mensaje de Navidad • Cierre del Calendario
+                <span class="d24-pod-bars" id="d24PodBars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+              </span>
+              <span class="podcast-timer" id="d24PodTimer">0:00 / 0:00</span>
+            </div>
+            <input type="range" class="podcast-seek" id="d24PodSeek" value="0" min="0" max="100" step="0.1" />
+          </div>
+        </div>
+
+        <div class="d24-pod-extras">
+          <button type="button" class="podcast-bg-toggle active" id="d24PodBgToggle" aria-pressed="true">
+            🎵 Música de fondo: Activada
+          </button>
+          <button type="button" class="d24-btn-ghost" id="d24SwitchPodBtn" style="padding:7px 14px;font-size:0.77rem;">
+            ↺ Escuchar audio del 28 de Nov
+          </button>
+        </div>
+        <div class="d24-pod-status" id="d24PodStatus">Pulsa ▶ cuando estés lista para escucharlo.</div>
+
+        <!-- Audio final (soporta .m4a o .mp3 en assets/audio/podcast-final-24.*) -->
+        <audio id="d24PodcastAudio" preload="none">
+          <source src="../assets/audio/podcast-final-24.m4a" type="audio/mp4" />
+          <source src="../assets/audio/podcast-final-24.mp3" type="audio/mpeg" />
+        </audio>
+        <!-- Respaldo de música suave de fondo para el podcast -->
+        <audio id="podcastBgMusic" src="../assets/audio/podcast-bg.mp3" loop preload="none"></audio>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTO 03: MURO DE RECUERDOS (3 FOTOS DE PEDRO + 1 VIDEO ESPECIAL)
+         =================================================================== -->
+    <section class="d24-section" id="sec-recuerdos" aria-label="Muro de Recuerdos y Video Especial" data-no-gojo="1">
+      <div class="d24-section-head">
+        <span class="d24-eyebrow">Acto III • 27 Días, Un Solo Espacio</span>
+        <h2 class="d24-heading">Tres Momentos &amp; Una Escena Final</h2>
+        <p class="d24-lead">
+          Tres recuerdos elegidos especialmente para cerrar este mes —toca cualquiera para verlo en grande— y un video especial guardado para esta noche.
+        </p>
+      </div>
+
+      <div class="d24-memories-grid" id="d24MemoriesGrid"></div>
+
+      <div class="d24-video-stage">
+        <span class="d24-eyebrow" style="margin-bottom:4px;">🎬 Escena Especial de Cierre</span>
+        <h3 class="d24-heading" style="font-size:1.3rem;margin-bottom:6px;" id="d24VideoTitle">Un último momento en movimiento</h3>
+        <p class="d24-lead" style="font-size:0.86rem;" id="d24VideoCaption">
+          Sube el volumen cuando quieras verlo — la música de fondo se pausa sola para ti.
+        </p>
+        <div class="d24-video-frame" id="d24VideoFrame">
+          <video id="d24FinalVideo" controls playsinline preload="none">
+            <source src="../assets/video/dia24-final.mp4" type="video/mp4" />
+          </video>
+          <div class="d24-video-fallback">
+            <span style="font-size:2rem;">🎬</span>
+            <strong>Video de cierre en edición final</strong>
+            <span style="max-width:440px;font-size:0.82rem;color:#94a3b8;">
+              En cuanto quede el corte final en cabina, se proyectará directamente aquí.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTO 04: CONSTELACIÓN DE LAS 26 ESTRELLAS + ESTRELLA #27
+         =================================================================== -->
+    <section class="d24-section" id="sec-constelacion" aria-label="Constelación de las 26 Estrellas" data-no-gojo="1">
+      <div class="d24-section-head">
+        <span class="d24-eyebrow">Acto IV • Mapa de Diciembre</span>
+        <h2 class="d24-heading">Las 26 Estrellas del Infinito</h2>
+        <p class="d24-lead">
+          Cada estrella de este cielo corresponde a uno de los días del calendario. Toca cualquiera para releer el rastro que dejaste ahí.
+        </p>
+      </div>
+
+      <div class="d24-const-wrap">
+        <canvas id="d24ConstCanvas"></canvas>
+      </div>
+
+      <div class="d24-star-readout" id="d24StarReadout" aria-live="polite">
+        <span class="d24-star-readout-tag" id="d24StarTag">✦ Toca una estrella del Infinito</span>
+        <p class="d24-star-readout-q" id="d24StarQ">Aquí verás la pregunta y tu respuesta exacta de ese día.</p>
+        <p class="d24-star-readout-a" id="d24StarA">26 pistas unidas en un solo cielo ∞</p>
+      </div>
+
+      <div class="d24-star27-box">
+        <span class="d24-eyebrow" style="color:#d8b4fe;">✨ Estrella #27 • Opcional</span>
+        <h3 class="d24-heading" style="font-size:1.28rem;">Si quieres dejar un último mensaje para cerrar el año</h3>
+        <p class="d24-lead" style="font-size:0.86rem;">
+          Puede ser un deseo para el 2027, cuál fue tu día favorito del calendario o lo que te nazca escribir. Cero obligación — solo si quieres encender la estrella número 27.
+        </p>
+        <textarea
+          id="d24Star27Input"
+          class="d24-star27-textarea"
+          maxlength="320"
+          placeholder="Escribe aquí tu deseo o mensaje de cierre..."
+        ></textarea>
+        <button type="button" class="d24-btn-primary" id="d24Star27Btn">🌟 Encender la Estrella #27</button>
+        <div id="d24Star27Feedback" style="margin-top:10px;font-size:0.82rem;color:#bae6fd;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTO 05: LA CARTA FINAL + ESTE RINCÓN SIGUE VIVO + POSTAL HD
+         =================================================================== -->
+    <section class="d24-section" id="sec-epilogo" aria-label="Carta de cierre y Postal del Infinito">
+      <div class="d24-section-head">
+        <span class="d24-eyebrow">Acto V • Epílogo</span>
+        <h2 class="d24-heading">Gracias por Recorrer Estos 27 Días</h2>
+      </div>
+
+      <!-- PEDRO: Cuando quieras poner tus palabras exactas de cierre, edita estos 3 párrafos -->
+      <article class="d24-letter-box">
+        <p>
+          Llegamos al 24 de diciembre y todavía me da risa pensar en cómo empezó esta idea: buscando una manera bonita, distinta y muy tuya de celebrar tus 20 años y acompañarte un ratito cada día del mes.
+        </p>
+        <p>
+          Entre carreras de Fórmula 1, emisoras de radio nocturnas, cazadores del Impala, rayos de Asgard, tardes en Río, cafeterías con lirios y tu propio periódico dominical, lo mejor de construir cada sobre siempre fue imaginar que alguno te iba a sacar una sonrisa en medio de cualquier día pesado.
+        </p>
+        <p>
+          Que esta Navidad te abrace bonito, que descanses, que comas delicioso y que recibas el nuevo año con la calma y la luz que te mereces.
+        </p>
+        <div class="d24-letter-sign">Con mucho cariño, Pedro ∞</div>
+      </article>
+
+      <div class="d24-alive-banner">
+        <strong>✦ Este rincón no se cierra el 25 de diciembre:</strong><br />
+        Tu Cuponera VIP sigue activa para usar el resto de tus 50 cupones, nuestro Instagram Privado del Día 4 sigue abierto para nuevos recuerdos, y <strong>El Libro del Infinito</strong> queda guardado aquí para cuando quieras volver a leerlo.
+      </div>
+
+      <div style="text-align:center;">
+        <button type="button" class="d24-btn-primary" id="d24DownloadPostcardBtn">
+          📥 Descargar Postal de Cierre 2026 (HD)
+        </button>
+        <div id="d24PostcardStatus" style="margin-top:8px;font-size:0.8rem;color:#fde68a;"></div>
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- NAVEGACIÓN SECUENCIAL DE CIERRE -->
+    <nav class="day-seq-nav" aria-label="Navegación entre capítulos">
+      <a class="day-seq-btn is-prev" href="dia-23.html">← Día 23</a>
+      <a class="day-seq-btn is-center" href="../index.html?calendario=1">🗓️ Calendario</a>
+      <a class="day-seq-btn is-next" href="../progreso.html">🗺️ Mi Progreso</a>
+    </nav>
+  </main>
+
+  <!-- LIGHTBOX PARA LAS 3 FOTOS DE RECUERDO -->
+  <div class="d24-lightbox" id="d24Lightbox" role="dialog" aria-modal="true" aria-hidden="true" data-no-gojo="1">
+    <div class="d24-lightbox-inner">
+      <img id="d24LightboxImg" src="" alt="Recuerdo ampliado" />
+      <p class="d24-lightbox-caption" id="d24LightboxCaption"></p>
+      <button type="button" class="d24-btn-ghost" id="d24LightboxClose" style="margin-top:12px;">Cerrar ✕</button>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR OCULTO SOLO PARA IMPRIMIR / GUARDAR PDF DEL LIBRO COMPLETO -->
+  <div id="d24PrintBookView" aria-hidden="true"></div>
+
+  <script defer src="../js/particles.js?v=6"></script>
+  <script defer src="../js/index-themes.js?v=10"></script>
+  <script defer src="../js/story-vault.js?v=5"></script>
+  <script defer src="../js/coupons-panel.js?v=4"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      if (document.body.classList.contains('is-under-construction')) return;
+
+      // =========================================================================
+      // CONFIGURACIÓN EDITABLE POR PEDRO (3 FOTOS + 1 VIDEO DE CIERRE)
+      // Solo sube los archivos a assets/img/ y assets/video/ y ajusta los textos.
+      // =========================================================================
+      const DIA24_MEDIA_CONFIG = {
+        photos: [
+          {
+            src: '../assets/img/dia24-1.jpg',
+            tag: 'Recuerdo 01 • El comienzo',
+            title: 'De esos instantes que se quedan',
+            caption: 'El primero de los tres momentos elegidos para cerrar este diciembre contigo.'
+          },
+          {
+            src: '../assets/img/dia24-2.jpg',
+            tag: 'Recuerdo 02 • En el camino',
+            title: 'Risas sin mirar el reloj',
+            caption: 'Porque los mejores días casi siempre son los que pasan sin prisa.'
+          },
+          {
+            src: '../assets/img/dia24-3.jpg',
+            tag: 'Recuerdo 03 • Diciembre 2026',
+            title: 'Un año más sumando historias',
+            caption: 'Y todas las páginas buenas que todavía faltan por escribir en tus 20.'
+          }
+        ],
+        video: {
+          src: '../assets/video/dia24-final.mp4',
+          title: 'Un último momento en movimiento',
+          caption: 'Sube el volumen cuando quieras verlo — la música de fondo se pausa sola para ti.'
+        }
+      };
+
+      const API_URL = typeof CLOUD_API_URL !== 'undefined'
+        ? CLOUD_API_URL
+        : 'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
+
+      const CLUE_META = [
+        { key: 'nov-28', day: '28 de Nov', fallback: 'tu sabor favorito de helado' },
+        { key: 'nov-29', day: '29 de Nov', fallback: 'un azul infinito con brillo propio' },
+        { key: 'nov-30', day: '30 de Nov', fallback: 'un León Blanco sereno y leal' },
+        { key: 'dia-1',  day: '1 de Dic',  fallback: 'un rincón tranquilo frente al horizonte' },
+        { key: 'dia-2',  day: '2 de Dic',  fallback: 'esa canción que te sabes de memoria' },
+        { key: 'dia-3',  day: '3 de Dic',  fallback: 'tu plato favorito recién servido' },
+        { key: 'dia-4',  day: '4 de Dic',  fallback: 'una bebida helada y perfecta' },
+        { key: 'dia-5',  day: '5 de Dic',  fallback: 'un ramo de lirios blancos' },
+        { key: 'dia-6',  day: '6 de Dic',  fallback: 'ese atardecer dorado sin afanes' },
+        { key: 'dia-7',  day: '7 de Dic',  fallback: 'esa serie que siempre te atrapa' },
+        { key: 'dia-8',  day: '8 de Dic',  fallback: 'un postre dulce que arregla el día' },
+        { key: 'dia-9',  day: '9 de Dic',  fallback: 'el poder de cruzar cualquier distancia en un instante' },
+        { key: 'dia-10', day: '10 de Dic', fallback: 'una tarde fresca con brisa suave' },
+        { key: 'dia-11', day: '11 de Dic', fallback: 'ese lugar del mapa que sueñas pisar' },
+        { key: 'dia-12', day: '12 de Dic', fallback: 'café recién hecho y lluvia suave' },
+        { key: 'dia-13', day: '13 de Dic', fallback: 'una tarde tranquila sin reloj' },
+        { key: 'dia-14', day: '14 de Dic', fallback: 'tu fruta fresca favorita' },
+        { key: 'dia-15', day: '15 de Dic', fallback: 'esa frase tan tuya' },
+        { key: 'dia-16', day: '16 de Dic', fallback: 'ese pasatiempo en el que pierdes la noción del tiempo' },
+        { key: 'dia-17', day: '17 de Dic', fallback: 'tu pequeño amuleto de siempre' },
+        { key: 'dia-18', day: '18 de Dic', fallback: 'tu música favorita de siempre' },
+        { key: 'dia-19', day: '19 de Dic', fallback: 'un paisaje sereno donde el tiempo descansa' },
+        { key: 'dia-20', day: '20 de Dic', fallback: 'un desayuno calientico de domingo' },
+        { key: 'dia-21', day: '21 de Dic', fallback: 'tu forma genuina y brillante de ver el mundo' },
+        { key: 'dia-22', day: '22 de Dic', fallback: 'cumplir cada meta bonita de tus veinte' },
+        { key: 'dia-23', day: '23 de Dic', fallback: 'un detalle sincero e inesperado' }
+      ];
+
+      const CLUE_BY_KEY = Object.fromEntries(CLUE_META.map((m, i) => [m.key, { ...m, num: i + 1 }]));
+
+      // =========================================================================
+      // 0. OBERTURA + AUDIO + SFX DE PAPEL Y ESTRELLAS
+      // =========================================================================
+      const overtureEl = document.getElementById('d24Overture');
+      let overtureClosed = false;
+      function closeOverture() {
+        if (overtureClosed || !overtureEl) return;
+        overtureClosed = true;
+        overtureEl.classList.add('is-hidden');
+        setTimeout(() => { overtureEl.style.display = 'none'; }, 900);
+      }
+      document.getElementById('d24SkipOvertureBtn')?.addEventListener('click', closeOverture);
+      overtureEl?.addEventListener('click', closeOverture);
+      setTimeout(closeOverture, 3300);
+
+      let audioCtx = null;
+      function getAudioCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      // Sonido realista y suave de roce de hoja de papel al pasar página
+      function playPageTurnSfx(isCover = false) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const dur = isCover ? 0.36 : 0.26;
+        const len = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let prev = 0;
+        for (let i = 0; i < len; i++) {
+          const env = Math.sin((i / len) * Math.PI);
+          const w = Math.random() * 2 - 1;
+          prev = prev * 0.65 + w * 0.35;
+          data[i] = prev * env * (isCover ? 0.45 : 0.32);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(isCover ? 650 : 1450, now);
+        bp.frequency.exponentialRampToValueAtTime(isCover ? 1100 : 2800, now + dur * 0.55);
+        bp.frequency.exponentialRampToValueAtTime(900, now + dur);
+        bp.Q.value = 1.1;
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(isCover ? 0.24 : 0.16, now + dur * 0.35);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(ctx.destination);
+        src.start(now);
+      }
+
+      function playStarChime(freq = 659.25) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [freq, freq * 1.5].forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.04);
+          g.gain.setValueAtTime(0.0008, now + idx * 0.04);
+          g.gain.linearRampToValueAtTime(idx === 0 ? 0.07 : 0.035, now + idx * 0.04 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0006, now + idx * 0.04 + 0.85);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + idx * 0.04);
+          osc.stop(now + idx * 0.04 + 0.9);
+        });
+      }
+
+      // Música de fondo (MP3 propio o piano nocturno Web Audio suave)
+      const bgMusic = document.getElementById('dayBgMusic');
+      const audioToggle = document.getElementById('audioToggle');
+      const musicPill = document.getElementById('d24MusicPill');
+      let bgSynthTimer = null;
+      let bgPlaying = false;
+      let usingCustomMp3 = true;
+
+      bgMusic.addEventListener('error', () => { usingCustomMp3 = false; });
+
+      function startSoftPianoFallback() {
+        const ctx = getAudioCtx();
+        if (!ctx || bgSynthTimer) return;
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 329.63],
+          [196.00, 246.94, 293.66, 392.00]
+        ];
+        let step = 0;
+        const playChord = () => {
+          if (!bgPlaying || document.hidden || window.__MANU_AUDIO_LOCKED__) return;
+          const c = chords[step % chords.length];
+          step++;
+          const now = ctx.currentTime;
+          c.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.16);
+            g.gain.setValueAtTime(0.0006, now + i * 0.16);
+            g.gain.linearRampToValueAtTime(0.024, now + i * 0.16 + 0.12);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + i * 0.16 + 2.8);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now + i * 0.16);
+            osc.stop(now + i * 0.16 + 2.9);
+          });
+        };
+        playChord();
+        bgSynthTimer = setInterval(playChord, 3200);
+      }
+
+      function stopSoftPianoFallback() {
+        if (bgSynthTimer) {
+          clearInterval(bgSynthTimer);
+          bgSynthTimer = null;
+        }
+      }
+
+      audioToggle?.addEventListener('click', () => {
+        if (bgPlaying) {
+          bgPlaying = false;
+          bgMusic.pause();
+          stopSoftPianoFallback();
+          audioToggle.classList.remove('playing');
+          if (musicPill) musicPill.textContent = '✨ Noche del Infinito';
+        } else {
+          bgPlaying = true;
+          audioToggle.classList.add('playing');
+          if (usingCustomMp3) {
+            bgMusic.volume = 0.55;
+            bgMusic.play().then(() => {
+              if (musicPill) musicPill.textContent = '♫ Sonando • Gran Final';
+            }).catch(() => {
+              usingCustomMp3 = false;
+              startSoftPianoFallback();
+              if (musicPill) musicPill.textContent = '🎹 Piano del Infinito';
+            });
+          } else {
+            startSoftPianoFallback();
+            if (musicPill) musicPill.textContent = '🎹 Piano del Infinito';
+          }
+        }
+      });
+
+      // =========================================================================
+      // 1. CONTADOR EN TIEMPO REAL DESDE EL 8 DE AGOSTO DE 2024
+      // =========================================================================
+      const ORIGIN_DATE = new Date('2024-08-08T00:00:00-05:00');
+      const elD = document.getElementById('d24CntDays');
+      const elH = document.getElementById('d24CntHours');
+      const elM = document.getElementById('d24CntMinutes');
+      const elS = document.getElementById('d24CntSeconds');
+
+      function updateLiveCounter() {
+        const diff = Math.max(0, Date.now() - ORIGIN_DATE.getTime());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff / 3600000) % 24);
+        const mins = Math.floor((diff / 60000) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        if (elD) elD.textContent = String(days);
+        if (elH) elH.textContent = String(hours).padStart(2, '0');
+        if (elM) elM.textContent = String(mins).padStart(2, '0');
+        if (elS) elS.textContent = String(secs).padStart(2, '0');
+      }
+      updateLiveCounter();
+      setInterval(updateLiveCounter, 1000);
+
+      // =========================================================================
+      // 2. FONDO DE NIEVE ESTELAR (PAUSADO AL OCULTAR PESTAÑA)
+      // =========================================================================
+      const starCanvas = document.getElementById('d24StarfieldCanvas');
+      const sCtx = starCanvas.getContext('2d');
+      let snowStars = [];
+      let starRafId = null;
+
+      function resizeStarfield() {
+        starCanvas.width = window.innerWidth;
+        starCanvas.height = window.innerHeight;
+        const count = window.innerWidth <= 768 ? 36 : 68;
+        snowStars = Array.from({ length: count }, () => ({
+          x: Math.random() * starCanvas.width,
+          y: Math.random() * starCanvas.height,
+          r: Math.random() * 1.8 + 0.6,
+          vy: Math.random() * 0.26 + 0.08,
+          vx: (Math.random() - 0.5) * 0.14,
+          a: Math.random() * 0.6 + 0.25,
+          gold: Math.random() > 0.65
+        }));
+      }
+      resizeStarfield();
+      window.addEventListener('resize', resizeStarfield);
+
+      function renderStarfield() {
+        starRafId = null;
+        if (document.hidden) return;
+        sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+        for (const st of snowStars) {
+          st.y += st.vy;
+          st.x += st.vx;
+          if (st.y > starCanvas.height + 6) { st.y = -6; st.x = Math.random() * starCanvas.width; }
+          if (st.x < -6) st.x = starCanvas.width + 6;
+          if (st.x > starCanvas.width + 6) st.x = -6;
+          sCtx.fillStyle = st.gold ? `rgba(253, 224, 71, ${st.a})` : `rgba(186, 230, 253, ${st.a})`;
+          sCtx.beginPath();
+          sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+        starRafId = requestAnimationFrame(renderStarfield);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !starRafId) starRafId = requestAnimationFrame(renderStarfield);
+      });
+      starRafId = requestAnimationFrame(renderStarfield);
+
+      // =========================================================================
+      // 3. SINCRONIZACIÓN DE LAS 26 PISTAS + ESTADÍSTICAS REALES
+      // =========================================================================
+      let answersMap = {};
+      let statsSummary = { clues: 0, coupons: '—', insta: '—' };
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeKey(raw) {
+        const k = String(raw || '').trim();
+        if (!k) return '';
+        const lo = k.toLowerCase();
+        if (CLUE_BY_KEY[lo] || lo === 'dia-24-cierre') return lo;
+        const nm = k.match(/\bNov\s+(28|29|30)\b/i) || k.match(/^\d{4}-11-(28|29|30)(?:T|$)/) || k.match(/^(28|29|30)\/11\/\d{4}/);
+        if (nm) return `nov-${nm[1]}`;
+        return lo;
+      }
+
+      function loadLocalAnswers() {
+        const map = {};
+        try {
+          const raw = JSON.parse(localStorage.getItem('manu_advent_story_2026') || '{}');
+          Object.entries(raw || {}).forEach(([k, v]) => {
+            const nk = normalizeKey(k);
+            if (!nk || !v) return;
+            const ans = typeof v === 'string' ? v.trim() : String(v.answer || '').trim();
+            if (ans) map[nk] = { answer: ans, question: v.question || '' };
+          });
+        } catch {}
+        return map;
+      }
+
+      answersMap = loadLocalAnswers();
+
+      function clueSpan(key) {
+        const meta = CLUE_BY_KEY[key] || { num: 0, day: 'Diciembre', fallback: 'ese detalle especial' };
+        const real = answersMap[key] && String(answersMap[key].answer || '').trim();
+        const text = real || meta.fallback;
+        const cls = real ? 'd24-clue-ink' : 'd24-clue-ink is-fallback';
+        const note = real
+          ? `Pista ${String(meta.num).padStart(2, '0')} • Guardada el ${meta.day}: «${real}»`
+          : `Pista ${String(meta.num).padStart(2, '0')} (${meta.day}) • Texto poético de respaldo (aún puedes guardarla en ese día)`;
+        return `<span class="${cls}" data-clue-note="${escapeHtml(note)}" tabindex="0">${escapeHtml(text)}</span>`;
+      }
+
+      function cluePlain(key) {
+        const meta = CLUE_BY_KEY[key] || { fallback: 'ese detalle especial' };
+        const real = answersMap[key] && String(answersMap[key].answer || '').trim();
+        return real || meta.fallback;
+      }
+
+      // =========================================================================
+      // 4. LOS 6 CAPÍTULOS LITERARIOS + 6 ILUSTRACIONES ARTESANALES EN CANVAS
+      // =========================================================================
+      const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+      function buildChapters() {
+        return [
+          {
+            roman: 'I',
+            shortTitle: 'La Protagonista',
+            title: 'La Protagonista del Infinito',
+            epigraph: '«Las grandes historias empiezan con alguien que sabe exactamente quién es.»',
+            drawArt: drawChapterArt1,
+            paragraphs: [
+              `Había una vez —y sigue habiendo— alguien que no necesitaba levantar la voz para cambiar la energía de un lugar. Si intentaras describir su aura sin usar palabras complicadas, tendría exactamente el tono de ${clueSpan('nov-29')}: esa mezcla rara de calma, carácter y luz propia que se nota incluso en los días grises.`,
+              `Quienes la conocen de verdad saben que si algo la define —y de lo que más orgullo merece sentir— es ${clueSpan('dia-21')}. También saben que en cualquier conversación tarde o temprano se le escapa su sello inconfundible: «${clueSpan('dia-15')}», dicho con esa sonrisa que desarma cualquier plan serio.`,
+              `Y aunque diga que no cree en supersticiones, casi nunca sale al mundo sin su pequeño amuleto: ${clueSpan('dia-17')}. Porque para brillar de verdad nunca hicieron falta capas ni coronas.`
+            ]
+          },
+          {
+            roman: 'II',
+            shortTitle: 'El Guardián y el Mapa',
+            title: 'El Guardián y el Mapa',
+            epigraph: '«Un buen compañero y una brújula libre bastan para empezar cualquier viaje.»',
+            drawArt: drawChapterArt2,
+            paragraphs: [
+              `Toda aventura que valga la pena necesita dos cosas: alguien que cuide el camino y un lugar al cual apuntar la brújula.`,
+              `En este libro, el compañero que camina a su lado no duda ni un segundo: es ${clueSpan('nov-30')}, leal, silencioso cuando hace falta y listo para cualquier locura de última hora. Juntos descubrieron que si el universo les regalara una técnica especial —ni siquiera Satoru Gojo la tendría igual— elegirían sin pensarlo ${clueSpan('dia-9')}.`,
+              `¿Y cuál sería el primer punto en el mapa al estrenarlo? Directo hacia ${clueSpan('dia-11')}, sin escalas eternas, sin maletas de más y con la única regla de mirar por la ventana como si fuera la primera vez.`
+            ]
+          },
+          {
+            roman: 'III',
+            shortTitle: 'Cuando Baja el Volumen',
+            title: 'La Hora en que el Mundo Baja el Volumen',
+            epigraph: '«Hay lugares y canciones que devuelven el pulso tranquilo en diez minutos.»',
+            drawArt: drawChapterArt3,
+            paragraphs: [
+              `Cuando el ruido de la semana pesa demasiado, la protagonista tiene un truco infalible: escaparse —aunque sea un momento— hacia ${clueSpan('dia-1')}, donde el horizonte se parece mucho a ${clueSpan('dia-19')}.`,
+              `El cielo ideal para esa pausa tiene el clima exacto de ${clueSpan('dia-10')}, justo cuando llega su momento preferido del reloj: ${clueSpan('dia-6')}.`,
+              `Entonces se pone los audífonos, suena ${clueSpan('dia-2')} —y en la cola de reproducción siempre aparece algo de ${clueSpan('dia-18')}— y, casi por arte de magia, el mundo entero vuelve a tener buen ritmo.`
+            ]
+          },
+          {
+            roman: 'IV',
+            shortTitle: 'Los Pequeños Placeres',
+            title: 'El Banquete de los Días Bonitos',
+            epigraph: '«La felicidad casi siempre cabe sobre una mesa tibia.»',
+            drawArt: drawChapterArt4,
+            paragraphs: [
+              `Los cronistas suelen hablar de grandes hazañas, pero este libro sabe la verdad: las mejores horas casi siempre empiezan alrededor de una buena mesa.`,
+              `Un día perfecto en el universo de Manu arranca sin despertador, con ${clueSpan('dia-20')} recién servido y el aroma inconfundible de ${clueSpan('dia-12')} flotando en el aire. Al mediodía o en la noche no hay debate posible: el plato oficial es ${clueSpan('dia-3')}, acompañado de ${clueSpan('dia-4')} y algún antojo fresco de ${clueSpan('dia-14')}.`,
+              `Y si el día se puso pesado, existe un protocolo de emergencia infalible: una porción de ${clueSpan('dia-8')} o un helado de ${clueSpan('nov-28')} —el mismo detalle dulce con el que abrió este calendario—, mientras en un rincón florece ${clueSpan('dia-5')}.`
+            ]
+          },
+          {
+            roman: 'V',
+            shortTitle: 'La Habitación Propia',
+            title: 'La Habitación Propia',
+            epigraph: '«A veces no hace falta mover montañas; basta un detalle sencillo.»',
+            drawArt: drawChapterArt5,
+            paragraphs: [
+              `Nadie tiene que estar corriendo todo el tiempo. Por eso en el quinto capítulo el ritmo baja todavía más: su plan tranquilo favorito es ${clueSpan('dia-13')}, de esos en los que nadie mira la hora.`,
+              `Si hay pantalla encendida, siempre puede volver sin aburrirse a ${clueSpan('dia-7')}; y cuando le sobra una tarde libre para ella sola, se pierde disfrutando ${clueSpan('dia-16')}.`,
+              `Pero el secreto mejor guardado de todo este libro es el más simple: para sacarle una sonrisa honesta no hace falta nada grandilocuente; a veces basta con ${clueSpan('dia-23')}.`
+            ]
+          },
+          {
+            roman: 'VI',
+            shortTitle: 'Los 20 Apenas Empiezan',
+            title: 'El Capítulo que Apenas Empieza',
+            epigraph: '«Volumen I • Diciembre 2026 — Lo mejor todavía está por escribirse.»',
+            drawArt: drawChapterArt6,
+            paragraphs: [
+              `Llegamos al final de diciembre, pero esta historia no termina en la página seis.`,
+              `Acabas de empezar tus veinte con un deseo grande brillando al frente: ${clueSpan('dia-22')}. No hay ninguna carrera por tacharlo mañana mismo; lo bonito de esta etapa es descubrir en quién te conviertes mientras lo persigues.`,
+              `Ojalá este libro —hecho con tus propias palabras, tus gustos y tus pequeños detalles— te sirva alguna vez, en un día cualquiera, para recordar todo lo bonito que ya eres hoy. Feliz Navidad, Manu ∞`
+            ]
+          }
+        ];
+      }
+
+      // --- 6 ILUSTRACIONES ARTESANALES EN CANVAS PARA CADA CAPÍTULO ---
+      function prepArtCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = 360;
+        const h = 270;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawSkyBase(ctx, w, h, c1, c2, c3) {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, c1);
+        g.addColorStop(0.6, c2);
+        g.addColorStop(1, c3);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 42; i++) {
+          const sx = ((i * 83.7) % 100) * 0.01 * w;
+          const sy = ((i * 47.3) % 72) * 0.01 * h;
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(253,224,71,0.75)' : 'rgba(224,242,254,0.68)';
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 4 === 0 ? 1.8 : 1.0), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawChapterArt1(canvas) {
+        const { ctx, w, h } = prepArtCanvas(canvas);
+        drawSkyBase(ctx, w, h, '#050b1f', '#102454', '#1f1640');
+        const aura = ctx.createRadialGradient(w / 2, h * 0.5, 10, w / 2, h * 0.5, 115);
+        aura.addColorStop(0, 'rgba(56,189,248,0.65)');
+        aura.addColorStop(0.5, 'rgba(192,132,252,0.28)');
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(253,224,71,0.78)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(w / 2, h * 0.5, 68, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([4, 5]);
+        ctx.strokeStyle = 'rgba(125,211,252,0.7)';
+        ctx.beginPath();
+        ctx.arc(w / 2, h * 0.5, 82, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '700 64px Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('∞', w / 2, h * 0.51);
+      }
+
+      function drawChapterArt2(canvas) {
+        const { ctx, w, h } = prepArtCanvas(canvas);
+        drawSkyBase(ctx, w, h, '#060c22', '#13244b', '#1b2b4a');
+        // Luna llena + brújula dorada
+        const moon = ctx.createRadialGradient(w * 0.5, h * 0.44, 8, w * 0.5, h * 0.44, 62);
+        moon.addColorStop(0, '#fffbeb');
+        moon.addColorStop(0.55, '#fde68a');
+        moon.addColorStop(1, 'rgba(253,230,138,0)');
+        ctx.fillStyle = moon;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.44, 62, 0, Math.PI * 2);
+        ctx.fill();
+        // Rosa de los vientos
+        ctx.strokeStyle = 'rgba(251,191,36,0.85)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.44, 72, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5, h * 0.44 - 84); ctx.lineTo(w * 0.5 + 7, h * 0.44 - 62); ctx.lineTo(w * 0.5 - 7, h * 0.44 - 62);
+        ctx.closePath();
+        ctx.fill();
+        // Colina + emblema León Blanco
+        ctx.fillStyle = '#071128';
+        ctx.beginPath();
+        ctx.moveTo(0, h); ctx.quadraticCurveTo(w * 0.5, h * 0.68, w, h); ctx.closePath(); ctx.fill();
+        ctx.font = '44px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🦁', w * 0.5, h * 0.8);
+      }
+
+      function drawChapterArt3(canvas) {
+        const { ctx, w, h } = prepArtCanvas(canvas);
+        drawSkyBase(ctx, w, h, '#0d1030', '#311a4f', '#92400e');
+        // Sol descendiendo sobre el horizonte
+        const sun = ctx.createRadialGradient(w * 0.5, h * 0.64, 6, w * 0.5, h * 0.64, 78);
+        sun.addColorStop(0, '#fef08a');
+        sun.addColorStop(0.45, 'rgba(251,146,60,0.7)');
+        sun.addColorStop(1, 'rgba(251,146,60,0)');
+        ctx.fillStyle = sun;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.64, 78, 0, Math.PI * 2);
+        ctx.fill();
+        // Agua calma
+        ctx.fillStyle = '#091229';
+        ctx.fillRect(0, h * 0.66, w, h * 0.34);
+        // Ondas musicales flotando en el cielo
+        ctx.strokeStyle = 'rgba(125,211,252,0.82)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 32; x <= w - 32; x += 4) {
+          const y = h * 0.34 + Math.sin(x * 0.06) * 14 * Math.sin((x / w) * Math.PI);
+          if (x === 32) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = '700 18px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('♫   ✦   ♫', w * 0.5, h * 0.22);
+      }
+
+      function drawChapterArt4(canvas) {
+        const { ctx, w, h } = prepArtCanvas(canvas);
+        drawSkyBase(ctx, w, h, '#1a1026', '#2f1a2d', '#452424');
+        // Brillo cálido de vela
+        const glow = ctx.createRadialGradient(w * 0.5, h * 0.54, 6, w * 0.5, h * 0.54, 115);
+        glow.addColorStop(0, 'rgba(254,240,138,0.52)');
+        glow.addColorStop(0.5, 'rgba(245,158,11,0.18)');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+        // Mesa
+        ctx.fillStyle = '#291712';
+        ctx.fillRect(0, h * 0.72, w, h * 0.28);
+        // Taza humeante + lirio + vela
+        ctx.font = '46px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('☕', w * 0.35, h * 0.68);
+        ctx.fillText('🌸', w * 0.66, h * 0.67);
+        ctx.font = '34px serif';
+        ctx.fillText('🕯️', w * 0.5, h * 0.58);
+      }
+
+      function drawChapterArt5(canvas) {
+        const { ctx, w, h } = prepArtCanvas(canvas);
+        drawSkyBase(ctx, w, h, '#060c20', '#121d42', '#1d183b');
+        // Marco de ventana cálida mirando las estrellas
+        ctx.strokeStyle = 'rgba(251,191,36,0.75)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(w * 0.22, h * 0.14, w * 0.56, h * 0.68);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5, h * 0.14); ctx.lineTo(w * 0.5, h * 0.82);
+        ctx.moveTo(w * 0.22, h * 0.48); ctx.lineTo(w * 0.78, h * 0.48);
+        ctx.stroke();
+        // Luna creciente en la ventana
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(w * 0.62, h * 0.3, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0d1636';
+        ctx.beginPath();
+        ctx.arc(w * 0.65, h * 0.27, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = '600 13px Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✦ PAZ SIN RELOJ ✦', w * 0.5, h * 0.93);
+      }
+
+      function drawChapterArt6(canvas) {
+        const { ctx, w, h } = prepArtCanvas(canvas);
+        drawSkyBase(ctx, w, h, '#04091b', '#0d1f4d', '#24144a');
+        // Estrella fugaz dorada cruzando el cielo
+        const stGrad = ctx.createLinearGradient(54, 62, 278, 128);
+        stGrad.addColorStop(0, 'rgba(254,240,138,0)');
+        stGrad.addColorStop(1, '#fef08a');
+        ctx.strokeStyle = stGrad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(54, 62); ctx.lineTo(278, 128);
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(280, 129, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        // Número 20 + ∞ brillante
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 44px Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('20  ∞', w * 0.5, h * 0.66);
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = '600 11px Plus Jakarta Sans, sans-serif';
+        ctx.fillText('EL CAPÍTULO QUE APENAS EMPIEZA', w * 0.5, h * 0.82);
+      }
+
+      // =========================================================================
+      // 5. MOTOR DEL LIBRO 3D REAL (APERTURA + VOLTEO 3D + SWIPE MÓVIL + PDF)
+      // =========================================================================
+      let chapters = buildChapters();
+      let currentChapter = 0;
+      let isFlipping = false;
+
+      const coverWrap = document.getElementById('d24CoverWrap');
+      const openBookWrap = document.getElementById('d24OpenBookWrap');
+      const bookSpread = document.getElementById('d24BookSpread');
+      const turnLeaf = document.getElementById('d24TurnLeaf');
+      const leafFront = document.getElementById('d24LeafFront');
+      const pageLeft = document.getElementById('d24PageLeft');
+      const pageRight = document.getElementById('d24PageRight');
+      const clueToast = document.getElementById('d24ClueToast');
+      const chapterDots = document.getElementById('d24ChapterDots');
+      const prevBtn = document.getElementById('d24PrevPageBtn');
+      const nextBtn = document.getElementById('d24NextPageBtn');
+      const curlBtn = document.getElementById('d24PageCurlBtn');
+      let toastTimer = null;
+
+      function showClueToast(msg) {
+        if (!clueToast) return;
+        clueToast.textContent = msg;
+        clueToast.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => clueToast.classList.remove('visible'), 4600);
+      }
+
+      function renderChapterDots() {
+        if (!chapterDots) return;
+        chapterDots.innerHTML = chapters.map((c, idx) => `
+          <button type="button" class="d24-chap-dot ${idx === currentChapter ? 'active' : ''}" data-cidx="${idx}" aria-label="Ir al Capítulo ${c.roman}">${c.roman}</button>
+        `).join('');
+        chapterDots.querySelectorAll('.d24-chap-dot').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = Number(btn.dataset.cidx);
+            if (target !== currentChapter) flipToChapter(target);
+          });
+        });
+      }
+
+      function renderCurrentSpread() {
+        const ch = chapters[currentChapter] || chapters[0];
+        document.getElementById('d24LeftRoman').textContent = `Cap. ${ch.roman}`;
+        document.getElementById('d24ChapNum').textContent = `Capítulo ${ch.roman}`;
+        document.getElementById('d24ChapTitle').textContent = ch.title;
+        document.getElementById('d24ChapEpigraph').textContent = ch.epigraph;
+        document.getElementById('d24RightHeaderTitle').textContent = ch.shortTitle;
+        document.getElementById('d24LeftPageNum').textContent = `— ${String(currentChapter * 2 + 1).padStart(2, '0')} —`;
+        document.getElementById('d24RightPageNum').textContent = `— ${String(currentChapter * 2 + 2).padStart(2, '0')} —`;
+
+        const proseEl = document.getElementById('d24ChapProse');
+        proseEl.innerHTML = ch.paragraphs.map((p) => `<p>${p}</p>`).join('');
+        proseEl.querySelectorAll('.d24-clue-ink').forEach((span) => {
+          span.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showClueToast(span.dataset.clueNote || '');
+            playStarChime(783.99);
+          });
+        });
+
+        const artCanvas = document.getElementById('d24ChapterCanvas');
+        if (artCanvas && typeof ch.drawArt === 'function') {
+          ch.drawArt(artCanvas);
+        }
+
+        if (prevBtn) prevBtn.disabled = currentChapter === 0;
+        if (nextBtn) {
+          nextBtn.disabled = currentChapter === chapters.length - 1;
+          nextBtn.textContent = currentChapter === chapters.length - 1 ? 'Fin del Volumen I ∞' : 'Página siguiente →';
+        }
+        if (curlBtn) {
+          curlBtn.style.display = currentChapter === chapters.length - 1 ? 'none' : 'block';
+        }
+        renderChapterDots();
+      }
+
+      function flipToChapter(targetIdx) {
+        if (isFlipping || targetIdx < 0 || targetIdx >= chapters.length || targetIdx === currentChapter) return;
+        const goingNext = targetIdx > currentChapter;
+        isFlipping = true;
+
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        playPageTurnSfx(false);
+
+        if (prefersReduced || !turnLeaf || !leafFront) {
+          currentChapter = targetIdx;
+          renderCurrentSpread();
+          isFlipping = false;
+          return;
+        }
+
+        // Copia visual de la hoja actual en la cara frontal del volteo 3D
+        leafFront.innerHTML = pageRight.innerHTML;
+        turnLeaf.classList.remove('flip-next', 'flip-prev', 'is-active');
+        void turnLeaf.offsetWidth;
+        turnLeaf.classList.add('is-active', goingNext ? 'flip-next' : 'flip-prev');
+
+        // A mitad del giro, actualiza el contenido subyacente para revelar la nueva página
+        setTimeout(() => {
+          currentChapter = targetIdx;
+          renderCurrentSpread();
+        }, 310);
+
+        setTimeout(() => {
+          turnLeaf.classList.remove('flip-next', 'flip-prev', 'is-active');
+          leafFront.innerHTML = '';
+          isFlipping = false;
+        }, 700);
+      }
+
+      function openBookCover() {
+        playPageTurnSfx(true);
+        if (typeof window.emitCursedWave === 'function') {
+          const r = coverWrap.getBoundingClientRect();
+          window.emitCursedWave(r.left + r.width / 2, r.top + r.height / 2, 30, ['#38bdf8', '#fbbf24', '#c084fc']);
+        }
+        coverWrap.classList.add('is-opening');
+        setTimeout(() => {
+          coverWrap.classList.add('is-gone');
+          openBookWrap.classList.add('is-open');
+          renderCurrentSpread();
+        }, 560);
+      }
+
+      document.getElementById('d24OpenBookBtn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openBookCover();
+      });
+      coverWrap?.addEventListener('click', openBookCover);
+      coverWrap?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBookCover(); }
+      });
+
+      document.getElementById('d24CloseCoverBtn')?.addEventListener('click', () => {
+        playPageTurnSfx(true);
+        openBookWrap.classList.remove('is-open');
+        coverWrap.classList.remove('is-gone', 'is-opening');
+      });
+
+      prevBtn?.addEventListener('click', () => flipToChapter(currentChapter - 1));
+      nextBtn?.addEventListener('click', () => flipToChapter(currentChapter + 1));
+      curlBtn?.addEventListener('click', () => flipToChapter(currentChapter + 1));
+
+      // Teclado en PC (← / →) cuando el libro está abierto
+      document.addEventListener('keydown', (e) => {
+        if (!openBookWrap.classList.contains('is-open')) return;
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') flipToChapter(currentChapter + 1);
+        if (e.key === 'ArrowLeft') flipToChapter(currentChapter - 1);
+      });
+
+      // Gesto Swipe táctil en celular para pasar página
+      let touchStartX = 0;
+      let touchStartY = 0;
+      bookSpread?.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      bookSpread?.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) flipToChapter(currentChapter + 1);
+          else flipToChapter(currentChapter - 1);
+        }
+      }, { passive: true });
+
+      // Descargar Portada HD (900x1200)
+      document.getElementById('d24DownloadCoverBtn')?.addEventListener('click', () => {
+        const c = document.createElement('canvas');
+        c.width = 900;
+        c.height = 1200;
+        const ctx = c.getContext('2d');
+        const bg = ctx.createLinearGradient(0, 0, 900, 1200);
+        bg.addColorStop(0, '#07122e');
+        bg.addColorStop(0.55, '#0c1c45');
+        bg.addColorStop(1, '#1a1038');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 900, 1200);
+
+        // Lomo decorativo izquierdo
+        ctx.fillStyle = 'rgba(0,0,0,0.42)';
+        ctx.fillRect(0, 0, 62, 1200);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(86, 48, 766, 1104);
+        ctx.strokeStyle = 'rgba(125,211,252,0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(104, 66, 730, 1068);
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 22px Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✦  EDICIÓN ÚNICA DE COLECCIÓN  •  VOLUMEN I  ✦', 469, 154);
+
+        const orb = ctx.createRadialGradient(469, 410, 10, 469, 410, 140);
+        orb.addColorStop(0, 'rgba(56,189,248,0.45)');
+        orb.addColorStop(1, 'rgba(56,189,248,0)');
+        ctx.fillStyle = orb;
+        ctx.beginPath(); ctx.arc(469, 410, 140, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(469, 410, 110, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '700 124px Cinzel, serif';
+        ctx.fillText('∞', 469, 452);
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 66px Cinzel, serif';
+        ctx.fillText('EL LIBRO DEL', 469, 648);
+        ctx.fillText('INFINITO', 469, 728);
+
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('Escrito con las 26 pistas reales de Manu', 469, 816);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${statsSummary.clues} / 26 pistas reunidas  •  Día 868`, 469, 980);
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 22px Cinzel, serif';
+        ctx.fillText('24  ·  XII  ·  2026   •   CON CARIÑO, PEDRO ∞', 469, 1076);
+
+        const link = document.createElement('a');
+        link.download = 'el-libro-del-infinito-portada-manu.png';
+        link.href = c.toDataURL('image/png');
+        link.click();
+        playStarChime(880);
+        showClueToast('✓ Portada de «El Libro del Infinito» guardada en tu dispositivo 📖✨');
+      });
+
+      // Guardar Libro Completo (PDF vía vista de impresión limpia)
+      document.getElementById('d24PrintPdfBtn')?.addEventListener('click', () => {
+        const printRoot = document.getElementById('d24PrintBookView');
+        if (!printRoot) return;
+        const freshChapters = buildChapters();
+        printRoot.innerHTML = `
+          <div style="text-align:center;margin-bottom:32px;padding-bottom:18px;border-bottom:2px solid #0f172a;">
+            <div style="font-family:Cinzel,serif;font-size:11pt;letter-spacing:3px;">EDICIÓN ÚNICA • VOLUMEN I • 24 DE DICIEMBRE DE 2026</div>
+            <h1 style="font-family:Cinzel,serif;font-size:28pt;margin:8px 0;">EL LIBRO DEL INFINITO</h1>
+            <div style="font-style:italic;font-size:14pt;">Escrito con las pistas reales de Manu — Con cariño, Pedro ∞</div>
+          </div>
+          ${freshChapters.map((c) => `
+            <article class="d24-print-chapter">
+              <h2>Capítulo ${c.roman} — ${escapeHtml(c.title)}</h2>
+              <p style="font-style:italic;color:#475569;">${escapeHtml(c.epigraph)}</p>
+              ${c.paragraphs.map((p) => `<p>${p.replace(/class="d24-clue-ink[^"]*"/g, 'class="d24-print-clue"')}</p>`).join('')}
+            </article>
+          `).join('')}
+        `;
+        window.print();
+      });
+
+      // =========================================================================
+      // 6. ACTO 02: CÁPSULA DE VOZ FINAL + BOTÓN NOSTALGIA (28 DE NOV)
+      // =========================================================================
+      const podAudio = document.getElementById('d24PodcastAudio');
+      const podBg = document.getElementById('podcastBgMusic');
+      const podPlayBtn = document.getElementById('d24PodPlayBtn');
+      const podSeek = document.getElementById('d24PodSeek');
+      const podTimer = document.getElementById('d24PodTimer');
+      const podBars = document.getElementById('d24PodBars');
+      const podBgToggle = document.getElementById('d24PodBgToggle');
+      const podSwitchBtn = document.getElementById('d24SwitchPodBtn');
+      const podTitle = document.getElementById('d24PodTitle');
+      const podStatus = document.getElementById('d24PodStatus');
+
+      let podMode = 'final'; // 'final' | 'nov28'
+      let podBgOn = true;
+
+      function fmtSec(s) {
+        if (!Number.isFinite(s) || s < 0) return '0:00';
+        const m = Math.floor(s / 60);
+        const r = Math.floor(s % 60);
+        return `${m}:${String(r).padStart(2, '0')}`;
+      }
+
+      function setPodPlayingUI(active) {
+        if (podPlayBtn) podPlayBtn.textContent = active ? '❚❚' : '▶';
+        if (podBars) podBars.classList.toggle('playing', active);
+        if (typeof window.setDayAudioLock === 'function') {
+          window.setDayAudioLock(active, !active);
+        }
+        if (active && podBgOn && podBg) {
+          podBg.volume = 0.14;
+          podBg.play().catch(() => {});
+        } else if (podBg) {
+          podBg.pause();
+        }
+      }
+
+      podPlayBtn?.addEventListener('click', () => {
+        if (!podAudio.paused) {
+          podAudio.pause();
+          setPodPlayingUI(false);
+          return;
+        }
+        podAudio.play().then(() => {
+          setPodPlayingUI(true);
+          if (podStatus) podStatus.textContent = podMode === 'final'
+            ? 'Escuchando tu mensaje de Navidad… ✨'
+            : 'Nostalgia activa: recordando el primer mensaje del 28 de Nov 🎂';
+        }).catch(() => {
+          setPodPlayingUI(false);
+          if (podStatus) podStatus.textContent = podMode === 'final'
+            ? 'El audio final de Navidad está en preparación en cabina 🎙️ (puedes escuchar el del 28 de Nov con el botón de al lado).'
+            : 'No se pudo reproducir el audio del 28 de Nov en este momento.';
+        });
+      });
+
+      podAudio?.addEventListener('timeupdate', () => {
+        if (podAudio.duration) {
+          podSeek.value = String((podAudio.currentTime / podAudio.duration) * 100);
+          podTimer.textContent = `${fmtSec(podAudio.currentTime)} / ${fmtSec(podAudio.duration)}`;
+        }
+      });
+
+      podAudio?.addEventListener('ended', () => {
+        setPodPlayingUI(false);
+        podSeek.value = '0';
+      });
+
+      podSeek?.addEventListener('input', () => {
+        if (podAudio.duration) {
+          podAudio.currentTime = (Number(podSeek.value) / 100) * podAudio.duration;
+        }
+      });
+
+      podBgToggle?.addEventListener('click', () => {
+        podBgOn = !podBgOn;
+        podBgToggle.classList.toggle('active', podBgOn);
+        podBgToggle.setAttribute('aria-pressed', String(podBgOn));
+        podBgToggle.textContent = podBgOn ? '🎵 Música de fondo: Activada' : '🔇 Música de fondo: Apagada';
+        if (!podAudio.paused && podBg) {
+          if (podBgOn) { podBg.volume = 0.14; podBg.play().catch(() => {}); }
+          else podBg.pause();
+        }
+      });
+
+      podSwitchBtn?.addEventListener('click', () => {
+        podAudio.pause();
+        setPodPlayingUI(false);
+        podMode = podMode === 'final' ? 'nov28' : 'final';
+        if (podMode === 'nov28') {
+          podAudio.innerHTML = '<source src="../assets/audio/podcast-1.m4a" type="audio/mp4" />';
+          podTitle.firstChild.textContent = '🎂 Mini Podcast • 28 de Noviembre (Recuerdo) ';
+          podSwitchBtn.textContent = '✨ Volver al audio del 24 de Dic';
+          podStatus.textContent = 'Audio del 28 de Noviembre cargado. Pulsa ▶ para recordarlo.';
+        } else {
+          podAudio.innerHTML = '<source src="../assets/audio/podcast-final-24.m4a" type="audio/mp4" /><source src="../assets/audio/podcast-final-24.mp3" type="audio/mpeg" />';
+          podTitle.firstChild.textContent = '🎙️ Mensaje de Navidad • Cierre del Calendario ';
+          podSwitchBtn.textContent = '↺ Escuchar audio del 28 de Nov';
+          podStatus.textContent = 'Audio de cierre de Navidad listo. Pulsa ▶ para escucharlo.';
+        }
+        podAudio.load();
+        podSeek.value = '0';
+        podTimer.textContent = '0:00 / 0:00';
+      });
+
+      // =========================================================================
+      // 7. ACTO 03: MURO DE RECUERDOS (3 FOTOS DE PEDRO + LIGHTBOX + VIDEO)
+      // =========================================================================
+      const memGrid = document.getElementById('d24MemoriesGrid');
+      const lbEl = document.getElementById('d24Lightbox');
+      const lbImg = document.getElementById('d24LightboxImg');
+      const lbCap = document.getElementById('d24LightboxCaption');
+
+      if (memGrid) {
+        memGrid.innerHTML = DIA24_MEDIA_CONFIG.photos.map((ph, idx) => `
+          <article class="d24-mem-card">
+            <div class="d24-mem-photo-wrap" data-midx="${idx}">
+              <img src="${escapeHtml(ph.src)}" alt="${escapeHtml(ph.title)}" loading="lazy" decoding="async" />
+              <div class="d24-mem-fallback">
+                <span style="font-size:1.8rem;">📸</span>
+                <strong>${escapeHtml(ph.title)}</strong>
+                <span style="font-size:0.74rem;color:#94a3b8;">Recuerdo especial en preparación ✨</span>
+              </div>
+            </div>
+            <div class="d24-mem-body">
+              <span class="d24-mem-tag">${escapeHtml(ph.tag)}</span>
+              <h3 class="d24-mem-title">${escapeHtml(ph.title)}</h3>
+              <p class="d24-mem-caption">${escapeHtml(ph.caption)}</p>
+            </div>
+          </article>
+        `).join('');
+
+        memGrid.querySelectorAll('.d24-mem-photo-wrap').forEach((wrap) => {
+          const img = wrap.querySelector('img');
+          const item = DIA24_MEDIA_CONFIG.photos[Number(wrap.dataset.midx)];
+          img?.addEventListener('error', () => wrap.classList.add('is-missing'));
+          wrap.addEventListener('click', () => {
+            if (wrap.classList.contains('is-missing') || !lbEl) return;
+            lbImg.src = item.src;
+            lbCap.textContent = `${item.title} — ${item.caption}`;
+            lbEl.classList.add('open');
+            lbEl.setAttribute('aria-hidden', 'false');
+          });
+        });
+      }
+
+      const closeLightbox = () => {
+        if (!lbEl) return;
+        lbEl.classList.remove('open');
+        lbEl.setAttribute('aria-hidden', 'true');
+      };
+      document.getElementById('d24LightboxClose')?.addEventListener('click', closeLightbox);
+      lbEl?.addEventListener('click', (e) => { if (e.target === lbEl) closeLightbox(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      // Video especial de cierre
+      const finalVideo = document.getElementById('d24FinalVideo');
+      const videoFrame = document.getElementById('d24VideoFrame');
+      if (DIA24_MEDIA_CONFIG.video) {
+        const vt = document.getElementById('d24VideoTitle');
+        const vc = document.getElementById('d24VideoCaption');
+        if (vt) vt.textContent = DIA24_MEDIA_CONFIG.video.title;
+        if (vc) vc.textContent = DIA24_MEDIA_CONFIG.video.caption;
+      }
+      finalVideo?.querySelector('source')?.addEventListener('error', () => {
+        videoFrame?.classList.add('is-missing');
+      });
+      finalVideo?.addEventListener('error', () => {
+        videoFrame?.classList.add('is-missing');
+      });
+
+      // =========================================================================
+      // 8. ACTO 04: CONSTELACIÓN DE 26 ESTRELLAS + ESTRELLA #27
+      // =========================================================================
+      const constCanvas = document.getElementById('d24ConstCanvas');
+      const cCtx = constCanvas.getContext('2d');
+      let constVisible = true;
+      let constRaf = null;
+      let selectedStarIdx = -1;
+      let celebrateBurst = [];
+      let starPositions = [];
+
+      function computeInfinityStarPoints(w, h) {
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const rx = Math.min(w * 0.37, 290);
+        const ry = Math.min(h * 0.36, 118);
+        return CLUE_META.map((meta, idx) => {
+          const t = (idx / CLUE_META.length) * Math.PI * 2;
+          const denom = 1 + Math.sin(t) * Math.sin(t);
+          return {
+            x: cx + (Math.cos(t) / denom) * rx,
+            y: cy + ((Math.sin(t) * Math.cos(t)) / denom) * ry * 1.65,
+            meta,
+            idx
+          };
+        });
+      }
+
+      function resizeConstCanvas() {
+        const rect = constCanvas.getBoundingClientRect();
+        const w = Math.max(280, Math.round(rect.width || 680));
+        const h = 320;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        constCanvas.width = w * dpr;
+        constCanvas.height = h * dpr;
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        starPositions = computeInfinityStarPoints(w, h);
+      }
+      resizeConstCanvas();
+      window.addEventListener('resize', resizeConstCanvas);
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          constVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (constVisible && !document.hidden && !constRaf) constRaf = requestAnimationFrame(renderConstellation);
+        }, { threshold: 0.05 }).observe(constCanvas);
+      }
+
+      function renderConstellation(ts) {
+        constRaf = null;
+        if (document.hidden || !constVisible) return;
+        const w = constCanvas.width / Math.min(window.devicePixelRatio || 1, 2);
+        const h = constCanvas.height / Math.min(window.devicePixelRatio || 1, 2);
+        cCtx.clearRect(0, 0, w, h);
+
+        // Trazo sutil de conexión del Infinito
+        if (starPositions.length > 1) {
+          cCtx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+          cCtx.lineWidth = 1.4;
+          cCtx.beginPath();
+          starPositions.forEach((p, i) => {
+            if (i === 0) cCtx.moveTo(p.x, p.y);
+            else cCtx.lineTo(p.x, p.y);
+          });
+          cCtx.closePath();
+          cCtx.stroke();
+        }
+
+        // 26 estrellas
+        starPositions.forEach((p, idx) => {
+          const answered = Boolean(answersMap[p.meta.key] && answersMap[p.meta.key].answer);
+          const isSel = idx === selectedStarIdx;
+          const pulse = 0.72 + 0.28 * Math.sin((ts || 0) * 0.003 + idx * 0.7);
+          const rad = isSel ? 7.5 : (answered ? 5.2 : 3.2);
+
+          if (answered || isSel) {
+            const halo = cCtx.createRadialGradient(p.x, p.y, 1, p.x, p.y, isSel ? 24 : 15);
+            halo.addColorStop(0, isSel ? 'rgba(253,224,71,0.92)' : 'rgba(56,189,248,0.75)');
+            halo.addColorStop(1, 'rgba(0,0,0,0)');
+            cCtx.fillStyle = halo;
+            cCtx.beginPath();
+            cCtx.arc(p.x, p.y, isSel ? 24 : 15, 0, Math.PI * 2);
+            cCtx.fill();
+          }
+
+          cCtx.fillStyle = isSel ? '#fef08a' : (answered ? `rgba(224,242,254,${pulse})` : 'rgba(148,163,184,0.45)');
+          cCtx.beginPath();
+          cCtx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+          cCtx.fill();
+        });
+
+        // Chispas celebratorias al encender Estrella #27
+        for (let i = celebrateBurst.length - 1; i >= 0; i--) {
+          const b = celebrateBurst[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.035;
+          b.life -= 0.015;
+          if (b.life <= 0) { celebrateBurst.splice(i, 1); continue; }
+          cCtx.globalAlpha = b.life;
+          cCtx.fillStyle = b.color;
+          cCtx.beginPath();
+          cCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          cCtx.fill();
+          cCtx.globalAlpha = 1;
+        }
+
+        constRaf = requestAnimationFrame(renderConstellation);
+      }
+      constRaf = requestAnimationFrame(renderConstellation);
+
+      function selectStar(idx) {
+        const p = starPositions[idx];
+        if (!p) return;
+        selectedStarIdx = idx;
+        const m = p.meta;
+        const row = answersMap[m.key];
+        const qCfg = typeof STORY_QUESTIONS !== 'undefined' && STORY_QUESTIONS[m.key];
+        document.getElementById('d24StarTag').textContent = `✦ Estrella ${String(idx + 1).padStart(2, '0')} • ${m.day}`;
+        document.getElementById('d24StarQ').textContent = (row && row.question) || (qCfg && qCfg.question) || 'Pista del Cuento del Infinito';
+        document.getElementById('d24StarA').textContent = row && row.answer
+          ? `«${row.answer}»`
+          : 'Estrella todavía en silencio (puedes volver a ese día cuando quieras ✨)';
+        playStarChime(523.25 + (idx % 8) * 58);
+      }
+
+      constCanvas.addEventListener('pointerdown', (e) => {
+        const rect = constCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        let best = -1;
+        let bestD = 32;
+        starPositions.forEach((p, idx) => {
+          const d = Math.hypot(p.x - x, p.y - y);
+          if (d < bestD) { bestD = d; best = idx; }
+        });
+        if (best >= 0) selectStar(best);
+      });
+
+      // Estrella #27 (opcional, guardada en RespuestasManu como 'dia-24-cierre')
+      const star27Input = document.getElementById('d24Star27Input');
+      const star27Btn = document.getElementById('d24Star27Btn');
+      const star27Fb = document.getElementById('d24Star27Feedback');
+
+      function launchStarCelebration() {
+        const w = constCanvas.width / Math.min(window.devicePixelRatio || 1, 2);
+        const h = constCanvas.height / Math.min(window.devicePixelRatio || 1, 2);
+        const colors = ['#fde047', '#38bdf8', '#c084fc', '#ffffff'];
+        for (let i = 0; i < 65; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.2 + Math.random() * 4.2;
+          celebrateBurst.push({
+            x: w * 0.5,
+            y: h * 0.5,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.4,
+            r: 1.5 + Math.random() * 2.5,
+            color: colors[i % colors.length],
+            life: 1
+          });
+        }
+        if (typeof window.emitCursedWave === 'function') {
+          window.emitCursedWave(window.innerWidth / 2, window.innerHeight / 2, 42, colors);
+        }
+      }
+
+      if (answersMap['dia-24-cierre'] && answersMap['dia-24-cierre'].answer && star27Input) {
+        star27Input.value = answersMap['dia-24-cierre'].answer;
+        if (star27Fb) star27Fb.textContent = '✓ Tu Estrella #27 ya brilla en este cielo ✨';
+      }
+
+      star27Btn?.addEventListener('click', async () => {
+        const val = (star27Input ? star27Input.value : '').trim();
+        if (!val) {
+          if (star27Fb) star27Fb.textContent = 'Escribe un mensaje o deseo antes de encender la estrella ✨';
+          star27Input && star27Input.focus();
+          return;
+        }
+        star27Btn.disabled = true;
+        star27Btn.textContent = 'Encendiendo estrella…';
+
+        answersMap['dia-24-cierre'] = { question: 'Estrella #27 • Mensaje final de cierre', answer: val };
+        try {
+          const cur = JSON.parse(localStorage.getItem('manu_advent_story_2026') || '{}');
+          cur['dia-24-cierre'] = { question: 'Estrella #27 • Mensaje final de cierre', answer: val, updatedAt: new Date().toISOString() };
+          localStorage.setItem('manu_advent_story_2026', JSON.stringify(cur));
+        } catch {}
+
+        if (window.__MANU_TEST_MODE__ === true) {
+          star27Btn.disabled = false;
+          star27Btn.textContent = '🌟 Actualizar Estrella #27';
+          if (star27Fb) star27Fb.textContent = '🛡️ Modo Dev: Estrella #27 simulada localmente (sin enviar a Sheets).';
+          launchStarCelebration();
+          playStarChime(880);
+          return;
+        }
+
+        try {
+          await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              dayId: 'dia-24-cierre',
+              question: 'Estrella #27 • Mensaje final de cierre (24 Dic)',
+              answer: val
+            })
+          });
+        } catch {}
+
+        star27Btn.disabled = false;
+        star27Btn.textContent = '🌟 Actualizar Estrella #27';
+        if (star27Fb) star27Fb.textContent = '✨ ¡Estrella #27 encendida! Gracias por cerrar este cielo con tus palabras ∞';
+        launchStarCelebration();
+        playStarChime(880);
+      });
+
+      // =========================================================================
+      // 9. POSTAL DE CIERRE 2026 (HD 1200x720)
+      // =========================================================================
+      document.getElementById('d24DownloadPostcardBtn')?.addEventListener('click', () => {
+        const c = document.createElement('canvas');
+        c.width = 1200;
+        c.height = 720;
+        const ctx = c.getContext('2d');
+        const bg = ctx.createLinearGradient(0, 0, 1200, 720);
+        bg.addColorStop(0, '#050b1f');
+        bg.addColorStop(0.55, '#0f1e46');
+        bg.addColorStop(1, '#1e123e');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1200, 720);
+
+        // Estrellas suaves
+        for (let i = 0; i < 90; i++) {
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(253,224,71,0.75)' : 'rgba(186,230,253,0.65)';
+          ctx.beginPath();
+          ctx.arc(((i * 97.3) % 100) * 12, ((i * 53.1) % 100) * 7.2, i % 4 === 0 ? 2 : 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(32, 32, 1136, 656);
+        ctx.strokeStyle = 'rgba(56,189,248,0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(48, 48, 1104, 624);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 20px Cinzel, serif';
+        ctx.fillText('✦  POSTAL DE CIERRE  •  CALENDARIO PARA MANU 2026  ✦', 600, 118);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 58px Cinzel, serif';
+        ctx.fillText('EL LIBRO DEL INFINITO ∞', 600, 212);
+
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = 'italic 600 30px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('27 días de detalles, música, recuerdos y pistas reunidas en un solo lugar', 600, 272);
+
+        const boxes = [
+          { val: `${elD ? elD.textContent : '868'}`, lbl: 'DÍAS DESDE EL 8 AGO 2024' },
+          { val: `${statsSummary.clues} / 26`, lbl: 'PISTAS EN TU LIBRO' },
+          { val: `${statsSummary.coupons}`, lbl: 'CUPONES VIP' }
+        ];
+        boxes.forEach((b, i) => {
+          const bx = 135 + i * 330;
+          ctx.fillStyle = 'rgba(5, 11, 28, 0.72)';
+          ctx.fillRect(bx, 340, 270, 148);
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(bx, 340, 270, 148);
+          ctx.fillStyle = '#fde68a';
+          ctx.font = '700 44px Cinzel, serif';
+          ctx.fillText(b.val, bx + 135, 412);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(b.lbl, bx + 135, 456);
+        });
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'italic 600 24px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('«Este rincón no se cierra el 25 de diciembre: siempre sigue abierto para ti.»', 600, 566);
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 18px Cinzel, serif';
+        ctx.fillText('24 DE DICIEMBRE DE 2026  •  CON CARIÑO, PEDRO ∞', 600, 628);
+
+        const a = document.createElement('a');
+        a.download = 'postal-cierre-calendario-manu-2026.png';
+        a.href = c.toDataURL('image/png');
+        a.click();
+        playStarChime(987.77);
+        const st = document.getElementById('d24PostcardStatus');
+        if (st) st.textContent = '✓ Postal de Cierre 2026 guardada en tu dispositivo ✨';
+      });
+
+      // =========================================================================
+      // 10. HIDRATACIÓN EN VIVO DESDE GOOGLE SHEETS
+      // =========================================================================
+      async function syncDay24Cloud() {
+        const localCount = CLUE_META.filter((m) => Boolean(answersMap[m.key] && answersMap[m.key].answer)).length;
+        statsSummary.clues = localCount;
+        document.getElementById('d24StatClues').textContent = `${localCount} / 26`;
+
+        try {
+          const [ansRes, cupRes, igRes] = await Promise.all([
+            fetch(API_URL, { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+            fetch(`${API_URL}?action=getCupones&t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+            fetch(`${API_URL}?action=getInsta&t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null)
+          ]);
+
+          if (ansRes && typeof ansRes === 'object') {
+            Object.entries(ansRes).forEach(([k, v]) => {
+              const nk = normalizeKey(k);
+              if (!nk || !v) return;
+              const ans = typeof v === 'string' ? v.trim() : String(v.answer || '').trim();
+              if (ans) answersMap[nk] = { answer: ans, question: v.question || '' };
+            });
+            try { localStorage.setItem('manu_advent_story_2026', JSON.stringify(answersMap)); } catch {}
+            const cloudCount = CLUE_META.filter((m) => Boolean(answersMap[m.key] && answersMap[m.key].answer)).length;
+            statsSummary.clues = cloudCount;
+            document.getElementById('d24StatClues').textContent = `${cloudCount} / 26`;
+
+            if (answersMap['dia-24-cierre'] && answersMap['dia-24-cierre'].answer && star27Input && !star27Input.value) {
+              star27Input.value = answersMap['dia-24-cierre'].answer;
+              if (star27Fb) star27Fb.textContent = '✓ Tu Estrella #27 ya brilla en este cielo ✨';
+            }
+
+            // Reconstruir capítulos con las respuestas recién sincronizadas
+            chapters = buildChapters();
+            if (openBookWrap.classList.contains('is-open')) {
+              renderCurrentSpread();
+            }
+          }
+
+          if (cupRes && Array.isArray(cupRes.unlockedCoupons)) {
+            statsSummary.coupons = `${cupRes.unlockedCoupons.length} / 50`;
+            document.getElementById('d24StatCoupons').textContent = statsSummary.coupons;
+          }
+
+          if (igRes && Array.isArray(igRes.posts)) {
+            const pCount = igRes.posts.length;
+            statsSummary.insta = `${pCount} ${pCount === 1 ? 'foto' : 'fotos'}`;
+            document.getElementById('d24StatInsta').textContent = statsSummary.insta;
+          }
+        } catch {}
+      }
+
+      syncDay24Cloud();
+    });
+  </script>
+</body>
+</html>

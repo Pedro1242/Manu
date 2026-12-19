@@ -8,6 +8,15 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-24-dia24',
+    category: 'dia',
+    title: '¡El Libro del Infinito ya está abierto! (Día 24) 📖∞',
+    message: 'Llegó el cierre de estos 27 días: te espera tu libro encuadernado con todas las pistas reales que dejaste este mes, un mensaje de voz especial, tres recuerdos, un video final y la constelación de tus 26 estrellas. Feliz Navidad, Manu ✨',
+    link: 'dias/dia-24.html',
+    linkText: 'Abrir El Libro del Infinito →',
+    highlightDay: '24'
+  },
+  {
     id: 'notif-2026-12-23-dia23',
     category: 'dia',
     title: 'La Víspera: Museo de las Pequeñas Cosas Bonitas (Día 23) 🕯️✨',
