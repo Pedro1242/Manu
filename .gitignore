@@ -1,2 +1,5 @@
 desktop.ini
 .DS_Store
+AGENTS.md
+.agents/
+.tmp.driveupload/
