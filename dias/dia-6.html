@@ -169,26 +169,31 @@
 
     /* ================= SECCIÓN 1: RADIO FM EN VIVO & COMBO DE SNACKS ================= */
     .live-radio-showcase {
-      max-width: 720px;
+      --radio-accent: #fb7185;
+      max-width: 740px;
       margin: 0 auto 18px;
-      padding: 14px;
-      border-radius: 22px;
-      background: rgba(6, 9, 24, 0.94);
-      border: 1.5px solid rgba(56, 189, 248, 0.34);
+      padding: 16px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(7, 10, 24, 0.96), rgba(16, 12, 30, 0.96));
+      border: 1.5px solid color-mix(in srgb, var(--radio-accent) 42%, rgba(255,255,255,0.12));
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.35s ease;
     }
 
     .radio-banner-wrap {
       width: 100%;
       border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6);
     }
 
     .radio-banner-wrap canvas {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 680 / 235;
+      aspect-ratio: 680 / 248;
       cursor: pointer;
     }
 
@@ -197,68 +202,136 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .radio-seek-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .radio-seek-btn {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.88);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .radio-seek-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--radio-accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
     }
 
     .fm-dial-track {
-      flex: 1 1 230px;
+      flex: 1 1 210px;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 14px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(10, 15, 30, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.24);
     }
 
     .fm-dial-track span {
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.71rem;
+      font-weight: 800;
       color: #94a3b8;
       white-space: nowrap;
+      font-family: monospace;
     }
 
     .fm-range-input {
       width: 100%;
-      accent-color: #38bdf8;
+      accent-color: var(--radio-accent);
       cursor: pointer;
     }
 
     .station-pills-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      gap: 8px;
     }
 
     .station-chip {
-      padding: 8px 6px;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(15, 23, 42, 0.85);
+      padding: 9px 6px;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(13, 19, 36, 0.9);
       color: #cbd5e1;
       font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
       transition: all 0.18s ease;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .station-chip .mem-tag {
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #64748b;
     }
 
     .station-chip.active {
-      border-color: #38bdf8;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.28));
+      border-color: var(--radio-accent);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.22));
       color: #ffffff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
+    }
+
+    .station-chip.active .mem-tag {
+      color: #fde68a;
     }
 
     .radio-block-preview-bar {
-      margin-top: 9px;
-      padding: 7px 12px;
-      border-radius: 11px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px dashed rgba(56, 189, 248, 0.3);
+      margin-top: 10px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: rgba(10, 16, 32, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       font-size: 0.76rem;
-      color: #bae6fd;
-      text-align: center;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .radio-dj-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.18s ease;
+    }
+
+    .radio-dj-btn:hover {
+      background: rgba(251, 191, 36, 0.28);
+      color: #ffffff;
     }
 
     /* Selector de Combo de Snacks */
@@ -694,33 +767,39 @@
         Sintoniza cualquiera de las 4 emisoras presentadas por <strong>PedroDJ</strong> (con bloques continuos de locución y música) y arma tu combo de antojos para la película.
       </p>
 
-      <!-- Banner Animado de Radio en Vivo -->
-      <div class="live-radio-showcase">
+      <!-- Consola Estéreo FM de Cabina en Vivo -->
+      <div class="live-radio-showcase" id="liveRadioShowcase" data-no-gojo="1">
         <div class="radio-banner-wrap">
-          <canvas id="liveRadioBannerCanvas" width="680" height="235"></canvas>
+          <canvas id="liveRadioBannerCanvas" width="680" height="248"></canvas>
         </div>
 
         <div class="radio-tuner-controls">
           <button type="button" class="action-btn gold" id="radioPowerBtn">
-            📻 Encender Radio en Vivo
+            📻 Encender Radio FM
           </button>
 
+          <div class="radio-seek-group">
+            <button type="button" class="radio-seek-btn" id="radioSeekPrevBtn" title="Emisora anterior">◀ Seek</button>
+            <button type="button" class="radio-seek-btn" id="radioSeekNextBtn" title="Siguiente emisora">Seek ▶</button>
+          </div>
+
           <div class="fm-dial-track">
-            <span>88.9</span>
-            <input type="range" id="fmDialRange" class="fm-range-input" min="0" max="3" step="1" value="0" aria-label="Dial de radio FM" />
-            <span>104.5 FM</span>
+            <span>88.0</span>
+            <input type="range" id="fmDialRange" class="fm-range-input" min="88" max="108" step="0.1" value="88.9" aria-label="Dial analógico de radio FM" />
+            <span>108.0</span>
           </div>
         </div>
 
         <div class="station-pills-row" id="stationPillsRow">
-          <button type="button" class="station-chip active" data-st="0">88.9 Manu FM 🔥</button>
-          <button type="button" class="station-chip" data-st="1">95.5 UniMusic 🎧</button>
-          <button type="button" class="station-chip" data-st="2">101.3 Sabrosura 💃</button>
-          <button type="button" class="station-chip" data-st="3">104.5 Infinito ∞</button>
+          <button type="button" class="station-chip active" data-st="0"><span class="mem-tag">MEM 1 • 88.9</span><span>Manu FM 🔥</span></button>
+          <button type="button" class="station-chip" data-st="1"><span class="mem-tag">MEM 2 • 95.5</span><span>UniMusic 🎧</span></button>
+          <button type="button" class="station-chip" data-st="2"><span class="mem-tag">MEM 3 • 101.3</span><span>Sabrosura 💃</span></button>
+          <button type="button" class="station-chip" data-st="3"><span class="mem-tag">MEM 4 • 104.5</span><span>Infinito ∞</span></button>
         </div>
 
         <div class="radio-block-preview-bar" id="radioBlockPreviewBar">
-          💡 Tip: Toca el vinilo de la derecha para pausar o toca cualquiera de los <strong>9 bloques</strong> inferiores para saltar de pista.
+          <span id="radioLiveStatusText">📡 Señal FM continua: las 4 emisoras transmiten en vivo al mismo tiempo.</span>
+          <button type="button" class="radio-dj-btn" id="radioCallDjBtn">🎙️ Saludo de PedroDJ</button>
         </div>
       </div>
 
@@ -881,8 +960,8 @@
   <script defer src="../js/story-vault.js?v=4"></script>
   <script defer src="../js/coupons-panel.js?v=3"></script>
   <script defer src="../js/itadori-feedback.js"></script>
-  <script src="../js/anime-art-engine.js?v=2.0.0"></script>
-  <script src="../js/radio-engine.js?v=2"></script>
+  <script src="../js/anime-art-engine.js?v=3.0.0"></script>
+  <script src="../js/radio-engine.js?v=3"></script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
@@ -1025,15 +1104,25 @@
         '104.5 FM • Infinito'
       ];
 
+      const STATION_FREQS = [88.9, 95.5, 101.3, 104.5];
+      const liveRadioShowcase = document.getElementById('liveRadioShowcase');
+      const radioLiveStatusText = document.getElementById('radioLiveStatusText');
+      const radioSeekPrevBtn = document.getElementById('radioSeekPrevBtn');
+      const radioSeekNextBtn = document.getElementById('radioSeekNextBtn');
+      const radioCallDjBtn = document.getElementById('radioCallDjBtn');
+
       function syncRadioUI(station, playing) {
-        radioPowerBtn.textContent = playing ? '⏸️ Pausar Cabina en Vivo' : '📻 Encender Radio en Vivo';
+        radioPowerBtn.textContent = playing ? '⏸️ Apagar Estéreo FM' : '📻 Encender Radio FM';
         radioPowerBtn.classList.toggle('rose', playing);
         radioPowerBtn.classList.toggle('gold', !playing);
 
         if (station && typeof station.index === 'number') {
           const stIdx = Math.max(0, Math.min(3, station.index));
-          fmDialRange.value = stIdx;
+          fmDialRange.value = String(STATION_FREQS[stIdx] || 88.9);
           stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === stIdx));
+          if (liveRadioShowcase && station.accent) {
+            liveRadioShowcase.style.setProperty('--radio-accent', station.accent);
+          }
           day6State.stationIndex = stIdx;
           day6State.station = station.freq && station.name
             ? `${station.freq} • ${station.name}`
@@ -1061,16 +1150,18 @@
               syncRadioUI(st, playing);
               persistDay6();
             },
-            onBlockPreview: (st, blk, idx) => {
-              const icon = blk.type === 'intermedio' ? '🎙️' : '🎵';
-              radioBlockPreviewBar.innerHTML = `${icon} <strong>Bloque ${idx + 1}/9 (${st.name}):</strong> ${blk.title}`;
+            onBlockPreview: (st, blk) => {
+              const label = blk.type === 'intermedio' ? '🎙️ En cabina PedroDJ' : '🎵 Al aire ahora';
+              if (radioLiveStatusText) {
+                radioLiveStatusText.innerHTML = `${label} en <strong>${st.freq} ${st.name}</strong>: ${blk.title}`;
+              }
             }
           });
 
           const radioBanner = liveRadio.attachBanner('liveRadioBannerCanvas');
           if (radioBanner) {
             radioBanner.onTogglePlay = () => liveRadio.togglePlay();
-            radioBanner.onSelectBlock = (idx) => liveRadio.jumpToBlock(idx);
+            radioBanner.onSelectStation = (idx) => selectStation(idx, true);
           }
 
           liveRadio.tuneStation(day6State.stationIndex || 0, false);
@@ -1081,7 +1172,7 @@
 
       function selectStation(idx, autoPlay = true) {
         const safeIdx = Math.max(0, Math.min(3, Number.isNaN(idx) ? 0 : idx));
-        fmDialRange.value = safeIdx;
+        fmDialRange.value = String(STATION_FREQS[safeIdx] || 88.9);
         stationChips.forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.st, 10) === safeIdx));
         day6State.stationIndex = safeIdx;
         day6State.station = STATION_FALLBACKS[safeIdx];
@@ -1094,11 +1185,53 @@
 
       radioPowerBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (liveRadio) liveRadio.togglePlay();
+        if (liveRadio) {
+          if (liveRadio.isPlaying) {
+            liveRadio.pause();
+          } else {
+            liveRadio.tuneStation(liveRadio.currentStationIndex, true);
+          }
+        }
       });
 
+      if (radioSeekPrevBtn) {
+        radioSeekPrevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (liveRadio) liveRadio.seekStation(-1);
+        });
+      }
+
+      if (radioSeekNextBtn) {
+        radioSeekNextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (liveRadio) liveRadio.seekStation(1);
+        });
+      }
+
+      if (radioCallDjBtn) {
+        radioCallDjBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (liveRadio) liveRadio.tuneNextPedroDJ();
+        });
+      }
+
+      let dialSnapTimer = null;
       fmDialRange.addEventListener('input', () => {
-        selectStation(parseInt(fmDialRange.value, 10), true);
+        const freq = parseFloat(fmDialRange.value);
+        if (liveRadio && liveRadio.banner) {
+          liveRadio.banner.dialFreq = freq;
+          liveRadio.banner.triggerStaticGlitch(140);
+        }
+        clearTimeout(dialSnapTimer);
+        dialSnapTimer = setTimeout(() => {
+          let bestIdx = 0;
+          let bestDiff = Infinity;
+          STATION_FREQS.forEach((f, i) => {
+            const d = Math.abs(f - freq);
+            if (d < bestDiff) { bestDiff = d; bestIdx = i; }
+          });
+          selectStation(bestIdx, true);
+        }, 180);
       });
 
       stationChips.forEach(btn => {

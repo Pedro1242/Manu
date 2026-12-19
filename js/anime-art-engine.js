@@ -236,14 +236,14 @@
 
       // Compresor maestro suave anti-clipping + Reverb cálida de estudio
       this.masterComp = this.ctx.createDynamicsCompressor();
-      this.masterComp.threshold.value = -14;
-      this.masterComp.knee.value = 12;
-      this.masterComp.ratio.value = 3;
-      this.masterComp.attack.value = 0.006;
-      this.masterComp.release.value = 0.16;
+      this.masterComp.threshold.value = -9;
+      this.masterComp.knee.value = 10;
+      this.masterComp.ratio.value = 3.5;
+      this.masterComp.attack.value = 0.005;
+      this.masterComp.release.value = 0.14;
 
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.muted ? 0 : 0.85;
+      this.masterGain.gain.value = this.muted ? 0 : 1.15;
       this.masterComp.connect(this.masterGain);
       this.masterGain.connect(this.ctx.destination);
 
@@ -255,21 +255,21 @@
       this.convolver.connect(this.masterComp);
 
       this.musicGain = this.ctx.createGain();
-      this.musicGain.gain.value = 0.20;
+      this.musicGain.gain.value = 0.50;
       this.musicGain.connect(this.masterComp);
       this.musicGain.connect(this.reverbSend);
 
       this.ambienceGain = this.ctx.createGain();
-      this.ambienceGain.gain.value = 0.14;
+      this.ambienceGain.gain.value = 0.30;
       this.ambienceGain.connect(this.masterComp);
 
       this.sfxGain = this.ctx.createGain();
-      this.sfxGain.gain.value = 0.28;
+      this.sfxGain.gain.value = 0.58;
       this.sfxGain.connect(this.masterComp);
       this.sfxGain.connect(this.reverbSend);
 
       this.voiceGain = this.ctx.createGain();
-      this.voiceGain.gain.value = 0.14;
+      this.voiceGain.gain.value = 0.34;
       this.voiceGain.connect(this.masterComp);
 
       this._noiseBuffer = this._createPinkNoiseBuffer(3);
@@ -300,7 +300,7 @@
     setMuted(muted) {
       this.muted = Boolean(muted);
       if (this.masterGain && this.ctx) {
-        this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.85, this.ctx.currentTime, 0.04);
+        this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 1.15, this.ctx.currentTime, 0.04);
       }
       return this.muted;
     }

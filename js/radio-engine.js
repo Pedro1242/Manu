@@ -175,10 +175,10 @@
         this.bedGain.gain.value = 0.0001;
 
         this.voiceGain = this.ctx.createGain();
-        this.voiceGain.gain.value = 1.0;
+        this.voiceGain.gain.value = 1.28;
 
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = 0.98;
+        this.masterGain.gain.value = 1.08;
 
         // Enrutamiento separado con sala cálida de cabina FM:
         // Cortina -> bedCompressor -> (seco + reverb cabina) -> bedGain -> analyser -> masterLimiter
@@ -595,9 +595,13 @@
       this.freqData = null;
       this.glitchUntil = 0;
       this.vinylAngle = 0;
+      this.dialFreq = 88.9;
+      this.targetDialFreq = 88.9;
+      this.tickerOffset = 0;
       this.rafId = null;
       this.onTogglePlay = null;
       this.onSelectBlock = null;
+      this.onSelectStation = null;
 
       if (this.canvas && this.ctx) {
         this._setupHiDPI();
@@ -609,7 +613,7 @@
     _setupHiDPI() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.w = 680;
-      this.h = 235;
+      this.h = 248;
       this.canvas.width = Math.round(this.w * dpr);
       this.canvas.height = Math.round(this.h * dpr);
       this.dpr = dpr;
@@ -621,7 +625,7 @@
       this.freqData = new Uint8Array(analyser.frequencyBinCount);
     }
 
-    triggerStaticGlitch(ms = 260) {
+    triggerStaticGlitch(ms = 340) {
       this.glitchUntil = performance.now() + ms;
     }
 
@@ -631,20 +635,26 @@
         const x = ((e.clientX - rect.left) / rect.width) * this.w;
         const y = ((e.clientY - rect.top) / rect.height) * this.h;
 
-        // Zona inferior: 9 bloques clicables
-        if (y >= 178 && y <= 226 && x >= 18 && x <= this.w - 18) {
-          const slotW = (this.w - 36) / 9;
-          const idx = Math.max(0, Math.min(8, Math.floor((x - 18) / slotW)));
-          if (typeof this.onSelectBlock === 'function') {
-            this.onSelectBlock(idx);
+        // Escala FM analógica inferior (88.0 - 108.0 MHz): tocar cerca de una emisora la sintoniza en vivo
+        if (y >= 178 && y <= 240 && x >= 20 && x <= this.w - 20) {
+          const clickedFreq = 88.0 + ((x - 24) / (this.w - 48)) * 20.0;
+          let bestIdx = 0;
+          let bestDiff = Infinity;
+          this.engine.stations.forEach((s, idx) => {
+            const sf = parseFloat(s.freq) || 88.9;
+            const d = Math.abs(sf - clickedFreq);
+            if (d < bestDiff) { bestDiff = d; bestIdx = idx; }
+          });
+          if (typeof this.onSelectStation === 'function') {
+            this.onSelectStation(bestIdx);
           } else {
-            this.engine.jumpToBlock(idx);
+            this.engine.tuneStation(bestIdx, true);
           }
           return;
         }
 
-        // Pill superior de nivel de cortina y contador de silencios
-        if (y >= 14 && y <= 42 && x >= 310 && x <= 515) {
+        // Pill superior de nivel de cortina
+        if (y >= 12 && y <= 40 && x >= 310 && x <= 515) {
           this.engine.toggleBedBoost();
           return;
         }
@@ -677,7 +687,6 @@
       const blkIdx = this.engine.currentBlockIndex;
       const blk = st.blocks[blkIdx] || st.blocks[0];
       const playing = this.engine.isPlaying;
-      const progress = this.engine.getBlockProgress();
       const telemetry = this.engine.synth ? this.engine.synth.getTelemetry() : {
         presetLabel: '60%',
         currentPct: 60,
@@ -685,128 +694,166 @@
         isSilenceBoosted: false
       };
 
-      if (playing) this.vinylAngle += dt * 2.5;
+      const targetF = parseFloat(st.freq) || 88.9;
+      this.targetDialFreq = targetF;
+      this.dialFreq += (this.targetDialFreq - this.dialFreq) * Math.min(1, dt * 11);
+
+      if (playing) {
+        this.vinylAngle += dt * 2.4;
+        this.tickerOffset = (this.tickerOffset + dt * 34) % 900;
+      }
 
       ctx.save();
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-      // Fondo cabina nocturna
+      // Chasis consola FM nocturna de carro
       const bg = ctx.createLinearGradient(0, 0, this.w, this.h);
-      bg.addColorStop(0, '#06091a');
-      bg.addColorStop(0.55, '#121032');
-      bg.addColorStop(1, '#1e0c2d');
+      bg.addColorStop(0, '#050816');
+      bg.addColorStop(0.5, '#0e1328');
+      bg.addColorStop(1, '#180d28');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, this.w, this.h);
 
-      // Halo de color de la emisora
-      ctx.globalAlpha = 0.22;
+      // Halo atmosférico de la emisora sintonizada
+      ctx.globalAlpha = 0.24;
       ctx.fillStyle = st.glow;
       ctx.beginPath();
-      ctx.arc(140, 82, 135, 0, Math.PI * 2);
+      ctx.arc(150, 86, 148, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
 
-      // Indicador EN VIVO / STANDBY
-      ctx.fillStyle = playing ? 'rgba(244, 63, 94, 0.24)' : 'rgba(148, 163, 184, 0.16)';
+      // 1. Indicador ON AIR pulsante + Hora en vivo Colombia
+      const pulse = playing ? 0.55 + 0.45 * Math.sin(now * 0.006) : 0.4;
+      ctx.fillStyle = playing ? 'rgba(244, 63, 94, 0.22)' : 'rgba(148, 163, 184, 0.14)';
       ctx.beginPath();
-      ctx.roundRect(22, 16, 132, 24, 12);
+      ctx.roundRect(22, 14, 152, 24, 12);
       ctx.fill();
 
-      ctx.fillStyle = playing ? '#fb7185' : '#94a3b8';
+      ctx.fillStyle = playing ? `rgba(251, 113, 133, ${pulse})` : '#94a3b8';
       ctx.beginPath();
-      ctx.arc(36, 28, 4.5, 0, Math.PI * 2);
+      ctx.arc(36, 26, 4.8, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.font = '700 10.5px Plus Jakarta Sans, sans-serif';
+      ctx.fillStyle = playing ? '#fecdd3' : '#94a3b8';
+      ctx.font = '800 10px Plus Jakarta Sans, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(playing ? 'EN VIVO • ON AIR' : 'CABINA LISTA', 47, 32);
+      ctx.fillText(playing ? 'EN VIVO • FM STEREO' : 'RADIO EN ESPERA', 47, 30);
 
-      // Pill interactivo: Nivel dinámico de cortina + Contador de silencios
+      // Hora real de transmisión (Colombia) + Barras de señal HD
+      const liveClock = new Date().toLocaleTimeString('es-CO', {
+        timeZone: 'America/Bogota',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(liveClock, 186, 30);
+
+      const isTuningGlitch = now < this.glitchUntil;
+      for (let sb = 0; sb < 5; sb++) {
+        const sbh = 5 + sb * 2.6;
+        const activeBar = playing && (!isTuningGlitch || sb < 2);
+        ctx.fillStyle = activeBar ? st.accent : 'rgba(148,163,184,0.25)';
+        ctx.fillRect(244 + sb * 6, 31 - sbh, 3.8, sbh);
+      }
+      ctx.fillStyle = playing ? '#86efac' : '#64748b';
+      ctx.font = '800 9px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('HD', 278, 30);
+
+      // Pill interactivo de cabina
       const boosted = telemetry.isSilenceBoosted;
-      ctx.fillStyle = boosted ? 'rgba(251, 191, 36, 0.28)' : 'rgba(56, 189, 248, 0.18)';
+      ctx.fillStyle = boosted ? 'rgba(251, 191, 36, 0.26)' : 'rgba(56, 189, 248, 0.16)';
       ctx.beginPath();
-      ctx.roundRect(316, 16, 196, 24, 12);
+      ctx.roundRect(316, 14, 196, 24, 12);
       ctx.fill();
 
       ctx.fillStyle = boosted ? '#fde68a' : '#7dd3fc';
-      ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
+      ctx.font = '700 9.8px Plus Jakarta Sans, sans-serif';
       ctx.textAlign = 'center';
       const pillText = (playing && blk.type === 'intermedio')
-        ? `🎚️ CORTINA ${telemetry.currentPct}% • SILENCIO ${telemetry.silenceSec}s`
-        : `🎚️ BASE CORTINA: ${telemetry.presetLabel}`;
-      ctx.fillText(pillText, 414, 32);
+        ? `🎚️ CORTINA ${telemetry.currentPct}% • MIC ACTIVO`
+        : `🎚️ CABINA FM: ${telemetry.presetLabel}`;
+      ctx.fillText(pillText, 414, 30);
       ctx.textAlign = 'left';
 
-      // Frecuencia y Nombre
+      // Frecuencia grande estilo estéreo digital + Nombre
       ctx.fillStyle = st.accent;
-      ctx.font = '800 29px Cinzel, serif';
-      ctx.fillText(`${st.freq} • ${st.name}`, 22, 72);
+      ctx.font = '800 31px Cinzel, serif';
+      ctx.fillText(`${this.dialFreq.toFixed(1)} FM`, 22, 74);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 18px Cinzel, serif';
+      ctx.fillText(`•  ${st.name}`, 172, 72);
 
       ctx.fillStyle = '#cbd5e1';
-      ctx.font = '500 12px Plus Jakarta Sans, sans-serif';
-      ctx.fillText(st.tagline, 22, 93);
+      ctx.font = '500 11.5px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(st.tagline, 22, 95);
 
-      // Etiqueta de bloque y cortina
-      const badgeText = blk.type === 'intermedio'
-        ? `🎙️ LOCUCIÓN PEDRODJ + CORTINA (${telemetry.currentPct}%)`
-        : (this.engine.isUsingSyntheticSong ? '🎹 CORTINA MUSICAL EN VIVO' : '🎵 EN REPRODUCCIÓN');
+      // Estado de emisión en vivo (sin numeración "Bloque 1/9" de playlist)
+      const badgeText = !playing
+        ? '📻 TOCA ENCENDER O MUEVE EL DIAL PARA SINTONIZAR'
+        : blk.type === 'intermedio'
+          ? '🎙️ AL AIRE AHORA: PEDRODJ EN CABINA'
+          : (this.engine.isUsingSyntheticSong ? '🎹 SEÑAL MUSICAL EN VIVO' : '🎵 SONANDO EN VIVO AHORA');
       ctx.fillStyle = '#fde68a';
-      ctx.font = '700 10.5px Plus Jakarta Sans, sans-serif';
-      ctx.fillText(`${badgeText}  (${blkIdx + 1}/9)`, 22, 121);
+      ctx.font = '800 10px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(badgeText, 22, 121);
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '700 14px Plus Jakarta Sans, sans-serif';
-      ctx.fillText(blk.title, 22, 142);
+      ctx.fillText(playing ? blk.title : `Señal lista en ${st.freq} (${st.name})`, 22, 141);
 
-      // Barra de progreso del bloque actual
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      // Ticker RDS deslizante estilo radio real de automóvil
+      ctx.save();
       ctx.beginPath();
-      ctx.roundRect(22, 154, 290, 5, 3);
+      ctx.roundRect(22, 150, 292, 18, 6);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
       ctx.fill();
+      ctx.clip();
+      const rdsMsg = `  ✦ RDS EN VIVO: ${st.freq} ${st.name.toUpperCase()}  •  ${blk.title}  •  TRANSMISIÓN CONTINUA DESDE EL MIRADOR CON PEDRODJ  ✦  `;
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 9.5px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(rdsMsg + rdsMsg, 26 - this.tickerOffset, 162);
+      ctx.restore();
 
-      ctx.fillStyle = st.accent;
-      ctx.beginPath();
-      ctx.roundRect(22, 154, Math.max(4, 290 * progress), 5, 3);
-      ctx.fill();
-
-      // Espectro de barras central
+      // Espectro de barras en vivo central
       if (this.analyser && playing) {
         this.analyser.getByteFrequencyData(this.freqData);
       }
       const bars = 24;
       for (let i = 0; i < bars; i++) {
-        let amp = 0.10;
+        let amp = 0.08;
         if (playing) {
           if (this.freqData && this.freqData[i] > 2) {
             amp = Math.max(0.14, this.freqData[i] / 255);
           } else {
-            amp = 0.20 + 0.65 * Math.abs(Math.sin(now * 0.0065 + i * 0.52) * Math.cos(now * 0.0038 - i * 0.28));
+            amp = 0.18 + 0.66 * Math.abs(Math.sin(now * 0.0068 + i * 0.54) * Math.cos(now * 0.0041 - i * 0.29));
           }
         }
-        const bh = 8 + amp * 46;
+        const bh = 7 + amp * 48;
         const bx = 335 + i * 7;
-        const by = 156 - bh;
+        const by = 166 - bh;
         ctx.fillStyle = i % 2 === 0 ? st.accent : '#fde68a';
         ctx.beginPath();
         ctx.roundRect(bx, by, 4.5, bh, 2);
         ctx.fill();
       }
 
-      // Vinilo giratorio derecha
+      // Vinilo giratorio derecha (Play / Pause)
       const vx = 592;
-      const vy = 90;
+      const vy = 94;
       ctx.save();
       ctx.translate(vx, vy);
       ctx.rotate(this.vinylAngle);
 
       ctx.fillStyle = '#090b16';
       ctx.beginPath();
-      ctx.arc(0, 0, 54, 0, Math.PI * 2);
+      ctx.arc(0, 0, 52, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.13)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
       ctx.lineWidth = 1.2;
-      [42, 32, 23].forEach(r => {
+      [40, 30, 22].forEach(r => {
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.stroke();
@@ -814,7 +861,7 @@
 
       ctx.fillStyle = st.accent;
       ctx.beginPath();
-      ctx.arc(0, 0, 17, 0, Math.PI * 2);
+      ctx.arc(0, 0, 16, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#070a1c';
@@ -823,15 +870,15 @@
       ctx.fill();
       ctx.restore();
 
-      // Aguja / brazo del tocadiscos
+      // Aguja del tocadiscos
       ctx.save();
-      ctx.translate(646, 36);
+      ctx.translate(644, 40);
       ctx.rotate(playing ? 0.34 : 0.06);
       ctx.strokeStyle = '#e2e8f0';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(-22, 46);
+      ctx.lineTo(-22, 44);
       ctx.stroke();
       ctx.fillStyle = st.accent;
       ctx.beginPath();
@@ -839,35 +886,72 @@
       ctx.fill();
       ctx.restore();
 
-      // Barra inferior de 9 bloques interactivos
-      const trackX = 22;
-      const trackW = this.w - 44;
-      const gap = 5;
-      const cellW = (trackW - gap * 8) / 9;
+      // ===== ESCALA ANALÓGICA FM ILUMINADA (88.0 - 108.0 MHz) =====
+      const dialX = 24;
+      const dialW = this.w - 48;
+      const dialY = 184;
+      const dialH = 48;
 
-      for (let b = 0; b < 9; b++) {
-        const item = st.blocks[b];
-        const x = trackX + b * (cellW + gap);
-        const isCurrent = b === blkIdx;
+      ctx.fillStyle = 'rgba(4, 7, 18, 0.86)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(dialX, dialY, dialW, dialH, 12);
+      ctx.fill();
+      ctx.stroke();
 
-        ctx.fillStyle = isCurrent
-          ? st.accent
-          : (item.type === 'intermedio' ? 'rgba(251, 191, 36, 0.24)' : 'rgba(148, 163, 184, 0.18)');
+      // Rayitas de frecuencia cada 0.5 MHz
+      for (let f = 88; f <= 108; f += 0.5) {
+        const ratio = (f - 88) / 20;
+        const tx = dialX + 14 + ratio * (dialW - 28);
+        const isMajor = Math.abs(f % 2) < 0.01;
+        ctx.strokeStyle = isMajor ? 'rgba(226, 232, 240, 0.45)' : 'rgba(148, 163, 184, 0.2)';
+        ctx.lineWidth = isMajor ? 1.4 : 1;
         ctx.beginPath();
-        ctx.roundRect(x, 182, cellW, 36, 8);
-        ctx.fill();
-
-        ctx.fillStyle = isCurrent ? '#060918' : '#e2e8f0';
-        ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(item.type === 'intermedio' ? `🎙️ ${b + 1}` : `🎵 ${b + 1}`, x + cellW / 2, 204);
+        ctx.moveTo(tx, dialY + (isMajor ? 10 : 14));
+        ctx.lineTo(tx, dialY + 24);
+        ctx.stroke();
+        if (isMajor && f % 4 === 0) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 9px Plus Jakarta Sans, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(f), tx, dialY + 39);
+        }
       }
 
-      // Efecto de estática al cambiar dial
-      if (now < this.glitchUntil) {
+      // Puntos iluminados de las 4 emisoras reales en la banda
+      this.engine.stations.forEach((s) => {
+        const sf = parseFloat(s.freq) || 88.9;
+        const sx = dialX + 14 + ((sf - 88) / 20) * (dialW - 28);
+        const isCurrent = s.index === st.index;
+        ctx.fillStyle = isCurrent ? s.accent : 'rgba(255,255,255,0.42)';
+        ctx.beginPath();
+        ctx.arc(sx, dialY + 17, isCurrent ? 4.5 : 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Aguja roja/dorada brillante sintonizando la frecuencia activa
+      const needleX = dialX + 14 + ((Math.max(88, Math.min(108, this.dialFreq)) - 88) / 20) * (dialW - 28);
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(needleX, dialY + 4);
+      ctx.lineTo(needleX, dialY + dialH - 4);
+      ctx.stroke();
+
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.moveTo(needleX, dialY + 3);
+      ctx.lineTo(needleX - 5, dialY - 2);
+      ctx.lineTo(needleX + 5, dialY - 2);
+      ctx.closePath();
+      ctx.fill();
+
+      // Estática visual FM al mover el dial
+      if (isTuningGlitch) {
         ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-        for (let g = 0; g < 20; g++) {
-          ctx.fillRect(Math.random() * this.w, Math.random() * this.h, 40 + Math.random() * 95, 2);
+        for (let g = 0; g < 24; g++) {
+          ctx.fillRect(Math.random() * this.w, Math.random() * this.h, 40 + Math.random() * 110, 1.8);
         }
       }
 
@@ -1041,7 +1125,30 @@
       }
     }
 
-    _loadCurrentBlock(autoPlay) {
+    // Reloj de emisión continua en vivo: calcula qué bloque y segundo exacto está sonando "al aire" ahora
+    _computeLiveBroadcastSlot(stationIdx) {
+      const st = this.stations[stationIdx] || this.stations[0];
+      // Duraciones virtuales típicas (intermedio ~26s, canción ~195s) + desfase por emisora
+      const slotDurations = st.blocks.map((b) => (b.type === 'intermedio' ? 28 : 190));
+      const cycleSec = slotDurations.reduce((a, b) => a + b, 0);
+      const stationOffset = stationIdx * 237;
+      const elapsedInCycle = (Math.floor(Date.now() / 1000) + stationOffset) % cycleSec;
+
+      let acc = 0;
+      for (let i = 0; i < slotDurations.length; i++) {
+        if (elapsedInCycle < acc + slotDurations[i]) {
+          return {
+            blockIndex: i,
+            offsetSec: elapsedInCycle - acc,
+            isIntermedio: st.blocks[i].type === 'intermedio'
+          };
+        }
+        acc += slotDurations[i];
+      }
+      return { blockIndex: 0, offsetSec: 0, isIntermedio: true };
+    }
+
+    _loadCurrentBlock(autoPlay, liveOffsetSec = 0) {
       const st = this.getCurrentStation();
       const blk = st.blocks[this.currentBlockIndex];
       if (!blk) return;
@@ -1060,7 +1167,7 @@
         }
 
         if (blk.type === 'intermedio') {
-          // Arranca la cortina alta (~94%) durante 750ms de entrada antes de soltar la voz al 60%
+          // Arranca la cortina alta (~94%) durante 680ms de entrada antes de soltar la voz de PedroDJ
           this.isPlaying = true;
           this.synth.startBed(st, false, this.audio);
           this._notify();
@@ -1073,13 +1180,37 @@
               this.synth.stopBed(true);
               this._notify();
             });
-          }, 750);
+          }, 680);
         } else {
           this.synth.stopBed(false);
+          const applyLiveSeekAndFade = () => {
+            if (liveOffsetSec > 2 && this.audio.duration && Number.isFinite(this.audio.duration) && this.audio.duration > 18) {
+              const safeOffset = Math.min(this.audio.duration - 14, liveOffsetSec % Math.max(15, this.audio.duration - 12));
+              try { this.audio.currentTime = Math.max(0, safeOffset); } catch {}
+            }
+          };
+
+          if (this.audio.readyState >= 1) {
+            applyLiveSeekAndFade();
+          } else {
+            this.audio.addEventListener('loadedmetadata', applyLiveSeekAndFade, { once: true });
+          }
+
+          // Fade-in suave de entrada FM (360ms) para sentir sintonización real al aire
+          this.audio.volume = 0.25;
           this.audio.play().then(() => {
             this.isPlaying = true;
+            const fadeIv = setInterval(() => {
+              if (!this.isPlaying || this.audio.paused || this.audio.volume >= 0.96) {
+                this.audio.volume = 1.0;
+                clearInterval(fadeIv);
+                return;
+              }
+              this.audio.volume = Math.min(1.0, this.audio.volume + 0.12);
+            }, 45);
             this._notify();
           }).catch(() => {
+            this.audio.volume = 1.0;
             this.isPlaying = true;
             this._startSyntheticSongBlock(st);
           });
@@ -1093,13 +1224,35 @@
       const safe = Math.max(0, Math.min(this.stations.length - 1, stationIdx));
       const changed = safe !== this.currentStationIndex;
       this.currentStationIndex = safe;
-      this.currentBlockIndex = 0;
 
-      if (this.banner) this.banner.triggerStaticGlitch(260);
-      if (autoPlay && changed) {
+      // Calcula en qué punto EN VIVO va la emisora sintonizada
+      const liveSlot = this._computeLiveBroadcastSlot(safe);
+      this.currentBlockIndex = liveSlot.blockIndex;
+
+      if (this.banner) this.banner.triggerStaticGlitch(340);
+      if (autoPlay && (changed || !this.isPlaying)) {
         this.synth.playStaticAndJingle(this.getCurrentStation());
       }
-      this._loadCurrentBlock(autoPlay);
+      // Si cayó en canción, entra justo en el segundo en vivo; si cayó en PedroDJ, arranca el saludo completo
+      this._loadCurrentBlock(autoPlay, liveSlot.isIntermedio ? 0 : liveSlot.offsetSec);
+    }
+
+    tuneNextPedroDJ() {
+      const st = this.getCurrentStation();
+      for (let step = 1; step <= st.blocks.length; step++) {
+        const idx = (this.currentBlockIndex + step) % st.blocks.length;
+        if (st.blocks[idx].type === 'intermedio') {
+          this.currentBlockIndex = idx;
+          if (this.banner) this.banner.triggerStaticGlitch(180);
+          this._loadCurrentBlock(true, 0);
+          return;
+        }
+      }
+    }
+
+    seekStation(delta = 1) {
+      const next = (this.currentStationIndex + delta + this.stations.length) % this.stations.length;
+      this.tuneStation(next, true);
     }
 
     jumpToBlock(blockIdx) {

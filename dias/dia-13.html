@@ -4501,6 +4501,43 @@
       let selectedRadioClip = MAX_RADIO_CLIPS[0];
       let radioPlaybackSeq = 0;
 
+      // Amplificador limpio con limitador Web Audio para nivelar radios bajitas (ej. CH 01 Simply Lovely)
+      const MAX_RADIO_GAINS = {
+        'simply-lovely': 3.4,
+        'haha-yes': 2.0,
+        'not-second': 2.0,
+        'box-box': 2.0,
+        'no-orders': 2.0,
+        'manu-vip': 2.1
+      };
+      let maxRadioGainNode = null;
+      function ensureMaxRadioAmplifier(clipId) {
+        try {
+          if (window.location.protocol === 'file:') return;
+          const ctx = getSharedAudioCtx();
+          if (!ctx) return;
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          if (!maxRadioAudio._ampWired) {
+            const src = ctx.createMediaElementSource(maxRadioAudio);
+            const gain = ctx.createGain();
+            const limiter = ctx.createDynamicsCompressor();
+            limiter.threshold.value = -4;
+            limiter.knee.value = 6;
+            limiter.ratio.value = 10;
+            limiter.attack.value = 0.002;
+            limiter.release.value = 0.09;
+            src.connect(gain);
+            gain.connect(limiter);
+            limiter.connect(ctx.destination);
+            maxRadioGainNode = gain;
+            maxRadioAudio._ampWired = true;
+          }
+          if (maxRadioGainNode) {
+            maxRadioGainNode.gain.setValueAtTime(MAX_RADIO_GAINS[clipId] || 2.0, ctx.currentTime);
+          }
+        } catch (e) {}
+      }
+
       function playPitWallSquelch() {
         try {
           const ctx = getSharedAudioCtx();
@@ -4593,6 +4630,8 @@
               speakRadioClipFallback(clip);
               return;
             }
+            maxRadioAudio.volume = 1.0;
+            ensureMaxRadioAmplifier(clip.id);
             maxRadioAudio.src = clip.audioBase + audioExts[extIdx++];
             const playPromise = maxRadioAudio.play();
             if (playPromise !== undefined) {
