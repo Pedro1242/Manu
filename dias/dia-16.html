@@ -1566,6 +1566,32 @@
       let thorSfxBus = null;
       let thorWhiteNoiseBuf = null;
       let thorBrownNoiseBuf = null;
+      let thorRealThunderBuf = null;
+      let thorRealSparkBuf = null;
+      let thorSamplesRequested = false;
+
+      function loadOptionalThorAudioSamples(ctx) {
+        if (thorSamplesRequested || !ctx || window.location.protocol === 'file:') return;
+        thorSamplesRequested = true;
+
+        const loadOne = async (url) => {
+          try {
+            const res = await fetch(url, { cache: 'force-cache' });
+            if (!res.ok) return null;
+            const arr = await res.arrayBuffer();
+            return await ctx.decodeAudioData(arr);
+          } catch {
+            return null;
+          }
+        };
+
+        loadOne('../assets/audio/thor-thunder.mp3').then((buf) => {
+          if (buf) thorRealThunderBuf = buf;
+        });
+        loadOne('../assets/audio/thor-spark.mp3').then((buf) => {
+          if (buf) thorRealSparkBuf = buf;
+        });
+      }
 
       function getThorSfxBus(ctx) {
         if (thorSfxBus) return thorSfxBus;
@@ -1595,6 +1621,7 @@
           lastOut = (lastOut + 0.035 * white) / 1.035;
           bData[i] = Math.max(-1, Math.min(1, lastOut * 3.8));
         }
+        loadOptionalThorAudioSamples(ctx);
         return thorSfxBus;
       }
 
@@ -1634,6 +1661,25 @@
 
         if (type === 'thunder' || type === 'boom') {
           const isBoom = type === 'boom';
+
+          // Si existe ../assets/audio/thor-thunder.mp3 cargado, usa el trueno real en Web Audio (polifónico y sin latencia)
+          if (thorRealThunderBuf) {
+            const sampleSrc = ctx.createBufferSource();
+            sampleSrc.buffer = thorRealThunderBuf;
+            sampleSrc.playbackRate.value = isBoom ? (0.84 + Math.random() * 0.08) : (0.94 + Math.random() * 0.14);
+            const sampleGain = ctx.createGain();
+            const playDur = Math.min(thorRealThunderBuf.duration, isBoom ? 3.2 : 2.1);
+            sampleGain.gain.setValueAtTime(isBoom ? 0.95 : 0.72, now);
+            sampleGain.gain.setValueAtTime(isBoom ? 0.95 : 0.72, now + Math.max(0.2, playDur - 0.35));
+            sampleGain.gain.exponentialRampToValueAtTime(0.001, now + playDur);
+            sampleSrc.connect(sampleGain);
+            sampleGain.connect(bus);
+            sampleSrc.start(now, 0, playDur + 0.02);
+            // Micro-chispas instantáneas al impactar el rayo para máxima sincronía visual
+            triggerElectricSparks(ctx, bus, now, isBoom ? 0.65 : 0.52, 3);
+            return;
+          }
+
           const totalDur = isBoom ? 2.05 : 1.42;
 
           // CAPA 1: Látigo instantáneo del rayo ("CRACK") + chispas de arco eléctrico
@@ -1750,6 +1796,19 @@
         }
 
         if (type === 'spark') {
+          if (thorRealSparkBuf) {
+            const spSrc = ctx.createBufferSource();
+            spSrc.buffer = thorRealSparkBuf;
+            spSrc.playbackRate.value = 0.92 + Math.random() * 0.18;
+            const spGain = ctx.createGain();
+            const spDur = Math.min(thorRealSparkBuf.duration, 0.55);
+            spGain.gain.setValueAtTime(0.68, now);
+            spGain.gain.exponentialRampToValueAtTime(0.001, now + spDur);
+            spSrc.connect(spGain);
+            spGain.connect(bus);
+            spSrc.start(now, 0, spDur + 0.02);
+            return;
+          }
           // Chispazos eléctricos crujientes y rápidos (ideales al cargar el Mjölnir o tocar seguido)
           triggerElectricSparks(ctx, bus, now, 0.72, 3);
           const ping = ctx.createOscillator();
