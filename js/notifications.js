@@ -320,7 +320,7 @@
     toast.setAttribute('role', 'status');
     toast.innerHTML = `
       <span class="notif-toast-dot"></span>
-      <span class="notif-toast-text" id="notifToastText">Tienes novedades nuevas ✦</span>
+      <span class="notif-toast-text" id="notifToastText">Hay cositas nuevas esperándote ✦</span>
     `;
 
     const backdrop = document.createElement('div');
@@ -340,7 +340,7 @@
         <div class="notif-header-left">
           <span class="notif-drawer-eyebrow" id="notifThemeEyebrow">Bitácora del Infinito ∞</span>
           <div class="notif-title-row">
-            <h2 class="notif-drawer-title">Novedades y Cambios</h2>
+            <h2 class="notif-drawer-title">Cositas Nuevas para Ti</h2>
             <span class="notif-header-summary" id="notifHeaderSummary">Al día</span>
           </div>
         </div>
@@ -460,7 +460,7 @@
     if (filtered.length === 0) {
       container.innerHTML = `
         <div class="notif-empty-state">
-          No hay avisos en esta categoría por ahora ✦
+          Todo tranquilo por aquí por ahora ✦
         </div>
       `;
       return;
@@ -652,8 +652,8 @@
     toastAlreadyShown = true;
     const msg =
       unread.length === 1
-        ? `Novedad: ${unread[0].title}`
-        : `Tienes ${unread.length} novedades sin revisar ✦`;
+        ? `✦ Nuevo para ti: ${unread[0].title}`
+        : `Te dejé ${unread.length} cositas nuevas por descubrir ✦`;
     showToastMessage(msg, 600);
   }
 
