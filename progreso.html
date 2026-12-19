@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Progreso • Pasaporte del Infinito ∞</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <meta name="theme-color" content="#071026" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/auth-gate.css?v=2" />
+  <script src="js/auth-gate.js?v=7"></script>
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/day-page.css?v=3" />
+
+  <style>
+    :root {
+      --pg-accent: #38bdf8;
+      --pg-accent-2: #a855f7;
+      --pg-ok: #34d399;
+      --pg-panel: rgba(11, 17, 36, 0.88);
+      --pg-card: rgba(16, 23, 48, 0.86);
+      --pg-border: rgba(56, 189, 248, 0.32);
+    }
+
+    body[data-index-theme="thor"] {
+      --pg-accent: #facc15;
+      --pg-accent-2: #60a5fa;
+      --pg-ok: #fde047;
+      --pg-panel: rgba(13, 18, 32, 0.92);
+      --pg-card: rgba(18, 22, 38, 0.9);
+      --pg-border: rgba(250, 204, 21, 0.36);
+      background:
+        radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 78% 76%, rgba(245, 158, 11, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #07132b 0%, #030712 100%);
+    }
+
+    main.pg-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 26px 18px 64px;
+    }
+
+    .pg-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pg-refresh-btn {
+      appearance: none;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--pg-border);
+      background: rgba(15, 23, 42, 0.78);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pg-refresh-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--pg-accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+    }
+
+    body[data-index-theme="thor"] .pg-refresh-btn:hover {
+      background: rgba(250, 204, 21, 0.18);
+    }
+
+    .pg-hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .pg-eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--pg-border);
+      color: var(--pg-accent);
+      margin-bottom: 10px;
+    }
+
+    body[data-index-theme="thor"] .pg-eyebrow {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+    }
+
+    .pg-title {
+      font-family: var(--font-display, 'Cinzel', serif);
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      color: #ffffff;
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+
+    .pg-lead {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ================= TARJETA RESUMEN MAESTRA ================= */
+    .pg-summary-card {
+      padding: 22px 22px 20px;
+      border-radius: 26px;
+      background: var(--pg-panel);
+      border: 1.5px solid var(--pg-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin-bottom: 22px;
+    }
+
+    .pg-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pg-kpi-tile {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(8, 13, 28, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pg-kpi-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #94a3b8;
+    }
+
+    .pg-kpi-value {
+      font-family: var(--font-display, 'Cinzel', serif);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pg-kpi-sub {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    .pg-progress-track-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pg-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .pg-progress-bar {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pg-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #34d399);
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body[data-index-theme="thor"] .pg-progress-fill {
+      background: linear-gradient(90deg, #2563eb, #f59e0b, #fde047);
+    }
+
+    /* ================= FILTROS ================= */
+    .pg-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pg-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pg-filter-btn {
+      appearance: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.74);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .pg-filter-btn:hover {
+      border-color: var(--pg-accent);
+      color: #ffffff;
+    }
+
+    .pg-filter-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.24));
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    body[data-index-theme="thor"] .pg-filter-btn.active {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(37, 99, 235, 0.24));
+      border-color: #facc15;
+    }
+
+    .pg-sync-note {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    /* ================= GRILLA DE DÍAS ================= */
+    .pg-days-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pg-day-card {
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background: var(--pg-card);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pg-day-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--pg-border);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .pg-day-card.is-done {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(150deg, rgba(16, 28, 52, 0.92), rgba(14, 34, 42, 0.88));
+    }
+
+    body[data-index-theme="thor"] .pg-day-card.is-done {
+      border-color: rgba(250, 204, 21, 0.48);
+      background: linear-gradient(150deg, rgba(22, 26, 44, 0.94), rgba(34, 24, 18, 0.92));
+    }
+
+    .pg-day-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pg-day-date {
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--pg-accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .pg-day-name {
+      font-family: var(--font-display, 'Cinzel', serif);
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .pg-status-badge {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pg-status-badge.done {
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.46);
+      color: #a7f3d0;
+    }
+
+    body[data-index-theme="thor"] .pg-status-badge.done {
+      background: rgba(250, 204, 21, 0.18);
+      border-color: rgba(253, 224, 71, 0.52);
+      color: #fef08a;
+    }
+
+    .pg-status-badge.pending {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #bae6fd;
+    }
+
+    .pg-clue-preview {
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: rgba(8, 13, 28, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .pg-clue-preview strong {
+      color: var(--pg-ok);
+    }
+
+    .pg-extras-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pg-extra-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #a7f3d0;
+    }
+
+    body[data-index-theme="thor"] .pg-extra-pill {
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.34);
+      color: #fef08a;
+    }
+
+    .pg-jumps-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .pg-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      touch-action: manipulation;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pg-jump-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--pg-accent);
+      background: rgba(56, 189, 248, 0.18);
+      color: #ffffff;
+    }
+
+    body[data-index-theme="thor"] .pg-jump-link:hover {
+      background: rgba(250, 204, 21, 0.2);
+    }
+
+    .pg-jump-link.primary {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.24));
+      border-color: rgba(56, 189, 248, 0.52);
+      color: #ffffff;
+    }
+
+    body[data-index-theme="thor"] .pg-jump-link.primary {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.26), rgba(37, 99, 235, 0.26));
+      border-color: rgba(250, 204, 21, 0.56);
+    }
+
+    .pg-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .pg-kpi-grid,
+      .pg-days-grid {
+        grid-template-columns: 1fr;
+      }
+      .pg-summary-card {
+        padding: 18px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cursedCanvas"></canvas>
+
+  <main class="pg-wrapper">
+    <div class="pg-topbar">
+      <a href="index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+      <button type="button" class="pg-refresh-btn" id="pgRefreshBtn">↻ Actualizar desde la nube</button>
+    </div>
+
+    <header class="pg-hero">
+      <span class="pg-eyebrow" id="pgEyebrow">Pasaporte del Infinito ∞</span>
+      <h1 class="pg-title">Mi Progreso del Calendario</h1>
+      <p class="pg-lead">
+        Tu mapa de recuerdos a tu ritmo: revisa las pistas que ya guardaste para <strong>El Libro del Infinito</strong> del 24 y salta directo a cualquier actividad que quieras explorar o repetir ✨
+      </p>
+    </header>
+
+    <section class="pg-summary-card" aria-label="Resumen de progreso">
+      <div class="pg-kpi-grid">
+        <div class="pg-kpi-tile">
+          <span class="pg-kpi-label">📖 Pistas del Cuento</span>
+          <strong class="pg-kpi-value" id="kpiClues">0 / 26</strong>
+          <span class="pg-kpi-sub" id="kpiCluesSub">Reuniendo para el 24 de Dic</span>
+        </div>
+        <div class="pg-kpi-tile">
+          <span class="pg-kpi-label">🎟️ Cuponera VIP</span>
+          <strong class="pg-kpi-value" id="kpiCoupons">— / 50</strong>
+          <span class="pg-kpi-sub" id="kpiCouponsSub">Cupones descubiertos</span>
+        </div>
+        <div class="pg-kpi-tile">
+          <span class="pg-kpi-label">📸 Instagram Privado</span>
+          <strong class="pg-kpi-value" id="kpiInsta">—</strong>
+          <span class="pg-kpi-sub" id="kpiInstaSub">Fotos y comentarios en Día 4</span>
+        </div>
+      </div>
+
+      <div class="pg-progress-track-wrap">
+        <div class="pg-progress-meta">
+          <span>Avance hacia El Libro del Infinito (24 de Diciembre)</span>
+          <strong id="pgPctLabel">0 %</strong>
+        </div>
+        <div class="pg-progress-bar">
+          <div class="pg-progress-fill" id="pgProgressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pg-toolbar">
+      <div class="pg-filters" id="pgFilters">
+        <button type="button" class="pg-filter-btn active" data-filter="all">Todos (<span id="cntAll">0</span>)</button>
+        <button type="button" class="pg-filter-btn" data-filter="pending">✨ Pista pendiente (<span id="cntPending">0</span>)</button>
+        <button type="button" class="pg-filter-btn" data-filter="done">✓ Con pista guardada (<span id="cntDone">0</span>)</button>
+      </div>
+      <span class="pg-sync-note" id="pgSyncNote">Sincronizando con la nube…</span>
+    </div>
+
+    <section class="pg-days-grid" id="pgDaysGrid" aria-label="Listado de días desbloqueados"></section>
+  </main>
+
+  <script defer src="js/particles.js?v=4"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      // 1. Heredar exactamente el tema activo (Gojo o Thor) sin volver a sortear al azar
+      const activeTheme = (() => {
+        try { return localStorage.getItem('manu_active_theme_id_v1') || 'gojo'; } catch { return 'gojo'; }
+      })();
+      document.body.dataset.indexTheme = activeTheme;
+      document.documentElement.dataset.indexTheme = activeTheme;
+      if (typeof window.setManuFavicon === 'function') {
+        window.setManuFavicon(activeTheme);
+      }
+      const eyebrowEl = document.getElementById('pgEyebrow');
+      if (eyebrowEl) {
+        eyebrowEl.textContent = activeTheme === 'thor'
+          ? 'Pasaporte de Asgard ⚡'
+          : 'Pasaporte del Infinito ∞';
+      }
+      if (activeTheme === 'thor' && typeof window.setParticlePalette === 'function') {
+        window.setParticlePalette([
+          'rgba(96, 165, 250, 0.65)',
+          'rgba(250, 204, 21, 0.55)',
+          'rgba(224, 242, 254, 0.45)'
+        ]);
+      }
+
+      const CLOUD_URL =
+        'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
+
+      const isDevMode = () =>
+        window.__MANU_TEST_MODE__ === true ||
+        new URLSearchParams(window.location.search).get('preview') === '1';
+
+      const DAYS_CATALOG = [
+        {
+          id: 'nov-28', date: '28 de Noviembre', title: '🎂 Para Manu (Cumpleaños)', file: 'dias/nov-28.html',
+          unlock: '2026-11-28T10:00:00-05:00',
+          activities: [
+            { label: '🎙️ Mini Podcast', hash: '#podcastCapsule' },
+            { label: '📝 Pista 01', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'nov-29', date: '29 de Noviembre', title: '📡 Señal de Vida', file: 'dias/nov-29.html',
+          unlock: '2026-11-29T10:00:00-05:00',
+          extraAnswerKeys: [{ key: 'nov-29-aura', label: 'Aura guardada' }],
+          activities: [
+            { label: '📡 Juego 15 Señales', hash: '#gameDiffBar' },
+            { label: '🎨 Laboratorio de Aura', hash: '#auraOrbPreview' },
+            { label: '📝 Pista 02', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'nov-30', date: '30 de Noviembre', title: '🦁 Santuario del León Blanco', file: 'dias/nov-30.html',
+          unlock: '2026-11-30T10:00:00-05:00',
+          extraAnswerKeys: [{ key: 'nov-30-companero', label: 'Guardián elegido' }],
+          activities: [
+            { label: '🦁 Ver Santuario', hash: '' },
+            { label: '📝 Pista 03', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-1', date: '1 de Diciembre', title: '🎡 Inicio del Infinito & Ruleta', file: 'dias/dia-1.html',
+          unlock: '2026-12-01T10:00:00-05:00',
+          activities: [
+            { label: '🎡 Ruleta de Premios', hash: '#wheelProgressPill' },
+            { label: '📝 Pista 04', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-2', date: '2 de Diciembre', title: '📻 Frecuencia del Infinito', file: 'dias/dia-2.html',
+          unlock: '2026-12-02T10:00:00-05:00',
+          activities: [
+            { label: '📻 Abrir Día 2', hash: '' },
+            { label: '📝 Pista 05', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-3', date: '3 de Diciembre', title: '🌙 Historias de Noche y Ruta', file: 'dias/dia-3.html',
+          unlock: '2026-12-03T10:00:00-05:00',
+          activities: [
+            { label: '🌙 Ver Recuerdos', hash: '' },
+            { label: '📝 Pista 06', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-4', date: '4 de Diciembre', title: '📸 Instagram Privado & Cápsula', file: 'dias/dia-4.html',
+          unlock: '2026-12-04T10:00:00-05:00',
+          activities: [
+            { label: '📸 Abrir Instagram', hash: '' },
+            { label: '📝 Pista 07', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-5', date: '5 de Diciembre', title: '🎪 La Gran Feria Nocturna', file: 'dias/dia-5.html',
+          unlock: '2026-12-05T10:00:00-05:00',
+          activities: [
+            { label: '🎪 Entrar a la Feria', hash: '' },
+            { label: '📝 Pista 08', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-6', date: '6 de Diciembre', title: '🎬 Autocine & Víspera de Velitas', file: 'dias/dia-6.html',
+          unlock: '2026-12-06T10:00:00-05:00',
+          activities: [
+            { label: '📻 Radio & Tablero', hash: '#secDashboard' },
+            { label: '🎬 Autocine', hash: '#secCinema' },
+            { label: '🏮 Farolitos', hash: '#secLanterns' },
+            { label: '📝 Pista 09', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-7', date: '7 de Diciembre', title: '🕯️ Noche de Velitas', file: 'dias/dia-7.html',
+          unlock: '2026-12-07T10:00:00-05:00',
+          activities: [
+            { label: '🕯️ Encender Velitas', hash: '#actVelitas' },
+            { label: '🎇 Chispita', hash: '#actSparkler' },
+            { label: '📝 Pista 10', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-8', date: '8 de Diciembre', title: '🎙️ Cuando Abre los Ojos', file: 'dias/dia-8.html',
+          unlock: '2026-12-08T10:00:00-05:00',
+          activities: [
+            { label: '📖 Capítulo 4', hash: '#actChapter4' },
+            { label: '🎙️ Cabina de Voz', hash: '#actCabinaMatutina' },
+            { label: '📝 Pista 11', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-9', date: '9 de Diciembre', title: '💚 El Grinch de la Medianoche', file: 'dias/dia-9.html',
+          unlock: '2026-12-09T10:00:00-05:00',
+          activities: [
+            { label: '💚 Decodificador', hash: '#actExcuseDecoder' },
+            { label: '❄️ Carta Escarcha', hash: '#actFrostLetter' },
+            { label: '📝 Pista 12', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-10', date: '10 de Diciembre', title: '🎸 Nightmare & Beyond (Rock)', file: 'dias/dia-10.html',
+          unlock: '2026-12-10T10:00:00-05:00',
+          activities: [
+            { label: '🎸 Nightmare Hero', hash: '#secNightmareHero' },
+            { label: '📝 Pista 13', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-11', date: '11 de Diciembre', title: '🪐 Santuario Orbital 3D', file: 'dias/dia-11.html',
+          unlock: '2026-12-11T10:00:00-05:00',
+          activities: [
+            { label: '🪐 Explorar Órbita', hash: '' },
+            { label: '📝 Pista 14', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-12', date: '12 de Diciembre', title: '🧪 Alquimia & Polígrafo', file: 'dias/dia-12.html',
+          unlock: '2026-12-12T10:00:00-05:00',
+          activities: [
+            { label: '🧪 Abrir Laboratorio', hash: '' },
+            { label: '📝 Pista 15', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-13', date: '13 de Diciembre', title: '🏎️ Gran Premio del Infinito F1', file: 'dias/dia-13.html',
+          unlock: '2026-12-13T10:00:00-05:00',
+          activities: [
+            { label: '🏎️ Correr GP F1', hash: '' },
+            { label: '📝 Pista 16', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-14', date: '14 de Diciembre', title: '🦇 Crónicas de Mystic Falls', file: 'dias/dia-14.html',
+          unlock: '2026-12-14T10:00:00-05:00',
+          activities: [
+            { label: '💍 Forja del Anillo', hash: '#sec-anillo' },
+            { label: '🦇 Compulsión', hash: '#sec-compulsion' },
+            { label: '✨ Gala Caroline', hash: '#sec-gala' },
+            { label: '🔐 Bóveda Klaus', hash: '#sec-boveda' },
+            { label: '📝 Pista 17', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-15', date: '15 de Diciembre', title: '🔥 Especial Supernatural', file: 'dias/dia-15.html',
+          unlock: '2026-12-15T10:00:00-05:00',
+          extraAnswerKeys: [{ key: 'dia-15-bunker-spn', label: 'Logros Búnker guardados' }],
+          localCheck: () => {
+            try {
+              const s = JSON.parse(localStorage.getItem('manu_dia15_bunker_spn_v2') || 'null');
+              if (!s) return [];
+              const res = [];
+              if (s.unlockedClips?.length) res.push(`🎬 ${s.unlockedClips.length}/5 escenas`);
+              if (s.achievements?.length) res.push(`🏅 ${s.achievements.length}/8 logros`);
+              return res;
+            } catch { return []; }
+          },
+          activities: [
+            { label: '🎯 Supernaturaldle', hash: '#secDle' },
+            { label: '🚗 Impala 67', hash: '#secImpala' },
+            { label: '🧂 Círculo Sal', hash: '#secSalt' },
+            { label: '📡 Detector EMF', hash: '#secEmf' },
+            { label: '📓 Diario John', hash: '#secBestiary' },
+            { label: '📝 Pista 18', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-16', date: '16 de Diciembre', title: '⚡ Tormenta sobre Asgard (Thor)', file: 'dias/dia-16.html',
+          unlock: '2026-12-16T10:00:00-05:00',
+          activities: [
+            { label: '⚡ Abrir Asgard', hash: '' },
+            { label: '📝 Pista 19', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-17', date: '17 de Diciembre', title: '🌺 Operación Five-0: Honolulu', file: 'dias/dia-17.html',
+          unlock: '2026-12-17T10:00:00-05:00',
+          activities: [
+            { label: '🌺 Abrir Five-0', hash: '' },
+            { label: '📝 Pista 20', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-18', date: '18 de Diciembre', title: '🇧🇷 Escapada a Brasil: Río', file: 'dias/dia-18.html',
+          unlock: '2026-12-18T10:00:00-05:00',
+          activities: [
+            { label: '🌅 Atardecer Río', hash: '' },
+            { label: '🥁 Copacabana Beat', hash: '#beatModeRow' },
+            { label: '📝 Pista 21', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-19', date: '19 de Diciembre', title: '☕ Cafetería de Invierno & Lirios', file: 'dias/dia-19.html',
+          unlock: '2026-12-19T10:00:00-05:00',
+          localCheck: () => {
+            try {
+              const s = JSON.parse(localStorage.getItem('manu_dia19_cozy_seals_v1') || '[]');
+              return Array.isArray(s) && s.length ? [`☕ ${s.length}/4 sellos`] : [];
+            } catch { return []; }
+          },
+          activities: [
+            { label: '❄️ Ventana Nieve', hash: '#sec-ventana' },
+            { label: '☕ Cozy Barista', hash: '#sec-barista' },
+            { label: '🌸 Jardín Lirios', hash: '#sec-lirios' },
+            { label: '💿 Tocadiscos', hash: '#sec-refugio' },
+            { label: '📝 Pista 22', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-20', date: '20 de Diciembre', title: '🥞 Brunch & «The Manu Times»', file: 'dias/dia-20.html',
+          unlock: '2026-12-20T10:00:00-05:00',
+          activities: [
+            { label: '🥞 Torre Pancakes', hash: '#sec-pancakes' },
+            { label: '🥐 Bandeja Ideal', hash: '#sec-bandeja' },
+            { label: '🗞️ The Manu Times', hash: '#sec-times' },
+            { label: '📝 Pista 23', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-21', date: '21 de Diciembre', title: '🎬 Backstage Animado: Canal de Pedro', file: 'dias/dia-21.html',
+          unlock: '2026-12-21T10:00:00-05:00',
+          activities: [
+            { label: '🎬 Sala de Estreno', hash: '#sec-estreno' },
+            { label: '🎨 Directora 1 Día', hash: '#sec-directora' },
+            { label: '🖼️ Miniatura HD', hash: '#sec-miniatura' },
+            { label: '📝 Pista 24', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-22', date: '22 de Diciembre', title: '🔭 Observatorio de los 20', file: 'dias/dia-22.html',
+          unlock: '2026-12-22T10:00:00-05:00',
+          activities: [
+            { label: '🔭 Telescopio', hash: '#sec-telescopio' },
+            { label: '🏮 Farolitos', hash: '#sec-farolitos' },
+            { label: '🌌 Mapa Estelar', hash: '#sec-mapa' },
+            { label: '📝 Pista 25', hash: '#dailyQuestionBox' }
+          ]
+        },
+        {
+          id: 'dia-23', date: '23 de Diciembre', title: '🕯️ La Víspera: Pequeñas Cosas Bonitas', file: 'dias/dia-23.html',
+          unlock: '2026-12-23T10:00:00-05:00',
+          activities: [
+            { label: '🕯️ Museo 12 Alegrías', hash: '#d23-sec-museo' },
+            { label: '∞ Enciende Infinito', hash: '#d23-sec-infinito' },
+            { label: '⏳ Antesala del 24', hash: '#d23-sec-antesala' },
+            { label: '📝 Pista 26', hash: '#dailyQuestionBox' }
+          ]
+        }
+      ];
+
+      let answersMap = {};
+      try {
+        answersMap = JSON.parse(localStorage.getItem('manu_story_answers_v1') || '{}');
+      } catch {}
+
+      let activeFilter = 'all';
+      const gridEl = document.getElementById('pgDaysGrid');
+      const syncNoteEl = document.getElementById('pgSyncNote');
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getUnlockedDays() {
+        const now = new Date();
+        return DAYS_CATALOG.filter((d) => isDevMode() || now >= new Date(d.unlock));
+      }
+
+      function hasSavedAnswer(key) {
+        const row = answersMap && answersMap[key];
+        return Boolean(row && String(row.answer || '').trim());
+      }
+
+      function renderProgress() {
+        const unlocked = getUnlockedDays();
+        const totalCluesDone = DAYS_CATALOG.filter((d) => hasSavedAnswer(d.id)).length;
+        const pct = Math.round((totalCluesDone / 26) * 100);
+
+        document.getElementById('kpiClues').textContent = `${totalCluesDone} / 26`;
+        document.getElementById('kpiCluesSub').textContent =
+          totalCluesDone >= 26
+            ? '¡Libro del Infinito 100 % listo!'
+            : `${unlocked.length} días abiertos hoy • ${unlocked.filter((d) => !hasSavedAnswer(d.id)).length} por responder`;
+        document.getElementById('pgPctLabel').textContent = `${pct} %`;
+        document.getElementById('pgProgressFill').style.width = `${pct}%`;
+
+        const doneList = unlocked.filter((d) => hasSavedAnswer(d.id));
+        const pendingList = unlocked.filter((d) => !hasSavedAnswer(d.id));
+        document.getElementById('cntAll').textContent = String(unlocked.length);
+        document.getElementById('cntPending').textContent = String(pendingList.length);
+        document.getElementById('cntDone').textContent = String(doneList.length);
+
+        const shown = activeFilter === 'done'
+          ? doneList
+          : activeFilter === 'pending'
+            ? pendingList
+            : unlocked;
+
+        if (shown.length === 0) {
+          gridEl.innerHTML = `<div class="pg-empty">${
+            activeFilter === 'pending'
+              ? '¡Increíble! Ya guardaste todas las pistas de los días abiertos hasta hoy ✨'
+              : 'Todavía no hay días en esta categoría ✨'
+          }</div>`;
+          return;
+        }
+
+        gridEl.innerHTML = shown.map((day) => {
+          const done = hasSavedAnswer(day.id);
+          const ansText = done ? String(answersMap[day.id].answer).trim() : '';
+
+          const extras = [];
+          if (Array.isArray(day.extraAnswerKeys)) {
+            day.extraAnswerKeys.forEach((ex) => {
+              if (hasSavedAnswer(ex.key)) extras.push(`✓ ${ex.label}`);
+            });
+          }
+          if (typeof day.localCheck === 'function') {
+            day.localCheck().forEach((lbl) => extras.push(lbl));
+          }
+
+          const buildUrl = (hash) => {
+            const raw = `${day.file}${hash || ''}`;
+            return typeof window.withSiteVersion === 'function' ? window.withSiteVersion(raw) : raw;
+          };
+
+          const jumpLinks = [];
+          if (!done) {
+            jumpLinks.push(`<a class="pg-jump-link primary" href="${escapeHtml(buildUrl('#dailyQuestionBox'))}">📝 Responder pista →</a>`);
+          }
+          day.activities.forEach((act) => {
+            if (!done && act.hash === '#dailyQuestionBox') return;
+            jumpLinks.push(`<a class="pg-jump-link" href="${escapeHtml(buildUrl(act.hash))}">${escapeHtml(act.label)}</a>`);
+          });
+
+          return `
+            <article class="pg-day-card ${done ? 'is-done' : ''}">
+              <div>
+                <div class="pg-day-head">
+                  <div>
+                    <span class="pg-day-date">${escapeHtml(day.date)}</span>
+                    <h2 class="pg-day-name">${escapeHtml(day.title)}</h2>
+                  </div>
+                  <span class="pg-status-badge ${done ? 'done' : 'pending'}">
+                    ${done ? '✓ Pista guardada' : '✨ Disponible'}
+                  </span>
+                </div>
+
+                ${done ? `
+                  <div class="pg-clue-preview" style="margin-top:10px;">
+                    <strong>Tu pista:</strong> «${escapeHtml(ansText.slice(0, 120))}${ansText.length > 120 ? '…' : ''}»
+                  </div>
+                ` : ''}
+
+                ${extras.length ? `
+                  <div class="pg-extras-row" style="margin-top:9px;">
+                    ${extras.map((ex) => `<span class="pg-extra-pill">${escapeHtml(ex)}</span>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="pg-jumps-wrap">
+                ${jumpLinks.join('')}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      async function syncAllCloudData() {
+        if (document.documentElement.classList.contains('auth-locked')) return;
+        syncNoteEl.textContent = 'Actualizando desde la nube…';
+
+        try {
+          const [ansRes, cupRes, igRes] = await Promise.all([
+            fetch(CLOUD_URL, { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+            fetch(`${CLOUD_URL}?action=getCupones&t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+            fetch(`${CLOUD_URL}?action=getInsta&t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null)
+          ]);
+
+          if (ansRes && typeof ansRes === 'object') {
+            answersMap = { ...answersMap, ...ansRes };
+          }
+
+          if (cupRes && Array.isArray(cupRes.unlockedCoupons)) {
+            const cCount = cupRes.unlockedCoupons.length;
+            document.getElementById('kpiCoupons').textContent = `${cCount} / 50`;
+            document.getElementById('kpiCouponsSub').textContent = `${50 - cCount} cupones aún por raspar`;
+          }
+
+          if (igRes && Array.isArray(igRes.posts)) {
+            const pCount = igRes.posts.length;
+            let cmCount = 0;
+            const inter = igRes.interactions || {};
+            Object.keys(inter).forEach((k) => {
+              if (Array.isArray(inter[k]?.comments)) cmCount += inter[k].comments.length;
+            });
+            document.getElementById('kpiInsta').textContent = `${pCount} fotos`;
+            document.getElementById('kpiInstaSub').textContent = `${cmCount} comentarios en nuestro feed`;
+          }
+
+          syncNoteEl.textContent = `✓ Sincronizado en vivo • ${new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}`;
+        } catch {
+          syncNoteEl.textContent = 'Mostrando progreso guardado en este dispositivo';
+        }
+
+        renderProgress();
+      }
+
+      document.getElementById('pgFilters').querySelectorAll('.pg-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('pgFilters').querySelectorAll('.pg-filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter || 'all';
+          renderProgress();
+        });
+      });
+
+      document.getElementById('pgRefreshBtn').addEventListener('click', syncAllCloudData);
+
+      renderProgress();
+      syncAllCloudData();
+    });
+  </script>
+</body>
+</html>

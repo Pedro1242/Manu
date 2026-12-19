@@ -52,8 +52,7 @@ const STORY_CLUE_KEYS = [
 const STORY_CLOUD_URL =
   'https://script.google.com/macros/s/AKfycbxBHfdHasn0zuCnAlrPsCqjlSMFBXIOvbfXymiN-5vSVVafuSnXONg5CdIxPFahj8Z-6w/exec';
 
-// Marcos SVG ornamentales alrededor del arco de cada día según el personaje activo
-// (Fácil de extender cuando agregues más personajes: solo añade su clave aquí)
+// Marcos SVG ornamentales alrededor del arco de cada día según el personaje activo y si ya fue respondido
 const PORTAL_THEME_FRAMES = {
   thor: `
     <svg class="day-theme-frame frame-thor" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
@@ -73,6 +72,23 @@ const PORTAL_THEME_FRAMES = {
       <circle cx="90" cy="205" r="2.3" fill="#93c5fd"/>
     </svg>
   `,
+  thorCompleted: `
+    <svg class="day-theme-frame frame-thor frame-completed" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Doble anillo de oro forjado asgardiano (capítulo completado) -->
+      <path class="frame-filigree" d="M 14,96 A 76,76 0 0,1 166,96 L 166,190 Q 166,207 149,207 L 31,207 Q 14,207 14,190 Z" fill="none" stroke="#fde047" stroke-width="2.2" opacity="0.92"/>
+      <path d="M 20,97 A 70,70 0 0,1 160,97 L 160,189 Q 160,201 148,201 L 32,201 Q 20,201 20,189 Z" fill="none" stroke="#34d399" stroke-width="1.15" stroke-dasharray="6 5" opacity="0.72"/>
+      <!-- Corona real luminosa en la cima -->
+      <path d="M 90,4 L 96,17 L 107,14 L 98,24 L 90,29 L 82,24 L 73,14 L 84,17 Z" fill="#fde047" opacity="0.98"/>
+      <circle cx="90" cy="18" r="2.6" fill="#34d399"/>
+      <!-- Laureles / alas doradas suaves abrazando los costados -->
+      <path d="M 11,88 Q 4,116 12,146 M 169,88 Q 176,116 168,146" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" opacity="0.86"/>
+      <circle cx="11" cy="117" r="2.5" fill="#6ee7b7"/>
+      <circle cx="169" cy="117" r="2.5" fill="#6ee7b7"/>
+      <!-- Sello forjado en la base -->
+      <path d="M 64,206 L 90,215 L 116,206 L 90,198 Z" fill="#fde047" opacity="0.28" stroke="#fde047" stroke-width="1.6"/>
+      <circle cx="90" cy="206" r="2.8" fill="#34d399"/>
+    </svg>
+  `,
   gojo: `
     <svg class="day-theme-frame frame-gojo" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
       <!-- Halo místico del Infinito -->
@@ -85,8 +101,40 @@ const PORTAL_THEME_FRAMES = {
       <path d="M 168,112 Q 173,128 167,144" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round" opacity="0.68"/>
       <path d="M 72,205 Q 90,213 108,205" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
     </svg>
+  `,
+  gojoCompleted: `
+    <svg class="day-theme-frame frame-gojo frame-completed" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Halo continuo del Infinito sellado (pista guardada) -->
+      <path class="frame-filigree" d="M 14,96 A 76,76 0 0,1 166,96 L 166,190 Q 166,207 149,207 L 31,207 Q 14,207 14,190 Z" fill="none" stroke="#34d399" stroke-width="2" opacity="0.88"/>
+      <path d="M 20,97 A 70,70 0 0,1 160,97 L 160,189 Q 160,201 148,201 L 32,201 Q 20,201 20,189 Z" fill="none" stroke="#7dd3fc" stroke-width="1.2" opacity="0.72"/>
+      <!-- Estrella del Infinito iluminada en la corona -->
+      <path d="M 90,5 L 93.5,17 L 103,20 L 93.5,23 L 90,33 L 86.5,23 L 77,20 L 86.5,17 Z" fill="#6ee7b7" opacity="0.96"/>
+      <circle cx="36" cy="39" r="2.8" fill="#7dd3fc"/>
+      <circle cx="144" cy="39" r="2.8" fill="#6ee7b7"/>
+      <!-- Órbitas armónicas laterales -->
+      <path d="M 10,104 Q 4,128 12,152" fill="none" stroke="#6ee7b7" stroke-width="1.9" stroke-linecap="round" opacity="0.85"/>
+      <path d="M 170,104 Q 176,128 168,152" fill="none" stroke="#7dd3fc" stroke-width="1.9" stroke-linecap="round" opacity="0.85"/>
+      <!-- Sello inferior completado -->
+      <path d="M 68,206 Q 90,215 112,206" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="90" cy="208" r="2.6" fill="#fde047"/>
+    </svg>
   `
 };
+
+const completedDayIds = new Set();
+
+function hydrateCompletedDaysFromObj(obj) {
+  if (!obj || typeof obj !== 'object') return;
+  STORY_CLUE_KEYS.forEach((k) => {
+    if (obj[k] && String(obj[k].answer || '').trim()) {
+      completedDayIds.add(k);
+    }
+  });
+}
+
+try {
+  hydrateCompletedDaysFromObj(JSON.parse(localStorage.getItem('manu_story_answers_v1') || '{}'));
+} catch {}
 
 function getActiveThemeId() {
   return (
@@ -100,17 +148,32 @@ function getActiveThemeSymbol() {
   return getActiveThemeId() === 'thor' ? '⚡' : '∞';
 }
 
-function getPortalFrameHtml(themeId) {
+function getPortalFrameHtml(themeId, isCompleted = false) {
+  if (isCompleted) {
+    return themeId === 'thor' ? PORTAL_THEME_FRAMES.thorCompleted : PORTAL_THEME_FRAMES.gojoCompleted;
+  }
   return PORTAL_THEME_FRAMES[themeId] || PORTAL_THEME_FRAMES.gojo;
 }
 
 window.refreshCalendarThemeFrames = function (themeId) {
   const id = themeId || getActiveThemeId();
-  const html = getPortalFrameHtml(id);
   document.querySelectorAll('.day-portal:not(.is-locked):not(.is-construction)').forEach((portal) => {
+    const isCompleted = completedDayIds.has(portal.dataset.dayId || '');
+    portal.classList.toggle('is-completed', isCompleted);
     const old = portal.querySelector('.day-theme-frame');
     if (old) old.remove();
-    portal.insertAdjacentHTML('afterbegin', html);
+    portal.insertAdjacentHTML('afterbegin', getPortalFrameHtml(id, isCompleted));
+
+    const existingSeal = portal.querySelector('.day-done-seal');
+    if (isCompleted && !existingSeal) {
+      const seal = document.createElement('span');
+      seal.className = 'day-done-seal';
+      seal.title = 'Pista guardada en tu cuento ✨';
+      seal.textContent = '✓';
+      portal.appendChild(seal);
+    } else if (!isCompleted && existingSeal) {
+      existingSeal.remove();
+    }
   });
 };
 
@@ -281,10 +344,12 @@ function configurePortal(portal, item) {
   const isConstruction = CONSTRUCTION_DAY_IDS.has(dayId);
   const now = new Date();
   const isToday = !locked && !isConstruction && now >= item.unlockDate && isSameBogotaDay(now, item.unlockDate);
+  const isCompleted = !locked && !isConstruction && Boolean(dayId && completedDayIds.has(dayId));
 
   portal.classList.toggle('is-locked', locked && !isConstruction);
   portal.classList.toggle('is-construction', isConstruction);
   portal.classList.toggle('is-today', isToday);
+  portal.classList.toggle('is-completed', isCompleted);
   portal.dataset.unlockTs = String(item.unlockDate.getTime());
   if (dayId) portal.dataset.dayId = dayId;
 
@@ -298,9 +363,12 @@ function configurePortal(portal, item) {
     `;
   } else {
     const themeSym = item.useThemeSymbol ? getActiveThemeSymbol() : item.symbol;
-    const frameHtml = locked ? '' : getPortalFrameHtml(getActiveThemeId());
+    const frameHtml = locked ? '' : getPortalFrameHtml(getActiveThemeId(), isCompleted);
     const microTag = !locked && dayId && DAY_MICRO_TAGS[dayId]
       ? `<span class="day-micro-tag">${DAY_MICRO_TAGS[dayId]}</span>`
+      : '';
+    const doneSeal = isCompleted
+      ? '<span class="day-done-seal" title="Pista guardada en tu cuento ✨">✓</span>'
       : '';
     portal.innerHTML = `
       ${frameHtml}
@@ -309,6 +377,7 @@ function configurePortal(portal, item) {
       <span class="day-number">${item.day}</span>
       <span class="day-label">${locked ? 'Sellado' : item.month}</span>
       ${microTag}
+      ${doneSeal}
     `;
   }
 
@@ -431,9 +500,14 @@ async function syncJourneyCluesFromCloud() {
     const res = await fetch(STORY_CLOUD_URL, { method: 'GET', cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
+    completedDayIds.clear();
+    hydrateCompletedDaysFromObj(data);
     const count = countStoryCluesFromObj(data);
     cluesEl.dataset.cloudSynced = '1';
     cluesEl.textContent = `📖 ${count} / 26 pistas para el 24`;
+    if (typeof window.refreshCalendarThemeFrames === 'function') {
+      window.refreshCalendarThemeFrames(getActiveThemeId());
+    }
   } catch {}
 }
 
