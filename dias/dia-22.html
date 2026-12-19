@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>22 de Diciembre â€¢ Observatorio de los 20: Mapa de SueÃ±os âˆž</title>
+  <title>22 de Diciembre • Observatorio de los 20: Mapa de Sueños ∞</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
   <meta name="theme-color" content="#060c1d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -82,7 +82,7 @@
       pointer-events: none;
     }
 
-    /* BotÃ³n flotante de mÃºsica */
+    /* Botón flotante de música */
     .sound-orb {
       position: fixed;
       top: 20px;
@@ -268,7 +268,7 @@
     }
 
     /* =====================================================================
-       TARJETAS DE SECCIÃ“N Y CONTROLES COMUNES
+       TARJETAS DE SECCIÓN Y CONTROLES COMUNES
        ===================================================================== */
     .d22-section {
       max-width: 920px;
@@ -756,7 +756,7 @@
     }
 
     /* =====================================================================
-       ACTIVIDAD 03: MAPA ESTELAR DE TUS 20 AÃ‘OS (PNG HD 900x1200)
+       ACTIVIDAD 03: MAPA ESTELAR DE TUS 20 AÑOS (PNG HD 900x1200)
        ===================================================================== */
     .d22-map-grid {
       display: grid;
@@ -851,32 +851,32 @@
 </head>
 <body>
 
-  <!-- Fondo nocturno astronÃ³mico propio protegido -->
+  <!-- Fondo nocturno astronómico propio protegido -->
   <div class="dynamic-sky-layer d22-sky" aria-hidden="true"></div>
   <canvas id="d22StarfieldCanvas" class="d22-starfield" data-no-gojo="1" aria-hidden="true"></canvas>
   <canvas id="cursedCanvas"></canvas>
 
-  <!-- BotÃ³n flotante de mÃºsica (assets/audio/dia22-estrellas.mp3 + Pad Espacial Web Audio) -->
-  <button type="button" class="sound-orb" id="soundOrbBtn" aria-label="Activar o pausar mÃºsica del observatorio">
+  <!-- Botón flotante de música (assets/audio/dia22-estrellas.mp3 + Pad Espacial Web Audio) -->
+  <button type="button" class="sound-orb" id="soundOrbBtn" aria-label="Activar o pausar música del observatorio">
     <div class="sound-waves">
       <span></span>
       <span></span>
       <span></span>
     </div>
   </button>
-  <div class="d22-music-pill" id="d22MusicPill">ðŸ”­ MÃºsica del Observatorio</div>
+  <div class="d22-music-pill" id="d22MusicPill">🔭 Música del Observatorio</div>
   <audio id="dayBgMusic" loop preload="none"></audio>
 
   <div class="ambient-layer" aria-hidden="true">
-    <div class="floating-icon icon-1">âœ¦</div>
-    <div class="floating-icon icon-2">ðŸ”­</div>
-    <div class="floating-icon icon-3">ðŸŒ™</div>
-    <div class="floating-icon icon-4">âˆž</div>
+    <div class="floating-icon icon-1">✦</div>
+    <div class="floating-icon icon-2">🔭</div>
+    <div class="floating-icon icon-3">🌙</div>
+    <div class="floating-icon icon-4">∞</div>
   </div>
 
   <main class="day-wrapper">
     <div class="top-return-bar">
-      <a href="../index.html?calendario=1" class="back-portal-btn">â† Volver al calendario</a>
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
     </div>
 
     <header class="day-hero-header">
@@ -888,26 +888,26 @@
           <path d="M24 11L26.8 21.2L37 24L26.8 26.8L24 37L21.2 26.8L11 24L21.2 21.2L24 11Z" fill="#fef3c7" />
         </svg>
       </div>
-      <div class="d22-hero-badge">22 de Diciembre â€¢ Observatorio de los 20 âˆž</div>
-      <h1 class="day-title d22-hero-title">Observatorio de los 20: Mapa de SueÃ±os</h1>
+      <div class="d22-hero-badge">22 de Diciembre • Observatorio de los 20 ∞</div>
+      <h1 class="day-title d22-hero-title">Observatorio de los 20: Mapa de Sueños</h1>
       <p class="day-intro-lead">
-        A punto de estrenar una dÃ©cada entera por delante, abrimos la cÃºpula de esta noche despejada para ti: sin afanes ni listas rÃ­gidas, solo un cielo tranquilo para descubrir constelaciones, soltar deseos y trazar tu propio mapa de los 20.
+        A punto de estrenar una década entera por delante, abrimos la cúpula de esta noche despejada para ti: sin afanes ni listas rígidas, solo un cielo tranquilo para descubrir constelaciones, soltar deseos y trazar tu propio mapa de los 20.
       </p>
       <div class="d22-quote-card">
-        Â«No hace falta tener todo resuelto a los veinte; basta con elegir quÃ© estrellas te ilusiona seguir y disfrutar el camino a tu propio ritmo.Â»
+        «No hace falta tener todo resuelto a los veinte; basta con elegir qué estrellas te ilusiona seguir y disfrutar el camino a tu propio ritmo.»
       </div>
     </header>
 
     <!-- BARRA DE 3 SELLOS DEL OBSERVATORIO -->
-    <nav class="d22-seals-bar" aria-label="BitÃ¡cora del Observatorio DÃ­a 22">
+    <nav class="d22-seals-bar" aria-label="Bitácora del Observatorio Día 22">
       <div class="d22-seals-top">
-        <span>ðŸ”­ BitÃ¡cora AstronÃ³mica â€¢ DÃ­a 22</span>
+        <span>🔭 Bitácora Astronómica • Día 22</span>
         <span id="d22SealsCount">0 / 3 sellos</span>
       </div>
       <div class="d22-seals-pills">
-        <a href="#sec-telescopio" class="d22-seal-pill" data-d22-seal="telescopio">ðŸ”­ Constelaciones</a>
-        <a href="#sec-farolitos" class="d22-seal-pill" data-d22-seal="farolitos">ðŸ® Farolitos</a>
-        <a href="#sec-mapa" class="d22-seal-pill" data-d22-seal="mapa">ðŸŒŒ Mapa Estelar</a>
+        <a href="#sec-telescopio" class="d22-seal-pill" data-d22-seal="telescopio">🔭 Constelaciones</a>
+        <a href="#sec-farolitos" class="d22-seal-pill" data-d22-seal="farolitos">🏮 Farolitos</a>
+        <a href="#sec-mapa" class="d22-seal-pill" data-d22-seal="mapa">🌌 Mapa Estelar</a>
       </div>
     </nav>
 
@@ -916,10 +916,10 @@
          =================================================================== -->
     <section id="sec-telescopio" class="d22-section" aria-label="Telescopio Interactivo de Constelaciones">
       <div class="d22-section-head">
-        <span class="d22-eyebrow">Actividad 01 â€¢ CÃºpula AstronÃ³mica</span>
+        <span class="d22-eyebrow">Actividad 01 • Cúpula Astronómica</span>
         <h2 class="d22-heading">Telescopio de los 20: 6 Constelaciones Ocultas</h2>
         <p class="d22-lead">
-          Arrastra el visor de latÃ³n dorado sobre el cielo nocturno para revelar las <strong>6 constelaciones</strong> que guardan un impulso para esta nueva etapa. Sigue la aguja suave del borde o toca cualquier pista de abajo para enfocarla.
+          Arrastra el visor de latón dorado sobre el cielo nocturno para revelar las <strong>6 constelaciones</strong> que guardan un impulso para esta nueva etapa. Sigue la aguja suave del borde o toca cualquier pista de abajo para enfocarla.
         </p>
       </div>
 
@@ -938,9 +938,9 @@
           <strong id="d22ScopeCount" style="color:#f5d076;">0 / 6</strong>
         </div>
         <div class="d22-actions-row">
-          <button type="button" class="d22-btn-ghost d22-meteor-btn" id="d22WishMeteorBtn">ðŸŒ  Pedir deseo fugaz</button>
-          <button type="button" class="d22-btn-ghost" id="d22FocusNextBtn">ðŸ§­ Enfocar siguiente pista</button>
-          <button type="button" class="d22-btn-ghost" id="d22RevealAllBtn">âœ¨ Ver cielo completo</button>
+          <button type="button" class="d22-btn-ghost d22-meteor-btn" id="d22WishMeteorBtn">🌠 Pedir deseo fugaz</button>
+          <button type="button" class="d22-btn-ghost" id="d22FocusNextBtn">🧭 Enfocar siguiente pista</button>
+          <button type="button" class="d22-btn-ghost" id="d22RevealAllBtn">✨ Ver cielo completo</button>
         </div>
       </div>
 
@@ -948,12 +948,12 @@
 
       <div class="d22-log-box" id="d22ConstellationLog">
         <div class="d22-log-meta">
-          <span id="d22LogTag">âœ¦ Registro del Observatorio</span>
-          <span id="d22LogCoords">RA 00h 00m Â· DEC +00Â°</span>
+          <span id="d22LogTag">✦ Registro del Observatorio</span>
+          <span id="d22LogCoords">RA 00h 00m · DEC +00°</span>
         </div>
         <div class="d22-log-title" id="d22LogTitle">Explora el cielo nocturno con el visor</div>
         <p class="d22-log-text" id="d22LogText">
-          Desliza el telescopio hacia los destellos suaves o usa el botÃ³n Â«Enfocar siguiente pistaÂ» para ir descubriendo cada constelaciÃ³n de tus 20.
+          Desliza el telescopio hacia los destellos suaves o usa el botón «Enfocar siguiente pista» para ir descubriendo cada constelación de tus 20.
         </p>
       </div>
       <div class="d22-status" id="d22ScopeStatus" style="text-align:center;"></div>
@@ -964,10 +964,10 @@
          =================================================================== -->
     <section id="sec-farolitos" class="d22-section" aria-label="Cielo de Farolitos">
       <div class="d22-section-head">
-        <span class="d22-eyebrow d22-cyan">Actividad 02 â€¢ Deseos en Vuelo</span>
+        <span class="d22-eyebrow d22-cyan">Actividad 02 • Deseos en Vuelo</span>
         <h2 class="d22-heading">Cielo de Farolitos para tus 20</h2>
         <p class="d22-lead">
-          Escribe metas, ganas o deseos cortos â€”grandes o sencillosâ€” elige su luz y suÃ©ltalos hacia el cielo. QuedarÃ¡n guardados en este observatorio para volver a elevarse cada vez que regreses.
+          Escribe metas, ganas o deseos cortos —grandes o sencillos— elige su luz y suéltalos hacia el cielo. Quedarán guardados en este observatorio para volver a elevarse cada vez que regreses.
         </p>
       </div>
 
@@ -975,7 +975,7 @@
         <div class="d22-lantern-stage" data-no-gojo="1">
           <canvas id="d22LanternCanvas" data-no-gojo="1"></canvas>
           <div class="d22-lantern-caption">
-            <span id="d22LanternSpotlight">âœ¨ Toca cualquier farolito en el cielo para leer su deseo</span>
+            <span id="d22LanternSpotlight">✨ Toca cualquier farolito en el cielo para leer su deseo</span>
             <strong id="d22LanternCount" style="color:#f5d076;">0 en vuelo</strong>
           </div>
         </div>
@@ -994,27 +994,27 @@
             </div>
 
             <div>
-              <span class="d22-field-label">Ideas rÃ¡pidas (opcionales)</span>
+              <span class="d22-field-label">Ideas rápidas (opcionales)</span>
               <div class="d22-chips-row" id="d22LanternIdeas">
-                <button type="button" class="d22-btn-ghost" data-idea="Viajar a un lugar que siempre quise conocer">âœˆï¸ Viajar</button>
-                <button type="button" class="d22-btn-ghost" data-idea="Cuidar mi calma y disfrutar sin prisas">ðŸŒ™ Paz y calma</button>
-                <button type="button" class="d22-btn-ghost" data-idea="Aprender algo nuevo solo por el gusto de hacerlo">ðŸŽ¨ Aprender algo</button>
-                <button type="button" class="d22-btn-ghost" data-idea="Crecer en mis proyectos y celebrar cada paso">âœ¨ Proyectos</button>
-                <button type="button" class="d22-btn-ghost" data-idea="Vivir un concierto o noche inolvidable">ðŸŽ¶ Concierto</button>
+                <button type="button" class="d22-btn-ghost" data-idea="Viajar a un lugar que siempre quise conocer">✈️ Viajar</button>
+                <button type="button" class="d22-btn-ghost" data-idea="Cuidar mi calma y disfrutar sin prisas">🌙 Paz y calma</button>
+                <button type="button" class="d22-btn-ghost" data-idea="Aprender algo nuevo solo por el gusto de hacerlo">🎨 Aprender algo</button>
+                <button type="button" class="d22-btn-ghost" data-idea="Crecer en mis proyectos y celebrar cada paso">✨ Proyectos</button>
+                <button type="button" class="d22-btn-ghost" data-idea="Vivir un concierto o noche inolvidable">🎶 Concierto</button>
               </div>
             </div>
 
             <div>
               <span class="d22-field-label">2. Elige el color de la luz</span>
               <div class="d22-chips-row" id="d22LanternColorRow">
-                <button type="button" class="d22-btn-ghost d22-active" data-lcolor="gold">âœ¨ Dorado CÃ¡lido</button>
-                <button type="button" class="d22-btn-ghost" data-lcolor="infinity">ðŸ’™ Azul Infinito</button>
-                <button type="button" class="d22-btn-ghost" data-lcolor="lavender">ðŸ’œ Lavanda Estelar</button>
+                <button type="button" class="d22-btn-ghost d22-active" data-lcolor="gold">✨ Dorado Cálido</button>
+                <button type="button" class="d22-btn-ghost" data-lcolor="infinity">💙 Azul Infinito</button>
+                <button type="button" class="d22-btn-ghost" data-lcolor="lavender">💜 Lavanda Estelar</button>
               </div>
             </div>
 
             <div class="d22-actions-row">
-              <button type="button" class="d22-btn-primary" id="d22LaunchLanternBtn">ðŸ® Soltar farolito al cielo</button>
+              <button type="button" class="d22-btn-primary" id="d22LaunchLanternBtn">🏮 Soltar farolito al cielo</button>
               <button type="button" class="d22-btn-ghost" id="d22ClearLanternsBtn" style="font-size:0.75rem;">Limpiar cielo</button>
             </div>
           </div>
@@ -1029,14 +1029,14 @@
     </section>
 
     <!-- ===================================================================
-         ACTIVIDAD 03: MAPA ESTELAR DE TUS 20 AÃ‘OS (PNG HD 900x1200)
+         ACTIVIDAD 03: MAPA ESTELAR DE TUS 20 AÑOS (PNG HD 900x1200)
          =================================================================== -->
-    <section id="sec-mapa" class="d22-section" aria-label="Mapa Estelar de tus 20 aÃ±os">
+    <section id="sec-mapa" class="d22-section" aria-label="Mapa Estelar de tus 20 años">
       <div class="d22-section-head">
-        <span class="d22-eyebrow d22-violet">Actividad 03 â€¢ EdiciÃ³n AstronÃ³mica HD &amp; Pista 25</span>
-        <h2 class="d22-heading">Mapa Estelar de tus 20 AÃ±os</h2>
+        <span class="d22-eyebrow d22-violet">Actividad 03 • Edición Astronómica HD &amp; Pista 25</span>
+        <h2 class="d22-heading">Mapa Estelar de tus 20 Años</h2>
         <p class="d22-lead">
-          Crea tu carta celeste personalizada del <strong>22 Â· XII Â· 2026</strong> con tu deseo grande de los 20, elige paleta y constelaciÃ³n guÃ­a, descÃ¡rgala en <strong>PNG HD (900Ã—1200)</strong> y llÃ©vala en un clic a tu Pista 25.
+          Crea tu carta celeste personalizada del <strong>22 · XII · 2026</strong> con tu deseo grande de los 20, elige paleta y constelación guía, descárgala en <strong>PNG HD (900×1200)</strong> y llévala en un clic a tu Pista 25.
         </p>
       </div>
 
@@ -1052,17 +1052,17 @@
               id="d22BigWishInput"
               class="d22-textarea"
               maxlength="140"
-              placeholder="Escribe ese sueÃ±o grande que te ilusiona cumplir en tus 20..."
-            >Construir una vida tranquila, viajar lejos y sentirme orgullosa de cada paso que dÃ© âˆž</textarea>
+              placeholder="Escribe ese sueño grande que te ilusiona cumplir en tus 20..."
+            >Construir una vida tranquila, viajar lejos y sentirme orgullosa de cada paso que dé ∞</textarea>
             <div class="d22-chips-row" style="margin-top:8px;" id="d22WishPresets">
-              <button type="button" class="d22-btn-ghost" data-wpreset="Construir una vida tranquila, viajar lejos y sentirme orgullosa de cada paso que dÃ© âˆž">âœ¨ Vida propia</button>
-              <button type="button" class="d22-btn-ghost" data-wpreset="Conocer el mundo a mi ritmo, cumplir mis metas y nunca perder mi chispa âœ¦">ðŸŒ Explorar</button>
-              <button type="button" class="d22-btn-ghost" data-wpreset="Crecer en lo que amo, rodearme de paz y atreverme a soÃ±ar en grande ðŸŒ™">ðŸŒ™ Crecer en paz</button>
+              <button type="button" class="d22-btn-ghost" data-wpreset="Construir una vida tranquila, viajar lejos y sentirme orgullosa de cada paso que dé ∞">✨ Vida propia</button>
+              <button type="button" class="d22-btn-ghost" data-wpreset="Conocer el mundo a mi ritmo, cumplir mis metas y nunca perder mi chispa ✦">🌍 Explorar</button>
+              <button type="button" class="d22-btn-ghost" data-wpreset="Crecer en lo que amo, rodearme de paz y atreverme a soñar en grande 🌙">🌙 Crecer en paz</button>
             </div>
           </div>
 
           <div>
-            <label for="d22MapTitleInput" class="d22-field-label">2. TÃ­tulo de tu carta estelar</label>
+            <label for="d22MapTitleInput" class="d22-field-label">2. Título de tu carta estelar</label>
             <input
               type="text"
               id="d22MapTitleInput"
@@ -1073,30 +1073,30 @@
           </div>
 
           <div>
-            <span class="d22-field-label">3. ConstelaciÃ³n principal del mapa</span>
+            <span class="d22-field-label">3. Constelación principal del mapa</span>
             <div class="d22-chips-row" id="d22MapConstChoices">
-              <button type="button" class="d22-btn-ghost d22-active" data-mconst="infinito">âˆž El Infinito</button>
-              <button type="button" class="d22-btn-ghost" data-mconst="brujula">ðŸ§­ La BrÃºjula</button>
-              <button type="button" class="d22-btn-ghost" data-mconst="viaje">âœˆï¸ El Viaje</button>
-              <button type="button" class="d22-btn-ghost" data-mconst="chispa">âœ¨ La Chispa</button>
-              <button type="button" class="d22-btn-ghost" data-mconst="voz">ðŸŽµ La Voz</button>
-              <button type="button" class="d22-btn-ghost" data-mconst="horizonte">ðŸŒ… El Horizonte</button>
+              <button type="button" class="d22-btn-ghost d22-active" data-mconst="infinito">∞ El Infinito</button>
+              <button type="button" class="d22-btn-ghost" data-mconst="brujula">🧭 La Brújula</button>
+              <button type="button" class="d22-btn-ghost" data-mconst="viaje">✈️ El Viaje</button>
+              <button type="button" class="d22-btn-ghost" data-mconst="chispa">✨ La Chispa</button>
+              <button type="button" class="d22-btn-ghost" data-mconst="voz">🎵 La Voz</button>
+              <button type="button" class="d22-btn-ghost" data-mconst="horizonte">🌅 El Horizonte</button>
             </div>
           </div>
 
           <div>
             <span class="d22-field-label">4. Paleta del cielo</span>
             <div class="d22-chips-row" id="d22MapPaletteChoices">
-              <button type="button" class="d22-btn-ghost d22-active" data-mpalette="infinity">ðŸ’™ Azul Infinito</button>
-              <button type="button" class="d22-btn-ghost" data-mpalette="brass">âœ¨ Noche de LatÃ³n</button>
-              <button type="button" class="d22-btn-ghost" data-mpalette="nebula">ðŸŒŒ Nebulosa Violeta</button>
+              <button type="button" class="d22-btn-ghost d22-active" data-mpalette="infinity">💙 Azul Infinito</button>
+              <button type="button" class="d22-btn-ghost" data-mpalette="brass">✨ Noche de Latón</button>
+              <button type="button" class="d22-btn-ghost" data-mpalette="nebula">🌌 Nebulosa Violeta</button>
             </div>
           </div>
 
           <div class="d22-bridge-card">
             <div class="d22-actions-row">
-              <button type="button" class="d22-btn-primary" id="d22DownloadMapBtn">ðŸ“¥ Descargar Mapa Estelar PNG (HD)</button>
-              <button type="button" class="d22-btn-secondary" id="d22SendToClue25Btn">âœ¦ Llevar deseo a Pista 25 â†“</button>
+              <button type="button" class="d22-btn-primary" id="d22DownloadMapBtn">📥 Descargar Mapa Estelar PNG (HD)</button>
+              <button type="button" class="d22-btn-secondary" id="d22SendToClue25Btn">✦ Llevar deseo a Pista 25 ↓</button>
             </div>
             <div class="d22-status" id="d22MapStatus" style="margin-top:2px;"></div>
           </div>
@@ -1107,7 +1107,7 @@
     <!-- CUPONERA OFICIAL -->
     <div id="infinityCouponsPanel"></div>
 
-    <!-- PREGUNTA DEL DÃA 22 (PISTA 25: ESTRELLA GUÃA) -->
+    <!-- PREGUNTA DEL DÍA 22 (PISTA 25: ESTRELLA GUÍA) -->
     <div id="dailyQuestionBox" data-day-id="dia-22"></div>
   </main>
 
@@ -1251,7 +1251,7 @@
       requestAnimationFrame(animateBgStars);
 
       // =========================================================================
-      // 1. AUDIO DEL OBSERVATORIO (dia22-estrellas.mp3 + PAD ESPACIAL CÃLIDO)
+      // 1. AUDIO DEL OBSERVATORIO (dia22-estrellas.mp3 + PAD ESPACIAL CÁLIDO)
       // =========================================================================
       const bgMusicEl = document.getElementById('dayBgMusic');
       const soundOrbBtn = document.getElementById('soundOrbBtn');
@@ -1386,7 +1386,7 @@
               isMusicPlaying = true;
               soundOrbBtn.classList.add('playing');
               musicPillEl.classList.add('d22-active');
-              musicPillEl.textContent = 'ðŸ”­ Observatorio â€¢ Sonando';
+              musicPillEl.textContent = '🔭 Observatorio • Sonando';
               let v = 0.2;
               const fade = setInterval(() => {
                 if (!isMusicPlaying || bgMusicEl.paused) { clearInterval(fade); return; }
@@ -1400,7 +1400,7 @@
                 isMusicPlaying = true;
                 soundOrbBtn.classList.add('playing');
                 musicPillEl.classList.add('d22-active');
-                musicPillEl.textContent = 'ðŸŒŒ Pad Estelar â€¢ Sonando';
+                musicPillEl.textContent = '🌌 Pad Estelar • Sonando';
                 startSpacePadLoop();
               }
             });
@@ -1408,7 +1408,7 @@
           isMusicPlaying = true;
           soundOrbBtn.classList.add('playing');
           musicPillEl.classList.add('d22-active');
-          musicPillEl.textContent = 'ðŸŒŒ Pad Estelar â€¢ Sonando';
+          musicPillEl.textContent = '🌌 Pad Estelar • Sonando';
           startSpacePadLoop();
         }
       }
@@ -1428,7 +1428,7 @@
           musicPillEl.classList.remove('d22-active');
           bgMusicEl.pause();
           stopSpacePadLoop();
-          musicPillEl.textContent = 'ðŸ”­ MÃºsica del Observatorio';
+          musicPillEl.textContent = '🔭 Música del Observatorio';
         } else {
           userPausedMusic = false;
           startDayMusic(true);
@@ -1441,11 +1441,11 @@
       const CONSTELLATIONS = [
         {
           id: 'brujula',
-          name: 'La BrÃºjula',
+          name: 'La Brújula',
           subtitle: 'Norte Propio',
-          coords: 'RA 02h 14m Â· DEC +28Â°',
+          coords: 'RA 02h 14m · DEC +28°',
           center: { x: 0.19, y: 0.30 },
-          note: 'Que tus decisiones en los 20 sigan lo que te da paz y curiosidad, sin compararte nunca con el reloj de nadie mÃ¡s.',
+          note: 'Que tus decisiones en los 20 sigan lo que te da paz y curiosidad, sin compararte nunca con el reloj de nadie más.',
           stars: [
             [-0.055, 0.00], [0.00, -0.085], [0.055, 0.00], [0.00, 0.085], [0.00, 0.00]
           ],
@@ -1455,9 +1455,9 @@
           id: 'voz',
           name: 'La Voz',
           subtitle: 'Autenticidad',
-          coords: 'RA 06h 40m Â· DEC +51Â°',
+          coords: 'RA 06h 40m · DEC +51°',
           center: { x: 0.49, y: 0.23 },
-          note: 'Decir lo que piensas, cuidar tus lÃ­mites con serenidad y ocupar tu espacio tal como eres, sin encogerte para nadie.',
+          note: 'Decir lo que piensas, cuidar tus límites con serenidad y ocupar tu espacio tal como eres, sin encogerte para nadie.',
           stars: [
             [-0.07, 0.03], [-0.03, -0.04], [0.015, 0.02], [0.055, -0.06], [0.085, 0.00]
           ],
@@ -1467,7 +1467,7 @@
           id: 'viaje',
           name: 'El Viaje',
           subtitle: 'Nuevas Rutas',
-          coords: 'RA 11h 08m Â· DEC +19Â°',
+          coords: 'RA 11h 08m · DEC +19°',
           center: { x: 0.80, y: 0.29 },
           note: 'Maletas ligeras, ciudades distintas, atardeceres inesperados y el gusto enorme de conocer rincones que hoy solo imaginas.',
           stars: [
@@ -1478,10 +1478,10 @@
         {
           id: 'chispa',
           name: 'La Chispa',
-          subtitle: 'CreaciÃ³n y Talento',
-          coords: 'RA 15h 22m Â· DEC +44Â°',
+          subtitle: 'Creación y Talento',
+          coords: 'RA 15h 22m · DEC +44°',
           center: { x: 0.23, y: 0.72 },
-          note: 'Esas ideas, hobbies y talentos tuyos que merecen tiempo, juego y curiosidad para ver hasta dÃ³nde te pueden llevar.',
+          note: 'Esas ideas, hobbies y talentos tuyos que merecen tiempo, juego y curiosidad para ver hasta dónde te pueden llevar.',
           stars: [
             [0.00, -0.075], [0.06, -0.01], [0.02, 0.065], [-0.055, 0.045], [-0.065, -0.025], [0.00, 0.00]
           ],
@@ -1491,9 +1491,9 @@
           id: 'horizonte',
           name: 'El Horizonte',
           subtitle: 'Calma en Movimiento',
-          coords: 'RA 19h 55m Â· DEC -12Â°',
+          coords: 'RA 19h 55m · DEC -12°',
           center: { x: 0.52, y: 0.74 },
-          note: 'Aprender, probar y cambiar de ruta sin dureza contigo misma: los 20 tambiÃ©n estÃ¡n hechos para experimentar y respirar hondo.',
+          note: 'Aprender, probar y cambiar de ruta sin dureza contigo misma: los 20 también están hechos para experimentar y respirar hondo.',
           stars: [
             [-0.08, 0.03], [-0.035, -0.03], [0.01, -0.05], [0.055, -0.02], [0.085, 0.035]
           ],
@@ -1502,10 +1502,10 @@
         {
           id: 'infinito',
           name: 'El Infinito',
-          subtitle: 'SueÃ±o Grande',
-          coords: 'RA 22h 12m Â· DEC +64Â°',
+          subtitle: 'Sueño Grande',
+          coords: 'RA 22h 12m · DEC +64°',
           center: { x: 0.81, y: 0.70 },
-          note: 'Ese deseo grande que hoy parece lejano, pero que paso a paso â€”a tu ritmo y sin presionesâ€” empieza a volverse parte de tu historia âˆž',
+          note: 'Ese deseo grande que hoy parece lejano, pero que paso a paso —a tu ritmo y sin presiones— empieza a volverse parte de tu historia ∞',
           stars: [
             [-0.07, -0.035], [-0.07, 0.035], [0.00, 0.00], [0.07, -0.035], [0.07, 0.035]
           ],
@@ -1535,7 +1535,7 @@
       let scopeW = 720;
       let scopeH = 450;
 
-      // PosiciÃ³n normalizada del visor (con inercia suave)
+      // Posición normalizada del visor (con inercia suave)
       const lens = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, dragging: false };
       let scopeBgStars = [];
       let lockPulse = 0;
@@ -1577,8 +1577,8 @@
           btn.type = 'button';
           btn.className = 'd22-const-chip' + (isFound ? ' d22-found' : '') + (selectedConstId === c.id ? ' d22-selected' : '');
           btn.innerHTML = isFound
-            ? `<strong>âœ¦ ${c.name}</strong><span>${c.subtitle}</span>`
-            : `<strong>â—‡ ConstelaciÃ³n oculta</strong><span>Tocar para enfocar</span>`;
+            ? `<strong>✦ ${c.name}</strong><span>${c.subtitle}</span>`
+            : `<strong>◇ Constelación oculta</strong><span>Tocar para enfocar</span>`;
           btn.addEventListener('click', () => {
             lens.tx = c.center.x;
             lens.ty = c.center.y;
@@ -1598,12 +1598,12 @@
 
         if (found === CONSTELLATIONS.length) {
           markSeal('telescopio');
-          document.getElementById('d22ScopeStatus').textContent = 'âœ¨ Â¡Cielo completo! Descubriste las 6 constelaciones de tus 20 aÃ±os.';
+          document.getElementById('d22ScopeStatus').textContent = '✨ ¡Cielo completo! Descubriste las 6 constelaciones de tus 20 años.';
         }
       }
 
       function showConstellationLog(c) {
-        document.getElementById('d22LogTag').textContent = `âœ¦ ConstelaciÃ³n revelada â€¢ ${c.subtitle}`;
+        document.getElementById('d22LogTag').textContent = `✦ Constelación revelada • ${c.subtitle}`;
         document.getElementById('d22LogCoords').textContent = c.coords;
         document.getElementById('d22LogTitle').textContent = c.name;
         document.getElementById('d22LogText').textContent = c.note;
@@ -1635,7 +1635,7 @@
             .map((id) => CONSTELLATIONS.find((x) => x.id === id)?.name || id)
             .join(', ');
           if (typeof saveGameResult === 'function') {
-            saveGameResult('DÃ­a 22', 'Observatorio de Constelaciones', `${found}/6 constelaciones`, names);
+            saveGameResult('Día 22', 'Observatorio de Constelaciones', `${found}/6 constelaciones`, names);
           }
         }
       }
@@ -1709,7 +1709,7 @@
 
         const statusEl = document.getElementById('d22ScopeStatus');
         if (statusEl) {
-          statusEl.textContent = `ðŸŒ  Estrella fugaz #${meteorWishCount} cruzando el observatorio â€” pide tu deseo en silencio para tus 20 âˆž`;
+          statusEl.textContent = `🌠 Estrella fugaz #${meteorWishCount} cruzando el observatorio — pide tu deseo en silencio para tus 20 ∞`;
         }
       }
 
@@ -1738,7 +1738,7 @@
         ctx.save();
         ctx.globalAlpha = alpha;
 
-        // LÃ­neas luminosas
+        // Líneas luminosas
         ctx.strokeStyle = highlight ? 'rgba(245, 208, 118, 0.85)' : 'rgba(125, 211, 252, 0.65)';
         ctx.lineWidth = highlight ? 2 : 1.5;
         ctx.shadowColor = highlight ? 'rgba(228, 191, 107, 0.65)' : 'rgba(56, 189, 248, 0.5)';
@@ -1765,7 +1765,7 @@
           drawFourPointStar(ctx, p.x, p.y, (idx === 0 || idx === 2 ? 5.2 : 3.8) * twinkle, '#ffffff');
         });
 
-        // Etiqueta astronÃ³mica
+        // Etiqueta astronómica
         ctx.shadowBlur = 6;
         ctx.fillStyle = highlight ? '#fef3c7' : '#bae6fd';
         ctx.font = `700 ${Math.max(11, Math.round(w * 0.017))}px "Cinzel", serif`;
@@ -1794,7 +1794,7 @@
         scopeCtx.fillStyle = skyGrad;
         scopeCtx.fillRect(0, 0, w, h);
 
-        // RetÃ­cula celeste muy tenue
+        // Retícula celeste muy tenue
         scopeCtx.save();
         scopeCtx.strokeStyle = 'rgba(228, 191, 107, 0.065)';
         scopeCtx.lineWidth = 1;
@@ -1821,7 +1821,7 @@
           scopeCtx.fill();
         }
 
-        // Destellos guÃ­a muy sutiles en constelaciones aÃºn ocultas + detecciÃ³n de descubrimiento
+        // Destellos guía muy sutiles en constelaciones aún ocultas + detección de descubrimiento
         let nearestHidden = null;
         let nearestDist = Infinity;
         CONSTELLATIONS.forEach((c) => {
@@ -1845,7 +1845,7 @@
             scopeCtx.arc(cx, cy, 8 + pulse * 9, 0, Math.PI * 2);
             scopeCtx.stroke();
 
-            // Si el visor la centra, se revela automÃ¡ticamente
+            // Si el visor la centra, se revela automáticamente
             if (d < lensR * 0.56) {
               discoverConstellation(c);
             }
@@ -1858,7 +1858,7 @@
         scopeCtx.arc(lx, ly, lensR, 0, Math.PI * 2);
         scopeCtx.clip();
 
-        // Resplandor Ã³ptico interior Azul Infinito / LatÃ³n
+        // Resplandor óptico interior Azul Infinito / Latón
         const lensBg = scopeCtx.createRadialGradient(lx, ly, 4, lx, ly, lensR);
         lensBg.addColorStop(0, 'rgba(30, 64, 130, 0.42)');
         lensBg.addColorStop(0.68, 'rgba(12, 28, 64, 0.34)');
@@ -1866,7 +1866,7 @@
         scopeCtx.fillStyle = lensBg;
         scopeCtx.fillRect(lx - lensR, ly - lensR, lensR * 2, lensR * 2);
 
-        // Estrellas mÃ¡s nÃ­tidas y brillantes dentro del visor
+        // Estrellas más nítidas y brillantes dentro del visor
         for (let i = 0; i < scopeBgStars.length; i++) {
           const s = scopeBgStars[i];
           const sx = s.x * w;
@@ -1887,7 +1887,7 @@
           }
         });
 
-        // RetÃ­cula Ã³ptica fina dentro del lente
+        // Retícula óptica fina dentro del lente
         scopeCtx.strokeStyle = 'rgba(228, 191, 107, 0.28)';
         scopeCtx.lineWidth = 1;
         scopeCtx.beginPath();
@@ -1907,7 +1907,7 @@
 
         scopeCtx.restore();
 
-        // 3. Bisel de latÃ³n dorado del telescopio
+        // 3. Bisel de latón dorado del telescopio
         scopeCtx.save();
         const bezelGrad = scopeCtx.createLinearGradient(lx - lensR, ly - lensR, lx + lensR, ly + lensR);
         bezelGrad.addColorStop(0, '#fef3c7');
@@ -1935,7 +1935,7 @@
           scopeCtx.stroke();
         }
 
-        // Indicador direccional suave hacia la constelaciÃ³n oculta mÃ¡s cercana
+        // Indicador direccional suave hacia la constelación oculta más cercana
         if (nearestHidden) {
           const ang = Math.atan2(nearestHidden.center.y * h - ly, nearestHidden.center.x * w - lx);
           const px = lx + Math.cos(ang) * (lensR + 10);
@@ -1956,7 +1956,7 @@
           scopeCtx.restore();
         }
 
-        // Estrellas fugaces dentro del telescopio (deseo fugaz + 7Âª estrella guÃ­a al completar las 6)
+        // Estrellas fugaces dentro del telescopio (deseo fugaz + 7ª estrella guía al completar las 6)
         if (discoveredSet.size === CONSTELLATIONS.length && scopeMeteors.length === 0 && Math.random() < 0.008) {
           scopeMeteors.push({
             x: w * (0.1 + Math.random() * 0.38),
@@ -1987,7 +1987,7 @@
           if (m.life >= m.maxLife) scopeMeteors.splice(i, 1);
         }
 
-        // Ondas de destello al descubrir constelaciÃ³n
+        // Ondas de destello al descubrir constelación
         for (let i = flashBursts.length - 1; i >= 0; i--) {
           const b = flashBursts[i];
           b.r += 2.6;
@@ -2007,17 +2007,17 @@
         const raH = String(Math.floor(lens.x * 23)).padStart(2, '0');
         const raM = String(Math.floor((lens.x * 23 % 1) * 59)).padStart(2, '0');
         const decDeg = Math.round((0.5 - lens.y) * 140);
-        const decStr = `${decDeg >= 0 ? '+' : ''}${decDeg}Â°`;
+        const decStr = `${decDeg >= 0 ? '+' : ''}${decDeg}°`;
         scopeCtx.fillStyle = 'rgba(254, 243, 199, 0.72)';
         scopeCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
         scopeCtx.textAlign = 'left';
-        scopeCtx.fillText(`VISOR â€¢ RA ${raH}h ${raM}m  DEC ${decStr}`, 14, 22);
+        scopeCtx.fillText(`VISOR • RA ${raH}h ${raM}m  DEC ${decStr}`, 14, 22);
 
         if (discoveredSet.size === 0) {
           lockPulse += 0.04;
           scopeCtx.fillStyle = `rgba(186, 230, 253, ${0.55 + 0.3 * Math.sin(lockPulse)})`;
           scopeCtx.textAlign = 'center';
-          scopeCtx.fillText('Arrastra el visor hacia la flecha azul para descubrir tu primera constelaciÃ³n', w * 0.5, h - 14);
+          scopeCtx.fillText('Arrastra el visor hacia la flecha azul para descubrir tu primera constelación', w * 0.5, h - 14);
         }
 
         scopeCtx.restore();
@@ -2029,7 +2029,7 @@
       // =========================================================================
       const LANTERN_STORAGE_KEY = 'd22_lanterns_v1';
       const LANTERN_PALETTES = {
-        gold:     { name: 'Dorado CÃ¡lido',    bodyTop: '#fef08a', bodyBot: '#d97706', core: '#ffffff', glow: 'rgba(251, 191, 36, 0.42)', dot: '#fbbf24' },
+        gold:     { name: 'Dorado Cálido',    bodyTop: '#fef08a', bodyBot: '#d97706', core: '#ffffff', glow: 'rgba(251, 191, 36, 0.42)', dot: '#fbbf24' },
         infinity: { name: 'Azul Infinito',    bodyTop: '#e0f2fe', bodyBot: '#0284c7', core: '#ffffff', glow: 'rgba(56, 189, 248, 0.44)', dot: '#38bdf8' },
         lavender: { name: 'Lavanda Estelar',  bodyTop: '#f3e8ff', bodyBot: '#9333ea', core: '#ffffff', glow: 'rgba(192, 132, 252, 0.42)', dot: '#c084fc' }
       };
@@ -2101,7 +2101,7 @@
         listEl.innerHTML = '';
 
         if (!savedLanterns.length) {
-          listEl.innerHTML = '<span style="font-size:0.78rem; color:#94a3b8;">AÃºn no sueltas farolitos. Escribe un deseo arriba para iluminar el cielo âœ¨</span>';
+          listEl.innerHTML = '<span style="font-size:0.78rem; color:#94a3b8;">Aún no sueltas farolitos. Escribe un deseo arriba para iluminar el cielo ✨</span>';
           return;
         }
 
@@ -2116,7 +2116,7 @@
           txt.style.cursor = 'pointer';
           txt.addEventListener('click', () => {
             highlightedLanternId = item.id;
-            document.getElementById('d22LanternSpotlight').textContent = `ðŸ® Â«${item.text}Â»`;
+            document.getElementById('d22LanternSpotlight').textContent = `🏮 «${item.text}»`;
           });
           tag.appendChild(txt);
 
@@ -2124,7 +2124,7 @@
           del.type = 'button';
           del.className = 'd22-wish-del';
           del.setAttribute('aria-label', 'Quitar farolito');
-          del.textContent = 'Ã—';
+          del.textContent = '×';
           del.addEventListener('click', () => {
             savedLanterns = savedLanterns.filter((x) => x.id !== item.id);
             activeLanterns = activeLanterns.filter((x) => x.id !== item.id);
@@ -2141,7 +2141,7 @@
         const text = input.value.trim();
         const status = document.getElementById('d22LanternStatus');
         if (!text) {
-          status.textContent = 'Escribe un deseo corto o toca una idea rÃ¡pida antes de soltarlo âœ¦';
+          status.textContent = 'Escribe un deseo corto o toca una idea rápida antes de soltarlo ✦';
           return;
         }
 
@@ -2177,8 +2177,8 @@
         }
 
         input.value = '';
-        document.getElementById('d22LanternSpotlight').textContent = `ðŸ® En vuelo: Â«${text}Â»`;
-        status.textContent = 'âœ¨ Farolito elevado y guardado en tu cielo nocturno.';
+        document.getElementById('d22LanternSpotlight').textContent = `🏮 En vuelo: «${text}»`;
+        status.textContent = '✨ Farolito elevado y guardado en tu cielo nocturno.';
         playAstroChime('lantern');
         markSeal('farolitos');
         renderLanternList();
@@ -2216,7 +2216,7 @@
         highlightedLanternId = null;
         persistLanterns();
         renderLanternList();
-        document.getElementById('d22LanternSpotlight').textContent = 'âœ¨ Cielo despejado y listo para nuevos deseos';
+        document.getElementById('d22LanternSpotlight').textContent = '✨ Cielo despejado y listo para nuevos deseos';
         document.getElementById('d22LanternStatus').textContent = '';
       });
 
@@ -2248,7 +2248,7 @@
 
         if (best) {
           highlightedLanternId = best.id;
-          document.getElementById('d22LanternSpotlight').textContent = `ðŸ® Â«${best.text}Â»`;
+          document.getElementById('d22LanternSpotlight').textContent = `🏮 «${best.text}»`;
           playAstroChime('soft');
         } else {
           // Tocar el cielo despejado invoca una estrella fugaz desde ese punto
@@ -2261,7 +2261,7 @@
             maxLife: 38
           });
           launchBgShootingStar(true);
-          document.getElementById('d22LanternSpotlight').textContent = 'ðŸŒ  Deseo fugaz lanzado en el cielo de farolitos âˆž';
+          document.getElementById('d22LanternSpotlight').textContent = '🌠 Deseo fugaz lanzado en el cielo de farolitos ∞';
           playAstroChime('meteor');
         }
       });
@@ -2311,7 +2311,7 @@
         lCtx.arc(mx + 6, my - 3, 13.5, 0, Math.PI * 2);
         lCtx.fill();
 
-        // Farolitos decorativos lejanos si aÃºn no hay guardados
+        // Farolitos decorativos lejanos si aún no hay guardados
         if (activeLanterns.length === 0) {
           for (let g = 0; g < 3; g++) {
             const gx = w * (0.25 + g * 0.25) + Math.sin(t * 0.8 + g) * 8;
@@ -2389,7 +2389,7 @@
             lCtx.globalAlpha = 1;
           }
 
-          // Halo cÃ¡lido
+          // Halo cálido
           const flicker = 0.92 + 0.08 * Math.sin(t * 7 + lt.phase);
           const glowR = (isHi ? 42 : 30) * lt.scale * flicker;
           const halo = lCtx.createRadialGradient(x, y, 2, x, y, glowR);
@@ -2433,7 +2433,7 @@
           lCtx.restore();
 
           // Etiqueta corta bajo el farolito
-          const shortTxt = lt.text.length > 26 ? `${lt.text.slice(0, 25)}â€¦` : lt.text;
+          const shortTxt = lt.text.length > 26 ? `${lt.text.slice(0, 25)}…` : lt.text;
           lCtx.save();
           lCtx.font = `${isHi ? '700' : '500'} ${isHi ? 11.5 : 10}px "Plus Jakarta Sans", sans-serif`;
           lCtx.textAlign = 'center';
@@ -2462,7 +2462,7 @@
           lCtx.globalAlpha = 1;
         }
 
-        // Silueta de colinas y cÃºpula del observatorio abajo
+        // Silueta de colinas y cúpula del observatorio abajo
         lCtx.fillStyle = '#050b18';
         lCtx.beginPath();
         lCtx.moveTo(0, h);
@@ -2473,7 +2473,7 @@
         lCtx.closePath();
         lCtx.fill();
 
-        // PequeÃ±a cÃºpula de observatorio a la derecha
+        // Pequeña cúpula de observatorio a la derecha
         const domeX = w * 0.82;
         const domeY = h * 0.875;
         lCtx.fillStyle = '#071124';
@@ -2491,7 +2491,7 @@
       }
 
       // =========================================================================
-      // 5. ACTIVIDAD 03: MAPA ESTELAR DE TUS 20 AÃ‘OS (PNG HD 900x1200)
+      // 5. ACTIVIDAD 03: MAPA ESTELAR DE TUS 20 AÑOS (PNG HD 900x1200)
       // =========================================================================
       const MAP_PALETTES = {
         infinity: {
@@ -2568,10 +2568,10 @@
           }
         }
         lines.push(cur);
-        // Recorte limpio si la Ãºltima lÃ­nea excede
+        // Recorte limpio si la última línea excede
         const lastIdx = lines.length - 1;
         while (ctx.measureText(lines[lastIdx]).width > maxWidth && lines[lastIdx].length > 6) {
-          lines[lastIdx] = lines[lastIdx].slice(0, -2) + 'â€¦';
+          lines[lastIdx] = lines[lastIdx].slice(0, -2) + '…';
         }
         return lines;
       }
@@ -2605,7 +2605,7 @@
           ctx.fill();
           ctx.restore();
         } else if (phaseIndex === 0 || phaseIndex === 4) {
-          // Media uÃ±a delicada
+          // Media uña delicada
           ctx.save();
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -2638,7 +2638,7 @@
         ctx.save();
         ctx.scale(sc, sc);
 
-        // 1. Fondo del pÃ³ster
+        // 1. Fondo del póster
         const bg = ctx.createLinearGradient(0, 0, 450, 600);
         bg.addColorStop(0, pal.bgTop);
         bg.addColorStop(0.55, pal.bgMid);
@@ -2646,7 +2646,7 @@
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, 450, 600);
 
-        // Marco doble astronÃ³mico
+        // Marco doble astronómico
         ctx.strokeStyle = pal.border;
         ctx.globalAlpha = 0.45;
         ctx.lineWidth = 1.4;
@@ -2665,12 +2665,12 @@
         ctx.fillStyle = pal.accent;
         ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('OBSERVATORIO DE LOS 20  â€¢  MANU', 225, 45);
+        ctx.fillText('OBSERVATORIO DE LOS 20  •  MANU', 225, 45);
         ctx.fillStyle = pal.sub;
         ctx.font = '600 9px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('22 Â· XII Â· 2026', 225, 60);
+        ctx.fillText('22 · XII · 2026', 225, 60);
 
-        // 2. CÃºpula celeste circular
+        // 2. Cúpula celeste circular
         const cx = 225;
         const cy = 228;
         const R = 142;
@@ -2684,7 +2684,7 @@
         ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2);
         ctx.fill();
 
-        // Interior de la cÃºpula clipped
+        // Interior de la cúpula clipped
         ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -2708,7 +2708,7 @@
         ctx.fillRect(-R, -46, R * 2, 92);
         ctx.restore();
 
-        // RetÃ­cula celeste polar dentro del cÃ­rculo
+        // Retícula celeste polar dentro del círculo
         ctx.strokeStyle = pal.border;
         ctx.globalAlpha = 0.14;
         ctx.lineWidth = 0.8;
@@ -2726,7 +2726,7 @@
         }
         ctx.globalAlpha = 1;
 
-        // Campo estelar determinÃ­stico nÃ­tido
+        // Campo estelar determinístico nítido
         for (let i = 0; i < 150; i++) {
           const ang = (i * 2.39996) % (Math.PI * 2);
           const dist = Math.sqrt(((i * 37) % 150) / 150) * (R - 6);
@@ -2741,7 +2741,7 @@
         }
         ctx.globalAlpha = 1;
 
-        // ConstelaciÃ³n principal destacada en el corazÃ³n de la carta
+        // Constelación principal destacada en el corazón de la carta
         const scaleC = 920;
         const pts = featured.stars.map(([dx, dy]) => ({
           x: cx + dx * scaleC,
@@ -2772,11 +2772,11 @@
         });
         ctx.shadowBlur = 0;
 
-        // Nombre sutil de la constelaciÃ³n guÃ­a
+        // Nombre sutil de la constelación guía
         ctx.fillStyle = pal.accent;
         ctx.font = '700 10px "Cinzel", serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`âœ¦ ${featured.name.toUpperCase()} âœ¦`, cx, cy + R - 18);
+        ctx.fillText(`✦ ${featured.name.toUpperCase()} ✦`, cx, cy + R - 18);
 
         ctx.restore();
 
@@ -2805,7 +2805,7 @@
         }
         ctx.globalAlpha = 1;
 
-        // Puntos cardinales astronÃ³micos
+        // Puntos cardinales astronómicos
         ctx.fillStyle = pal.accent;
         ctx.font = '700 9px "Cinzel", serif';
         ctx.textAlign = 'center';
@@ -2832,26 +2832,26 @@
         ctx.fillStyle = pal.sub;
         ctx.font = '600 9px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`LAT 20Â° 26' N   â€¢   ${featured.coords}   â€¢   Ã‰POCA 2026`, 225, 434);
+        ctx.fillText(`LAT 20° 26' N   •   ${featured.coords}   •   ÉPOCA 2026`, 225, 434);
 
-        // 4. TÃ­tulo y deseo grande de Manu
+        // 4. Título y deseo grande de Manu
         ctx.fillStyle = pal.title;
         ctx.font = '700 20px "Cinzel", serif';
         ctx.fillText((mapState.title || 'El Cielo de mis 20').toUpperCase(), 225, 466);
 
         ctx.fillStyle = pal.wish;
         ctx.font = 'italic 600 17px "Cormorant Garamond", Georgia, serif';
-        const wishText = `â€œ${mapState.wish || 'SoÃ±ar en grande y disfrutar cada paso a mi ritmo âˆž'}â€`;
+        const wishText = `“${mapState.wish || 'Soñar en grande y disfrutar cada paso a mi ritmo ∞'}”`;
         const lines = wrapCanvasLines(ctx, wishText, 354, 3);
         lines.forEach((line, i) => {
           ctx.fillText(line, 225, 496 + i * 21);
         });
 
-        // Pie de firma astronÃ³mica
+        // Pie de firma astronómica
         ctx.fillStyle = pal.accent;
         ctx.globalAlpha = 0.85;
         ctx.font = '600 9.5px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('22 Â· XII Â· 2026   â€¢   CALENDARIO DEL INFINITO âˆž', 225, 565);
+        ctx.fillText('22 · XII · 2026   •   CALENDARIO DEL INFINITO ∞', 225, 565);
 
         ctx.restore();
       }
@@ -2919,7 +2919,7 @@
         a.click();
         playAstroChime('complete');
         markSeal('mapa');
-        document.getElementById('d22MapStatus').textContent = 'âœ“ Mapa Estelar descargado en PNG HD (900Ã—1200) ðŸŒŒ';
+        document.getElementById('d22MapStatus').textContent = '✓ Mapa Estelar descargado en PNG HD (900×1200) 🌌';
       });
 
       document.getElementById('d22SendToClue25Btn').addEventListener('click', () => {
@@ -2933,13 +2933,13 @@
         }
         markSeal('mapa');
         playAstroChime('discover');
-        document.getElementById('d22MapStatus').textContent = 'âœ¦ Â¡Listo! Llevamos tu deseo grande abajo a la Pista 25 para guardarlo.';
+        document.getElementById('d22MapStatus').textContent = '✦ ¡Listo! Llevamos tu deseo grande abajo a la Pista 25 para guardarlo.';
         box.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (targetInput) setTimeout(() => targetInput.focus(), 460);
       });
 
       // =========================================================================
-      // INICIALIZACIÃ“N
+      // INICIALIZACIÓN
       // =========================================================================
       window.addEventListener('resize', () => {
         initBgStars();
@@ -2955,7 +2955,7 @@
       syncFlyingLanternsFromSaved();
       requestAnimationFrame(renderLanternLoop);
 
-      // Re-render mapa cuando carguen las fuentes web para tipografÃ­a perfecta
+      // Re-render mapa cuando carguen las fuentes web para tipografía perfecta
       updateMapPreview();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(updateMapPreview).catch(() => {});
