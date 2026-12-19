@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
   <link rel="stylesheet" href="css/auth-gate.css?v=2" />
   <script src="js/auth-gate.js?v=7"></script>
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/day-page.css?v=3" />
+  <link rel="stylesheet" href="css/animations.css?v=2" />
+  <link rel="stylesheet" href="css/day-page.css?v=4" />
 
   <style>
     :root {
@@ -165,6 +165,21 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      text-align: left;
+      text-decoration: none;
+      color: inherit;
+      font-family: inherit;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pg-kpi-tile.is-interactive {
+      cursor: pointer;
+    }
+
+    .pg-kpi-tile.is-interactive:hover {
+      transform: translateY(-2px);
+      border-color: var(--pg-accent);
+      background: rgba(16, 26, 52, 0.84);
     }
 
     .pg-kpi-label {
@@ -469,7 +484,7 @@
   <main class="pg-wrapper">
     <div class="pg-topbar">
       <a href="index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
-      <button type="button" class="pg-refresh-btn" id="pgRefreshBtn">↻ Actualizar desde la nube</button>
+      <button type="button" class="pg-refresh-btn" id="pgRefreshBtn">↻ Actualizar recuerdos</button>
     </div>
 
     <header class="pg-hero">
@@ -487,16 +502,16 @@
           <strong class="pg-kpi-value" id="kpiClues">0 / 26</strong>
           <span class="pg-kpi-sub" id="kpiCluesSub">Reuniendo para el 24 de Dic</span>
         </div>
-        <div class="pg-kpi-tile">
-          <span class="pg-kpi-label">🎟️ Cuponera VIP</span>
+        <button type="button" class="pg-kpi-tile is-interactive" id="pgCouponsTile" title="Abrir Cuponera VIP">
+          <span class="pg-kpi-label">🎟️ Cuponera VIP ↗</span>
           <strong class="pg-kpi-value" id="kpiCoupons">— / 50</strong>
-          <span class="pg-kpi-sub" id="kpiCouponsSub">Cupones descubiertos</span>
-        </div>
-        <div class="pg-kpi-tile">
-          <span class="pg-kpi-label">📸 Instagram Privado</span>
+          <span class="pg-kpi-sub" id="kpiCouponsSub">Toca para abrir tus cupones</span>
+        </button>
+        <a href="dias/dia-4.html" class="pg-kpi-tile is-interactive" id="pgInstaTile" title="Abrir Instagram Privado">
+          <span class="pg-kpi-label">📸 Instagram Privado ↗</span>
           <strong class="pg-kpi-value" id="kpiInsta">—</strong>
           <span class="pg-kpi-sub" id="kpiInstaSub">Fotos y comentarios en Día 4</span>
-        </div>
+        </a>
       </div>
 
       <div class="pg-progress-track-wrap">
@@ -516,13 +531,14 @@
         <button type="button" class="pg-filter-btn" data-filter="pending">✨ Pista pendiente (<span id="cntPending">0</span>)</button>
         <button type="button" class="pg-filter-btn" data-filter="done">✓ Con pista guardada (<span id="cntDone">0</span>)</button>
       </div>
-      <span class="pg-sync-note" id="pgSyncNote">Sincronizando con la nube…</span>
+      <span class="pg-sync-note" id="pgSyncNote">Actualizando tu pasaporte…</span>
     </div>
 
     <section class="pg-days-grid" id="pgDaysGrid" aria-label="Listado de días desbloqueados"></section>
   </main>
 
-  <script defer src="js/particles.js?v=4"></script>
+  <script defer src="js/particles.js?v=6"></script>
+  <script defer src="js/coupons-panel.js?v=3"></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
@@ -758,7 +774,7 @@
           unlock: '2026-12-19T10:00:00-05:00',
           localCheck: () => {
             try {
-              const s = JSON.parse(localStorage.getItem('manu_dia19_cozy_seals_v1') || '[]');
+              const s = JSON.parse(localStorage.getItem('d19_cozy_seals_v1') || '[]');
               return Array.isArray(s) && s.length ? [`☕ ${s.length}/4 sellos`] : [];
             } catch { return []; }
           },
@@ -773,6 +789,12 @@
         {
           id: 'dia-20', date: '20 de Diciembre', title: '🥞 Brunch & «The Manu Times»', file: 'dias/dia-20.html',
           unlock: '2026-12-20T10:00:00-05:00',
+          localCheck: () => {
+            try {
+              const s = JSON.parse(localStorage.getItem('d20_brunch_seals_v1') || '[]');
+              return Array.isArray(s) && s.length ? [`🥞 ${s.length}/3 sellos`] : [];
+            } catch { return []; }
+          },
           activities: [
             { label: '🥞 Torre Pancakes', hash: '#sec-pancakes' },
             { label: '🥐 Bandeja Ideal', hash: '#sec-bandeja' },
@@ -783,6 +805,12 @@
         {
           id: 'dia-21', date: '21 de Diciembre', title: '🎬 Backstage Animado: Canal de Pedro', file: 'dias/dia-21.html',
           unlock: '2026-12-21T10:00:00-05:00',
+          localCheck: () => {
+            try {
+              const s = JSON.parse(localStorage.getItem('d21_studio_seals_v1') || '[]');
+              return Array.isArray(s) && s.length ? [`🎬 ${s.length}/3 sellos`] : [];
+            } catch { return []; }
+          },
           activities: [
             { label: '🎬 Sala de Estreno', hash: '#sec-estreno' },
             { label: '🎨 Directora 1 Día', hash: '#sec-directora' },
@@ -793,6 +821,12 @@
         {
           id: 'dia-22', date: '22 de Diciembre', title: '🔭 Observatorio de los 20', file: 'dias/dia-22.html',
           unlock: '2026-12-22T10:00:00-05:00',
+          localCheck: () => {
+            try {
+              const s = JSON.parse(localStorage.getItem('d22_observatory_seals_v1') || '[]');
+              return Array.isArray(s) && s.length ? [`🔭 ${s.length}/3 sellos`] : [];
+            } catch { return []; }
+          },
           activities: [
             { label: '🔭 Telescopio', hash: '#sec-telescopio' },
             { label: '🏮 Farolitos', hash: '#sec-farolitos' },
@@ -803,6 +837,12 @@
         {
           id: 'dia-23', date: '23 de Diciembre', title: '🕯️ La Víspera: Pequeñas Cosas Bonitas', file: 'dias/dia-23.html',
           unlock: '2026-12-23T10:00:00-05:00',
+          localCheck: () => {
+            try {
+              const s = JSON.parse(localStorage.getItem('d23_vispera_seals_v1') || '[]');
+              return Array.isArray(s) && s.length ? [`🕯️ ${s.length}/3 sellos`] : [];
+            } catch { return []; }
+          },
           activities: [
             { label: '🕯️ Museo 12 Alegrías', hash: '#d23-sec-museo' },
             { label: '∞ Enciende Infinito', hash: '#d23-sec-infinito' },
@@ -812,9 +852,12 @@
         }
       ];
 
+      const STORY_KEY = 'manu_advent_story_2026';
       let answersMap = {};
       try {
-        answersMap = JSON.parse(localStorage.getItem('manu_story_answers_v1') || '{}');
+        const legacy = JSON.parse(localStorage.getItem('manu_story_answers_v1') || '{}');
+        const current = JSON.parse(localStorage.getItem(STORY_KEY) || '{}');
+        answersMap = { ...(legacy || {}), ...(current || {}) };
       } catch {}
 
       let activeFilter = 'all';
@@ -937,7 +980,7 @@
 
       async function syncAllCloudData() {
         if (document.documentElement.classList.contains('auth-locked')) return;
-        syncNoteEl.textContent = 'Actualizando desde la nube…';
+        syncNoteEl.textContent = 'Actualizando tu pasaporte…';
 
         try {
           const [ansRes, cupRes, igRes] = await Promise.all([
@@ -948,12 +991,13 @@
 
           if (ansRes && typeof ansRes === 'object') {
             answersMap = { ...answersMap, ...ansRes };
+            try { localStorage.setItem(STORY_KEY, JSON.stringify(answersMap)); } catch {}
           }
 
           if (cupRes && Array.isArray(cupRes.unlockedCoupons)) {
             const cCount = cupRes.unlockedCoupons.length;
             document.getElementById('kpiCoupons').textContent = `${cCount} / 50`;
-            document.getElementById('kpiCouponsSub').textContent = `${50 - cCount} cupones aún por raspar`;
+            document.getElementById('kpiCouponsSub').textContent = `${50 - cCount} cupones aún por raspar • Toca para abrir`;
           }
 
           if (igRes && Array.isArray(igRes.posts)) {
@@ -967,13 +1011,34 @@
             document.getElementById('kpiInstaSub').textContent = `${cmCount} ${cmCount === 1 ? 'comentario' : 'comentarios'} en nuestro feed`;
           }
 
-          syncNoteEl.textContent = `✓ Sincronizado en vivo • ${new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}`;
+          syncNoteEl.textContent = `✓ Actualizado • ${new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}`;
         } catch {
-          syncNoteEl.textContent = 'Mostrando progreso guardado en este dispositivo';
+          syncNoteEl.textContent = 'Mostrando recuerdos guardados en este dispositivo';
         }
 
         renderProgress();
       }
+
+      document.getElementById('pgCouponsTile')?.addEventListener('click', () => {
+        if (typeof window.openGlobalCouponsModal === 'function') {
+          window.openGlobalCouponsModal();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const link = e.target && e.target.closest ? e.target.closest('a.back-portal-btn, a.pg-jump-link, a#pgInstaTile') : null;
+        if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        let veil = document.getElementById('manuPageVeil');
+        if (!veil) {
+          veil = document.createElement('div');
+          veil.id = 'manuPageVeil';
+          veil.className = 'manu-page-veil';
+          document.body.appendChild(veil);
+        }
+        requestAnimationFrame(() => veil.classList.add('active'));
+        setTimeout(() => { window.location.href = link.href; }, 165);
+      });
 
       document.getElementById('pgFilters').querySelectorAll('.pg-filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {

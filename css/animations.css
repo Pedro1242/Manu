@@ -1,3 +1,14 @@
+/* Transiciones suaves nativas entre páginas (Chrome/Edge/Safari modernos) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -32,13 +43,11 @@
 @keyframes domainReveal {
   from {
     opacity: 0;
-    transform: scale(0.95);
-    filter: blur(8px);
+    transform: translateY(10px) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -51,6 +60,37 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Velo temático suave de salida/entrada de portal */
+.manu-page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.22), rgba(7, 10, 26, 0.94) 68%);
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-index-theme="thor"] .manu-page-veil {
+  background: radial-gradient(circle at 50% 42%, rgba(250, 204, 21, 0.22), rgba(5, 11, 26, 0.95) 68%);
+}
+
+.manu-page-veil.active {
+  opacity: 1;
+}
+
+/* Aparición GPU suave al hacer scroll en secciones de días */
+.manu-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manu-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .spin-slow {
@@ -84,5 +124,18 @@
   }
   100% {
     transform: translateX(calc(100vw + 160px)) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .manu-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

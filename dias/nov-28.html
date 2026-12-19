@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=9" />
   <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
   <script src="../js/auth-gate.js?v=7"></script>
-  <link rel="stylesheet" href="../css/animations.css" />
-  <link rel="stylesheet" href="../css/day-page.css?v=3" />
+  <link rel="stylesheet" href="../css/animations.css?v=2" />
+  <link rel="stylesheet" href="../css/day-page.css?v=4" />
   <style>
     /* Fondo sutil sincronizado con la temática activa del calendario */
     .index-theme-bg-photo {
@@ -175,7 +175,7 @@
 <body>
 
   <!-- Música de fondo del Día 28 -->
-  <audio id="dayBgMusic" src="../assets/audio/hipnotizame.mp3" loop preload="auto"></audio>
+  <audio id="dayBgMusic" src="../assets/audio/hipnotizame.mp3" loop preload="none"></audio>
 
   <!-- Control flotante minimalista de sonido -->
   <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Hipnotízame">
@@ -262,13 +262,12 @@
       </div>
 
       <!-- Tu voz (soporta .mp3 o .m4a) -->
-      <audio id="podcastAudio" preload="metadata">
-        <source src="../assets/audio/podcast-1.mp3" type="audio/mpeg" />
+      <audio id="podcastAudio" preload="none">
         <source src="../assets/audio/podcast-1.m4a" type="audio/mp4" />
       </audio>
 
       <!-- Música opcional exclusiva para el podcast (si no existe, usa hipnotizame.mp3 bajita) -->
-      <audio id="podcastBgMusic" src="../assets/audio/podcast-bg.mp3" loop preload="auto"></audio>
+      <audio id="podcastBgMusic" src="../assets/audio/podcast-bg.mp3" loop preload="none"></audio>
     </section>
 
     <!-- RECORRIDO VISUAL POR FOTOS -->
@@ -278,7 +277,7 @@
       <article class="journey-step">
         <div class="media-column">
           <div class="landscape-frame float-gentle">
-            <img src="../assets/img/mp2.jpeg" alt="Expansión de dominio juntos" />
+            <img src="../assets/img/mp2.jpeg" alt="Expansión de dominio juntos" loading="lazy" decoding="async" />
           </div>
         </div>
         <div class="text-column">
@@ -296,7 +295,7 @@
       <article class="journey-step reverse">
         <div class="media-column">
           <div class="landscape-frame float-gentle">
-            <img src="../assets/img/mp1.jpeg" alt="Recuerdo nocturno juntos" />
+            <img src="../assets/img/mp1.jpeg" alt="Recuerdo nocturno juntos" loading="lazy" decoding="async" />
           </div>
         </div>
         <div class="text-column">
@@ -314,7 +313,7 @@
       <article class="journey-step">
         <div class="media-column">
           <div class="landscape-frame float-gentle">
-            <img src="../assets/img/mp3.jpg" alt="Tarde juntos" />
+            <img src="../assets/img/mp3.jpg" alt="Tarde juntos" loading="lazy" decoding="async" />
           </div>
         </div>
         <div class="text-column">
@@ -331,7 +330,7 @@
       <article class="journey-step reverse">
         <div class="media-column">
           <div class="portrait-arch-frame float-gentle">
-            <img src="../assets/img/1.jpg" alt="Manu" />
+            <img src="../assets/img/1.jpg" alt="Manu" loading="lazy" decoding="async" />
           </div>
         </div>
         <div class="text-column">
@@ -362,13 +361,13 @@
   <!-- VISOR LIGHTBOX PARA FOTOS DEL RECORRIDO -->
   <div class="nov28-lightbox-backdrop" id="nov28Lightbox" role="dialog" aria-modal="true" aria-hidden="true">
     <button type="button" class="nov28-lightbox-close" id="nov28LightboxClose" aria-label="Cerrar">✕</button>
-    <img id="nov28LightboxImg" src="" alt="Recuerdo ampliado" />
+    <img id="nov28LightboxImg" src="" alt="Recuerdo ampliado" loading="lazy" decoding="async" />
     <div class="nov28-lightbox-caption" id="nov28LightboxCaption"></div>
   </div>
 
-  <script defer src="../js/particles.js?v=4"></script>
-  <script defer src="../js/index-themes.js?v=5"></script>
-  <script defer src="../js/story-vault.js?v=4"></script>
+  <script defer src="../js/particles.js?v=6"></script>
+  <script defer src="../js/index-themes.js?v=10"></script>
+  <script defer src="../js/story-vault.js?v=5"></script>
   <script>
     // ================= 1. CONTADOR EN TIEMPO REAL =================
     const COUNTER_MODE = 'up';
@@ -615,7 +614,7 @@
         if (!dayVideo.paused) dayVideo.pause();
         podcastAudio.play()
           .then(() => { podcastPlayBtn.textContent = '❚❚'; })
-          .catch(() => { podcastTimer.textContent = 'Falta podcast-1.mp3'; });
+          .catch(() => { podcastTimer.textContent = 'No se pudo abrir el audio'; });
       } else {
         podcastAudio.pause();
         podcastPlayBtn.textContent = '▶';

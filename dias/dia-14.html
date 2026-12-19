@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=9" />
   <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
   <script src="../js/auth-gate.js?v=7"></script>
-  <link rel="stylesheet" href="../css/animations.css" />
-  <link rel="stylesheet" href="../css/day-page.css?v=3" />
+  <link rel="stylesheet" href="../css/animations.css?v=2" />
+  <link rel="stylesheet" href="../css/day-page.css?v=4" />
   <link rel="stylesheet" href="../css/coupons-panel.css" />
   <link rel="stylesheet" href="../css/itadori-feedback.css" />
 
@@ -1847,9 +1847,9 @@
     <div id="dailyQuestionBox" data-day-id="dia-14"></div>
   </main>
 
-  <script defer src="../js/particles.js?v=4"></script>
-  <script defer src="../js/index-themes.js?v=5"></script>
-  <script defer src="../js/story-vault.js?v=4"></script>
+  <script defer src="../js/particles.js?v=6"></script>
+  <script defer src="../js/index-themes.js?v=10"></script>
+  <script defer src="../js/story-vault.js?v=5"></script>
   <script defer src="../js/coupons-panel.js?v=3"></script>
   <script defer src="../js/itadori-feedback.js"></script>
 
@@ -1926,7 +1926,7 @@
           '../assets/img/tvd/bonnie.avif'
         ],
         (url) => {
-          document.getElementById('bonnieAvatarSlot').innerHTML = `<img src="${url}" alt="Bonnie Bennett" />`;
+          document.getElementById('bonnieAvatarSlot').innerHTML = `<img src="${url}" alt="Bonnie Bennett" loading="lazy" decoding="async" />`;
         }
       );
 
@@ -1939,7 +1939,7 @@
           '../assets/img/tvd/caroline.avif'
         ],
         (url) => {
-          document.getElementById('carolineAvatarSlot').innerHTML = `<img src="${url}" alt="Caroline Forbes" />`;
+          document.getElementById('carolineAvatarSlot').innerHTML = `<img src="${url}" alt="Caroline Forbes" loading="lazy" decoding="async" />`;
         }
       );
 
@@ -1953,7 +1953,7 @@
         ['../assets/img/tvd/damon.png', '../assets/img/tvd/damon.webp', '../assets/img/tvd/damon.jpg', '../assets/img/tvd/damon.avif'],
         (url) => {
           damonPhotoUrl = url;
-          document.getElementById('kissDamonAvatar').innerHTML = `<img src="${url}" alt="Damon Salvatore" />`;
+          document.getElementById('kissDamonAvatar').innerHTML = `<img src="${url}" alt="Damon Salvatore" loading="lazy" decoding="async" />`;
         }
       );
 
@@ -1961,7 +1961,7 @@
         ['../assets/img/tvd/stefan.png', '../assets/img/tvd/stefan.webp', '../assets/img/tvd/stefan.jpg', '../assets/img/tvd/stefan.avif'],
         (url) => {
           stefanPhotoUrl = url;
-          document.getElementById('kissStefanAvatar').innerHTML = `<img src="${url}" alt="Stefan Salvatore" />`;
+          document.getElementById('kissStefanAvatar').innerHTML = `<img src="${url}" alt="Stefan Salvatore" loading="lazy" decoding="async" />`;
         }
       );
 
@@ -2540,7 +2540,7 @@
 
         probeAsset(char.imgCandidates, (url) => {
           const slot = document.getElementById(`vampPortrait_${char.id}`);
-          slot.innerHTML = `<img src="${url}" alt="${char.name}" />`;
+          slot.innerHTML = `<img src="${url}" alt="${char.name}" loading="lazy" decoding="async" />`;
         });
       });
 
@@ -2980,12 +2980,12 @@
             'Damon te toma del rostro bajo la llovizna fría de Mystic Falls, susurra “Siempre fuiste tú, Manu” y te besa con esa intensidad que hace que todo alrededor desaparezca. Un beso eléctrico, inolvidable e imposible de olvidar.';
 
           if (kissDamonPhotoUrl) {
-            frame.innerHTML = `<img src="${kissDamonPhotoUrl}" class="kiss-full-photo" alt="Beso con Damon Salvatore" />`;
+            frame.innerHTML = `<img src="${kissDamonPhotoUrl}" class="kiss-full-photo" alt="Beso con Damon Salvatore" loading="lazy" decoding="async" />`;
           } else {
             const avatarSrc = damonPhotoUrl || '../assets/img/tvd/damon.png';
             frame.innerHTML = `
               <div class="kiss-fallback-visual">
-                <img src="${avatarSrc}" onerror="this.style.display='none'" alt="Damon Salvatore" />
+                <img src="${avatarSrc}" onerror="this.style.display='none'" alt="Damon Salvatore" loading="lazy" decoding="async" />
                 <strong style="font-family:'Cinzel', serif; color:#fda4af; font-size:1rem;">💋 Escena Desbloqueada: Damon & Manu</strong>
                 <span style="font-size:0.76rem; color:#94a3b8;">Cuando guardes tu imagen como <code>assets/img/tvd/kiss-damon.jpg</code> aparecerá aquí automáticamente.</span>
               </div>
@@ -2999,12 +2999,12 @@
             'Stefan rodea tu cintura con delicadeza junto al Puente Wickery, te mira como si fueras lo más valioso del mundo y te da un beso lento, cálido y profundo que detiene el frío de diciembre por completo.';
 
           if (kissStefanPhotoUrl) {
-            frame.innerHTML = `<img src="${kissStefanPhotoUrl}" class="kiss-full-photo" alt="Beso con Stefan Salvatore" />`;
+            frame.innerHTML = `<img src="${kissStefanPhotoUrl}" class="kiss-full-photo" alt="Beso con Stefan Salvatore" loading="lazy" decoding="async" />`;
           } else {
             const avatarSrc = stefanPhotoUrl || '../assets/img/tvd/stefan.png';
             frame.innerHTML = `
               <div class="kiss-fallback-visual">
-                <img src="${avatarSrc}" style="border-color:#38bdf8;" onerror="this.style.display='none'" alt="Stefan Salvatore" />
+                <img src="${avatarSrc}" style="border-color:#38bdf8;" onerror="this.style.display='none'" alt="Stefan Salvatore" loading="lazy" decoding="async" />
                 <strong style="font-family:'Cinzel', serif; color:#7dd3fc; font-size:1rem;">💋 Escena Desbloqueada: Stefan & Manu</strong>
                 <span style="font-size:0.76rem; color:#94a3b8;">Cuando guardes tu imagen como <code>assets/img/tvd/kiss-stefan.avif</code> aparecerá aquí automáticamente.</span>
               </div>

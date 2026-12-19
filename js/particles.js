@@ -4,12 +4,15 @@ const ctx = canvas.getContext('2d');
 let ambientParticles = [];
 let burstParticles = [];
 
-const isCompactMobile = () => window.innerWidth <= 768;
+let isMobileViewport = window.innerWidth <= 768;
+const isCompactMobile = () => isMobileViewport;
 let lastCanvasW = 0;
 let lastCanvasH = 0;
+let particlesRafId = null;
 
 function resizeCanvas(force = false) {
   const targetW = window.innerWidth;
+  isMobileViewport = targetW <= 768;
   // En celular usa la altura máxima estable para evitar realojar el canvas al ocultarse la barra del navegador
   const targetH = isCompactMobile()
     ? Math.max(window.innerHeight, window.screen ? window.screen.height : window.innerHeight)
@@ -115,8 +118,10 @@ function renderLoop() {
     } else {
       ctx.save();
       ctx.globalAlpha = b.alpha;
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = b.color;
+      if (useShadow) {
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = b.color;
+      }
       ctx.fillStyle = b.color;
       ctx.beginPath();
       ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
@@ -125,9 +130,30 @@ function renderLoop() {
     }
   }
 
-  requestAnimationFrame(renderLoop);
+  if (!document.hidden) {
+    particlesRafId = requestAnimationFrame(renderLoop);
+  } else {
+    particlesRafId = null;
+  }
 }
-renderLoop();
+
+function startParticlesLoop() {
+  if (particlesRafId || document.hidden) return;
+  particlesRafId = requestAnimationFrame(renderLoop);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (particlesRafId) {
+      cancelAnimationFrame(particlesRafId);
+      particlesRafId = null;
+    }
+  } else {
+    startParticlesLoop();
+  }
+});
+
+startParticlesLoop();
 
 // ================= EASTER EGG MODULAR: CHIBI SEGÚN TEMÁTICA ACTIVA (GOJO / THOR / FUTUROS) =================
 (function initCompanionEasterEgg() {

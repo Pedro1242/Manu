@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@500;700&family=Grand+Hotel&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=9" />
   <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
   <script src="../js/auth-gate.js?v=7"></script>
-  <link rel="stylesheet" href="../css/animations.css" />
-  <link rel="stylesheet" href="../css/day-page.css?v=3" />
+  <link rel="stylesheet" href="../css/animations.css?v=2" />
+  <link rel="stylesheet" href="../css/day-page.css?v=4" />
   <link rel="stylesheet" href="../css/coupons-panel.css" />
   <link rel="stylesheet" href="../css/itadori-feedback.css" />
 
@@ -1318,7 +1318,7 @@
 </head>
 <body>
 
-  <audio id="dayBgMusic" src="../assets/audio/dreamon.mp3" loop preload="auto"></audio>
+  <audio id="dayBgMusic" src="../assets/audio/dreamon.mp3" loop preload="none"></audio>
 
   <button class="sound-orb" id="audioToggle" aria-label="Controlar música" title="Música del día">
     <div class="sound-waves">
@@ -1411,7 +1411,7 @@
                 ¿Qué antojo sale hoy? 🍟✨
               </div>
               <div class="ig-avatar-ring" id="avatarWrap" title="Cambiar foto de perfil">
-                <img id="igProfileAvatar" src="" alt="Foto de perfil" />
+                <img id="igProfileAvatar" src="" alt="Foto de perfil" loading="lazy" decoding="async" />
                 <span class="ig-avatar-plus">+</span>
                 <input type="file" id="avatarFileInput" accept="image/*" hidden />
               </div>
@@ -1514,7 +1514,7 @@
             </svg>
           </button>
           <button type="button" class="ig-dock-btn" data-dock="profile" title="Perfil">
-            <img class="ig-dock-avatar" id="igDockAvatar" src="" alt="Perfil" />
+            <img class="ig-dock-avatar" id="igDockAvatar" src="" alt="Perfil" loading="lazy" decoding="async" />
           </button>
         </div>
         <!-- SELECTOR DE IDENTIDAD SOLO DENTRO DEL PANEL DE IG -->
@@ -1572,7 +1572,7 @@
       <div class="ig-story-progress-bars" id="igStoryBars"></div>
       <div class="ig-story-header-bar">
         <div style="display:flex; align-items:center; gap:9px;">
-          <img id="storyViewerAvatar" src="" style="width:32px; height:32px; border-radius:50%; object-fit:cover;" alt="Avatar" />
+          <img id="storyViewerAvatar" src="" style="width:32px; height:32px; border-radius:50%; object-fit:cover;" alt="Avatar" loading="lazy" decoding="async" />
           <div>
             <strong id="storyHighlightName" style="font-size:0.85rem; color:#fff; display:block;">Destacada</strong>
             <span id="storySlideDate" style="font-size:0.7rem; color:#d4d4d4;">Recuerdo</span>
@@ -1585,7 +1585,7 @@
     <div class="ig-story-media-canvas" id="storyMediaCanvas">
       <div class="ig-story-tap-left" id="storyPrevTap"></div>
       <div class="ig-story-tap-right" id="storyNextTap"></div>
-      <img id="storyCurrentImg" src="" alt="Historia" />
+      <img id="storyCurrentImg" src="" alt="Historia" loading="lazy" decoding="async" />
       <div class="ig-story-caption-pill" id="storyCaptionPill"></div>
     </div>
 
@@ -1680,12 +1680,12 @@
   <!-- VISOR LIGHTBOX PANTALLA COMPLETA -->
   <div class="ig-lightbox-backdrop" id="igLightboxBackdrop">
     <button type="button" class="ig-lightbox-close" id="closeLightboxBtn" aria-label="Cerrar">✕</button>
-    <img id="igLightboxImg" src="" alt="Vista completa" />
+    <img id="igLightboxImg" src="" alt="Vista completa" loading="lazy" decoding="async" />
   </div>
 
-  <script defer src="../js/particles.js?v=4"></script>
-  <script defer src="../js/index-themes.js?v=5"></script>
-  <script defer src="../js/story-vault.js?v=4"></script>
+  <script defer src="../js/particles.js?v=6"></script>
+  <script defer src="../js/index-themes.js?v=10"></script>
+  <script defer src="../js/story-vault.js?v=5"></script>
   <script defer src="../js/coupons-panel.js?v=3"></script>
   <script defer src="../js/itadori-feedback.js"></script>
   <script>
@@ -2073,7 +2073,7 @@
           btn.type = 'button';
           btn.className = 'ig-story-bubble' + (isSeen ? ' seen' : '');
           btn.innerHTML = `
-            <div class="ig-story-ring"><img alt="${h.label}" /></div>
+            <div class="ig-story-ring"><img alt="${h.label}" loading="lazy" decoding="async" /></div>
             <span>${h.label}</span>
           `;
           const imgEl = btn.querySelector('img');
@@ -2155,7 +2155,7 @@
         article.innerHTML = `
           <div class="ig-post-top">
             <div class="ig-post-user-row">
-              <div class="ig-post-user-ring"><img class="mini-author-avatar" alt="Avatar" /></div>
+              <div class="ig-post-user-ring"><img class="mini-author-avatar" alt="Avatar" loading="lazy" decoding="async" /></div>
               <div>
                 <span class="ig-post-handle">
                   pedro.y.manu
@@ -2883,7 +2883,7 @@
           newMediaPreviewBox.innerHTML = `<video src="${previewUrl}" controls playsinline></video>`;
           igFiltersStrip.style.display = 'none';
         } else {
-          newMediaPreviewBox.innerHTML = `<img id="uploadPreviewImg" src="${previewUrl}" alt="Vista previa" />`;
+          newMediaPreviewBox.innerHTML = `<img id="uploadPreviewImg" src="${previewUrl}" alt="Vista previa" loading="lazy" decoding="async" />`;
           igFiltersStrip.style.display = 'flex';
         }
       });

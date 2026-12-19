@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=9" />
   <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
   <script src="../js/auth-gate.js?v=7"></script>
-  <link rel="stylesheet" href="../css/animations.css" />
-  <link rel="stylesheet" href="../css/day-page.css?v=3" />
+  <link rel="stylesheet" href="../css/animations.css?v=2" />
+  <link rel="stylesheet" href="../css/day-page.css?v=4" />
   <link rel="stylesheet" href="../css/coupons-panel.css" />
   <link rel="stylesheet" href="../css/itadori-feedback.css" />
   <style>
@@ -138,10 +138,12 @@
 
     .sound-orb .sound-waves span {
       width: 3px;
-      height: 6px;
+      height: 16px;
       border-radius: 3px;
       background: #94a3b8;
-      transition: height 0.2s ease, background 0.2s ease;
+      transform: scaleY(0.35);
+      transform-origin: center;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .sound-orb.playing .sound-waves span {
@@ -1036,10 +1038,12 @@
 
     .radio-wave-bars span {
       width: 4px;
-      height: 6px;
+      height: 22px;
       border-radius: 4px;
       background: #ef4444;
-      transition: height 0.15s ease;
+      transform: scaleY(0.27);
+      transform-origin: center;
+      transition: transform 0.15s ease;
     }
 
     .radio-wave-bars.transmitting span {
@@ -1052,8 +1056,8 @@
     .radio-wave-bars.transmitting span:nth-child(5) { animation-delay: 0.25s; background: #ef4444; }
 
     @keyframes radioBounce {
-      from { height: 5px; }
-      to { height: 22px; }
+      from { transform: scaleY(0.24); }
+      to { transform: scaleY(1); }
     }
 
     .radio-channels-grid {
@@ -1776,7 +1780,7 @@
 <body class="f1-day-body">
 
   <!-- Música de fondo F1 -->
-  <audio id="dayBgMusic" src="../assets/audio/f1-theme.mp3" preload="auto" loop></audio>
+  <audio id="dayBgMusic" src="../assets/audio/f1-theme.mp3" preload="none" loop></audio>
   <!-- Reproductor auxiliar para clips de voz de Max Verstappen -->
   <audio id="maxRadioAudio" preload="none"></audio>
 
@@ -1789,7 +1793,7 @@
   <div class="team-showcase-overlay" id="teamShowcaseOverlay" aria-hidden="true">
     <div class="team-showcase-blur" id="showcaseBgBlur"></div>
     <div class="team-showcase-photo-wrap">
-      <img class="team-showcase-photo" id="showcaseTeamPhoto" alt="Escudería F1 seleccionada" />
+      <img class="team-showcase-photo" id="showcaseTeamPhoto" alt="Escudería F1 seleccionada" loading="lazy" decoding="async" />
     </div>
     <div class="team-showcase-vignette"></div>
 
@@ -1801,7 +1805,7 @@
     <div class="team-showcase-bottom">
       <div class="team-showcase-driver-row">
         <div class="team-showcase-avatar">
-          <img id="showcaseDriverImg" alt="Piloto" />
+          <img id="showcaseDriverImg" alt="Piloto" loading="lazy" decoding="async" />
         </div>
         <div class="team-showcase-meta">
           <div class="team-showcase-team" id="showcaseTeamName">Oracle Red Bull Racing</div>
@@ -2077,8 +2081,8 @@
     <div id="dailyQuestionBox" data-day-id="dia-13"></div>
   </main>
 
-  <script defer src="../js/particles.js?v=4"></script>
-  <script defer src="../js/story-vault.js?v=4"></script>
+  <script defer src="../js/particles.js?v=6"></script>
+  <script defer src="../js/story-vault.js?v=5"></script>
   <script defer src="../js/coupons-panel.js?v=3"></script>
   <script defer src="../js/itadori-feedback.js"></script>
 
@@ -2867,7 +2871,7 @@
               style="--card-accent:${d.accent};--card-primary:${d.primary};--card-glow:${d.glow};"
             >
               <div class="driver-avatar-box">
-                <img data-avatar-driver="${d.id}" alt="${d.name}" />
+                <img data-avatar-driver="${d.id}" alt="${d.name}" loading="lazy" decoding="async" />
                 <span class="driver-avatar-fallback" style="display:none;">${d.number}</span>
               </div>
               <div class="driver-pick-meta">

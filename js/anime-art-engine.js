@@ -222,6 +222,8 @@
         if (this.ctx && this.ctx.state === 'suspended') {
           this.ctx.resume().catch(() => {});
         }
+        window.removeEventListener('pointerdown', unlock);
+        window.removeEventListener('keydown', unlock);
       };
       window.addEventListener('pointerdown', unlock, { passive: true });
       window.addEventListener('keydown', unlock, { passive: true });
@@ -1166,10 +1168,27 @@
     _bindEvents() {
       if ('IntersectionObserver' in window) {
         this._observer = new IntersectionObserver((entries) => {
-          this.isVisible = entries[0].isIntersecting;
+          this.isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (this.isVisible && !document.hidden) {
+            this.start();
+          } else if (this.rafId) {
+            cancelAnimationFrame(this.rafId);
+            this.rafId = null;
+          }
         }, { threshold: 0.05 });
         this._observer.observe(this.canvas);
       }
+      this._onVisChange = () => {
+        if (document.hidden) {
+          if (this.rafId) {
+            cancelAnimationFrame(this.rafId);
+            this.rafId = null;
+          }
+        } else if (this.isVisible) {
+          this.start();
+        }
+      };
+      document.addEventListener('visibilitychange', this._onVisChange);
 
       this._onPointerMove = (e) => {
         const rect = this.canvas.getBoundingClientRect();
@@ -1446,13 +1465,13 @@
     }
 
     start() {
-      if (this.rafId) return;
+      if (this.rafId || document.hidden || !this.isVisible) return;
       this._lastNow = performance.now();
       const loop = (now) => {
-        this.rafId = requestAnimationFrame(loop);
+        this.rafId = null;
+        if (document.hidden || !this.isVisible) return;
         const dt = Math.min(Math.max((now - this._lastNow) * 0.001, 0), 0.05);
         this._lastNow = now;
-        if (!this.isVisible) return;
 
         const t = (now - this.startTime) * 0.001;
         const lerp = 1 - Math.exp(-5.0 * dt);
@@ -1464,13 +1483,16 @@
         this._updateSaccades(dt);
         this._updateShootingStar(dt);
         this.render(t, dt, now);
+        this.rafId = requestAnimationFrame(loop);
       };
       this.rafId = requestAnimationFrame(loop);
     }
 
     destroy() {
       if (this.rafId) cancelAnimationFrame(this.rafId);
+      this.rafId = null;
       if (this._observer) this._observer.disconnect();
+      if (this._onVisChange) document.removeEventListener('visibilitychange', this._onVisChange);
       clearTimeout(this._emoteTimeout);
       this.canvas.removeEventListener('pointermove', this._onPointerMove);
       this.canvas.removeEventListener('pointerleave', this._onPointerLeave);

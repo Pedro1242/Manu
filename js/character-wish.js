@@ -277,16 +277,23 @@
     const alreadyRemote = await checkRemoteAlreadyAnswered();
     if (alreadyRemote) return;
 
-    // Esperar un instante suave y comprobar que no haya otro modal abierto
-    setTimeout(() => {
+    // Orquestar llegada al calendario: si hay un toast de novedades visible, esperar a que termine para no chocar
+    const scheduleGentleOpen = (attemptsLeft = 6) => {
       if (isAuthLocked() || !isCalendarVisible() || getLocalAnswer()) return;
       const anyModalOpen = Boolean(document.querySelector(
         '.notif-backdrop.open, .coupons-modal-backdrop.open, .theme-modal-backdrop.open, .itadori-modal-backdrop.open'
       ));
-      if (!anyModalOpen) {
-        openCharacterWishModal(false);
+      if (anyModalOpen) return;
+
+      const toast = document.getElementById('notifToastBanner');
+      if (toast && toast.classList.contains('visible') && attemptsLeft > 0) {
+        setTimeout(() => scheduleGentleOpen(attemptsLeft - 1), 1400);
+        return;
       }
-    }, 1150);
+      openCharacterWishModal(false);
+    };
+
+    setTimeout(() => scheduleGentleOpen(6), 2400);
   }
 
   window.addEventListener('DOMContentLoaded', () => {

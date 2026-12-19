@@ -457,15 +457,153 @@ function initDailyQuestionBox() {
     saveBtn.textContent = 'Actualizar pista ✦';
     feedback.style.color = '#38bdf8';
     feedback.textContent = `✓ ¡Pista guardada! Llevas ${updatedCount} de 26 pistas listas para el 24 de diciembre.`;
+
+    const card = container.querySelector('.story-prompt-card');
+    if (card) {
+      card.classList.remove('is-just-saved');
+      void card.offsetWidth;
+      card.classList.add('is-just-saved');
+    }
+    if (typeof window.emitCursedWave === 'function') {
+      const rect = saveBtn.getBoundingClientRect();
+      const isThor = document.body?.dataset?.indexTheme === 'thor';
+      const palette = isThor
+        ? ['#facc15', '#60a5fa', '#fef08a', '#38bdf8']
+        : ['#38bdf8', '#c084fc', '#f472b6', '#e0f2fe'];
+      window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 34, palette);
+    }
   };
 
   saveBtn.addEventListener('click', handleSave);
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') handleSave();
   });
+
+  renderSequentialDayNav(container, dayId);
+}
+
+const ORDERED_DAYS_NAV = [
+  { id: 'nov-28', label: '28 Nov', file: 'nov-28.html', unlock: '2026-11-28T10:00:00-05:00' },
+  { id: 'nov-29', label: '29 Nov', file: 'nov-29.html', unlock: '2026-11-29T10:00:00-05:00' },
+  { id: 'nov-30', label: '30 Nov', file: 'nov-30.html', unlock: '2026-11-30T10:00:00-05:00' },
+  ...Array.from({ length: 24 }, (_, idx) => {
+    const d = idx + 1;
+    return {
+      id: `dia-${d}`,
+      label: `Día ${d}`,
+      file: `dia-${d}.html`,
+      unlock: `2026-12-${String(d).padStart(2, '0')}T10:00:00-05:00`
+    };
+  })
+];
+
+function renderSequentialDayNav(anchorEl, currentDayId) {
+  if (!anchorEl || document.getElementById('daySequentialNav')) return;
+  const idx = ORDERED_DAYS_NAV.findIndex((d) => d.id === currentDayId);
+  if (idx === -1) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const isDev =
+    window.__MANU_TEST_MODE__ === true ||
+    params.get('preview') === '1' ||
+    Boolean(window.ManuAuth && typeof window.ManuAuth.isTestMode === 'function' && window.ManuAuth.isTestMode());
+  const now = new Date();
+  const isUnlocked = (entry) => Boolean(entry && (isDev || now >= new Date(entry.unlock)));
+
+  const prevDay = idx > 0 && isUnlocked(ORDERED_DAYS_NAV[idx - 1]) ? ORDERED_DAYS_NAV[idx - 1] : null;
+  const nextDay = idx < ORDERED_DAYS_NAV.length - 1 && isUnlocked(ORDERED_DAYS_NAV[idx + 1]) ? ORDERED_DAYS_NAV[idx + 1] : null;
+
+  const toHref = (url) => (typeof window.withSiteVersion === 'function' ? window.withSiteVersion(url) : url);
+  const calHref = toHref('../index.html?calendario=1');
+
+  const nav = document.createElement('nav');
+  nav.id = 'daySequentialNav';
+  nav.className = 'day-seq-nav';
+  nav.setAttribute('aria-label', 'Navegación entre capítulos');
+  nav.innerHTML = `
+    ${prevDay
+      ? `<a class="day-seq-btn is-prev" href="${toHref(prevDay.file)}">← ${prevDay.label}</a>`
+      : '<span class="day-seq-spacer"></span>'}
+    <a class="day-seq-btn is-center" href="${calHref}">🗓️ Calendario</a>
+    ${nextDay
+      ? `<a class="day-seq-btn is-next" href="${toHref(nextDay.file)}">${nextDay.label} →</a>`
+      : '<span class="day-seq-spacer"></span>'}
+  `;
+  anchorEl.insertAdjacentElement('afterend', nav);
 }
 
 initDailyQuestionBox();
+
+// ================= TRANSICIÓN SUAVE DE SALIDA + REVELADO GPU AL SCROLL =================
+(function initDayTransitionsAndReveal() {
+  if (document.body.classList.contains('is-under-construction')) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function triggerPageExit(href) {
+    if (!href) return;
+    if (prefersReduced) {
+      window.location.href = href;
+      return;
+    }
+    let veil = document.getElementById('manuPageVeil');
+    if (!veil) {
+      veil = document.createElement('div');
+      veil.id = 'manuPageVeil';
+      veil.className = 'manu-page-veil';
+      document.body.appendChild(veil);
+    }
+    requestAnimationFrame(() => veil.classList.add('active'));
+    setTimeout(() => {
+      window.location.href = href;
+    }, 170);
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target && e.target.closest
+      ? e.target.closest('a.back-portal-btn, a.day-seq-btn, a.construction-back-btn')
+      : null;
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || link.target === '_blank') return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    triggerPageExit(link.href);
+  });
+
+  if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+  const setupReveal = () => {
+    const candidates = document.querySelectorAll(
+      '.day-wrapper > section, .day-wrapper > .daily-letter-card, .day-wrapper > .story-prompt-card, #dailyQuestionBox'
+    );
+    if (!candidates.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+    const vh = window.innerHeight || 800;
+    candidates.forEach((el) => {
+      if (el.classList.contains('journey-step')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top > vh * 0.92) {
+        el.classList.add('manu-reveal');
+        io.observe(el);
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupReveal);
+  } else {
+    setupReveal();
+  }
+})();
 
 // =========================================================================
 // COORDINADOR GLOBAL DE AUDIO PARA TODOS LOS DÍAS

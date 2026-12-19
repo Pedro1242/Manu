@@ -599,6 +599,18 @@
       this.targetDialFreq = 88.9;
       this.tickerOffset = 0;
       this.rafId = null;
+      this.isVisible = true;
+      this._bgGrad = null;
+      this._clockFmt = null;
+      this._cachedClockStr = '';
+      this._lastClockCheck = 0;
+      try {
+        this._clockFmt = new Intl.DateTimeFormat('es-CO', {
+          timeZone: 'America/Bogota',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {}
       this.onTogglePlay = null;
       this.onSelectBlock = null;
       this.onSelectStation = null;
@@ -606,7 +618,8 @@
       if (this.canvas && this.ctx) {
         this._setupHiDPI();
         this._bindPointer();
-        this._startLoop();
+        this._bindVisibility();
+        this.requestWake();
       }
     }
 
@@ -617,6 +630,39 @@
       this.canvas.width = Math.round(this.w * dpr);
       this.canvas.height = Math.round(this.h * dpr);
       this.dpr = dpr;
+      this._bgGrad = this.ctx.createLinearGradient(0, 0, this.w, this.h);
+      this._bgGrad.addColorStop(0, '#050816');
+      this._bgGrad.addColorStop(0.5, '#0e1328');
+      this._bgGrad.addColorStop(1, '#180d28');
+    }
+
+    _bindVisibility() {
+      if ('IntersectionObserver' in window) {
+        this._io = new IntersectionObserver((entries) => {
+          this.isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (this.isVisible && !document.hidden) this.requestWake();
+          else this._stopLoop();
+        }, { threshold: 0.05 });
+        this._io.observe(this.canvas);
+      }
+      this._onVisChange = () => {
+        if (document.hidden) this._stopLoop();
+        else if (this.isVisible) this.requestWake();
+      };
+      document.addEventListener('visibilitychange', this._onVisChange);
+    }
+
+    _stopLoop() {
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+    }
+
+    requestWake() {
+      if (!this.canvas || !this.ctx) return;
+      if (document.hidden || !this.isVisible) return;
+      if (!this.rafId) this._startLoop();
     }
 
     attachAnalyser(analyser) {
@@ -627,6 +673,7 @@
 
     triggerStaticGlitch(ms = 340) {
       this.glitchUntil = performance.now() + ms;
+      this.requestWake();
     }
 
     _bindPointer() {
@@ -673,10 +720,16 @@
     _startLoop() {
       let last = performance.now();
       const tick = (now) => {
-        this.rafId = requestAnimationFrame(tick);
+        this.rafId = null;
+        if (document.hidden || !this.isVisible) return;
         const dt = Math.min((now - last) * 0.001, 0.05);
         last = now;
         this._render(now, dt);
+        const dialSettled = Math.abs(this.targetDialFreq - this.dialFreq) < 0.02;
+        const needsMoreFrames = this.engine.isPlaying || now < this.glitchUntil || !dialSettled;
+        if (needsMoreFrames) {
+          this.rafId = requestAnimationFrame(tick);
+        }
       };
       this.rafId = requestAnimationFrame(tick);
     }
@@ -706,12 +759,8 @@
       ctx.save();
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-      // Chasis consola FM nocturna de carro
-      const bg = ctx.createLinearGradient(0, 0, this.w, this.h);
-      bg.addColorStop(0, '#050816');
-      bg.addColorStop(0.5, '#0e1328');
-      bg.addColorStop(1, '#180d28');
-      ctx.fillStyle = bg;
+      // Chasis consola FM nocturna de carro (gradiente cacheado)
+      ctx.fillStyle = this._bgGrad || '#0e1328';
       ctx.fillRect(0, 0, this.w, this.h);
 
       // Halo atmosférico de la emisora sintonizada
@@ -739,12 +788,16 @@
       ctx.textAlign = 'left';
       ctx.fillText(playing ? 'EN VIVO • FM STEREO' : 'RADIO EN ESPERA', 47, 30);
 
-      // Hora real de transmisión (Colombia) + Barras de señal HD
-      const liveClock = new Date().toLocaleTimeString('es-CO', {
-        timeZone: 'America/Bogota',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      // Hora real de transmisión (Colombia, cacheada cada 10s para evitar instanciar Intl 60x/s)
+      if (!this._cachedClockStr || now - this._lastClockCheck > 10000) {
+        this._lastClockCheck = now;
+        try {
+          this._cachedClockStr = this._clockFmt ? this._clockFmt.format(new Date()) : '';
+        } catch {
+          this._cachedClockStr = '';
+        }
+      }
+      const liveClock = this._cachedClockStr;
       ctx.fillStyle = '#94a3b8';
       ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
       ctx.fillText(liveClock, 186, 30);
@@ -959,7 +1012,9 @@
     }
 
     destroy() {
-      if (this.rafId) cancelAnimationFrame(this.rafId);
+      this._stopLoop();
+      if (this._io) this._io.disconnect();
+      if (this._onVisChange) document.removeEventListener('visibilitychange', this._onVisChange);
     }
   }
 
@@ -985,7 +1040,8 @@
 
       this.synth = new RadioSynthBed();
       this.audio = new Audio();
-      this.audio.preload = 'auto';
+      this.audio.preload = 'none';
+      this._fadeIv = null;
 
       this._bindMediaSession();
 
@@ -1097,6 +1153,10 @@
         clearTimeout(this.transitionTimer);
         this.transitionTimer = null;
       }
+      if (this._fadeIv) {
+        clearInterval(this._fadeIv);
+        this._fadeIv = null;
+      }
     }
 
     _startSyntheticSongBlock(station) {
@@ -1117,6 +1177,7 @@
       const st = this.getCurrentStation();
       const blk = st.blocks[this.currentBlockIndex];
       this._updateMediaSessionMetadata();
+      if (this.banner) this.banner.requestWake();
       if (typeof this.onUpdate === 'function') {
         this.onUpdate(st, true, this.isPlaying);
       }
@@ -1200,10 +1261,12 @@
           this.audio.volume = 0.25;
           this.audio.play().then(() => {
             this.isPlaying = true;
-            const fadeIv = setInterval(() => {
+            if (this._fadeIv) clearInterval(this._fadeIv);
+            this._fadeIv = setInterval(() => {
               if (!this.isPlaying || this.audio.paused || this.audio.volume >= 0.96) {
                 this.audio.volume = 1.0;
-                clearInterval(fadeIv);
+                clearInterval(this._fadeIv);
+                this._fadeIv = null;
                 return;
               }
               this.audio.volume = Math.min(1.0, this.audio.volume + 0.12);

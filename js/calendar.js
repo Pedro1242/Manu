@@ -138,6 +138,21 @@ const PORTAL_THEME_FRAMES = {
 
 const completedDayIds = new Set();
 
+const STORY_LOCAL_KEY = 'manu_advent_story_2026';
+
+function readLocalStoryAnswers() {
+  let merged = {};
+  try {
+    const legacy = JSON.parse(localStorage.getItem('manu_story_answers_v1') || '{}');
+    if (legacy && typeof legacy === 'object') merged = { ...merged, ...legacy };
+  } catch {}
+  try {
+    const current = JSON.parse(localStorage.getItem(STORY_LOCAL_KEY) || '{}');
+    if (current && typeof current === 'object') merged = { ...merged, ...current };
+  } catch {}
+  return merged;
+}
+
 function hydrateCompletedDaysFromObj(obj) {
   if (!obj || typeof obj !== 'object') return;
   STORY_CLUE_KEYS.forEach((k) => {
@@ -147,9 +162,30 @@ function hydrateCompletedDaysFromObj(obj) {
   });
 }
 
-try {
-  hydrateCompletedDaysFromObj(JSON.parse(localStorage.getItem('manu_story_answers_v1') || '{}'));
-} catch {}
+hydrateCompletedDaysFromObj(readLocalStoryAnswers());
+
+function navigateWithPortalVeil(href, saveScroll = true) {
+  if (!href) return;
+  if (saveScroll) {
+    try { sessionStorage.setItem('manu_calendar_scroll_y', String(Math.round(window.scrollY || 0))); } catch {}
+  }
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    window.location.href = href;
+    return;
+  }
+  let veil = document.getElementById('manuPageVeil');
+  if (!veil) {
+    veil = document.createElement('div');
+    veil.id = 'manuPageVeil';
+    veil.className = 'manu-page-veil';
+    document.body.appendChild(veil);
+  }
+  requestAnimationFrame(() => veil.classList.add('active'));
+  setTimeout(() => {
+    window.location.href = href;
+  }, 175);
+}
 
 function getActiveThemeId() {
   return (
@@ -398,6 +434,15 @@ function configurePortal(portal, item) {
         window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
       }
       openLockModal(item);
+      return;
+    }
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      if (window.emitCursedWave) {
+        const rect = portal.getBoundingClientRect();
+        window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+      }
+      navigateWithPortalVeil(portal.href, true);
     }
   });
 }
@@ -461,11 +506,7 @@ function updateJourneyStrip() {
   const nextEl = document.getElementById('journeyNextPill');
 
   if (cluesEl) {
-    let localCount = 0;
-    try {
-      const saved = JSON.parse(localStorage.getItem('manu_story_answers_v1') || '{}');
-      localCount = countStoryCluesFromObj(saved);
-    } catch {}
+    const localCount = countStoryCluesFromObj(readLocalStoryAnswers());
     if (!cluesEl.dataset.cloudSynced) {
       cluesEl.textContent = `📖 ${localCount} / 26 pistas para el 24`;
     }
@@ -504,6 +545,10 @@ async function syncJourneyCluesFromCloud() {
     const data = await res.json();
     completedDayIds.clear();
     hydrateCompletedDaysFromObj(data);
+    try {
+      const mergedLocal = { ...readLocalStoryAnswers(), ...data };
+      localStorage.setItem(STORY_LOCAL_KEY, JSON.stringify(mergedLocal));
+    } catch {}
     const count = countStoryCluesFromObj(data);
     cluesEl.dataset.cloudSynced = '1';
     cluesEl.textContent = `📖 ${count} / 26 pistas para el 24`;
@@ -515,6 +560,40 @@ async function syncJourneyCluesFromCloud() {
 
 updateJourneyStrip();
 setTimeout(syncJourneyCluesFromCloud, 900);
+
+// Transición suave al abrir "Mi Progreso" y memoria de scroll al volver al calendario
+['openProgressBtn', 'journeyCluesPill'].forEach((id) => {
+  const link = document.getElementById(id);
+  if (!link) return;
+  link.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigateWithPortalVeil(link.href, true);
+  });
+});
+
+(function restoreCalendarScrollIfReturning() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('calendario') !== '1') return;
+  let savedY = 0;
+  try {
+    savedY = parseInt(sessionStorage.getItem('manu_calendar_scroll_y') || '0', 10) || 0;
+  } catch {}
+  if (savedY <= 40) return;
+  const applyScroll = () => {
+    const stage = document.getElementById('calendarStage');
+    if (stage && stage.classList.contains('active')) {
+      window.scrollTo({ top: savedY, behavior: 'auto' });
+      try { sessionStorage.removeItem('manu_calendar_scroll_y'); } catch {}
+      return true;
+    }
+    return false;
+  };
+  if (!applyScroll()) {
+    setTimeout(applyScroll, 120);
+    setTimeout(applyScroll, 420);
+  }
+})();
 
 // Revisa cada 30 segundos por si llegan las 10:00 a. m. mientras está abierto
 setInterval(() => {

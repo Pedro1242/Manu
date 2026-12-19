@@ -1887,9 +1887,27 @@
       if (typeof global.addEventListener === 'function') {
         const unlock = () => {
           this._ensureRunningSync();
+          global.removeEventListener('pointerdown', unlock, { capture: true });
+          global.removeEventListener('keydown', unlock, { capture: true });
         };
         global.addEventListener('pointerdown', unlock, { capture: true, passive: true });
         global.addEventListener('keydown', unlock, { capture: true, passive: true });
+      }
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            if (this.schedulerTimer) {
+              global.clearInterval(this.schedulerTimer);
+              this.schedulerTimer = null;
+            }
+          } else if (this.isReady && !this.schedulerTimer) {
+            const now = this.ctx ? this.ctx.currentTime : 0;
+            this.nextStepTime = now + 0.04;
+            this.nextTapeTime = now + 0.04;
+            this.nextVinylTime = now + 0.04;
+            this.schedulerTimer = global.setInterval(() => this._schedulerTick(), 25);
+          }
+        });
       }
     }
 
@@ -2074,7 +2092,7 @@
       this.nextStepTime = now + 0.04;
       this.nextTapeTime = now + 0.04;
       this.nextVinylTime = now + 0.04;
-      this.schedulerTimer = global.setInterval(() => this._schedulerTick(), 20);
+      this.schedulerTimer = global.setInterval(() => this._schedulerTick(), 25);
 
       this.isReady = true;
       return this.ctx;
@@ -2155,7 +2173,7 @@
      * evitando que dos canciones distintas se solapen al mismo tiempo.
      */
     _schedulerTick() {
-      if (!this.ctx || this.ctx.state !== 'running') return;
+      if ((typeof document !== 'undefined' && document.hidden) || !this.ctx || this.ctx.state !== 'running') return;
 
       const lookahead = 0.12;
       const now = this.ctx.currentTime;

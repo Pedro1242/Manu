@@ -81,18 +81,26 @@ function isAuthLocked() {
   return Boolean(portal && !portal.classList.contains('auth-is-modal'));
 }
 
+let activeFadeInterval = null;
+
 function fadeInAudio() {
+  if (activeFadeInterval) {
+    clearInterval(activeFadeInterval);
+    activeFadeInterval = null;
+  }
   bgMusic.volume = 0.45;
-  const fadeInterval = setInterval(() => {
+  activeFadeInterval = setInterval(() => {
     if (bgMusic.paused) {
-      clearInterval(fadeInterval);
+      clearInterval(activeFadeInterval);
+      activeFadeInterval = null;
       return;
     }
     if (bgMusic.volume < TARGET_VOLUME - 0.05) {
       bgMusic.volume = Math.min(TARGET_VOLUME, bgMusic.volume + 0.05);
     } else {
       bgMusic.volume = TARGET_VOLUME;
-      clearInterval(fadeInterval);
+      clearInterval(activeFadeInterval);
+      activeFadeInterval = null;
     }
   }, 100);
 }
