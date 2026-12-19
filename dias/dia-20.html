@@ -1,0 +1,3328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 de Diciembre • Brunch de Domingo &amp; «The Manu Times» ∞</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#101829" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css?v=3" />
+  <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
+  <script src="../js/auth-gate.js?v=7"></script>
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css?v=3" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    :root {
+      --d20-night: #101829;
+      --d20-navy: #16223a;
+      --d20-cream: #fef7e6;
+      --d20-cream-soft: #f5e6c8;
+      --d20-honey: #f59e0b;
+      --d20-gold: #fbbf24;
+      --d20-amber: #d97706;
+      --d20-sky: #7dd3fc;
+      --d20-sky-soft: #bae6fd;
+      --d20-panel: rgba(16, 24, 41, 0.86);
+      --d20-card: rgba(21, 31, 52, 0.9);
+      --d20-border: rgba(251, 191, 36, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #101829;
+      color: #f8fafc;
+    }
+
+    /* Fondo propio protegido (compatible con Gojo / Thor) */
+    .d20-sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 82% 10%, rgba(251, 191, 36, 0.24) 0%, rgba(245, 158, 11, 0.08) 28%, transparent 56%),
+        radial-gradient(circle at 18% 22%, rgba(125, 211, 252, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 52% 88%, rgba(217, 119, 6, 0.14) 0%, transparent 52%),
+        linear-gradient(180deg, #0f192d 0%, #162540 46%, #131c30 100%);
+    }
+
+    .d20-sky::before {
+      content: '';
+      position: absolute;
+      top: -12%;
+      right: -8%;
+      width: 52vw;
+      height: 52vw;
+      max-width: 620px;
+      max-height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 243, 199, 0.2) 0%, rgba(251, 191, 36, 0.08) 42%, transparent 72%);
+      filter: blur(20px);
+      animation: d20SunPulse 9s ease-in-out infinite alternate;
+    }
+
+    .d20-sky::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(125deg, rgba(254, 243, 199, 0.06) 0%, transparent 32%, rgba(251, 191, 36, 0.04) 58%, transparent 82%);
+    }
+
+    @keyframes d20SunPulse {
+      0% { opacity: 0.72; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Motas doradas de sol matutino */
+    .d20-sun-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Orbe de música matutina */
+    .sound-orb {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 60;
+      border-color: rgba(251, 191, 36, 0.58);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.26);
+      touch-action: manipulation;
+    }
+
+    .sound-orb.playing {
+      border-color: #7dd3fc;
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.48);
+    }
+
+    .d20-music-pill {
+      position: fixed;
+      top: 26px;
+      left: 72px;
+      z-index: 59;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 24, 41, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--d20-cream);
+      pointer-events: none;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .d20-music-pill.d20-active {
+      border-color: rgba(125, 211, 252, 0.6);
+      color: var(--d20-sky-soft);
+    }
+
+    .day-wrapper {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Hero Terraza Matutina */
+    .d20-cameo-orb {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.35rem;
+      background: radial-gradient(circle at 34% 28%, rgba(254, 243, 199, 0.36), rgba(217, 119, 6, 0.22) 48%, rgba(16, 24, 41, 0.94) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.62);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 30px rgba(251, 191, 36, 0.28);
+    }
+
+    .d20-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(125, 211, 252, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--d20-cream);
+      margin-bottom: 12px;
+    }
+
+    .d20-title {
+      background: linear-gradient(120deg, #ffffff 14%, #fef3c7 52%, #fbbf24 84%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 32px rgba(251, 191, 36, 0.18);
+    }
+
+    .d20-quote-note {
+      max-width: 650px;
+      margin: 18px auto 0;
+      padding: 14px 22px;
+      border-radius: 18px;
+      background: rgba(16, 24, 41, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--d20-cream);
+      line-height: 1.55;
+    }
+
+    /* Barra de 3 Sellos del Brunch */
+    .d20-seals-bar {
+      max-width: 920px;
+      margin: 0 auto 30px;
+      padding: 13px 16px;
+      border-radius: 22px;
+      background: rgba(16, 24, 41, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .d20-seals-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fde68a;
+      padding: 0 4px;
+    }
+
+    .d20-seals-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .d20-seal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .d20-seal-pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #ffffff;
+    }
+
+    .d20-seal-pill.d20-done {
+      border-color: rgba(251, 191, 36, 0.8);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(125, 211, 252, 0.2));
+      color: #fef9c3;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.24);
+    }
+
+    /* Secciones principales */
+    .d20-section {
+      max-width: 920px;
+      margin: 0 auto 38px;
+      padding: 28px 24px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, var(--d20-panel), rgba(18, 28, 48, 0.94));
+      border: 1px solid var(--d20-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(251, 191, 36, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .d20-section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .d20-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .d20-eyebrow-sky {
+      background: rgba(125, 211, 252, 0.12);
+      border-color: rgba(125, 211, 252, 0.38);
+      color: #bae6fd;
+    }
+
+    .d20-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.36rem, 2.8vw, 1.92rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .d20-lead {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.68;
+    }
+
+    /* Botones reutilizables */
+    .d20-btn-primary {
+      appearance: none;
+      border: 1px solid rgba(254, 243, 199, 0.5);
+      background: linear-gradient(135deg, #d97706, #f59e0b 55%, #fbbf24);
+      color: #101829;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .d20-btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(251, 191, 36, 0.42);
+      filter: brightness(1.04);
+    }
+
+    .d20-btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .d20-btn-sky {
+      appearance: none;
+      border: 1px solid rgba(186, 230, 253, 0.52);
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.9), rgba(37, 99, 235, 0.9));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .d20-btn-sky:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.38);
+    }
+
+    .d20-btn-ghost {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .d20-btn-ghost:hover {
+      border-color: rgba(251, 191, 36, 0.58);
+      background: rgba(251, 191, 36, 0.14);
+      color: #ffffff;
+    }
+
+    .d20-btn-ghost.d20-active {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.22);
+      color: #fef9c3;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.24);
+    }
+
+    .d20-status {
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: #bae6fd;
+      min-height: 20px;
+    }
+
+    /* =========================================================================
+       ACTIVIDAD 01: TORRE DE PANCAKES (CANVAS HiDPI)
+       ========================================================================= */
+    .d20-pancake-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .d20-hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .d20-hud-pill {
+      padding: 10px 10px;
+      border-radius: 16px;
+      background: rgba(10, 17, 32, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      text-align: center;
+    }
+
+    .d20-hud-pill span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+
+    .d20-hud-pill strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.12rem;
+      color: var(--d20-cream);
+    }
+
+    .d20-canvas-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.22), rgba(16, 24, 41, 0.94));
+      border: 1.5px solid rgba(251, 191, 36, 0.36);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.56);
+    }
+
+    .d20-pancake-canvas {
+      width: 100%;
+      height: 410px;
+      display: block;
+      border-radius: 15px;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .d20-pancake-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .d20-pancake-tip {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    /* =========================================================================
+       ACTIVIDAD 02: ARMA TU BANDEJA DE DESAYUNO IDEAL + PISTA 23
+       ========================================================================= */
+    .d20-tray-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .d20-tray-stage {
+      border-radius: 22px;
+      padding: 16px;
+      background: radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.16), rgba(12, 20, 38, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .d20-tray-canvas {
+      width: 100%;
+      height: 310px;
+      border-radius: 16px;
+      display: block;
+      touch-action: none;
+    }
+
+    .d20-tray-summary {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(10, 17, 32, 0.84);
+      border: 1px dashed rgba(251, 191, 36, 0.42);
+      text-align: left;
+    }
+
+    .d20-tray-summary-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 5px;
+    }
+
+    .d20-tray-summary-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--d20-cream);
+      margin: 0;
+    }
+
+    .d20-tray-controls {
+      border-radius: 22px;
+      padding: 18px;
+      background: var(--d20-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .d20-cat-group label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--d20-sky);
+      margin-bottom: 8px;
+    }
+
+    .d20-choices-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .d20-bridge-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* =========================================================================
+       ACTIVIDAD 03: «THE MANU TIMES» (EDICIÓN DOMINICAL PNG HD 900x1200)
+       ========================================================================= */
+    .d20-times-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .d20-times-preview-card {
+      border-radius: 22px;
+      padding: 12px;
+      background: rgba(10, 17, 32, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.62);
+    }
+
+    .d20-times-canvas {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      display: block;
+      touch-action: none;
+    }
+
+    .d20-times-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .d20-field label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 7px;
+    }
+
+    .d20-input,
+    .d20-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(10, 17, 32, 0.92);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .d20-input:focus,
+    .d20-textarea:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+    }
+
+    .d20-textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .d20-times-hint {
+      font-size: 0.77rem;
+      color: #94a3b8;
+      margin-top: 5px;
+    }
+
+    .d20-stamp-badge-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px dashed rgba(251, 191, 36, 0.36);
+      font-size: 0.72rem;
+      color: #fde68a;
+    }
+
+    @media (max-width: 860px) {
+      .d20-tray-grid,
+      .d20-times-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .d20-times-preview-card {
+        max-width: 350px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-return-bar {
+        padding-left: 52px;
+      }
+
+      .d20-music-pill {
+        display: none;
+      }
+
+      .d20-section {
+        padding: 22px 15px;
+        border-radius: 24px;
+      }
+
+      .d20-hud-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .d20-pancake-canvas {
+        height: 360px;
+      }
+
+      .d20-tray-canvas {
+        height: 265px;
+      }
+
+      .d20-seal-pill {
+        padding: 7px 12px;
+        font-size: 0.74rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo matutino propio protegido + compatibilidad Gojo / Thor -->
+  <div class="dynamic-sky-layer d20-sky" aria-hidden="true"></div>
+  <canvas id="d20SunCanvas" class="d20-sun-canvas" aria-hidden="true"></canvas>
+  <canvas id="cursedCanvas"></canvas>
+
+  <!-- Botón flotante de música (assets/audio/dia20-brunch.mp3 + Piano Acústico Matutino Web Audio) -->
+  <button type="button" class="sound-orb" id="soundOrbBtn" aria-label="Activar o pausar música de brunch matutino">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+  <div class="d20-music-pill" id="d20MusicPill">☀️ Piano de Domingo</div>
+  <audio id="dayBgMusic" loop preload="none"></audio>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">☀️</div>
+    <div class="floating-icon icon-2">🥞</div>
+    <div class="floating-icon icon-3">☕</div>
+    <div class="floating-icon icon-4">🗞️</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="d20-cameo-orb float-gentle" aria-hidden="true">🥞</div>
+      <div class="d20-hero-badge">20 de Diciembre • Brunch de Domingo ∞</div>
+      <h1 class="day-title d20-title">Brunch de Domingo &amp; «The Manu Times»</h1>
+      <p class="day-intro-lead">
+        Domingo de sol tibio en la terraza, olor a café recién hecho y permiso oficial para tomarte la mañana sin reloj. Apila pancakes a tu ritmo, arma tu bandeja ideal de desayuno y edita tu propia portada dominical en <strong>«The Manu Times»</strong>.
+      </p>
+      <div class="d20-quote-note">
+        “Un buen domingo no necesita afanes: basta luz tibia, algo rico en la mesa y espacio para disfrutarlo a tu manera.”
+      </div>
+    </header>
+
+    <!-- BARRA DE 3 SELLOS DEL BRUNCH -->
+    <nav class="d20-seals-bar" aria-label="Recorrido del Brunch de Domingo">
+      <div class="d20-seals-top">
+        <span>☀️ Pasaporte de Domingo • Día 20</span>
+        <span id="d20SealsCount">0 / 3 sellos</span>
+      </div>
+      <div class="d20-seals-pills">
+        <a href="#sec-pancakes" class="d20-seal-pill" data-seal="pancakes">🥞 Torre de Pancakes</a>
+        <a href="#sec-bandeja" class="d20-seal-pill" data-seal="bandeja">🥐 Bandeja Ideal</a>
+        <a href="#sec-times" class="d20-seal-pill" data-seal="times">🗞️ The Manu Times</a>
+      </div>
+    </nav>
+
+    <!-- ===================================================================
+         ACTIVIDAD 01: MINIJUEGO CANVAS HiDPI — TORRE DE PANCAKES
+         =================================================================== -->
+    <section id="sec-pancakes" class="d20-section" aria-label="Minijuego Torre de Pancakes">
+      <div class="d20-section-head">
+        <span class="d20-eyebrow">Actividad 01 • Cocina de Terraza</span>
+        <h2 class="d20-heading">Torre de Pancakes de Domingo</h2>
+        <p class="d20-lead">
+          Pancakes esponjosos, waffles, fresas, mantequilla, arándanos y miel oscilan sobre el plato. Toca el lienzo, pulsa el botón o presiona <strong>Espacio</strong> justo al centro para encadenar rachas de <em>¡Perfecto!</em>
+        </p>
+      </div>
+
+      <div class="d20-pancake-shell" data-no-gojo="1">
+        <div class="d20-hud-grid">
+          <div class="d20-hud-pill">
+            <span>Altura</span>
+            <strong id="d20HudHeight">0 pisos</strong>
+          </div>
+          <div class="d20-hud-pill">
+            <span>Puntos</span>
+            <strong id="d20HudScore">0</strong>
+          </div>
+          <div class="d20-hud-pill">
+            <span>Racha Perfecta</span>
+            <strong id="d20HudStreak">x0</strong>
+          </div>
+          <div class="d20-hud-pill">
+            <span>Récord Local</span>
+            <strong id="d20HudBest">0 pisos</strong>
+          </div>
+        </div>
+
+        <div class="d20-canvas-frame" data-no-gojo="1">
+          <canvas id="d20PancakeCanvas" class="d20-pancake-canvas" data-no-gojo="1"></canvas>
+        </div>
+
+        <div class="d20-pancake-controls" data-no-gojo="1">
+          <button type="button" class="d20-btn-primary" id="d20PancakeActionBtn" data-no-gojo="1">🥞 Empezar torre</button>
+          <button type="button" class="d20-btn-sky" id="d20PancakeServeBtn" data-no-gojo="1" style="display:none;">✨ Servir torre actual</button>
+          <button type="button" class="d20-btn-ghost" id="d20PancakeResetBtn" data-no-gojo="1">↺ Reiniciar</button>
+        </div>
+
+        <p class="d20-pancake-tip" id="d20PancakeStatus">
+          Toca el plato o pulsa «Empezar torre» para lanzar tu primer pancake dorado 🍯
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 02: ARMA TU BANDEJA DE DESAYUNO IDEAL + PUENTE PISTA 23
+         =================================================================== -->
+    <section id="sec-bandeja" class="d20-section" aria-label="Arma tu Bandeja de Desayuno Ideal">
+      <div class="d20-section-head">
+        <span class="d20-eyebrow d20-eyebrow-sky">Actividad 02 • Menú Matutino &amp; Pista 23</span>
+        <h2 class="d20-heading">Arma tu Bandeja de Desayuno Ideal</h2>
+        <p class="d20-lead">
+          Combina tus antojos favoritos de mañana y mira cómo se arma la bandeja en vivo. Cuando te guste el resultado, llévalo en un clic directo a tu <strong>Pista 23</strong> de abajo (o edítalo a tu gusto).
+        </p>
+      </div>
+
+      <div class="d20-tray-grid">
+        <div class="d20-tray-stage" data-no-gojo="1">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:0.73rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#fde68a;">
+              ☀️ Vista en vivo de tu bandeja
+            </span>
+            <span style="font-size:0.75rem; font-weight:600; color:#bae6fd;" id="d20TrayVibeTag">
+              Terraza soleada
+            </span>
+          </div>
+
+          <canvas id="d20TrayCanvas" class="d20-tray-canvas" data-no-gojo="1"></canvas>
+
+          <div class="d20-tray-summary">
+            <span class="d20-tray-summary-label">✦ Resumen para tu Pista 23</span>
+            <p class="d20-tray-summary-text" id="d20TraySummaryText"></p>
+          </div>
+        </div>
+
+        <div class="d20-tray-controls">
+          <div style="display:flex; flex-direction:column; gap:13px;">
+            <div class="d20-cat-group">
+              <label>1. Plato fuerte</label>
+              <div class="d20-choices-row" id="d20TrayMainChoices"></div>
+            </div>
+
+            <div class="d20-cat-group">
+              <label>2. Bebida matutina</label>
+              <div class="d20-choices-row" id="d20TrayDrinkChoices"></div>
+            </div>
+
+            <div class="d20-cat-group">
+              <label>3. Toque dulce o fruta</label>
+              <div class="d20-choices-row" id="d20TraySweetChoices"></div>
+            </div>
+
+            <div class="d20-cat-group">
+              <label>4. Ambiente de mañana</label>
+              <div class="d20-choices-row" id="d20TrayVibeChoices"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="d20-bridge-actions">
+              <button type="button" class="d20-btn-primary" id="d20SendToClue23Btn">✨ Llevar a Pista 23 ↓</button>
+              <button type="button" class="d20-btn-ghost" id="d20TrayRandomBtn">🎲 Sorpréndeme</button>
+            </div>
+            <div class="d20-status" id="d20TrayStatus"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 03: «THE MANU TIMES» (COMUNICACIÓN SOCIAL • PNG HD 900x1200)
+         =================================================================== -->
+    <section id="sec-times" class="d20-section" aria-label="Editor de portada The Manu Times">
+      <div class="d20-section-head">
+        <span class="d20-eyebrow">Actividad 03 • Redacción Dominical</span>
+        <h2 class="d20-heading">«The Manu Times» — Edición de Domingo</h2>
+        <p class="d20-lead">
+          Un guiño especial a <strong>Comunicación Social</strong>: toma el mando de la redacción, personaliza el titular, la ilustración editorial y la noticia de última hora, y descarga tu portada de colección en <strong>PNG HD (900×1200)</strong>.
+        </p>
+      </div>
+
+      <div class="d20-times-grid">
+        <div class="d20-times-preview-card" data-no-gojo="1">
+          <canvas id="d20TimesPreviewCanvas" class="d20-times-canvas" data-no-gojo="1"></canvas>
+        </div>
+
+        <div class="d20-times-form">
+          <div class="d20-field">
+            <label>1. Edición y papel</label>
+            <div class="d20-choices-row" id="d20TimesThemeRow">
+              <button type="button" class="d20-btn-ghost d20-active" data-theme="classic">📜 Crema Clásico</button>
+              <button type="button" class="d20-btn-ghost" data-theme="sunday">☀️ Suplemento Dorado</button>
+              <button type="button" class="d20-btn-ghost" data-theme="nocturne">🌌 Edición Colección</button>
+            </div>
+          </div>
+
+          <div class="d20-field">
+            <label>2. Foto / ilustración de portada</label>
+            <div class="d20-choices-row" id="d20TimesPhotoRow">
+              <button type="button" class="d20-btn-ghost d20-active" data-photo="terrace">☀️ Terraza Brunch</button>
+              <button type="button" class="d20-btn-ghost" data-photo="studio">🎙️ Cabina de Radio</button>
+              <button type="button" class="d20-btn-ghost" data-photo="press">📸 Crónica Urbana</button>
+              <button type="button" class="d20-btn-ghost" data-photo="cozy">🥐 Rincón de Café</button>
+            </div>
+          </div>
+
+          <div class="d20-field">
+            <label for="d20TimesHeadline">3. Titular principal</label>
+            <input
+              type="text"
+              id="d20TimesHeadline"
+              class="d20-input"
+              maxlength="64"
+              value="DECLARAN DOMINGO OFICIAL DE CERO AFANES Y BRUNCH"
+            />
+            <div class="d20-choices-row" style="margin-top:8px;" id="d20TimesHeadlinePresets">
+              <button type="button" class="d20-btn-ghost" data-headline="DECLARAN DOMINGO OFICIAL DE CERO AFANES Y BRUNCH">🥞 Brunch Oficial</button>
+              <button type="button" class="d20-btn-ghost" data-headline="COMUNICADORA SOCIAL CONQUISTA EL DOMINGO CON CAFÉ">🎙️ Redacción</button>
+              <button type="button" class="d20-btn-ghost" data-headline="EXCLUSIVA: EL ARTE DE DISFRUTAR SIN MIRAR EL RELOJ">☀️ Sin Reloj</button>
+            </div>
+          </div>
+
+          <div class="d20-field">
+            <label for="d20TimesSubhead">4. Subtítulo editorial</label>
+            <input
+              type="text"
+              id="d20TimesSubhead"
+              class="d20-input"
+              maxlength="96"
+              value="Fuentes confiables confirman exceso de buena música, aroma a café y paz mental."
+            />
+          </div>
+
+          <div class="d20-field">
+            <label for="d20TimesBreaking">5. Columna «Noticia de Última Hora»</label>
+            <textarea
+              id="d20TimesBreaking"
+              class="d20-textarea"
+              maxlength="240"
+            >Redacción Especial — En una mañana luminosa de diciembre, se reporta clima agradable, antojos cumplidos y una pausa merecida antes del cierre del año. Expertos en buenos momentos recomiendan repetir la dosis sin prisa.</textarea>
+          </div>
+
+          <div class="d20-field">
+            <label for="d20TimesByline">6. Firma de redacción</label>
+            <input
+              type="text"
+              id="d20TimesByline"
+              class="d20-input"
+              maxlength="40"
+              value="Por Manu • Editora en Jefe"
+            />
+            <div class="d20-times-hint">
+              Tip: El recuadro «Breves de Domingo» del periódico también refleja el plato que elegiste en tu bandeja ✨
+            </div>
+          </div>
+
+          <div class="d20-field" data-no-gojo="1">
+            <label>7. Sello de Edición Especial (también sale en el PNG)</label>
+            <div class="d20-choices-row" id="d20TimesStampRow">
+              <button type="button" class="d20-btn-ghost d20-active" data-stamp="coffee">☕ Café Recién Servido</button>
+              <button type="button" class="d20-btn-ghost" data-stamp="collector">✨ Edición de Colección</button>
+              <button type="button" class="d20-btn-ghost" data-stamp="press">🎙️ Aprobado Redacción</button>
+              <button type="button" class="d20-btn-ghost" data-stamp="none">Sin sello</button>
+            </div>
+            <div class="d20-stamp-badge-hint" id="d20StampHint">☕ Estampado con aro sutil de taza de café dominical</div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
+            <button type="button" class="d20-btn-primary" id="d20DownloadTimesBtn">📥 Descargar Portada PNG HD (900×1200)</button>
+          </div>
+          <div class="d20-status" id="d20TimesStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA DEL DÍA 20 (PISTA 23: MAÑANA PERFECTA) -->
+    <div id="dailyQuestionBox" data-day-id="dia-20"></div>
+  </main>
+
+  <script defer src="../js/particles.js?v=4"></script>
+  <script defer src="../js/index-themes.js?v=9"></script>
+  <script defer src="../js/story-vault.js?v=3"></script>
+  <script defer src="../js/coupons-panel.js?v=3"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      if (document.body.classList.contains('is-under-construction')) return;
+
+      // =========================================================================
+      // 0. SELLOS DEL DÍA 20 + MOTAS DORADAS DE SOL MATUTINO
+      // =========================================================================
+      const SEALS_KEY = 'd20_brunch_seals_v1';
+      let brunchSeals = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(SEALS_KEY) || '[]');
+        if (Array.isArray(saved)) brunchSeals = new Set(saved);
+      } catch {}
+
+      function renderSeals() {
+        const cnt = document.getElementById('d20SealsCount');
+        if (cnt) cnt.textContent = `${brunchSeals.size} / 3 sellos`;
+        document.querySelectorAll('.d20-seal-pill[data-seal]').forEach((el) => {
+          el.classList.toggle('d20-done', brunchSeals.has(el.dataset.seal));
+        });
+      }
+
+      function markSeal(id) {
+        if (!id || brunchSeals.has(id)) return;
+        brunchSeals.add(id);
+        try {
+          localStorage.setItem(SEALS_KEY, JSON.stringify(Array.from(brunchSeals)));
+        } catch {}
+        renderSeals();
+      }
+      renderSeals();
+
+      // Scroll suave en sellos
+      document.querySelectorAll('.d20-seal-pill[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const target = document.querySelector(link.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Partículas suaves de luz de mañana (motes dorados)
+      const sunCanvas = document.getElementById('d20SunCanvas');
+      const sunCtx = sunCanvas.getContext('2d');
+      let sunMotes = [];
+
+      function initSunMotes() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sunCanvas.width = w * dpr;
+        sunCanvas.height = h * dpr;
+        sunCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(46, Math.max(20, Math.floor(w / 32)));
+        sunMotes = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.2 + Math.random() * 2.6,
+          vy: -(6 + Math.random() * 11),
+          vx: -5 + Math.random() * 10,
+          phase: Math.random() * Math.PI * 2,
+          warm: Math.random() > 0.25,
+          alpha: 0.14 + Math.random() * 0.34
+        }));
+      }
+
+      let lastSunTs = performance.now();
+      function animateSunMotes(ts) {
+        const dt = Math.min(0.05, (ts - lastSunTs) / 1000 || 0.016);
+        lastSunTs = ts;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        sunCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < sunMotes.length; i++) {
+          const m = sunMotes[i];
+          m.y += m.vy * dt;
+          m.x += (m.vx + Math.sin(ts * 0.0007 + m.phase) * 7) * dt;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+
+          const shimmer = 0.65 + 0.35 * Math.sin(ts * 0.0018 + m.phase);
+          sunCtx.fillStyle = m.warm
+            ? `rgba(254, 240, 180, ${m.alpha * shimmer})`
+            : `rgba(186, 230, 253, ${m.alpha * shimmer})`;
+          sunCtx.beginPath();
+          sunCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          sunCtx.fill();
+        }
+        requestAnimationFrame(animateSunMotes);
+      }
+      initSunMotes();
+      requestAnimationFrame(animateSunMotes);
+
+      // =========================================================================
+      // 1. AUDIO MATUTINO (dia20-brunch.mp3 + PIANO ACÚSTICO CÁLIDO WEB AUDIO)
+      // =========================================================================
+      const bgMusicEl = document.getElementById('dayBgMusic');
+      const soundOrbBtn = document.getElementById('soundOrbBtn');
+      const musicPillEl = document.getElementById('d20MusicPill');
+
+      let audioCtx = null;
+      let isMusicPlaying = false;
+      let userPausedMusic = false;
+      let usingCustomMp3 = false;
+      let pianoTimer = null;
+
+      function ensureAudioCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      // Sonda de MP3 dedicado del Día 20
+      (function probeBrunchAudio() {
+        const src = '../assets/audio/dia20-brunch.mp3';
+        const probe = new Audio();
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = () => {
+          usingCustomMp3 = true;
+          bgMusicEl.src = src;
+          bgMusicEl.volume = 0.22;
+        };
+        probe.src = src;
+      })();
+
+      // Nota cálida de piano acústico con filtro lowpass suave
+      function playWarmPianoNote(freq, startOffset, duration = 2.6, peak = 0.036) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + startOffset;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1250, t0);
+        filter.frequency.exponentialRampToValueAtTime(520, t0 + duration);
+        filter.Q.value = 0.7;
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0004, t0);
+        masterGain.gain.linearRampToValueAtTime(peak, t0 + 0.035);
+        masterGain.gain.exponentialRampToValueAtTime(peak * 0.42, t0 + 0.45);
+        masterGain.gain.exponentialRampToValueAtTime(0.0004, t0 + duration);
+
+        // Fundamental cálida + segundo armónico sutil (timbre acústico)
+        const osc1 = ctx.createOscillator();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, t0);
+
+        const osc2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, t0);
+        g2.gain.setValueAtTime(0.18, t0);
+
+        osc1.connect(filter);
+        osc2.connect(g2);
+        g2.connect(filter);
+        filter.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        osc1.start(t0);
+        osc2.start(t0);
+        osc1.stop(t0 + duration + 0.08);
+        osc2.stop(t0 + duration + 0.08);
+      }
+
+      function startMorningPianoLoop() {
+        if (pianoTimer) return;
+        // Progresión luminosa de domingo por la mañana (Dmaj7 -> Gmaj7 -> Em9 -> A13sus4)
+        const chords = [
+          [146.83, 220.0, 277.18, 329.63, 369.99],
+          [196.0, 246.94, 293.66, 369.99, 440.0],
+          [164.81, 246.94, 293.66, 329.63, 369.99],
+          [110.0, 220.0, 293.66, 329.63, 440.0]
+        ];
+        let bar = 0;
+        const playBar = () => {
+          if (!isMusicPlaying) return;
+          const notes = chords[bar % chords.length];
+          notes.forEach((n, idx) => {
+            playWarmPianoNote(n, idx * 0.16, 3.1, idx === 0 ? 0.032 : 0.025);
+          });
+          // Detalle melódico suave al final del compás
+          const shimmerNote = notes[notes.length - 1] * (bar % 2 === 0 ? 1 : 1.122);
+          playWarmPianoNote(shimmerNote, 1.85, 1.8, 0.017);
+          bar++;
+        };
+        playBar();
+        pianoTimer = setInterval(playBar, 3400);
+      }
+
+      function stopMorningPianoLoop() {
+        if (pianoTimer) {
+          clearInterval(pianoTimer);
+          pianoTimer = null;
+        }
+      }
+
+      function playSoftSfx(kind = 'tap') {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        if (kind === 'perfect') {
+          [523.25, 659.25, 783.99].forEach((f, i) => playWarmPianoNote(f, i * 0.055, 0.75, 0.04));
+        } else if (kind === 'land') {
+          playWarmPianoNote(329.63, 0, 0.4, 0.034);
+          playWarmPianoNote(440.0, 0.04, 0.45, 0.024);
+        } else if (kind === 'miss') {
+          playWarmPianoNote(220.0, 0, 0.42, 0.032);
+          playWarmPianoNote(185.0, 0.1, 0.5, 0.028);
+        } else if (kind === 'celebrate') {
+          [392.0, 493.88, 587.33, 783.99].forEach((f, i) => playWarmPianoNote(f, i * 0.075, 1.0, 0.038));
+        } else if (kind === 'stamp') {
+          // Golpe suave de sello de tinta sobre papel + destello agudo
+          const t0 = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(145, t0);
+          osc.frequency.exponentialRampToValueAtTime(52, t0 + 0.085);
+          g.gain.setValueAtTime(0.08, t0);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.095);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.11);
+          playWarmPianoNote(659.25, 0.05, 0.45, 0.022);
+        } else {
+          playWarmPianoNote(587.33, 0, 0.45, 0.028);
+        }
+      }
+
+      function isAuthPortalBlocking() {
+        if (document.documentElement.classList.contains('auth-locked')) return true;
+        const portal = document.getElementById('manuAuthPortal');
+        if (!portal) return false;
+        const style = window.getComputedStyle(portal);
+        return style.display !== 'none' && style.visibility !== 'hidden' && parseFloat(style.opacity || '1') > 0.05;
+      }
+
+      function startBrunchMusic(fromBtn = false) {
+        if (userPausedMusic && !fromBtn) return;
+        if (isMusicPlaying) return;
+        if (isAuthPortalBlocking()) return;
+
+        if (usingCustomMp3 && bgMusicEl.src) {
+          bgMusicEl.volume = 0.2;
+          bgMusicEl.play()
+            .then(() => {
+              isMusicPlaying = true;
+              soundOrbBtn.classList.add('playing');
+              musicPillEl.classList.add('d20-active');
+              musicPillEl.textContent = '☀️ Brunch de Domingo • Sonando';
+              let v = 0.2;
+              const fade = setInterval(() => {
+                if (!isMusicPlaying || bgMusicEl.paused) { clearInterval(fade); return; }
+                v = Math.min(0.58, v + 0.04);
+                bgMusicEl.volume = v;
+                if (v >= 0.58) clearInterval(fade);
+              }, 110);
+            })
+            .catch(() => {
+              if (fromBtn) {
+                isMusicPlaying = true;
+                soundOrbBtn.classList.add('playing');
+                musicPillEl.classList.add('d20-active');
+                musicPillEl.textContent = '🎹 Piano Matutino • Sonando';
+                startMorningPianoLoop();
+              }
+            });
+        } else {
+          isMusicPlaying = true;
+          soundOrbBtn.classList.add('playing');
+          musicPillEl.classList.add('d20-active');
+          musicPillEl.textContent = '🎹 Piano Matutino • Sonando';
+          startMorningPianoLoop();
+        }
+      }
+
+      document.addEventListener('pointerdown', function unlockBrunchAudio(e) {
+        if (e.target && e.target.closest && e.target.closest('#soundOrbBtn, #manuAuthPortal')) return;
+        if (isAuthPortalBlocking()) return;
+        startBrunchMusic(false);
+        if (isMusicPlaying) document.removeEventListener('pointerdown', unlockBrunchAudio);
+      }, { passive: true });
+
+      soundOrbBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isMusicPlaying) {
+          isMusicPlaying = false;
+          userPausedMusic = true;
+          soundOrbBtn.classList.remove('playing');
+          musicPillEl.classList.remove('d20-active');
+          bgMusicEl.pause();
+          stopMorningPianoLoop();
+          musicPillEl.textContent = '☀️ Piano de Domingo';
+        } else {
+          userPausedMusic = false;
+          startBrunchMusic(true);
+        }
+      });
+
+      // =========================================================================
+      // 2. ACTIVIDAD 01: MINIJUEGO CANVAS HiDPI — TORRE DE PANCAKES
+      // =========================================================================
+      const pCanvas = document.getElementById('d20PancakeCanvas');
+      const pCtx = pCanvas.getContext('2d');
+      const hudHeightEl = document.getElementById('d20HudHeight');
+      const hudScoreEl = document.getElementById('d20HudScore');
+      const hudStreakEl = document.getElementById('d20HudStreak');
+      const hudBestEl = document.getElementById('d20HudBest');
+      const pActionBtn = document.getElementById('d20PancakeActionBtn');
+      const pServeBtn = document.getElementById('d20PancakeServeBtn');
+      const pResetBtn = document.getElementById('d20PancakeResetBtn');
+      const pStatusEl = document.getElementById('d20PancakeStatus');
+
+      const PANCAKE_BEST_KEY = 'd20_pancake_best_v1';
+      let bestRecord = { height: 0, score: 0 };
+      try {
+        const saved = JSON.parse(localStorage.getItem(PANCAKE_BEST_KEY) || '{}');
+        if (saved && typeof saved.height === 'number') bestRecord = saved;
+      } catch {}
+
+      const LAYER_RECIPES = [
+        { type: 'pancake', label: 'Pancake Clásico', h: 24, top: '#c97b2c', side: '#f3cf8d', trim: '#a35b17' },
+        { type: 'waffle', label: 'Waffle Dorado', h: 24, top: '#d98a2b', side: '#f4c56a', trim: '#9a5412' },
+        { type: 'strawberry', label: 'Pancake & Fresas', h: 25, top: '#c47528', side: '#f6d699', trim: '#9f5716' },
+        { type: 'butter', label: 'Pancake & Mantequilla', h: 24, top: '#cf8230', side: '#f4d08c', trim: '#a85f19' },
+        { type: 'honey', label: 'Waffle con Miel', h: 25, top: '#d28426', side: '#f3c162', trim: '#924c10' },
+        { type: 'blueberry', label: 'Pancake & Arándanos', h: 25, top: '#c27125', side: '#f5d292', trim: '#964f14' }
+      ];
+
+      let pW = 680;
+      let pH = 410;
+      let pState = 'idle'; // 'idle' | 'playing' | 'gameover' | 'served'
+      let stack = [];
+      let activePiece = null;
+      let tumblingPiece = null;
+      let pParticles = [];
+      let pPopups = [];
+      let pHoneyDrops = [];
+      let pScore = 0;
+      let pStreak = 0;
+      let pMaxStreak = 0;
+      let pPerfects = 0;
+      let cameraY = 0;
+      let targetCameraY = 0;
+      let savedThisRound = false;
+      let lastTapGuard = 0;
+
+      function getPlateY() {
+        return pH - 58;
+      }
+
+      function updatePancakeHud() {
+        const h = stack.length;
+        hudHeightEl.textContent = `${h} ${h === 1 ? 'piso' : 'pisos'}`;
+        hudScoreEl.textContent = `${pScore}`;
+        hudStreakEl.textContent = `x${pStreak}`;
+        hudBestEl.textContent = `${bestRecord.height} pisos`;
+        pServeBtn.style.display = (pState === 'playing' && h >= 1) ? 'inline-block' : 'none';
+        if (pState === 'idle') {
+          pActionBtn.textContent = '🥞 Empezar torre';
+        } else if (pState === 'playing') {
+          pActionBtn.textContent = '🍯 ¡Soltar capa!';
+        } else {
+          pActionBtn.textContent = '🥞 Jugar otra vez';
+        }
+      }
+
+      function spawnSparkles(x, y, color, count = 16) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const spd = 45 + Math.random() * 130;
+          pParticles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 45,
+            r: 2 + Math.random() * 3.4,
+            life: 0.65 + Math.random() * 0.35,
+            maxLife: 1,
+            color
+          });
+        }
+      }
+
+      function spawnPopup(x, y, text, color = '#fef08a') {
+        pPopups.push({ x, y, text, color, life: 1.05, vy: -36 });
+      }
+
+      function spawnHoneyShower(count = 22) {
+        for (let i = 0; i < count; i++) {
+          pHoneyDrops.push({
+            x: 24 + Math.random() * Math.max(120, pW - 48),
+            y: -12 - Math.random() * 90,
+            vy: 150 + Math.random() * 140,
+            len: 9 + Math.random() * 11,
+            w: 2.6 + Math.random() * 2.2,
+            alpha: 0.72 + Math.random() * 0.28
+          });
+        }
+      }
+
+      function spawnNextPiece() {
+        const level = stack.length;
+        const recipe = LAYER_RECIPES[level % LAYER_RECIPES.length];
+        const baseW = Math.min(188, Math.max(132, pW * 0.34));
+        const prevW = level > 0 ? stack[level - 1].w : baseW;
+        const width = Math.max(66, prevW);
+        const topY = level > 0 ? stack[level - 1].y - stack[level - 1].h * 0.5 : getPlateY() - 10;
+        const hoverY = topY - 118;
+        const swingSpan = Math.min(pW * 0.36, 185);
+        const speed = Math.min(315, 138 + level * 12);
+
+        activePiece = {
+          recipe,
+          w: width,
+          h: recipe.h,
+          x: pW * 0.5 + (level % 2 === 0 ? -swingSpan : swingSpan),
+          y: hoverY,
+          vx: (level % 2 === 0 ? 1 : -1) * speed,
+          vy: 0,
+          dropping: false,
+          squash: 0
+        };
+      }
+
+      function recordPancakeRound(reasonLabel) {
+        if (savedThisRound || stack.length === 0) return;
+        savedThisRound = true;
+        const height = stack.length;
+        const score = pScore;
+        let isNewBest = false;
+        if (height > bestRecord.height || (height === bestRecord.height && score > bestRecord.score)) {
+          bestRecord = { height, score };
+          isNewBest = true;
+          try {
+            localStorage.setItem(PANCAKE_BEST_KEY, JSON.stringify(bestRecord));
+          } catch {}
+        }
+        if (height >= 2) markSeal('pancakes');
+        const detail = `${reasonLabel} • Perfectos: ${pPerfects} • Mejor racha: x${pMaxStreak}`;
+        if (typeof saveGameResult === 'function') {
+          saveGameResult('Día 20', 'Torre de Pancakes', `${height} pisos (${score} pts)`, detail);
+        }
+        updatePancakeHud();
+        return isNewBest;
+      }
+
+      function startNewPancakeGame() {
+        stack = [];
+        pParticles = [];
+        pPopups = [];
+        pHoneyDrops = [];
+        tumblingPiece = null;
+        pScore = 0;
+        pStreak = 0;
+        pMaxStreak = 0;
+        pPerfects = 0;
+        cameraY = 0;
+        targetCameraY = 0;
+        savedThisRound = false;
+        pState = 'playing';
+        spawnNextPiece();
+        updatePancakeHud();
+        pStatusEl.textContent = '¡En marcha! Toca el lienzo o pulsa Espacio cuando la capa pase por el centro ✨';
+      }
+
+      function dropActivePiece() {
+        const now = performance.now();
+        if (now - lastTapGuard < 140) return;
+        lastTapGuard = now;
+
+        if (pState !== 'playing') {
+          startNewPancakeGame();
+          return;
+        }
+        if (!activePiece || activePiece.dropping) return;
+        activePiece.dropping = true;
+        activePiece.vx = 0;
+        activePiece.vy = 110;
+      }
+
+      function settleActivePiece() {
+        const piece = activePiece;
+        if (!piece) return;
+
+        const plateY = getPlateY();
+        const isFirst = stack.length === 0;
+        const targetX = isFirst ? pW * 0.5 : stack[stack.length - 1].x;
+        const targetW = isFirst ? Math.min(205, Math.max(145, pW * 0.36)) : stack[stack.length - 1].w;
+        const dx = piece.x - targetX;
+        const absDx = Math.abs(dx);
+        const landingY = isFirst
+          ? plateY - piece.h * 0.5 - 6
+          : stack[stack.length - 1].y - stack[stack.length - 1].h * 0.5 - piece.h * 0.5 + 3;
+
+        const overlap = (piece.w + targetW) * 0.5 - absDx;
+        const minOverlap = piece.w * 0.24;
+
+        if (overlap < minOverlap) {
+          // Se cayó del plato
+          tumblingPiece = {
+            ...piece,
+            y: landingY,
+            vx: dx >= 0 ? 95 : -95,
+            vy: -70,
+            rot: 0,
+            vrot: dx >= 0 ? 3.2 : -3.2
+          };
+          activePiece = null;
+          pState = 'gameover';
+          playSoftSfx('miss');
+          const isNewBest = recordPancakeRound('Torre completada');
+          pStatusEl.textContent = stack.length > 0
+            ? `¡Qué torre tan rica! Lograste ${stack.length} pisos (${pScore} pts)${isNewBest ? ' — ¡Nuevo récord! 🏆' : ' 🥞'}`
+            : 'Se resbaló el primer pancake 😄 Pulsa «Jugar otra vez» y lo intentamos de nuevo.';
+          updatePancakeHud();
+          return;
+        }
+
+        let placedX = piece.x;
+        let placedW = piece.w;
+        const perfectThreshold = isFirst ? 16 : 11;
+
+        if (absDx <= perfectThreshold) {
+          // ¡PERFECTO!
+          placedX = targetX;
+          pStreak++;
+          pPerfects++;
+          if (pStreak > pMaxStreak) pMaxStreak = pStreak;
+          // Pequeña recompensa de recuperación si encadena 3 perfectos + Lluvia Dorada de Miel
+          if (pStreak >= 3 && !isFirst) {
+            const maxW = Math.min(188, Math.max(132, pW * 0.34));
+            placedW = Math.min(maxW, placedW + 6);
+            spawnHoneyShower(24);
+          }
+          const pts = 150 + pStreak * 30;
+          pScore += pts;
+          playSoftSfx(pStreak >= 3 ? 'celebrate' : 'perfect');
+          spawnSparkles(placedX, landingY, '#fbbf24', 20);
+          spawnSparkles(placedX, landingY, '#fef08a', 10);
+          spawnPopup(
+            placedX,
+            landingY - 22,
+            pStreak >= 3 ? `🍯 ¡LLUVIA DE MIEL x${pStreak}! +${pts}` : (pStreak >= 2 ? `¡PERFECTO x${pStreak}! +${pts}` : `¡PERFECTO! +${pts}`),
+            '#fde047'
+          );
+        } else {
+          // Aterrizaje normal suave
+          pStreak = 0;
+          const trimFactor = Math.max(0.76, Math.min(1, overlap / piece.w + 0.12));
+          placedW = Math.max(62, piece.w * trimFactor);
+          placedX = targetX + dx * 0.52;
+          const pts = 85;
+          pScore += pts;
+          playSoftSfx('land');
+          spawnSparkles(placedX, landingY, '#f59e0b', 10);
+          spawnPopup(placedX, landingY - 18, `${piece.recipe.label} +${pts}`, '#fef3c7');
+        }
+
+        stack.push({
+          recipe: piece.recipe,
+          x: placedX,
+          y: landingY,
+          w: placedW,
+          h: piece.h,
+          squash: 1
+        });
+
+        if (stack.length >= 3) markSeal('pancakes');
+
+        // Subir suavemente la cámara cuando la torre crece
+        const topOfStack = landingY - piece.h * 0.5;
+        const desiredTopScreen = pH * 0.54;
+        targetCameraY = Math.max(0, desiredTopScreen - topOfStack);
+
+        activePiece = null;
+        spawnNextPiece();
+        updatePancakeHud();
+      }
+
+      function drawBreakfastLayer(ctx, layer) {
+        const { x, y, w, h, recipe } = layer;
+        const sq = layer.squash || 0;
+        const scaleX = 1 + sq * 0.08;
+        const scaleY = 1 - sq * 0.14;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scaleX, scaleY);
+
+        const halfW = w * 0.5;
+        const halfH = h * 0.5;
+
+        // Sombra sutil debajo de la capa
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(0, halfH + 2, halfW * 0.94, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cuerpo lateral esponjoso
+        const sideGrad = ctx.createLinearGradient(-halfW, 0, halfW, 0);
+        sideGrad.addColorStop(0, recipe.trim);
+        sideGrad.addColorStop(0.22, recipe.side);
+        sideGrad.addColorStop(0.78, recipe.side);
+        sideGrad.addColorStop(1, recipe.trim);
+        ctx.fillStyle = sideGrad;
+        ctx.beginPath();
+        ctx.roundRect(-halfW, -halfH + 4, w, h - 4, [11, 11, 12, 12]);
+        ctx.fill();
+
+        // Tapa dorada superior
+        const topGrad = ctx.createLinearGradient(0, -halfH, 0, halfH * 0.3);
+        topGrad.addColorStop(0, recipe.top);
+        topGrad.addColorStop(1, recipe.trim);
+        ctx.fillStyle = topGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, -halfH + 6, halfW, 7.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Detalles por ingrediente
+        if (recipe.type === 'waffle' || recipe.type === 'honey') {
+          ctx.strokeStyle = 'rgba(120, 53, 15, 0.45)';
+          ctx.lineWidth = 1.4;
+          const cols = Math.max(4, Math.floor(w / 18));
+          for (let c = 1; c < cols; c++) {
+            const gx = -halfW + (w / cols) * c;
+            ctx.beginPath();
+            ctx.moveTo(gx, -halfH + 2);
+            ctx.lineTo(gx, halfH - 2);
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.moveTo(-halfW + 6, 1);
+          ctx.lineTo(halfW - 6, 1);
+          ctx.stroke();
+        }
+
+        if (recipe.type === 'honey' || recipe.type === 'butter') {
+          // Miel dorada brillante chorreando
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.9)';
+          ctx.beginPath();
+          ctx.ellipse(0, -halfH + 6, halfW * 0.72, 4.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          [-halfW * 0.38, halfW * 0.08, halfW * 0.44].forEach((dx, idx) => {
+            ctx.beginPath();
+            ctx.roundRect(dx - 3.5, -halfH + 6, 7, 13 + (idx % 2) * 5, 4);
+            ctx.fill();
+          });
+        }
+
+        if (recipe.type === 'butter' || recipe.type === 'pancake') {
+          // Cuadrito de mantequilla cremosa
+          ctx.fillStyle = '#fef08a';
+          ctx.strokeStyle = '#eab308';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(-14, -halfH - 4, 28, 11, 3);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        if (recipe.type === 'strawberry') {
+          const spots = [-halfW * 0.52, -halfW * 0.16, halfW * 0.2, halfW * 0.52];
+          spots.forEach((sx) => {
+            ctx.fillStyle = '#e11d48';
+            ctx.beginPath();
+            ctx.ellipse(sx, -halfH + 2, 9, 6.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fda4af';
+            ctx.beginPath();
+            ctx.ellipse(sx, -halfH + 2, 4, 2.6, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#22c55e';
+            ctx.beginPath();
+            ctx.arc(sx, -halfH - 3.5, 2.4, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        if (recipe.type === 'blueberry') {
+          const berries = [-halfW * 0.56, -halfW * 0.28, 0, halfW * 0.28, halfW * 0.54];
+          berries.forEach((bx, i) => {
+            ctx.fillStyle = i % 2 === 0 ? '#1e3a8a' : '#312e81';
+            ctx.beginPath();
+            ctx.arc(bx, -halfH + 1 + (i % 2) * 2, 5.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.72)';
+            ctx.beginPath();
+            ctx.arc(bx - 1.5, -halfH - 0.5 + (i % 2) * 2, 1.7, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        ctx.restore();
+      }
+
+      function resizePancakeCanvas() {
+        const rect = pCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        pW = Math.max(280, Math.round(rect.width));
+        pH = Math.max(320, Math.round(rect.height));
+        pCanvas.width = pW * dpr;
+        pCanvas.height = pH * dpr;
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      let lastPancakeTs = performance.now();
+      function animatePancakeGame(ts) {
+        const dt = Math.min(0.04, (ts - lastPancakeTs) / 1000 || 0.016);
+        lastPancakeTs = ts;
+
+        // Actualizar física
+        cameraY += (targetCameraY - cameraY) * Math.min(1, dt * 6);
+
+        for (let i = 0; i < stack.length; i++) {
+          if (stack[i].squash > 0.005) stack[i].squash *= Math.pow(0.06, dt);
+          else stack[i].squash = 0;
+        }
+
+        if (pState === 'playing' && activePiece) {
+          if (!activePiece.dropping) {
+            activePiece.x += activePiece.vx * dt;
+            const margin = Math.max(activePiece.w * 0.5 + 14, 42);
+            if (activePiece.x > pW - margin) {
+              activePiece.x = pW - margin;
+              activePiece.vx = -Math.abs(activePiece.vx);
+            } else if (activePiece.x < margin) {
+              activePiece.x = margin;
+              activePiece.vx = Math.abs(activePiece.vx);
+            }
+          } else {
+            activePiece.vy += 1280 * dt;
+            activePiece.y += activePiece.vy * dt;
+            const plateY = getPlateY();
+            const targetY = stack.length === 0
+              ? plateY - activePiece.h * 0.5 - 6
+              : stack[stack.length - 1].y - stack[stack.length - 1].h * 0.5 - activePiece.h * 0.5 + 3;
+            if (activePiece.y >= targetY) {
+              activePiece.y = targetY;
+              settleActivePiece();
+            }
+          }
+        }
+
+        if (tumblingPiece) {
+          tumblingPiece.vy += 980 * dt;
+          tumblingPiece.x += tumblingPiece.vx * dt;
+          tumblingPiece.y += tumblingPiece.vy * dt;
+          tumblingPiece.rot += tumblingPiece.vrot * dt;
+          if (tumblingPiece.y > pH + cameraY + 140) tumblingPiece = null;
+        }
+
+        for (let i = pParticles.length - 1; i >= 0; i--) {
+          const pt = pParticles[i];
+          pt.vy += 260 * dt;
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) pParticles.splice(i, 1);
+        }
+
+        for (let i = pPopups.length - 1; i >= 0; i--) {
+          const pp = pPopups[i];
+          pp.y += pp.vy * dt;
+          pp.life -= dt;
+          if (pp.life <= 0) pPopups.splice(i, 1);
+        }
+
+        for (let i = pHoneyDrops.length - 1; i >= 0; i--) {
+          const hd = pHoneyDrops[i];
+          hd.y += hd.vy * dt;
+          if (hd.y > pH + 30) pHoneyDrops.splice(i, 1);
+        }
+
+        // Dibujar escena soleada de terraza
+        const skyGrad = pCtx.createLinearGradient(0, 0, 0, pH);
+        skyGrad.addColorStop(0, '#172849');
+        skyGrad.addColorStop(0.55, '#243b61');
+        skyGrad.addColorStop(1, '#3b3346');
+        pCtx.fillStyle = skyGrad;
+        pCtx.fillRect(0, 0, pW, pH);
+
+        // Sol tibio de mañana en la esquina superior derecha
+        const sunX = pW * 0.84;
+        const sunY = pH * 0.16 + Math.min(60, cameraY * 0.12);
+        const sunGlow = pCtx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 125);
+        sunGlow.addColorStop(0, 'rgba(254, 243, 199, 0.55)');
+        sunGlow.addColorStop(0.45, 'rgba(251, 191, 36, 0.22)');
+        sunGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        pCtx.fillStyle = sunGlow;
+        pCtx.beginPath();
+        pCtx.arc(sunX, sunY, 125, 0, Math.PI * 2);
+        pCtx.fill();
+
+        pCtx.fillStyle = '#fef3c7';
+        pCtx.beginPath();
+        pCtx.arc(sunX, sunY, 22, 0, Math.PI * 2);
+        pCtx.fill();
+
+        // Nubes suaves que descienden en paralaje al subir la torre
+        pCtx.fillStyle = 'rgba(254, 243, 199, 0.1)';
+        for (let c = 0; c < 4; c++) {
+          const cx = ((c * 190 + ts * 0.008) % (pW + 140)) - 70;
+          const cy = 62 + c * 68 + (cameraY * 0.18) % 90;
+          pCtx.beginPath();
+          pCtx.ellipse(cx, cy, 48, 14, 0, 0, Math.PI * 2);
+          pCtx.ellipse(cx + 22, cy - 6, 30, 11, 0, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+
+        // Transformación de cámara para mundo del juego
+        pCtx.save();
+        pCtx.translate(0, cameraY);
+
+        // Mesa de terraza soleada
+        const plateY = getPlateY();
+        const tableGrad = pCtx.createLinearGradient(0, plateY - 6, 0, plateY + 90);
+        tableGrad.addColorStop(0, '#5a3a22');
+        tableGrad.addColorStop(1, '#2f1d11');
+        pCtx.fillStyle = tableGrad;
+        pCtx.fillRect(0, plateY - 4, pW, 120);
+
+        // Mantel crema rayado sutil
+        pCtx.fillStyle = 'rgba(254, 243, 199, 0.14)';
+        pCtx.fillRect(0, plateY - 4, pW, 7);
+
+        // Plato de cerámica blanca con borde dorado
+        pCtx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+        pCtx.beginPath();
+        pCtx.ellipse(pW * 0.5, plateY + 12, 126, 17, 0, 0, Math.PI * 2);
+        pCtx.fill();
+
+        const plateGrad = pCtx.createLinearGradient(pW * 0.5 - 122, plateY, pW * 0.5 + 122, plateY);
+        plateGrad.addColorStop(0, '#e2e8f0');
+        plateGrad.addColorStop(0.5, '#ffffff');
+        plateGrad.addColorStop(1, '#cbd5e1');
+        pCtx.fillStyle = plateGrad;
+        pCtx.beginPath();
+        pCtx.ellipse(pW * 0.5, plateY + 4, 122, 16, 0, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.strokeStyle = '#fbbf24';
+        pCtx.lineWidth = 2;
+        pCtx.beginPath();
+        pCtx.ellipse(pW * 0.5, plateY + 3, 108, 12, 0, 0, Math.PI * 2);
+        pCtx.stroke();
+
+        // Guía sutil de alineación cuando hay una capa oscilando
+        if (pState === 'playing' && activePiece && !activePiece.dropping) {
+          const guideY = stack.length === 0
+            ? plateY - 2
+            : stack[stack.length - 1].y - stack[stack.length - 1].h * 0.5;
+          pCtx.fillStyle = 'rgba(254, 243, 199, 0.14)';
+          pCtx.beginPath();
+          pCtx.ellipse(activePiece.x, guideY, activePiece.w * 0.42, 5, 0, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+
+        // Capas apiladas
+        for (let i = 0; i < stack.length; i++) {
+          drawBreakfastLayer(pCtx, stack[i]);
+        }
+
+        // Capa cayendo / oscilando
+        if (activePiece) {
+          drawBreakfastLayer(pCtx, activePiece);
+        }
+
+        // Capa resbalada al perder
+        if (tumblingPiece) {
+          pCtx.save();
+          pCtx.translate(tumblingPiece.x, tumblingPiece.y);
+          pCtx.rotate(tumblingPiece.rot);
+          drawBreakfastLayer(pCtx, { ...tumblingPiece, x: 0, y: 0 });
+          pCtx.restore();
+        }
+
+        // Partículas doradas
+        for (let i = 0; i < pParticles.length; i++) {
+          const pt = pParticles[i];
+          const a = Math.max(0, Math.min(1, pt.life));
+          pCtx.globalAlpha = a;
+          pCtx.fillStyle = pt.color;
+          pCtx.beginPath();
+          pCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+        pCtx.globalAlpha = 1;
+
+        // Textos flotantes
+        pCtx.textAlign = 'center';
+        for (let i = 0; i < pPopups.length; i++) {
+          const pp = pPopups[i];
+          pCtx.globalAlpha = Math.max(0, Math.min(1, pp.life));
+          pCtx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+          pCtx.fillStyle = '#0f172a';
+          pCtx.fillText(pp.text, pp.x + 1, pp.y + 1);
+          pCtx.fillStyle = pp.color;
+          pCtx.fillText(pp.text, pp.x, pp.y);
+        }
+        pCtx.globalAlpha = 1;
+
+        pCtx.restore();
+
+        // Lluvia dorada de miel en racha perfecta x3+
+        if (pHoneyDrops.length > 0) {
+          pCtx.save();
+          for (let i = 0; i < pHoneyDrops.length; i++) {
+            const hd = pHoneyDrops[i];
+            const dropGrad = pCtx.createLinearGradient(hd.x, hd.y - hd.len, hd.x, hd.y + hd.len * 0.5);
+            dropGrad.addColorStop(0, 'rgba(254, 240, 138, 0.15)');
+            dropGrad.addColorStop(0.6, `rgba(251, 191, 36, ${hd.alpha})`);
+            dropGrad.addColorStop(1, `rgba(217, 119, 6, ${hd.alpha})`);
+            pCtx.fillStyle = dropGrad;
+            pCtx.beginPath();
+            pCtx.roundRect(hd.x - hd.w * 0.5, hd.y - hd.len, hd.w, hd.len, 999);
+            pCtx.fill();
+            pCtx.beginPath();
+            pCtx.arc(hd.x, hd.y, hd.w * 0.85, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+          pCtx.restore();
+        }
+
+        // Etiqueta superior de ingrediente actual o portada de inicio
+        if (pState === 'idle') {
+          pCtx.fillStyle = 'rgba(16, 24, 41, 0.78)';
+          pCtx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          pCtx.lineWidth = 1.4;
+          const bw = Math.min(340, pW - 32);
+          pCtx.beginPath();
+          pCtx.roundRect((pW - bw) / 2, pH * 0.25, bw, 112, 18);
+          pCtx.fill();
+          pCtx.stroke();
+
+          pCtx.fillStyle = '#fef3c7';
+          pCtx.font = '700 18px Cinzel, serif';
+          pCtx.textAlign = 'center';
+          pCtx.fillText('🥞 Torre de Pancakes', pW / 2, pH * 0.25 + 40);
+
+          pCtx.fillStyle = '#cbd5e1';
+          pCtx.font = '500 13px "Plus Jakarta Sans", sans-serif';
+          pCtx.fillText('Toca aquí o pulsa Espacio para empezar', pW / 2, pH * 0.25 + 68);
+          pCtx.fillStyle = '#fde68a';
+          pCtx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+          pCtx.fillText('Alinea al centro para racha ¡Perfecto! ✨', pW / 2, pH * 0.25 + 92);
+        } else if (pState === 'playing' && activePiece) {
+          pCtx.fillStyle = 'rgba(16, 24, 41, 0.66)';
+          pCtx.beginPath();
+          pCtx.roundRect(14, 14, 188, 30, 999);
+          pCtx.fill();
+          pCtx.fillStyle = '#fef3c7';
+          pCtx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+          pCtx.textAlign = 'left';
+          pCtx.fillText(`Turno: ${activePiece.recipe.label}`, 26, 33);
+        } else if (pState === 'gameover' || pState === 'served') {
+          pCtx.fillStyle = 'rgba(16, 24, 41, 0.84)';
+          pCtx.strokeStyle = 'rgba(251, 191, 36, 0.52)';
+          pCtx.lineWidth = 1.5;
+          const bw = Math.min(348, pW - 28);
+          pCtx.beginPath();
+          pCtx.roundRect((pW - bw) / 2, 22, bw, 94, 18);
+          pCtx.fill();
+          pCtx.stroke();
+
+          pCtx.fillStyle = '#fde68a';
+          pCtx.font = '700 17px Cinzel, serif';
+          pCtx.textAlign = 'center';
+          pCtx.fillText(
+            pState === 'served' ? '✨ ¡Torre Servida en la Mesa!' : '🥞 ¡Fin de la Torre!',
+            pW / 2,
+            54
+          );
+          pCtx.fillStyle = '#f8fafc';
+          pCtx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+          pCtx.fillText(`${stack.length} pisos • ${pScore} pts • Récord: ${bestRecord.height} pisos`, pW / 2, 80);
+          pCtx.fillStyle = '#bae6fd';
+          pCtx.font = '500 11.5px "Plus Jakarta Sans", sans-serif';
+          pCtx.fillText('Toca el lienzo o el botón para intentar una torre nueva', pW / 2, 102);
+        }
+
+        requestAnimationFrame(animatePancakeGame);
+      }
+
+      pCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        dropActivePiece();
+      });
+
+      pActionBtn.addEventListener('click', () => {
+        dropActivePiece();
+      });
+
+      pServeBtn.addEventListener('click', () => {
+        if (pState !== 'playing' || stack.length === 0) return;
+        activePiece = null;
+        pState = 'served';
+        playSoftSfx('celebrate');
+        spawnSparkles(pW * 0.5, stack[stack.length - 1].y, '#fbbf24', 28);
+        const isNewBest = recordPancakeRound('Torre servida a gusto');
+        pStatusEl.textContent = `✨ ¡Torre servida con ${stack.length} pisos (${pScore} pts)!${isNewBest ? ' ¡Nuevo récord guardado! 🏆' : ' Guardada en tu bitácora 🍯'}`;
+        updatePancakeHud();
+      });
+
+      pResetBtn.addEventListener('click', () => {
+        startNewPancakeGame();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code !== 'Space') return;
+        const activeTag = document.activeElement;
+        if (activeTag && activeTag.closest && activeTag.closest('input, textarea, select, [contenteditable]')) return;
+        if (pState === 'playing' || activeTag === pActionBtn || activeTag === pCanvas) {
+          e.preventDefault();
+          dropActivePiece();
+        }
+      });
+
+      // =========================================================================
+      // 3. ACTIVIDAD 02: ARMA TU BANDEJA DE DESAYUNO IDEAL + PUENTE PISTA 23
+      // =========================================================================
+      const TRAY_OPTIONS = {
+        main: [
+          { id: 'pancakes', chip: '🥞 Pancakes con miel', text: 'pancakes con miel y frutos rojos' },
+          { id: 'waffles', chip: '🧇 Waffles dorados', text: 'waffles crujientes con mantequilla' },
+          { id: 'tostadas', chip: '🥑 Tostadas & huevito', text: 'tostadas con aguacate y huevo' },
+          { id: 'croissant', chip: '🥐 Croissant tibio', text: 'croissant tibio recién horneado' },
+          { id: 'arepa', chip: '🫓 Arepa con queso', text: 'arepita dorada con queso derretido' }
+        ],
+        drink: [
+          { id: 'capuchino', chip: '☕ Capuchino', text: 'capuchino espumoso' },
+          { id: 'chocolate', chip: '🍫 Chocolate caliente', text: 'chocolate caliente cremoso' },
+          { id: 'jugo', chip: '🍊 Jugo de naranja', text: 'jugo de naranja natural' },
+          { id: 'iced', chip: '🧋 Café frío vainilla', text: 'café frío con vainilla' },
+          { id: 'matcha', chip: '🍵 Matcha latte', text: 'matcha latte suave' }
+        ],
+        sweet: [
+          { id: 'fresas', chip: '🍓 Fresas & arándanos', text: 'fresas y arándanos' },
+          { id: 'mango', chip: '🥭 Mango dulce', text: 'mango en cubitos' },
+          { id: 'rollo', chip: '🥨 Rollito de canela', text: 'rollito de canela tibio' },
+          { id: 'yogurt', chip: '🥣 Yogur & granola', text: 'yogur con granola y miel' },
+          { id: 'galleta', chip: '🍪 Galleta con chispas', text: 'galleta tibia con chispas' }
+        ],
+        vibe: [
+          { id: 'terraza', chip: '☀️ Terraza soleada', label: 'Terraza soleada', text: 'en una terraza soleada' },
+          { id: 'cama', chip: '🛏️ En cama sin alarma', label: 'Sin alarma', text: 'en cama y sin alarma' },
+          { id: 'musica', chip: '🎧 Playlist tranquila', label: 'Playlist tranquila', text: 'con playlist tranquila' },
+          { id: 'lluvia', chip: '🌧️ Mañana nublada', label: 'Mañana nublada', text: 'en una mañana fresca y nublada' }
+        ]
+      };
+
+      const trayState = {
+        main: 'pancakes',
+        drink: 'capuchino',
+        sweet: 'fresas',
+        vibe: 'terraza'
+      };
+      let trayClicks = 0;
+
+      const trayCanvas = document.getElementById('d20TrayCanvas');
+      const tCtx = trayCanvas.getContext('2d');
+      const traySummaryEl = document.getElementById('d20TraySummaryText');
+      const trayVibeTagEl = document.getElementById('d20TrayVibeTag');
+      const trayStatusEl = document.getElementById('d20TrayStatus');
+
+      function getTrayItem(cat, id) {
+        return TRAY_OPTIONS[cat].find((x) => x.id === id) || TRAY_OPTIONS[cat][0];
+      }
+
+      function buildTraySummary() {
+        const m = getTrayItem('main', trayState.main);
+        const d = getTrayItem('drink', trayState.drink);
+        const s = getTrayItem('sweet', trayState.sweet);
+        const v = getTrayItem('vibe', trayState.vibe);
+        const raw = `${m.text.charAt(0).toUpperCase() + m.text.slice(1)}, ${d.text} y ${s.text}, ${v.text}.`;
+        return raw.slice(0, 158);
+      }
+
+      function renderTrayControls() {
+        const map = [
+          ['main', 'd20TrayMainChoices'],
+          ['drink', 'd20TrayDrinkChoices'],
+          ['sweet', 'd20TraySweetChoices'],
+          ['vibe', 'd20TrayVibeChoices']
+        ];
+
+        map.forEach(([cat, elId]) => {
+          const wrap = document.getElementById(elId);
+          wrap.innerHTML = '';
+          TRAY_OPTIONS[cat].forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'd20-btn-ghost' + (trayState[cat] === opt.id ? ' d20-active' : '');
+            btn.textContent = opt.chip;
+            btn.addEventListener('click', () => {
+              trayState[cat] = opt.id;
+              trayClicks++;
+              if (trayClicks >= 2) markSeal('bandeja');
+              playSoftSfx('tap');
+              renderTrayControls();
+              updateTimesPreview();
+            });
+            wrap.appendChild(btn);
+          });
+        });
+
+        const vObj = getTrayItem('vibe', trayState.vibe);
+        trayVibeTagEl.textContent = vObj.label || 'Terraza soleada';
+        traySummaryEl.textContent = `«${buildTraySummary()}»`;
+      }
+
+      function resizeTrayCanvas() {
+        const rect = trayCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        trayCanvas.width = Math.max(260, Math.round(rect.width)) * dpr;
+        trayCanvas.height = Math.max(230, Math.round(rect.height)) * dpr;
+        tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawTrayLoop(ts) {
+        const rect = trayCanvas.getBoundingClientRect();
+        const w = rect.width || 360;
+        const h = rect.height || 310;
+        const t = ts * 0.001;
+        tCtx.clearRect(0, 0, w, h);
+
+        // Ambiente de fondo según vibe
+        const bgGrad = tCtx.createLinearGradient(0, 0, w, h);
+        if (trayState.vibe === 'terraza') {
+          bgGrad.addColorStop(0, '#1e3557');
+          bgGrad.addColorStop(0.55, '#2b4263');
+          bgGrad.addColorStop(1, '#3b2e26');
+        } else if (trayState.vibe === 'cama') {
+          bgGrad.addColorStop(0, '#1c2440');
+          bgGrad.addColorStop(0.55, '#2a2b4a');
+          bgGrad.addColorStop(1, '#322638');
+        } else if (trayState.vibe === 'musica') {
+          bgGrad.addColorStop(0, '#162744');
+          bgGrad.addColorStop(0.55, '#1d3852');
+          bgGrad.addColorStop(1, '#26243d');
+        } else {
+          bgGrad.addColorStop(0, '#111d33');
+          bgGrad.addColorStop(0.55, '#1a2b44');
+          bgGrad.addColorStop(1, '#1c2233');
+        }
+        tCtx.fillStyle = bgGrad;
+        tCtx.fillRect(0, 0, w, h);
+
+        // Efecto de luz ambiental
+        if (trayState.vibe === 'terraza') {
+          const sun = tCtx.createRadialGradient(w * 0.85, h * 0.12, 8, w * 0.85, h * 0.12, w * 0.55);
+          sun.addColorStop(0, 'rgba(254, 240, 180, 0.36)');
+          sun.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          tCtx.fillStyle = sun;
+          tCtx.fillRect(0, 0, w, h);
+        } else if (trayState.vibe === 'lluvia') {
+          tCtx.strokeStyle = 'rgba(186, 230, 253, 0.24)';
+          tCtx.lineWidth = 1.4;
+          for (let r = 0; r < 14; r++) {
+            const rx = ((r * 37) % w);
+            const ry = ((t * 90 + r * 43) % (h + 30)) - 20;
+            tCtx.beginPath();
+            tCtx.moveTo(rx, ry);
+            tCtx.lineTo(rx - 4, ry + 14);
+            tCtx.stroke();
+          }
+        } else if (trayState.vibe === 'musica') {
+          tCtx.fillStyle = 'rgba(254, 243, 199, 0.45)';
+          tCtx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+          ['♪', '♫', '♪'].forEach((sym, idx) => {
+            const nx = w * (0.14 + idx * 0.34) + Math.sin(t * 1.4 + idx) * 8;
+            const ny = 28 + Math.cos(t * 1.8 + idx) * 6;
+            tCtx.fillText(sym, nx, ny);
+          });
+        }
+
+        // Bandeja de madera de roble tibio centrada
+        const tx = w * 0.08;
+        const ty = h * 0.16;
+        const tw = w * 0.84;
+        const th = h * 0.72;
+
+        // Sombra de bandeja
+        tCtx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+        tCtx.beginPath();
+        tCtx.roundRect(tx + 5, ty + 10, tw, th, 24);
+        tCtx.fill();
+
+        // Marco exterior madera
+        const woodGrad = tCtx.createLinearGradient(tx, ty, tx + tw, ty + th);
+        woodGrad.addColorStop(0, '#8d5b34');
+        woodGrad.addColorStop(0.5, '#6e4425');
+        woodGrad.addColorStop(1, '#4c2d17');
+        tCtx.fillStyle = woodGrad;
+        tCtx.beginPath();
+        tCtx.roundRect(tx, ty, tw, th, 22);
+        tCtx.fill();
+
+        // Interior de bandeja
+        const innerGrad = tCtx.createLinearGradient(tx + 12, ty + 12, tx + tw - 12, ty + th - 12);
+        innerGrad.addColorStop(0, '#b57c4b');
+        innerGrad.addColorStop(1, '#85532c');
+        tCtx.fillStyle = innerGrad;
+        tCtx.beginPath();
+        tCtx.roundRect(tx + 12, ty + 12, tw - 24, th - 24, 14);
+        tCtx.fill();
+
+        // Asas laterales de la bandeja
+        tCtx.strokeStyle = '#3b2110';
+        tCtx.lineWidth = 4;
+        tCtx.lineCap = 'round';
+        tCtx.beginPath();
+        tCtx.moveTo(tx + 6, ty + th * 0.38);
+        tCtx.lineTo(tx + 6, ty + th * 0.62);
+        tCtx.moveTo(tx + tw - 6, ty + th * 0.38);
+        tCtx.lineTo(tx + tw - 6, ty + th * 0.62);
+        tCtx.stroke();
+
+        // Servilleta de lino crema abajo a la izquierda
+        tCtx.fillStyle = '#f8f0df';
+        tCtx.beginPath();
+        tCtx.roundRect(tx + 22, ty + th - 64, 58, 42, 6);
+        tCtx.fill();
+        tCtx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+        tCtx.lineWidth = 1.2;
+        tCtx.strokeRect(tx + 27, ty + th - 59, 48, 32);
+        tCtx.fillStyle = '#b45309';
+        tCtx.font = '700 13px Cinzel, serif';
+        tCtx.textAlign = 'center';
+        tCtx.fillText('∞', tx + 51, ty + th - 39);
+
+        // Florero mini con margarita en esquina superior izquierda
+        const fx = tx + 42;
+        const fy = ty + 42;
+        tCtx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        for (let p = 0; p < 8; p++) {
+          const ang = (p * Math.PI) / 4 + t * 0.15;
+          tCtx.beginPath();
+          tCtx.ellipse(fx + Math.cos(ang) * 9, fy + Math.sin(ang) * 9, 5.5, 2.8, ang, 0, Math.PI * 2);
+          tCtx.fill();
+        }
+        tCtx.fillStyle = '#fbbf24';
+        tCtx.beginPath();
+        tCtx.arc(fx, fy, 4.8, 0, Math.PI * 2);
+        tCtx.fill();
+
+        // --- 1. PLATO PRINCIPAL (Centro-izquierda) ---
+        const px = tx + tw * 0.38;
+        const py = ty + th * 0.54;
+        const pr = Math.min(tw, th) * 0.31;
+
+        tCtx.fillStyle = 'rgba(0,0,0,0.22)';
+        tCtx.beginPath();
+        tCtx.arc(px + 3, py + 5, pr + 2, 0, Math.PI * 2);
+        tCtx.fill();
+
+        tCtx.fillStyle = '#fffdf8';
+        tCtx.beginPath();
+        tCtx.arc(px, py, pr, 0, Math.PI * 2);
+        tCtx.fill();
+        tCtx.strokeStyle = '#fbbf24';
+        tCtx.lineWidth = 1.8;
+        tCtx.beginPath();
+        tCtx.arc(px, py, pr * 0.87, 0, Math.PI * 2);
+        tCtx.stroke();
+
+        if (trayState.main === 'pancakes') {
+          for (let k = 0; k < 3; k++) {
+            tCtx.fillStyle = k === 2 ? '#d98a36' : '#c97624';
+            tCtx.beginPath();
+            tCtx.arc(px - 2 + k * 2, py + 6 - k * 7, pr * 0.56, 0, Math.PI * 2);
+            tCtx.fill();
+            tCtx.strokeStyle = '#f5d496';
+            tCtx.lineWidth = 2;
+            tCtx.stroke();
+          }
+          // Mantequilla y frutos rojos
+          tCtx.fillStyle = '#fef08a';
+          tCtx.fillRect(px - 7, py - 14, 14, 11);
+          [[-14, -4], [14, -8], [4, 7]].forEach(([dx, dy]) => {
+            tCtx.fillStyle = '#e11d48';
+            tCtx.beginPath();
+            tCtx.arc(px + dx, py + dy, 5, 0, Math.PI * 2);
+            tCtx.fill();
+          });
+        } else if (trayState.main === 'waffles') {
+          tCtx.fillStyle = '#d98a2b';
+          tCtx.beginPath();
+          tCtx.roundRect(px - pr * 0.54, py - pr * 0.5, pr * 1.08, pr * 1.0, 12);
+          tCtx.fill();
+          tCtx.fillStyle = '#92400e';
+          for (let gx = -1; gx <= 1; gx++) {
+            for (let gy = -1; gy <= 1; gy++) {
+              tCtx.fillRect(px + gx * 16 - 5, py + gy * 15 - 5, 10, 10);
+            }
+          }
+          tCtx.fillStyle = '#fef08a';
+          tCtx.fillRect(px - 7, py - 6, 14, 12);
+        } else if (trayState.main === 'tostadas') {
+          tCtx.fillStyle = '#b45309';
+          tCtx.beginPath();
+          tCtx.roundRect(px - pr * 0.55, py - pr * 0.44, pr * 1.1, pr * 0.88, 12);
+          tCtx.fill();
+          tCtx.fillStyle = '#65a30d';
+          tCtx.beginPath();
+          tCtx.roundRect(px - pr * 0.46, py - pr * 0.35, pr * 0.92, pr * 0.7, 9);
+          tCtx.fill();
+          // Huevito
+          tCtx.fillStyle = '#ffffff';
+          tCtx.beginPath();
+          tCtx.ellipse(px + 2, py, pr * 0.34, pr * 0.27, 0.2, 0, Math.PI * 2);
+          tCtx.fill();
+          tCtx.fillStyle = '#f59e0b';
+          tCtx.beginPath();
+          tCtx.arc(px + 3, py, pr * 0.14, 0, Math.PI * 2);
+          tCtx.fill();
+        } else if (trayState.main === 'croissant') {
+          tCtx.fillStyle = '#d97706';
+          tCtx.beginPath();
+          tCtx.ellipse(px, py, pr * 0.62, pr * 0.36, -0.25, 0, Math.PI * 2);
+          tCtx.fill();
+          tCtx.fillStyle = '#f59e0b';
+          tCtx.beginPath();
+          tCtx.ellipse(px, py - 3, pr * 0.36, pr * 0.28, -0.25, 0, Math.PI * 2);
+          tCtx.fill();
+          tCtx.strokeStyle = '#92400e';
+          tCtx.lineWidth = 1.6;
+          tCtx.beginPath();
+          tCtx.moveTo(px - 16, py - 10);
+          tCtx.quadraticCurveTo(px - 8, py + 8, px - 14, py + 14);
+          tCtx.moveTo(px + 14, py - 12);
+          tCtx.quadraticCurveTo(px + 8, py + 6, px + 14, py + 12);
+          tCtx.stroke();
+        } else {
+          // Arepa con queso derretido
+          tCtx.fillStyle = '#facc15';
+          tCtx.beginPath();
+          tCtx.arc(px, py, pr * 0.56, 0, Math.PI * 2);
+          tCtx.fill();
+          tCtx.fillStyle = '#a16207';
+          [[-12, -8], [10, -10], [14, 10], [-8, 12]].forEach(([dx, dy]) => {
+            tCtx.beginPath();
+            tCtx.ellipse(px + dx, py + dy, 6, 3, 0.4, 0, Math.PI * 2);
+            tCtx.fill();
+          });
+          tCtx.fillStyle = '#fef9c3';
+          tCtx.beginPath();
+          tCtx.ellipse(px, py + 2, pr * 0.42, pr * 0.3, 0.2, 0, Math.PI * 2);
+          tCtx.fill();
+        }
+
+        // --- 2. BEBIDA MATUTINA (Arriba derecha) ---
+        const dx = tx + tw * 0.77;
+        const dy = ty + th * 0.31;
+        const dr = Math.min(tw, th) * 0.16;
+
+        tCtx.fillStyle = 'rgba(0,0,0,0.22)';
+        tCtx.beginPath();
+        tCtx.arc(dx + 2, dy + 4, dr + 5, 0, Math.PI * 2);
+        tCtx.fill();
+
+        // Platillo taza
+        tCtx.fillStyle = '#f8fafc';
+        tCtx.beginPath();
+        tCtx.arc(dx, dy, dr + 5, 0, Math.PI * 2);
+        tCtx.fill();
+
+        const drinkColors = {
+          capuchino: '#a16207',
+          chocolate: '#451a03',
+          jugo: '#f97316',
+          iced: '#b45309',
+          matcha: '#4d7c0f'
+        };
+        tCtx.fillStyle = drinkColors[trayState.drink] || '#a16207';
+        tCtx.beginPath();
+        tCtx.arc(dx, dy, dr - 2, 0, Math.PI * 2);
+        tCtx.fill();
+
+        if (trayState.drink === 'capuchino' || trayState.drink === 'matcha') {
+          tCtx.fillStyle = '#fef3c7';
+          tCtx.beginPath();
+          tCtx.arc(dx - 4, dy - 2, 4.5, 0, Math.PI * 2);
+          tCtx.arc(dx + 4, dy - 2, 4.5, 0, Math.PI * 2);
+          tCtx.moveTo(dx - 8.2, dy);
+          tCtx.lineTo(dx, dy + 9);
+          tCtx.lineTo(dx + 8.2, dy);
+          tCtx.fill();
+        } else if (trayState.drink === 'chocolate') {
+          [[-6, -5], [5, -4], [0, 5]].forEach(([mx, my]) => {
+            tCtx.fillStyle = '#fef3c7';
+            tCtx.beginPath();
+            tCtx.roundRect(dx + mx - 4, dy + my - 3.5, 8, 7, 2.5);
+            tCtx.fill();
+          });
+        } else if (trayState.drink === 'iced') {
+          tCtx.fillStyle = 'rgba(224, 242, 254, 0.55)';
+          tCtx.fillRect(dx - 9, dy - 8, 8, 8);
+          tCtx.fillRect(dx + 1, dy, 8, 8);
+          tCtx.strokeStyle = '#38bdf8';
+          tCtx.lineWidth = 3;
+          tCtx.beginPath();
+          tCtx.moveTo(dx + 4, dy - 4);
+          tCtx.lineTo(dx + 15, dy - 18);
+          tCtx.stroke();
+        } else {
+          // Rodaja de naranja
+          tCtx.strokeStyle = '#fef08a';
+          tCtx.lineWidth = 2;
+          tCtx.beginPath();
+          tCtx.arc(dx, dy, dr - 6, 0, Math.PI * 2);
+          tCtx.stroke();
+        }
+
+        // Vapor suave para bebidas calientes
+        if (trayState.drink !== 'jugo' && trayState.drink !== 'iced') {
+          for (let s = 0; s < 2; s++) {
+            const sx = dx - 6 + s * 12 + Math.sin(t * 2.2 + s) * 3;
+            const sy = dy - dr - 4 - ((t * 16 + s * 14) % 22);
+            const alpha = Math.max(0, 0.5 - ((dy - dr - 4 - sy) / 24) * 0.5);
+            tCtx.strokeStyle = `rgba(254, 243, 199, ${alpha})`;
+            tCtx.lineWidth = 2;
+            tCtx.beginPath();
+            tCtx.moveTo(sx, sy + 9);
+            tCtx.quadraticCurveTo(sx + 4, sy + 4, sx - 2, sy);
+            tCtx.stroke();
+          }
+        }
+
+        // --- 3. TOQUE DULCE / FRUTA (Abajo derecha) ---
+        const sx = tx + tw * 0.77;
+        const sy = ty + th * 0.73;
+        const sr = Math.min(tw, th) * 0.16;
+
+        tCtx.fillStyle = '#fef7e6';
+        tCtx.beginPath();
+        tCtx.arc(sx, sy, sr + 3, 0, Math.PI * 2);
+        tCtx.fill();
+        tCtx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+        tCtx.lineWidth = 1.4;
+        tCtx.stroke();
+
+        if (trayState.sweet === 'fresas') {
+          [[-7, -5, '#e11d48'], [7, -4, '#e11d48'], [0, 6, '#e11d48'], [-6, 6, '#1e3a8a'], [8, 6, '#1e3a8a']].forEach(([bx, by, col]) => {
+            tCtx.fillStyle = col;
+            tCtx.beginPath();
+            tCtx.arc(sx + bx, sy + by, 5, 0, Math.PI * 2);
+            tCtx.fill();
+          });
+        } else if (trayState.sweet === 'mango') {
+          for (let m = 0; m < 6; m++) {
+            tCtx.fillStyle = m % 2 === 0 ? '#f59e0b' : '#fbbf24';
+            tCtx.beginPath();
+            tCtx.roundRect(sx - 12 + (m % 3) * 8, sy - 9 + Math.floor(m / 3) * 9, 8, 8, 2);
+            tCtx.fill();
+          }
+        } else if (trayState.sweet === 'rollo') {
+          tCtx.fillStyle = '#b45309';
+          tCtx.beginPath();
+          tCtx.arc(sx, sy, sr - 3, 0, Math.PI * 2);
+          tCtx.fill();
+          tCtx.strokeStyle = '#fef3c7';
+          tCtx.lineWidth = 2.4;
+          tCtx.beginPath();
+          tCtx.arc(sx, sy, sr - 7, 0, Math.PI * 1.65);
+          tCtx.stroke();
+          tCtx.beginPath();
+          tCtx.arc(sx, sy, sr - 12, 0.4, Math.PI * 1.9);
+          tCtx.stroke();
+        } else if (trayState.sweet === 'yogurt') {
+          tCtx.fillStyle = '#ffffff';
+          tCtx.beginPath();
+          tCtx.arc(sx, sy, sr - 2, 0, Math.PI * 2);
+          tCtx.fill();
+          for (let g = 0; g < 8; g++) {
+            tCtx.fillStyle = g % 2 === 0 ? '#d97706' : '#f59e0b';
+            tCtx.beginPath();
+            tCtx.arc(sx - 9 + (g * 7) % 19, sy - 8 + (g * 5) % 17, 2.2, 0, Math.PI * 2);
+            tCtx.fill();
+          }
+        } else {
+          tCtx.fillStyle = '#c27834';
+          tCtx.beginPath();
+          tCtx.arc(sx, sy, sr - 3, 0, Math.PI * 2);
+          tCtx.fill();
+          [[-6, -5], [6, -3], [-2, 6], [6, 6], [-8, 3]].forEach(([cx, cy]) => {
+            tCtx.fillStyle = '#3b1d0d';
+            tCtx.beginPath();
+            tCtx.arc(sx + cx, sy + cy, 2.4, 0, Math.PI * 2);
+            tCtx.fill();
+          });
+        }
+
+        requestAnimationFrame(drawTrayLoop);
+      }
+
+      document.getElementById('d20TrayRandomBtn').addEventListener('click', () => {
+        Object.keys(TRAY_OPTIONS).forEach((cat) => {
+          const list = TRAY_OPTIONS[cat];
+          trayState[cat] = list[Math.floor(Math.random() * list.length)].id;
+        });
+        trayClicks += 2;
+        markSeal('bandeja');
+        playSoftSfx('perfect');
+        renderTrayControls();
+        updateTimesPreview();
+        trayStatusEl.textContent = '✨ ¡Combinación sorpresa servida en la bandeja!';
+      });
+
+      document.getElementById('d20SendToClue23Btn').addEventListener('click', () => {
+        const text = buildTraySummary();
+        const box = document.getElementById('dailyQuestionBox');
+        if (!box) return;
+        const input = box.querySelector('textarea, input[type="text"]');
+        if (input) {
+          input.value = text;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        markSeal('bandeja');
+        playSoftSfx('celebrate');
+        trayStatusEl.textContent = '✓ Desayuno enviado a tu Pista 23. ¡Puedes editarlo o guardarlo abajo!';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (input) setTimeout(() => input.focus(), 460);
+      });
+
+      // =========================================================================
+      // 4. ACTIVIDAD 03: «THE MANU TIMES» — PORTADA EDITORIAL PNG HD (900x1200)
+      // =========================================================================
+      const timesCanvas = document.getElementById('d20TimesPreviewCanvas');
+      const headlineInput = document.getElementById('d20TimesHeadline');
+      const subheadInput = document.getElementById('d20TimesSubhead');
+      const breakingInput = document.getElementById('d20TimesBreaking');
+      const bylineInput = document.getElementById('d20TimesByline');
+      const timesStatusEl = document.getElementById('d20TimesStatus');
+
+      const TIMES_THEMES = {
+        classic: {
+          paper: '#f5ecda',
+          paperAlt: '#ece0c7',
+          ink: '#1c1917',
+          muted: '#57534e',
+          rule: '#292524',
+          accent: '#b45309',
+          boxBg: 'rgba(180, 83, 9, 0.08)',
+          badgeBg: '#1c1917',
+          badgeInk: '#fef3c7'
+        },
+        sunday: {
+          paper: '#fbf7ed',
+          paperAlt: '#f2e8d0',
+          ink: '#10203b',
+          muted: '#475569',
+          rule: '#1e3a5f',
+          accent: '#d97706',
+          boxBg: 'rgba(30, 58, 95, 0.06)',
+          badgeBg: '#d97706',
+          badgeInk: '#ffffff'
+        },
+        nocturne: {
+          paper: '#101829',
+          paperAlt: '#17233b',
+          ink: '#fef7e6',
+          muted: '#cbd5e1',
+          rule: 'rgba(251, 191, 36, 0.65)',
+          accent: '#fbbf24',
+          boxBg: 'rgba(251, 191, 36, 0.09)',
+          badgeBg: '#fbbf24',
+          badgeInk: '#101829'
+        }
+      };
+
+      const timesState = {
+        theme: 'classic',
+        photo: 'terrace',
+        headline: headlineInput.value,
+        subhead: subheadInput.value,
+        breaking: breakingInput.value,
+        byline: bylineInput.value,
+        stamp: 'coffee'
+      };
+      const stampHintEl = document.getElementById('d20StampHint');
+      const STAMP_META = {
+        coffee: {
+          hint: '☕ Estampado con aro sutil de taza de café dominical',
+          top: 'CAFÉ RECIÉN SERVIDO',
+          mid: 'BRUNCH 20·XII',
+          bot: 'EDICIÓN TIBIA ∞'
+        },
+        collector: {
+          hint: '✨ Sello dorado de edición coleccionable de domingo',
+          top: 'EDICIÓN DE COLECCIÓN',
+          mid: 'THE MANU TIMES',
+          bot: 'EJEMPLAR ÚNICO ∞'
+        },
+        press: {
+          hint: '🎙️ Sello editorial aprobado por la redacción',
+          top: 'APROBADO REDACCIÓN',
+          mid: 'COM. SOCIAL',
+          bot: 'PRIMERA PLANA ✦'
+        },
+        none: {
+          hint: 'Portada limpia sin sello superpuesto',
+          top: '',
+          mid: '',
+          bot: ''
+        }
+      };
+
+      function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return [''];
+        const words = clean.split(' ');
+        const lines = [];
+        let current = '';
+
+        for (let i = 0; i < words.length; i++) {
+          let word = words[i];
+          // Si una sola palabra excede maxWidth, la troceamos con seguridad
+          if (ctx.measureText(word).width > maxWidth) {
+            if (current) {
+              lines.push(current);
+              current = '';
+            }
+            let chunk = '';
+            for (const ch of word) {
+              if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
+                lines.push(chunk);
+                chunk = ch;
+              } else {
+                chunk += ch;
+              }
+            }
+            word = chunk;
+          }
+
+          const test = current ? `${current} ${word}` : word;
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = word;
+          }
+          if (lines.length >= maxLines) break;
+        }
+        if (current && lines.length < maxLines) lines.push(current);
+
+        // Si se truncó, añadir puntos suspensivos en la última línea
+        if (lines.length === maxLines) {
+          const joined = lines.join(' ');
+          if (joined.length < clean.length - 1) {
+            let last = lines[maxLines - 1];
+            while (last.length > 3 && ctx.measureText(last + '…').width > maxWidth) {
+              last = last.slice(0, -1);
+            }
+            lines[maxLines - 1] = last.trimEnd() + '…';
+          }
+        }
+        return lines;
+      }
+
+      function drawEditorialPhoto(ctx, x, y, w, h, scene, theme) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+
+        if (scene === 'terrace') {
+          const sky = ctx.createLinearGradient(x, y, x, y + h);
+          sky.addColorStop(0, '#1e3a5f');
+          sky.addColorStop(0.5, '#f59e0b');
+          sky.addColorStop(1, '#fef3c7');
+          ctx.fillStyle = sky;
+          ctx.fillRect(x, y, w, h);
+
+          // Sol matutino
+          const sg = ctx.createRadialGradient(x + w * 0.76, y + h * 0.28, 12, x + w * 0.76, y + h * 0.28, 150);
+          sg.addColorStop(0, 'rgba(255, 251, 235, 0.95)');
+          sg.addColorStop(0.4, 'rgba(251, 191, 36, 0.45)');
+          sg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = sg;
+          ctx.fillRect(x, y, w, h);
+
+          // Silueta suave de montañas
+          ctx.fillStyle = 'rgba(30, 58, 95, 0.35)';
+          ctx.beginPath();
+          ctx.moveTo(x, y + h * 0.68);
+          ctx.quadraticCurveTo(x + w * 0.25, y + h * 0.44, x + w * 0.52, y + h * 0.62);
+          ctx.quadraticCurveTo(x + w * 0.78, y + h * 0.48, x + w, y + h * 0.64);
+          ctx.lineTo(x + w, y + h);
+          ctx.lineTo(x, y + h);
+          ctx.closePath();
+          ctx.fill();
+
+          // Mesa de brunch
+          ctx.fillStyle = '#4a2e1b';
+          ctx.fillRect(x, y + h * 0.68, w, h * 0.32);
+
+          // Pila de pancakes ilustrada
+          const px = x + w * 0.36;
+          const py = y + h * 0.78;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(px, py + 12, 118, 22, 0, 0, Math.PI * 2);
+          ctx.fill();
+          for (let k = 0; k < 4; k++) {
+            ctx.fillStyle = k % 2 === 0 ? '#d97706' : '#c26a19';
+            ctx.beginPath();
+            ctx.ellipse(px, py - k * 18, 86 - k * 4, 18, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#fde68a';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(px - 18, py - 72, 36, 14);
+
+          // Taza de café humeante
+          const cx = x + w * 0.68;
+          const cy = y + h * 0.74;
+          ctx.fillStyle = '#10203b';
+          ctx.beginPath();
+          ctx.roundRect(cx - 42, cy - 48, 84, 68, [8, 8, 22, 22]);
+          ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(cx + 42, cy - 16, 16, -Math.PI * 0.45, Math.PI * 0.45);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+          ctx.lineWidth = 3;
+          [-14, 0, 14].forEach((ox) => {
+            ctx.beginPath();
+            ctx.moveTo(cx + ox, cy - 58);
+            ctx.quadraticCurveTo(cx + ox + 10, cy - 82, cx + ox - 6, cy - 106);
+            ctx.stroke();
+          });
+
+        } else if (scene === 'studio') {
+          // Cabina de Comunicación Social / Radio & Podcast
+          const bg = ctx.createLinearGradient(x, y, x + w, y + h);
+          bg.addColorStop(0, '#0f172a');
+          bg.addColorStop(0.55, '#1e293b');
+          bg.addColorStop(1, '#31231c');
+          ctx.fillStyle = bg;
+          ctx.fillRect(x, y, w, h);
+
+          // Cartel luminoso "EN EL AIRE"
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(x + 42, y + 34, 210, 48, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('● EN EL AIRE • DOM', x + 147, y + 66);
+
+          // Ondas sonoras doradas
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+          ctx.lineWidth = 3;
+          for (let i = 0; i < 34; i++) {
+            const bx = x + 60 + i * 21;
+            const bh = 18 + Math.abs(Math.sin(i * 0.55)) * 78;
+            ctx.beginPath();
+            ctx.moveTo(bx, y + h * 0.54 - bh * 0.5);
+            ctx.lineTo(bx, y + h * 0.54 + bh * 0.5);
+            ctx.stroke();
+          }
+
+          // Micrófono vintage de estudio
+          const mx = x + w * 0.5;
+          const my = y + h * 0.52;
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.roundRect(mx - 34, my - 72, 68, 108, 34);
+          ctx.fill();
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 3;
+          for (let r = -52; r <= 16; r += 12) {
+            ctx.beginPath();
+            ctx.moveTo(mx - 26, my + r);
+            ctx.lineTo(mx + 26, my + r);
+            ctx.stroke();
+          }
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(mx, my - 4, 48, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(mx - 6, my + 44, 12, 68);
+          ctx.beginPath();
+          ctx.ellipse(mx, my + 114, 54, 14, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+        } else if (scene === 'press') {
+          // Crónica Urbana / Cámara editorial & amanecer
+          const sky = ctx.createLinearGradient(x, y, x, y + h);
+          sky.addColorStop(0, '#10203b');
+          sky.addColorStop(0.52, '#3b5984');
+          sky.addColorStop(1, '#f6b96b');
+          ctx.fillStyle = sky;
+          ctx.fillRect(x, y, w, h);
+
+          // Edificios suaves en horizonte
+          ctx.fillStyle = 'rgba(16, 24, 41, 0.55)';
+          const heights = [110, 160, 95, 190, 130, 145, 105, 170, 120, 150];
+          heights.forEach((bh, idx) => {
+            ctx.fillRect(x + idx * (w / 10), y + h - bh, w / 10 + 2, bh);
+          });
+
+          // Cámara clásica editorial centrada
+          const cx = x + w * 0.5;
+          const cy = y + h * 0.55;
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.roundRect(cx - 125, cy - 68, 250, 142, 22);
+          ctx.fill();
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillRect(cx - 125, cy - 68, 250, 34);
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.roundRect(cx - 56, cy - 92, 112, 28, [10, 10, 0, 0]);
+          ctx.fill();
+
+          // Lente editorial
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(cx, cy + 8, 56, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 6;
+          ctx.stroke();
+          const lensGrad = ctx.createRadialGradient(cx - 14, cy - 8, 6, cx, cy + 8, 42);
+          lensGrad.addColorStop(0, '#bae6fd');
+          lensGrad.addColorStop(0.5, '#1d4ed8');
+          lensGrad.addColorStop(1, '#090d16');
+          ctx.fillStyle = lensGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy + 8, 40, 0, Math.PI * 2);
+          ctx.fill();
+
+        } else {
+          // Rincón de Café & Libro abierto
+          const bg = ctx.createLinearGradient(x, y, x + w, y + h);
+          bg.addColorStop(0, '#2a1d15');
+          bg.addColorStop(0.55, '#473020');
+          bg.addColorStop(1, '#261a14');
+          ctx.fillStyle = bg;
+          ctx.fillRect(x, y, w, h);
+
+          // Rayo de luz cálida diagonal
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.14)';
+          ctx.beginPath();
+          ctx.moveTo(x + w * 0.15, y);
+          ctx.lineTo(x + w * 0.62, y);
+          ctx.lineTo(x + w * 0.92, y + h);
+          ctx.lineTo(x + w * 0.42, y + h);
+          ctx.closePath();
+          ctx.fill();
+
+          // Libro abierto crema
+          const lx = x + w * 0.38;
+          const ly = y + h * 0.56;
+          ctx.fillStyle = '#fef7e6';
+          ctx.beginPath();
+          ctx.roundRect(lx - 150, ly - 88, 146, 176, [12, 4, 4, 12]);
+          ctx.roundRect(lx + 4, ly - 88, 146, 176, [4, 12, 12, 4]);
+          ctx.fill();
+          ctx.strokeStyle = '#d6c7ae';
+          ctx.lineWidth = 2;
+          for (let ln = 0; ln < 6; ln++) {
+            ctx.beginPath();
+            ctx.moveTo(lx - 128, ly - 54 + ln * 22);
+            ctx.lineTo(lx - 22, ly - 54 + ln * 22);
+            ctx.moveTo(lx + 24, ly - 54 + ln * 22);
+            ctx.lineTo(lx + 128, ly - 54 + ln * 22);
+            ctx.stroke();
+          }
+
+          // Croissant + Latte a la derecha
+          const rx = x + w * 0.76;
+          const ry = y + h * 0.54;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(rx, ry - 20, 56, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#a16207';
+          ctx.beginPath();
+          ctx.arc(rx, ry - 20, 44, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = '700 32px Cinzel, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('∞', rx, ry - 9);
+        }
+
+        // Borde interior de fotografía editorial
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+        ctx.restore();
+      }
+
+      function renderTimesEdition(canvas, outW, outH) {
+        const ctx = canvas.getContext('2d');
+        const theme = TIMES_THEMES[timesState.theme] || TIMES_THEMES.classic;
+        const sc = outW / 900;
+
+        ctx.save();
+        ctx.scale(sc, sc);
+
+        // 1. Papel base con degradado sutil
+        const bg = ctx.createLinearGradient(0, 0, 900, 1200);
+        bg.addColorStop(0, theme.paper);
+        bg.addColorStop(1, theme.paperAlt);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 900, 1200);
+
+        // Textura editorial sutil
+        for (let i = 0; i < 240; i++) {
+          const gx = ((i * 173) % 880) + 10;
+          const gy = ((i * 257) % 1180) + 10;
+          ctx.fillStyle = timesState.theme === 'nocturne'
+            ? 'rgba(254, 243, 199, 0.035)'
+            : 'rgba(28, 25, 23, 0.03)';
+          ctx.fillRect(gx, gy, 2, 2);
+        }
+
+        // Marco fino exterior
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(28, 28, 844, 1144);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(35, 35, 830, 1130);
+
+        // 2. Cabecera: Orejas laterales + Masthead "The Manu Times"
+        // Oreja izquierda
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(52, 54, 152, 62);
+        ctx.fillStyle = theme.muted;
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('EDICIÓN ESPECIAL', 128, 78);
+        ctx.fillStyle = theme.accent;
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('COMUNICACIÓN', 128, 96);
+        ctx.fillText('SOCIAL • ∞', 128, 110);
+
+        // Oreja derecha
+        ctx.strokeStyle = theme.rule;
+        ctx.strokeRect(696, 54, 152, 62);
+        ctx.fillStyle = theme.muted;
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('PRONÓSTICO', 772, 78);
+        ctx.fillStyle = theme.ink;
+        ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Sol de Domingo', 772, 96);
+        ctx.fillStyle = theme.accent;
+        ctx.fillText('0% Afanes', 772, 110);
+
+        // Masthead central
+        ctx.fillStyle = theme.ink;
+        ctx.font = '800 56px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('The Manu Times', 450, 108);
+
+        // Barra de fecha entre líneas dobles
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(52, 134);
+        ctx.lineTo(848, 134);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(52, 140);
+        ctx.lineTo(848, 140);
+        ctx.stroke();
+
+        ctx.fillStyle = theme.muted;
+        ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('VOL. XX • N.º 20', 54, 161);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = theme.ink;
+        ctx.fillText('DOMINGO, 20 DE DICIEMBRE DE 2026', 450, 161);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText('EDICIÓN DOMINICAL', 846, 161);
+
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(52, 174);
+        ctx.lineTo(848, 174);
+        ctx.stroke();
+
+        // 3. Titular principal (hasta 2-3 líneas centradas)
+        const hlText = (timesState.headline || 'EDICIÓN ESPECIAL DE DOMINGO').toUpperCase();
+        ctx.fillStyle = theme.ink;
+        ctx.font = '800 44px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        const hlLines = wrapCanvasLines(ctx, hlText, 780, 3);
+        let curY = 226;
+        hlLines.forEach((line) => {
+          ctx.fillText(line, 450, curY);
+          curY += 50;
+        });
+
+        // 4. Subtítulo editorial en cursiva
+        ctx.fillStyle = theme.muted;
+        ctx.font = 'italic 600 22px "Cormorant Garamond", Georgia, serif';
+        const subLines = wrapCanvasLines(ctx, timesState.subhead || 'Una mañana luminosa para disfrutar sin afanes.', 760, 2);
+        curY += 2;
+        subLines.forEach((line) => {
+          ctx.fillText(line, 450, curY);
+          curY += 28;
+        });
+
+        // 5. Foto / ilustración editorial
+        const photoY = Math.max(curY + 12, 376);
+        const photoH = Math.min(350, 748 - photoY);
+        drawEditorialPhoto(ctx, 52, photoY, 796, photoH, timesState.photo, theme);
+
+        // Pie de foto
+        const captionMap = {
+          terrace: 'Terraza soleada y brunch de domingo • Archivo fotográfico de The Manu Times.',
+          studio: 'Cabina dominical de Comunicación Social • Redacción Especial en vivo.',
+          press: 'Amanecer urbano captado en crónica matutina • Edición de Diciembre.',
+          cozy: 'Lectura tranquila y café recién hecho • Suplemento Cultural de Domingo.'
+        };
+        ctx.fillStyle = theme.muted;
+        ctx.font = 'italic 500 14px "Cormorant Garamond", Georgia, serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(captionMap[timesState.photo] || captionMap.terrace, 54, photoY + photoH + 22);
+
+        // Separador horizontal de sección de columnas
+        const colsTop = photoY + photoH + 38;
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(52, colsTop);
+        ctx.lineTo(848, colsTop);
+        ctx.stroke();
+
+        // 6. Columna izquierda (Noticia de Última Hora)
+        const leftX = 52;
+        const leftW = 496;
+        const rightX = 576;
+        const rightW = 272;
+
+        // Etiqueta ÚLTIMA HORA
+        ctx.fillStyle = theme.badgeBg;
+        ctx.fillRect(leftX, colsTop + 18, 178, 28);
+        ctx.fillStyle = theme.badgeInk;
+        ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('✦ ÚLTIMA HORA', leftX + 12, colsTop + 37);
+
+        // Firma de redacción
+        ctx.fillStyle = theme.accent;
+        ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText((timesState.byline || 'Por Manu • Editora en Jefe').toUpperCase(), leftX, colsTop + 68);
+
+        // Cuerpo de la noticia con buena tipografía editorial
+        ctx.fillStyle = theme.ink;
+        ctx.font = '500 20px "Cormorant Garamond", Georgia, serif';
+        const bodyLines = wrapCanvasLines(ctx, timesState.breaking || '', leftW, 8);
+        let by = colsTop + 100;
+        bodyLines.forEach((line) => {
+          ctx.fillText(line, leftX, by);
+          by += 27;
+        });
+
+        // Regla vertical divisoria entre columnas
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(562, colsTop + 16);
+        ctx.lineTo(562, 1112);
+        ctx.stroke();
+
+        // 7. Columna derecha (Breves de Domingo conectadas con la bandeja!)
+        ctx.fillStyle = theme.boxBg;
+        ctx.fillRect(rightX, colsTop + 18, rightW, 1112 - (colsTop + 18));
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(rightX, colsTop + 18, rightW, 1112 - (colsTop + 18));
+
+        ctx.fillStyle = theme.ink;
+        ctx.font = '800 16px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('BREVES DE DOMINGO', rightX + 16, colsTop + 46);
+
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(rightX + 16, colsTop + 56);
+        ctx.lineTo(rightX + rightW - 16, colsTop + 56);
+        ctx.stroke();
+
+        const selectedMain = getTrayItem('main', trayState.main).chip;
+        const selectedDrink = getTrayItem('drink', trayState.drink).chip;
+        const breves = [
+          { title: 'MENÚ DEL DÍA', body: `${selectedMain} + ${selectedDrink}.` },
+          { title: 'COMUNICACIÓN', body: 'Edición redactada a tu ritmo, con estilo propio y cero prisa.' },
+          { title: 'SELLO DÍA 20', body: 'Calendario del Infinito • Faltan solo 4 días para Navidad ∞' }
+        ];
+
+        let sy = colsTop + 82;
+        breves.forEach((item) => {
+          if (sy > 1068) return;
+          ctx.fillStyle = theme.accent;
+          ctx.font = '800 11.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(item.title, rightX + 16, sy);
+          sy += 20;
+
+          ctx.fillStyle = theme.ink;
+          ctx.font = '500 17px "Cormorant Garamond", Georgia, serif';
+          const bLines = wrapCanvasLines(ctx, item.body, rightW - 32, 3);
+          bLines.forEach((bl) => {
+            if (sy <= 1098) {
+              ctx.fillText(bl, rightX + 16, sy);
+              sy += 21;
+            }
+          });
+          sy += 12;
+        });
+
+        // 8. Colofón inferior
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(52, 1126);
+        ctx.lineTo(848, 1126);
+        ctx.stroke();
+
+        ctx.fillStyle = theme.muted;
+        ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('THE MANU TIMES  •  EDICIÓN DE COLECCIÓN DEL 20 DE DICIEMBRE  •  ∞', 450, 1149);
+
+        // 9. Sello de Edición Especial & Aro de Café (interactivo + HD PNG)
+        if (timesState.stamp && timesState.stamp !== 'none') {
+          const meta = STAMP_META[timesState.stamp] || STAMP_META.coffee;
+
+          if (timesState.stamp === 'coffee') {
+            // Sutil aro artístico de taza de café en la esquina inferior derecha del papel
+            ctx.save();
+            ctx.translate(776, 1044);
+            ctx.strokeStyle = timesState.theme === 'nocturne'
+              ? 'rgba(251, 191, 36, 0.22)'
+              : 'rgba(146, 64, 14, 0.16)';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(0, 0, 62, 0.2, Math.PI * 1.92);
+            ctx.stroke();
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(3, -2, 57, 0.6, Math.PI * 2.3);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Sello circular de tinta/dorado rotado ligeramente sobre la esquina de la foto
+          ctx.save();
+          ctx.translate(756, photoY + photoH - 54);
+          ctx.rotate(-0.18);
+          const inkCol = timesState.theme === 'nocturne'
+            ? '#fbbf24'
+            : (timesState.stamp === 'press' ? '#1e3a5f' : '#b45309');
+
+          ctx.fillStyle = timesState.theme === 'nocturne'
+            ? 'rgba(16, 24, 41, 0.84)'
+            : 'rgba(254, 247, 230, 0.86)';
+          ctx.beginPath();
+          ctx.arc(0, 0, 62, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = inkCol;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, 58, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(0, 0, 50, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = inkCol;
+          ctx.textAlign = 'center';
+          ctx.font = '800 8.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(meta.top, 0, -21);
+          ctx.font = '800 12px "Playfair Display", Georgia, serif';
+          ctx.fillText(meta.mid, 0, 3);
+          ctx.font = '700 8.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(meta.bot, 0, 23);
+
+          // Líneas finas del sello
+          ctx.beginPath();
+          ctx.moveTo(-34, -12);
+          ctx.lineTo(34, -12);
+          ctx.moveTo(-34, 11);
+          ctx.lineTo(34, 11);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function updateTimesPreview() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        timesCanvas.width = 450 * dpr;
+        timesCanvas.height = 600 * dpr;
+        const ctx = timesCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderTimesEdition(timesCanvas, 450, 600);
+      }
+
+      document.querySelectorAll('#d20TimesThemeRow [data-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#d20TimesThemeRow button').forEach((b) => b.classList.remove('d20-active'));
+          btn.classList.add('d20-active');
+          timesState.theme = btn.dataset.theme;
+          playSoftSfx('tap');
+          updateTimesPreview();
+        });
+      });
+
+      document.querySelectorAll('#d20TimesPhotoRow [data-photo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#d20TimesPhotoRow button').forEach((b) => b.classList.remove('d20-active'));
+          btn.classList.add('d20-active');
+          timesState.photo = btn.dataset.photo;
+          playSoftSfx('tap');
+          updateTimesPreview();
+        });
+      });
+
+      document.querySelectorAll('#d20TimesHeadlinePresets [data-headline]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          headlineInput.value = btn.dataset.headline;
+          timesState.headline = btn.dataset.headline;
+          playSoftSfx('tap');
+          updateTimesPreview();
+        });
+      });
+
+      document.querySelectorAll('#d20TimesStampRow [data-stamp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#d20TimesStampRow button').forEach((b) => b.classList.remove('d20-active'));
+          btn.classList.add('d20-active');
+          timesState.stamp = btn.dataset.stamp || 'none';
+          if (stampHintEl) {
+            const m = STAMP_META[timesState.stamp] || STAMP_META.none;
+            stampHintEl.textContent = m.hint;
+          }
+          playSoftSfx(timesState.stamp === 'none' ? 'tap' : 'stamp');
+          updateTimesPreview();
+        });
+      });
+
+      headlineInput.addEventListener('input', () => {
+        timesState.headline = headlineInput.value;
+        updateTimesPreview();
+      });
+      subheadInput.addEventListener('input', () => {
+        timesState.subhead = subheadInput.value;
+        updateTimesPreview();
+      });
+      breakingInput.addEventListener('input', () => {
+        timesState.breaking = breakingInput.value;
+        updateTimesPreview();
+      });
+      bylineInput.addEventListener('input', () => {
+        timesState.byline = bylineInput.value;
+        updateTimesPreview();
+      });
+
+      document.getElementById('d20DownloadTimesBtn').addEventListener('click', () => {
+        const hd = document.createElement('canvas');
+        hd.width = 900;
+        hd.height = 1200;
+        renderTimesEdition(hd, 900, 1200);
+        const link = document.createElement('a');
+        link.download = 'the-manu-times-dia20.png';
+        link.href = hd.toDataURL('image/png');
+        link.click();
+        playSoftSfx('celebrate');
+        markSeal('times');
+        timesStatusEl.textContent = '✓ Portada «The Manu Times» descargada en PNG HD (900×1200) 🗞️✨';
+      });
+
+      // =========================================================================
+      // INICIALIZACIÓN Y RESIZE
+      // =========================================================================
+      window.addEventListener('resize', () => {
+        initSunMotes();
+        resizePancakeCanvas();
+        resizeTrayCanvas();
+      });
+
+      resizePancakeCanvas();
+      updatePancakeHud();
+      requestAnimationFrame(animatePancakeGame);
+
+      resizeTrayCanvas();
+      renderTrayControls();
+      requestAnimationFrame(drawTrayLoop);
+
+      updateTimesPreview();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          updateTimesPreview();
+        }).catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>

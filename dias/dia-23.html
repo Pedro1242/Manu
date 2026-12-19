@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>23 de Diciembre • La Víspera: Museo de las Pequeñas Cosas Bonitas ∞</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <meta name="theme-color" content="#0a1020" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css?v=3" />
+  <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
+  <script src="../js/auth-gate.js?v=7"></script>
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/day-page.css?v=3" />
+  <link rel="stylesheet" href="../css/coupons-panel.css" />
+  <link rel="stylesheet" href="../css/itadori-feedback.css" />
+
+  <style>
+    :root {
+      --d23-night-deep: #060b18;
+      --d23-night-mid: #0a1020;
+      --d23-night-soft: #111b36;
+      --d23-amber: #fbbf24;
+      --d23-amber-deep: #d97706;
+      --d23-ivory: #fef9e7;
+      --d23-cream: #fef3c7;
+      --d23-sky-blue: #7dd3fc;
+      --d23-infinity: #38bdf8;
+      --d23-panel: rgba(10, 16, 32, 0.86);
+      --d23-card: rgba(15, 24, 46, 0.9);
+      --d23-border: rgba(251, 191, 36, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0a1020;
+      color: var(--d23-ivory);
+    }
+
+    /* Fondo propio protegido (compatible con Gojo/Thor vía .dynamic-sky-layer) */
+    .d23-sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(251, 191, 36, 0.17) 0%, transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 50% 62%, rgba(56, 189, 248, 0.1) 0%, transparent 52%),
+        radial-gradient(circle at 50% 95%, rgba(251, 191, 36, 0.11) 0%, transparent 48%),
+        linear-gradient(180deg, #060b18 0%, #0a1020 42%, #101830 76%, #070c19 100%);
+    }
+
+    .d23-sky::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 52%, rgba(4, 7, 16, 0.62) 100%);
+    }
+
+    .d23-dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Guirnalda superior cálida de galería nocturna */
+    .d23-garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      z-index: 4;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 22px;
+      opacity: 0.78;
+    }
+
+    .d23-bulb {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-top: 8px;
+      background: #fef3c7;
+      box-shadow: 0 0 12px 3px rgba(251, 191, 36, 0.75), 0 0 24px 6px rgba(217, 119, 6, 0.34);
+      animation: d23CandleBreath 3.8s ease-in-out infinite alternate;
+    }
+
+    .d23-bulb:nth-child(even) {
+      margin-top: 15px;
+      background: #fffbeb;
+      box-shadow: 0 0 12px 3px rgba(253, 230, 138, 0.72), 0 0 22px 5px rgba(56, 189, 248, 0.22);
+      animation-delay: 1.3s;
+    }
+
+    .d23-bulb:nth-child(3n) {
+      margin-top: 11px;
+      animation-delay: 0.65s;
+    }
+
+    @keyframes d23CandleBreath {
+      0% { opacity: 0.42; transform: scale(0.86); }
+      100% { opacity: 1; transform: scale(1.16); }
+    }
+
+    /* Botón flotante de audio y píldora */
+    .sound-orb {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 60;
+      touch-action: manipulation;
+      border-color: rgba(251, 191, 36, 0.56);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.25);
+    }
+
+    .sound-orb.playing {
+      border-color: #fde68a;
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.5), 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .d23-music-pill {
+      position: fixed;
+      top: 26px;
+      left: 72px;
+      z-index: 59;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(10, 16, 32, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fef3c7;
+      pointer-events: none;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .d23-music-pill.d23-active {
+      border-color: rgba(253, 230, 138, 0.65);
+      color: #fef9e7;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.18);
+    }
+
+    .day-wrapper {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Encabezado Víspera */
+    .d23-cameo-orb {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.4rem;
+      background: radial-gradient(circle at 38% 30%, rgba(251, 191, 36, 0.34), rgba(16, 24, 48, 0.96));
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62), 0 0 34px rgba(251, 191, 36, 0.28);
+    }
+
+    .d23-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.46);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+
+    .d23-hero-title {
+      background: linear-gradient(125deg, #fffdf7 14%, #fef3c7 52%, #fbbf24 84%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 36px rgba(251, 191, 36, 0.18);
+    }
+
+    .d23-hero-quote {
+      max-width: 640px;
+      margin: 18px auto 0;
+      padding: 14px 22px;
+      border-radius: 18px;
+      background: rgba(14, 22, 42, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: #fef3c7;
+      line-height: 1.55;
+      box-shadow: inset 0 0 24px rgba(251, 191, 36, 0.05);
+    }
+
+    /* Vela Viva de la Víspera + Modo Galería a la Luz de las Velas */
+    .d23-candle-ritual {
+      max-width: 640px;
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: rgba(11, 18, 36, 0.84);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      text-align: left;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease, background 0.45s ease;
+    }
+
+    .d23-candle-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .d23-candle-holder {
+      width: 46px;
+      height: 54px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .d23-candle-halo {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translateX(-50%) scale(0.4);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.55), rgba(245, 158, 11, 0.16) 52%, transparent 74%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .d23-candle-flame {
+      width: 12px;
+      height: 19px;
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 72%, #ffffff 0%, #fef08a 42%, #f59e0b 84%, #ea580c 100%);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.85);
+      opacity: 0;
+      transform: scale(0.35) translateY(4px);
+      transform-origin: center bottom;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .d23-candle-wick {
+      width: 2px;
+      height: 5px;
+      background: #94a3b8;
+      border-radius: 2px;
+    }
+
+    .d23-candle-wax {
+      width: 20px;
+      height: 22px;
+      border-radius: 4px 4px 5px 5px;
+      background: linear-gradient(180deg, #fffdf7 0%, #f5e6c8 65%, #d6c096 100%);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      box-shadow: inset 0 2px 4px rgba(217, 119, 6, 0.25);
+    }
+
+    .d23-candle-copy strong {
+      display: block;
+      font-size: 0.84rem;
+      color: #fef3c7;
+      margin-bottom: 2px;
+    }
+
+    .d23-candle-copy span {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.04rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .d23-candle-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes d23FlameFlicker {
+      0%, 100% { transform: scale(1, 1) rotate(-2deg); }
+      35% { transform: scale(0.94, 1.07) rotate(2.5deg); }
+      70% { transform: scale(1.05, 0.96) rotate(-1.5deg); }
+    }
+
+    body.d23-candlelit .d23-candle-ritual {
+      background: linear-gradient(135deg, rgba(36, 24, 14, 0.86), rgba(14, 20, 38, 0.92));
+      border-color: rgba(251, 191, 36, 0.62);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.52), 0 0 32px rgba(251, 191, 36, 0.22);
+    }
+
+    body.d23-candlelit .d23-candle-flame {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      animation: d23FlameFlicker 1.9s ease-in-out infinite;
+    }
+
+    body.d23-candlelit .d23-candle-halo {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.12);
+    }
+
+    body.d23-candlelit .d23-candle-copy span {
+      color: #fef3c7;
+    }
+
+    body.d23-candlelit .d23-sky {
+      background:
+        radial-gradient(circle at 50% 14%, rgba(251, 191, 36, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 18% 45%, rgba(245, 158, 11, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 82% 65%, rgba(217, 119, 6, 0.15) 0%, transparent 46%),
+        linear-gradient(180deg, #0b0e1c 0%, #161522 46%, #18141c 78%, #0a0c16 100%);
+    }
+
+    body.d23-candlelit .d23-section {
+      border-color: rgba(251, 191, 36, 0.38);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 42px rgba(251, 191, 36, 0.14);
+    }
+
+    body.d23-candlelit .d23-garland {
+      opacity: 1;
+    }
+
+    /* Barra de 3 Sellos */
+    .d23-seals-bar {
+      max-width: 920px;
+      margin: 0 auto 30px;
+      padding: 13px 16px;
+      border-radius: 22px;
+      background: rgba(10, 16, 32, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+    }
+
+    .d23-seals-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fde68a;
+      padding: 0 4px;
+    }
+
+    .d23-seals-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .d23-seal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .d23-seal-pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.58);
+      color: #fffdf7;
+    }
+
+    .d23-seal-pill.d23-seal-done {
+      border-color: rgba(251, 191, 36, 0.78);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(56, 189, 248, 0.16));
+      color: #fef9c3;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.24);
+    }
+
+    .d23-seal-check {
+      font-size: 0.76rem;
+      opacity: 0.55;
+    }
+
+    .d23-seal-pill.d23-seal-done .d23-seal-check {
+      opacity: 1;
+      color: #fbbf24;
+    }
+
+    /* Secciones de la Galería */
+    .d23-section {
+      max-width: 920px;
+      margin: 0 auto 38px;
+      padding: 30px 24px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, var(--d23-panel), rgba(14, 21, 42, 0.94));
+      border: 1px solid var(--d23-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(251, 191, 36, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      scroll-margin-top: 24px;
+    }
+
+    .d23-section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .d23-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .d23-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.36rem, 2.8vw, 1.92rem);
+      color: #fffdf7;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .d23-lead {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.68;
+    }
+
+    /* Botones reutilizables .d23-* */
+    .d23-btn-primary {
+      appearance: none;
+      border: 1px solid rgba(254, 243, 199, 0.5);
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.92), rgba(245, 158, 11, 0.88), rgba(56, 189, 248, 0.82));
+      color: #081020;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.26);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .d23-btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(251, 191, 36, 0.38);
+    }
+
+    .d23-btn-ghost {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+
+    .d23-btn-ghost:hover {
+      border-color: rgba(251, 191, 36, 0.58);
+      background: rgba(251, 191, 36, 0.12);
+      color: #fffdf7;
+    }
+
+    .d23-btn-ghost.d23-btn-active {
+      border-color: rgba(251, 191, 36, 0.78);
+      background: rgba(251, 191, 36, 0.2);
+      color: #fef9c3;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.2);
+    }
+
+    .d23-status {
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: #fde68a;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 01: MUSEO DE LAS 12 PEQUEÑAS ALEGRÍAS (FLIP 3D)
+       ===================================================================== */
+    .d23-museum-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: rgba(7, 12, 26, 0.75);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+    }
+
+    .d23-museum-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .d23-stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      color: #fef3c7;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .d23-museum-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .d23-museum-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .d23-flip-card {
+      position: relative;
+      height: 232px;
+      perspective: 1100px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      outline: none;
+    }
+
+    .d23-flip-card.d23-hidden {
+      display: none;
+    }
+
+    .d23-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .d23-flip-card.d23-flipped .d23-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .d23-flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .d23-flip-front {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.15), transparent 62%),
+        linear-gradient(160deg, rgba(16, 25, 48, 0.95), rgba(9, 14, 30, 0.97));
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(254, 249, 231, 0.08);
+      text-align: center;
+      align-items: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .d23-flip-card:hover .d23-flip-front,
+    .d23-flip-card:focus-visible .d23-flip-front {
+      border-color: rgba(251, 191, 36, 0.58);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.56), 0 0 22px rgba(251, 191, 36, 0.14);
+    }
+
+    .d23-flip-card.d23-is-fav .d23-flip-front {
+      border-color: rgba(251, 191, 36, 0.68);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 22px rgba(251, 191, 36, 0.18);
+    }
+
+    .d23-card-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(253, 230, 138, 0.78);
+    }
+
+    .d23-card-fav-dot {
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .d23-flip-card.d23-is-fav .d23-card-fav-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .d23-card-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.72rem;
+      background: radial-gradient(circle at 35% 30%, rgba(251, 191, 36, 0.24), rgba(14, 24, 48, 0.94));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), 0 0 16px rgba(251, 191, 36, 0.16);
+      margin: 4px auto;
+    }
+
+    .d23-card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fffdf7;
+      line-height: 1.32;
+    }
+
+    .d23-card-tap-hint {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      letter-spacing: 0.4px;
+    }
+
+    .d23-flip-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 80% 15%, rgba(251, 191, 36, 0.18), transparent 55%),
+        radial-gradient(circle at 18% 90%, rgba(56, 189, 248, 0.13), transparent 55%),
+        linear-gradient(155deg, rgba(28, 22, 18, 0.96), rgba(12, 20, 40, 0.98));
+      border: 1.5px solid rgba(251, 191, 36, 0.56);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.62), 0 0 24px rgba(251, 191, 36, 0.16);
+      text-align: left;
+    }
+
+    .d23-back-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .d23-back-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      color: #fde68a;
+      line-height: 1.25;
+    }
+
+    .d23-back-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.44;
+      color: #fef9e7;
+      margin: 6px 0;
+    }
+
+    .d23-back-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .d23-fav-btn {
+      appearance: none;
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      background: rgba(251, 191, 36, 0.08);
+      color: #fef3c7;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .d23-fav-btn:hover {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+    }
+
+    .d23-fav-btn.d23-fav-saved {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.24));
+      border-color: #fbbf24;
+      color: #fffbeb;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+    }
+
+    .d23-clue-mini-btn {
+      appearance: none;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .d23-clue-mini-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+
+    .d23-empty-favs {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: 18px;
+      background: rgba(8, 14, 30, 0.65);
+      border: 1px dashed rgba(251, 191, 36, 0.3);
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    .d23-empty-favs.d23-visible {
+      display: block;
+    }
+
+    .d23-fav-tray {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(20, 22, 38, 0.86), rgba(10, 18, 36, 0.9));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .d23-fav-tray-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .d23-fav-tray-title {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fef3c7;
+      margin-bottom: 3px;
+    }
+
+    .d23-fav-tray-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 02: ENCIENDE EL INFINITO DE LA VÍSPERA (CANVAS HiDPI)
+       ===================================================================== */
+    .d23-inf-frame {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(36, 26, 18, 0.92), rgba(12, 18, 36, 0.95));
+      border: 1.5px solid rgba(251, 191, 36, 0.36);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), inset 0 0 24px rgba(251, 191, 36, 0.08);
+    }
+
+    .d23-inf-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #111c3a 0%, #070d1e 68%, #040813 100%);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .d23-inf-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .d23-inf-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 760px;
+      margin: 14px auto 0;
+    }
+
+    .d23-inf-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .d23-inf-track {
+      width: 132px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .d23-inf-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fbbf24, #fde68a, #38bdf8);
+      transition: width 0.28s ease;
+    }
+
+    .d23-inf-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .d23-inf-reveal {
+      max-width: 760px;
+      margin: 16px auto 0;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(24, 22, 34, 0.94), rgba(10, 22, 46, 0.94));
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      text-align: center;
+      display: none;
+      animation: d23FadeUp 0.55s ease forwards;
+    }
+
+    .d23-inf-reveal.d23-visible {
+      display: block;
+    }
+
+    .d23-inf-reveal-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+
+    .d23-inf-reveal-msg {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.24rem;
+      line-height: 1.6;
+      color: #fef9e7;
+      margin: 8px 0 0;
+    }
+
+    @keyframes d23FadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       ACTIVIDAD 03: ANTESALA DEL 24 DE DICIEMBRE & PUENTE A PISTA 26
+       ===================================================================== */
+    .d23-countdown-card {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      padding: 22px 20px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.16), transparent 62%),
+        linear-gradient(155deg, rgba(16, 24, 48, 0.92), rgba(8, 13, 28, 0.96));
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    .d23-countdown-caption {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 14px;
+    }
+
+    .d23-countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .d23-time-orb {
+      padding: 14px 8px;
+      border-radius: 18px;
+      background: rgba(6, 11, 24, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow: inset 0 0 18px rgba(251, 191, 36, 0.06);
+    }
+
+    .d23-time-orb strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      color: #fffdf7;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.42);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .d23-time-orb span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+
+    .d23-arrived-box {
+      display: none;
+      padding: 16px 14px;
+    }
+
+    .d23-arrived-box.d23-visible {
+      display: block;
+    }
+
+    .d23-arrived-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: #fef3c7;
+      margin-bottom: 8px;
+    }
+
+    .d23-arrived-text {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .d23-book-preview {
+      max-width: 720px;
+      margin: 0 auto 20px;
+      padding: 20px 20px;
+      border-radius: 22px;
+      background: rgba(9, 15, 32, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      text-align: left;
+    }
+
+    .d23-book-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .d23-book-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      color: #fffdf7;
+    }
+
+    .d23-book-count {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .d23-book-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.62;
+      margin-bottom: 14px;
+    }
+
+    .d23-clues-dots {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .d23-clue-gem {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .d23-clue-gem.d23-gem-lit {
+      background: linear-gradient(90deg, #fbbf24, #fde68a);
+      border-color: #fef3c7;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+    }
+
+    .d23-clue-gem.d23-gem-last {
+      border-color: rgba(125, 211, 252, 0.55);
+    }
+
+    .d23-clue-gem.d23-gem-last.d23-gem-lit {
+      background: linear-gradient(90deg, #38bdf8, #fef3c7);
+      border-color: #bae6fd;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.58);
+    }
+
+    .d23-book-status {
+      font-size: 0.82rem;
+      color: #bae6fd;
+      line-height: 1.5;
+    }
+
+    .d23-bridge-box {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .d23-bridge-copy {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .d23-bridge-copy strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #fef3c7;
+      margin-bottom: 4px;
+    }
+
+    .d23-bridge-copy span {
+      display: block;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 820px) {
+      .d23-museum-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-return-bar {
+        padding-left: 52px;
+      }
+
+      .d23-music-pill {
+        display: none;
+      }
+
+      .d23-section {
+        padding: 22px 15px;
+        border-radius: 24px;
+      }
+
+      .d23-museum-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .d23-flip-card {
+        height: 214px;
+      }
+
+      .d23-inf-stage {
+        aspect-ratio: 4 / 3;
+        min-height: 250px;
+      }
+
+      .d23-countdown-grid {
+        gap: 8px;
+      }
+
+      .d23-clues-dots {
+        grid-template-columns: repeat(13, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .d23-seal-pill {
+        padding: 7px 12px;
+        font-size: 0.74rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo propio protegido (compatible con temas Gojo / Thor) -->
+  <div class="dynamic-sky-layer d23-sky" aria-hidden="true"></div>
+  <canvas id="d23DustCanvas" class="d23-dust-canvas" aria-hidden="true"></canvas>
+  <canvas id="cursedCanvas"></canvas>
+
+  <!-- Guirnalda cálida de luces de víspera -->
+  <div class="d23-garland" aria-hidden="true">
+    <span class="d23-bulb"></span>
+    <span class="d23-bulb"></span>
+    <span class="d23-bulb"></span>
+    <span class="d23-bulb"></span>
+    <span class="d23-bulb"></span>
+    <span class="d23-bulb"></span>
+    <span class="d23-bulb"></span>
+    <span class="d23-bulb"></span>
+    <span class="d23-bulb"></span>
+    <span class="d23-bulb"></span>
+  </div>
+
+  <!-- Botón flotante de música (dia23-vispera.mp3 + Caja de Música Cálida Web Audio) -->
+  <button type="button" class="sound-orb" id="soundOrbBtn" aria-label="Activar o pausar música de víspera">
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+  <div class="d23-music-pill" id="d23MusicPill">🕯️ Caja de Música</div>
+  <audio id="dayBgMusic" loop preload="none"></audio>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="floating-icon icon-1">🕯️</div>
+    <div class="floating-icon icon-2">✦</div>
+    <div class="floating-icon icon-3">✨</div>
+    <div class="floating-icon icon-4">∞</div>
+  </div>
+
+  <main class="day-wrapper">
+    <div class="top-return-bar">
+      <a href="../index.html?calendario=1" class="back-portal-btn">← Volver al calendario</a>
+    </div>
+
+    <header class="day-hero-header">
+      <div class="d23-cameo-orb float-gentle" aria-hidden="true">🕯️</div>
+      <div class="d23-hero-badge">23 de Diciembre • La Víspera ∞</div>
+      <h1 class="day-title d23-hero-title">Museo de las Pequeñas Cosas Bonitas</h1>
+      <p class="day-intro-lead">
+        Llegamos a la noche antes del final. Hoy no hay afanes ni pruebas: abrimos una galería nocturna iluminada con luz tibia para celebrar esos detalles sencillos que recargan el alma, encender juntos el Infinito de la víspera y preparar la última pista antes del 24.
+      </p>
+      <div class="d23-hero-quote">
+        “Casi siempre la calma vive en lo pequeño: una luz cálida, una canción en el momento justo y tiempo sin prisa para disfrutar a tu ritmo.”
+      </div>
+
+      <!-- Vela Viva de la Víspera (Modo Galería a la Luz de las Velas) -->
+      <div class="d23-candle-ritual" data-no-gojo="1">
+        <div class="d23-candle-left">
+          <div class="d23-candle-holder" aria-hidden="true">
+            <div class="d23-candle-halo"></div>
+            <div class="d23-candle-flame"></div>
+            <div class="d23-candle-wick"></div>
+            <div class="d23-candle-wax"></div>
+          </div>
+          <div class="d23-candle-copy">
+            <strong id="d23CandleTitle">Vela de la Víspera • Apagada</strong>
+            <span id="d23CandleWhisper">Enciéndela para entibiar toda la galería y descubrir un susurro tranquilo de víspera.</span>
+          </div>
+        </div>
+        <div class="d23-candle-actions">
+          <button type="button" class="d23-btn-ghost" id="d23CandleToggleBtn">🕯️ Encender vela</button>
+          <button type="button" class="d23-btn-ghost" id="d23CandleWhisperBtn" style="display:none;">✦ Otro susurro</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA DE 3 SELLOS INTERACTIVOS -->
+    <nav class="d23-seals-bar" aria-label="Recorrido de la Víspera">
+      <div class="d23-seals-top">
+        <span>🕯️ Galería de la Víspera • Día 23</span>
+        <span id="d23SealsCount">0 / 3 sellos</span>
+      </div>
+      <div class="d23-seals-pills">
+        <a href="#d23-sec-museo" class="d23-seal-pill" data-seal="museo">
+          <span>🖼️ Museo</span>
+          <span class="d23-seal-check" aria-hidden="true">✦</span>
+        </a>
+        <a href="#d23-sec-infinito" class="d23-seal-pill" data-seal="infinito">
+          <span>✨ Infinito</span>
+          <span class="d23-seal-check" aria-hidden="true">✦</span>
+        </a>
+        <a href="#d23-sec-antesala" class="d23-seal-pill" data-seal="antesala">
+          <span>📖 Antesala</span>
+          <span class="d23-seal-check" aria-hidden="true">✦</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ===================================================================
+         ACTIVIDAD 01: MUSEO DE LAS 12 PEQUEÑAS ALEGRÍAS
+         =================================================================== -->
+    <section id="d23-sec-museo" class="d23-section" aria-label="Museo de las 12 Pequeñas Alegrías" data-no-gojo="1">
+      <div class="d23-section-head">
+        <span class="d23-eyebrow">Actividad 01 • Exposición Nocturna</span>
+        <h2 class="d23-heading">Museo de las 12 Pequeñas Alegrías</h2>
+        <p class="d23-lead">
+          Recorre las doce salas a tu ritmo. Toca cada cuadro para girarlo, descubrir el pequeño placer cotidiano que guarda y marcar tus favoritas para conservarlas en tu colección.
+        </p>
+      </div>
+
+      <div class="d23-museum-bar" data-no-gojo="1">
+        <div class="d23-museum-stats">
+          <span class="d23-stat-chip" id="d23FlippedStat">✦ 0 / 12 descubiertas</span>
+          <span class="d23-stat-chip" id="d23FavStat">💛 0 favoritas</span>
+        </div>
+        <div class="d23-museum-actions">
+          <button type="button" class="d23-btn-ghost d23-btn-active" id="d23FilterAllBtn">Todas (12)</button>
+          <button type="button" class="d23-btn-ghost" id="d23FilterFavBtn">Favoritas (0)</button>
+          <button type="button" class="d23-btn-ghost" id="d23ToggleAllBtn">Voltear todas</button>
+        </div>
+      </div>
+
+      <div class="d23-museum-grid" id="d23MuseumGrid" data-no-gojo="1"></div>
+
+      <div class="d23-empty-favs" id="d23EmptyFavs">
+        Todavía no has marcado ninguna favorita. Gira cualquier tarjeta y pulsa <strong>✦ Guardar</strong> para armar tu vitrina personal.
+      </div>
+
+      <div class="d23-fav-tray" data-no-gojo="1">
+        <div class="d23-fav-tray-info">
+          <span class="d23-fav-tray-title" id="d23FavTrayTitle">Tu vitrina de pequeñas alegrías está lista ✨</span>
+          <span class="d23-fav-tray-sub" id="d23FavTraySub">
+            Si alguna pieza te sacó una sonrisa, puedes llevarla directo a la Pista 26 o escribir una completamente tuya más abajo.
+          </span>
+        </div>
+        <button type="button" class="d23-btn-ghost" id="d23SendFavToClueBtn">
+          Llevar favorita a Pista 26 ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 02: ENCIENDE EL INFINITO DE LA VÍSPERA (CANVAS HiDPI)
+         =================================================================== -->
+    <section id="d23-sec-infinito" class="d23-section" aria-label="Enciende el Infinito de la Víspera" data-no-gojo="1">
+      <div class="d23-section-head">
+        <span class="d23-eyebrow">Actividad 02 • Constelación Interactiva</span>
+        <h2 class="d23-heading">Enciende el Infinito de la Víspera</h2>
+        <p class="d23-lead">
+          Sin cronómetro ni prisas: toca o arrastra suavemente de estrella en estrella del <strong>1 al 12</strong> para trazar e iluminar el símbolo <strong>∞</strong> de esta noche.
+        </p>
+      </div>
+
+      <div class="d23-inf-frame" data-no-gojo="1">
+        <div class="d23-inf-stage" id="d23InfStage" data-no-gojo="1">
+          <canvas id="d23InfinityCanvas" class="d23-inf-canvas" data-no-gojo="1"></canvas>
+        </div>
+      </div>
+
+      <div class="d23-inf-hud" data-no-gojo="1">
+        <div class="d23-inf-meter">
+          <span id="d23InfCounter">0 / 12 estrellas</span>
+          <div class="d23-inf-track">
+            <div class="d23-inf-fill" id="d23InfFill"></div>
+          </div>
+        </div>
+        <div class="d23-inf-controls">
+          <button type="button" class="d23-btn-ghost" id="d23GlowModeBtn">✨ Modo Brillo: Cálido</button>
+          <button type="button" class="d23-btn-ghost" id="d23ResetInfBtn">↺ Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="d23-status" id="d23InfStatus">Toca la estrella 1 o desliza desde ella para comenzar ✨</div>
+
+      <div class="d23-inf-reveal" id="d23InfReveal">
+        <span class="d23-inf-reveal-tag">✦ Circuito de la Víspera Completado • ∞ Encendido</span>
+        <p class="d23-inf-reveal-msg">
+          «Encendiste las doce luces de la víspera. Que esta noche se sienta ligera, cálida y bonita, exactamente a tu paso. Mañana el calendario abre su capítulo final.»
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 03: ANTESALA DEL 24 DE DICIEMBRE & PUENTE A PISTA 26
+         =================================================================== -->
+    <section id="d23-sec-antesala" class="d23-section" aria-label="Antesala del 24 de Diciembre">
+      <div class="d23-section-head">
+        <span class="d23-eyebrow" style="color:#bae6fd; border-color:rgba(125,211,252,0.4);">
+          Actividad 03 • Umbral del Capítulo Final
+        </span>
+        <h2 class="d23-heading">Antesala del 24 de Diciembre</h2>
+        <p class="d23-lead">
+          Mañana se abre <strong>El Libro del Infinito</strong>: un cuento ilustrado tejido con las <strong>26 pistas reales</strong> que fuiste guardando durante todo el calendario.
+        </p>
+      </div>
+
+      <div class="d23-countdown-card">
+        <div id="d23CountdownWrap">
+          <span class="d23-countdown-caption">⏳ Falta muy poco para abrir El Libro del Infinito (24 Dic • 10:00 AM)</span>
+          <div class="d23-countdown-grid">
+            <div class="d23-time-orb">
+              <strong id="d23CdDays">00</strong>
+              <span>Días</span>
+            </div>
+            <div class="d23-time-orb">
+              <strong id="d23CdHours">00</strong>
+              <span>Horas</span>
+            </div>
+            <div class="d23-time-orb">
+              <strong id="d23CdMins">00</strong>
+              <span>Minutos</span>
+            </div>
+            <div class="d23-time-orb">
+              <strong id="d23CdSecs">00</strong>
+              <span>Segundos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d23-arrived-box" id="d23ArrivedBox">
+          <h3 class="d23-arrived-title">✨ ¡Ya llegó el 24 de Diciembre!</h3>
+          <p class="d23-arrived-text">
+            La puerta de <strong>El Libro del Infinito</strong> ya está abierta. Cuando quieras, vuelve al calendario para leer tu cuento tejido con todas tus pistas.
+          </p>
+          <a href="../index.html?calendario=1" class="d23-btn-primary" style="display:inline-block; text-decoration:none;">
+            📖 Ir al Calendario del 24
+          </a>
+        </div>
+      </div>
+
+      <div class="d23-book-preview">
+        <div class="d23-book-top">
+          <h3 class="d23-book-title">📖 El Libro del Infinito • Tus 26 Pistas</h3>
+          <span class="d23-book-count" id="d23CluesCountBadge">0 / 26 pistas guardadas</span>
+        </div>
+        <p class="d23-book-desc">
+          Cada estrella abajo representa una de las 26 respuestas que dejaste desde el 28 de noviembre hasta hoy. La última estrella corresponde a la <strong>Pista 26</strong> de esta noche.
+        </p>
+        <div class="d23-clues-dots" id="d23CluesGems" aria-label="Progreso de 26 pistas guardadas"></div>
+        <div class="d23-book-status" id="d23CluesStatusText">
+          Revisando tu bóveda de pistas...
+        </div>
+      </div>
+
+      <div class="d23-bridge-box" data-no-gojo="1">
+        <div class="d23-bridge-copy">
+          <strong>✦ Pista 26 · Último detalle del cuento</strong>
+          <span id="d23BridgeSub">
+            «¿Qué cosa pequeña siempre logra sacarte una sonrisa?» — Sella esta última pista para dejar listo tu capítulo del 24.
+          </span>
+        </div>
+        <button type="button" class="d23-btn-primary" id="d23GoClue26Btn">
+          ✍️ Ir a sellar la Pista 26 ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- CUPONERA OFICIAL -->
+    <div id="infinityCouponsPanel"></div>
+
+    <!-- PREGUNTA DEL DÍA 23 (PISTA 26: ÚLTIMO DETALLE) -->
+    <div id="dailyQuestionBox" data-day-id="dia-23"></div>
+  </main>
+
+  <script defer src="../js/particles.js?v=4"></script>
+  <script defer src="../js/index-themes.js?v=9"></script>
+  <script defer src="../js/story-vault.js?v=3"></script>
+  <script defer src="../js/coupons-panel.js?v=3"></script>
+  <script defer src="../js/itadori-feedback.js"></script>
+
+  <script>
+    'use strict';
+    window.addEventListener('DOMContentLoaded', () => {
+      if (document.body.classList.contains('is-under-construction')) return;
+
+      // =========================================================================
+      // 0. BARRA DE 3 SELLOS + MOTAS DE LUZ DE VELA AMBIENTALES
+      // =========================================================================
+      const SEALS_KEY = 'd23_vispera_seals_v1';
+      let visperaSeals = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(SEALS_KEY) || '[]');
+        if (Array.isArray(saved)) visperaSeals = new Set(saved);
+      } catch {}
+
+      function renderSeals() {
+        const countEl = document.getElementById('d23SealsCount');
+        if (countEl) countEl.textContent = `${visperaSeals.size} / 3 sellos`;
+        document.querySelectorAll('.d23-seal-pill[data-seal]').forEach((el) => {
+          const isDone = visperaSeals.has(el.dataset.seal);
+          el.classList.toggle('d23-seal-done', isDone);
+          const check = el.querySelector('.d23-seal-check');
+          if (check) check.textContent = isDone ? '✓' : '✦';
+        });
+      }
+
+      function markSeal(id) {
+        if (!id || visperaSeals.has(id)) return;
+        visperaSeals.add(id);
+        try { localStorage.setItem(SEALS_KEY, JSON.stringify(Array.from(visperaSeals))); } catch {}
+        renderSeals();
+      }
+      renderSeals();
+
+      // Scroll suave en barra de sellos
+      document.querySelectorAll('.d23-seal-pill[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const target = document.querySelector(link.getAttribute('href'));
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Motas cálidas flotantes en fondo (HiDPI) + chispas celebratorias globales
+      const dustCanvas = document.getElementById('d23DustCanvas');
+      const dustCtx = dustCanvas.getContext('2d');
+      let dustMotes = [];
+      let emberSparks = [];
+
+      function triggerGlobalCandleSparks(count = 24) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        for (let i = 0; i < count; i++) {
+          emberSparks.push({
+            x: w * (0.15 + Math.random() * 0.7),
+            y: h * (0.28 + Math.random() * 0.52),
+            vx: (Math.random() - 0.5) * 46,
+            vy: -(24 + Math.random() * 64),
+            r: 1.5 + Math.random() * 2.5,
+            life: 1,
+            decay: 0.42 + Math.random() * 0.35,
+            gold: i % 4 !== 0
+          });
+        }
+      }
+
+      function initDust() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dustCanvas.width = Math.floor(w * dpr);
+        dustCanvas.height = Math.floor(h * dpr);
+        dustCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(54, Math.max(24, Math.floor(w / 28)));
+        dustMotes = Array.from({ length: count }, (_, idx) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.9 + Math.random() * 2.1,
+          vy: -(6 + Math.random() * 14),
+          vx: -5 + Math.random() * 10,
+          phase: Math.random() * Math.PI * 2,
+          warm: idx % 4 !== 0,
+          baseAlpha: 0.18 + Math.random() * 0.42
+        }));
+      }
+
+      let lastDustTs = performance.now();
+      function animateDust(ts) {
+        const dt = Math.min(0.05, (ts - lastDustTs) / 1000 || 0.016);
+        lastDustTs = ts;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        dustCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < dustMotes.length; i++) {
+          const m = dustMotes[i];
+          m.y += m.vy * dt;
+          m.x += (m.vx + Math.sin(ts * 0.0007 + m.phase) * 7) * dt;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+
+          const pulse = 0.65 + 0.35 * Math.sin(ts * 0.0018 + m.phase);
+          const alpha = m.baseAlpha * pulse;
+          dustCtx.fillStyle = m.warm
+            ? `rgba(253, 224, 138, ${alpha.toFixed(3)})`
+            : `rgba(186, 230, 253, ${(alpha * 0.85).toFixed(3)})`;
+          dustCtx.beginPath();
+          dustCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          dustCtx.fill();
+        }
+
+        // Chispas doradas suaves (vela encendida / Infinito completado)
+        for (let i = emberSparks.length - 1; i >= 0; i--) {
+          const sp = emberSparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vx *= 0.98;
+          sp.life -= sp.decay * dt;
+          if (sp.life <= 0) {
+            emberSparks.splice(i, 1);
+            continue;
+          }
+          dustCtx.fillStyle = sp.gold
+            ? `rgba(253, 224, 138, ${sp.life.toFixed(3)})`
+            : `rgba(186, 230, 253, ${sp.life.toFixed(3)})`;
+          dustCtx.beginPath();
+          dustCtx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+          dustCtx.fill();
+        }
+
+        requestAnimationFrame(animateDust);
+      }
+      initDust();
+      requestAnimationFrame(animateDust);
+
+      // =========================================================================
+      // 1. AUDIO DE VÍSPERA (dia23-vispera.mp3 + CAJA DE MÚSICA CÁLIDA WEB AUDIO)
+      // =========================================================================
+      const bgMusicEl = document.getElementById('dayBgMusic');
+      const soundOrbBtn = document.getElementById('soundOrbBtn');
+      const musicPillEl = document.getElementById('d23MusicPill');
+      let audioCtx = null;
+      let isMusicPlaying = false;
+      let userPausedMusic = false;
+      let usingCustomMp3 = false;
+      let musicBoxTimer = null;
+      let musicBoxStep = 0;
+
+      function ensureAudioCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      // Prueba ../assets/audio/dia23-vispera.mp3
+      (function probeVisperaMp3() {
+        const src = '../assets/audio/dia23-vispera.mp3';
+        const probe = new Audio();
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = () => {
+          usingCustomMp3 = true;
+          bgMusicEl.src = src;
+          bgMusicEl.volume = 0.24;
+        };
+        probe.onerror = () => {
+          usingCustomMp3 = false;
+        };
+        probe.src = src;
+      })();
+
+      // Nota cristalina cálida de caja de música (sine + suave armónico + lowpass dulce)
+      function playMusicBoxNote(freq, delay = 0, duration = 2.1, volume = 0.042) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + delay;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1950, t0);
+        filter.Q.setValueAtTime(0.7, t0);
+        filter.connect(ctx.destination);
+
+        // Fundamental dulce
+        const osc1 = ctx.createOscillator();
+        const g1 = ctx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, t0);
+        g1.gain.setValueAtTime(0.0004, t0);
+        g1.gain.linearRampToValueAtTime(volume, t0 + 0.018);
+        g1.gain.exponentialRampToValueAtTime(0.0005, t0 + duration);
+        osc1.connect(g1);
+        g1.connect(filter);
+        osc1.start(t0);
+        osc1.stop(t0 + duration + 0.06);
+
+        // Destello cristalino suave (octava superior muy tenue y corta)
+        const osc2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, t0);
+        g2.gain.setValueAtTime(0.0002, t0);
+        g2.gain.linearRampToValueAtTime(volume * 0.22, t0 + 0.012);
+        g2.gain.exponentialRampToValueAtTime(0.0003, t0 + Math.min(0.65, duration * 0.45));
+        osc2.connect(g2);
+        g2.connect(filter);
+        osc2.start(t0);
+        osc2.stop(t0 + Math.min(0.72, duration * 0.5));
+      }
+
+      // Melodía serena de caja de música de víspera (en Fa mayor cálido)
+      const MUSIC_BOX_MELODY = [
+        { f: 523.25, h: 349.23 }, // C5 + F4
+        { f: 659.25, h: 0 },      // E5
+        { f: 698.46, h: 440.00 }, // F5 + A4
+        { f: 587.33, h: 0 },      // D5
+        { f: 523.25, h: 329.63 }, // C5 + E4
+        { f: 440.00, h: 0 },      // A4
+        { f: 587.33, h: 293.66 }, // D5 + D4
+        { f: 523.25, h: 0 },      // C5
+        { f: 466.16, h: 349.23 }, // Bb4 + F4
+        { f: 523.25, h: 0 },      // C5
+        { f: 587.33, h: 392.00 }, // D5 + G4
+        { f: 659.25, h: 0 },      // E5
+        { f: 523.25, h: 329.63 }, // C5 + E4
+        { f: 440.00, h: 0 },      // A4
+        { f: 392.00, h: 261.63 }, // G4 + C4
+        { f: 0, h: 0 }            // Respiración suave
+      ];
+
+      function startMusicBoxLoop() {
+        if (musicBoxTimer) return;
+        const tick = () => {
+          if (!isMusicPlaying) return;
+          const item = MUSIC_BOX_MELODY[musicBoxStep % MUSIC_BOX_MELODY.length];
+          musicBoxStep++;
+          if (item.f > 0) playMusicBoxNote(item.f, 0, 2.2, 0.036);
+          if (item.h > 0) playMusicBoxNote(item.h, 0.03, 2.5, 0.022);
+        };
+        tick();
+        musicBoxTimer = setInterval(tick, 980);
+      }
+
+      function stopMusicBoxLoop() {
+        if (musicBoxTimer) {
+          clearInterval(musicBoxTimer);
+          musicBoxTimer = null;
+        }
+      }
+
+      function startVisperaAudio(fromBtn = false) {
+        if (userPausedMusic && !fromBtn) return;
+        if (isMusicPlaying) return;
+        if (document.documentElement.classList.contains('auth-locked')) return;
+
+        if (usingCustomMp3 && bgMusicEl.src) {
+          bgMusicEl.volume = 0.18;
+          bgMusicEl.play()
+            .then(() => {
+              isMusicPlaying = true;
+              soundOrbBtn.classList.add('playing');
+              musicPillEl.classList.add('d23-active');
+              musicPillEl.textContent = '🕯️ Música de Víspera • Sonando';
+              let v = 0.18;
+              const fade = setInterval(() => {
+                if (!isMusicPlaying || bgMusicEl.paused) { clearInterval(fade); return; }
+                v = Math.min(0.55, v + 0.04);
+                bgMusicEl.volume = v;
+                if (v >= 0.55) clearInterval(fade);
+              }, 120);
+            })
+            .catch(() => {
+              if (fromBtn) {
+                isMusicPlaying = true;
+                soundOrbBtn.classList.add('playing');
+                musicPillEl.classList.add('d23-active');
+                musicPillEl.textContent = '✨ Caja de Música • Sonando';
+                startMusicBoxLoop();
+              }
+            });
+        } else {
+          isMusicPlaying = true;
+          soundOrbBtn.classList.add('playing');
+          musicPillEl.classList.add('d23-active');
+          musicPillEl.textContent = '✨ Caja de Música • Sonando';
+          startMusicBoxLoop();
+        }
+      }
+
+      document.addEventListener('pointerdown', function unlockVisperaAudio(e) {
+        if (e.target && e.target.closest && e.target.closest('#soundOrbBtn, #manuAuthPortal')) return;
+        startVisperaAudio(false);
+        if (isMusicPlaying) document.removeEventListener('pointerdown', unlockVisperaAudio);
+      }, { passive: true });
+
+      soundOrbBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isMusicPlaying) {
+          isMusicPlaying = false;
+          userPausedMusic = true;
+          soundOrbBtn.classList.remove('playing');
+          musicPillEl.classList.remove('d23-active');
+          bgMusicEl.pause();
+          stopMusicBoxLoop();
+          musicPillEl.textContent = '🕯️ Caja de Música';
+        } else {
+          userPausedMusic = false;
+          startVisperaAudio(true);
+        }
+      });
+
+      // =========================================================================
+      // 1B. VELA VIVA DE LA VÍSPERA + MODO LUZ DE VELA
+      // =========================================================================
+      const CANDLE_KEY = 'd23_candle_lit_v1';
+      const CANDLE_WHISPERS = [
+        '«Que esta noche de víspera te regale calma genuina, aire suave y ganas bonitas de lo que viene mañana.»',
+        '«A veces el mejor plan de diciembre es bajar las luces, respirar hondo y quedarte con lo que sí suma.»',
+        '«Veintiséis pistas después, lo más bonito de este recorrido ha sido verlo llenarse de tu estilo propio.»',
+        '«Mañana se abre El Libro del Infinito: disfrútalo sin prisa, exactamente a tu propio ritmo.»'
+      ];
+      const candleTitleEl = document.getElementById('d23CandleTitle');
+      const candleWhisperEl = document.getElementById('d23CandleWhisper');
+      const candleToggleBtn = document.getElementById('d23CandleToggleBtn');
+      const candleWhisperBtn = document.getElementById('d23CandleWhisperBtn');
+
+      let isCandleLit = false;
+      let candleWhisperIdx = 0;
+      try { isCandleLit = localStorage.getItem(CANDLE_KEY) === '1'; } catch {}
+
+      function applyCandleState(withEffects = false) {
+        document.body.classList.toggle('d23-candlelit', isCandleLit);
+        candleToggleBtn.classList.toggle('d23-btn-active', isCandleLit);
+        candleToggleBtn.textContent = isCandleLit ? '🕯️ Apagar vela' : '🕯️ Encender vela';
+        candleWhisperBtn.style.display = isCandleLit ? 'inline-block' : 'none';
+
+        if (isCandleLit) {
+          candleTitleEl.textContent = 'Vela de la Víspera • Luz Cálida Encendida';
+          candleWhisperEl.textContent = CANDLE_WHISPERS[candleWhisperIdx % CANDLE_WHISPERS.length];
+          if (withEffects) {
+            playMusicBoxNote(523.25, 0, 1.5, 0.032);
+            playMusicBoxNote(659.25, 0.09, 1.6, 0.028);
+            playMusicBoxNote(783.99, 0.18, 1.9, 0.024);
+            triggerGlobalCandleSparks(28);
+          }
+        } else {
+          candleTitleEl.textContent = 'Vela de la Víspera • Apagada';
+          candleWhisperEl.textContent = 'Enciéndela para entibiar toda la galería y descubrir un susurro tranquilo de víspera.';
+          if (withEffects) {
+            playMusicBoxNote(440.0, 0, 0.9, 0.024);
+          }
+        }
+      }
+
+      candleToggleBtn.addEventListener('click', () => {
+        isCandleLit = !isCandleLit;
+        try { localStorage.setItem(CANDLE_KEY, isCandleLit ? '1' : '0'); } catch {}
+        applyCandleState(true);
+      });
+
+      candleWhisperBtn.addEventListener('click', () => {
+        candleWhisperIdx = (candleWhisperIdx + 1) % CANDLE_WHISPERS.length;
+        candleWhisperEl.textContent = CANDLE_WHISPERS[candleWhisperIdx];
+        playMusicBoxNote(698.46, 0, 1.2, 0.028);
+        triggerGlobalCandleSparks(12);
+      });
+
+      applyCandleState(false);
+
+      // =========================================================================
+      // PUENTE COMPARTIDO A PISTA 26 (#dailyQuestionBox)
+      // =========================================================================
+      function sendTextToClue26(prefillText = '') {
+        const box = document.getElementById('dailyQuestionBox');
+        if (!box) return;
+        const input = box.querySelector('#storyAnswerInput, textarea, input[type="text"]');
+        if (input && prefillText) {
+          input.value = prefillText;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        markSeal('antesala');
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (input) {
+          setTimeout(() => {
+            try { input.focus({ preventScroll: true }); } catch { input.focus(); }
+          }, 480);
+        }
+      }
+
+      // =========================================================================
+      // 2. ACTIVIDAD 01: MUSEO DE LAS 12 PEQUEÑAS ALEGRÍAS
+      // =========================================================================
+      const MUSEUM_ITEMS = [
+        {
+          id: 'sorbo',
+          num: 'I',
+          icon: '☕',
+          title: 'El primer sorbo tibio',
+          desc: 'Cuando hace frío afuera y tomas el primer sorbo de algo caliente que te abriga desde adentro.',
+          clue: 'El primer sorbo de algo caliente cuando hace frío'
+        },
+        {
+          id: 'cancion',
+          num: 'II',
+          icon: '🎧',
+          title: 'Una canción que te atrapa',
+          desc: 'Descubrir de casualidad una canción nueva que parece hecha para ese momento y repetirla tres veces seguidas.',
+          clue: 'Encontrar una canción nueva que me atrapa al instante'
+        },
+        {
+          id: 'lluvia',
+          num: 'III',
+          icon: '🌧️',
+          title: 'Olor a lluvia en la noche',
+          desc: 'Ese aroma a tierra mojada y aire limpio cuando empieza a llover suave y ya estás cómoda en casa.',
+          clue: 'El olor a tierra mojada cuando llueve en la noche'
+        },
+        {
+          id: 'risa',
+          num: 'IV',
+          icon: '✨',
+          title: 'Una risa sin avisar',
+          desc: 'Esas carcajadas inesperadas por una ocurrencia mínima que te acomodan el día en dos segundos.',
+          clue: 'Una risa inesperada por una tontería sencilla'
+        },
+        {
+          id: 'cielo',
+          num: 'V',
+          icon: '🌅',
+          title: 'El cielo cambiando de color',
+          desc: 'Alzar la mirada un instante y toparte con un atardecer rosado, dorado o violeta que nadie esperaba.',
+          clue: 'Un cielo bonito cambiando de color al atardecer'
+        },
+        {
+          id: 'sabanas',
+          num: 'VI',
+          icon: '🌙',
+          title: 'Sábanas frescas al final',
+          desc: 'Acostarte después de un día largo, sentir la almohada fresca y saber que ya no toca correr por nada.',
+          clue: 'Acostarme en sábanas frescas al terminar un día largo'
+        },
+        {
+          id: 'mensaje',
+          num: 'VII',
+          icon: '💌',
+          title: 'Un detalle sin motivo',
+          desc: 'Recibir un “vi esto y me acordé de ti” o un mensaje gracioso justo cuando la tarde iba normal.',
+          clue: 'Un mensaje bonito o gracioso que llega sin esperarlo'
+        },
+        {
+          id: 'madrugada',
+          num: 'VIII',
+          icon: '🕯️',
+          title: 'La calma de la noche',
+          desc: 'Ese silencio amable cuando bajan las luces, todo se aquieta y el tiempo parece respirar más despacio.',
+          clue: 'La paz y el silencio tranquilo de la noche'
+        },
+        {
+          id: 'antojo',
+          num: 'IX',
+          icon: '🥐',
+          title: 'Un antojo justo a tiempo',
+          desc: 'Probar ese postre o comida sencilla que llevabas rato pensando y que sabe exactamente como imaginabas.',
+          clue: 'Darme un antojo rico justo cuando más provoca'
+        },
+        {
+          id: 'animalito',
+          num: 'X',
+          icon: '🐾',
+          title: 'Un saludo con patitas',
+          desc: 'Que un perrito o un gatito te mire con curiosidad y decida acercarse a saludarte sin dudarlo.',
+          clue: 'Un perrito o gatito que se acerca a saludar'
+        },
+        {
+          id: 'luces',
+          num: 'XI',
+          icon: '🎄',
+          title: 'Luces cálidas de diciembre',
+          desc: 'Mirar por la ventana o caminar de noche viendo lucecitas doradas brillar en árboles, ventanas y balcones.',
+          clue: 'Ver las luces cálidas de diciembre brillando en la noche'
+        },
+        {
+          id: 'ritmo',
+          num: 'XII',
+          icon: '🌿',
+          title: 'Tiempo sin afanes',
+          desc: 'Terminar lo que tenías pendiente y regalarte un rato tranquilo para disfrutar exactamente a tu propio ritmo.',
+          clue: 'Tener un rato tranquilo para disfrutar sin afanes'
+        }
+      ];
+
+      const FAVS_KEY = 'd23_museum_favs_v1';
+      let museumFavs = new Set();
+      let flippedIds = new Set();
+      let filterMode = 'all'; // 'all' | 'favs'
+      let lastFavId = null;
+
+      try {
+        const savedFavs = JSON.parse(localStorage.getItem(FAVS_KEY) || '[]');
+        if (Array.isArray(savedFavs)) {
+          museumFavs = new Set(savedFavs.filter((id) => MUSEUM_ITEMS.some((m) => m.id === id)));
+          if (museumFavs.size > 0) {
+            lastFavId = Array.from(museumFavs)[museumFavs.size - 1];
+          }
+        }
+      } catch {}
+
+      function persistFavs() {
+        try { localStorage.setItem(FAVS_KEY, JSON.stringify(Array.from(museumFavs))); } catch {}
+      }
+
+      const museumGridEl = document.getElementById('d23MuseumGrid');
+      const flippedStatEl = document.getElementById('d23FlippedStat');
+      const favStatEl = document.getElementById('d23FavStat');
+      const filterAllBtn = document.getElementById('d23FilterAllBtn');
+      const filterFavBtn = document.getElementById('d23FilterFavBtn');
+      const toggleAllBtn = document.getElementById('d23ToggleAllBtn');
+      const emptyFavsEl = document.getElementById('d23EmptyFavs');
+      const favTrayTitleEl = document.getElementById('d23FavTrayTitle');
+      const favTraySubEl = document.getElementById('d23FavTraySub');
+      const sendFavToClueBtn = document.getElementById('d23SendFavToClueBtn');
+
+      function updateMuseumUI() {
+        flippedStatEl.textContent = `✦ ${flippedIds.size} / ${MUSEUM_ITEMS.length} descubiertas`;
+        favStatEl.textContent = `💛 ${museumFavs.size} favoritas`;
+        filterFavBtn.textContent = `Favoritas (${museumFavs.size})`;
+
+        const allFlipped = flippedIds.size >= MUSEUM_ITEMS.length;
+        toggleAllBtn.textContent = allFlipped ? 'Cerrar todas' : 'Voltear todas';
+
+        filterAllBtn.classList.toggle('d23-btn-active', filterMode === 'all');
+        filterFavBtn.classList.toggle('d23-btn-active', filterMode === 'favs');
+
+        let visibleCount = 0;
+        museumGridEl.querySelectorAll('.d23-flip-card').forEach((card) => {
+          const id = card.dataset.itemId;
+          const isFav = museumFavs.has(id);
+          const isFlipped = flippedIds.has(id);
+          const shouldHide = filterMode === 'favs' && !isFav;
+          card.classList.toggle('d23-is-fav', isFav);
+          card.classList.toggle('d23-flipped', isFlipped);
+          card.classList.toggle('d23-hidden', shouldHide);
+          card.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+
+          const favBtn = card.querySelector('.d23-fav-btn');
+          if (favBtn) {
+            favBtn.classList.toggle('d23-fav-saved', isFav);
+            favBtn.textContent = isFav ? '💛 Favorita' : '✦ Guardar';
+          }
+          if (!shouldHide) visibleCount++;
+        });
+
+        emptyFavsEl.classList.toggle('d23-visible', filterMode === 'favs' && visibleCount === 0);
+
+        const activeFavItem =
+          MUSEUM_ITEMS.find((m) => m.id === lastFavId && museumFavs.has(m.id)) ||
+          MUSEUM_ITEMS.find((m) => museumFavs.has(m.id));
+
+        if (activeFavItem) {
+          favTrayTitleEl.textContent = `Tu alegría favorita guardada: ${activeFavItem.icon} ${activeFavItem.title}`;
+          favTraySubEl.textContent = `«${activeFavItem.clue}» — puedes enviarla con un toque a la Pista 26 o escribir la tuya abajo.`;
+          sendFavToClueBtn.textContent = 'Enviar favorita a Pista 26 ↓';
+        } else {
+          favTrayTitleEl.textContent = 'Tu vitrina de pequeñas alegrías está lista ✨';
+          favTraySubEl.textContent = 'Gira cualquier cuadro y guarda tus favoritas, o baja directamente a escribir la tuya en la Pista 26.';
+          sendFavToClueBtn.textContent = 'Ir a Pista 26 ↓';
+        }
+
+        if (flippedIds.size >= 3 || museumFavs.size >= 1) {
+          markSeal('museo');
+        }
+      }
+
+      // Render 12 tarjetas flip 3D
+      MUSEUM_ITEMS.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'd23-flip-card';
+        card.dataset.itemId = item.id;
+        card.setAttribute('data-no-gojo', '1');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-pressed', 'false');
+        card.setAttribute('aria-label', `Pieza ${item.num}: ${item.title}. Toca para girar.`);
+
+        card.innerHTML = `
+          <div class="d23-flip-inner">
+            <div class="d23-flip-face d23-flip-front">
+              <div class="d23-card-top">
+                <span>PIEZA ${item.num}</span>
+                <span class="d23-card-fav-dot" aria-hidden="true">💛</span>
+              </div>
+              <div class="d23-card-emblem" aria-hidden="true">${item.icon}</div>
+              <div class="d23-card-title">${item.title}</div>
+              <div class="d23-card-tap-hint">Toca para descubrir ✦</div>
+            </div>
+            <div class="d23-flip-face d23-flip-back">
+              <div class="d23-back-head">
+                <span class="d23-back-title">${item.icon} ${item.title}</span>
+              </div>
+              <p class="d23-back-text">${item.desc}</p>
+              <div class="d23-back-actions">
+                <button type="button" class="d23-fav-btn" data-no-gojo="1">✦ Guardar</button>
+                <button type="button" class="d23-clue-mini-btn" data-no-gojo="1">Pista 26 ↓</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const toggleFlip = () => {
+          if (flippedIds.has(item.id)) {
+            flippedIds.delete(item.id);
+          } else {
+            flippedIds.add(item.id);
+            playMusicBoxNote(587.33 + (idx % 5) * 55, 0, 0.9, 0.028);
+          }
+          updateMuseumUI();
+        };
+
+        card.addEventListener('click', toggleFlip);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+
+        const favBtn = card.querySelector('.d23-fav-btn');
+        favBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (museumFavs.has(item.id)) {
+            museumFavs.delete(item.id);
+          } else {
+            museumFavs.add(item.id);
+            lastFavId = item.id;
+            playMusicBoxNote(698.46, 0, 1.0, 0.034);
+            playMusicBoxNote(880.0, 0.08, 1.2, 0.032);
+          }
+          persistFavs();
+          updateMuseumUI();
+        });
+
+        const clueBtn = card.querySelector('.d23-clue-mini-btn');
+        clueBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playMusicBoxNote(783.99, 0, 1.1, 0.032);
+          sendTextToClue26(item.clue);
+        });
+
+        museumGridEl.appendChild(card);
+      });
+
+      filterAllBtn.addEventListener('click', () => {
+        filterMode = 'all';
+        updateMuseumUI();
+      });
+
+      filterFavBtn.addEventListener('click', () => {
+        filterMode = 'favs';
+        updateMuseumUI();
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        if (flippedIds.size >= MUSEUM_ITEMS.length) {
+          flippedIds.clear();
+        } else {
+          MUSEUM_ITEMS.forEach((m) => flippedIds.add(m.id));
+          playMusicBoxNote(523.25, 0, 1.0, 0.026);
+          playMusicBoxNote(659.25, 0.07, 1.1, 0.026);
+          playMusicBoxNote(783.99, 0.14, 1.3, 0.026);
+        }
+        updateMuseumUI();
+      });
+
+      sendFavToClueBtn.addEventListener('click', () => {
+        const activeFavItem =
+          MUSEUM_ITEMS.find((m) => m.id === lastFavId && museumFavs.has(m.id)) ||
+          MUSEUM_ITEMS.find((m) => museumFavs.has(m.id));
+        sendTextToClue26(activeFavItem ? activeFavItem.clue : '');
+      });
+
+      updateMuseumUI();
+
+      // =========================================================================
+      // 3. ACTIVIDAD 02: ENCIENDE EL INFINITO DE LA VÍSPERA (CANVAS HiDPI)
+      // =========================================================================
+      const infStageEl = document.getElementById('d23InfStage');
+      const infCanvas = document.getElementById('d23InfinityCanvas');
+      const infCtx = infCanvas.getContext('2d');
+      const infCounterEl = document.getElementById('d23InfCounter');
+      const infFillEl = document.getElementById('d23InfFill');
+      const infStatusEl = document.getElementById('d23InfStatus');
+      const infRevealEl = document.getElementById('d23InfReveal');
+      const glowModeBtn = document.getElementById('d23GlowModeBtn');
+      const resetInfBtn = document.getElementById('d23ResetInfBtn');
+
+      // Escala ascendente cálida de caja de música (12 estrellas)
+      const STAR_NOTES = [
+        349.23, // 1: F4
+        392.00, // 2: G4
+        440.00, // 3: A4
+        523.25, // 4: C5
+        587.33, // 5: D5
+        659.25, // 6: E5
+        698.46, // 7: F5
+        783.99, // 8: G5
+        880.00, // 9: A5
+        1046.50, // 10: C6
+        1174.66, // 11: D6
+        1396.91  // 12: F6
+      ];
+
+      let infW = 720;
+      let infH = 405;
+      let infStars = [];
+      let bgStars = [];
+      let burstParticles = [];
+      let litCount = 0; // Cuántas estrellas conectadas en orden (0..12)
+      let isCompleted = false;
+      let hasLoggedWin = false;
+      let radiantMode = false;
+      let isDraggingInf = false;
+      let pointerPos = null;
+      let celebrationGlow = 0;
+
+      function lemniscatePoint(t, cx, cy, rx, ry) {
+        return {
+          x: cx - rx * Math.sin(t),
+          y: cy - ry * Math.sin(t) * Math.cos(t)
+        };
+      }
+
+      function computeInfinityStars() {
+        const cx = infW * 0.5;
+        const cy = infH * 0.52;
+        const rx = Math.min(infW * 0.37, infH * 0.72);
+        const ry = Math.min(infH * 0.7, rx * 1.04);
+
+        infStars = [];
+        for (let k = 0; k < 12; k++) {
+          const t = (k + 0.5) * (Math.PI / 6);
+          const pt = lemniscatePoint(t, cx, cy, rx, ry);
+          infStars.push({
+            index: k,
+            label: String(k + 1),
+            t,
+            x: pt.x,
+            y: pt.y,
+            litAnim: k < litCount ? 1 : 0
+          });
+        }
+
+        // Estrellas de fondo del cielo del canvas
+        bgStars = Array.from({ length: 48 }, (_, i) => ({
+          x: ((i * 97 + 23) % 100) / 100 * infW,
+          y: ((i * 61 + 17) % 100) / 100 * infH,
+          r: 0.7 + (i % 3) * 0.55,
+          phase: i * 0.83
+        }));
+      }
+
+      function resizeInfinityCanvas() {
+        const rect = infStageEl.getBoundingClientRect();
+        infW = Math.max(280, Math.round(rect.width));
+        infH = Math.max(240, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        infCanvas.width = Math.floor(infW * dpr);
+        infCanvas.height = Math.floor(infH * dpr);
+        infCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        computeInfinityStars();
+      }
+
+      function spawnBurst(x, y, count = 16, big = false) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = (big ? 38 : 22) + Math.random() * (big ? 95 : 46);
+          burstParticles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * speed,
+            vy: Math.sin(ang) * speed,
+            life: 1,
+            decay: (big ? 0.42 : 0.75) + Math.random() * 0.4,
+            size: (big ? 2.2 : 1.5) + Math.random() * 2.4,
+            gold: i % 3 !== 0
+          });
+        }
+      }
+
+      function updateInfHUD() {
+        infCounterEl.textContent = `${litCount} / 12 estrellas`;
+        infFillEl.style.width = `${Math.round((litCount / 12) * 100)}%`;
+        if (isCompleted) {
+          infStatusEl.textContent = '✨ ¡Infinito de la Víspera encendido! Puedes activar el Modo Brillo o reiniciarlo cuando quieras.';
+        } else if (litCount === 0) {
+          infStatusEl.textContent = 'Toca la estrella 1 o desliza desde ella para comenzar ✨';
+        } else {
+          infStatusEl.textContent = `Siguiente luz: estrella ${litCount + 1} de 12 ✦`;
+        }
+      }
+
+      function lightNextStar(star) {
+        litCount++;
+        star.litAnim = 0.01;
+        playMusicBoxNote(STAR_NOTES[star.index] || 698.46, 0, 1.9, 0.048);
+        spawnBurst(star.x, star.y, 16, false);
+
+        if (litCount >= 12) {
+          isCompleted = true;
+          isDraggingInf = false;
+          pointerPos = null;
+          celebrationGlow = 1;
+          infRevealEl.classList.add('d23-visible');
+          markSeal('infinito');
+
+          // Acorde final sereno y luminoso
+          [523.25, 659.25, 783.99, 1046.5, 1396.91].forEach((freq, idx) => {
+            playMusicBoxNote(freq, 0.08 + idx * 0.09, 2.8, 0.04);
+          });
+
+          // Explosión serena de luz cálida en ambos lóbulos y centro + chispas en toda la galería
+          spawnBurst(infW * 0.5, infH * 0.52, 34, true);
+          spawnBurst(infW * 0.28, infH * 0.52, 20, true);
+          spawnBurst(infW * 0.72, infH * 0.52, 20, true);
+          triggerGlobalCandleSparks(34);
+
+          if (!hasLoggedWin) {
+            hasLoggedWin = true;
+            if (typeof saveGameResult === 'function') {
+              saveGameResult(
+                'Día 23',
+                'Infinito de la Víspera',
+                'Infinito encendido ✨',
+                '12 estrellas conectadas en la víspera'
+              );
+            }
+          }
+        }
+        updateInfHUD();
+      }
+
+      function getCanvasPoint(e) {
+        const rect = infCanvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      function tryConnectAt(pt) {
+        if (isCompleted || litCount >= 12) return;
+        const targetStar = infStars[litCount];
+        if (!targetStar) return;
+        const hitRadius = infW < 460 ? 34 : 30;
+        const dx = pt.x - targetStar.x;
+        const dy = pt.y - targetStar.y;
+        if (dx * dx + dy * dy <= hitRadius * hitRadius) {
+          lightNextStar(targetStar);
+        }
+      }
+
+      infCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (typeof infCanvas.setPointerCapture === 'function') {
+          try { infCanvas.setPointerCapture(e.pointerId); } catch {}
+        }
+        const pt = getCanvasPoint(e);
+        isDraggingInf = true;
+        pointerPos = pt;
+        tryConnectAt(pt);
+      });
+
+      infCanvas.addEventListener('pointermove', (e) => {
+        if (!isDraggingInf) return;
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        pointerPos = pt;
+        tryConnectAt(pt);
+      });
+
+      function endInfDrag() {
+        isDraggingInf = false;
+        pointerPos = null;
+      }
+
+      infCanvas.addEventListener('pointerup', endInfDrag);
+      infCanvas.addEventListener('pointercancel', endInfDrag);
+
+      glowModeBtn.addEventListener('click', () => {
+        radiantMode = !radiantMode;
+        glowModeBtn.classList.toggle('d23-btn-active', radiantMode);
+        glowModeBtn.textContent = radiantMode ? '✨ Modo Brillo: Radiante' : '✨ Modo Brillo: Cálido';
+        playMusicBoxNote(radiantMode ? 880 : 587.33, 0, 1.2, 0.032);
+      });
+
+      resetInfBtn.addEventListener('click', () => {
+        litCount = 0;
+        isCompleted = false;
+        isDraggingInf = false;
+        pointerPos = null;
+        celebrationGlow = 0;
+        infStars.forEach((s) => { s.litAnim = 0; });
+        infRevealEl.classList.remove('d23-visible');
+        playMusicBoxNote(523.25, 0, 1.0, 0.028);
+        updateInfHUD();
+      });
+
+      function drawLemniscateArc(tStart, tEnd, steps = 28) {
+        const cx = infW * 0.5;
+        const cy = infH * 0.52;
+        const rx = Math.min(infW * 0.37, infH * 0.72);
+        const ry = Math.min(infH * 0.7, rx * 1.04);
+        for (let i = 0; i <= steps; i++) {
+          const t = tStart + ((tEnd - tStart) * i) / steps;
+          const p = lemniscatePoint(t, cx, cy, rx, ry);
+          if (i === 0) infCtx.moveTo(p.x, p.y);
+          else infCtx.lineTo(p.x, p.y);
+        }
+      }
+
+      let lastInfTs = performance.now();
+      function renderInfinityLoop(ts) {
+        const dt = Math.min(0.05, (ts - lastInfTs) / 1000 || 0.016);
+        lastInfTs = ts;
+
+        infCtx.clearRect(0, 0, infW, infH);
+
+        // Fondo nocturno cálido
+        const bgGrad = infCtx.createRadialGradient(
+          infW * 0.5, infH * 0.52, 16,
+          infW * 0.5, infH * 0.52, Math.max(infW, infH) * 0.65
+        );
+        if (radiantMode || isCompleted) {
+          bgGrad.addColorStop(0, isCompleted ? 'rgba(251, 191, 36, 0.16)' : 'rgba(56, 189, 248, 0.14)');
+          bgGrad.addColorStop(0.52, 'rgba(15, 28, 58, 0.92)');
+          bgGrad.addColorStop(1, 'rgba(5, 10, 22, 1)');
+        } else {
+          bgGrad.addColorStop(0, 'rgba(251, 191, 36, 0.08)');
+          bgGrad.addColorStop(0.55, 'rgba(11, 20, 42, 0.95)');
+          bgGrad.addColorStop(1, 'rgba(4, 8, 19, 1)');
+        }
+        infCtx.fillStyle = bgGrad;
+        infCtx.fillRect(0, 0, infW, infH);
+
+        // Estrellas sutiles de fondo
+        for (let i = 0; i < bgStars.length; i++) {
+          const st = bgStars[i];
+          const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.0022 + st.phase));
+          infCtx.fillStyle = i % 3 === 0
+            ? `rgba(254, 243, 199, ${tw.toFixed(3)})`
+            : `rgba(186, 230, 253, ${(tw * 0.75).toFixed(3)})`;
+          infCtx.beginPath();
+          infCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          infCtx.fill();
+        }
+
+        // Guía punteada suave del símbolo ∞
+        infCtx.save();
+        infCtx.beginPath();
+        drawLemniscateArc(0, Math.PI * 2, 120);
+        infCtx.setLineDash([5, 8]);
+        infCtx.strokeStyle = radiantMode
+          ? 'rgba(253, 230, 138, 0.24)'
+          : 'rgba(251, 191, 36, 0.16)';
+        infCtx.lineWidth = 1.6;
+        infCtx.stroke();
+        infCtx.restore();
+
+        // Trazo luminoso ya encendido (curva exacta del infinito entre estrellas conectadas)
+        if (litCount >= 2 || isCompleted) {
+          const segmentsToDraw = isCompleted ? 12 : litCount - 1;
+          const t0 = infStars[0].t;
+          const tEnd = isCompleted ? t0 + Math.PI * 2 : infStars[segmentsToDraw].t;
+
+          const ribbonGrad = infCtx.createLinearGradient(infW * 0.12, infH * 0.2, infW * 0.88, infH * 0.8);
+          ribbonGrad.addColorStop(0, '#fbbf24');
+          ribbonGrad.addColorStop(0.5, '#fef3c7');
+          ribbonGrad.addColorStop(1, '#38bdf8');
+
+          // Halo exterior
+          infCtx.save();
+          infCtx.beginPath();
+          drawLemniscateArc(t0, tEnd, Math.max(24, segmentsToDraw * 14));
+          infCtx.strokeStyle = ribbonGrad;
+          infCtx.lineWidth = radiantMode || isCompleted ? 11 : 7;
+          infCtx.lineCap = 'round';
+          infCtx.globalAlpha = radiantMode || isCompleted ? 0.34 : 0.22;
+          infCtx.shadowColor = isCompleted ? '#fbbf24' : '#38bdf8';
+          infCtx.shadowBlur = radiantMode || isCompleted ? 26 : 14;
+          infCtx.stroke();
+
+          // Núcleo brillante
+          infCtx.beginPath();
+          drawLemniscateArc(t0, tEnd, Math.max(24, segmentsToDraw * 14));
+          infCtx.lineWidth = radiantMode || isCompleted ? 3.8 : 2.8;
+          infCtx.globalAlpha = 0.96;
+          infCtx.stroke();
+          infCtx.restore();
+        }
+
+        // Cometa suave al arrastrar hacia la siguiente estrella
+        if (isDraggingInf && pointerPos && litCount > 0 && !isCompleted) {
+          const lastStar = infStars[litCount - 1];
+          infCtx.save();
+          const dragGrad = infCtx.createLinearGradient(lastStar.x, lastStar.y, pointerPos.x, pointerPos.y);
+          dragGrad.addColorStop(0, 'rgba(251, 191, 36, 0.85)');
+          dragGrad.addColorStop(1, 'rgba(125, 211, 252, 0.35)');
+          infCtx.strokeStyle = dragGrad;
+          infCtx.lineWidth = 2.6;
+          infCtx.lineCap = 'round';
+          infCtx.beginPath();
+          infCtx.moveTo(lastStar.x, lastStar.y);
+          infCtx.lineTo(pointerPos.x, pointerPos.y);
+          infCtx.stroke();
+          infCtx.restore();
+        }
+
+        // Halo pulsante de celebración cuando está completo
+        if (isCompleted) {
+          celebrationGlow = Math.max(0, celebrationGlow - dt * 0.45);
+          const orbT = (ts * 0.00095) % (Math.PI * 2);
+          const cx = infW * 0.5;
+          const cy = infH * 0.52;
+          const rx = Math.min(infW * 0.37, infH * 0.72);
+          const ry = Math.min(infH * 0.7, rx * 1.04);
+          const comet1 = lemniscatePoint(orbT, cx, cy, rx, ry);
+          const comet2 = lemniscatePoint(orbT + Math.PI, cx, cy, rx, ry);
+
+          [
+            { p: comet1, col: 'rgba(254, 243, 199, 0.95)', glow: '#fbbf24' },
+            { p: comet2, col: 'rgba(186, 230, 253, 0.95)', glow: '#38bdf8' }
+          ].forEach((c) => {
+            infCtx.save();
+            infCtx.shadowColor = c.glow;
+            infCtx.shadowBlur = 18;
+            infCtx.fillStyle = c.col;
+            infCtx.beginPath();
+            infCtx.arc(c.p.x, c.p.y, radiantMode ? 5.5 : 4.2, 0, Math.PI * 2);
+            infCtx.fill();
+            infCtx.restore();
+          });
+        }
+
+        // Dibujar las 12 estrellas numeradas
+        const starR = infW < 460 ? 15.5 : 17;
+        for (let i = 0; i < infStars.length; i++) {
+          const s = infStars[i];
+          const isLit = i < litCount;
+          const isNext = !isCompleted && i === litCount;
+
+          if (isLit && s.litAnim < 1) {
+            s.litAnim = Math.min(1, s.litAnim + dt * 3.5);
+          }
+
+          // Anillo guía pulsante en la estrella siguiente
+          if (isNext) {
+            const ringPulse = 0.5 + 0.5 * Math.sin(ts * 0.0055);
+            infCtx.save();
+            infCtx.strokeStyle = `rgba(251, 191, 36, ${(0.35 + ringPulse * 0.5).toFixed(3)})`;
+            infCtx.lineWidth = 2;
+            infCtx.beginPath();
+            infCtx.arc(s.x, s.y, starR + 5 + ringPulse * 7, 0, Math.PI * 2);
+            infCtx.stroke();
+            infCtx.restore();
+          }
+
+          // Halo de estrella encendida
+          if (isLit) {
+            const glowR = starR + (radiantMode ? 18 : 12);
+            const g = infCtx.createRadialGradient(s.x, s.y, 2, s.x, s.y, glowR);
+            g.addColorStop(0, i >= 6 ? 'rgba(125, 211, 252, 0.55)' : 'rgba(251, 191, 36, 0.58)');
+            g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            infCtx.fillStyle = g;
+            infCtx.beginPath();
+            infCtx.arc(s.x, s.y, glowR, 0, Math.PI * 2);
+            infCtx.fill();
+          }
+
+          // Cuerpo circular de estrella
+          infCtx.save();
+          infCtx.beginPath();
+          infCtx.arc(s.x, s.y, starR, 0, Math.PI * 2);
+          if (isLit) {
+            const sg = infCtx.createRadialGradient(s.x - 4, s.y - 4, 2, s.x, s.y, starR);
+            if (i >= 6) {
+              sg.addColorStop(0, '#ffffff');
+              sg.addColorStop(0.55, '#bae6fd');
+              sg.addColorStop(1, '#38bdf8');
+            } else {
+              sg.addColorStop(0, '#fffdf7');
+              sg.addColorStop(0.55, '#fde68a');
+              sg.addColorStop(1, '#f59e0b');
+            }
+            infCtx.fillStyle = sg;
+            infCtx.strokeStyle = '#fffbeb';
+            infCtx.lineWidth = 1.6;
+          } else if (isNext) {
+            infCtx.fillStyle = 'rgba(251, 191, 36, 0.2)';
+            infCtx.strokeStyle = '#fbbf24';
+            infCtx.lineWidth = 2;
+          } else {
+            infCtx.fillStyle = 'rgba(13, 22, 46, 0.88)';
+            infCtx.strokeStyle = 'rgba(254, 243, 199, 0.28)';
+            infCtx.lineWidth = 1.3;
+          }
+          infCtx.fill();
+          infCtx.stroke();
+
+          // Número
+          infCtx.fillStyle = isLit ? '#071022' : isNext ? '#fef3c7' : '#94a3b8';
+          infCtx.font = `700 ${infW < 460 ? 11 : 12}px "Plus Jakarta Sans", sans-serif`;
+          infCtx.textAlign = 'center';
+          infCtx.textBaseline = 'middle';
+          infCtx.fillText(s.label, s.x, s.y + 0.5);
+          infCtx.restore();
+        }
+
+        // Partículas de destello
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.life -= p.decay * dt;
+          if (p.life <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          infCtx.fillStyle = p.gold
+            ? `rgba(253, 224, 138, ${p.life.toFixed(3)})`
+            : `rgba(125, 211, 252, ${p.life.toFixed(3)})`;
+          infCtx.beginPath();
+          infCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+          infCtx.fill();
+        }
+
+        requestAnimationFrame(renderInfinityLoop);
+      }
+
+      resizeInfinityCanvas();
+      updateInfHUD();
+      requestAnimationFrame(renderInfinityLoop);
+
+      // =========================================================================
+      // 4. ACTIVIDAD 03: CUENTA REGRESIVA 24 DIC + CONTADOR DE 26 PISTAS + PUENTE
+      // =========================================================================
+      const TARGET_24_TIME = new Date('2026-12-24T10:00:00-05:00').getTime();
+      const cdWrapEl = document.getElementById('d23CountdownWrap');
+      const arrivedBoxEl = document.getElementById('d23ArrivedBox');
+      const cdDaysEl = document.getElementById('d23CdDays');
+      const cdHoursEl = document.getElementById('d23CdHours');
+      const cdMinsEl = document.getElementById('d23CdMins');
+      const cdSecsEl = document.getElementById('d23CdSecs');
+
+      function updateCountdown24() {
+        const diff = TARGET_24_TIME - Date.now();
+        if (diff <= 0) {
+          cdWrapEl.style.display = 'none';
+          arrivedBoxEl.classList.add('d23-visible');
+          return;
+        }
+        cdWrapEl.style.display = '';
+        arrivedBoxEl.classList.remove('d23-visible');
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff / 3600000) % 24);
+        const mins = Math.floor((diff / 60000) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        cdDaysEl.textContent = String(days).padStart(2, '0');
+        cdHoursEl.textContent = String(hours).padStart(2, '0');
+        cdMinsEl.textContent = String(mins).padStart(2, '0');
+        cdSecsEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown24();
+      setInterval(updateCountdown24, 1000);
+
+      // Lector seguro de pistas reales guardadas en manu_advent_story_2026
+      const OFFICIAL_CLUE_KEYS = [
+        'nov-28', 'nov-29', 'nov-30',
+        'dia-1', 'dia-2', 'dia-3', 'dia-4', 'dia-5', 'dia-6', 'dia-7', 'dia-8',
+        'dia-9', 'dia-10', 'dia-11', 'dia-12', 'dia-13', 'dia-14', 'dia-15', 'dia-16',
+        'dia-17', 'dia-18', 'dia-19', 'dia-20', 'dia-21', 'dia-22', 'dia-23'
+      ];
+
+      const cluesBadgeEl = document.getElementById('d23CluesCountBadge');
+      const cluesGemsEl = document.getElementById('d23CluesGems');
+      const cluesStatusEl = document.getElementById('d23CluesStatusText');
+      const bridgeSubEl = document.getElementById('d23BridgeSub');
+      const goClue26Btn = document.getElementById('d23GoClue26Btn');
+
+      function normalizeClueKeyLocal(rawKey) {
+        const k = String(rawKey || '').trim();
+        if (!k) return '';
+        const lower = k.toLowerCase();
+        if (OFFICIAL_CLUE_KEYS.includes(lower)) return lower;
+        const novMatch =
+          k.match(/\bNov\s+(28|29|30)\b/i) ||
+          k.match(/^\d{4}-11-(28|29|30)(?:T|$)/) ||
+          k.match(/^(28|29|30)\/11\/\d{4}/);
+        if (novMatch) return `nov-${novMatch[1]}`;
+        return '';
+      }
+
+      function readSavedCluesSafe() {
+        const map = {};
+        try {
+          const raw = localStorage.getItem('manu_advent_story_2026');
+          if (!raw) return map;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return map;
+          Object.entries(parsed).forEach(([k, val]) => {
+            const norm = normalizeClueKeyLocal(k);
+            if (!norm || !val) return;
+            const ans = typeof val === 'string' ? val.trim() : String(val.answer || '').trim();
+            if (ans) map[norm] = ans;
+          });
+        } catch {}
+        return map;
+      }
+
+      function renderCluesTracker() {
+        const savedMap = readSavedCluesSafe();
+        const total = OFFICIAL_CLUE_KEYS.filter((k) => Boolean(savedMap[k])).length;
+        const hasToday = Boolean(savedMap['dia-23']);
+
+        cluesBadgeEl.textContent = `${total} / 26 pistas guardadas`;
+
+        cluesGemsEl.innerHTML = '';
+        OFFICIAL_CLUE_KEYS.forEach((key, idx) => {
+          const gem = document.createElement('span');
+          const lit = Boolean(savedMap[key]);
+          gem.className = 'd23-clue-gem' +
+            (lit ? ' d23-gem-lit' : '') +
+            (idx === 25 ? ' d23-gem-last' : '');
+          gem.title = `Pista ${String(idx + 1).padStart(2, '0')}: ${lit ? 'Guardada ✓' : 'Pendiente'}`;
+          cluesGemsEl.appendChild(gem);
+        });
+
+        if (hasToday) {
+          markSeal('antesala');
+          cluesStatusEl.textContent = total >= 26
+            ? '✨ ¡Todas las 26 pistas están completas! Tu Libro del Infinito está listo para el 24 de diciembre.'
+            : `✓ Ya sellaste la Pista 26 de hoy («${savedMap['dia-23']}»). Llevas ${total} de 26 pistas listas para mañana.`;
+          bridgeSubEl.textContent = `Tu Pista 26 actual: «${savedMap['dia-23']}». Si quieres ajustarla, puedes editarla abajo cuando gustes.`;
+          goClue26Btn.textContent = '✨ Ver o editar Pista 26 ↓';
+        } else {
+          cluesStatusEl.textContent = total > 0
+            ? `Llevas ${total} pistas guardadas en tu bóveda. Solo falta sellar la Pista 26 de esta noche para cerrar la víspera.`
+            : 'Tu bóveda está lista para guardar tus pistas. Empieza sellando la Pista 26 de esta noche abajo.';
+          bridgeSubEl.textContent = '«¿Qué cosa pequeña siempre logra sacarte una sonrisa?» — Sella esta última pista para dejar listo tu capítulo del 24.';
+          goClue26Btn.textContent = '✍️ Ir a sellar la Pista 26 ↓';
+        }
+      }
+
+      goClue26Btn.addEventListener('click', () => {
+        playMusicBoxNote(659.25, 0, 1.0, 0.03);
+        sendTextToClue26('');
+      });
+
+      renderCluesTracker();
+
+      // Sincroniza en vivo cuando Manu guarde la Pista 26 en #dailyQuestionBox o lleguen pistas de la nube
+      const qBox = document.getElementById('dailyQuestionBox');
+      if (qBox) {
+        qBox.addEventListener('click', (e) => {
+          if (e.target && e.target.id === 'storySaveBtn') {
+            setTimeout(renderCluesTracker, 350);
+            setTimeout(renderCluesTracker, 1200);
+          }
+        });
+        qBox.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            setTimeout(renderCluesTracker, 350);
+            setTimeout(renderCluesTracker, 1200);
+          }
+        });
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'manu_advent_story_2026') renderCluesTracker();
+      });
+      // Revisa tras carga diferida de story-vault.js (sincronización en la nube)
+      setTimeout(renderCluesTracker, 1500);
+      setTimeout(renderCluesTracker, 3500);
+
+      // =========================================================================
+      // REDIMENSIONAMIENTO RESPONSIVE
+      // =========================================================================
+      window.addEventListener('resize', () => {
+        initDust();
+        resizeInfinityCanvas();
+      });
+    });
+  </script>
+</body>
+</html>

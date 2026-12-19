@@ -8,6 +8,42 @@
 
 window.CALENDAR_NOTIFICATIONS = [
   {
+    id: 'notif-2026-12-23-dia23',
+    category: 'dia',
+    title: '¡La Víspera: Museo de las Pequeñas Cosas Bonitas en el Día 23! 🕯️✨',
+    message: 'Un recorrido cálido antes del gran final: descubre 12 pequeñas alegrías, enciende la vela de la víspera, ilumina el Infinito estrella por estrella y mira la cuenta regresiva hacia El Libro del Infinito.',
+    link: 'dias/dia-23.html',
+    linkText: 'Entrar a La Víspera →',
+    highlightDay: '23'
+  },
+  {
+    id: 'notif-2026-12-22-dia22',
+    category: 'dia',
+    title: '¡Observatorio de los 20: Mapa de Sueños en el Día 22! 🔭🌌',
+    message: 'Explora el cielo nocturno con el telescopio para descubrir 6 constelaciones, suelta farolitos con tus metas de los 20, pide un deseo fugaz y descarga tu Mapa Estelar en PNG HD.',
+    link: 'dias/dia-22.html',
+    linkText: 'Abrir el Observatorio →',
+    highlightDay: '22'
+  },
+  {
+    id: 'notif-2026-12-21-dia21',
+    category: 'dia',
+    title: '¡Backstage Animado: Canal de Pedro en el Día 21! 🎬✨',
+    message: 'Entra a la Sala de Estreno animada con videoteca auto-actualizable y reacciones en vivo, dirige tu propia animación como Directora por 1 Día y crea una miniatura 1280×720 en HD.',
+    link: 'dias/dia-21.html',
+    linkText: 'Entrar al Backstage →',
+    highlightDay: '21'
+  },
+  {
+    id: 'notif-2026-12-20-dia20',
+    category: 'dia',
+    title: '¡Brunch de Domingo & «The Manu Times» en el Día 20! 🥞🗞️',
+    message: 'Una mañana dorada a tu ritmo: apila la Torre de Pancakes, arma tu Bandeja de Desayuno Ideal y edita tu propia portada dominical de «The Manu Times» descargable en PNG HD.',
+    link: 'dias/dia-20.html',
+    linkText: 'Abrir el Brunch →',
+    highlightDay: '20'
+  },
+  {
     id: 'notif-2026-12-19-dia19',
     category: 'dia',
     title: '¡Cafetería de Invierno & Jardín de Lirios en el Día 19! ☕❄️🌸',
