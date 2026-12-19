@@ -180,9 +180,28 @@
         this.masterGain = this.ctx.createGain();
         this.masterGain.gain.value = 0.98;
 
-        // Enrutamiento separado:
-        // Cortina -> bedCompressor -> bedGain -> analyser -> masterLimiter
+        // Enrutamiento separado con sala cálida de cabina FM:
+        // Cortina -> bedCompressor -> (seco + reverb cabina) -> bedGain -> analyser -> masterLimiter
+        this.bedReverbSend = this.ctx.createGain();
+        this.bedReverbSend.gain.value = 0.24;
+        this.bedConvolver = this.ctx.createConvolver();
+        const revLen = Math.floor(this.ctx.sampleRate * 1.25);
+        const revBuf = this.ctx.createBuffer(2, revLen, this.ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const chData = revBuf.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < revLen; i++) {
+            const n = (Math.random() * 2 - 1) * Math.pow(1 - i / revLen, 2.8);
+            lp = lp * 0.72 + n * 0.28;
+            chData[i] = lp * 0.65;
+          }
+        }
+        this.bedConvolver.buffer = revBuf;
+
         this.bedCompressor.connect(this.bedGain);
+        this.bedCompressor.connect(this.bedReverbSend);
+        this.bedReverbSend.connect(this.bedConvolver);
+        this.bedConvolver.connect(this.bedGain);
         this.bedGain.connect(this.analyser);
 
         // Voz -> voiceAnalyser -> voiceCompressor -> voiceGain -> analyser -> masterLimiter
@@ -424,45 +443,55 @@
       const filter = this.ctx.createBiquadFilter();
       const g = this.ctx.createGain();
 
-      osc.type = type;
+      // Suaviza ondas crudas para sonar a teclado Rhodes/pad cálido de cabina FM
+      const warmType = type === 'sawtooth' ? 'triangle' : type;
+      osc.type = warmType;
       osc.frequency.setValueAtTime(freq, now);
       if (detune) osc.detune.setValueAtTime(detune, now);
 
-      // Rango de frecuencias abierto para presencia real al 60%
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(type === 'sawtooth' ? 2200 : 3800, now);
+      filter.frequency.setValueAtTime(warmType === 'triangle' ? 1450 : 1950, now);
+      filter.frequency.exponentialRampToValueAtTime(680, now + Math.max(0.25, duration));
+      filter.Q.value = 0.7;
 
+      const softVol = vol * 0.76;
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(vol, now + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      g.gain.linearRampToValueAtTime(softVol, now + 0.045);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + duration);
 
       osc.connect(filter);
       filter.connect(g);
       g.connect(this.bedCompressor);
 
       osc.start(now);
-      osc.stop(now + duration + 0.02);
+      osc.stop(now + duration + 0.04);
     }
 
-    _playPerc(high = true, vol = 0.28) {
+    _playPerc(high = true, vol = 0.22) {
       if (!this.ctx || !this.bedCompressor) return;
       const now = this.ctx.currentTime;
-      const len = Math.floor(this.ctx.sampleRate * (high ? 0.055 : 0.13));
+      const dur = high ? 0.048 : 0.11;
+      const len = Math.floor(this.ctx.sampleRate * dur);
       const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
       const data = buf.getChannelData(0);
+      let prev = 0;
       for (let i = 0; i < len; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.40));
+        const env = Math.sin((i / len) * Math.PI) * Math.exp(-i / (len * 0.45));
+        const white = Math.random() * 2 - 1;
+        prev = prev * 0.55 + white * 0.45;
+        data[i] = prev * env;
       }
       const src = this.ctx.createBufferSource();
       src.buffer = buf;
 
       const filter = this.ctx.createBiquadFilter();
-      filter.type = high ? 'highpass' : 'lowpass';
-      filter.frequency.value = high ? 4200 : 280;
+      filter.type = high ? 'bandpass' : 'lowpass';
+      filter.frequency.value = high ? 2600 : 210;
+      filter.Q.value = high ? 1.4 : 0.8;
 
       const g = this.ctx.createGain();
-      g.gain.setValueAtTime(vol, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + (high ? 0.055 : 0.13));
+      g.gain.setValueAtTime(vol * 0.55, now);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
 
       src.connect(filter);
       filter.connect(g);

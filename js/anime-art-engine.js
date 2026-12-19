@@ -233,28 +233,64 @@
       if (!AudioCtx) return false;
 
       this.ctx = new AudioCtx();
+
+      // Compresor maestro suave anti-clipping + Reverb cálida de estudio
+      this.masterComp = this.ctx.createDynamicsCompressor();
+      this.masterComp.threshold.value = -14;
+      this.masterComp.knee.value = 12;
+      this.masterComp.ratio.value = 3;
+      this.masterComp.attack.value = 0.006;
+      this.masterComp.release.value = 0.16;
+
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.value = this.muted ? 0 : 0.85;
+      this.masterComp.connect(this.masterGain);
       this.masterGain.connect(this.ctx.destination);
 
+      this.reverbSend = this.ctx.createGain();
+      this.reverbSend.gain.value = 0.28;
+      this.convolver = this.ctx.createConvolver();
+      this.convolver.buffer = this._createWarmReverbImpulse(1.65, 2.8);
+      this.reverbSend.connect(this.convolver);
+      this.convolver.connect(this.masterComp);
+
       this.musicGain = this.ctx.createGain();
-      this.musicGain.gain.value = 0.22;
-      this.musicGain.connect(this.masterGain);
+      this.musicGain.gain.value = 0.20;
+      this.musicGain.connect(this.masterComp);
+      this.musicGain.connect(this.reverbSend);
 
       this.ambienceGain = this.ctx.createGain();
-      this.ambienceGain.gain.value = 0.16;
-      this.ambienceGain.connect(this.masterGain);
+      this.ambienceGain.gain.value = 0.14;
+      this.ambienceGain.connect(this.masterComp);
 
       this.sfxGain = this.ctx.createGain();
-      this.sfxGain.gain.value = 0.35;
-      this.sfxGain.connect(this.masterGain);
+      this.sfxGain.gain.value = 0.28;
+      this.sfxGain.connect(this.masterComp);
+      this.sfxGain.connect(this.reverbSend);
 
       this.voiceGain = this.ctx.createGain();
-      this.voiceGain.gain.value = 0.28;
-      this.voiceGain.connect(this.masterGain);
+      this.voiceGain.gain.value = 0.14;
+      this.voiceGain.connect(this.masterComp);
 
       this._noiseBuffer = this._createPinkNoiseBuffer(3);
       return true;
+    }
+
+    _createWarmReverbImpulse(seconds = 1.6, decay = 2.6) {
+      const sr = this.ctx.sampleRate;
+      const len = Math.floor(sr * seconds);
+      const impulse = this.ctx.createBuffer(2, len, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const env = Math.pow(1 - i / len, decay);
+          const n = (Math.random() * 2 - 1) * env;
+          lp = lp * 0.68 + n * 0.32;
+          data[i] = lp * 0.7;
+        }
+      }
+      return impulse;
     }
 
     bindStage(stage) {
@@ -523,45 +559,42 @@
       }
 
       const now = this.ctx.currentTime;
-      if (now - this._lastSyllableTime < 0.048) return;
+      if (now - this._lastSyllableTime < 0.072) return;
       this._lastSyllableTime = now;
 
       const osc = this.ctx.createOscillator();
       const formant = this.ctx.createBiquadFilter();
       const gain = this.ctx.createGain();
 
-      let baseFreq = 210;
-      let formantFreq = 950;
-      osc.type = 'triangle';
+      let baseFreq = 220;
+      let lpFreq = 860;
+      osc.type = 'sine';
 
       if (normalized === 'male') {
-        // Timbre cálido barítono para Él
-        baseFreq = 148 + (Math.random() - 0.5) * 26 + aperture * 16;
-        formantFreq = 720;
-        osc.type = 'triangle';
+        // Timbre cálido y suave (sin pitido robótico)
+        baseFreq = 164 + (Math.random() - 0.5) * 18 + aperture * 14;
+        lpFreq = 620;
       } else if (normalized === 'female') {
-        // Timbre dulce expresivo para Ella
-        baseFreq = 285 + (Math.random() - 0.5) * 34 + aperture * 24;
-        formantFreq = 1280;
-        osc.type = 'sine';
+        // Timbre cristalino aterciopelado
+        baseFreq = 296 + (Math.random() - 0.5) * 24 + aperture * 18;
+        lpFreq = 1040;
       } else {
-        // Narrador: toque suave tipo máquina/papel
-        baseFreq = 420 + (Math.random() - 0.5) * 30;
-        formantFreq = 1100;
-        osc.type = 'sine';
+        // Narrador: toque sutil tipo hoja/tecla
+        baseFreq = 392 + (Math.random() - 0.5) * 20;
+        lpFreq = 820;
       }
 
-      formant.type = 'bandpass';
-      formant.frequency.setValueAtTime(formantFreq, now);
-      formant.Q.value = 2.2;
+      formant.type = 'lowpass';
+      formant.frequency.setValueAtTime(lpFreq, now);
+      formant.Q.value = 0.7;
 
-      const dur = 0.055;
-      const peak = normalized === 'narrator' ? 0.09 : 0.24;
+      const dur = 0.068;
+      const peak = normalized === 'narrator' ? 0.045 : 0.11;
       osc.frequency.setValueAtTime(baseFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.06, now + dur * 0.6);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.03, now + dur * 0.55);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peak, now + 0.012);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.016);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
       osc.connect(formant);
@@ -569,7 +602,7 @@
       gain.connect(this.voiceGain);
 
       osc.start(now);
-      osc.stop(now + dur + 0.01);
+      osc.stop(now + dur + 0.015);
     }
 
     _normalizeSpeaker(raw) {
@@ -973,7 +1006,11 @@
       hctx.bezierCurveTo(dir * 30, 8, dir * 31, -12, dir * 28, -32);
       hctx.closePath();
 
-      hctx.fillStyle = skinBase;
+      const faceGrad = hctx.createRadialGradient(dir * 9, -8, 4, 0, -2, 36);
+      faceGrad.addColorStop(0, '#fff4ec');
+      faceGrad.addColorStop(0.42, skinBase);
+      faceGrad.addColorStop(1, skinShadow);
+      hctx.fillStyle = faceGrad;
       hctx.fill();
 
       hctx.save();
@@ -1036,7 +1073,11 @@
       hctx.quadraticCurveTo(-dir * 26, -15, -dir * 31.5, -10);
       hctx.closePath();
 
-      hctx.fillStyle = hairBase;
+      const hairGrad = hctx.createLinearGradient(-dir * 26, -62, dir * 24, -6);
+      hairGrad.addColorStop(0, hairBase);
+      hairGrad.addColorStop(0.65, hairBase);
+      hairGrad.addColorStop(1, hairShadow);
+      hctx.fillStyle = hairGrad;
       hctx.fill();
 
       hctx.save();
