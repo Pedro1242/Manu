@@ -53,6 +53,15 @@ window.CALENDAR_NOTIFICATIONS = [
     highlightDay: '19'
   },
   {
+    id: 'notif-2026-12-19-dia15-abierto',
+    category: 'dia',
+    title: '¡Ya abrió el Día 15: Especial Supernatural! 🔥🪽',
+    message: 'El Búnker de los Hombres de Letras ya está completo: Supernaturaldle con los 28 retratos (4 modos), Rockola del Impala 67, Círculo de Sal, Detector EMF Nivel 5, Diario de John, 8 logros y 5 escenas legendarias.',
+    link: 'dias/dia-15.html',
+    linkText: 'Entrar al Día 15 →',
+    highlightDay: '15'
+  },
+  {
     id: 'notif-2026-12-18-dia18',
     category: 'dia',
     title: '¡Escapada a Brasil: Atardecer en Río en el Día 18! 🇧🇷🌴',
@@ -162,16 +171,6 @@ window.CALENDAR_NOTIFICATIONS = [
     link: 'dias/dia-13.html',
     linkText: 'Probar nuevo GP →',
     highlightDay: '13'
-  },
-  {
-    id: 'notif-2026-12-15-dia15',
-    category: 'dia',
-    title: '¡Especial Supernatural en el Día 15! 🔥🪽',
-    message: 'Juega Supernaturaldle (4 modos), sintoniza la Rockola del Impala 67, protege el Círculo de Sal, usa el Detector EMF Nivel 5, desbloquea 8 logros y abre la Bóveda VHS.',
-    link: 'dias/dia-15.html',
-    linkText: 'Entrar al Día 15 →',
-    highlightDay: '15',
-    unlockAt: '2099-12-31T00:00:00-05:00' // Pausada mientras se suben los archivos del Día 15
   },
   {
     id: 'notif-2026-12-14-dia14',

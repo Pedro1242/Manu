@@ -9,7 +9,7 @@ const isPreviewMode = () =>
 
 // Días temporalmente marcados como "En construcción" en la cuadrícula del calendario
 // (quitar el ID cuando termines de subir sus archivos)
-const CONSTRUCTION_DAY_IDS = new Set(['dia-15']);
+const CONSTRUCTION_DAY_IDS = new Set([]);
 
 // Marcos SVG ornamentales alrededor del arco de cada día según el personaje activo
 // (Fácil de extender cuando agregues más personajes: solo añade su clave aquí)
