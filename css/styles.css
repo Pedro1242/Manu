@@ -57,6 +57,22 @@ canvas#cursedCanvas {
   transform: translateZ(0);
 }
 
+/* Horizonte de sucesos «Vacío Inconmensurable» para el tema Satoru Gojo (0 KB, pura GPU) */
+body:not([data-index-theme="thor"]) .ambient-layer::before {
+  content: '';
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(86vw, 760px);
+  height: min(86vw, 760px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(3, 5, 16, 0.72) 0%, rgba(3, 5, 16, 0.45) 33%, rgba(224, 242, 254, 0.24) 37.5%, rgba(56, 189, 248, 0.2) 41%, rgba(168, 85, 247, 0.2) 52%, rgba(244, 63, 94, 0.08) 63%, transparent 74%);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
 .bg-mandala {
   position: absolute;
   top: 50%;
@@ -1366,56 +1382,52 @@ body[data-index-theme="thor"] .day-portal:hover .day-micro-tag {
 }
 
 .day-portal.is-completed {
-  border-color: rgba(52, 211, 153, 0.56);
+  border-color: rgba(192, 132, 252, 0.72);
+  background: linear-gradient(160deg, rgba(24, 15, 56, 0.88), rgba(9, 10, 28, 0.96));
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.55),
-    0 0 22px rgba(52, 211, 153, 0.16),
-    inset 0 0 20px rgba(52, 211, 153, 0.08);
+    0 14px 34px rgba(0, 0, 0, 0.62),
+    0 0 26px rgba(168, 85, 247, 0.28),
+    0 0 14px rgba(56, 189, 248, 0.16),
+    inset 0 0 24px rgba(168, 85, 247, 0.14);
+}
+
+.day-portal.is-completed .day-symbol {
+  color: #e9d5ff;
+  text-shadow: 0 0 14px rgba(192, 132, 252, 0.9), 0 0 22px rgba(56, 189, 248, 0.45);
 }
 
 body[data-index-theme="thor"] .day-portal.is-completed {
-  border-color: rgba(250, 204, 21, 0.72);
+  border-color: rgba(253, 224, 71, 0.82);
+  background: linear-gradient(160deg, rgba(28, 22, 18, 0.9), rgba(10, 14, 28, 0.96));
   box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.62),
-    0 0 24px rgba(250, 204, 21, 0.22),
-    inset 0 0 20px rgba(250, 204, 21, 0.1);
+    0 14px 36px rgba(0, 0, 0, 0.66),
+    0 0 28px rgba(250, 204, 21, 0.28),
+    inset 0 0 22px rgba(250, 204, 21, 0.12);
+}
+
+body[data-index-theme="thor"] .day-portal.is-completed .day-symbol {
+  color: #fef08a;
+  text-shadow: 0 0 14px rgba(250, 204, 21, 0.95);
 }
 
 .day-portal.is-completed .day-micro-tag {
-  background: rgba(52, 211, 153, 0.16);
-  border-color: rgba(110, 231, 183, 0.42);
-  color: #a7f3d0;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(56, 189, 248, 0.18));
+  border-color: rgba(216, 180, 254, 0.52);
+  color: #f3e8ff;
 }
 
 body[data-index-theme="thor"] .day-portal.is-completed .day-micro-tag {
-  background: rgba(250, 204, 21, 0.18);
-  border-color: rgba(253, 224, 71, 0.52);
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(245, 158, 11, 0.18));
+  border-color: rgba(253, 224, 71, 0.58);
   color: #fef08a;
 }
 
-.day-done-seal {
-  position: absolute;
-  bottom: 9px;
-  right: 10px;
-  z-index: 4;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #10b981, #059669);
-  border: 1.5px solid rgba(209, 250, 229, 0.85);
-  color: #ffffff;
-  font-size: 0.65rem;
-  font-weight: 900;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
-  pointer-events: none;
+.day-theme-frame.frame-gojo.frame-completed {
+  filter: drop-shadow(0 0 9px rgba(168, 85, 247, 0.52)) drop-shadow(0 0 4px rgba(56, 189, 248, 0.35));
 }
 
-body[data-index-theme="thor"] .day-done-seal {
-  background: linear-gradient(135deg, #f59e0b, #10b981);
-  border-color: #fef08a;
-  box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
+.day-theme-frame.frame-thor.frame-completed {
+  filter: drop-shadow(0 0 9px rgba(250, 204, 21, 0.52));
 }
 
 @media (max-width: 768px) {

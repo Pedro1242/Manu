@@ -74,49 +74,64 @@ const PORTAL_THEME_FRAMES = {
   `,
   thorCompleted: `
     <svg class="day-theme-frame frame-thor frame-completed" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Doble anillo de oro forjado asgardiano (capítulo completado) -->
-      <path class="frame-filigree" d="M 14,96 A 76,76 0 0,1 166,96 L 166,190 Q 166,207 149,207 L 31,207 Q 14,207 14,190 Z" fill="none" stroke="#fde047" stroke-width="2.2" opacity="0.92"/>
-      <path d="M 20,97 A 70,70 0 0,1 160,97 L 160,189 Q 160,201 148,201 L 32,201 Q 20,201 20,189 Z" fill="none" stroke="#34d399" stroke-width="1.15" stroke-dasharray="6 5" opacity="0.72"/>
-      <!-- Corona real luminosa en la cima -->
-      <path d="M 90,4 L 96,17 L 107,14 L 98,24 L 90,29 L 82,24 L 73,14 L 84,17 Z" fill="#fde047" opacity="0.98"/>
-      <circle cx="90" cy="18" r="2.6" fill="#34d399"/>
-      <!-- Laureles / alas doradas suaves abrazando los costados -->
-      <path d="M 11,88 Q 4,116 12,146 M 169,88 Q 176,116 168,146" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" opacity="0.86"/>
-      <circle cx="11" cy="117" r="2.5" fill="#6ee7b7"/>
-      <circle cx="169" cy="117" r="2.5" fill="#6ee7b7"/>
-      <!-- Sello forjado en la base -->
-      <path d="M 64,206 L 90,215 L 116,206 L 90,198 Z" fill="#fde047" opacity="0.28" stroke="#fde047" stroke-width="1.6"/>
-      <circle cx="90" cy="206" r="2.8" fill="#34d399"/>
+      <!-- Doble arco de oro real forjado de Asgard (capítulo completado) -->
+      <path class="frame-filigree" d="M 14,96 A 76,76 0 0,1 166,96 L 166,190 Q 166,207 149,207 L 31,207 Q 14,207 14,190 Z" fill="none" stroke="#fde047" stroke-width="2.3" opacity="0.95"/>
+      <path d="M 20,97 A 70,70 0 0,1 160,97 L 160,189 Q 160,201 148,201 L 32,201 Q 20,201 20,189 Z" fill="none" stroke="#f59e0b" stroke-width="1.25" stroke-dasharray="7 4" opacity="0.8"/>
+      <!-- Corona real asgardiana con gema de rayo en la cima -->
+      <path d="M 90,3 L 96,16 L 110,12 L 100,23 L 90,29 L 80,23 L 70,12 L 84,16 Z" fill="#fde047" opacity="0.98"/>
+      <circle cx="90" cy="18" r="3" fill="#93c5fd"/>
+      <circle cx="90" cy="18" r="1.4" fill="#ffffff"/>
+      <!-- Alas / laureles de oro forjado abrazando los costados -->
+      <path d="M 11,80 Q 3,115 11,152 M 169,80 Q 177,115 169,152" fill="none" stroke="#fde047" stroke-width="2.1" stroke-linecap="round" opacity="0.9"/>
+      <path d="M 8,104 L 15,99 L 14,109 Z M 172,104 L 165,99 L 166,109 Z" fill="#facc15" opacity="0.92"/>
+      <circle cx="11" cy="128" r="2.2" fill="#93c5fd"/>
+      <circle cx="169" cy="128" r="2.2" fill="#93c5fd"/>
+      <!-- Sello rúnico dorado en la base -->
+      <path d="M 62,206 L 90,215 L 118,206 L 90,198 Z" fill="#f59e0b" opacity="0.34" stroke="#fde047" stroke-width="1.7"/>
+      <circle cx="90" cy="206" r="2.8" fill="#fef08a"/>
     </svg>
   `,
   gojo: `
     <svg class="day-theme-frame frame-gojo" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Halo místico del Infinito -->
-      <path class="frame-filigree" d="M 16,96 A 74,74 0 0,1 164,96 L 164,190 Q 164,205 149,205 L 31,205 Q 16,205 16,190 Z" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.52"/>
-      <!-- Destellos / puntas de energía maldita en corona y hombros -->
-      <path d="M 90,9 L 92.5,19 L 99,21.5 L 92.5,24 L 90,32 L 87.5,24 L 81,21.5 L 87.5,19 Z" fill="#7dd3fc" opacity="0.92"/>
-      <circle cx="38" cy="40" r="2.3" fill="#c084fc" opacity="0.85"/>
-      <circle cx="142" cy="40" r="2.3" fill="#38bdf8" opacity="0.85"/>
-      <path d="M 12,112 Q 7,128 13,144" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" opacity="0.68"/>
-      <path d="M 168,112 Q 173,128 167,144" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round" opacity="0.68"/>
-      <path d="M 72,205 Q 90,213 108,205" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <!-- Filigrana de los Seis Ojos (disponible: Lapso Azul + Inversión Roja sin fusionar) -->
+      <path class="frame-filigree" d="M 16,96 A 74,74 0 0,1 164,96 L 164,190 Q 164,205 149,205 L 31,205 Q 16,205 16,190 Z" fill="none" stroke="#38bdf8" stroke-width="1.45" opacity="0.62"/>
+      <!-- Destello geométrico de los Seis Ojos en la cima -->
+      <path d="M 90,7 L 93,18 L 101,21 L 93,24 L 90,33 L 87,24 L 79,21 L 87,18 Z" fill="#7dd3fc" opacity="0.94"/>
+      <circle cx="90" cy="21" r="2" fill="#ffffff"/>
+      <!-- Órbitas curvas de energía maldita laterales -->
+      <path d="M 13,92 Q 5,126 14,160" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+      <path d="M 167,92 Q 175,126 166,160" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+      <!-- Esfera Lapso Azul (izquierda) y Esfera Inversión Roja (derecha) esperando fusionarse -->
+      <circle cx="24" cy="52" r="7.5" fill="#38bdf8" opacity="0.26"/>
+      <circle cx="24" cy="52" r="4.2" fill="#38bdf8" opacity="0.94"/>
+      <circle cx="24" cy="52" r="1.8" fill="#e0f2fe"/>
+      <circle cx="156" cy="52" r="7.5" fill="#f43f5e" opacity="0.26"/>
+      <circle cx="156" cy="52" r="4.2" fill="#f43f5e" opacity="0.94"/>
+      <circle cx="156" cy="52" r="1.8" fill="#ffe4e6"/>
+      <!-- Trazo inferior sereno -->
+      <path d="M 70,205 Q 90,213 110,205" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round" opacity="0.78"/>
     </svg>
   `,
   gojoCompleted: `
     <svg class="day-theme-frame frame-gojo frame-completed" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Halo continuo del Infinito sellado (pista guardada) -->
-      <path class="frame-filigree" d="M 14,96 A 76,76 0 0,1 166,96 L 166,190 Q 166,207 149,207 L 31,207 Q 14,207 14,190 Z" fill="none" stroke="#34d399" stroke-width="2" opacity="0.88"/>
-      <path d="M 20,97 A 70,70 0 0,1 160,97 L 160,189 Q 160,201 148,201 L 32,201 Q 20,201 20,189 Z" fill="none" stroke="#7dd3fc" stroke-width="1.2" opacity="0.72"/>
-      <!-- Estrella del Infinito iluminada en la corona -->
-      <path d="M 90,5 L 93.5,17 L 103,20 L 93.5,23 L 90,33 L 86.5,23 L 77,20 L 86.5,17 Z" fill="#6ee7b7" opacity="0.96"/>
-      <circle cx="36" cy="39" r="2.8" fill="#7dd3fc"/>
-      <circle cx="144" cy="39" r="2.8" fill="#6ee7b7"/>
-      <!-- Órbitas armónicas laterales -->
-      <path d="M 10,104 Q 4,128 12,152" fill="none" stroke="#6ee7b7" stroke-width="1.9" stroke-linecap="round" opacity="0.85"/>
-      <path d="M 170,104 Q 176,128 168,152" fill="none" stroke="#7dd3fc" stroke-width="1.9" stroke-linecap="round" opacity="0.85"/>
-      <!-- Sello inferior completado -->
-      <path d="M 68,206 Q 90,215 112,206" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="90" cy="208" r="2.6" fill="#fde047"/>
+      <!-- Doble anillo orbital del Vacío Inconmensurable (Técnica Imaginaria: Púrpura Vacío) -->
+      <path class="frame-filigree" d="M 14,96 A 76,76 0 0,1 166,96 L 166,190 Q 166,207 149,207 L 31,207 Q 14,207 14,190 Z" fill="none" stroke="#c084fc" stroke-width="2.15" opacity="0.94"/>
+      <path d="M 20,97 A 70,70 0 0,1 160,97 L 160,189 Q 160,201 148,201 L 32,201 Q 20,201 20,189 Z" fill="none" stroke="#38bdf8" stroke-width="1.15" stroke-dasharray="9 5" opacity="0.74"/>
+      <!-- Orbe Púrpura Vacío (Hollow Purple) fusionado en la corona -->
+      <circle cx="90" cy="18" r="13.5" fill="#a855f7" opacity="0.26"/>
+      <circle cx="90" cy="18" r="8.2" fill="#c084fc" opacity="0.92"/>
+      <circle cx="90" cy="18" r="4.1" fill="#ffffff"/>
+      <path d="M 90,1 L 92,14 L 106,18 L 92,22 L 90,35 L 88,22 L 74,18 L 88,14 Z" fill="#f5d0fe" opacity="0.92"/>
+      <!-- Órbitas de energía maldita y chispas violeta-cian abrazando el óvalo -->
+      <path d="M 10,82 Q 2,126 11,168" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" opacity="0.88"/>
+      <path d="M 170,82 Q 178,126 169,168" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.86"/>
+      <circle cx="29" cy="44" r="2.8" fill="#d8b4fe"/>
+      <circle cx="151" cy="44" r="2.8" fill="#7dd3fc"/>
+      <circle cx="10" cy="126" r="2.5" fill="#f0abfc"/>
+      <circle cx="170" cy="126" r="2.5" fill="#7dd3fc"/>
+      <!-- Sello del Infinito (∞) luminoso en la base -->
+      <path d="M 74,206 C 74,201 82,201 90,206 C 98,211 106,211 106,206 C 106,201 98,201 90,206 C 82,211 74,211 74,206 Z" fill="none" stroke="#e9d5ff" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="90" cy="206" r="2" fill="#38bdf8"/>
     </svg>
   `
 };
@@ -163,17 +178,8 @@ window.refreshCalendarThemeFrames = function (themeId) {
     const old = portal.querySelector('.day-theme-frame');
     if (old) old.remove();
     portal.insertAdjacentHTML('afterbegin', getPortalFrameHtml(id, isCompleted));
-
     const existingSeal = portal.querySelector('.day-done-seal');
-    if (isCompleted && !existingSeal) {
-      const seal = document.createElement('span');
-      seal.className = 'day-done-seal';
-      seal.title = 'Pista guardada en tu cuento ✨';
-      seal.textContent = '✓';
-      portal.appendChild(seal);
-    } else if (!isCompleted && existingSeal) {
-      existingSeal.remove();
-    }
+    if (existingSeal) existingSeal.remove();
   });
 };
 
@@ -367,9 +373,6 @@ function configurePortal(portal, item) {
     const microTag = !locked && dayId && DAY_MICRO_TAGS[dayId]
       ? `<span class="day-micro-tag">${DAY_MICRO_TAGS[dayId]}</span>`
       : '';
-    const doneSeal = isCompleted
-      ? '<span class="day-done-seal" title="Pista guardada en tu cuento ✨">✓</span>'
-      : '';
     portal.innerHTML = `
       ${frameHtml}
       ${isToday ? '<span class="day-today-pill">✨ Hoy</span>' : ''}
@@ -377,7 +380,6 @@ function configurePortal(portal, item) {
       <span class="day-number">${item.day}</span>
       <span class="day-label">${locked ? 'Sellado' : item.month}</span>
       ${microTag}
-      ${doneSeal}
     `;
   }
 
