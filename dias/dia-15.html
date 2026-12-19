@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=3" />
   <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
   <script src="../js/auth-gate.js?v=7"></script>
   <link rel="stylesheet" href="../css/animations.css" />
@@ -463,6 +463,21 @@
       max-height: 360px;
       display: block;
       background: #000;
+    }
+
+    .spn-clip-yt-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .spn-clip-yt-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .spn-clip-placeholder {
@@ -979,7 +994,7 @@
       height: auto;
       aspect-ratio: 680 / 340;
       cursor: crosshair;
-      touch-action: pan-y;
+      touch-action: none;
     }
 
     .salt-overlay {
@@ -1171,6 +1186,16 @@
       gap: 6px;
     }
 
+    .spn-action-btn,
+    .spn-mode-btn,
+    .spn-hint-btn,
+    .spn-submit-btn,
+    .cassette-btn,
+    .impala-chip,
+    .bestiary-opt-btn {
+      touch-action: manipulation;
+    }
+
     @media (max-width: 760px) {
       .spn-mode-tabs { grid-template-columns: repeat(2, 1fr); }
       .spn-achievements-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1180,6 +1205,12 @@
       .spn-section-card { padding: 18px 12px 22px; }
       .spn-search-row { flex-direction: column; }
       .spn-submit-btn { padding: 12px 16px; }
+    }
+
+    @media (max-width: 600px) {
+      .top-return-bar {
+        padding-left: 52px;
+      }
     }
   </style>
 </head>
@@ -1196,7 +1227,7 @@
     </div>
   </button>
 
-  <div class="spn-bg-photo" id="spnBgPhoto" aria-hidden="true"></div>
+  <div class="spn-bg-photo spn-bg-backdrop" id="spnBgPhoto" aria-hidden="true"></div>
   <div class="spn-bg-vignette" aria-hidden="true"></div>
   <canvas id="cursedCanvas"></canvas>
 
@@ -1217,7 +1248,7 @@
   </div>
 
   <!-- MODAL REPRODUCTOR DE ESCENAS DE 30s -->
-  <div class="spn-clip-modal-backdrop" id="spnClipModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="spn-clip-modal-backdrop" id="spnClipModal" data-no-gojo="1" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="spn-clip-modal-box">
       <span class="spn-mode-eyebrow" id="clipModalEpisode">Archivo VHS • Búnker Winchester</span>
       <h3 class="spn-arena-title" id="clipModalTitle" style="font-size:1.25rem; margin-bottom:4px;"></h3>
@@ -1291,7 +1322,7 @@
     </section>
 
     <!-- ACTIVIDAD 01: SUPERNATURALDLE -->
-    <section class="spn-section-card" id="secDle">
+    <section class="spn-section-card" id="secDle" data-no-gojo="1">
       <div class="spn-arena-header">
         <span class="spn-mode-eyebrow" id="arenaEyebrow">Actividad 01 • Supernaturaldle • Clásico</span>
         <h2 class="spn-arena-title" id="arenaTitle">Adivina el Personaje de Supernatural</h2>
@@ -1383,7 +1414,7 @@
     </section>
 
     <!-- ACTIVIDAD 02: ROCKOLA DEL IMPALA 1967 -->
-    <section class="spn-section-card" id="secImpala">
+    <section class="spn-section-card" id="secImpala" data-no-gojo="1">
       <div class="spn-arena-header">
         <span class="spn-mode-eyebrow">Actividad 02 • Chevrolet Impala 1967</span>
         <h2 class="spn-arena-title">Rockola de Baby: «Driver Picks the Music»</h2>
@@ -1434,7 +1465,7 @@
     </section>
 
     <!-- ACTIVIDAD 03: CÍRCULO DE SAL & CAZA DE ESPECTROS -->
-    <section class="spn-section-card blood-border" id="secSalt">
+    <section class="spn-section-card blood-border" id="secSalt" data-no-gojo="1">
       <div class="spn-arena-header">
         <span class="spn-mode-eyebrow blood">Actividad 03 • Minijuego Arcade</span>
         <h2 class="spn-arena-title">Defiende el Círculo de Sal</h2>
@@ -1462,7 +1493,7 @@
     </section>
 
     <!-- ACTIVIDAD 04: DETECTOR EMF NIVEL 5 -->
-    <section class="spn-section-card grace-border" id="secEmf">
+    <section class="spn-section-card grace-border" id="secEmf" data-no-gojo="1">
       <div class="spn-arena-header">
         <span class="spn-mode-eyebrow grace">Actividad 04 • Radar del Búnker</span>
         <h2 class="spn-arena-title">Detector EMF Nivel 5</h2>
@@ -1506,7 +1537,7 @@
     </section>
 
     <!-- ACTIVIDAD 05: DIARIO DE JOHN WINCHESTER (BESTIARIO) -->
-    <section class="spn-section-card" id="secBestiary">
+    <section class="spn-section-card" id="secBestiary" data-no-gojo="1">
       <div class="spn-arena-header">
         <span class="spn-mode-eyebrow">Actividad 05 • Expedientes de Caza</span>
         <h2 class="spn-arena-title">Diario de John Winchester: Bestiario</h2>
@@ -1541,6 +1572,7 @@
   </main>
 
   <script defer src="../js/particles.js?v=4"></script>
+  <script defer src="../js/index-themes.js?v=9"></script>
   <script defer src="../js/story-vault.js?v=3"></script>
   <script defer src="../js/coupons-panel.js?v=3"></script>
 
@@ -1591,6 +1623,7 @@
         {
           id: 'clip-01-carry-on',
           file: 'clip-01-carry-on.mp4',
+          youtubeId: '',
           icon: '🚗',
           title: 'The Road So Far',
           episode: 'Himno de Temporada • Carry On Wayward Son',
@@ -1600,6 +1633,7 @@
         {
           id: 'clip-02-eye-of-tiger',
           file: 'clip-02-eye-of-tiger.mp4',
+          youtubeId: '',
           icon: '🎸',
           title: 'Dean: Eye of the Tiger',
           episode: 'T4E06 • Yellow Fever (Dentro del Impala)',
@@ -1609,6 +1643,7 @@
         {
           id: 'clip-03-hey-assbutt',
           file: 'clip-03-hey-assbutt.mp4',
+          youtubeId: '',
           icon: '🪽',
           title: 'Castiel: «Hey, Assbutt!»',
           episode: 'T5E22 • Swan Song / Entrada de Castiel',
@@ -1618,6 +1653,7 @@
         {
           id: 'clip-04-pudding-tuesday',
           file: 'clip-04-pudding-tuesday.mp4',
+          youtubeId: '',
           icon: '🍮',
           title: '¡Pudding! / Martes otra vez',
           episode: 'T3E11 Mystery Spot / T5E11 Sam, Interrupted',
@@ -1627,6 +1663,7 @@
         {
           id: 'clip-05-family-business',
           file: 'clip-05-family-business.mp4',
+          youtubeId: '',
           icon: '🔥',
           title: 'The Family Business',
           episode: 'Momento Icónico Winchester',
@@ -1774,6 +1811,8 @@
       }
 
       function startDayMusic(e) {
+        if (document.body.classList.contains('auth-locked')) return;
+        if (e && e.target && e.target.closest && e.target.closest('#manuAuthPortal')) return;
         if (e && audioToggle.contains(e.target)) return;
         if (isBgPlaying || userPausedBg || !impalaAudioPlayer.paused) return;
         wantBgPlay = true;
@@ -1784,8 +1823,8 @@
         }).catch(() => {});
       }
 
+      document.addEventListener('pointerdown', startDayMusic, { passive: true });
       document.addEventListener('click', startDayMusic);
-      document.addEventListener('touchstart', startDayMusic, { passive: true });
 
       audioToggle.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1849,15 +1888,21 @@
           o.stop(now + 0.12);
         } else if (type === 'beep') {
           const o = ctx.createOscillator();
+          const f = ctx.createBiquadFilter();
           const g = ctx.createGain();
-          o.type = 'square';
-          o.frequency.setValueAtTime(420 * pitch, now);
-          g.gain.setValueAtTime(0.04, now);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
-          o.connect(g);
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(520 * pitch, now);
+          f.type = 'bandpass';
+          f.frequency.setValueAtTime(780 * pitch, now);
+          f.Q.setValueAtTime(2.5, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.055, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+          o.connect(f);
+          f.connect(g);
           g.connect(ctx.destination);
           o.start(now);
-          o.stop(now + 0.055);
+          o.stop(now + 0.07);
         } else if (type === 'miss') {
           const o = ctx.createOscillator();
           const g = ctx.createGain();
@@ -1977,6 +2022,8 @@
       function closeClipModal() {
         const activeVid = clipModalBody.querySelector('video');
         if (activeVid) activeVid.pause();
+        const activeIframe = clipModalBody.querySelector('iframe');
+        if (activeIframe) clipModalBody.innerHTML = '';
         clipModal.classList.remove('open');
         clipModal.setAttribute('aria-hidden', 'true');
       }
@@ -2006,6 +2053,18 @@
             <video controls playsinline autoplay>
               <source src="${url}" type="video/mp4" />
             </video>
+          `;
+        } else if (clip.youtubeId) {
+          pauseAllBackgroundMusic();
+          clipModalBody.innerHTML = `
+            <div class="spn-clip-yt-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/${clip.youtubeId}?rel=0&modestbranding=1&autoplay=1"
+                title="${clip.title}"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
           `;
         } else {
           clipModalBody.innerHTML = `
@@ -2373,6 +2432,14 @@
           if (window.emitCursedWave) window.emitCursedWave(window.innerWidth / 2, window.innerHeight * 0.45, 32);
           grantAchievement('ach-dle-win');
           if (MODES.every((m) => state.modes[m].dailySolved)) grantAchievement('ach-dle-all4');
+          if (typeof window.saveGameResult === 'function') {
+            window.saveGameResult(
+              'Día 15',
+              `Supernaturaldle (${currentMode})`,
+              `${modeState.guesses.length} ${modeState.guesses.length === 1 ? 'intento' : 'intentos'}`,
+              `Personaje: ${targetChar.name}${modeState.isInfinite ? ' • Modo Infinito' : ' • Reto del día'}`
+            );
+          }
           const firstTimeClip = !state.unlockedClips.includes('clip-01-carry-on');
           unlockClip('clip-01-carry-on', firstTimeClip);
         } else {
@@ -2455,14 +2522,14 @@
         notes.forEach((freq, i) => {
           const o = ctx.createOscillator();
           const g = ctx.createGain();
-          o.type = 'sawtooth';
+          o.type = 'triangle';
           const filter = ctx.createBiquadFilter();
           filter.type = 'lowpass';
-          filter.frequency.value = 1200;
+          filter.frequency.value = 920;
           o.frequency.setValueAtTime(freq, now + i * 0.16);
           g.gain.setValueAtTime(0.0001, now + i * 0.16);
-          g.gain.linearRampToValueAtTime(0.09, now + i * 0.16 + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.22);
+          g.gain.linearRampToValueAtTime(0.085, now + i * 0.16 + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.25);
           o.connect(filter);
           filter.connect(g);
           g.connect(ctx.destination);
@@ -2529,6 +2596,10 @@
         persistState();
         playSfx('win');
         grantAchievement('ach-impala');
+        if (typeof window.saveGameResult === 'function') {
+          const track = IMPALA_CASSETTES.find((c) => c.id === state.impala.cassette) || IMPALA_CASSETTES[0];
+          window.saveGameResult('Día 15', 'Rockola Impala 67', track.title, `${state.impala.seat} • ${state.impala.snack}`);
+        }
         unlockClip('clip-02-eye-of-tiger', true);
       });
 
@@ -2625,6 +2696,9 @@
                 saltStartBtn.textContent = '🔄 Jugar otra vez';
                 saltOverlay.classList.remove('hidden');
                 grantAchievement('ach-salt');
+                if (typeof window.saveGameResult === 'function') {
+                  window.saveGameResult('Día 15', 'Círculo de Sal', `Victoria ${SALT_GOAL}/${SALT_GOAL}`, `Escudo restante: ${saltShield}/3`);
+                }
                 unlockClip('clip-03-hey-assbutt', true);
               }
             }
@@ -2838,6 +2912,9 @@
           updateEmfReading(emfCursor.x, emfCursor.y);
           if (state.emfFoundIds.length >= EMF_TARGETS.length) {
             grantAchievement('ach-emf');
+            if (typeof window.saveGameResult === 'function') {
+              window.saveGameResult('Día 15', 'Detector EMF Nivel 5', '5 / 5 reliquias', 'Todas las anomalías del Búnker capturadas');
+            }
             unlockClip('clip-04-pudding-tuesday', true);
           }
         } else if (!silentIfMiss) {
@@ -2957,6 +3034,9 @@
         } else {
           state.bestiaryBest = Math.max(state.bestiaryBest, bestScore);
           persistState();
+          if (typeof window.saveGameResult === 'function') {
+            window.saveGameResult('Día 15', 'Diario de John (Bestiario)', `${bestScore} / ${BESTIARY_CASES.length} aciertos`, bestScore >= 4 ? 'Clip 05 desbloqueado' : 'Intento registrado');
+          }
           if (bestScore >= 4) {
             playSfx('win');
             bestiaryFeedback.textContent = `🔥 ¡Excelente! ${bestScore}/5 casos resueltos. ¡Clip 05 desbloqueado!`;
@@ -2979,16 +3059,16 @@
         if (!isPreviewMode) return;
         const host = document.getElementById('spnDevGuideHost');
         const loadedImgs = SPN_CHARACTERS.filter((c) => Boolean(resolvedPortraitUrls.get(c.id))).length;
-        const loadedClips = SCENE_CLIPS.filter((c) => Boolean(resolvedClipUrls.get(c.id))).length;
+        const loadedClips = SCENE_CLIPS.filter((c) => Boolean(resolvedClipUrls.get(c.id) || c.youtubeId)).length;
 
         host.innerHTML = `
           <details class="spn-dev-guide">
-            <summary>🛠️ Guía de archivos para Pedro (solo ?preview=1) — Retratos: ${loadedImgs}/${SPN_CHARACTERS.length} • Clips 30s: ${loadedClips}/${SCENE_CLIPS.length}</summary>
+            <summary>🛠️ Guía de archivos para Pedro (Modo Dev) — Retratos: ${loadedImgs}/${SPN_CHARACTERS.length} • Clips 30s: ${loadedClips}/${SCENE_CLIPS.length}</summary>
             <p style="margin-top:8px;">
               <strong>1) Clips de 30s (MP4)</strong> en <code>assets/video/spn/</code>:
             </p>
             <div class="spn-dev-grid">
-              ${SCENE_CLIPS.map((c) => `<div class="spn-dev-item"><span>${c.file}</span><span>${resolvedClipUrls.get(c.id) ? '✅' : '⏳'}</span></div>`).join('')}
+              ${SCENE_CLIPS.map((c) => `<div class="spn-dev-item"><span>${c.file}</span><span>${resolvedClipUrls.get(c.id) ? '✅ MP4' : (c.youtubeId ? '✅ YT' : '⏳')}</span></div>`).join('')}
             </div>
             <p style="margin-top:10px;">
               <strong>2) Canciones Rockola (MP3 opcionales)</strong> en <code>assets/audio/spn/</code>:
