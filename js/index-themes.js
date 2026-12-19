@@ -460,6 +460,11 @@ window.INDEX_THEMES = [
             <button type="button" class="theme-surprise-btn" id="themeSurpriseBtn">⚡ Sorpréndeme</button>
           </div>
           <div class="theme-selector-grid" id="themeSelectorGrid"></div>
+          <div class="theme-modal-footer-wish">
+            <button type="button" class="theme-suggest-btn" id="themeSuggestCharBtn">
+              ✨ ¿Qué otro personaje te gustaría ver aquí?
+            </button>
+          </div>
         </div>
       `;
       document.body.appendChild(modal);
@@ -487,6 +492,16 @@ window.INDEX_THEMES = [
         try { localStorage.setItem(LAST_KEY, pick.id); } catch {}
         applyTheme(pick, { switchAudioNow: true });
       });
+
+      const suggestBtn = modal.querySelector('#themeSuggestCharBtn');
+      if (suggestBtn) {
+        suggestBtn.addEventListener('click', () => {
+          closeModal();
+          if (typeof window.openCharacterWishModal === 'function') {
+            window.openCharacterWishModal(true);
+          }
+        });
+      }
     }
   }
 

@@ -13,7 +13,33 @@ let isPlaying = false;
 let userPaused = false;
 let playlistConfigured = false;
 let pendingAutoPlay = false;
+let consecutiveErrors = 0;
 const TARGET_VOLUME = 0.8;
+const LAST_TRACK_KEY = 'manu_last_index_track_map_v1';
+
+function pickRandomStartTrack(tracks) {
+  if (!Array.isArray(tracks) || tracks.length <= 1) return 0;
+  const key = tracks.join('|');
+  let lastIdx = -1;
+  try {
+    const map = JSON.parse(localStorage.getItem(LAST_TRACK_KEY) || '{}');
+    if (typeof map[key] === 'number') lastIdx = map[key];
+  } catch {}
+
+  const candidates = tracks
+    .map((_, i) => i)
+    .filter((i) => i !== lastIdx);
+  const pool = candidates.length > 0 ? candidates : tracks.map((_, i) => i);
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+  try {
+    const map = JSON.parse(localStorage.getItem(LAST_TRACK_KEY) || '{}');
+    map[key] = chosen;
+    localStorage.setItem(LAST_TRACK_KEY, JSON.stringify(map));
+  } catch {}
+
+  return chosen;
+}
 
 function isAuthLocked() {
   if (document.documentElement.classList.contains('auth-locked')) return true;
@@ -93,13 +119,15 @@ bgMusic.addEventListener('error', () => {
   if (isAuthLocked() || !bgMusic.getAttribute('src')) return;
   const failed = playlist[currentTrack];
   console.warn('No se encontró la pista:', failed);
-  if (currentTrack + 1 < playlist.length) {
-    currentTrack += 1;
+  consecutiveErrors += 1;
+  if (playlist.length > 1 && consecutiveErrors < playlist.length) {
+    currentTrack = (currentTrack + 1) % playlist.length;
     bgMusic.src = playlist[currentTrack];
     if (!userPaused) bgMusic.play().catch(() => {});
   } else if (failed !== DEFAULT_FALLBACK_TRACK) {
     playlist = [DEFAULT_FALLBACK_TRACK];
     currentTrack = 0;
+    consecutiveErrors = 0;
     bgMusic.src = DEFAULT_FALLBACK_TRACK;
     if (!userPaused) bgMusic.play().catch(() => {});
   } else {
@@ -108,15 +136,25 @@ bgMusic.addEventListener('error', () => {
   }
 });
 
+bgMusic.addEventListener('playing', () => {
+  consecutiveErrors = 0;
+});
+
 // Permite que js/index-themes.js cambie la banda sonora según el personaje activo
 window.setIndexPlaylist = function (newTracks, switchNow = false) {
   if (!Array.isArray(newTracks) || newTracks.length === 0) return;
-  const firstTrack = newTracks[0];
+  const incomingKey = newTracks.join('|');
+  const currentKey = playlist.join('|');
   const currentSrcAttr = bgMusic.getAttribute('src') || '';
-  const sameTrackLoaded = playlistConfigured && playlist[0] === firstTrack && currentSrcAttr === firstTrack;
+  const samePlaylistLoaded = playlistConfigured && currentKey === incomingKey && Boolean(currentSrcAttr);
+
+  if (samePlaylistLoaded && !switchNow) {
+    return;
+  }
 
   playlist = [...newTracks];
-  currentTrack = 0;
+  currentTrack = pickRandomStartTrack(playlist);
+  consecutiveErrors = 0;
   playlistConfigured = true;
 
   if (isAuthLocked()) {
@@ -125,20 +163,18 @@ window.setIndexPlaylist = function (newTracks, switchNow = false) {
     return;
   }
 
-  if (!sameTrackLoaded || switchNow) {
-    const shouldPlay = isPlaying || switchNow || pendingAutoPlay;
-    bgMusic.src = playlist[0];
-    bgMusic.load();
-    if (shouldPlay && !userPaused) {
-      bgMusic.play()
-        .then(() => {
-          pendingAutoPlay = false;
-          fadeInAudio();
-          updateAudioUI(true);
-          removeUnlockListeners();
-        })
-        .catch(() => updateAudioUI(false));
-    }
+  const shouldPlay = isPlaying || switchNow || pendingAutoPlay;
+  bgMusic.src = playlist[currentTrack] || DEFAULT_FALLBACK_TRACK;
+  bgMusic.load();
+  if (shouldPlay && !userPaused) {
+    bgMusic.play()
+      .then(() => {
+        pendingAutoPlay = false;
+        fadeInAudio();
+        updateAudioUI(true);
+        removeUnlockListeners();
+      })
+      .catch(() => updateAudioUI(false));
   }
 };
 
