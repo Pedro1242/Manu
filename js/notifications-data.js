@@ -53,6 +53,15 @@ window.CALENDAR_NOTIFICATIONS = [
     highlightDay: '20'
   },
   {
+    id: 'notif-2026-12-20-dia15-mejora',
+    category: 'mejora',
+    title: '¡Ya se ve clarito el Día 15 de Supernatural! 🔍🔥',
+    message: 'Gracias por avisarme, Manu 💛 Ya afiné el juego de personajes para que el retrato del Expediente se distinga desde el primer intento con pistas desde el inicio, la tabla en celular sea más cómoda de recorrer, el Círculo de Sal tenga más espacio para jugar con el dedo y todos los juegos aparezcan al instante al bajar.',
+    link: 'dias/dia-15.html',
+    linkText: 'Probar el Día 15 ahora →',
+    highlightDay: '15'
+  },
+  {
     id: 'notif-2026-12-19-fluidez-arcos',
     category: 'mejora',
     title: 'Tu calendario ahora se siente más fluido y mágico 🟣⚡',
