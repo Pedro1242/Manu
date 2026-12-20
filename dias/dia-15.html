@@ -746,10 +746,10 @@
       max-height: 270px;
       overflow-y: auto;
       border-radius: 16px;
-      background: rgba(12, 12, 22, 0.98);
-      border: 1.5px solid rgba(245, 158, 11, 0.42);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85);
-      z-index: 40;
+      background: #0c0c16;
+      border: 1.5px solid rgba(245, 158, 11, 0.48);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.92);
+      z-index: 60;
       display: none;
     }
 
@@ -807,8 +807,39 @@
     .spn-dot.yellow { background: #d97706; }
     .spn-dot.red { background: #b91c1c; }
 
-    .spn-board-scroll { width: 100%; overflow-x: auto; padding-bottom: 6px; }
+    .spn-scroll-hint {
+      display: none;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin: 0 auto 10px;
+      width: fit-content;
+    }
+
+    .spn-empty-hint {
+      text-align: center;
+      padding: 16px 10px;
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      position: sticky;
+      left: 0;
+      max-width: calc(100vw - 56px);
+    }
+
+    .spn-board-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
     .spn-board-grid { min-width: 680px; display: flex; flex-direction: column; gap: 8px; }
+
+    @media (max-width: 720px) {
+      .spn-scroll-hint.visible { display: block; }
+      .spn-board-grid { min-width: 560px; }
+      .spn-cell { min-height: 68px; padding: 6px 5px; font-size: 0.72rem; }
+      .spn-cell-portrait { width: 38px; height: 38px; }
+    }
 
     .spn-grid-head,
     .spn-guess-row {
@@ -1038,6 +1069,12 @@
       aspect-ratio: 680 / 340;
       cursor: crosshair;
       touch-action: none;
+    }
+
+    @media (max-width: 640px) {
+      .salt-canvas-wrap canvas {
+        aspect-ratio: 480 / 360;
+      }
     }
 
     .salt-overlay {
@@ -1422,6 +1459,8 @@
         <span class="spn-legend-item">▲ Temporada mayor • ▼ Temporada menor</span>
       </div>
 
+      <div class="spn-scroll-hint" id="spnScrollHint">← Desliza la tabla para ver los 6 atributos →</div>
+
       <div class="spn-board-scroll" id="spnClassicWrap">
         <div class="spn-board-grid">
           <div class="spn-grid-head">
@@ -1462,7 +1501,7 @@
         <span class="spn-mode-eyebrow">Actividad 02 • Chevrolet Impala 1967</span>
         <h2 class="spn-arena-title">Rockola de Baby: «Driver Picks the Music»</h2>
         <p class="spn-arena-desc">
-          Elige un casete clásico de la guantera de Dean y arma tu plan de carretera para desbloquear el <strong>Clip 02</strong> (*Eye of the Tiger*).
+          Elige un casete clásico de la guantera de Dean y arma tu plan de carretera para desbloquear el <strong>Clip 02</strong> (<em>Eye of the Tiger</em>).
         </p>
       </div>
 
@@ -1616,7 +1655,7 @@
 
   <script defer src="../js/particles.js?v=6"></script>
   <script defer src="../js/index-themes.js?v=10"></script>
-  <script defer src="../js/story-vault.js?v=5"></script>
+  <script defer src="../js/story-vault.js?v=6"></script>
   <script defer src="../js/coupons-panel.js?v=4"></script>
 
   <script>
@@ -1834,7 +1873,6 @@
         }
       });
       dayBgMusic.src = AUDIO_TRACKS[0];
-      dayBgMusic.load();
 
       function pauseAllBackgroundMusic() {
         if (isBgPlaying) {
@@ -2324,23 +2362,36 @@
           `;
         } else if (currentMode === 'image') {
           const url = resolvedPortraitUrls.get(targetChar.id);
-          const blurPx = modeState.won ? 0 : Math.max(2, 18 - misses * 4);
-          const bright = modeState.won ? 1 : Math.min(0.95, 0.45 + misses * 0.12);
+          const blurPx = modeState.won ? 0 : Math.max(1.5, Math.round((10 - misses * 2.2) * 10) / 10);
+          const bright = modeState.won ? 1 : Math.min(1, +(0.86 + misses * 0.04).toFixed(2));
+          const clues = [
+            `Especie: ${targetChar.species}`,
+            misses >= 1 || modeState.won ? `Debut: T${targetChar.firstSeason}` : 'Debut: tras 1 intento',
+            misses >= 2 || modeState.won ? `Bando: ${targetChar.affiliations[0]}` : 'Bando: tras 2 intentos'
+          ];
           if (url) {
             promptStage.innerHTML = `
-              <div class="spn-silhouette-frame">
-                <img src="${url}" alt="Retrato" style="filter: blur(${blurPx}px) brightness(${bright}); transform: scale(${modeState.won ? 1 : 1.08});" loading="lazy" decoding="async" />
+              <div class="spn-silhouette-frame" id="spnSilhouetteFrame">
+                <img src="${url}" alt="Retrato clasificado" style="filter: blur(${blurPx}px) brightness(${bright}) contrast(1.06); transform: scale(${modeState.won ? 1 : 1.05});" decoding="async" />
               </div>
-              <p class="spn-prompt-meta">${modeState.won ? `Retrato revelado: <strong>${targetChar.name}</strong>` : `Desenfoque: ${blurPx}px — cada intento aclara la imagen.`}</p>
+              <div class="spn-dossier-clues">${clues.map((c) => `<span class="spn-dossier-chip">${c}</span>`).join('')}</div>
+              <p class="spn-prompt-meta" style="margin-top:8px;">${modeState.won ? `Retrato revelado: <strong>${targetChar.name}</strong>` : 'Cada intento aclara más la foto y desbloquea pistas del expediente.'}</p>
             `;
+            const imgEl = promptStage.querySelector('#spnSilhouetteFrame img');
+            if (imgEl) {
+              imgEl.addEventListener('error', () => {
+                const frame = promptStage.querySelector('#spnSilhouetteFrame');
+                if (frame) {
+                  frame.innerHTML = `
+                    <div class="spn-dossier-fallback">
+                      <span class="spn-dossier-icon">${targetChar.emoji}</span>
+                      <span class="spn-dossier-tag">${modeState.won ? targetChar.name : 'Expediente Clasificado'}</span>
+                    </div>
+                  `;
+                }
+              }, { once: true });
+            }
           } else {
-            const clues = [
-              `Especie: ${targetChar.species}`,
-              misses >= 1 || modeState.won ? `Debut: T${targetChar.firstSeason}` : 'Debut: ???',
-              misses >= 2 || modeState.won ? `Bando: ${targetChar.affiliations[0]}` : 'Bando: ???',
-              misses >= 3 || modeState.won ? `Género: ${targetChar.gender}` : 'Género: ???',
-              misses >= 4 || modeState.won ? `Arma: ${targetChar.weapon}` : 'Arma: ???'
-            ];
             promptStage.innerHTML = `
               <div class="spn-silhouette-frame" style="border-color:${targetChar.accent}88;">
                 <div class="spn-dossier-fallback">
@@ -2422,12 +2473,14 @@
         renderHints(modeState, targetChar);
 
         const reversed = [...modeState.guesses].reverse();
+        const scrollHintEl = document.getElementById('spnScrollHint');
         if (currentMode === 'classic') {
           legendRow.style.display = 'flex';
           classicWrap.style.display = 'block';
           simpleRows.style.display = 'none';
+          if (scrollHintEl) scrollHintEl.classList.toggle('visible', reversed.length > 0);
           classicRows.innerHTML = reversed.length === 0
-            ? `<div style="text-align:center; padding:16px; color:#94a3b8; font-size:0.84rem;">Escribe un nombre arriba para iniciar la cacería 🔥</div>`
+            ? `<div class="spn-empty-hint">Escribe un nombre arriba para iniciar la cacería 🔥</div>`
             : reversed.map((gid) => {
                 const g = getCharById(gid);
                 const ev = evaluateClassicGuess(g, targetChar);
@@ -2446,6 +2499,7 @@
         } else {
           legendRow.style.display = 'none';
           classicWrap.style.display = 'none';
+          if (scrollHintEl) scrollHintEl.classList.remove('visible');
           simpleRows.style.display = 'flex';
           simpleRows.innerHTML = reversed.map((gid) => {
             const g = getCharById(gid);
@@ -2685,8 +2739,9 @@
       // 8. ACTIVIDAD 03: CÍRCULO DE SAL (CANVAS ARCADE)
       // =========================================================================
       const saltCanvas = document.getElementById('saltGameCanvas');
-      const SALT_W = 680;
-      const SALT_H = 340;
+      const isCompactSalt = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+      const SALT_W = isCompactSalt ? 480 : 680;
+      const SALT_H = isCompactSalt ? 360 : 340;
       const DPR = Math.min(window.devicePixelRatio || 1, 2);
       saltCanvas.width = SALT_W * DPR;
       saltCanvas.height = SALT_H * DPR;
@@ -2730,12 +2785,13 @@
 
       function spawnSaltEntity() {
         const angle = Math.random() * Math.PI * 2;
-        const dist = 360;
+        const rx = SALT_W / 2 + 24;
+        const ry = SALT_H / 2 + 24;
         const isGrace = Math.random() < 0.16;
         saltEntities.push({
-          x: SALT_W / 2 + Math.cos(angle) * dist,
-          y: SALT_H / 2 + Math.sin(angle) * (dist * 0.55),
-          r: isGrace ? 18 : 22,
+          x: SALT_W / 2 + Math.cos(angle) * rx,
+          y: SALT_H / 2 + Math.sin(angle) * ry,
+          r: isGrace ? 20 : 24,
           speed: isGrace ? 72 : 68 + Math.random() * 44,
           isGrace,
           emoji: isGrace ? '🪽' : (Math.random() < 0.5 ? '👻' : '😈')
@@ -2750,7 +2806,7 @@
 
         for (let i = saltEntities.length - 1; i >= 0; i--) {
           const en = saltEntities[i];
-          if (Math.hypot(mx - en.x, my - en.y) <= en.r + 14) {
+          if (Math.hypot(mx - en.x, my - en.y) <= en.r + 22) {
             for (let k = 0; k < 12; k++) {
               const a = (Math.PI * 2 * k) / 12;
               saltSparks.push({ x: en.x, y: en.y, vx: Math.cos(a) * 110, vy: Math.sin(a) * 110, alpha: 1, color: en.isGrace ? '#38bdf8' : '#fde68a' });

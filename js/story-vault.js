@@ -574,28 +574,66 @@ initDailyQuestionBox();
   if (prefersReduced || !('IntersectionObserver' in window)) return;
 
   const setupReveal = () => {
-    const candidates = document.querySelectorAll(
+    const candidates = Array.from(document.querySelectorAll(
       '.day-wrapper > section, .day-wrapper > .daily-letter-card, .day-wrapper > .story-prompt-card, #dailyQuestionBox'
-    );
+    )).filter((el) => !el.classList.contains('journey-step'));
     if (!candidates.length) return;
+
+    const revealEl = (el, ioRef) => {
+      el.classList.add('is-revealed');
+      if (ioRef) ioRef.unobserve(el);
+    };
+
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          io.unobserve(entry.target);
+          revealEl(entry.target, io);
         }
       });
-    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+    }, { threshold: 0, rootMargin: '160px 0px 160px 0px' });
+
+    const revealInOrAboveView = () => {
+      const vh = window.innerHeight || 800;
+      candidates.forEach((el) => {
+        if (el.classList.contains('is-revealed')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh + 160) {
+          revealEl(el, io);
+        }
+      });
+    };
 
     const vh = window.innerHeight || 800;
     candidates.forEach((el) => {
-      if (el.classList.contains('journey-step')) return;
       const rect = el.getBoundingClientRect();
-      if (rect.top > vh * 0.92) {
+      if (rect.top > vh * 0.95) {
         el.classList.add('manu-reveal');
         io.observe(el);
       }
     });
+
+    // Si la página abrió tras auth-gate o se salta por ancla (#sec...), garantizar que nada quede oculto
+    window.addEventListener('hashchange', () => setTimeout(revealInOrAboveView, 80), { passive: true });
+    let scrollTick = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        revealInOrAboveView();
+      });
+    }, { passive: true });
+
+    if (document.documentElement.classList.contains('auth-locked') && 'MutationObserver' in window) {
+      const mo = new MutationObserver(() => {
+        if (!document.documentElement.classList.contains('auth-locked')) {
+          mo.disconnect();
+          setTimeout(revealInOrAboveView, 120);
+        }
+      });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+    setTimeout(revealInOrAboveView, 900);
   };
 
   if (document.readyState === 'loading') {
