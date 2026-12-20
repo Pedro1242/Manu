@@ -721,6 +721,7 @@
 
     .d24-prose p {
       margin: 0 0 14px;
+      display: flow-root;
     }
 
     .d24-prose p:last-child {
@@ -1653,7 +1654,7 @@
           <div class="podcast-info">
             <div class="podcast-meta">
               <span class="podcast-title" id="d24PodTitle">
-                🎙️ Mensaje de Navidad • Cierre del Calendario
+                <span id="d24PodTitleText">🎙️ Mensaje de Navidad • Cierre del Calendario</span>
                 <span class="d24-pod-bars" id="d24PodBars" aria-hidden="true">
                   <span></span><span></span><span></span><span></span>
                 </span>
@@ -2118,6 +2119,9 @@
       }
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden && !starRafId) starRafId = requestAnimationFrame(renderStarfield);
+        if (!document.hidden && typeof constVisible !== 'undefined' && constVisible && typeof constRaf !== 'undefined' && !constRaf && typeof renderConstellation === 'function') {
+          constRaf = requestAnimationFrame(renderConstellation);
+        }
       });
       starRafId = requestAnimationFrame(renderStarfield);
 
@@ -2161,28 +2165,23 @@
 
       answersMap = loadLocalAnswers();
 
-      function clueSpan(key) {
+      function clueSpan(key, opts = {}) {
         const meta = CLUE_BY_KEY[key] || { num: 0, day: 'Diciembre', fallback: 'ese detalle especial' };
-        const real = answersMap[key] && String(answersMap[key].answer || '').trim();
-        const text = real || meta.fallback;
+        let real = answersMap[key] && String(answersMap[key].answer || '').trim();
+        let display = real || meta.fallback;
+        if (real && opts.stripPrefixRe) {
+          display = display.replace(opts.stripPrefixRe, '').trim() || display;
+        }
         const cls = real ? 'd24-clue-ink' : 'd24-clue-ink is-fallback';
         const note = real
           ? `Pista ${String(meta.num).padStart(2, '0')} • Guardada el ${meta.day}: «${real}»`
           : `Pista ${String(meta.num).padStart(2, '0')} (${meta.day}) • Texto poético de respaldo (aún puedes guardarla en ese día)`;
-        return `<span class="${cls}" data-clue-note="${escapeHtml(note)}" tabindex="0">${escapeHtml(text)}</span>`;
-      }
-
-      function cluePlain(key) {
-        const meta = CLUE_BY_KEY[key] || { fallback: 'ese detalle especial' };
-        const real = answersMap[key] && String(answersMap[key].answer || '').trim();
-        return real || meta.fallback;
+        return `<span class="${cls}" data-clue-note="${escapeHtml(note)}" tabindex="0">${escapeHtml(display)}</span>`;
       }
 
       // =========================================================================
       // 4. LOS 6 CAPÍTULOS LITERARIOS + 6 ILUSTRACIONES ARTESANALES EN CANVAS
       // =========================================================================
-      const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-
       function buildChapters() {
         return [
           {
@@ -2205,7 +2204,7 @@
             drawArt: drawChapterArt2,
             paragraphs: [
               `Toda aventura que valga la pena necesita dos cosas: alguien que cuide el camino y un lugar al cual apuntar la brújula.`,
-              `En este libro, el compañero que camina a su lado no duda ni un segundo: es ${clueSpan('nov-30')}, leal, silencioso cuando hace falta y listo para cualquier locura de última hora. Juntos descubrieron que si el universo les regalara una técnica especial —ni siquiera Satoru Gojo la tendría igual— elegirían sin pensarlo ${clueSpan('dia-9')}.`,
+              `En este libro, el guardián que camina junto a ella no duda ni un segundo: lleva el espíritu de ${clueSpan('nov-30')}, leal, silencioso cuando hace falta y listo para cualquier locura de última hora. Juntos descubrieron que si el universo les regalara una técnica especial —ni siquiera Satoru Gojo la tendría igual— elegirían sin pensarlo ${clueSpan('dia-9')}.`,
               `¿Y cuál sería el primer punto en el mapa al estrenarlo? Directo hacia ${clueSpan('dia-11')}, sin escalas eternas, sin maletas de más y con la única regla de mirar por la ventana como si fuera la primera vez.`
             ]
           },
@@ -2230,7 +2229,7 @@
             paragraphs: [
               `Los cronistas suelen hablar de grandes hazañas, pero este libro sabe la verdad: las mejores horas casi siempre empiezan alrededor de una buena mesa.`,
               `Un día perfecto en el universo de Manu arranca sin despertador, con ${clueSpan('dia-20')} recién servido y el aroma inconfundible de ${clueSpan('dia-12')} flotando en el aire. Al mediodía o en la noche no hay debate posible: el plato oficial es ${clueSpan('dia-3')}, acompañado de ${clueSpan('dia-4')} y algún antojo fresco de ${clueSpan('dia-14')}.`,
-              `Y si el día se puso pesado, existe un protocolo de emergencia infalible: una porción de ${clueSpan('dia-8')} o un helado de ${clueSpan('nov-28')} —el mismo detalle dulce con el que abrió este calendario—, mientras en un rincón florece ${clueSpan('dia-5')}.`
+              `Y si el día se puso pesado, existe un protocolo de emergencia infalible: una porción de ${clueSpan('dia-8')} o ese antojo frío de ${clueSpan('nov-28', { stripPrefixRe: /^helado\s+de\s+/i })} —el mismo detalle dulce con el que abrió este calendario—, mientras en un rincón se siente la presencia de ${clueSpan('dia-5')}.`
             ]
           },
           {
@@ -2545,16 +2544,23 @@
           return;
         }
 
-        // Copia visual de la hoja actual en la cara frontal del volteo 3D
-        leafFront.innerHTML = pageRight.innerHTML;
+        // Volteo 3D sin parpadeo tanto al avanzar como al retroceder
+        if (goingNext) {
+          leafFront.innerHTML = pageRight.innerHTML;
+        } else {
+          leafFront.innerHTML = '';
+        }
         turnLeaf.classList.remove('flip-next', 'flip-prev', 'is-active');
         void turnLeaf.offsetWidth;
         turnLeaf.classList.add('is-active', goingNext ? 'flip-next' : 'flip-prev');
 
-        // A mitad del giro, actualiza el contenido subyacente para revelar la nueva página
+        // Justo a mitad del giro (hoja de canto a -90°), cambia contenido y sincroniza leafFront si va hacia atrás
         setTimeout(() => {
           currentChapter = targetIdx;
           renderCurrentSpread();
+          if (!goingNext) {
+            leafFront.innerHTML = pageRight.innerHTML;
+          }
         }, 310);
 
         setTimeout(() => {
@@ -2562,6 +2568,14 @@
           leafFront.innerHTML = '';
           isFlipping = false;
         }, 700);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (openBookWrap && openBookWrap.classList.contains('is-open')) {
+            renderCurrentSpread();
+          }
+        }).catch(() => {});
       }
 
       function openBookCover() {
@@ -2723,7 +2737,7 @@
       const podBars = document.getElementById('d24PodBars');
       const podBgToggle = document.getElementById('d24PodBgToggle');
       const podSwitchBtn = document.getElementById('d24SwitchPodBtn');
-      const podTitle = document.getElementById('d24PodTitle');
+      const podTitleText = document.getElementById('d24PodTitleText');
       const podStatus = document.getElementById('d24PodStatus');
 
       let podMode = 'final'; // 'final' | 'nov28'
@@ -2804,12 +2818,12 @@
         podMode = podMode === 'final' ? 'nov28' : 'final';
         if (podMode === 'nov28') {
           podAudio.innerHTML = '<source src="../assets/audio/podcast-1.m4a" type="audio/mp4" />';
-          podTitle.firstChild.textContent = '🎂 Mini Podcast • 28 de Noviembre (Recuerdo) ';
+          if (podTitleText) podTitleText.textContent = '🎂 Mini Podcast • 28 de Noviembre (Recuerdo)';
           podSwitchBtn.textContent = '✨ Volver al audio del 24 de Dic';
           podStatus.textContent = 'Audio del 28 de Noviembre cargado. Pulsa ▶ para recordarlo.';
         } else {
           podAudio.innerHTML = '<source src="../assets/audio/podcast-final-24.m4a" type="audio/mp4" /><source src="../assets/audio/podcast-final-24.mp3" type="audio/mpeg" />';
-          podTitle.firstChild.textContent = '🎙️ Mensaje de Navidad • Cierre del Calendario ';
+          if (podTitleText) podTitleText.textContent = '🎙️ Mensaje de Navidad • Cierre del Calendario';
           podSwitchBtn.textContent = '↺ Escuchar audio del 28 de Nov';
           podStatus.textContent = 'Audio de cierre de Navidad listo. Pulsa ▶ para escucharlo.';
         }
@@ -2868,21 +2882,50 @@
       lbEl?.addEventListener('click', (e) => { if (e.target === lbEl) closeLightbox(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-      // Video especial de cierre
+      // Video especial de cierre (aplica ruta desde DIA24_MEDIA_CONFIG y coordina audio)
       const finalVideo = document.getElementById('d24FinalVideo');
       const videoFrame = document.getElementById('d24VideoFrame');
+      const videoSource = finalVideo?.querySelector('source');
       if (DIA24_MEDIA_CONFIG.video) {
         const vt = document.getElementById('d24VideoTitle');
         const vc = document.getElementById('d24VideoCaption');
         if (vt) vt.textContent = DIA24_MEDIA_CONFIG.video.title;
         if (vc) vc.textContent = DIA24_MEDIA_CONFIG.video.caption;
+        if (videoSource && DIA24_MEDIA_CONFIG.video.src) {
+          videoSource.src = DIA24_MEDIA_CONFIG.video.src;
+          finalVideo.load();
+        }
       }
-      finalVideo?.querySelector('source')?.addEventListener('error', () => {
+      videoSource?.addEventListener('error', () => {
         videoFrame?.classList.add('is-missing');
       });
       finalVideo?.addEventListener('error', () => {
         videoFrame?.classList.add('is-missing');
       });
+      finalVideo?.addEventListener('play', () => {
+        if (bgPlaying) {
+          bgMusic.pause();
+          stopSoftPianoFallback();
+        }
+        if (podAudio && !podAudio.paused) {
+          podAudio.pause();
+          setPodPlayingUI(false);
+        }
+        if (typeof window.setDayAudioLock === 'function') {
+          window.setDayAudioLock(true, false);
+        }
+      });
+      const releaseVideoAudio = () => {
+        if (typeof window.setDayAudioLock === 'function') {
+          window.setDayAudioLock(false, true);
+        }
+        if (bgPlaying) {
+          if (usingCustomMp3) bgMusic.play().catch(() => {});
+          else startSoftPianoFallback();
+        }
+      };
+      finalVideo?.addEventListener('pause', releaseVideoAudio);
+      finalVideo?.addEventListener('ended', releaseVideoAudio);
 
       // =========================================================================
       // 8. ACTO 04: CONSTELACIÓN DE 26 ESTRELLAS + ESTRELLA #27
