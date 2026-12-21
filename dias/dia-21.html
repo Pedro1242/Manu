@@ -735,6 +735,16 @@
       transform: scale(0.93);
     }
 
+    .d21-react-btn[data-react="gojo"] { border-color: rgba(168, 85, 247, 0.48); background: rgba(139, 92, 246, 0.14); }
+    .d21-react-btn[data-react="thor"] { border-color: rgba(251, 191, 36, 0.5); background: rgba(245, 158, 11, 0.12); }
+    .d21-react-btn[data-react="tsuki"] { border-color: rgba(249, 115, 22, 0.55); background: rgba(249, 115, 22, 0.14); }
+    .d21-trivia-box { margin-top: 20px; padding: 18px; border-radius: 18px; background: rgba(8, 13, 28, 0.86); border: 1px solid rgba(56, 189, 248, 0.28); text-align: left; }
+    .d21-trivia-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .d21-trivia-q { font-size: 0.96rem; font-weight: 700; color: #f8fafc; line-height: 1.45; margin: 0 0 12px; }
+    .d21-trivia-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+    .d21-trivia-opt { justify-content: flex-start; text-align: left; padding: 10px 13px; border-radius: 13px; font-size: 0.82rem; }
+    .d21-trivia-opt.d21-ok { border-color: #34d399; background: rgba(16, 185, 129, 0.2); color: #d1fae5; }
+    .d21-trivia-opt.d21-bad { border-color: #fb7185; background: rgba(244, 63, 94, 0.18); color: #ffe4e6; }
     .d21-react-count {
       font-size: 0.76rem;
       color: #7dd3fc;
@@ -1354,6 +1364,15 @@
             <button type="button" class="d21-react-btn" data-react="✨" data-no-gojo="1">
               ✨ <span class="d21-react-count" id="d21CountSpark">0</span>
             </button>
+            <button type="button" class="d21-react-btn" data-react="gojo" data-no-gojo="1">
+              &#x267E;&#xFE0F; Gojo <span class="d21-react-count" id="d21CountGojo">0</span>
+            </button>
+            <button type="button" class="d21-react-btn" data-react="thor" data-no-gojo="1">
+              &#x26A1; Thor <span class="d21-react-count" id="d21CountThor">0</span>
+            </button>
+            <button type="button" class="d21-react-btn" data-react="tsuki" data-no-gojo="1">
+              &#x1F319; Tsuki <span class="d21-react-count" id="d21CountTsuki">0</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1411,7 +1430,19 @@
             <span style="font-size:0.76rem;color:#94a3b8;">Toca para ver el dato oculto ✦</span>
           </button>
         </div>
+      </div>      <div class="d21-trivia-box" id="d21TriviaBox" data-no-gojo="1">
+        <div class="d21-trivia-head">
+          <span style="font-size:0.74rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fda4af;">&#x1F3AC; Trivia r&aacute;pida del Backstage</span>
+          <span id="d21TriviaProgress" style="font-size:0.76rem;font-weight:700;color:#7dd3fc;">Pregunta 1 / 4</span>
+        </div>
+        <p class="d21-trivia-q" id="d21TriviaQuestion"></p>
+        <div class="d21-trivia-opts" id="d21TriviaOptions"></div>
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="d21-status" id="d21TriviaStatus" style="margin-top:0;"></span>
+          <button type="button" class="d21-btn-ghost" id="d21TriviaNextBtn" style="display:none;">Siguiente &#x2192;</button>
+        </div>
       </div>
+
     </section>
 
     <!-- ===================================================================
@@ -2191,7 +2222,7 @@
       const reactCanvas = document.getElementById('d21ReactionCanvas');
       const reactCtx = reactCanvas.getContext('2d');
       const REACT_KEY = 'd21_studio_reactions_v1';
-      let reactCounts = { '🔥': 0, '👏': 0, '😂': 0, '✨': 0 };
+      let reactCounts = { '\uD83D\uDD25': 0, '\uD83D\uDC4F': 0, '\uD83D\uDE02': 0, '\u2728': 0, gojo: 0, thor: 0, tsuki: 0 };
       try {
         const savedR = JSON.parse(localStorage.getItem(REACT_KEY) || '{}');
         if (savedR && typeof savedR === 'object') {
@@ -2204,6 +2235,12 @@
         document.getElementById('d21CountClap').textContent = reactCounts['👏'] || 0;
         document.getElementById('d21CountLaugh').textContent = reactCounts['😂'] || 0;
         document.getElementById('d21CountSpark').textContent = reactCounts['✨'] || 0;
+        const gEl = document.getElementById('d21CountGojo');
+        const tEl = document.getElementById('d21CountThor');
+        const kEl = document.getElementById('d21CountTsuki');
+        if (gEl) gEl.textContent = reactCounts.gojo || 0;
+        if (tEl) tEl.textContent = reactCounts.thor || 0;
+        if (kEl) kEl.textContent = reactCounts.tsuki || 0;
       }
       renderReactionCounts();
 
@@ -2263,12 +2300,19 @@
         const w = rect.width || 640;
         const h = rect.height || 360;
         const originX = w * (0.2 + Math.random() * 0.62);
-        const colors = ['#38bdf8', '#f43f5e', '#fbbf24', '#a855f7'];
+        const stickerMap = {
+          gojo: { icons: ['\u267E\uFE0F', '\u2728'], colors: ['#38bdf8', '#c084fc', '#60a5fa', '#e879f9'] },
+          thor: { icons: ['\u26A1', '\uD83D\uDD28'], colors: ['#fbbf24', '#38bdf8', '#fef08a', '#60a5fa'] },
+          tsuki: { icons: ['\uD83C\uDF19', '\uD83C\uDFD0'], colors: ['#f97316', '#facc15', '#7dd3fc', '#fde68a'] }
+        };
+        const cfg = stickerMap[emoji];
+        const colors = cfg ? cfg.colors : ['#38bdf8', '#f43f5e', '#fbbf24', '#a855f7'];
 
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 5; i++) {
+          const glyph = cfg ? cfg.icons[i % cfg.icons.length] : emoji;
           reactParticles.push({
             type: 'emoji',
-            emoji,
+            emoji: glyph,
             x: originX + (Math.random() - 0.5) * 60,
             y: h - 18 - Math.random() * 20,
             vy: 1.7 + Math.random() * 1.6,
@@ -2924,6 +2968,108 @@
       });
 
       // Botón «Rodar créditos de Directora» sobre el monitor
+            (function initBackstageTrivia() {
+        const qEl = document.getElementById('d21TriviaQuestion');
+        const optsEl = document.getElementById('d21TriviaOptions');
+        const progEl = document.getElementById('d21TriviaProgress');
+        const statusEl = document.getElementById('d21TriviaStatus');
+        const nextBtn = document.getElementById('d21TriviaNextBtn');
+        if (!qEl || !optsEl || !progEl || !nextBtn) return;
+
+        const QUESTIONS = [
+          {
+            q: '\u00BFCu\u00E1ntos d\u00EDas en total tiene este calendario de cumplea\u00F1os y adviento?',
+            opts: ['24 d\u00EDas', '27 d\u00EDas', '30 d\u00EDas', '25 d\u00EDas'],
+            ans: 1,
+            note: '\u00A1Exacto! Arranc\u00F3 el 28 de noviembre y cierra el 24 de diciembre.'
+          },
+          {
+            q: '\u00BFA qu\u00E9 hora (Colombia) se desbloquea cada nuevo sobre?',
+            opts: ['12:00 a. m.', '8:00 a. m.', '10:00 a. m.', '6:00 p. m.'],
+            ans: 2,
+            note: 'S\u00ED, siempre a las 10:00 a. m. en punto para disfrutarlo sin af\u00E1n.'
+          },
+          {
+            q: '\u00BFCu\u00E1ntos retratos se reunieron para el B\u00FAnker Supernatural del D\u00EDa 15?',
+            opts: ['12 retratos', '18 retratos', '28 retratos', '35 retratos'],
+            ans: 2,
+            note: '28 personajes reunidos uno por uno para esa edici\u00F3n especial.'
+          },
+          {
+            q: '\u00BFCu\u00E1l personaje nuevo est\u00E1 a punto de llegar por pedido oficial del 20 de diciembre?',
+            opts: ['Levi Ackerman', 'Kei Tsukishima', 'Loid Forger', 'Tanjiro Kamado'],
+            ans: 1,
+            note: 'Muy pronto llega el #11 de Karasuno con luna llena dorada.'
+          }
+        ];
+
+        let idx = 0;
+        let score = 0;
+        let locked = false;
+
+        function renderQ() {
+          locked = false;
+          nextBtn.style.display = 'none';
+          const item = QUESTIONS[idx];
+          progEl.textContent = `Pregunta ${idx + 1} / ${QUESTIONS.length}`;
+          qEl.textContent = item.q;
+          statusEl.textContent = '';
+          optsEl.innerHTML = '';
+
+          item.opts.forEach((label, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'd21-btn-ghost d21-trivia-opt';
+            btn.textContent = label;
+            btn.addEventListener('click', () => {
+              if (locked) return;
+              locked = true;
+              if (i === item.ans) {
+                score++;
+                btn.classList.add('d21-ok');
+                statusEl.textContent = `\u2713 ${item.note}`;
+                playSoftUiTone('reveal');
+              } else {
+                btn.classList.add('d21-bad');
+                const rightBtn = optsEl.children[item.ans];
+                if (rightBtn) rightBtn.classList.add('d21-ok');
+                statusEl.textContent = `Casi: ${item.note}`;
+                playSoftUiTone('tick');
+              }
+              nextBtn.textContent = idx < QUESTIONS.length - 1 ? 'Siguiente \u2192' : 'Ver resultado';
+              nextBtn.style.display = 'inline-flex';
+            });
+            optsEl.appendChild(btn);
+          });
+        }
+
+        nextBtn.addEventListener('click', () => {
+          if (idx < QUESTIONS.length - 1) {
+            idx++;
+            renderQ();
+          } else {
+            progEl.textContent = `Resultado: ${score} / ${QUESTIONS.length}`;
+            qEl.textContent = score === QUESTIONS.length
+              ? '\u00A1Pleno total! Te sabes todos los secretos del estudio.'
+              : `Lograste ${score} de ${QUESTIONS.length} secretos del Backstage.`;
+            optsEl.innerHTML = '';
+            statusEl.textContent = '\u2728 Sello de Estudio desbloqueado.';
+            nextBtn.textContent = '\u21BA Repetir trivia';
+            nextBtn.style.display = 'inline-flex';
+            markStudioSeal('estreno');
+            if (typeof window.saveGameResult === 'function') {
+              try {
+                window.saveGameResult('D\u00EDa 21', 'Trivia del Backstage', `${score} / ${QUESTIONS.length}`, 'Completada en Sala de Estreno');
+              } catch {}
+            }
+            idx = -1;
+            score = 0;
+          }
+        });
+
+        renderQ();
+      })();
+
       let creditsTimer = null;
       document.getElementById('d21CreditsBtn')?.addEventListener('click', () => {
         const roll = document.getElementById('d21CreditsRoll');
