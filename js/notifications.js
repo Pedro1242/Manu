@@ -170,6 +170,8 @@
 
   function isNotificationUnlocked(item) {
     if (isPreviewMode() || isDevMode()) return true;
+    const _cDay = Number(String(item.highlightDay || '').trim());
+    if (Number.isInteger(_cDay) && _cDay >= 1 && _cDay <= 24 && window.CONSTRUCTION_DAY_IDS && window.CONSTRUCTION_DAY_IDS.has('dia-' + _cDay)) return false;
     if (item.unlockAt) {
       const target = new Date(item.unlockAt);
       if (!Number.isNaN(target.getTime())) {
