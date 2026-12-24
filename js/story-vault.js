@@ -814,3 +814,265 @@ initDailyQuestionBox();
     bindBgGuard();
   }
 })();
+
+// ================= AVISO TEMÁTICO DE ACTIVIDADES EN PREPARACIÓN (GOJO / THOR) =================
+(function initActivitiesWipNotice() {
+  if (!document.body || document.body.dataset.activitiesWip !== 'true') return;
+
+  const params = new URLSearchParams(window.location.search);
+  const isPreview = params.get('preview') === '1';
+  const isDevMode = () =>
+    isPreview ||
+    window.__MANU_TEST_MODE__ === true ||
+    Boolean(window.ManuAuth && typeof window.ManuAuth.isTestMode === 'function' && window.ManuAuth.isTestMode());
+
+  const dayMatch = window.location.pathname.match(/\/(nov-\d+|dia-\d+)\.html$/i);
+  const dayId = (document.body.dataset.wipDay || (dayMatch ? dayMatch[1].toLowerCase() : '')).trim();
+
+  const WIP_COPY = {
+    'dia-21': {
+      gojo: {
+        kickerRole: 'Satoru Gojo',
+        kickerState: 'Backstage en preparación',
+        title: 'Estoy cuidando el Backstage mientras Pedro afina los videos',
+        copy: 'Pedro todavía está terminando de preparar los videos y las sorpresas especiales de esta sala para que queden brutales. Mientras tanto, no te quedas con las manos vacías.',
+        ready: 'Abajo ya están 100 % listos tu Cuponera VIP y la pregunta del cuento del Día 21 para que quede guardada en tu libro.'
+      },
+      thor: {
+        kickerRole: 'Thor Odinson',
+        kickerState: 'Forjando el Backstage',
+        title: 'Custodio el Backstage mientras Pedro forja los videos',
+        copy: 'Con Mjölnir en mano cuido esta sala mientras Pedro termina de grabar y pulir las sorpresas del canal para ti. Cuando esté listo, lo abriremos con trueno.',
+        ready: 'Mientras tanto, tu Cuponera VIP y la pregunta del cuento del Día 21 ya están abiertas aquí abajo.'
+      },
+      primaryAction: { label: 'Responder la pregunta de hoy', target: '#dailyQuestionBox', focusInput: true },
+      secondaryAction: { label: 'Ir a la Cuponera', target: '#infinityCouponsPanel' }
+    },
+    'dia-22': {
+      gojo: {
+        kickerRole: 'Satoru Gojo',
+        kickerState: 'Observatorio en preparación',
+        title: 'Calibrando las estrellas de este cielo',
+        copy: 'Mantengo la cúpula guardada un ratito mientras Pedro termina de pulir las actividades especiales de este día para que disfrutes cada detalle.',
+        ready: 'Aquí abajo ya puedes abrir tu Cuponera VIP y dejar tu pista del Día 22 para que entre en tu libro.'
+      },
+      thor: {
+        kickerRole: 'Thor Odinson',
+        kickerState: 'Alineando constelaciones',
+        title: 'Alineando los cielos de los nueve reinos',
+        copy: 'Guardo este observatorio bajo mi guardia mientras Pedro le da los últimos destellos a las sorpresas de hoy.',
+        ready: 'Tu Cuponera VIP y la pregunta del cuento del Día 22 ya te esperan abiertas aquí abajo.'
+      },
+      primaryAction: { label: 'Responder la pregunta de hoy', target: '#dailyQuestionBox', focusInput: true },
+      secondaryAction: { label: 'Ir a la Cuponera', target: '#infinityCouponsPanel' }
+    },
+    'dia-23': {
+      gojo: {
+        kickerRole: 'Satoru Gojo',
+        kickerState: 'Víspera en preparación',
+        title: 'Guardando las sorpresas de la Víspera',
+        copy: 'A nada de abrir el gran final del 24, estoy cuidando esta galería mientras Pedro termina de afinar sus actividades especiales.',
+        ready: 'Aquí abajo tienes tu Cuponera VIP y la última pregunta del cuento para completar tus 26 pistas.'
+      },
+      thor: {
+        kickerRole: 'Thor Odinson',
+        kickerState: 'Víspera bajo guardia',
+        title: 'Últimos destellos antes del gran final',
+        copy: 'Esta galería descansa bajo mi custodia mientras Pedro termina de forjar los detalles especiales de la víspera.',
+        ready: 'Tu Cuponera VIP y la última pregunta del cuento ya están abiertas aquí abajo para cerrar tus pistas.'
+      },
+      primaryAction: { label: 'Responder la última pregunta', target: '#dailyQuestionBox', focusInput: true },
+      secondaryAction: { label: 'Ir a la Cuponera', target: '#infinityCouponsPanel' }
+    },
+    'dia-24': {
+      gojo: {
+        kickerRole: 'Satoru Gojo',
+        kickerState: 'Sorpresas extra en preparación',
+        title: 'Tu Libro del Infinito ya está abierto arriba',
+        copy: 'Ya puedes abrir y leer tu cuento completo con todas las pistas reales que dejaste en diciembre. Yo me quedo cuidando el escenario mientras Pedro termina de preparar los recuerdos extra del cierre.',
+        ready: 'Disfruta tu Libro del Infinito arriba y tu Cuponera VIP aquí abajo; pronto se sumarán las sorpresas finales.'
+      },
+      thor: {
+        kickerRole: 'Thor Odinson',
+        kickerState: 'Forjando el cierre extra',
+        title: 'Tu Libro del Infinito ya brilla arriba con honores',
+        copy: 'El cuento completo con todas tus pistas del mes ya está listo para leer allá arriba. Mientras Pedro forja las sorpresas finales de cierre, yo custodio este rincón.',
+        ready: 'Puedes volver a tu Libro del Infinito arriba o bajar a disfrutar tu Cuponera VIP aquí abajo.'
+      },
+      primaryAction: { label: 'Leer El Libro del Infinito', target: '#sec-libro' },
+      secondaryAction: { label: 'Ir a la Cuponera', target: '#infinityCouponsPanel' }
+    }
+  };
+
+  const DEFAULT_COPY = {
+    gojo: {
+      kickerRole: 'Satoru Gojo',
+      kickerState: 'En preparación',
+      title: 'Estoy cuidando esta sala mientras Pedro afina los detalles',
+      copy: 'Las actividades especiales de hoy están terminándose de preparar para que queden increíbles.',
+      ready: 'Mientras tanto, tu Cuponera VIP y la pregunta de hoy están listas aquí abajo.'
+    },
+    thor: {
+      kickerRole: 'Thor Odinson',
+      kickerState: 'Forjando detalles',
+      title: 'Custodio esta sala mientras Pedro forja los últimos detalles',
+      copy: 'Las actividades especiales de hoy se están afinando para abrirlas como se merecen.',
+      ready: 'Mientras tanto, tu Cuponera VIP y la pregunta de hoy ya están disponibles aquí abajo.'
+    },
+    primaryAction: { label: 'Responder la pregunta de hoy', target: '#dailyQuestionBox', focusInput: true },
+    secondaryAction: { label: 'Ir a la Cuponera', target: '#infinityCouponsPanel' }
+  };
+
+  const THEME_VISUALS = {
+    gojo: {
+      themeClass: 'theme-gojo',
+      imgSrc: '../assets/img/satoru-man1.png',
+      imgAlt: 'Satoru Gojo cuidando las actividades en preparación',
+      fallbackSymbol: '∞'
+    },
+    thor: {
+      themeClass: 'theme-thor',
+      imgSrc: '../assets/img/thor/thor-chibi.png',
+      imgAlt: 'Thor cuidando las actividades en preparación con Mjölnir',
+      fallbackSymbol: '⚡'
+    }
+  };
+
+  function resolveThemeKey() {
+    const forced = String(params.get('guard') || '').trim().toLowerCase();
+    if (forced && THEME_VISUALS[forced]) return forced;
+
+    if (window.IndexThemes && typeof window.IndexThemes.getActiveTheme === 'function') {
+      const active = window.IndexThemes.getActiveTheme();
+      if (active && active.id && THEME_VISUALS[active.id]) return active.id;
+    }
+
+    const domTheme = String(
+      document.body.dataset.indexTheme || document.documentElement.dataset.indexTheme || ''
+    ).trim().toLowerCase();
+    if (domTheme && THEME_VISUALS[domTheme]) return domTheme;
+
+    try {
+      const saved = String(localStorage.getItem('manu_active_theme_id_v1') || '').trim().toLowerCase();
+      if (saved && THEME_VISUALS[saved]) return saved;
+    } catch (e) {}
+
+    return 'gojo';
+  }
+
+  function scrollToTarget(selector, focusInput) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (focusInput) {
+      setTimeout(() => {
+        const input = el.querySelector('textarea, input[type="text"]');
+        if (input && typeof input.focus === 'function') input.focus({ preventScroll: true });
+      }, 420);
+    }
+  }
+
+  function renderWipNotice() {
+    const host = document.getElementById('dayWipNotice');
+    if (!host) return;
+
+    const themeKey = resolveThemeKey();
+    const visual = THEME_VISUALS[themeKey] || THEME_VISUALS.gojo;
+    const dayData = WIP_COPY[dayId] || DEFAULT_COPY;
+    const text = dayData[themeKey] || dayData.gojo;
+    const showDevControls = isDevMode();
+    const revealed = document.body.classList.contains('wip-dev-revealed');
+
+    host.className = 'day-wip-shell';
+    host.setAttribute('data-no-gojo', '1');
+    host.innerHTML = `
+      <section class="day-wip-card ${visual.themeClass}" aria-label="Aviso de actividades en preparación">
+        <div class="day-wip-figure-wrap">
+          <img
+            src="${visual.imgSrc}"
+            alt="${visual.imgAlt}"
+            class="day-wip-figure"
+            loading="eager"
+            decoding="async"
+          />
+          <div class="day-wip-figure-fallback" aria-hidden="true">${visual.fallbackSymbol}</div>
+        </div>
+        <div class="day-wip-content">
+          <div class="day-wip-kicker">
+            <span>${text.kickerRole}</span>
+            <span aria-hidden="true">·</span>
+            <span>${text.kickerState}</span>
+          </div>
+          <h2 class="day-wip-title">${text.title}</h2>
+          <p class="day-wip-copy">${text.copy}</p>
+          <p class="day-wip-ready-note">${text.ready}</p>
+          <div class="day-wip-actions">
+            <button type="button" class="day-wip-btn day-wip-btn-primary" data-wip-jump="${dayData.primaryAction.target}" data-wip-focus="${dayData.primaryAction.focusInput ? '1' : '0'}">${dayData.primaryAction.label}</button>
+            <button type="button" class="day-wip-btn day-wip-btn-secondary" data-wip-jump="${dayData.secondaryAction.target}" data-wip-focus="0">${dayData.secondaryAction.label}</button>
+          </div>
+        </div>
+      </section>
+      ${showDevControls ? `
+        <div class="day-wip-dev-bar" data-no-gojo="1">
+          <span>${revealed ? 'Modo Dev: estás viendo las actividades ocultas para testear.' : 'Modo Dev: estás viendo el aviso tal como lo ve Manu.'}</span>
+          <button type="button" class="day-wip-dev-toggle" id="dayWipDevToggleBtn">
+            ${revealed ? 'Volver a vista de Manu' : 'Ver actividades ocultas'}
+          </button>
+        </div>
+      ` : ''}
+    `;
+
+    const imgEl = host.querySelector('.day-wip-figure');
+    const wrapEl = host.querySelector('.day-wip-figure-wrap');
+    if (imgEl && wrapEl) {
+      imgEl.addEventListener('error', () => {
+        wrapEl.classList.add('is-fallback');
+      });
+    }
+
+    host.querySelectorAll('[data-wip-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-wip-jump');
+        const shouldFocus = btn.getAttribute('data-wip-focus') === '1';
+        scrollToTarget(target, shouldFocus);
+      });
+    });
+
+    const devBtn = host.querySelector('#dayWipDevToggleBtn');
+    if (devBtn) {
+      devBtn.addEventListener('click', () => {
+        const nextRevealed = !document.body.classList.contains('wip-dev-revealed');
+        document.body.classList.toggle('wip-dev-revealed', nextRevealed);
+        renderWipNotice();
+        if (nextRevealed) {
+          window.dispatchEvent(new Event('resize'));
+          setTimeout(() => window.dispatchEvent(new Event('resize')), 120);
+        }
+      });
+    }
+  }
+
+  function mount() {
+    renderWipNotice();
+    if (window.MutationObserver && document.body) {
+      let lastTheme = resolveThemeKey();
+      const obs = new MutationObserver(() => {
+        const current = resolveThemeKey();
+        if (current !== lastTheme) {
+          lastTheme = current;
+          renderWipNotice();
+        }
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ['data-index-theme'] });
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'manu_active_theme_id_v1') renderWipNotice();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
