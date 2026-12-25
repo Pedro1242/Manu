@@ -2300,91 +2300,266 @@
       }
 
       // =========================================================================
-      // 4. LOS 6 CAPÍTULOS LITERARIOS + 6 ILUSTRACIONES ARTESANALES EN CANVAS
+      // 4. NOVELA INTERACTIVA DE 36 PÁGINAS (6 CAPÍTULOS × 3 ESCENAS = 18 VOLTEOS)
       // =========================================================================
       function buildChapters() {
         const isAdapted = bookTextMode === 'adapted';
         return [
+          // --- CAPÍTULO I (Págs. 01–06) ---
           {
             roman: 'I',
-            shortTitle: 'La Protagonista',
-            title: 'La Protagonista sin Manual',
-            epigraph: '«Cero poses, cero drama y código propio desde el minuto uno.»',
+            part: '1/3',
+            shortTitle: 'Cap. I • El Fallo',
+            title: 'El Fallo de las 11:59',
+            epigraph: '«Si Gojo y Thor intentan arreglar un reloj juntos, alguien con sentido común tiene que intervenir.»',
             drawArt: drawChapterArt1,
             paragraphs: [
-              `Si alguien preguntara cómo sobreviven los buenos equipos al caos diario de la universidad y la rutina, la respuesta sería corta: teniendo cerca a alguien que no necesita hacer ruido para bajarle el volumen al estrés. Si hubiera que asignarle un color a esa vibra tranquila y directa, sería sin discusión ${clueSpan('nov-29')}.`,
+              `Eran las 11:59 de la noche del 24 de diciembre cuando el reloj del calendario se congeló en seco. En medio de la sala, Satoru Gojo tenía las manos en los bolsillos mirando un agujero violeta flotando en el techo, mientras Thor sostenía a Mjölnir con cara de «yo solo quise darle un golpecito para que arrancara».`,
+              `En una esquina, con los brazos cruzados y los audífonos colgados al cuello, Kei Tsukishima ni siquiera levantó la voz. —Qué sorpresa —dijo con tono seco—. Un hechicero presumido y un dios ruidoso acaban de romper la medianoche.`,
+              `Justo entonces se abrió la puerta y entró Manu. Sin gritos, sin pánico y con esa calma directa de tono ${clueSpan('nov-29')} que le baja el volumen a cualquier incendio, miró el techo, miró a Thor y luego miró a Gojo.`
+            ]
+          },
+          {
+            roman: 'I',
+            part: '2/3',
+            shortTitle: 'Cap. I • Sin Drama',
+            title: 'La Única con Sentido Común',
+            epigraph: '«A veces una sola palabra corta vale más que diez hechizos.»',
+            drawArt: drawChapterArt1,
+            paragraphs: [
+              `—¡Manu! Qué bueno que llegas —se adelantó Gojo con su mejor sonrisa de vendedor—. Esto no está roto, es una… pausa dramática antes de Navidad. Todo bajo control.`,
+              `Manu lo miró dos segundos en silencio y soltó su respuesta clásica: «${clueSpan('dia-15')}». Detrás de ella, Tsukishima soltó una risita casi invisible y se ajustó las gafas.`,
               isAdapted
-                ? `Quienes comparten el día a día con ella saben que, si algo la define —y de lo que más orgullo siente—, es ${clueSpan('dia-21')}. También saben que en cualquier conversación cotidiana tarde o temprano aparece su respuesta comodín: «${clueSpan('dia-15')}», con ese humor directo que le quita peso a cualquier enredo.`
-                : `Quienes comparten el día a día con ella saben qué responde cuando piensa en la cualidad que más orgullo le da: «${clueSpan('dia-21')}». También saben que en cualquier conversación cotidiana tarde o temprano aparece su respuesta comodín: «${clueSpan('dia-15')}», con ese humor directo que le quita peso a cualquier enredo.`,
+                ? `Thor intentó defenderse asegurando que en Asgard los relojes se arreglan a martillazos, pero la escena era tan absurda que a Manu se le escapó ${clueSpan('dia-21')}, y con eso bastó para que se acabara la tensión en la sala.`
+                : `Thor intentó defenderse asegurando que en Asgard los relojes se arreglan a martillazos, pero la escena era tan absurda que salió a relucir lo que más orgullo le da de sí misma: «${clueSpan('dia-21')}», y con eso bastó para bajar la tensión en la sala.`
+            ]
+          },
+          {
+            roman: 'I',
+            part: '3/3',
+            shortTitle: 'Cap. I • El Equipo',
+            title: 'Inventario de Misión',
+            epigraph: '«Para salir a arreglar el multiverso no hacen falta capas, solo lo indispensable.»',
+            drawArt: drawChapterArt1,
+            paragraphs: [
+              `—Bueno —dijo Tsukishima señalando las tres ranuras vacías del reloj congelado—. Se soltaron tres engranajes del mes. Si esperamos a que estos dos los encuentren, nos da enero.`,
               isAdapted
-                ? `Y aunque no ande presumiendo supersticiones, su equipo básico para salir a enfrentar la jornada siempre incluye ${clueSpan('dia-17')}. Cero complicaciones, todo en orden.`
-                : `Y cuando hace el inventario de sus cosas de suerte y lo que nunca deja atrás, lo resume directo: «${clueSpan('dia-17')}». Cero complicaciones, todo en orden.`
+                ? `Manu asintió, revisó que llevara su equipo oficial de siempre —${clueSpan('dia-17')}— y tomó las riendas sin hacer discurso.`
+                : `Manu asintió, revisó su inventario de suerte y de siempre —«${clueSpan('dia-17')}»— y tomó las riendas sin hacer discurso.`,
+              `—Listo —dijo ella—. Si vamos a arreglar esto rápido, nadie grita y yo decido las paradas. Gojo levantó las manos rendido y Thor chocó el martillo contra la palma: la misión de medianoche acababa de empezar.`
+            ]
+          },
+
+          // --- CAPÍTULO II (Págs. 07–12) ---
+          {
+            roman: 'II',
+            part: '1/3',
+            shortTitle: 'Cap. II • El Guardián',
+            title: 'Un Compañero Silencioso',
+            epigraph: '«Los mejores aliados no necesitan anunciar que llegaron.»',
+            drawArt: drawChapterArt2,
+            paragraphs: [
+              `Al cruzar la puerta exterior, el viento frío de diciembre les dio en la cara. Sentado con total tranquilidad junto a la entrada esperaba un ${clueSpan('nov-30', { stripPrefixRe: /^(un|una|el|la)\s+/i })}, observando a los recién llegados con calma olímpica.`,
+              `—¡Por Odín, qué criatura tan noble! —exclamó Thor dando un paso al frente para saludarlo. El guardián apenas parpadeó y dio un paso hacia Manu, colocándose a su lado como si llevaran años cubriéndose la espalda.`,
+              `—Al menos él sí tiene criterio —murmuró Tsukishima mientras caminaba detrás—. No hace ruido y sabe a quién seguir.`
             ]
           },
           {
             roman: 'II',
-            shortTitle: 'El Guardián y el Mapa',
-            title: 'Equipo Completo y Mapa Abierto',
-            epigraph: '«Para cualquier buena ruta basta un buen aliado y cero escalas eternas.»',
+            part: '2/3',
+            shortTitle: 'Cap. II • El Atajo',
+            title: 'Cero Filas, Cero Escalas',
+            epigraph: '«Cuando el transporte mágico falla, gana el truco más práctico.»',
             drawArt: drawChapterArt2,
             paragraphs: [
-              `En esta historia nadie camina con discursos solemnes: hace falta un buen compañero de equipo que cubra la espalda y un mapa abierto para improvisar.`,
-              `Por eso el guardián oficial de su bando lleva el carácter de un ${clueSpan('nov-30', { stripPrefixRe: /^(un|una|el|la)\s+/i })}: tranquilo, leal y listo para seguir la corriente en cualquier ocurrencia. Si el universo les soltara una habilidad especial —sin letra pequeña ni condiciones raras— elegirían de una: ${clueSpan('dia-9', { lowerFirst: true })}.`,
-              `¿Y el primer destino marcado para estrenar el truco? Directo hacia ${clueSpan('dia-11')}, ahorrándose filas de aeropuerto, trancones y cualquier conversación aburrida por el camino.`
+              `El primer engranaje del reloj había salido disparado a miles de kilómetros. Thor intentó abrir el Bifrost, pero solo salieron tres chispas azules; Gojo intentó trazar un portal, pero terminó moviendo una silla de lugar.`,
+              `Manu suspiró y recordó el único poder que de verdad valía la pena en una emergencia así: ${clueSpan('dia-9', { lowerFirst: true })}. Sin letra pequeña, sin trámites y sin tener que esperar a nadie.`,
+              `Apenas chasqueó los dedos, el aire se dobló en un destello azul y el equipo entero desapareció de la acera en menos de un segundo.`
+            ]
+          },
+          {
+            roman: 'II',
+            part: '3/3',
+            shortTitle: 'Cap. II • Primera Parada',
+            title: 'Escala en la Costa',
+            epigraph: '«Si hay que cruzar el mapa, mejor empezar por donde vale la pena.»',
+            drawArt: drawChapterArt2,
+            paragraphs: [
+              `Aterrizaron bajo un cielo abierto frente al mar, justo en la ruta soñada entre ${clueSpan('dia-11')}. A pocos metros, un Camaro negro frenó despacio y Steve McGarrett bajó la ventanilla con gafas oscuras.`,
+              `—¿Buscan esto? —preguntó lanzándole a Manu el primer engranaje brillante del reloj—. Cayó hace cinco minutos en la playa. Digan a Thor que la próxima vez avise antes de tirar rayos por el Pacífico.`,
+              `Manu atrapó la pieza al vuelo con una sonrisa cómplice. —Uno menos —dijo guardándola—. Vamos por el segundo antes de que Gojo se distraiga comprando recuerdos.`
+            ]
+          },
+
+          // --- CAPÍTULO III (Págs. 13–18) ---
+          {
+            roman: 'III',
+            part: '1/3',
+            shortTitle: 'Cap. III • Ruido Cero',
+            title: 'Sobrecarga en el Multiverso',
+            epigraph: '«Cuando todo el mundo habla a la vez, la jugada inteligente es apagar el volumen.»',
+            drawArt: drawChapterArt3,
+            paragraphs: [
+              `El segundo salto los dejó en una avenida nocturna llena de luces de diciembre. El problema era que el segundo engranaje flotaba dentro de una esfera de estática alimentada por el ruido… y entre Gojo presumiendo y Thor discutiendo con él, la estática solo crecía.`,
+              `—Si no se callan cinco minutos esto no va a abrir nunca —advirtió Tsukishima tapándose un oído.`,
+              isAdapted
+                ? `Manu ni siquiera discutió con ellos. Aplicó su regla de oro para desconectarse de cualquier caos: ${clueSpan('dia-1')}.`
+                : `Manu ni siquiera discutió con ellos. Aplicó exactamente lo que siempre dice cuando necesita desconectarse: «${clueSpan('dia-1')}».`
             ]
           },
           {
             roman: 'III',
-            shortTitle: 'Cuando Baja el Volumen',
-            title: 'La Hora en que el Mundo Baja el Volumen',
+            part: '2/3',
+            shortTitle: 'Cap. III • La Pausa',
+            title: 'Aire de Diciembre',
             epigraph: '«Desconectarse un rato y volver como si nada también es un superpoder.»',
             drawArt: drawChapterArt3,
             paragraphs: [
+              `Mientras los demás se quedaban atrás mirando con curiosidad, ella caminó despacio por la calle tranquila. Corría un aire fresco con toque de ${clueSpan('dia-10', { lowerFirst: true })}, justo en su hora favorita: ${clueSpan('dia-6', { lowerFirst: true })}.`,
               isAdapted
-                ? `Manu tiene una regla sana que muchos envidiarían: no vive pendiente de complacer a todo el mundo y sabe exactamente cómo recargar batería. Su plan maestro para desconectarse del ruido es ${clueSpan('dia-1')}. Y no fue coincidencia que, días después, al describir la escena que más paz le da, repitiera la fórmula casi calcada: ${clueSpan('dia-19', { lowerFirst: true })}.`
-                : `Manu tiene una regla sana que muchos envidiarían: no vive pendiente de complacer a todo el mundo y sabe exactamente cómo recargar batería. Cuando explicó cómo se desconecta, fue clarísima: «${clueSpan('dia-1')}». Y días después, al describir la escena que más paz le da, confirmó la fórmula: «${clueSpan('dia-19')}».`,
-              `Si el día viene con aire de ${clueSpan('dia-10', { lowerFirst: true })}, mejor todavía; sobre todo cuando por fin llega su momento favorito del reloj: ${clueSpan('dia-6', { lowerFirst: true })}.`,
-              `Ahí entran los audífonos, suena «${clueSpan('dia-2')}» —seguido por algo de ${clueSpan('dia-18', { lowerFirst: true })}— y en diez minutos el estrés del semestre queda en silencio.`
+                ? `El escenario se parecía exactamente a lo que más paz le transmite: ${clueSpan('dia-19', { lowerFirst: true })}.`
+                : `El escenario era tal cual lo describió días atrás cuando habló de paz: «${clueSpan('dia-19')}».`,
+              `Con cada paso sereno que daba sin mirar el reloj, la estática alrededor del engranaje empezó a disolverse sola, como si la calma fuera la única contraseña que aceptaba.`
+            ]
+          },
+          {
+            roman: 'III',
+            part: '3/3',
+            shortTitle: 'Cap. III • La Frecuencia',
+            title: 'La Contraseña Musical',
+            epigraph: '«La canción correcta arregla lo que diez discursos no pueden.»',
+            drawArt: drawChapterArt3,
+            paragraphs: [
+              `En sus audífonos empezó a sonar «${clueSpan('dia-2')}», seguida de una cola llena de ${clueSpan('dia-18', { lowerFirst: true })}. El ritmo le dio el pulso exacto a la noche.`,
+              `La esfera de estática se abrió en un destello suave y el segundo engranaje cayó directo en su mano. El León Blanco caminó a su lado como si siempre hubiera sabido que así funcionaba.`,
+              `—Impresionante —admitió Gojo alcanzándola al trote—. Ni mis Seis Ojos vieron venir eso. —Porque estabas ocupado hablando —remató Tsukishima.`
+            ]
+          },
+
+          // --- CAPÍTULO IV (Págs. 19–24) ---
+          {
+            roman: 'IV',
+            part: '1/3',
+            shortTitle: 'Cap. IV • El Impala',
+            title: 'Parada Técnica en Carretera',
+            epigraph: '«Regla universal de cualquier buena alianza: nadie salva la noche con hambre.»',
+            drawArt: drawChapterArt4,
+            paragraphs: [
+              `Antes de ir por la última pieza, el rugido inconfundible de un motor clásico rompió el silencio. Un Chevrolet Impala 1967 negro frenó frente a una cafetería iluminada y Dean Winchester bajó la ventanilla.`,
+              `—Sam dice que el último engranaje está pasando el cruce —dijo Dean señalando la cafetería—, pero antes de mover un dedo vamos a comer algo decente. Entren.`,
+              `Al abrir la puerta los recibió ${clueSpan('dia-12', { lowerFirst: true })} flotando en el ambiente. Manu eligió la mesa de la esquina y pidió el arranque perfecto para recargar fuerzas: ${clueSpan('dia-20')}.`
             ]
           },
           {
             roman: 'IV',
-            shortTitle: 'Los Pequeños Placeres',
-            title: 'El Banquete Sin Complicaciones',
-            epigraph: '«Pocas cosas arreglan una semana pesada tan rápido como comer bien.»',
+            part: '2/3',
+            shortTitle: 'Cap. IV • La Mesa',
+            title: 'El Menú Oficial del Equipo',
+            epigraph: '«Hay cosas negociables en la vida, pero el menú titular no es una de ellas.»',
             drawArt: drawChapterArt4,
             paragraphs: [
-              `En cualquier alianza seria hay temas que no se negocian, y la comida está en el primer lugar de la lista.`,
-              `Un buen día en territorio de Manu arranca sin afán con ${clueSpan('dia-20')}, mientras en el ambiente se cuela ${clueSpan('dia-12', { lowerFirst: true })}. Para almorzar o cenar tampoco hay debate: el plato titular es ${clueSpan('dia-3', { lowerFirst: true })}, acompañado de ${clueSpan('dia-4')} y, para equilibrar el asunto, ${clueSpan('dia-14', { lowerFirst: true })}.`,
-              `Y si la semana se puso pesada, el protocolo de rescate es clarísimo: ${clueSpan('dia-8', { lowerFirst: true })} o un buen helado de ${clueSpan('nov-28', { stripPrefixRe: /^helado\s+de\s+/i, lowerFirst: true })} —la primera pista con la que abrió este calendario el 28 de noviembre—, con un detalle sobrio de ${clueSpan('dia-5', { stripPrefixRe: /^(un\s+ramo\s+de\s+|unos\s+|los\s+)/i, lowerFirst: true })} cerca.`
+              `Sam extendió el mapa sobre la mesa mientras Dean intentaba picar del plato ajeno. —Ni se te ocurra —le advirtió Manu riéndose mientras protegía el plato titular de la noche: ${clueSpan('dia-3', { lowerFirst: true })}.`,
+              `Para acompañar pidió ${clueSpan('dia-4')} bien frío, y dejó unos ${clueSpan('dia-14', { lowerFirst: true })} listos para el camino. Thor aprobó la mesa golpeando el banco con entusiasmo y Tsukishima se limitó a decir que, por una vez, alguien pedía con criterio.`,
+              `—Oye, me cae bien tu equipo —dijo Dean levantando su vaso—. Cero drama y buen gusto para la comida.`
+            ]
+          },
+          {
+            roman: 'IV',
+            part: '3/3',
+            shortTitle: 'Cap. IV • Rescate Dulce',
+            title: 'El Protocolo de Emergencia',
+            epigraph: '«Un buen postre a tiempo cambia cualquier marcador.»',
+            drawArt: drawChapterArt4,
+            paragraphs: [
+              `Justo cuando Sam encontró la señal del tercer engranaje debajo de la campana del mostrador, la mesera dejó en la mesa el toque final: ${clueSpan('dia-8', { lowerFirst: true })} y un buen helado de ${clueSpan('nov-28', { stripPrefixRe: /^helado\s+de\s+/i, lowerFirst: true })} —el mismo sabor con el que abrió todo este mes el 28 de noviembre.`,
+              `En un florero discreto junto a la ventana descansaban unos ${clueSpan('dia-5', { stripPrefixRe: /^(un\s+ramo\s+de\s+|unos\s+|los\s+)/i, lowerFirst: true })}. Manu tomó el tercer engranaje que le entregó Sam y miró al grupo.`,
+              `—Ya tenemos los tres —anunció—. Hora de volver y poner ese reloj a andar.`
+            ]
+          },
+
+          // --- CAPÍTULO V (Págs. 25–30) ---
+          {
+            roman: 'V',
+            part: '1/3',
+            shortTitle: 'Cap. V • El Bloqueo',
+            title: 'Jugada de Último Segundo',
+            epigraph: '«Un solo bloqueo en el instante exacto cierra cualquier partido.»',
+            drawArt: drawChapterArt5,
+            paragraphs: [
+              `De regreso en la sala del calendario, el agujero violeta del techo soltó una última ráfaga de chispas justo cuando Manu colocaba el tercer engranaje en su sitio.`,
+              `Antes de que la chispa pudiera golpear el mecanismo, Kei Tsukishima dio dos pasos rápidos, saltó al segundo exacto y la desvió en seco con un bloqueo limpio de libro. Aterrizó tranquilo, se acomodó las gafas y miró a Gojo.`,
+              `—Tsk… así se resuelve sin romper media ciudad —dijo—. De nada.`
             ]
           },
           {
             roman: 'V',
-            shortTitle: 'Fuera de Horario',
-            title: 'Fuera de Horario',
-            epigraph: '«Sabe estar cuando importa y descansar sin culpa cuando toca.»',
+            part: '2/3',
+            shortTitle: 'Cap. V • Fuera de Horario',
+            title: 'El Premio Real',
+            epigraph: '«Después del caos, descansar sin culpa es la mejor victoria.»',
             drawArt: drawChapterArt5,
             paragraphs: [
+              `Con el reloj zumbando otra vez, Thor preguntó qué gran banquete de victoria merecía la capitana de la misión. Manu se encogió de hombros: cero fiestas ruidosas ni protocolos eternos.`,
               isAdapted
-                ? `Cuando se acaba el caos de entregas y pendientes, el plan tranquilo ideal no necesita mayor producción: ${clueSpan('dia-13')}, sin mirar el reloj y sin drama.`
-                : `Cuando se acaba el caos de entregas y pendientes, su plan tranquilo ideal lo resumió sin rodeos: «${clueSpan('dia-13')}», sin mirar el reloj y sin drama.`,
-              `Si toca elegir pantalla, siempre tiene pase libre para volver a ${clueSpan('dia-7')}; y cuando le sobra una tarde entera para ella sola, el pasatiempo oficial es ${clueSpan('dia-16', { lowerFirst: true })}.`,
+                ? `Su plan perfecto después de cualquier semana pesada era mucho más honesto: ${clueSpan('dia-13')}, sin mirar la hora.`
+                : `Su plan perfecto después de cualquier semana pesada lo dijo sin rodeos: «${clueSpan('dia-13')}», sin mirar la hora.`,
+              `—Y si hay pantalla encendida, maratón de ${clueSpan('dia-7')} —agregó ella. Desde la puerta, Dean sonrió orgulloso—. O simplemente perderse un rato en ${clueSpan('dia-16', { lowerFirst: true })}.`
+            ]
+          },
+          {
+            roman: 'V',
+            part: '3/3',
+            shortTitle: 'Cap. V • El Código',
+            title: 'Lo Que Sí Funciona',
+            epigraph: '«Las mejores amistades se notan en los detalles pequeños, no en los discursos.»',
+            drawArt: drawChapterArt5,
+            paragraphs: [
+              `Mientras Gojo intentaba convencer a todos de que él había planeado el viaje entero desde el principio, Tsukishima miró el calendario de diciembre ya iluminado de punta a punta.`,
               isAdapted
-                ? `Al final, el secreto para sacarle una sonrisa real nunca fueron los discursos largos ni las exageraciones; basta un gesto sencillo: ${clueSpan('dia-23')}.`
-                : `Al final, el secreto para sacarle una sonrisa real nunca fueron los discursos largos; ella misma lo dejó claro: «${clueSpan('dia-23')}».`
+                ? `—Al final es bastante simple —comentó en voz baja—. Para sacarle una sonrisa de verdad a Manu no hacen falta fuegos artificiales; basta ${clueSpan('dia-23')}.`
+                : `—Al final es bastante simple —comentó en voz baja—. Ella misma dejó la clave escrita: «${clueSpan('dia-23')}».`,
+              `El León Blanco soltó un resoplido suave de aprobación y se echó junto a la chimenea. Todo estaba en su lugar.`
+            ]
+          },
+
+          // --- CAPÍTULO VI (Págs. 31–36) ---
+          {
+            roman: 'VI',
+            part: '1/3',
+            shortTitle: 'Cap. VI • Medianoche',
+            title: 'El Reloj Vuelve a Correr',
+            epigraph: '«Cuando el equipo funciona, hasta el caos termina en buena historia.»',
+            drawArt: drawChapterArt6,
+            paragraphs: [
+              `El segundero dio un salto limpio y cruzó por fin la medianoche. Las luces de la sala pasaron de la alerta a un brillo tibio de Navidad. Thor levantó su vaso celebrando como si hubiera ganado un torneo, y Gojo juró que nunca había estado preocupado.`,
+              `Tsukishima chocó el puño suavemente con Manu antes de volver a ponerse los audífonos. —Buen partido, capitana —dijo—. Si vuelven a romper algo el próximo año, me avisas.`,
+              `Uno por uno, los invitados del multiverso fueron regresando a sus mundos, dejando la sala en calma y el libro abierto sobre la mesa.`
             ]
           },
           {
             roman: 'VI',
-            shortTitle: 'Los 20 Apenas Empiezan',
-            title: 'El Capítulo que Apenas Empieza',
-            epigraph: '«Volumen I • Diciembre 2026 — Buen cierre de año y mejor comienzo de etapa.»',
+            part: '2/3',
+            shortTitle: 'Cap. VI • El Mapa',
+            title: 'Los 20 Apenas Empiezan',
+            epigraph: '«Lo mejor de una etapa nueva es que todavía tiene todas las páginas en blanco.»',
             drawArt: drawChapterArt6,
             paragraphs: [
-              `Llegamos al final de diciembre y al cierre de los veintisiete sobres, pero esto apenas abre el Volumen I.`,
-              `Arrancas tus veinte con una meta genial en el radar: ${clueSpan('dia-22')}. Sin presiones ni carreras: ojalá vayas tachando cada plan a tu propio ritmo y disfrutando el camino tal como eres.`,
-              `Gracias por la buena energía, las risas, el código propio y por ser esa gran aliada que hace más llevadero el día a día. Que disfrutes tus veinte en grande. Feliz Navidad, Manu ∞`
+              `Sobre la última hoja del libro apareció una brújula dorada apuntando hacia adelante. Acabas de arrancar tus veinte con una meta genial en la mira: ${clueSpan('dia-22')}.`,
+              `No hay carreras ni fechas límite para tacharla; lo bueno de esta etapa es ir disfrutando cada parada a tu propio ritmo, con tu humor directo, tus audífonos puestos y tu forma auténtica de ver las cosas.`,
+              `Y si en medio de la universidad o de cualquier semana pesada el caos vuelve a subir el volumen, ya sabes que siempre hay equipo para bajarlo y seguirle el juego.`
+            ]
+          },
+          {
+            roman: 'VI',
+            part: '3/3',
+            shortTitle: 'Cap. VI • Epílogo',
+            title: 'Fin del Volumen I',
+            epigraph: '«Volumen I • Diciembre 2026 — Gracias por las risas y el código propio.»',
+            drawArt: drawChapterArt6,
+            paragraphs: [
+              `Veintisiete sobres después, cada pista que dejaste en diciembre encontró su lugar dentro de esta historia —desde aquel primer helado del 28 de noviembre hasta la última ocurrencia de la víspera.`,
+              `Ojalá cuando vuelvas a abrir estas páginas en un día cualquiera te saque una risa recordar este mes, tus personajes favoritos y todo lo que quedó guardado aquí.`,
+              `Gracias por ser esa gran amiga y aliada con la que nunca hace falta fingir. Que descanses, te recuperes pronto y disfrutes tus veinte en grande. Feliz Navidad, Manu ∞`
             ]
           }
         ];
@@ -2613,8 +2788,17 @@
 
       function renderChapterDots() {
         if (!chapterDots) return;
-        chapterDots.innerHTML = chapters.map((c, idx) => `
-          <button type="button" class="d24-chap-dot ${idx === currentChapter ? 'active' : ''}" data-cidx="${idx}" aria-label="Ir al Capítulo ${c.roman}">${c.roman}</button>
+        const activeRoman = (chapters[currentChapter] && chapters[currentChapter].roman) || 'I';
+        const seen = new Set();
+        const uniqueChapters = [];
+        chapters.forEach((c, idx) => {
+          if (!seen.has(c.roman)) {
+            seen.add(c.roman);
+            uniqueChapters.push({ roman: c.roman, startIdx: idx });
+          }
+        });
+        chapterDots.innerHTML = uniqueChapters.map((u) => `
+          <button type="button" class="d24-chap-dot ${u.roman === activeRoman ? 'active' : ''}" data-cidx="${u.startIdx}" aria-label="Ir al Capítulo ${u.roman}">${u.roman}</button>
         `).join('');
         chapterDots.querySelectorAll('.d24-chap-dot').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -2626,13 +2810,14 @@
 
       function renderCurrentSpread() {
         const ch = chapters[currentChapter] || chapters[0];
-        document.getElementById('d24LeftRoman').textContent = `Cap. ${ch.roman}`;
-        document.getElementById('d24ChapNum').textContent = `Capítulo ${ch.roman}`;
+        const totalPages = chapters.length * 2;
+        document.getElementById('d24LeftRoman').textContent = ch.part ? `Cap. ${ch.roman} • ${ch.part}` : `Cap. ${ch.roman}`;
+        document.getElementById('d24ChapNum').textContent = `Capítulo ${ch.roman}${ch.part ? ` (${ch.part})` : ''}`;
         document.getElementById('d24ChapTitle').textContent = ch.title;
         document.getElementById('d24ChapEpigraph').textContent = ch.epigraph;
         document.getElementById('d24RightHeaderTitle').textContent = ch.shortTitle;
-        document.getElementById('d24LeftPageNum').textContent = `— ${String(currentChapter * 2 + 1).padStart(2, '0')} —`;
-        document.getElementById('d24RightPageNum').textContent = `— ${String(currentChapter * 2 + 2).padStart(2, '0')} —`;
+        document.getElementById('d24LeftPageNum').textContent = `— ${String(currentChapter * 2 + 1).padStart(2, '0')} / ${totalPages} —`;
+        document.getElementById('d24RightPageNum').textContent = `— ${String(currentChapter * 2 + 2).padStart(2, '0')} / ${totalPages} —`;
 
         const proseEl = document.getElementById('d24ChapProse');
         proseEl.innerHTML = ch.paragraphs.map((p) => `<p>${p}</p>`).join('');
