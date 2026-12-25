@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
   <link rel="stylesheet" href="css/auth-gate.css?v=2" />
-  <script src="js/auth-gate.js?v=7"></script>
-  <link rel="stylesheet" href="css/animations.css?v=2" />
-  <link rel="stylesheet" href="css/day-page.css?v=4" />
+  <script src="js/auth-gate.js?v=8"></script>
+  <link rel="stylesheet" href="css/animations.css?v=3" />
+  <link rel="stylesheet" href="css/day-page.css?v=5" />
 
   <style>
     :root {
@@ -52,6 +52,30 @@
     body[data-index-theme="thor"] .back-portal-btn:hover {
       border-color: #fde047;
       box-shadow: 0 0 26px rgba(250, 204, 21, 0.36);
+    }
+
+    body[data-index-theme="tsukishima"] {
+      --pg-accent: #fb923c;
+      --pg-accent-2: #facc15;
+      --pg-ok: #fde047;
+      --pg-panel: rgba(11, 14, 26, 0.93);
+      --pg-card: rgba(15, 19, 34, 0.91);
+      --pg-border: rgba(251, 146, 60, 0.38);
+      background:
+        radial-gradient(circle at 22% 18%, rgba(249, 115, 22, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 78% 76%, rgba(250, 204, 21, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #090e1e 0%, #04060d 100%);
+    }
+
+    body[data-index-theme="tsukishima"] .back-portal-btn {
+      border-color: rgba(251, 146, 60, 0.48);
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.18);
+      color: #ffedd5;
+    }
+
+    body[data-index-theme="tsukishima"] .back-portal-btn:hover {
+      border-color: #fde047;
+      box-shadow: 0 0 26px rgba(249, 115, 22, 0.38);
     }
 
     main.pg-wrapper {
@@ -98,6 +122,10 @@
       background: rgba(250, 204, 21, 0.18);
     }
 
+    body[data-index-theme="tsukishima"] .pg-refresh-btn:hover {
+      background: rgba(249, 115, 22, 0.2);
+    }
+
     .pg-hero {
       text-align: center;
       max-width: 720px;
@@ -121,6 +149,11 @@
     body[data-index-theme="thor"] .pg-eyebrow {
       background: rgba(250, 204, 21, 0.14);
       color: #fde047;
+    }
+
+    body[data-index-theme="tsukishima"] .pg-eyebrow {
+      background: rgba(249, 115, 22, 0.16);
+      color: #fed7aa;
     }
 
     .pg-title {
@@ -238,6 +271,10 @@
       background: linear-gradient(90deg, #2563eb, #f59e0b, #fde047);
     }
 
+    body[data-index-theme="tsukishima"] .pg-progress-fill {
+      background: linear-gradient(90deg, #ea580c, #f97316, #fde047);
+    }
+
     /* ================= FILTROS ================= */
     .pg-toolbar {
       display: flex;
@@ -285,6 +322,11 @@
       border-color: #facc15;
     }
 
+    body[data-index-theme="tsukishima"] .pg-filter-btn.active {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(250, 204, 21, 0.22));
+      border-color: #fb923c;
+    }
+
     .pg-sync-note {
       font-size: 0.75rem;
       color: #94a3b8;
@@ -323,6 +365,11 @@
     body[data-index-theme="thor"] .pg-day-card.is-done {
       border-color: rgba(250, 204, 21, 0.48);
       background: linear-gradient(150deg, rgba(22, 26, 44, 0.94), rgba(34, 24, 18, 0.92));
+    }
+
+    body[data-index-theme="tsukishima"] .pg-day-card.is-done {
+      border-color: rgba(251, 146, 60, 0.5);
+      background: linear-gradient(150deg, rgba(18, 22, 38, 0.95), rgba(36, 19, 11, 0.92));
     }
 
     .pg-day-head {
@@ -371,6 +418,12 @@
       color: #fef08a;
     }
 
+    body[data-index-theme="tsukishima"] .pg-status-badge.done {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: rgba(253, 224, 71, 0.55);
+      color: #fef08a;
+    }
+
     .pg-status-badge.pending {
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.36);
@@ -413,6 +466,12 @@
       color: #fef08a;
     }
 
+    body[data-index-theme="tsukishima"] .pg-extra-pill {
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(251, 146, 60, 0.36);
+      color: #fed7aa;
+    }
+
     .pg-jumps-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -448,6 +507,10 @@
       background: rgba(250, 204, 21, 0.2);
     }
 
+    body[data-index-theme="tsukishima"] .pg-jump-link:hover {
+      background: rgba(249, 115, 22, 0.22);
+    }
+
     .pg-jump-link.primary {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.24));
       border-color: rgba(56, 189, 248, 0.52);
@@ -457,6 +520,11 @@
     body[data-index-theme="thor"] .pg-jump-link.primary {
       background: linear-gradient(135deg, rgba(250, 204, 21, 0.26), rgba(37, 99, 235, 0.26));
       border-color: rgba(250, 204, 21, 0.56);
+    }
+
+    body[data-index-theme="tsukishima"] .pg-jump-link.primary {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.3), rgba(250, 204, 21, 0.22));
+      border-color: rgba(251, 146, 60, 0.58);
     }
 
     .pg-empty {
@@ -538,12 +606,12 @@
   </main>
 
   <script defer src="js/particles.js?v=6"></script>
-  <script defer src="js/coupons-panel.js?v=4"></script>
+  <script defer src="js/coupons-panel.js?v=5"></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
 
-      // 1. Heredar exactamente el tema activo (Gojo o Thor) sin volver a sortear al azar
+      // 1. Heredar exactamente el tema activo (Gojo, Thor o Tsukishima) sin volver a sortear al azar
       const activeTheme = (() => {
         try { return localStorage.getItem('manu_active_theme_id_v1') || 'gojo'; } catch { return 'gojo'; }
       })();
@@ -556,14 +624,22 @@
       if (eyebrowEl) {
         eyebrowEl.textContent = activeTheme === 'thor'
           ? 'Pasaporte de Asgard ⚡'
-          : 'Pasaporte del Infinito ∞';
+          : (activeTheme === 'tsukishima' ? 'Pasaporte de Karasuno 🌙🏐' : 'Pasaporte del Infinito ∞');
       }
-      if (activeTheme === 'thor' && typeof window.setParticlePalette === 'function') {
-        window.setParticlePalette([
-          'rgba(96, 165, 250, 0.65)',
-          'rgba(250, 204, 21, 0.55)',
-          'rgba(224, 242, 254, 0.45)'
-        ]);
+      if (typeof window.setParticlePalette === 'function') {
+        if (activeTheme === 'thor') {
+          window.setParticlePalette([
+            'rgba(96, 165, 250, 0.65)',
+            'rgba(250, 204, 21, 0.55)',
+            'rgba(224, 242, 254, 0.45)'
+          ]);
+        } else if (activeTheme === 'tsukishima') {
+          window.setParticlePalette([
+            'rgba(249, 115, 22, 0.66)',
+            'rgba(250, 204, 21, 0.56)',
+            'rgba(125, 211, 252, 0.48)'
+          ]);
+        }
       }
 
       const CLOUD_URL =

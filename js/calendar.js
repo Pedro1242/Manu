@@ -134,6 +134,52 @@ const PORTAL_THEME_FRAMES = {
       <path d="M 74,206 C 74,201 82,201 90,206 C 98,211 106,211 106,206 C 106,201 98,201 90,206 C 82,211 74,211 74,206 Z" fill="none" stroke="#e9d5ff" stroke-width="1.9" stroke-linecap="round"/>
       <circle cx="90" cy="206" r="2" fill="#38bdf8"/>
     </svg>
+  `,
+  tsukishima: `
+    <svg class="day-theme-frame frame-tsukishima" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Arco nocturno de Karasuno con malla sutil de red y luna creciente -->
+      <path class="frame-filigree" d="M 16,96 A 74,74 0 0,1 164,96 L 164,190 Q 164,205 149,205 L 31,205 Q 16,205 16,190 Z" fill="none" stroke="#fb923c" stroke-width="1.5" opacity="0.66"/>
+      <!-- Luna creciente plateada-dorada (Tsuki) en la cima -->
+      <path d="M 94,7 A 11,11 0 1,0 103,24 A 8.6,8.6 0 1,1 94,7 Z" fill="#fde047" opacity="0.95"/>
+      <circle cx="77" cy="18" r="1.8" fill="#7dd3fc" opacity="0.9"/>
+      <!-- Trazos finos de red de voleibol y reflejo de gafas en los costados -->
+      <line x1="12" y1="86" x2="18" y2="86" stroke="#f97316" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="10" y1="116" x2="17" y2="116" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="12" y1="146" x2="18" y2="146" stroke="#f97316" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="162" y1="86" x2="168" y2="86" stroke="#f97316" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="163" y1="116" x2="170" y2="116" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="162" y1="146" x2="168" y2="146" stroke="#f97316" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M 13,90 L 13,152 M 167,90 L 167,152" fill="none" stroke="#fed7aa" stroke-width="1.15" stroke-dasharray="5 5" opacity="0.62"/>
+      <!-- Destellos celestes sutiles (reflejo de gafas deportivas) -->
+      <circle cx="24" cy="50" r="2.8" fill="#7dd3fc" opacity="0.88"/>
+      <circle cx="156" cy="50" r="2.8" fill="#fb923c" opacity="0.88"/>
+      <!-- Emblema #11 minimalista en la base -->
+      <path d="M 68,205 L 90,212 L 112,205 L 90,199 Z" fill="none" stroke="#fb923c" stroke-width="1.45" opacity="0.86"/>
+      <line x1="87.5" y1="202.2" x2="87.5" y2="208.8" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="92.5" y1="202.2" x2="92.5" y2="208.8" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  `,
+  tsukishimaCompleted: `
+    <svg class="day-theme-frame frame-tsukishima frame-completed" viewBox="0 0 180 220" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Doble arco Luna Dorada de Karasuno (bloqueo perfecto • capítulo completado) -->
+      <path class="frame-filigree" d="M 14,96 A 76,76 0 0,1 166,96 L 166,190 Q 166,207 149,207 L 31,207 Q 14,207 14,190 Z" fill="none" stroke="#fb923c" stroke-width="2.25" opacity="0.96"/>
+      <path d="M 20,97 A 70,70 0 0,1 160,97 L 160,189 Q 160,201 148,201 L 32,201 Q 20,201 20,189 Z" fill="none" stroke="#fde047" stroke-width="1.25" stroke-dasharray="8 4" opacity="0.82"/>
+      <!-- Corona Lunar Dorada (Luna llena + creciente de Karasuno) en la cima -->
+      <circle cx="90" cy="18" r="13" fill="#f97316" opacity="0.26"/>
+      <circle cx="90" cy="18" r="8.2" fill="#fde047" opacity="0.96"/>
+      <path d="M 93,10 A 8.2,8.2 0 1,0 98,23 A 6.5,6.5 0 1,1 93,10 Z" fill="#fffbeb"/>
+      <path d="M 68,20 L 76,17 L 74,23 Z M 112,20 L 104,17 L 106,23 Z" fill="#fb923c" opacity="0.94"/>
+      <!-- Plumas doradas de cuervo y destellos de bloqueo en los costados -->
+      <path d="M 10,80 Q 2,120 11,162 M 170,80 Q 178,120 169,162" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+      <circle cx="28" cy="44" r="2.7" fill="#fde047"/>
+      <circle cx="152" cy="44" r="2.7" fill="#7dd3fc"/>
+      <circle cx="10" cy="122" r="2.5" fill="#fb923c"/>
+      <circle cx="170" cy="122" r="2.5" fill="#fb923c"/>
+      <!-- Sello #11 Karasuno iluminado en la base -->
+      <path d="M 62,206 L 90,215 L 118,206 L 90,198 Z" fill="#f97316" opacity="0.34" stroke="#fde047" stroke-width="1.7"/>
+      <line x1="87.2" y1="202.2" x2="87.2" y2="209.8" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="92.8" y1="202.2" x2="92.8" y2="209.8" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
   `
 };
 
@@ -197,12 +243,17 @@ function getActiveThemeId() {
 }
 
 function getActiveThemeSymbol() {
-  return getActiveThemeId() === 'thor' ? '⚡' : '∞';
+  const id = getActiveThemeId();
+  if (id === 'thor') return '⚡';
+  if (id === 'tsukishima') return '🌙';
+  return '∞';
 }
 
 function getPortalFrameHtml(themeId, isCompleted = false) {
   if (isCompleted) {
-    return themeId === 'thor' ? PORTAL_THEME_FRAMES.thorCompleted : PORTAL_THEME_FRAMES.gojoCompleted;
+    if (themeId === 'thor') return PORTAL_THEME_FRAMES.thorCompleted;
+    if (themeId === 'tsukishima') return PORTAL_THEME_FRAMES.tsukishimaCompleted;
+    return PORTAL_THEME_FRAMES.gojoCompleted;
   }
   return PORTAL_THEME_FRAMES[themeId] || PORTAL_THEME_FRAMES.gojo;
 }

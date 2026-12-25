@@ -262,6 +262,49 @@ body[data-index-theme="thor"] .itadori-send-btn {
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.48), rgba(37, 99, 235, 0.45));
 }
 
+/* ================= ARMONÍA TEMA KEI TSUKISHIMA PARA BUZÓN DE ITADORI ================= */
+body[data-index-theme="tsukishima"] .itadori-fab-btn {
+  border-color: rgba(251, 146, 60, 0.54);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.62), 0 0 14px rgba(249, 115, 22, 0.26);
+  color: #ffedd5;
+}
+
+body[data-index-theme="tsukishima"] .itadori-fab-btn:hover {
+  border-color: #fde047;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.74), 0 0 20px rgba(249, 115, 22, 0.44);
+}
+
+body[data-index-theme="tsukishima"] .itadori-avatar-ring,
+body[data-index-theme="tsukishima"] .itadori-hero-badge {
+  border-color: #fb923c;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.28), rgba(11, 15, 28, 0.95));
+}
+
+body[data-index-theme="tsukishima"] .itadori-pulse-dot {
+  background: #fb923c;
+  box-shadow: 0 0 8px #fb923c;
+}
+
+body[data-index-theme="tsukishima"] .itadori-modal-box {
+  background: linear-gradient(160deg, rgba(10, 14, 28, 0.98), rgba(34, 18, 10, 0.98));
+  border-color: rgba(251, 146, 60, 0.52);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.86), 0 0 32px rgba(249, 115, 22, 0.22);
+}
+
+body[data-index-theme="tsukishima"] .itadori-textarea {
+  border-color: rgba(251, 146, 60, 0.4);
+}
+
+body[data-index-theme="tsukishima"] .itadori-textarea:focus {
+  border-color: #fb923c;
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.28);
+}
+
+body[data-index-theme="tsukishima"] .itadori-send-btn {
+  border-color: #fb923c;
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.52), rgba(245, 158, 11, 0.42));
+}
+
 .itadori-close-btn {
   padding: 11px 16px;
   border-radius: 999px;

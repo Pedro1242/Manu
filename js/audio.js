@@ -8,8 +8,13 @@ const envelopeEl = document.getElementById('envelope');
 const TRACK_PRETTY_NAMES = {
   'intro-jjk.mp3': 'Gojo OST • I',
   'intro2-jjk.mp3': 'Gojo OST • II',
+  'gojo-theme3.mp3': 'Gojo OST • III',
+  'gojo-theme4.mp3': 'Gojo OST • IV',
   'thor-theme.mp3': 'Asgard OST • I',
-  'thor-theme2.mp3': 'Asgard OST • II'
+  'thor-theme2.mp3': 'Asgard OST • II',
+  'tsukishima-theme.mp3': 'Karasuno OST • I',
+  'tsukishima-theme2.mp3': 'Karasuno OST • II',
+  'tsukishima-theme3.mp3': 'Karasuno OST • III'
 };
 
 function formatTrackLabel(src) {
@@ -167,12 +172,14 @@ bgMusic.addEventListener('error', () => {
   if (playlist.length > 1 && consecutiveErrors < playlist.length) {
     currentTrack = (currentTrack + 1) % playlist.length;
     bgMusic.src = playlist[currentTrack];
+    updateTrackPillUI();
     if (!userPaused) bgMusic.play().catch(() => {});
   } else if (failed !== DEFAULT_FALLBACK_TRACK) {
     playlist = [DEFAULT_FALLBACK_TRACK];
     currentTrack = 0;
     consecutiveErrors = 0;
     bgMusic.src = DEFAULT_FALLBACK_TRACK;
+    updateTrackPillUI();
     if (!userPaused) bgMusic.play().catch(() => {});
   } else {
     audioToggle.style.borderColor = '#f43f5e';

@@ -84,6 +84,59 @@ window.INDEX_THEMES = [
         'rgba(224, 242, 254, 0.50)'
       ]
     }
+  },
+  {
+    id: 'tsukishima',
+    name: 'Kei Tsukishima',
+    subtitle: 'Haikyuu!! • Bloqueador Central #11',
+    eyebrow: 'Luna de Karasuno • #11 Diciembre',
+    whisper: 'Un destello de Karasuno bajo la luna 🌙',
+    badgeEmoji: '🌙',
+    favicon: 'assets/img/favicon-tsukishima.svg',
+    avatarCandidates: [
+      'assets/img/themes/kei/Kei.gif',
+      'assets/img/themes/kei/kei.gif',
+      'assets/img/themes/kei/kei-avatar.gif',
+      'assets/img/themes/tsukishima/tsukishima-avatar.gif',
+      'assets/img/themes/tsukishima/tsukishima-avatar.webp',
+      'assets/img/themes/tsukishima/tsukishima-avatar.png',
+      'assets/img/themes/tsukishima/tsukishima-emblem.svg'
+    ],
+    introImgCandidates: [
+      'assets/img/themes/kei/kei-intro.gif',
+      'assets/img/themes/kei/Kei.gif',
+      'assets/img/themes/tsukishima/tsukishima-intro.gif',
+      'assets/img/themes/tsukishima/tsukishima-avatar.gif',
+      'assets/img/themes/tsukishima/tsukishima-emblem.svg'
+    ],
+    bgImageCandidates: [
+      'assets/img/themes/kei/kei-bg.jpg',
+      'assets/img/themes/kei/kei-bg.webp',
+      'assets/img/themes/kei/kei-bg.png',
+      'assets/img/themes/tsukishima/tsukishima-bg.jpg',
+      'assets/img/themes/tsukishima/tsukishima-bg.webp',
+      'assets/img/themes/tsukishima/tsukishima-bg.png'
+    ],
+    playlist: [
+      'assets/audio/tsukishima-theme.mp3',
+      'assets/audio/tsukishima-theme2.mp3'
+    ],
+    floatingIcons: ['🌙', '🏐', '👓', '✦'],
+    colors: {
+      cyan: '#fb923c',
+      blue: '#f97316',
+      purple: '#facc15',
+      red: '#7dd3fc',
+      bodyBg:
+        'radial-gradient(circle at 22% 20%, rgba(249, 115, 22, 0.22) 0%, transparent 46%), ' +
+        'radial-gradient(circle at 78% 76%, rgba(250, 204, 21, 0.16) 0%, transparent 48%), ' +
+        'radial-gradient(circle at 50% 50%, #090e1e 0%, #04060d 100%)',
+      particles: [
+        'rgba(249, 115, 22, 0.66)',
+        'rgba(250, 204, 21, 0.56)',
+        'rgba(125, 211, 252, 0.48)'
+      ]
+    }
   }
 ];
 

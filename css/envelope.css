@@ -379,6 +379,85 @@ body[data-index-theme="thor"] .tap-hint {
   color: #fef9c3;
 }
 
+/* ================= ARMONÍA STAGE 1 PARA TEMA KEI TSUKISHIMA (KARASUNO #11) ================= */
+body[data-index-theme="tsukishima"] .whisper-text {
+  border-color: rgba(251, 146, 60, 0.55);
+  color: #ffedd5;
+  text-shadow: 0 0 18px rgba(249, 115, 22, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58), 0 0 24px rgba(249, 115, 22, 0.22);
+}
+
+body[data-index-theme="tsukishima"] .intro-mini-title {
+  background: linear-gradient(120deg, #ffffff 18%, #fed7aa 55%, #fde047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body[data-index-theme="tsukishima"] .satoru-intro-aura {
+  background: linear-gradient(145deg, rgba(249, 115, 22, 0.82), rgba(250, 204, 21, 0.78));
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, 0.84),
+    0 0 38px rgba(249, 115, 22, 0.42),
+    0 0 56px rgba(250, 204, 21, 0.24);
+}
+
+body[data-index-theme="tsukishima"] .satoru-intro-aura::before {
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.34) 0%, rgba(250, 204, 21, 0.2) 55%, transparent 74%);
+}
+
+body[data-index-theme="tsukishima"] .satoru-intro-aura::after {
+  border-color: rgba(251, 146, 60, 0.65);
+}
+
+body[data-index-theme="tsukishima"] .envelope-glow {
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.36), rgba(250, 204, 21, 0.22), transparent 72%);
+}
+
+body[data-index-theme="tsukishima"] .envelope-flap {
+  background: linear-gradient(180deg, #1f1b2e 0%, #0d1120 100%);
+}
+
+body[data-index-theme="tsukishima"] .envelope-front-foil {
+  color: rgba(254, 215, 170, 0.85);
+}
+
+body[data-index-theme="tsukishima"] .infinity-seal {
+  background: radial-gradient(circle at 35% 30%, #fde047 0%, #ea580c 52%, #090d1a 92%);
+  border-color: rgba(254, 240, 138, 0.92);
+  box-shadow:
+    0 0 28px rgba(249, 115, 22, 0.82),
+    0 0 48px rgba(250, 204, 21, 0.46),
+    inset 0 2px 6px rgba(255, 255, 255, 0.4);
+}
+
+body[data-index-theme="tsukishima"] .seal-ring {
+  border-color: rgba(251, 146, 60, 0.85);
+}
+
+body[data-index-theme="tsukishima"] .inner-invitation {
+  border-color: rgba(251, 146, 60, 0.58);
+  background: linear-gradient(155deg, rgba(13, 17, 32, 0.96), rgba(34, 18, 10, 0.96));
+  box-shadow: inset 0 0 24px rgba(249, 115, 22, 0.16);
+}
+
+body[data-index-theme="tsukishima"] .inner-invitation .mini-tag {
+  color: #fed7aa;
+}
+
+body[data-index-theme="tsukishima"] .inner-invitation p {
+  color: #ffedd5;
+}
+
+body[data-index-theme="tsukishima"] .envelope-svg-body rect,
+body[data-index-theme="tsukishima"] .envelope-svg-body path:last-of-type {
+  stroke: rgba(251, 146, 60, 0.55);
+}
+
+body[data-index-theme="tsukishima"] .tap-hint {
+  border-color: rgba(251, 146, 60, 0.48);
+  color: #ffedd5;
+}
+
 @media (max-width: 720px) {
   .envelope-stage {
     gap: 20px;

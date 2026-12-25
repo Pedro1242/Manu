@@ -14,9 +14,12 @@
   function setManuFavicon(themeId, explicitPath) {
     try {
       const id = String(themeId || '').trim().toLowerCase();
+      const favFile = id === 'thor'
+        ? 'favicon-thor.svg'
+        : (id === 'tsukishima' ? 'favicon-tsukishima.svg' : 'favicon.svg');
       const relPath = explicitPath
         ? (/^(https?:|data:|\/|\.\.\/)/i.test(explicitPath) ? explicitPath : `${assetPrefix}${explicitPath}`)
-        : `${assetPrefix}assets/img/${id === 'thor' ? 'favicon-thor.svg' : 'favicon.svg'}`;
+        : `${assetPrefix}assets/img/${favFile}`;
       let link = document.querySelector('link[rel="icon"]');
       if (!link) {
         link = document.createElement('link');
@@ -221,6 +224,9 @@
     if (activeTheme === 'thor') {
       return `${assetPrefix}assets/img/themes/thor/thor-avatar.gif`;
     }
+    if (activeTheme === 'tsukishima') {
+      return `${assetPrefix}assets/img/themes/kei/Kei.gif`;
+    }
     return `${assetPrefix}assets/img/mini satoru2.gif`;
   }
 
@@ -295,7 +301,7 @@
         ${isModal ? '<button type="button" class="auth-modal-close" id="authModalClose" aria-label="Cerrar">✕</button>' : ''}
         <div class="auth-avatar-ring">
           <div class="auth-avatar-inner">
-            <img id="authAvatarImg" src="${getActiveAvatarSrc()}" alt="Portal del Infinito" />
+            <img id="authAvatarImg" src="${getActiveAvatarSrc()}" onerror="this.onerror=null;this.src='${assetPrefix}assets/img/themes/tsukishima/tsukishima-emblem.svg';" alt="Portal del Infinito" />
           </div>
         </div>
         <span class="auth-eyebrow" id="authEyebrow">PORTAL DEL INFINITO • DICIEMBRE</span>

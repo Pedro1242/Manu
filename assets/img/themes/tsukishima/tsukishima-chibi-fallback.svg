@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#facc15" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="jersey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171f32"/>
+      <stop offset="100%" stop-color="#090d18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Halo lunar suave -->
+  <circle cx="160" cy="184" r="145" fill="url(#aura)"/>
+  <path d="M 228 38 A 34 34 0 1 0 256 88 A 27 27 0 1 1 228 38 Z" fill="#fde047" opacity="0.92"/>
+  <circle cx="76" cy="78" r="3" fill="#7dd3fc"/>
+  <circle cx="258" cy="134" r="2.4" fill="#fb923c"/>
+
+  <!-- Sombra en el piso -->
+  <ellipse cx="160" cy="354" rx="68" ry="12" fill="#030712" opacity="0.55"/>
+
+  <!-- Piernas y tenis deportivos -->
+  <rect x="128" y="294" width="22" height="44" rx="10" fill="#fde2c4"/>
+  <rect x="170" y="294" width="22" height="44" rx="10" fill="#fde2c4"/>
+  <rect x="125" y="280" width="28" height="26" rx="6" fill="#0b0f1c" stroke="#f97316" stroke-width="2"/>
+  <rect x="167" y="280" width="28" height="26" rx="6" fill="#0b0f1c" stroke="#f97316" stroke-width="2"/>
+  <rect x="120" y="332" width="34" height="18" rx="9" fill="#f8fafc" stroke="#f97316" stroke-width="2.2"/>
+  <rect x="166" y="332" width="34" height="18" rx="9" fill="#f8fafc" stroke="#f97316" stroke-width="2.2"/>
+
+  <!-- Camiseta Karasuno #11 -->
+  <path d="M 106 206 Q 160 194 214 206 L 206 288 L 114 288 Z" fill="url(#jersey)" stroke="#f97316" stroke-width="3"/>
+  <path d="M 138 202 L 160 222 L 182 202" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+  <text x="160" y="264" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="34" fill="#ffffff" text-anchor="middle">11</text>
+
+  <!-- Audífonos blancos al cuello -->
+  <path d="M 122 198 Q 160 218 198 198" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="124" cy="204" rx="12" ry="15" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <ellipse cx="196" cy="204" rx="12" ry="15" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+
+  <!-- Brazos + Balón de Voleibol -->
+  <path d="M 108 214 Q 88 244 104 270" fill="none" stroke="#fde2c4" stroke-width="17" stroke-linecap="round"/>
+  <path d="M 212 214 Q 236 240 220 266" fill="none" stroke="#fde2c4" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="226" cy="258" r="26" fill="#fef9c3" stroke="#1e3a8a" stroke-width="2.6"/>
+  <path d="M 204 248 Q 226 238 248 250 M 205 266 Q 226 258 247 270 M 224 232 Q 216 258 228 284" fill="none" stroke="#f97316" stroke-width="2.6"/>
+
+  <!-- Cabeza Chibi -->
+  <rect x="148" y="182" width="24" height="22" rx="8" fill="#fde2c4"/>
+  <circle cx="160" cy="134" r="64" fill="#fde2c4"/>
+
+  <!-- Cabello rubio de Tsukishima con mechones sobre la frente -->
+  <path d="M 92 132 C 88 76, 128 52, 162 54 C 198 52, 232 78, 228 132 C 222 106, 206 96, 194 114 C 186 96, 172 98, 164 120 C 154 98, 138 98, 130 118 C 118 98, 102 106, 92 132 Z" fill="url(#hair)"/>
+  <path d="M 102 82 L 92 66 L 112 72 Z M 160 54 L 166 38 L 174 56 Z M 214 80 L 226 68 L 220 88 Z" fill="#facc15"/>
+
+  <!-- Ojos dorados serenos y sonrisa sutil -->
+  <ellipse cx="133" cy="140" rx="8" ry="9" fill="#92400e"/>
+  <ellipse cx="187" cy="140" rx="8" ry="9" fill="#92400e"/>
+  <circle cx="135" cy="137" r="2.6" fill="#ffffff"/>
+  <circle cx="189" cy="137" r="2.6" fill="#ffffff"/>
+  <path d="M 122 122 L 144 125" stroke="#a16207" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 198 122 L 176 125" stroke="#a16207" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 151 168 Q 162 174 173 166" fill="none" stroke="#9a3412" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Gafas deportivas negras con destello celeste -->
+  <rect x="110" y="126" width="45" height="27" rx="7" fill="#38bdf8" fill-opacity="0.16" stroke="#0f172a" stroke-width="3.6"/>
+  <rect x="165" y="126" width="45" height="27" rx="7" fill="#38bdf8" fill-opacity="0.16" stroke="#0f172a" stroke-width="3.6"/>
+  <line x1="155" y1="138" x2="165" y2="138" stroke="#0f172a" stroke-width="3.6"/>
+  <line x1="98" y1="136" x2="110" y2="138" stroke="#0f172a" stroke-width="3.2"/>
+  <line x1="210" y1="138" x2="222" y2="136" stroke="#0f172a" stroke-width="3.2"/>
+  <line x1="118" y1="147" x2="131" y2="131" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+  <line x1="173" y1="147" x2="186" y2="131" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#162038"/>
+      <stop offset="58%" stop-color="#090d1a"/>
+      <stop offset="100%" stop-color="#04060d"/>
+    </radialGradient>
+    <linearGradient id="goldOrange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="160" fill="url(#sky)"/>
+  <!-- Red sutil de voleibol al fondo -->
+  <g stroke="#f97316" stroke-opacity="0.16" stroke-width="1.2">
+    <line x1="40" y1="210" x2="280" y2="210"/>
+    <line x1="32" y1="234" x2="288" y2="234"/>
+    <line x1="44" y1="258" x2="276" y2="258"/>
+    <line x1="88" y1="196" x2="88" y2="276"/>
+    <line x1="124" y1="196" x2="124" y2="276"/>
+    <line x1="160" y1="196" x2="160" y2="276"/>
+    <line x1="196" y1="196" x2="196" y2="276"/>
+    <line x1="232" y1="196" x2="232" y2="276"/>
+  </g>
+  <!-- Aro exterior Karasuno -->
+  <circle cx="160" cy="160" r="148" fill="none" stroke="url(#goldOrange)" stroke-width="4.5"/>
+  <circle cx="160" cy="160" r="138" fill="none" stroke="#7dd3fc" stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="8 6"/>
+  <!-- Estrellas nocturnas -->
+  <circle cx="76" cy="86" r="2.2" fill="#fde047"/>
+  <circle cx="244" cy="78" r="2.6" fill="#7dd3fc"/>
+  <circle cx="256" cy="134" r="1.8" fill="#fef08a"/>
+  <circle cx="64" cy="146" r="1.9" fill="#bae6fd"/>
+  <!-- Luna creciente dorada (Tsuki) -->
+  <path d="M 184 52 A 64 64 0 1 0 232 154 A 50 50 0 1 1 184 52 Z" fill="url(#goldOrange)" opacity="0.94"/>
+  <!-- Gafas icónicas con reflejo celeste -->
+  <g transform="translate(0, 6)">
+    <rect x="76" y="138" width="70" height="38" rx="10" fill="url(#lens)" stroke="#e2e8f0" stroke-width="3.2"/>
+    <rect x="174" y="138" width="70" height="38" rx="10" fill="url(#lens)" stroke="#e2e8f0" stroke-width="3.2"/>
+    <path d="M 146 154 Q 160 146 174 154" fill="none" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="90" y1="168" x2="112" y2="144" stroke="#bae6fd" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+    <line x1="188" y1="168" x2="210" y2="144" stroke="#bae6fd" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <!-- Dorsal #11 Karasuno -->
+  <rect x="104" y="206" width="112" height="52" rx="14" fill="#090d18" stroke="#f97316" stroke-width="2.4"/>
+  <text x="160" y="242" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="31" fill="#ffffff" text-anchor="middle" letter-spacing="2">#11</text>
+  <text x="160" y="282" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="12" fill="#fde047" text-anchor="middle" letter-spacing="3.5">KARASUNO</text>
+</svg>

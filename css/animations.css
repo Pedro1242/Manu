@@ -77,6 +77,10 @@ body[data-index-theme="thor"] .manu-page-veil {
   background: radial-gradient(circle at 50% 42%, rgba(250, 204, 21, 0.22), rgba(5, 11, 26, 0.95) 68%);
 }
 
+body[data-index-theme="tsukishima"] .manu-page-veil {
+  background: radial-gradient(circle at 50% 42%, rgba(249, 115, 22, 0.22), rgba(5, 8, 18, 0.95) 68%);
+}
+
 .manu-page-veil.active {
   opacity: 1;
 }

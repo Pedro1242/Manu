@@ -45,6 +45,16 @@
       title: '¡Alto ahí, Manu! Ni siquiera con Mjölnir se abre todavía ⚡',
       text: 'Pedro me dejó custodiando este portal con mi martillo porque todavía está forjando los últimos detalles de este capítulo. ¡Vuelve cuando llegue la hora y lo abrimos con trueno!',
       symbol: '⚡'
+    },
+    tsukishima: {
+      themeClass: 'theme-tsukishima',
+      imgSrc: '../assets/img/themes/kei/kei-chibi.png',
+      fallbackSrc: '../assets/img/themes/tsukishima/tsukishima-chibi-fallback.svg',
+      imgAlt: 'Kei Tsukishima bloqueando la red de Karasuno',
+      badge: 'Kei Tsukishima • Cancha de Karasuno Cerrada',
+      title: 'Tsk… alto ahí, Manu. Este partido todavía no empieza 🌙🏐',
+      text: 'Pedro me dejó bloqueando esta entrada con el #11 de Karasuno porque todavía está afinando los últimos detalles de este capítulo. Vuelve cuando suene el silbato.',
+      symbol: '🌙'
     }
   };
 
@@ -92,6 +102,7 @@
     <div class="construction-stage">
       <img
         src="${guard.imgSrc}"
+        ${guard.fallbackSrc ? `onerror="this.onerror=null;this.src='${guard.fallbackSrc}';"` : ''}
         alt="${guard.imgAlt}"
         class="satoru-full-figure"
       />
@@ -466,10 +477,12 @@ function initDailyQuestionBox() {
     }
     if (typeof window.emitCursedWave === 'function') {
       const rect = saveBtn.getBoundingClientRect();
-      const isThor = document.body?.dataset?.indexTheme === 'thor';
-      const palette = isThor
+      const activeTheme = document.body?.dataset?.indexTheme || 'gojo';
+      const palette = activeTheme === 'thor'
         ? ['#facc15', '#60a5fa', '#fef08a', '#38bdf8']
-        : ['#38bdf8', '#c084fc', '#f472b6', '#e0f2fe'];
+        : (activeTheme === 'tsukishima'
+          ? ['#f97316', '#facc15', '#7dd3fc', '#fef08a']
+          : ['#38bdf8', '#c084fc', '#f472b6', '#e0f2fe']);
       window.emitCursedWave(rect.left + rect.width / 2, rect.top + rect.height / 2, 34, palette);
     }
   };

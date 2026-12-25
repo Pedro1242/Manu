@@ -152,11 +152,18 @@
   let currentModalFilename = 'cupon-infinito.png';
   let currentModalShareText = '¡Hola Pedro! Vengo a canjear este cupón 🎟️✨';
 
+  function getActiveCouponTheme() {
+    const domTheme = document.body?.dataset?.indexTheme || document.documentElement?.dataset?.indexTheme || '';
+    if (domTheme === 'thor' || domTheme === 'tsukishima') return domTheme;
+    try {
+      const saved = localStorage.getItem('manu_active_theme_id_v1') || '';
+      if (saved === 'thor' || saved === 'tsukishima') return saved;
+    } catch {}
+    return 'gojo';
+  }
+
   function isThorThemeActive() {
-    if (document.body?.dataset?.indexTheme === 'thor' || document.documentElement?.dataset?.indexTheme === 'thor') {
-      return true;
-    }
-    try { return localStorage.getItem('manu_active_theme_id_v1') === 'thor'; } catch { return false; }
+    return getActiveCouponTheme() === 'thor';
   }
 
   function openWhatsAppRedeem(text) {
@@ -208,7 +215,9 @@
             if (navigator.canShare({ files: [file] })) {
               await navigator.share({
                 files: [file],
-                title: isThorThemeActive() ? 'Cupón Oficial de Asgard ⚡' : 'Cupón Oficial del Infinito ∞',
+                title: getActiveCouponTheme() === 'thor'
+                  ? 'Cupón Oficial de Asgard ⚡'
+                  : (getActiveCouponTheme() === 'tsukishima' ? 'Cupón Oficial de Karasuno 🌙🏐' : 'Cupón Oficial del Infinito ∞'),
                 text: currentModalShareText
               });
               return;
@@ -269,9 +278,12 @@
       notifyCouponSheet('Descargado para Canje', coupon, indexNumber);
     }
 
-    const isThor = isThorThemeActive();
+    const cpnTheme = getActiveCouponTheme();
+    const isThor = cpnTheme === 'thor';
+    const isTsuki = cpnTheme === 'tsukishima';
+    const sym = isThor ? '⚡' : (isTsuki ? '🌙' : '∞');
     const numStr = String(indexNumber).padStart(2, '0');
-    currentModalShareText = `¡Hola Pedro! Quiero canjear mi Cupón #${numStr}: «${coupon.title}» 🎟️${isThor ? '⚡' : '∞'}`;
+    currentModalShareText = `¡Hola Pedro! Quiero canjear mi Cupón #${numStr}: «${coupon.title}» 🎟️${sym}`;
 
     const canvas = document.createElement('canvas');
     canvas.width = 900;
@@ -283,6 +295,10 @@
       bg.addColorStop(0, '#040a1a');
       bg.addColorStop(0.5, '#0c1b3a');
       bg.addColorStop(1, '#26180d');
+    } else if (isTsuki) {
+      bg.addColorStop(0, '#050811');
+      bg.addColorStop(0.5, '#111829');
+      bg.addColorStop(1, '#2a1306');
     } else {
       bg.addColorStop(0, '#050918');
       bg.addColorStop(0.5, '#101938');
@@ -292,46 +308,48 @@
     ctx.fillRect(0, 0, 900, 520);
 
     const glow1 = ctx.createRadialGradient(140, 100, 10, 140, 100, 260);
-    glow1.addColorStop(0, isThor ? 'rgba(96, 165, 250, 0.28)' : 'rgba(56, 189, 248, 0.24)');
+    glow1.addColorStop(0, isThor ? 'rgba(96, 165, 250, 0.28)' : (isTsuki ? 'rgba(249, 115, 22, 0.28)' : 'rgba(56, 189, 248, 0.24)'));
     glow1.addColorStop(1, 'rgba(56, 189, 248, 0)');
     ctx.fillStyle = glow1;
     ctx.fillRect(0, 0, 900, 520);
 
     const glow2 = ctx.createRadialGradient(780, 420, 10, 780, 420, 280);
-    glow2.addColorStop(0, isThor ? 'rgba(250, 204, 21, 0.26)' : 'rgba(192, 132, 252, 0.25)');
+    glow2.addColorStop(0, isThor ? 'rgba(250, 204, 21, 0.26)' : (isTsuki ? 'rgba(250, 204, 21, 0.24)' : 'rgba(192, 132, 252, 0.25)'));
     glow2.addColorStop(1, 'rgba(192, 132, 252, 0)');
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, 900, 520);
 
-    ctx.strokeStyle = isThor ? '#facc15' : '#38bdf8';
+    ctx.strokeStyle = isThor ? '#facc15' : (isTsuki ? '#fb923c' : '#38bdf8');
     ctx.lineWidth = 4;
     roundRect(ctx, 24, 24, 852, 472, 28);
     ctx.stroke();
 
-    ctx.strokeStyle = isThor ? 'rgba(147, 197, 253, 0.45)' : 'rgba(216, 180, 254, 0.45)';
+    ctx.strokeStyle = isThor ? 'rgba(147, 197, 253, 0.45)' : (isTsuki ? 'rgba(253, 224, 71, 0.45)' : 'rgba(216, 180, 254, 0.45)');
     ctx.lineWidth = 1.5;
     roundRect(ctx, 38, 38, 824, 444, 20);
     ctx.stroke();
 
-    ctx.fillStyle = isThor ? '#fde047' : '#38bdf8';
+    ctx.fillStyle = isThor ? '#fde047' : (isTsuki ? '#fed7aa' : '#38bdf8');
     ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(
-      isThor ? `CUPÓN OFICIAL DE ASGARD ⚡  •  N° ${numStr}` : `CUPÓN OFICIAL DEL INFINITO ∞  •  N° ${numStr}`,
+      isThor
+        ? `CUPÓN OFICIAL DE ASGARD ⚡  •  N° ${numStr}`
+        : (isTsuki ? `CUPÓN OFICIAL DE KARASUNO 🌙  •  N° ${numStr}` : `CUPÓN OFICIAL DEL INFINITO ∞  •  N° ${numStr}`),
       68,
       84
     );
 
-    ctx.fillStyle = isThor ? '#93c5fd' : '#d8b4fe';
+    ctx.fillStyle = isThor ? '#93c5fd' : (isTsuki ? '#7dd3fc' : '#d8b4fe');
     ctx.textAlign = 'right';
     ctx.fillText((coupon.cat || 'RECOMPENSA').toUpperCase(), 832, 84);
 
     ctx.beginPath();
     ctx.arc(145, 225, 64, 0, Math.PI * 2);
-    ctx.fillStyle = isThor ? 'rgba(250, 204, 21, 0.14)' : 'rgba(56, 189, 248, 0.14)';
+    ctx.fillStyle = isThor ? 'rgba(250, 204, 21, 0.14)' : (isTsuki ? 'rgba(249, 115, 22, 0.15)' : 'rgba(56, 189, 248, 0.14)');
     ctx.fill();
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = isThor ? '#facc15' : '#38bdf8';
+    ctx.strokeStyle = isThor ? '#facc15' : (isTsuki ? '#fb923c' : '#38bdf8');
     ctx.stroke();
 
     ctx.font = '64px serif';
@@ -351,7 +369,7 @@
 
     ctx.save();
     ctx.setLineDash([10, 8]);
-    ctx.strokeStyle = isThor ? 'rgba(250, 204, 21, 0.42)' : 'rgba(148, 163, 184, 0.45)';
+    ctx.strokeStyle = isThor ? 'rgba(250, 204, 21, 0.42)' : (isTsuki ? 'rgba(249, 115, 22, 0.45)' : 'rgba(148, 163, 184, 0.45)');
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(68, 395);
@@ -359,7 +377,7 @@
     ctx.stroke();
     ctx.restore();
 
-    ctx.fillStyle = isThor ? '#fde047' : '#7dd3fc';
+    ctx.fillStyle = isThor ? '#fde047' : (isTsuki ? '#fed7aa' : '#7dd3fc');
     ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('VÁLIDO PARA: MANU', 68, 442);
@@ -369,10 +387,10 @@
     ctx.textAlign = 'center';
     ctx.fillText(`DESBLOQUEADO: ${String(unlockedLabel || 'HOY').toUpperCase()}`, 450, 442);
 
-    ctx.fillStyle = isThor ? '#93c5fd' : '#e9d5ff';
+    ctx.fillStyle = isThor ? '#93c5fd' : (isTsuki ? '#fde047' : '#e9d5ff');
     ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText(isThor ? 'EMISOR: PEDRO ⚡' : 'EMISOR: PEDRO ∞', 832, 442);
+    ctx.fillText(`EMISOR: PEDRO ${sym}`, 832, 442);
 
     const imageModal = document.getElementById('cpnImageModal');
     const modalImg = document.getElementById('cpnModalImg');
@@ -622,6 +640,33 @@
       body[data-index-theme="thor"] .gcpn-btn:not(.gcpn-btn-secondary):not(.gcpn-btn-wa):hover {
         border-color: #fde047;
       }
+      /* Adaptación visual Karasuno cuando el tema activo es Kei Tsukishima */
+      body[data-index-theme="tsukishima"] .gcpn-shell {
+        background: linear-gradient(155deg, rgba(8, 11, 22, 0.98), rgba(28, 15, 8, 0.98));
+        border-color: rgba(249, 115, 22, 0.48);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.84), 0 0 42px rgba(249, 115, 22, 0.16);
+        scrollbar-color: rgba(249, 115, 22, 0.52) rgba(6, 9, 19, 0.6);
+      }
+      body[data-index-theme="tsukishima"] .gcpn-shell::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #fb923c, #facc15);
+      }
+      body[data-index-theme="tsukishima"] .gcpn-progress-fill {
+        background: linear-gradient(90deg, #ea580c, #f97316, #fde047);
+        box-shadow: 0 0 12px rgba(249, 115, 22, 0.48);
+      }
+      body[data-index-theme="tsukishima"] .gcpn-filter-btn.active {
+        border-color: #fb923c;
+        background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(250, 204, 21, 0.22));
+        box-shadow: 0 0 12px rgba(249, 115, 22, 0.26);
+      }
+      body[data-index-theme="tsukishima"] .gcpn-search:focus { border-color: #fb923c; }
+      body[data-index-theme="tsukishima"] .gcpn-btn:not(.gcpn-btn-secondary):not(.gcpn-btn-wa) {
+        border-color: rgba(249, 115, 22, 0.48);
+        background: linear-gradient(135deg, rgba(249, 115, 22, 0.24), rgba(250, 204, 21, 0.18));
+      }
+      body[data-index-theme="tsukishima"] .gcpn-btn:not(.gcpn-btn-secondary):not(.gcpn-btn-wa):hover {
+        border-color: #fde047;
+      }
       @media (max-width: 600px) {
         .gcpn-shell { padding: 16px; border-radius: 20px; }
         .gcpn-search { max-width: 100%; width: 100%; }
@@ -750,7 +795,8 @@
       btn.addEventListener('click', async () => {
         const item = filtered[Number(btn.dataset.fidx)];
         const num = item.numero || '';
-        const sym = isThorThemeActive() ? '⚡' : '∞';
+        const ct = getActiveCouponTheme();
+        const sym = ct === 'thor' ? '⚡' : (ct === 'tsukishima' ? '🌙' : '∞');
         const msg = `¡Hola Pedro! Quiero canjear mi Cupón ${num}: «${item.titulo}» 🎟️${sym}`;
         try {
           await navigator.clipboard.writeText(msg);
@@ -767,7 +813,8 @@
       btn.addEventListener('click', () => {
         const item = filtered[Number(btn.dataset.fidx)];
         const num = item.numero || '';
-        const sym = isThorThemeActive() ? '⚡' : '∞';
+        const ct = getActiveCouponTheme();
+        const sym = ct === 'thor' ? '⚡' : (ct === 'tsukishima' ? '🌙' : '∞');
         const msg = `¡Hola Pedro! Quiero canjear mi Cupón ${num}: «${item.titulo}» 🎟️${sym}`;
         openWhatsAppRedeem(msg);
       });
@@ -844,17 +891,21 @@
     }
 
     modal.style.display = 'flex';
-    const isThor = isThorThemeActive();
+    const cpnTheme = getActiveCouponTheme();
+    const isThor = cpnTheme === 'thor';
+    const isTsuki = cpnTheme === 'tsukishima';
     const eyebrowEl = document.getElementById('globalCpnEyebrow');
     if (eyebrowEl) {
-      eyebrowEl.textContent = isThor ? 'Cuponera Oficial de Asgard ⚡' : 'Cuponera Oficial del Infinito ∞';
-      eyebrowEl.style.color = isThor ? '#fde047' : '#38bdf8';
+      eyebrowEl.textContent = isThor
+        ? 'Cuponera Oficial de Asgard ⚡'
+        : (isTsuki ? 'Cuponera Oficial de Karasuno 🌙🏐' : 'Cuponera Oficial del Infinito ∞');
+      eyebrowEl.style.color = isThor ? '#fde047' : (isTsuki ? '#fb923c' : '#38bdf8');
     }
     const refreshBtnEl = document.getElementById('globalCpnRefreshBtn');
     if (refreshBtnEl) {
-      refreshBtnEl.style.borderColor = isThor ? 'rgba(250,204,21,0.45)' : 'rgba(56,189,248,0.4)';
-      refreshBtnEl.style.background = isThor ? 'rgba(250,204,21,0.14)' : 'rgba(56,189,248,0.14)';
-      refreshBtnEl.style.color = isThor ? '#fef08a' : '#7dd3fc';
+      refreshBtnEl.style.borderColor = isThor ? 'rgba(250,204,21,0.45)' : (isTsuki ? 'rgba(249,115,22,0.48)' : 'rgba(56,189,248,0.4)');
+      refreshBtnEl.style.background = isThor ? 'rgba(250,204,21,0.14)' : (isTsuki ? 'rgba(249,115,22,0.14)' : 'rgba(56,189,248,0.14)');
+      refreshBtnEl.style.color = isThor ? '#fef08a' : (isTsuki ? '#fed7aa' : '#7dd3fc');
     }
     const summaryEl = document.getElementById('globalCpnSummary');
     const listEl = document.getElementById('globalCpnList');

@@ -146,7 +146,7 @@
 
         ${showForm ? `
           <p class="char-wish-desc">
-            Ahora puedes alternar entre <strong>Gojo</strong> y <strong>Thor</strong>. Si hay otro personaje, serie o actor que te gustaría tener aquí con su propia música y temática, escríbelo abajo y lo preparamos a tu gusto ✨
+            Ahora puedes alternar entre <strong>Gojo</strong>, <strong>Thor</strong> y <strong>Kei Tsukishima</strong>. Si hay otro personaje, serie o actor que te gustaría tener aquí con su propia música y temática, escríbelo abajo y lo preparamos a tu gusto ✨
           </p>
 
           <div class="char-wish-chips" id="charWishChips">

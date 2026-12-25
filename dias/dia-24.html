@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=9" />
+  <link rel="stylesheet" href="../css/styles.css?v=10" />
   <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
-  <script src="../js/auth-gate.js?v=7"></script>
-  <link rel="stylesheet" href="../css/animations.css?v=2" />
-  <link rel="stylesheet" href="../css/day-page.css?v=4" />
+  <script src="../js/auth-gate.js?v=8"></script>
+  <link rel="stylesheet" href="../css/animations.css?v=3" />
+  <link rel="stylesheet" href="../css/day-page.css?v=5" />
   <link rel="stylesheet" href="../css/coupons-panel.css" />
   <link rel="stylesheet" href="../css/itadori-feedback.css" />
 
@@ -943,6 +943,48 @@
       margin-top: 14px;
     }
 
+    .d24-mode-toggle-bar {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 4px;
+    }
+
+    .d24-mode-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(8, 15, 36, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .d24-mode-btn {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .d24-mode-btn:hover {
+      color: #ffffff;
+    }
+
+    .d24-mode-btn.active {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(56, 189, 248, 0.26));
+      color: #fef08a;
+      box-shadow: inset 0 0 0 1px rgba(253, 224, 71, 0.55);
+    }
+
     /* --- MODO CELULAR (<= 860px): PÁGINA ÚNICA ENCUADERNADA AMPLIA + SWIPE 3D --- */
     @media (max-width: 860px) {
       .d24-section {
@@ -1621,6 +1663,13 @@
             Toca cualquier palabra en tinta azul para ver qué día la guardaste ✦
           </div>
 
+          <div class="d24-mode-toggle-bar" role="group" aria-label="Estilo de lectura de tus pistas">
+            <div class="d24-mode-switch">
+              <button type="button" class="d24-mode-btn active" id="d24ModeAdaptedBtn" data-mode="adapted" aria-pressed="true">📖 Adaptado al cuento</button>
+              <button type="button" class="d24-mode-btn" id="d24ModeOriginalBtn" data-mode="original" aria-pressed="false">✍️ Tus palabras exactas</button>
+            </div>
+          </div>
+
           <div class="d24-book-controls">
             <button type="button" class="d24-btn-ghost" id="d24PrevPageBtn">← Página anterior</button>
             <div class="d24-chapter-dots" id="d24ChapterDots" aria-label="Ir a un capítulo"></div>
@@ -1629,8 +1678,8 @@
 
           <div class="d24-book-exports">
             <button type="button" class="d24-btn-ghost" id="d24CloseCoverBtn">📕 Ver portada</button>
-            <button type="button" class="d24-btn-ghost" id="d24DownloadCoverBtn">📥 Descargar Portada HD</button>
-            <button type="button" class="d24-btn-ghost" id="d24PrintPdfBtn">🖨️ Guardar Libro Completo (PDF)</button>
+            <button type="button" class="d24-btn-ghost" id="d24DownloadCoverBtn">📥 Guardar Portada del Libro</button>
+            <button type="button" class="d24-btn-ghost" id="d24PrintPdfBtn">🖨️ Guardar Libro para Imprimir</button>
           </div>
         </div>
       </div>
@@ -1771,15 +1820,15 @@
       <!-- PEDRO: Cuando quieras poner tus palabras exactas de cierre, edita estos 3 párrafos -->
       <article class="d24-letter-box">
         <p>
-          Llegamos al 24 de diciembre y todavía me da risa pensar en cómo empezó esta idea: buscando una manera bonita, distinta y muy tuya de celebrar tus 20 años y acompañarte un ratito cada día del mes.
+          Llegamos al 24 de diciembre y todavía da risa pensar cómo empezó todo esto: buscando una forma distinta, entretenida y muy tuya de celebrar tus 20 años y sumar un buen respiro en medio de la rutina del mes.
         </p>
         <p>
-          Entre carreras de Fórmula 1, emisoras de radio nocturnas, cazadores del Impala, rayos de Asgard, tardes en Río, cafeterías con lirios y tu propio periódico dominical, lo mejor de construir cada sobre siempre fue imaginar que alguno te iba a sacar una sonrisa en medio de cualquier día pesado.
+          Entre carreras de Fórmula 1, emisoras nocturnas, el búnker de Supernatural, rayos de Asgard, misiones en Honolulu, tardes en Río, cafeterías con lirios, tu periódico dominical y la llegada de Tsukishima, lo mejor de armar cada sobre fue seguirte el juego en tus gustos y saber que había un detallito esperándote cada día.
         </p>
         <p>
-          Que esta Navidad te abrace bonito, que descanses, que comas delicioso y que recibas el nuevo año con la calma y la luz que te mereces.
+          Gracias por la confianza, las ocurrencias y por ser esa gran amiga y aliada con la que nunca hace falta fingir. Que descanses, te recuperes pronto y cierres el año tranquilo y bonito.
         </p>
-        <div class="d24-letter-sign">Con mucho cariño, Pedro ∞</div>
+        <div class="d24-letter-sign">Con mucho aprecio, Pedro ∞</div>
       </article>
 
       <div class="d24-alive-banner">
@@ -1789,7 +1838,7 @@
 
       <div style="text-align:center;">
         <button type="button" class="d24-btn-primary" id="d24DownloadPostcardBtn">
-          📥 Descargar Postal de Cierre 2026 (HD)
+          📥 Guardar Postal de Recuerdo 2026 ✨
         </button>
         <div id="d24PostcardStatus" style="margin-top:8px;font-size:0.8rem;color:#fde68a;"></div>
       </div>
@@ -1819,9 +1868,9 @@
   <div id="d24PrintBookView" aria-hidden="true"></div>
 
   <script defer src="../js/particles.js?v=6"></script>
-  <script defer src="../js/index-themes.js?v=10"></script>
-  <script defer src="../js/story-vault.js?v=5"></script>
-  <script defer src="../js/coupons-panel.js?v=4"></script>
+  <script defer src="../js/index-themes.js?v=11"></script>
+  <script defer src="../js/story-vault.js?v=7"></script>
+  <script defer src="../js/coupons-panel.js?v=5"></script>
   <script defer src="../js/itadori-feedback.js"></script>
 
   <script>
@@ -2165,17 +2214,85 @@
 
       answersMap = loadLocalAnswers();
 
+      const BOOK_MODE_KEY = 'd24_book_text_mode_v1';
+      let bookTextMode = 'adapted'; // 'adapted' | 'original'
+      try {
+        const savedMode = localStorage.getItem(BOOK_MODE_KEY);
+        if (savedMode === 'original' || savedMode === 'adapted') bookTextMode = savedMode;
+      } catch {}
+
+      function adaptAnswerForStory(key, raw) {
+        let t = String(raw || '').trim();
+        if (!t) return t;
+        if (key === 'dia-21') {
+          if (/^mi\s+/i.test(t)) return t.replace(/^mi\s+/i, 'su ');
+          return t.charAt(0).toLowerCase() + t.slice(1);
+        }
+        if (key === 'dia-17') {
+          if (/medias\s+super\s+geniales/i.test(t)) {
+            return 'sus medias súper geniales y su manilla azul de la suerte, además del bálsamo de rosas y los audífonos que siempre lleva';
+          }
+          return t
+            .replace(/^de\s+suerte\s+/i, '')
+            .replace(/\bmis\b/gi, 'sus')
+            .replace(/\bmi\b/gi, 'su')
+            .replace(/\bsiempre\s+llevo\b/gi, 'siempre lleva');
+        }
+        if (key === 'dia-1') {
+          if (/aud[ií]fonos.*caminar/i.test(t)) {
+            return 'ponerse sus audífonos y salir a caminar con música a todo volumen';
+          }
+          return t
+            .replace(/^m[aá]s\s+bien\s+es\s+/i, '')
+            .replace(/\bmis\b/gi, 'sus')
+            .replace(/\bmi\b/gi, 'su');
+        }
+        if (key === 'dia-19') {
+          return t
+            .replace(/\bmusica\b/gi, 'música')
+            .replace(/\beste\s+templado\b/gi, 'esté templado');
+        }
+        if (key === 'dia-20') {
+          return t
+            .replace(/\bsandwich\b/gi, 'sándwich')
+            .replace(/\bchocolisto\b/gi, 'Chocolisto')
+            .replace(/\bbien\s+frio\b/gi, 'bien frío');
+        }
+        if (key === 'dia-13') {
+          if (/^acostarme\b/i.test(t)) return t.replace(/^acostarme\b/i, 'acostarse');
+          return t.charAt(0).toLowerCase() + t.slice(1);
+        }
+        if (key === 'dia-23') {
+          if (/sin\s+yo\s+esperarmelo/i.test(t)) {
+            return 'que le lleven un dulce o algo que saben que le gusta sin que ella se lo espere';
+          }
+          return t
+            .replace(/^que\s+me\s+traigan\b/i, 'que le lleven')
+            .replace(/\bme\s+gusta\b/gi, 'le gusta')
+            .replace(/\bsin\s+yo\s+esper[aá]rmelo\b/gi, 'sin que ella se lo espere');
+        }
+        return t;
+      }
+
       function clueSpan(key, opts = {}) {
         const meta = CLUE_BY_KEY[key] || { num: 0, day: 'Diciembre', fallback: 'ese detalle especial' };
         let real = answersMap[key] && String(answersMap[key].answer || '').trim();
         let display = real || meta.fallback;
-        if (real && opts.stripPrefixRe) {
-          display = display.replace(opts.stripPrefixRe, '').trim() || display;
+        if (bookTextMode === 'adapted') {
+          if (real) {
+            display = adaptAnswerForStory(key, real);
+          }
+          if (opts.stripPrefixRe) {
+            display = display.replace(opts.stripPrefixRe, '').trim() || display;
+          }
+          if (opts.lowerFirst && display.length > 0) {
+            display = display.charAt(0).toLowerCase() + display.slice(1);
+          }
         }
         const cls = real ? 'd24-clue-ink' : 'd24-clue-ink is-fallback';
         const note = real
           ? `Pista ${String(meta.num).padStart(2, '0')} • Guardada el ${meta.day}: «${real}»`
-          : `Pista ${String(meta.num).padStart(2, '0')} (${meta.day}) • Texto poético de respaldo (aún puedes guardarla en ese día)`;
+          : `Pista ${String(meta.num).padStart(2, '0')} (${meta.day}) • Texto de respaldo (aún puedes guardarla en ese día)`;
         return `<span class="${cls}" data-clue-note="${escapeHtml(note)}" tabindex="0">${escapeHtml(display)}</span>`;
       }
 
@@ -2183,77 +2300,88 @@
       // 4. LOS 6 CAPÍTULOS LITERARIOS + 6 ILUSTRACIONES ARTESANALES EN CANVAS
       // =========================================================================
       function buildChapters() {
+        const isAdapted = bookTextMode === 'adapted';
         return [
           {
             roman: 'I',
             shortTitle: 'La Protagonista',
-            title: 'La Protagonista del Infinito',
-            epigraph: '«Las grandes historias empiezan con alguien que sabe exactamente quién es.»',
+            title: 'La Protagonista sin Manual',
+            epigraph: '«Cero poses, cero drama y código propio desde el minuto uno.»',
             drawArt: drawChapterArt1,
             paragraphs: [
-              `Había una vez —y sigue habiendo— alguien que no necesitaba levantar la voz para cambiar la energía de un lugar. Si intentaras describir su aura sin usar palabras complicadas, tendría exactamente el tono de ${clueSpan('nov-29')}: esa mezcla rara de calma, carácter y luz propia que se nota incluso en los días grises.`,
-              `Quienes la conocen de verdad saben que si algo la define —y de lo que más orgullo merece sentir— es ${clueSpan('dia-21')}. También saben que en cualquier conversación tarde o temprano se le escapa su sello inconfundible: «${clueSpan('dia-15')}», dicho con esa sonrisa que desarma cualquier plan serio.`,
-              `Y aunque diga que no cree en supersticiones, casi nunca sale al mundo sin su pequeño amuleto: ${clueSpan('dia-17')}. Porque para brillar de verdad nunca hicieron falta capas ni coronas.`
+              `Si alguien preguntara cómo sobreviven los buenos equipos al caos diario de la universidad y la rutina, la respuesta sería corta: teniendo cerca a alguien que no necesita hacer ruido para bajarle el volumen al estrés. Si hubiera que asignarle un color a esa vibra tranquila y directa, sería sin discusión ${clueSpan('nov-29')}.`,
+              isAdapted
+                ? `Quienes comparten el día a día con ella saben que, si algo la define —y de lo que más orgullo siente—, es ${clueSpan('dia-21')}. También saben que en cualquier conversación cotidiana tarde o temprano aparece su respuesta comodín: «${clueSpan('dia-15')}», con ese humor directo que le quita peso a cualquier enredo.`
+                : `Quienes comparten el día a día con ella saben qué responde cuando piensa en la cualidad que más orgullo le da: «${clueSpan('dia-21')}». También saben que en cualquier conversación cotidiana tarde o temprano aparece su respuesta comodín: «${clueSpan('dia-15')}», con ese humor directo que le quita peso a cualquier enredo.`,
+              isAdapted
+                ? `Y aunque no ande presumiendo supersticiones, su equipo básico para salir a enfrentar la jornada siempre incluye ${clueSpan('dia-17')}. Cero complicaciones, todo en orden.`
+                : `Y cuando hace el inventario de sus cosas de suerte y lo que nunca deja atrás, lo resume directo: «${clueSpan('dia-17')}». Cero complicaciones, todo en orden.`
             ]
           },
           {
             roman: 'II',
             shortTitle: 'El Guardián y el Mapa',
-            title: 'El Guardián y el Mapa',
-            epigraph: '«Un buen compañero y una brújula libre bastan para empezar cualquier viaje.»',
+            title: 'Equipo Completo y Mapa Abierto',
+            epigraph: '«Para cualquier buena ruta basta un buen aliado y cero escalas eternas.»',
             drawArt: drawChapterArt2,
             paragraphs: [
-              `Toda aventura que valga la pena necesita dos cosas: alguien que cuide el camino y un lugar al cual apuntar la brújula.`,
-              `En este libro, el guardián que camina junto a ella no duda ni un segundo: lleva el espíritu de ${clueSpan('nov-30')}, leal, silencioso cuando hace falta y listo para cualquier locura de última hora. Juntos descubrieron que si el universo les regalara una técnica especial —ni siquiera Satoru Gojo la tendría igual— elegirían sin pensarlo ${clueSpan('dia-9')}.`,
-              `¿Y cuál sería el primer punto en el mapa al estrenarlo? Directo hacia ${clueSpan('dia-11')}, sin escalas eternas, sin maletas de más y con la única regla de mirar por la ventana como si fuera la primera vez.`
+              `En esta historia nadie camina con discursos solemnes: hace falta un buen compañero de equipo que cubra la espalda y un mapa abierto para improvisar.`,
+              `Por eso el guardián oficial de su bando lleva el carácter de un ${clueSpan('nov-30', { stripPrefixRe: /^(un|una|el|la)\s+/i })}: tranquilo, leal y listo para seguir la corriente en cualquier ocurrencia. Si el universo les soltara una habilidad especial —sin letra pequeña ni condiciones raras— elegirían de una: ${clueSpan('dia-9', { lowerFirst: true })}.`,
+              `¿Y el primer destino marcado para estrenar el truco? Directo hacia ${clueSpan('dia-11')}, ahorrándose filas de aeropuerto, trancones y cualquier conversación aburrida por el camino.`
             ]
           },
           {
             roman: 'III',
             shortTitle: 'Cuando Baja el Volumen',
             title: 'La Hora en que el Mundo Baja el Volumen',
-            epigraph: '«Hay lugares y canciones que devuelven el pulso tranquilo en diez minutos.»',
+            epigraph: '«Desconectarse un rato y volver como si nada también es un superpoder.»',
             drawArt: drawChapterArt3,
             paragraphs: [
-              `Cuando el ruido de la semana pesa demasiado, la protagonista tiene un truco infalible: escaparse —aunque sea un momento— hacia ${clueSpan('dia-1')}, donde el horizonte se parece mucho a ${clueSpan('dia-19')}.`,
-              `El cielo ideal para esa pausa tiene el clima exacto de ${clueSpan('dia-10')}, justo cuando llega su momento preferido del reloj: ${clueSpan('dia-6')}.`,
-              `Entonces se pone los audífonos, suena ${clueSpan('dia-2')} —y en la cola de reproducción siempre aparece algo de ${clueSpan('dia-18')}— y, casi por arte de magia, el mundo entero vuelve a tener buen ritmo.`
+              isAdapted
+                ? `Manu tiene una regla sana que muchos envidiarían: no vive pendiente de complacer a todo el mundo y sabe exactamente cómo recargar batería. Su plan maestro para desconectarse del ruido es ${clueSpan('dia-1')}. Y no fue coincidencia que, días después, al describir la escena que más paz le da, repitiera la fórmula casi calcada: ${clueSpan('dia-19', { lowerFirst: true })}.`
+                : `Manu tiene una regla sana que muchos envidiarían: no vive pendiente de complacer a todo el mundo y sabe exactamente cómo recargar batería. Cuando explicó cómo se desconecta, fue clarísima: «${clueSpan('dia-1')}». Y días después, al describir la escena que más paz le da, confirmó la fórmula: «${clueSpan('dia-19')}».`,
+              `Si el día viene con aire de ${clueSpan('dia-10', { lowerFirst: true })}, mejor todavía; sobre todo cuando por fin llega su momento favorito del reloj: ${clueSpan('dia-6', { lowerFirst: true })}.`,
+              `Ahí entran los audífonos, suena «${clueSpan('dia-2')}» —seguido por algo de ${clueSpan('dia-18', { lowerFirst: true })}— y en diez minutos el estrés del semestre queda en silencio.`
             ]
           },
           {
             roman: 'IV',
             shortTitle: 'Los Pequeños Placeres',
-            title: 'El Banquete de los Días Bonitos',
-            epigraph: '«La felicidad casi siempre cabe sobre una mesa tibia.»',
+            title: 'El Banquete Sin Complicaciones',
+            epigraph: '«Pocas cosas arreglan una semana pesada tan rápido como comer bien.»',
             drawArt: drawChapterArt4,
             paragraphs: [
-              `Los cronistas suelen hablar de grandes hazañas, pero este libro sabe la verdad: las mejores horas casi siempre empiezan alrededor de una buena mesa.`,
-              `Un día perfecto en el universo de Manu arranca sin despertador, con ${clueSpan('dia-20')} recién servido y el aroma inconfundible de ${clueSpan('dia-12')} flotando en el aire. Al mediodía o en la noche no hay debate posible: el plato oficial es ${clueSpan('dia-3')}, acompañado de ${clueSpan('dia-4')} y algún antojo fresco de ${clueSpan('dia-14')}.`,
-              `Y si el día se puso pesado, existe un protocolo de emergencia infalible: una porción de ${clueSpan('dia-8')} o ese antojo frío de ${clueSpan('nov-28', { stripPrefixRe: /^helado\s+de\s+/i })} —el mismo detalle dulce con el que abrió este calendario—, mientras en un rincón se siente la presencia de ${clueSpan('dia-5')}.`
+              `En cualquier alianza seria hay temas que no se negocian, y la comida está en el primer lugar de la lista.`,
+              `Un buen día en territorio de Manu arranca sin afán con ${clueSpan('dia-20')}, mientras en el ambiente se cuela ${clueSpan('dia-12', { lowerFirst: true })}. Para almorzar o cenar tampoco hay debate: el plato titular es ${clueSpan('dia-3', { lowerFirst: true })}, acompañado de ${clueSpan('dia-4')} y, para equilibrar el asunto, ${clueSpan('dia-14', { lowerFirst: true })}.`,
+              `Y si la semana se puso pesada, el protocolo de rescate es clarísimo: ${clueSpan('dia-8', { lowerFirst: true })} o un buen helado de ${clueSpan('nov-28', { stripPrefixRe: /^helado\s+de\s+/i, lowerFirst: true })} —la primera pista con la que abrió este calendario el 28 de noviembre—, con un detalle sobrio de ${clueSpan('dia-5', { stripPrefixRe: /^(un\s+ramo\s+de\s+|unos\s+|los\s+)/i, lowerFirst: true })} cerca.`
             ]
           },
           {
             roman: 'V',
-            shortTitle: 'La Habitación Propia',
-            title: 'La Habitación Propia',
-            epigraph: '«A veces no hace falta mover montañas; basta un detalle sencillo.»',
+            shortTitle: 'Fuera de Horario',
+            title: 'Fuera de Horario',
+            epigraph: '«Sabe estar cuando importa y descansar sin culpa cuando toca.»',
             drawArt: drawChapterArt5,
             paragraphs: [
-              `Nadie tiene que estar corriendo todo el tiempo. Por eso en el quinto capítulo el ritmo baja todavía más: su plan tranquilo favorito es ${clueSpan('dia-13')}, de esos en los que nadie mira la hora.`,
-              `Si hay pantalla encendida, siempre puede volver sin aburrirse a ${clueSpan('dia-7')}; y cuando le sobra una tarde libre para ella sola, se pierde disfrutando ${clueSpan('dia-16')}.`,
-              `Pero el secreto mejor guardado de todo este libro es el más simple: para sacarle una sonrisa honesta no hace falta nada grandilocuente; a veces basta con ${clueSpan('dia-23')}.`
+              isAdapted
+                ? `Cuando se acaba el caos de entregas y pendientes, el plan tranquilo ideal no necesita mayor producción: ${clueSpan('dia-13')}, sin mirar el reloj y sin drama.`
+                : `Cuando se acaba el caos de entregas y pendientes, su plan tranquilo ideal lo resumió sin rodeos: «${clueSpan('dia-13')}», sin mirar el reloj y sin drama.`,
+              `Si toca elegir pantalla, siempre tiene pase libre para volver a ${clueSpan('dia-7')}; y cuando le sobra una tarde entera para ella sola, el pasatiempo oficial es ${clueSpan('dia-16', { lowerFirst: true })}.`,
+              isAdapted
+                ? `Al final, el secreto para sacarle una sonrisa real nunca fueron los discursos largos ni las exageraciones; basta un gesto sencillo: ${clueSpan('dia-23')}.`
+                : `Al final, el secreto para sacarle una sonrisa real nunca fueron los discursos largos; ella misma lo dejó claro: «${clueSpan('dia-23')}».`
             ]
           },
           {
             roman: 'VI',
             shortTitle: 'Los 20 Apenas Empiezan',
             title: 'El Capítulo que Apenas Empieza',
-            epigraph: '«Volumen I • Diciembre 2026 — Lo mejor todavía está por escribirse.»',
+            epigraph: '«Volumen I • Diciembre 2026 — Buen cierre de año y mejor comienzo de etapa.»',
             drawArt: drawChapterArt6,
             paragraphs: [
-              `Llegamos al final de diciembre, pero esta historia no termina en la página seis.`,
-              `Acabas de empezar tus veinte con un deseo grande brillando al frente: ${clueSpan('dia-22')}. No hay ninguna carrera por tacharlo mañana mismo; lo bonito de esta etapa es descubrir en quién te conviertes mientras lo persigues.`,
-              `Ojalá este libro —hecho con tus propias palabras, tus gustos y tus pequeños detalles— te sirva alguna vez, en un día cualquiera, para recordar todo lo bonito que ya eres hoy. Feliz Navidad, Manu ∞`
+              `Llegamos al final de diciembre y al cierre de los veintisiete sobres, pero esto apenas abre el Volumen I.`,
+              `Arrancas tus veinte con una meta genial en el radar: ${clueSpan('dia-22')}. Sin presiones ni carreras: ojalá vayas tachando cada plan a tu propio ritmo y disfrutando el camino tal como eres.`,
+              `Gracias por la buena energía, las risas, el código propio y por ser esa gran aliada que hace más llevadero el día a día. Que disfrutes tus veinte en grande. Feliz Navidad, Manu ∞`
             ]
           }
         ];
@@ -2611,6 +2739,36 @@
       nextBtn?.addEventListener('click', () => flipToChapter(currentChapter + 1));
       curlBtn?.addEventListener('click', () => flipToChapter(currentChapter + 1));
 
+      const modeAdaptedBtn = document.getElementById('d24ModeAdaptedBtn');
+      const modeOriginalBtn = document.getElementById('d24ModeOriginalBtn');
+      function syncBookModeButtons() {
+        const isAd = bookTextMode === 'adapted';
+        modeAdaptedBtn?.classList.toggle('active', isAd);
+        modeAdaptedBtn?.setAttribute('aria-pressed', String(isAd));
+        modeOriginalBtn?.classList.toggle('active', !isAd);
+        modeOriginalBtn?.setAttribute('aria-pressed', String(!isAd));
+      }
+      function setBookTextMode(nextMode) {
+        if (nextMode !== 'adapted' && nextMode !== 'original') return;
+        if (bookTextMode === nextMode) return;
+        bookTextMode = nextMode;
+        try { localStorage.setItem(BOOK_MODE_KEY, bookTextMode); } catch {}
+        syncBookModeButtons();
+        chapters = buildChapters();
+        if (openBookWrap && openBookWrap.classList.contains('is-open')) {
+          renderCurrentSpread();
+        }
+        playStarChime(nextMode === 'adapted' ? 659.25 : 783.99);
+        showClueToast(
+          nextMode === 'adapted'
+            ? '📖 Modo cuento: tus pistas se integran con lectura fluida (ej. «su risa»).'
+            : '✍️ Tus palabras exactas: leyendo cada pista tal cual la escribiste (ej. «Mi risa»).'
+        );
+      }
+      modeAdaptedBtn?.addEventListener('click', () => setBookTextMode('adapted'));
+      modeOriginalBtn?.addEventListener('click', () => setBookTextMode('original'));
+      syncBookModeButtons();
+
       // Teclado en PC (← / →) cuando el libro está abierto
       document.addEventListener('keydown', (e) => {
         if (!openBookWrap.classList.contains('is-open')) return;
@@ -2690,7 +2848,7 @@
 
         ctx.fillStyle = '#e2e8f0';
         ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`${statsSummary.clues} / 26 pistas reunidas  •  Día 868`, 469, 980);
+        ctx.fillText(`${statsSummary.clues} / 26 pistas reunidas  •  Día ${elD ? elD.textContent : '868'}`, 469, 980);
 
         ctx.fillStyle = '#fde68a';
         ctx.font = '700 22px Cinzel, serif';

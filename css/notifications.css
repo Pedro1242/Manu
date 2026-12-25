@@ -672,6 +672,130 @@ body[data-index-theme="thor"] .notif-go-link:hover {
   color: #ffffff;
 }
 
+/* ================= TEMA KEI TSUKISHIMA: CRÓNICAS DE KARASUNO 🌙🏐 ================= */
+body[data-index-theme="tsukishima"] .notif-orb-btn {
+  background: rgba(11, 14, 26, 0.86);
+  border-color: rgba(251, 146, 60, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.64), 0 0 18px rgba(249, 115, 22, 0.24);
+}
+
+body[data-index-theme="tsukishima"] .notif-orb-btn:hover {
+  border-color: #fde047;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.74), 0 0 24px rgba(249, 115, 22, 0.44);
+}
+
+body[data-index-theme="tsukishima"] .notif-bell-wrap {
+  color: #fb923c;
+}
+
+body[data-index-theme="tsukishima"] .notif-unread-badge {
+  background: linear-gradient(135deg, #ea580c, #eab308);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.68);
+}
+
+body[data-index-theme="tsukishima"] .notif-toast-banner {
+  background: rgba(11, 14, 26, 0.95);
+  border-color: rgba(251, 146, 60, 0.52);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.82), 0 0 22px rgba(249, 115, 22, 0.25);
+}
+
+body[data-index-theme="tsukishima"] .notif-toast-dot {
+  background: #fb923c;
+  box-shadow: 0 0 10px #fb923c;
+}
+
+body[data-index-theme="tsukishima"] .notif-drawer {
+  background:
+    radial-gradient(circle at 14% 0%, rgba(249, 115, 22, 0.16), transparent 46%),
+    radial-gradient(circle at 86% 4%, rgba(250, 204, 21, 0.13), transparent 44%),
+    linear-gradient(165deg, rgba(9, 12, 24, 0.98), rgba(26, 14, 10, 0.98));
+  border-color: rgba(251, 146, 60, 0.45);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.9), 0 0 44px rgba(249, 115, 22, 0.18);
+}
+
+body[data-index-theme="tsukishima"] .notif-drawer::before {
+  background: linear-gradient(90deg, transparent, #fb923c, #fde047, transparent);
+}
+
+body[data-index-theme="tsukishima"] .notif-drawer-eyebrow {
+  color: #fed7aa;
+}
+
+body[data-index-theme="tsukishima"] .notif-header-summary {
+  background: rgba(249, 115, 22, 0.14);
+  border-color: rgba(251, 146, 60, 0.38);
+  color: #ffedd5;
+}
+
+body[data-index-theme="tsukishima"] .notif-filter-chip:hover {
+  border-color: rgba(251, 146, 60, 0.48);
+}
+
+body[data-index-theme="tsukishima"] .notif-filter-chip.active {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(250, 204, 21, 0.22));
+  border-color: #fb923c;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(249, 115, 22, 0.24);
+}
+
+body[data-index-theme="tsukishima"] .notif-mark-all-btn {
+  border-color: rgba(251, 146, 60, 0.38);
+  background: rgba(249, 115, 22, 0.13);
+  color: #fed7aa;
+}
+
+body[data-index-theme="tsukishima"] .notif-mark-all-btn:hover {
+  background: rgba(249, 115, 22, 0.26);
+  color: #ffffff;
+}
+
+body[data-index-theme="tsukishima"] .notif-list {
+  scrollbar-color: rgba(249, 115, 22, 0.36) transparent;
+}
+
+body[data-index-theme="tsukishima"] .notif-list::-webkit-scrollbar-thumb {
+  background: rgba(249, 115, 22, 0.34);
+}
+
+body[data-index-theme="tsukishima"] .notif-group-title {
+  color: #fed7aa;
+}
+
+body[data-index-theme="tsukishima"] .notif-group-line {
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.38), transparent);
+}
+
+body[data-index-theme="tsukishima"] .notif-item {
+  background: rgba(13, 16, 28, 0.8);
+}
+
+body[data-index-theme="tsukishima"] .notif-item:hover {
+  border-color: rgba(251, 146, 60, 0.45);
+}
+
+body[data-index-theme="tsukishima"] .notif-item.unread {
+  background: linear-gradient(148deg, rgba(20, 24, 40, 0.95), rgba(42, 22, 12, 0.92));
+  border-color: rgba(251, 146, 60, 0.52);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(254, 215, 170, 0.16);
+}
+
+body[data-index-theme="tsukishima"] .notif-item.unread::before {
+  background: #fb923c;
+  box-shadow: 0 0 11px #fb923c;
+}
+
+body[data-index-theme="tsukishima"] .notif-go-link {
+  background: rgba(249, 115, 22, 0.15);
+  border-color: rgba(251, 146, 60, 0.46);
+  color: #ffedd5;
+}
+
+body[data-index-theme="tsukishima"] .notif-go-link:hover {
+  background: rgba(249, 115, 22, 0.3);
+  border-color: #fde047;
+  color: #ffffff;
+}
+
 /* ================= ETIQUETA EN LA TARJETA DEL DÍA DEL CALENDARIO ================= */
 .day-portal {
   position: relative;
@@ -699,6 +823,11 @@ body[data-index-theme="thor"] .notif-go-link:hover {
 body[data-index-theme="thor"] .day-update-badge {
   background: linear-gradient(135deg, #2563eb, #f59e0b);
   box-shadow: 0 0 12px rgba(245, 158, 11, 0.68);
+}
+
+body[data-index-theme="tsukishima"] .day-update-badge {
+  background: linear-gradient(135deg, #ea580c, #eab308);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.7);
 }
 
 @keyframes pulseUpdateBadge {

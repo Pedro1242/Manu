@@ -771,6 +771,58 @@ body.is-under-construction .sound-orb {
   box-shadow: 0 0 26px rgba(250, 204, 21, 0.48);
 }
 
+/* Variante Karasuno / Kei Tsukishima cuando el tema activo es Tsukishima */
+.construction-gate.theme-tsukishima {
+  align-items: center;
+  padding: 24px 20px;
+  background:
+    radial-gradient(circle at 28% 35%, rgba(249, 115, 22, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 75% 65%, rgba(250, 204, 21, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 50% 35%, rgba(12, 18, 36, 0.94), rgba(4, 6, 14, 0.98));
+}
+
+.construction-gate.theme-tsukishima .satoru-full-figure {
+  height: min(54vh, 390px);
+  filter:
+    drop-shadow(0 18px 34px rgba(0, 0, 0, 0.84))
+    drop-shadow(0 0 26px rgba(249, 115, 22, 0.42))
+    drop-shadow(0 0 40px rgba(250, 204, 21, 0.2));
+}
+
+.construction-gate.theme-tsukishima .construction-bubble {
+  margin-bottom: 0;
+  background: linear-gradient(155deg, rgba(11, 16, 32, 0.96), rgba(32, 16, 9, 0.95));
+  border-color: rgba(251, 146, 60, 0.68);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.8),
+    0 0 34px rgba(249, 115, 22, 0.26),
+    0 0 18px rgba(250, 204, 21, 0.18);
+}
+
+.construction-gate.theme-tsukishima .construction-bubble::before {
+  background: rgba(14, 18, 34, 0.96);
+  border-left-color: rgba(251, 146, 60, 0.68);
+  border-bottom-color: rgba(251, 146, 60, 0.68);
+}
+
+.construction-gate.theme-tsukishima .construction-badge {
+  color: #fb923c;
+}
+
+.construction-gate.theme-tsukishima .construction-countdown {
+  border-color: rgba(251, 146, 60, 0.5);
+  color: #fed7aa;
+}
+
+.construction-gate.theme-tsukishima .construction-back-btn {
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.46), rgba(245, 158, 11, 0.4));
+  border-color: rgba(251, 146, 60, 0.72);
+}
+
+.construction-gate.theme-tsukishima .construction-back-btn:hover {
+  box-shadow: 0 0 26px rgba(249, 115, 22, 0.5);
+}
+
 @keyframes satoruIdleFloat {
   0% { transform: translateY(0); }
   100% { transform: translateY(-8px); }
@@ -808,11 +860,17 @@ body.is-under-construction .sound-orb {
     border-bottom-color: rgba(250, 204, 21, 0.65);
   }
 
+  .construction-gate.theme-tsukishima .construction-bubble::before {
+    border-right-color: rgba(251, 146, 60, 0.68);
+    border-bottom-color: rgba(251, 146, 60, 0.68);
+  }
+
   .satoru-full-figure {
     height: min(44vh, 330px);
   }
 
-  .construction-gate.theme-thor .satoru-full-figure {
+  .construction-gate.theme-thor .satoru-full-figure,
+  .construction-gate.theme-tsukishima .satoru-full-figure {
     height: min(36vh, 260px);
   }
 }
@@ -967,6 +1025,22 @@ body[data-index-theme="thor"] .day-seq-btn:hover {
 body[data-index-theme="thor"] .day-seq-btn.is-center {
   border-color: rgba(250, 204, 21, 0.52);
   background: linear-gradient(135deg, rgba(16, 28, 56, 0.9), rgba(44, 28, 14, 0.88));
+}
+
+body[data-index-theme="tsukishima"] .day-seq-btn {
+  border-color: rgba(251, 146, 60, 0.42);
+  color: #ffedd5;
+}
+
+body[data-index-theme="tsukishima"] .day-seq-btn:hover {
+  border-color: #fde047;
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.32);
+  color: #ffffff;
+}
+
+body[data-index-theme="tsukishima"] .day-seq-btn.is-center {
+  border-color: rgba(251, 146, 60, 0.56);
+  background: linear-gradient(135deg, rgba(14, 18, 34, 0.92), rgba(44, 20, 10, 0.88));
 }
 
 @media (max-width: 768px) {

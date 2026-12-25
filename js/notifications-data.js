@@ -17,6 +17,14 @@ window.CALENDAR_NOTIFICATIONS = [
     highlightDay: '24'
   },
   {
+    id: 'notif-2026-12-24-tsukishima',
+    category: 'mejora',
+    title: '¡Llegó Kei Tsukishima a tu calendario! (#11 Karasuno) 🌙🏐',
+    message: 'Vi que pediste tener a Kei Tsukishima aquí y le armé su propio universo: toca el medallón de arriba para activar los colores nocturnos de Karasuno, sus arcos de Luna Dorada, boletos especiales en tu Cuponera y 100 frases secretas suyas cuando tocas el fondo.',
+    link: 'index.html?calendario=1',
+    linkText: 'Probar tema de Tsukishima →'
+  },
+  {
     id: 'notif-2026-12-23-dia23',
     category: 'dia',
     title: 'La Víspera: Museo de las Pequeñas Cosas Bonitas (Día 23) 🕯️✨',

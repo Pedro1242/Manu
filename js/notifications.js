@@ -371,7 +371,9 @@
       const eyebrow = document.getElementById('notifThemeEyebrow');
       if (!eyebrow) return;
       const themeId = document.body?.dataset?.indexTheme || 'gojo';
-      eyebrow.textContent = themeId === 'thor' ? 'Crónicas de Asgard ⚡' : 'Bitácora del Infinito ∞';
+      eyebrow.textContent = themeId === 'thor'
+        ? 'Crónicas de Asgard ⚡'
+        : (themeId === 'tsukishima' ? 'Crónicas de Karasuno 🌙🏐' : 'Bitácora del Infinito ∞');
     };
 
     const openDrawer = () => {
