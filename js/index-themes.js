@@ -110,6 +110,7 @@ window.INDEX_THEMES = [
       'assets/img/themes/tsukishima/tsukishima-emblem.svg'
     ],
     bgImageCandidates: [
+      'assets/img/themes/kei/fondo.jpg',
       'assets/img/themes/kei/kei-bg.jpg',
       'assets/img/themes/kei/kei-bg.webp',
       'assets/img/themes/kei/kei-bg.png',
