@@ -157,15 +157,37 @@
       top: 22px;
       left: 78px;
       z-index: 40;
-      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 14px;
       border-radius: 999px;
-      background: rgba(9, 16, 38, 0.82);
+      background: rgba(9, 16, 38, 0.86);
       border: 1px solid rgba(251, 191, 36, 0.36);
       color: #fef3c7;
       font-size: 0.74rem;
       font-weight: 600;
-      pointer-events: none;
-      opacity: 0.92;
+      opacity: 0.94;
+    }
+
+    .d24-next-track-btn {
+      appearance: none;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .d24-next-track-btn:hover {
+      background: rgba(251, 191, 36, 0.3);
+      border-color: #fde047;
+      color: #ffffff;
     }
 
     /* ================= CONTENEDOR PRINCIPAL ================= */
@@ -1516,8 +1538,11 @@
   <button class="sound-orb" id="audioToggle" aria-label="Música del Día 24" title="Música del Gran Final">
     <div class="sound-waves"><span></span><span></span><span></span></div>
   </button>
-  <div class="d24-music-pill" id="d24MusicPill">✨ Noche del Infinito</div>
-  <audio id="dayBgMusic" src="../assets/audio/dia24-final.mp3" loop preload="none"></audio>
+  <div class="d24-music-pill" id="d24MusicPill">
+    <span id="d24MusicPillText">✨ Noche del Infinito</span>
+    <button type="button" class="d24-next-track-btn" id="d24NextTrackBtn" title="Cambiar canción" aria-label="Cambiar canción">⏭</button>
+  </div>
+  <audio id="dayBgMusic" preload="none"></audio>
 
   <main class="day-wrapper">
     <div class="top-return-bar">
@@ -2028,15 +2053,70 @@
         });
       }
 
-      // Música de fondo (MP3 propio o piano nocturno Web Audio suave)
+      // Música de fondo (Playlist de 2 canciones del Día 24: principal + secundaria, o piano nocturno Web Audio suave)
       const bgMusic = document.getElementById('dayBgMusic');
       const audioToggle = document.getElementById('audioToggle');
-      const musicPill = document.getElementById('d24MusicPill');
+      const musicPillText = document.getElementById('d24MusicPillText');
+      const nextTrackBtn = document.getElementById('d24NextTrackBtn');
+      const DIA24_TRACKS = [
+        { src: '../assets/audio/dia24-final.mp3', label: '♫ Puerto Sereno' },
+        { src: '../assets/audio/dia24-final-2.mp3', label: '♫ Noche Tranquila' }
+      ];
+      let d24TrackIdx = 0;
+      let d24FailedTracks = new Set();
       let bgSynthTimer = null;
       let bgPlaying = false;
       let usingCustomMp3 = true;
 
-      bgMusic.addEventListener('error', () => { usingCustomMp3 = false; });
+      function updateD24NextBtnVisibility() {
+        if (!nextTrackBtn) return;
+        const availableCount = DIA24_TRACKS.length - d24FailedTracks.size;
+        nextTrackBtn.style.display = (usingCustomMp3 && availableCount > 1) ? 'inline-flex' : 'none';
+      }
+      updateD24NextBtnVisibility();
+
+      function playCurrentD24Track() {
+        if (d24FailedTracks.size >= DIA24_TRACKS.length) {
+          usingCustomMp3 = false;
+          updateD24NextBtnVisibility();
+          startSoftPianoFallback();
+          if (musicPillText) musicPillText.textContent = '🎹 Piano del Infinito';
+          return;
+        }
+        let guard = 0;
+        while (d24FailedTracks.has(d24TrackIdx) && guard < DIA24_TRACKS.length) {
+          d24TrackIdx = (d24TrackIdx + 1) % DIA24_TRACKS.length;
+          guard++;
+        }
+        const track = DIA24_TRACKS[d24TrackIdx];
+        if (bgMusic.getAttribute('src') !== track.src) {
+          bgMusic.src = track.src;
+        }
+        bgMusic.volume = 0.55;
+        bgMusic.play().then(() => {
+          usingCustomMp3 = true;
+          stopSoftPianoFallback();
+          updateD24NextBtnVisibility();
+          if (musicPillText) musicPillText.textContent = track.label;
+        }).catch(() => {
+          d24FailedTracks.add(d24TrackIdx);
+          updateD24NextBtnVisibility();
+          playCurrentD24Track();
+        });
+      }
+
+      bgMusic.addEventListener('error', () => {
+        if (!bgMusic.getAttribute('src')) return;
+        d24FailedTracks.add(d24TrackIdx);
+        updateD24NextBtnVisibility();
+        if (bgPlaying) playCurrentD24Track();
+      });
+
+      bgMusic.addEventListener('ended', () => {
+        if (!bgPlaying || !usingCustomMp3) return;
+        d24TrackIdx = (d24TrackIdx + 1) % DIA24_TRACKS.length;
+        playCurrentD24Track();
+      });
 
       function startSoftPianoFallback() {
         const ctx = getAudioCtx();
@@ -2084,24 +2164,26 @@
           bgMusic.pause();
           stopSoftPianoFallback();
           audioToggle.classList.remove('playing');
-          if (musicPill) musicPill.textContent = '✨ Noche del Infinito';
+          if (musicPillText) musicPillText.textContent = '✨ Noche del Infinito';
         } else {
           bgPlaying = true;
           audioToggle.classList.add('playing');
           if (usingCustomMp3) {
-            bgMusic.volume = 0.55;
-            bgMusic.play().then(() => {
-              if (musicPill) musicPill.textContent = '♫ Sonando • Gran Final';
-            }).catch(() => {
-              usingCustomMp3 = false;
-              startSoftPianoFallback();
-              if (musicPill) musicPill.textContent = '🎹 Piano del Infinito';
-            });
+            playCurrentD24Track();
           } else {
             startSoftPianoFallback();
-            if (musicPill) musicPill.textContent = '🎹 Piano del Infinito';
+            if (musicPillText) musicPillText.textContent = '🎹 Piano del Infinito';
           }
         }
+      });
+
+      nextTrackBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!usingCustomMp3) return;
+        bgPlaying = true;
+        audioToggle?.classList.add('playing');
+        d24TrackIdx = (d24TrackIdx + 1) % DIA24_TRACKS.length;
+        playCurrentD24Track();
       });
 
       // =========================================================================
