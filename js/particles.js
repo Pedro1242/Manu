@@ -167,6 +167,7 @@ startParticlesLoop();
 
   function resolveInitialCompanionId() {
     if (/dia-16\.html/i.test(window.location.pathname)) return 'thor';
+    if (/dia-21\.html/i.test(window.location.pathname)) return 'tsukishima';
     const bodyTheme = document.body && document.body.dataset && document.body.dataset.indexTheme;
     if (bodyTheme) return bodyTheme;
     try {

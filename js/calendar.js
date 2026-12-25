@@ -37,7 +37,7 @@ const DAY_MICRO_TAGS = {
   'dia-18': '🇧🇷 Río',
   'dia-19': '☕ Cafetería',
   'dia-20': '🥞 Brunch',
-  'dia-21': '🎬 Backstage',
+  'dia-21': '🏐 Karasuno #11',
   'dia-22': '🔭 Estrellas',
   'dia-23': '🕯️ La Víspera',
   'dia-24': '📖 Gran Final'

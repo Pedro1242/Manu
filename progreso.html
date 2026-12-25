@@ -879,18 +879,18 @@
           ]
         },
         {
-          id: 'dia-21', date: '21 de Diciembre', title: '🎬 Backstage Animado: Canal de Pedro', file: 'dias/dia-21.html',
+          id: 'dia-21', date: '21 de Diciembre', title: '🏐 Noche en Karasuno (#11 Tsukishima)', file: 'dias/dia-21.html',
           unlock: '2026-12-21T10:00:00-05:00',
           localCheck: () => {
             try {
-              const s = JSON.parse(localStorage.getItem('d21_studio_seals_v1') || '[]');
-              return Array.isArray(s) && s.length ? [`🎬 ${s.length}/3 sellos`] : [];
+              const s = JSON.parse(localStorage.getItem('d21_karasuno_seals_v1') || '[]');
+              return Array.isArray(s) && s.length ? [`🏐 ${s.length}/3 sellos`] : [];
             } catch { return []; }
           },
           activities: [
-            { label: '🎬 Sala de Estreno', hash: '#sec-estreno' },
-            { label: '🎨 Directora 1 Día', hash: '#sec-directora' },
-            { label: '🖼️ Miniatura HD', hash: '#sec-miniatura' },
+            { label: '🧱 Bloqueo #11', hash: '#sec-bloqueo' },
+            { label: '📋 Pizarra Táctica', hash: '#sec-pizarra' },
+            { label: '👕 Camiseta Karasuno', hash: '#sec-camiseta' },
             { label: '📝 Pista 24', hash: '#dailyQuestionBox' }
           ]
         },

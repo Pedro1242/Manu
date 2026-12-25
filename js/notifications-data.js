@@ -45,10 +45,10 @@ window.CALENDAR_NOTIFICATIONS = [
   {
     id: 'notif-2026-12-21-dia21',
     category: 'dia',
-    title: 'Backstage Animado: un vistazo tras bambalinas (Día 21) 🎬✨',
-    message: 'Te abro las puertas de una sala de estreno muy especial donde podrás reaccionar en vivo, sentarte en la silla de Directora de Animación por un día y diseñar tu propia portada de estreno para guardar.',
+    title: '¡Se abrió el Día 21: Noche en Karasuno (#11 Tsukishima)! 🏐🌙',
+    message: 'Como pediste a Kei Tsukishima en el calendario, le abrimos cancha propia: entra a clavar bloqueos en la red, resuelve la Pizarra Táctica con sus comentarios ácidos y diseña tu propia camiseta oficial de Karasuno.',
     link: 'dias/dia-21.html',
-    linkText: 'Entrar al Backstage →',
+    linkText: 'Entrar al Gimnasio Karasuno →',
     highlightDay: '21'
   },
   {
