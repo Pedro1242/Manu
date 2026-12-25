@@ -559,12 +559,65 @@
       color: #fde68a;
     }
 
+    /* ================= ACTIVIDAD 04: SALA DE MOMENTOS & GALERÍA KEI ================= */
+    .k11-videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .k11-video-card {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(7, 11, 22, 0.88);
+      border: 1px solid rgba(251, 146, 60, 0.34);
+    }
+    .k11-video-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: #02040a;
+      display: block;
+    }
+    .k11-video-title {
+      margin: 10px 0 4px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.96rem;
+      color: #fde047;
+    }
+    .k11-video-cap {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .k11-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .k11-gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(251, 146, 60, 0.34);
+      background: #060913;
+      aspect-ratio: 4 / 3;
+    }
+    .k11-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     @media (max-width: 768px) {
       .k11-music-pill { display: none; }
       .k11-section { padding: 20px 15px; border-radius: 22px; }
       .k11-scoreboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #k11CourtCanvas { height: 310px; }
       .k11-jersey-grid { grid-template-columns: 1fr; }
+      .k11-videos-grid { grid-template-columns: 1fr; }
+      .k11-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -625,6 +678,7 @@
       <a class="k11-nav-chip" href="#sec-bloqueo">🧱 Bloqueo Perfecto #11</a>
       <a class="k11-nav-chip" href="#sec-pizarra">📋 Pizarra Táctica</a>
       <a class="k11-nav-chip" href="#sec-camiseta">👕 Tu Camiseta Karasuno</a>
+      <a class="k11-nav-chip" href="#sec-momentos">🎬 Momentos #11</a>
       <a class="k11-nav-chip" href="#dailyQuestionBox">📝 Pista 24</a>
     </nav>
 
@@ -757,6 +811,44 @@
           </div>
           <div class="k11-status" id="k11JerseyStatus"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVIDAD 04: SALA DE MOMENTOS & GALERÍA DE KEI TSUKISHIMA (#11)
+         =================================================================== -->
+    <section class="k11-section" id="sec-momentos" aria-label="Momentos y Galería de Kei Tsukishima" data-no-gojo="1">
+      <div class="k11-sec-head">
+        <span class="k11-eyebrow">Bonus de Cancha • Haikyuu!!</span>
+        <h2 class="k11-sec-title">🎬 Momentos de Kei Tsukishima (#11)</h2>
+        <p class="k11-sec-sub">
+          Dos escenas clásicas de Tsukki (la música de fondo se pausa sola cuando les das Play) y su galería de Karasuno.
+        </p>
+      </div>
+
+      <div class="k11-videos-grid">
+        <article class="k11-video-card">
+          <video class="k11-clip-video" controls playsinline preload="none" poster="../assets/img/themes/kei/Keiretrato.jpg">
+            <source src="../assets/video/kei-bloqueo-ushijima.mp4" type="video/mp4" />
+          </video>
+          <h3 class="k11-video-title">🧱 El Bloqueo a Ushijima</h3>
+          <p class="k11-video-cap">Ese segundo exacto en el que Tsukishima cerró la red y por fin celebró un punto de verdad.</p>
+        </article>
+
+        <article class="k11-video-card">
+          <video class="k11-clip-video" controls playsinline preload="none" poster="../assets/img/themes/kei/fondo.jpg">
+            <source src="../assets/video/kei-yamaguchi-latino.mp4" type="video/mp4" />
+          </video>
+          <h3 class="k11-video-title">🎙️ Tsukki &amp; Yamaguchi (Latino)</h3>
+          <p class="k11-video-cap">El dúo con más código propio de Karasuno y sus comentarios en la banca.</p>
+        </article>
+      </div>
+
+      <div class="k11-gallery-grid">
+        <div class="k11-gallery-item"><img src="../assets/img/themes/kei/Keiretrato.jpg" alt="Retrato Kei Tsukishima" loading="lazy" decoding="async" /></div>
+        <div class="k11-gallery-item"><img src="../assets/img/themes/kei/Kei1.gif" alt="Kei Tsukishima escena 1" loading="lazy" decoding="async" /></div>
+        <div class="k11-gallery-item"><img src="../assets/img/themes/kei/Kei2.gif" alt="Kei Tsukishima escena 2" loading="lazy" decoding="async" /></div>
+        <div class="k11-gallery-item"><img src="../assets/img/themes/kei/Kei3.gif" alt="Kei Tsukishima escena 3" loading="lazy" decoding="async" /></div>
       </div>
     </section>
 
@@ -1666,6 +1758,30 @@
         document.querySelectorAll('#k11KitChips .k11-chip').forEach((b, i) => b.classList.toggle('active', i === 0));
         drawJersey();
         if (jStatus) jStatus.textContent = '';
+      });
+
+      // Coordinador de audio para los 2 videos de Kei Tsukishima
+      const clipVideos = Array.from(document.querySelectorAll('.k11-clip-video'));
+      clipVideos.forEach((vid) => {
+        vid.addEventListener('play', () => {
+          clipVideos.forEach((other) => { if (other !== vid && !other.paused) other.pause(); });
+          if (bgPlaying) {
+            bgMusic.pause();
+            stopFallbackLoop();
+          }
+          if (typeof window.setDayAudioLock === 'function') window.setDayAudioLock(true, false);
+        });
+        const releaseClipAudio = () => {
+          const anyPlaying = clipVideos.some((v) => !v.paused && !v.ended);
+          if (anyPlaying) return;
+          if (typeof window.setDayAudioLock === 'function') window.setDayAudioLock(false, true);
+          if (bgPlaying) {
+            if (tryMp3) bgMusic.play().catch(() => {});
+            else startFallbackLoop();
+          }
+        };
+        vid.addEventListener('pause', releaseClipAudio);
+        vid.addEventListener('ended', releaseClipAudio);
       });
     });
   </script>

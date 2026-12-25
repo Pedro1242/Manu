@@ -103,6 +103,7 @@ window.INDEX_THEMES = [
       'assets/img/themes/tsukishima/tsukishima-emblem.svg'
     ],
     introImgCandidates: [
+      'assets/img/themes/kei/Kei1.gif',
       'assets/img/themes/kei/kei-intro.gif',
       'assets/img/themes/kei/Kei.gif',
       'assets/img/themes/tsukishima/tsukishima-intro.gif',

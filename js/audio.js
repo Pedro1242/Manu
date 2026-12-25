@@ -12,8 +12,8 @@ const TRACK_PRETTY_NAMES = {
   'gojo-theme4.mp3': 'Gojo OST • IV',
   'thor-theme.mp3': 'Asgard OST • I',
   'thor-theme2.mp3': 'Asgard OST • II',
-  'tsukishima-theme.mp3': 'Karasuno OST • I',
-  'tsukishima-theme2.mp3': 'Karasuno OST • II',
+  'tsukishima-theme.mp3': "I'm a Believer • Haikyuu!!",
+  'tsukishima-theme2.mp3': 'Fly High!! • Haikyuu!!',
   'tsukishima-theme3.mp3': 'Karasuno OST • III'
 };
 
