@@ -9,7 +9,7 @@ const isPreviewMode = () =>
 
 // Días temporalmente marcados como "En construcción" en la cuadrícula del calendario
 // (quitar el ID cuando termines de subir sus archivos)
-const CONSTRUCTION_DAY_IDS = new Set(['dia-21']);
+const CONSTRUCTION_DAY_IDS = new Set([]);
 window.CONSTRUCTION_DAY_IDS = CONSTRUCTION_DAY_IDS;
 
 // Micro-etiquetas temáticas (solo visibles en días ya desbloqueados — cero spoilers en días sellados)

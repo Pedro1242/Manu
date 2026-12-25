@@ -1076,3 +1076,318 @@ body[data-index-theme="tsukishima"] .day-seq-btn.is-center {
     padding: 10px 12px;
   }
 }
+
+/* ================= MODO ACTIVIDADES EN PREPARACIÓN (GOJO / THOR) ================= */
+body[data-activities-wip="true"]:not(.wip-dev-revealed) [data-wip-section="1"] {
+  display: none !important;
+}
+
+.day-wip-shell {
+  max-width: 780px;
+  margin: 26px auto 34px;
+  position: relative;
+  z-index: 4;
+}
+
+.day-wip-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 28px 30px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(10, 18, 38, 0.94), rgba(16, 13, 36, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 20px 48px rgba(2, 6, 18, 0.68);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.day-wip-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(244, 63, 94, 0.11) 0%, transparent 46%);
+}
+
+.day-wip-card.theme-thor {
+  background: linear-gradient(155deg, rgba(14, 21, 42, 0.95), rgba(28, 18, 14, 0.96));
+  border-color: rgba(250, 204, 21, 0.38);
+}
+
+.day-wip-card.theme-thor::before {
+  background:
+    radial-gradient(circle at 16% 22%, rgba(250, 204, 21, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 86% 80%, rgba(56, 189, 248, 0.14) 0%, transparent 48%);
+}
+
+.day-wip-figure-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 55%, rgba(56, 189, 248, 0.14) 0%, rgba(6, 11, 24, 0.45) 72%);
+  padding: 10px 8px 0;
+  overflow: hidden;
+}
+
+.day-wip-card.theme-thor .day-wip-figure-wrap {
+  background: radial-gradient(circle at 50% 55%, rgba(250, 204, 21, 0.14) 0%, rgba(12, 16, 30, 0.48) 72%);
+  padding: 12px;
+}
+
+.day-wip-figure {
+  display: block;
+  width: 100%;
+  max-width: 184px;
+  height: 218px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.58));
+  animation: satoruIdleFloat 3.8s ease-in-out infinite alternate;
+}
+
+.day-wip-card.theme-thor .day-wip-figure {
+  height: 196px;
+  object-position: center center;
+}
+
+.day-wip-figure-fallback {
+  display: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(8, 15, 34, 0.78);
+}
+
+.day-wip-card.theme-thor .day-wip-figure-fallback {
+  color: #fde047;
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
+.day-wip-figure-wrap.is-fallback .day-wip-figure {
+  display: none;
+}
+
+.day-wip-figure-wrap.is-fallback .day-wip-figure-fallback {
+  display: flex;
+}
+
+.day-wip-content {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+
+.day-wip-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #7dd3fc;
+  margin-bottom: 10px;
+}
+
+.day-wip-card.theme-thor .day-wip-kicker {
+  color: #fde047;
+}
+
+.day-wip-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.26rem, 2.5vw, 1.66rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: #f8fafc;
+  text-wrap: balance;
+  margin: 0 0 12px;
+}
+
+.day-wip-copy {
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #cbd5e1;
+  margin: 0 0 14px;
+}
+
+.day-wip-ready-note {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #bae6fd;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  margin: 0 0 18px;
+}
+
+.day-wip-card.theme-thor .day-wip-ready-note {
+  color: #fef08a;
+  border-top-color: rgba(250, 204, 21, 0.18);
+}
+
+.day-wip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.day-wip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.day-wip-btn:active {
+  transform: scale(0.98);
+}
+
+.day-wip-btn-primary {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  color: #ffffff;
+}
+
+.day-wip-btn-primary:hover {
+  transform: translateY(-1px);
+  border-color: #bae6fd;
+}
+
+.day-wip-card.theme-thor .day-wip-btn-primary {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  border-color: rgba(254, 240, 138, 0.65);
+  color: #0b1120;
+}
+
+.day-wip-btn-secondary {
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: #e2e8f0;
+}
+
+.day-wip-btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(125, 211, 252, 0.6);
+  color: #ffffff;
+}
+
+.day-wip-card.theme-thor .day-wip-btn-secondary:hover {
+  border-color: rgba(250, 204, 21, 0.65);
+}
+
+.day-wip-dev-bar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(8, 14, 28, 0.88);
+  border: 1px dashed rgba(148, 163, 184, 0.34);
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.day-wip-dev-toggle {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e0f2fe;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.day-wip-dev-toggle:hover {
+  border-color: #7dd3fc;
+  background: rgba(37, 99, 235, 0.35);
+}
+
+body.wip-dev-revealed .day-wip-card {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .day-wip-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .day-wip-figure-wrap {
+    min-height: 170px;
+  }
+
+  .day-wip-figure {
+    height: 186px;
+    max-width: 162px;
+  }
+
+  .day-wip-card.theme-thor .day-wip-figure {
+    height: 164px;
+  }
+
+  .day-wip-content {
+    text-align: left;
+  }
+
+  .day-wip-actions {
+    flex-direction: column;
+  }
+
+  .day-wip-btn {
+    width: 100%;
+  }
+
+  .day-wip-dev-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .day-wip-dev-toggle {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-wip-figure {
+    animation: none;
+  }
+}

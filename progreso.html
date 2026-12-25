@@ -948,7 +948,7 @@
           .replace(/"/g, '&quot;');
       }
 
-      const CONSTRUCTION_DAY_IDS = new Set(['dia-21']);
+      const CONSTRUCTION_DAY_IDS = new Set([]);
       function getUnlockedDays() {
         const now = new Date();
         return DAYS_CATALOG.filter((d) => isDevMode() || (!CONSTRUCTION_DAY_IDS.has(d.id) && now >= new Date(d.unlock)));

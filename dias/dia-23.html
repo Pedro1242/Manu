@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../css/auth-gate.css?v=2" />
   <script src="../js/auth-gate.js?v=8"></script>
   <link rel="stylesheet" href="../css/animations.css?v=3" />
-  <link rel="stylesheet" href="../css/day-page.css?v=5" />
+  <link rel="stylesheet" href="../css/day-page.css?v=6" />
   <link rel="stylesheet" href="../css/coupons-panel.css" />
   <link rel="stylesheet" href="../css/itadori-feedback.css" />
 
@@ -1204,7 +1204,7 @@
     }
   </style>
 </head>
-<body>
+<body data-activities-wip="true" data-wip-day="dia-23">
 
   <!-- Fondo propio protegido (compatible con temas Gojo / Thor) -->
   <div class="dynamic-sky-layer d23-sky" aria-hidden="true"></div>
@@ -1260,7 +1260,7 @@
       </div>
 
       <!-- Vela Viva de la Víspera (Modo Galería a la Luz de las Velas) -->
-      <div class="d23-candle-ritual" data-no-gojo="1">
+      <div class="d23-candle-ritual" data-no-gojo="1" data-wip-section="1">
         <div class="d23-candle-left">
           <div class="d23-candle-holder" aria-hidden="true">
             <div class="d23-candle-halo"></div>
@@ -1280,8 +1280,11 @@
       </div>
     </header>
 
+    <!-- AVISO TEMÁTICO GOJO / THOR (ACTIVIDADES EN PREPARACIÓN) -->
+    <div id="dayWipNotice"></div>
+
     <!-- BARRA DE 3 SELLOS INTERACTIVOS -->
-    <nav class="d23-seals-bar" aria-label="Recorrido de la Víspera">
+    <nav class="d23-seals-bar" aria-label="Recorrido de la Víspera" data-wip-section="1">
       <div class="d23-seals-top">
         <span>🕯️ Galería de la Víspera • Día 23</span>
         <span id="d23SealsCount">0 / 3 sellos</span>
@@ -1309,7 +1312,7 @@
     <!-- ===================================================================
          ACTIVIDAD 01: MUSEO DE LAS 12 PEQUEÑAS ALEGRÍAS
          =================================================================== -->
-    <section id="d23-sec-museo" class="d23-section" aria-label="Museo de las 12 Pequeñas Alegrías" data-no-gojo="1">
+    <section id="d23-sec-museo" class="d23-section" aria-label="Museo de las 12 Pequeñas Alegrías" data-no-gojo="1" data-wip-section="1">
       <div class="d23-section-head">
         <span class="d23-eyebrow">Actividad 01 • Exposición Nocturna</span>
         <h2 class="d23-heading">Museo de las 12 Pequeñas Alegrías</h2>
@@ -1371,7 +1374,7 @@
     <!-- ===================================================================
          ACTIVIDAD 02: ENCIENDE EL INFINITO DE LA VÍSPERA (CANVAS HiDPI)
          =================================================================== -->
-    <section id="d23-sec-infinito" class="d23-section" aria-label="Enciende el Infinito de la Víspera" data-no-gojo="1">
+    <section id="d23-sec-infinito" class="d23-section" aria-label="Enciende el Infinito de la Víspera" data-no-gojo="1" data-wip-section="1">
       <div class="d23-section-head">
         <span class="d23-eyebrow">Actividad 02 • Constelación Interactiva</span>
         <h2 class="d23-heading">Enciende el Infinito de la Víspera</h2>
@@ -1412,7 +1415,7 @@
     <!-- ===================================================================
          ACTIVIDAD 03: ANTESALA DEL 24 DE DICIEMBRE & PUENTE A PISTA 26
          =================================================================== -->
-    <section id="d23-sec-antesala" class="d23-section" aria-label="Antesala del 24 de Diciembre">
+    <section id="d23-sec-antesala" class="d23-section" aria-label="Antesala del 24 de Diciembre" data-wip-section="1">
       <div class="d23-section-head">
         <span class="d23-eyebrow" style="color:#bae6fd; border-color:rgba(125,211,252,0.4);">
           Actividad 03 • Umbral del Capítulo Final
@@ -1493,7 +1496,7 @@
 
   <script defer src="../js/particles.js?v=6"></script>
   <script defer src="../js/index-themes.js?v=11"></script>
-  <script defer src="../js/story-vault.js?v=7"></script>
+  <script defer src="../js/story-vault.js?v=8"></script>
   <script defer src="../js/coupons-panel.js?v=5"></script>
   <script defer src="../js/itadori-feedback.js"></script>
 
